@@ -913,5 +913,137 @@
         ]]></sql>
     </rollback>
 </changeSet>
-	
+
+<!-- External Tax Service Support -->
+<changeSet id="add-external-tax-columns" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <tableExists tableName="TaxTypes"/>
+        <tableExists tableName="BillsSections"/>
+        <tableExists tableName="TestBillsSections"/>
+        <tableExists tableName="UserDetails"/>
+        <tableExists tableName="Bills"/>
+        <tableExists tableName="ServicesTransactions"/>
+    </preConditions>
+    
+    <!-- Add parentBillSectionIndex column to BillsSections -->
+    <addColumn tableName="BillsSections">
+        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
+    </addColumn>
+    
+    <!-- Add parentBillSectionIndex column to TestBillsSections -->
+    <addColumn tableName="TestBillsSections">
+        <column name="parentBillSectionIndex" type="SMALLINT(6)" defaultValueNumeric="-1"/>
+    </addColumn>
+    
+    <!-- Add UseExternalTaxService flag to TaxTypes -->
+    <addColumn tableName="TaxTypes">
+        <column name="UseExternalTaxService" type="TINYINT(4)" defaultValueNumeric="0"/>
+    </addColumn>
+    
+    <!-- Add TaxExemptionCode column to UserDetails -->
+    <addColumn tableName="UserDetails">
+        <column name="TaxExemptionCode" type="VARCHAR(128)" defaultValue="'00'"/>
+    </addColumn>
+    
+    <!-- Adds taxTransId column to Bills table with VARCHAR(128) and default NULL. -->
+    <addColumn tableName="Bills">
+        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
+            <constraints nullable="true"/>
+        </column>
+    </addColumn>
+    
+    <!-- Adds taxTransId column to TestBills table with VARCHAR(128) and default NULL. -->
+    <addColumn tableName="TestBills">
+        <column name="taxTransId" type="VARCHAR(128)" defaultValue="NULL">
+            <constraints nullable="true"/>
+        </column>
+    </addColumn>
+
+    <!-- Add tax columns to ServicesTransactions -->
+    <addColumn tableName="ServicesTransactions">
+        <column name="TaxExemptionCode" type="VARCHAR(32)" defaultValue="NULL">
+            <constraints nullable="true"/>
+        </column>
+        <column name="TaxSitusRule" type="VARCHAR(32)" defaultValue="NULL">
+            <constraints nullable="true"/>
+        </column>
+        <column name="RegulatoryCode" type="VARCHAR(32)" defaultValue="NULL">
+            <constraints nullable="true"/>
+        </column>
+    </addColumn>
+   
+    <!-- Increase length of Remark column -->
+    <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
+    <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(512)"/> 
+    
+    <rollback>
+        <dropColumn tableName="BillsSections" columnName="parentBillSectionIndex"/>
+        <dropColumn tableName="TestBillsSections" columnName="parentBillSectionIndex"/>
+        <dropColumn tableName="TaxTypes" columnName="UseExternalTaxService"/>
+        <dropColumn tableName="UserDetails" columnName="TaxExemptionCode"/>
+        <dropColumn tableName="Bills" columnName="taxTransId"/>
+        <dropColumn tableName="TestBills" columnName="taxTransId"/>
+        <dropColumn tableName="ServicesTransactions" columnName="TaxExemptionCode"/>
+        <dropColumn tableName="ServicesTransactions" columnName="TaxSitusRule"/>
+        <dropColumn tableName="ServicesTransactions" columnName="RegulatoryCode"/>
+        <modifyDataType tableName="BillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
+        <modifyDataType tableName="TestBillsSections" columnName="Remark" newDataType="VARCHAR(128)"/>
+    </rollback>
+</changeSet>
+
+<!-- GL Transaction Type Mapping for External Tax Services -->
+<changeSet id="create-gl-trans-type-map-table-with-company" author="mangesh.sawant">
+    <preConditions onFail="MARK_RAN">
+        <not>
+            <tableExists tableName="gltranstypemap"/>
+        </not>
+    </preConditions>
+    
+    <comment>Creating table for mapping GL codes to external tax service transaction type codes</comment>
+    
+    <createTable tableName="gltranstypemap">
+        <column name="id" type="INT UNSIGNED" autoIncrement="true">
+            <constraints primaryKey="true" nullable="false"/>
+        </column>
+        <column name="glCode" type="INT" remarks="GL code for the fee">
+            <constraints nullable="false"/>
+        </column>
+        <column name="feeName" type="VARCHAR(100)" remarks="Descriptive name of the fee">
+            <constraints nullable="false"/>
+        </column>
+        <column name="companyId" type="BIGINT" remarks="Company identifier">
+            <constraints nullable="false"/>
+        </column>
+        <column name="taxEngine" type="ENUM('suretax', 'avalara', 'onesource', 'custom')" remarks="Tax engine this mapping applies to">
+            <constraints nullable="false"/>
+        </column>
+        <column name="transTypeCode" type="VARCHAR(20)" remarks="Transaction type code used by the tax engine">
+            <constraints nullable="false"/>
+        </column>
+        <column name="description" type="TEXT" remarks="Detailed description of this mapping">
+            <constraints nullable="true"/>
+        </column>
+        <column name="createdAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP">
+            <constraints nullable="false"/>
+        </column>
+        <column name="updatedAt" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP">
+            <constraints nullable="false"/>
+        </column>
+    </createTable>
+    
+    <createIndex tableName="gltranstypemap" indexName="idxGlCompany" unique="true">
+        <column name="glCode"/>
+        <column name="feeName"/>
+        <column name="companyId"/>
+    </createIndex>
+    
+    <createIndex tableName="gltranstypemap" indexName="idxTransTypeCode">
+        <column name="transTypeCode"/>
+    </createIndex>
+    
+    <rollback>
+        <dropTable tableName="gltranstypemap"/>
+    </rollback>
+</changeSet>
+
 </databaseChangeLog>
