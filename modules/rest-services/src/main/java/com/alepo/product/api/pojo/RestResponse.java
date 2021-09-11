@@ -1,0 +1,187 @@
+package com.alepo.product.api.pojo;
+
+import com.alepo.ase.util.constants.StringPoolExt;
+import com.alepo.ase.utils.StatusCodeUtil;
+import com.alepo.delegate.constants.BasicErrorCodes;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+
+import javax.ws.rs.core.Response;
+
+public class RestResponse {
+
+	/** The error code. */
+	private String errorCode;
+	/** The error message. */
+	private String errorMessage;
+	/** The key param array. */
+	private JSONArray keyParamArray;
+	/** The key param. */
+	private JSONObject keyParam;
+	/** The Constant NEWLINE_TAB. */
+	private static final Object NEWLINE_TAB = "\n\t";
+	/** The Constant KEYPARAM_EQUAL. */
+	private static final Object KEYPARAM_EQUAL = ", result[]=[";
+	/** The Constant KEYPARAMARRAY_EQUAL. */
+	private static final Object KEYPARAMARRAY_EQUAL = ", results[]=[";
+	/** The Constant ERRORCODE_EQUAL. */
+	private static final Object ERRORCODE_EQUAL = "errorCode=";
+	/** The Constant ERROR_MESSAGE_EQUAL. */
+	private static final Object ERROR_MESSAGE_EQUAL = ", errorMessage=";;
+
+	/**
+	 * Gets the key param array.
+	 * 
+	 * @return the keyParamArray
+	 */
+	public JSONArray getKeyParamArray() {
+		if (keyParamArray == null) {
+			return keyParamArray;
+		}
+		return keyParamArray;
+	}
+
+	/**
+	 * Sets the key param array.
+	 * 
+	 * @param keyParamArray the keyParamArray to set
+	 */
+	public void setKeyParamArray(JSONArray keyParamArray) {
+		if (keyParamArray != null) {
+			this.keyParamArray = keyParamArray;
+		}
+	}
+
+	/**
+	 * Gets the error code.
+	 * 
+	 * @return the errorCode
+	 */
+	public String getErrorCode() {
+		return errorCode;
+	}
+
+	/**
+	 * Sets the error code.
+	 * 
+	 * @param errorCode the errorCode to set
+	 */
+	public void setErrorCode(String errorCode) {
+		this.errorCode = errorCode;
+	}
+
+	/**
+	 * Gets the error message.
+	 * 
+	 * @return the errorMessage
+	 */
+	public String getErrorMessage() {
+		return errorMessage;
+	}
+
+	/**
+	 * Sets the error message.
+	 * 
+	 * @param errorMessage the errorMessage to set
+	 */
+	public void setErrorMessage(String errorMessage) {
+		this.errorMessage = errorMessage;
+	}
+
+	/**
+	 * Gets the key param.
+	 * 
+	 * @return the key param
+	 */
+	public JSONObject getKeyParam() {
+		if (keyParam == null) {
+			return null;
+		}
+		return keyParam;
+	}
+
+	/**
+	 * Sets the key param.
+	 * 
+	 * @param keyParams the new key param
+	 */
+	public void setKeyParam(JSONObject keyParams) {
+		if (keyParams != null) {
+			this.keyParam = keyParams;
+		}
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see java.lang.Object#toString()
+	 */
+	public String toString() {
+		StringBuilder buff = new StringBuilder(StringPoolExt.OPENING_CURLY_BRACE);
+		buff.append(ERRORCODE_EQUAL);
+		buff.append(errorCode);
+		buff.append(ERROR_MESSAGE_EQUAL);
+		buff.append(errorMessage);
+		buff.append(KEYPARAM_EQUAL);
+		buff.append(keyParam);
+		buff.append(KEYPARAMARRAY_EQUAL);
+		buff.append(keyParamArray);
+		return buff.toString();
+	}
+
+	private String toStringWithErrorCode() {
+		JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+		repObjKeyParam.put("errorCode", getErrorCode());
+		repObjKeyParam.put("errorMessage", getErrorMessage());
+		if (getKeyParam() != null && getKeyParam().length() > 0) {
+			repObjKeyParam.put("response", getKeyParam());
+		}
+		if (getKeyParamArray() != null && getKeyParamArray().length() > 0) {
+			repObjKeyParam.put("response", getKeyParamArray());
+		}
+		return repObjKeyParam.toString();
+	}
+
+	public Response createResponse(boolean withErrorCode) {
+		if (getErrorCode().equals(String
+				.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_SUCCESS)))) {
+			return httpResponse(200, withErrorCode);
+		} else if (getErrorCode().equals(String.valueOf(
+				StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_UNKNOWN_ERROR)))) {
+			return httpResponse(500, withErrorCode);
+		} else if (getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK,
+				BasicErrorCodes.KEY_USER_NOT_ALLOWED_TO_PERFORM_OPERATION)))) {
+			return httpResponseWithMessage(403);
+		} else {
+			return httpResponseWithMessage(400);
+		}
+	}
+
+	private String toStringWithoutErrorCode() {
+		String message = "";
+		if (getKeyParam() != null && getKeyParam().length() > 0) {
+			message = getKeyParam().toString();
+		}
+		if (getKeyParamArray() != null && getKeyParamArray().length() > 0) {
+			message = getKeyParamArray().toString();
+		}
+		return message;
+	}
+
+	private Response httpResponse(int statusCode, boolean withErrorCode) {
+		if (withErrorCode) {
+			return Response.status(statusCode).entity(toStringWithErrorCode()).build();
+		} else {
+			return Response.status(statusCode).entity(toStringWithoutErrorCode()).build();
+		}
+	}
+
+	private Response httpResponseWithMessage(int statusCode) {
+		JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+		repObjKeyParam.put("errorCode", getErrorCode());
+		repObjKeyParam.put("errorMessage", getErrorMessage());
+		return Response.status(statusCode).entity(repObjKeyParam.toString()).build();
+	}
+}
