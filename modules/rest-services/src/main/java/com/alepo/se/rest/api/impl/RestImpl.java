@@ -1,8 +1,8 @@
-package com.alepo.product.api.impl;
+package com.alepo.se.rest.api.impl;
 
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.api.pojo.RestResponse;
-import com.alepo.product.api.service.RestService;
+import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.rest.api.service.RestService;
+import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;

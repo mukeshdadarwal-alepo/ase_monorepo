@@ -1,7 +1,7 @@
-package com.alepo.product.api.application;
+package com.alepo.se.rest.api.application;
 
-import com.alepo.product.api.pojo.RestResponse;
-import com.alepo.product.api.service.RestService;
+import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.rest.api.service.RestService;
 
 import java.util.Arrays;
 import java.util.Collections;

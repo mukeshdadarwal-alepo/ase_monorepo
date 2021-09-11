@@ -13,9 +13,9 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-package com.alepo.product.api.service;
+package com.alepo.se.rest.api.service;
 
-import com.alepo.product.api.pojo.RestResponse;
+import com.alepo.se.rest.api.pojo.RestResponse;
 
 import javax.ws.rs.core.MultivaluedMap;
 
