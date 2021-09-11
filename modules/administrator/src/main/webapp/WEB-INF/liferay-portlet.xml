@@ -5,7 +5,7 @@
 		<portlet-name>systemconfiguration</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
-		<configuration-action-class>com.alepo.administrator.config.RBAConfigurationAction</configuration-action-class>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>systemconfiguration</css-class-wrapper>
 	</portlet>
@@ -13,7 +13,7 @@
 		<portlet-name>groupedconfiguration</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
-		<configuration-action-class>com.alepo.administrator.config.RBAConfigurationAction</configuration-action-class>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>groupedconfiguration</css-class-wrapper>
 	</portlet>

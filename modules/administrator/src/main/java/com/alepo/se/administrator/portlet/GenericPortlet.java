@@ -1,15 +1,15 @@
 
-package com.alepo.administrator.portlet;
+package com.alepo.se.administrator.portlet;
 
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.util.constants.StringPoolExt;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.list.SQLTableAjaxProcessor;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.utils.UIHelper;
+import com.alepo.se.utils.action.ActionResponseClass;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;

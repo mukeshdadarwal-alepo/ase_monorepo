@@ -1,4 +1,4 @@
-package com.alepo.administrator.config;
+package com.alepo.se.administrator.config;
 /**
  * Copyright 2000-present Liferay, Inc.
  *

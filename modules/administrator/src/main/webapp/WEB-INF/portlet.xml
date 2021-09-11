@@ -4,7 +4,7 @@
 	<portlet>
 		<portlet-name>systemconfiguration</portlet-name>
 		<display-name>System Configuration</display-name>
-		<portlet-class>com.alepo.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
@@ -43,7 +43,7 @@
 	<portlet>
 		<portlet-name>groupedconfiguration</portlet-name>
 		<display-name>Grouped Configuration</display-name>
-		<portlet-class>com.alepo.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
