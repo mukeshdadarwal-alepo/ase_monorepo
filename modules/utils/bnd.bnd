@@ -1,0 +1,8 @@
+Bundle-Name: utils
+Bundle-SymbolicName: com.alepo.ase.util
+Bundle-Version: 1.0.0
+Export-Package: com.alepo.ase.util.constants,\
+    com.alepo.ase.action,\
+    com.alepo.ase.utils,\
+    com.alepo.billing.utils
+#Import-Package: org.reflections; version="[0.9.0,1.0.0)
