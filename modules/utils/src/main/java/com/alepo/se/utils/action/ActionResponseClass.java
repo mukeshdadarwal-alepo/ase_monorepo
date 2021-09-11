@@ -1,10 +1,10 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.ase.action;
+package com.alepo.se.utils.action;
 
-import com.alepo.ase.utils.Status;
-import com.alepo.ase.utils.StatusCodeUtil;
+import com.alepo.se.utils.Status;
+import com.alepo.se.utils.StatusCodeUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 
 

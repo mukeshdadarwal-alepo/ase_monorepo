@@ -1,4 +1,4 @@
-package com.alepo.ase.utils;
+package com.alepo.se.utils;
 
 public class PipelineOperationsConstants
 {

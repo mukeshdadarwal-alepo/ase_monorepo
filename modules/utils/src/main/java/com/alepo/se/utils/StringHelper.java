@@ -1,4 +1,4 @@
-package com.alepo.ase.utils;
+package com.alepo.se.utils;
 
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;

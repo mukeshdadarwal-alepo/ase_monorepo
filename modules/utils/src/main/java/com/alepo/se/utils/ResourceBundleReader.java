@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.ase.utils;
+package com.alepo.se.utils;
 
 import java.util.HashMap;
 import java.util.Locale;

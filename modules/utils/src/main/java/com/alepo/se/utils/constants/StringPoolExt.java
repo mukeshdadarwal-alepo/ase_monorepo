@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.ase.util.constants;
+package com.alepo.se.utils.constants;
 
 // TODO: Auto-generated Javadoc
 /**

@@ -1,7 +1,6 @@
-package com.alepo.ase.util.portlet;
+package com.alepo.se.utils.portlet;
 
-import com.alepo.ase.util.constants.UtilsPortletKeys;
-
+import com.alepo.se.utils.constants.UtilsPortletKeys;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 
 import javax.portlet.Portlet;

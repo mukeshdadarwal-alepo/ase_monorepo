@@ -1,4 +1,4 @@
-package com.alepo.ase.util.constants;
+package com.alepo.se.utils.constants;
 
 /**
  * @author jitendra.jaware
