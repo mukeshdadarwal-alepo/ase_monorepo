@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="category.core">
+		<portlet id="systemconfiguration" />
+		<portlet id="groupedconfiguration" />
+	</category>
+</display>
