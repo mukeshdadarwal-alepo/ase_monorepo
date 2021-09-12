@@ -1,8 +1,8 @@
 package com.alepo.se.rest.api.pojo;
 
 import com.alepo.se.utils.StatusCodeUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.constants.BasicErrorCodes;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
