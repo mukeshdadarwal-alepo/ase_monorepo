@@ -3,12 +3,8 @@ package com.alepo.se.rest.api.application;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.Map;
-import java.util.Map.Entry;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import javax.ws.rs.Consumes;
 import javax.ws.rs.GET;

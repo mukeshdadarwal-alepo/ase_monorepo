@@ -3,11 +3,11 @@ package com.alepo.se.rest.api.impl;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.hooks.PipelineWorkflowImportHook;
-import com.alepo.se.workflow.service.PipelineWorkflowProcessService;
-import com.liferay.portal.kernel.events.ActionException;
+import com.alepo.se.workflow.pojo.KeyParam;
+import com.alepo.se.workflow.pojo.KeyParamArray;
+import com.alepo.se.workflow.pojo.Response;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 @Component(service = RestService.class)
 public class RestImpl implements RestService {
@@ -30,24 +31,39 @@ public class RestImpl implements RestService {
 		context.setOperationCode(operation);
 		context.getKeyparamMap().putAll(queryParams);
 
-		DelegateHandler.createNewInstance();
-		DelegateResponse response = DelegateHandler.getInstance().process(context);
-		_logger.info("response.getStatusCode:" + response.getStatusCode());
-
+		DelegateResponse delegateResponse = _delegateHandlerService.process(context);
+		Response responseObject = WSConverter.createResponseObject(delegateResponse);
 		//
 		RestResponse restResponse = new RestResponse();
-		JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
-		JSONArray keyParamArray = JSONFactoryUtil.createJSONArray();
+		restResponse.setErrorCode(responseObject.getErrorCode());
+		restResponse.setErrorMessage(responseObject.getErrorMessage());
 
+		KeyParam[] responseKeyParam = responseObject.getKeyParam();
 		// Set RestResponse Object values
-		if (repObjKeyParam != null) {
+		if (responseKeyParam != null) {
+			JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+			for (KeyParam param : responseKeyParam) {
+				repObjKeyParam.put(param.getKey(), param.getValue());
+			}
 			restResponse.setKeyParam(repObjKeyParam);
 		}
-		if (keyParamArray != null) {
+		//
+		KeyParamArray[] responseKeyParamArray = responseObject.getKeyParamArray();
+
+		if (responseKeyParamArray != null) {
+			JSONArray keyParamArray = JSONFactoryUtil.createJSONArray();
+
+			for (KeyParamArray paramArray : responseKeyParamArray) {
+				KeyParam[] responseKeyParam1 = paramArray.getKeyParam();
+				JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+				for (KeyParam param : responseKeyParam1) {
+					repObjKeyParam.put(param.getKey(), param.getValue());
+				}
+				keyParamArray.put(repObjKeyParam);
+			}
 			restResponse.setKeyParamArray(keyParamArray);
 		}
-		restResponse.setErrorCode("0");
-		restResponse.setErrorMessage("Success");
+
 		return restResponse;
 	}
 
@@ -69,4 +85,10 @@ public class RestImpl implements RestService {
 		return null;
 	}
 
+	@Reference
+	public void setDelegateHandlerService(DelegateHandlerService delegateHandlerService) {
+		this._delegateHandlerService = delegateHandlerService;
+	}
+
+	private DelegateHandlerService _delegateHandlerService;
 }
