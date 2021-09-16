@@ -2,10 +2,16 @@ package com.alepo.se.rest.api.application;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.Collections;
 import java.util.Set;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.GET;
 import javax.ws.rs.HeaderParam;
@@ -21,6 +27,7 @@ import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
 
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
@@ -33,6 +40,13 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 		JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, "
 				+ "application/x-www-form-urlencoded" }, service = Application.class)
 public class SubscriberApplication extends Application {
+
+	@Activate
+	public void activate() {
+		if (_log.isInfoEnabled()) {
+			_log.info("SubscriberApplication Rest service activated");
+		}
+	}
 
 	public Set<Object> getSingletons() {
 		return Collections.<Object>singleton(this);
@@ -91,11 +105,12 @@ public class SubscriberApplication extends Application {
 	@Consumes({ "application/xml", "application/json", "application/x-www-form-urlencoded" })
 	public Response querySubscriberInfo(@HeaderParam("Authorization") String authHeader,
 			@PathParam("subscriberId") String subscriberId, @PathParam("operationName") String operationName,
-			@Context UriInfo ui) {
+			@Context UriInfo ui, @Context HttpServletRequest httpServletRequest) {
+
 		MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
 		queryParams.add("operation", operationName);
 		queryParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(operationName, queryParams);
+		RestResponse restResponse = this._restLocalService.get(operationName, queryParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -124,4 +139,6 @@ public class SubscriberApplication extends Application {
 	}
 
 	private RestService _restLocalService;
+
+	private static final Log _log = LogFactoryUtil.getLog(SubscriberApplication.class);
 }

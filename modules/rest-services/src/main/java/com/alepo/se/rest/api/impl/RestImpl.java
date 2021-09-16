@@ -8,12 +8,18 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.KeyParam;
 import com.alepo.se.workflow.pojo.KeyParamArray;
 import com.alepo.se.workflow.pojo.Response;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
 import org.osgi.service.component.annotations.Component;
@@ -26,11 +32,12 @@ public class RestImpl implements RestService {
 	private static final Log _logger = LogFactoryUtil.getLog(RestImpl.class);
 
 	@Override
-	public RestResponse get(String operation, MultivaluedMap<String, String> queryParams) {
+	public RestResponse get(String operation, MultivaluedMap<String, String> queryParams,
+			HttpServletRequest httpServletRequest) {
 		DelegateContext context = new DelegateContext();
 		context.setOperationCode(operation);
 		context.getKeyparamMap().putAll(queryParams);
-
+		context.setUser(getUser(httpServletRequest));
 		DelegateResponse delegateResponse = _delegateHandlerService.process(context);
 		Response responseObject = WSConverter.createResponseObject(delegateResponse);
 		//
@@ -68,21 +75,33 @@ public class RestImpl implements RestService {
 	}
 
 	@Override
-	public RestResponse post(String operation, MultivaluedMap<String, String> queryParams) {
+	public RestResponse post(String operation, MultivaluedMap<String, String> queryParams,
+			HttpServletRequest httpServletRequest) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public RestResponse put(String operation, MultivaluedMap<String, String> queryParams) {
+	public RestResponse put(String operation, MultivaluedMap<String, String> queryParams,
+			HttpServletRequest httpServletRequest) {
 		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
-	public RestResponse delete(String operation, MultivaluedMap<String, String> queryParams) {
+	public RestResponse delete(String operation, MultivaluedMap<String, String> queryParams,
+			HttpServletRequest httpServletRequest) {
 		// TODO Auto-generated method stub
 		return null;
+	}
+
+	private User getUser(HttpServletRequest httpServletRequest) {
+		try {
+			return PortalUtil.getUser(httpServletRequest);
+		} catch (PortalException e) {
+			return null;
+		}
+
 	}
 
 	@Reference
