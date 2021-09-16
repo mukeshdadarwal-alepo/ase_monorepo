@@ -107,7 +107,7 @@ public final class StatusCodeUtil {
 	 * @return the status code
 	 */
 	public Long getStatusCode(String operation, String statusKey) {
-		Long statusCode = null;
+		Long statusCode = 0L;
 		try {
 			// HierarchicalINIConfiguration config = getInstance().getConfig();
 			String errorKey = getOperationStatusKey(operation, statusKey);

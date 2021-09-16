@@ -3,6 +3,7 @@ dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	//TODO:move to bnd
 	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
 	// https://mvnrepository.com/artifact/commons-configuration/commons-configuration
 	//compileOnly group: 'commons-configuration', name: 'commons-configuration', version: '1.10'
 	
