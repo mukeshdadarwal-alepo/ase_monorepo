@@ -5,7 +5,7 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.action.ActionResponseClass;
 import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.exception.AlepoCustomException;
+import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.list.SQLTableAjaxProcessor;
@@ -61,12 +61,10 @@ public class GenericPortlet extends MVCPortlet {
 		parameterMap.putAll(actionRequest.getParameterMap());
 		PortalUtil.getHttpServletResponse(actionResponse).setContentType("application/json");
 		PortalUtil.getHttpServletResponse(actionResponse).setHeader("Cache-Control", "no-store");
-		// PrintWriter pw =
-		// PortalUtil.getHttpServletResponse(actionResponse).getWriter();
+		PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
 		JSONObject obj = JSONFactoryUtil.createJSONObject();
 		PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
 		String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
-		// String forward = ParamUtil.getString(actionRequest, StringPoolExt.FORWARD);
 		logger.info("Initializing request processing for command : " + cmd);
 		try {
 			Class<?> entityClass = getEntityClass(actionRequest);
@@ -78,8 +76,8 @@ public class GenericPortlet extends MVCPortlet {
 			setJsonResponseAdditionalAttributes(actionResponseClass, obj);
 
 			SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
-			actionResponse.setRenderParameter("guestbookId", "0");
-			actionResponse.setRenderParameter("mvcPath", actionRequest.getParameter("redirect"));
+			//actionResponse.setRenderParameter("guestbookId", "0");
+			//actionResponse.setRenderParameter("mvcPath", actionRequest.getParameter("redirect"));
 			logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
 			actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
 
@@ -96,6 +94,8 @@ public class GenericPortlet extends MVCPortlet {
 		} catch (Exception ex) {
 			setErrorMessageToResponse(obj, ex);
 		}
+		pw.write(obj.toString());
+		pw.close();
 
 	}
 

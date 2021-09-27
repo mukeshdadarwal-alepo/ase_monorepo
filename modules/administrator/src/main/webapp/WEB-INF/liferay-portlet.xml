@@ -17,6 +17,13 @@
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>groupedconfiguration</css-class-wrapper>
 	</portlet>
+	<portlet>
+		<portlet-name>pipelineportlet</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>pipelineportlet</css-class-wrapper>
+	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>
 		<role-link>Administrator</role-link>

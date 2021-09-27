@@ -28,6 +28,7 @@ dependencies {
 	// https://mvnrepository.com/artifact/uk.com.robust-it/cloning
 	implementation group: 'uk.com.robust-it', name: 'cloning', version: '1.9.12'
     implementation group: 'org.json', name: 'json', version: '20210307'
+    compileOnly group: 'org.springframework', name: 'spring-context', version: '5.2.10.RELEASE'
 	
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
