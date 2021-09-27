@@ -111,7 +111,6 @@ public final class StatusCodeUtil {
 		try {
 			value = Long.valueOf(this.getResourceBundle().getString(errorKey));
 		} catch (MissingResourceException e) {
-			logger.warn("Failed to get error key" + e.getMessage());
 			throw new NoSuchElementException("Failed to get error key" + e.getMessage());
 		}
 		return value;
