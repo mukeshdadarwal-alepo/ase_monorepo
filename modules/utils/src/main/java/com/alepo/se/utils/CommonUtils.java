@@ -4,8 +4,12 @@
 package com.alepo.se.utils;
 
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -275,8 +279,14 @@ public final class CommonUtils {
 	 * @return the user locale
 	 */
 	public static Locale getUserLocale() {
-
-		//TODO:
+		long userId = ServiceContextThreadLocal.getServiceContext().getUserId();
+		try {
+			//TODO : Handle default user
+			User user = UserLocalServiceUtil.getUser(userId);
+			return user.getLocale();
+		} catch (PortalException e) {
+			//e.printStackTrace();
+		}
 		return Locale.getDefault();
 	}
 

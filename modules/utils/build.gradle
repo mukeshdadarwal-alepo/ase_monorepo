@@ -4,9 +4,6 @@ dependencies {
 	//TODO:move to bnd
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
-	// https://mvnrepository.com/artifact/commons-configuration/commons-configuration
-	//compileOnly group: 'commons-configuration', name: 'commons-configuration', version: '1.10'
 	
-	//implementation "org.reflections:reflections:0.9.11"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 }

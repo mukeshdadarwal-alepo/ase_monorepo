@@ -48,19 +48,14 @@ public final class FileUtils {
 	 */
 	public static List<String> readContents(File file) throws IOException {
 		List<String> returnList = new ArrayList<String>();
-		try {
-			if (file.exists()) {
-				FileInputStream fileInputStream = new FileInputStream(file);
-				DataInputStream dataInputStream = new DataInputStream(fileInputStream);
-				returnList = FileImpl.getInstance()
-						.toList(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
-				logger.warn("File successfully read!!!");
-			}
-		} catch (Exception e) {
-			logger.debug(e);
-			logger.error(e);
-			logger.warn(e.getMessage());
+		if (file.exists()) {
+			FileInputStream fileInputStream = new FileInputStream(file);
+			DataInputStream dataInputStream = new DataInputStream(fileInputStream);
+			returnList = FileImpl.getInstance()
+					.toList(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
+			logger.warn("File successfully read!!!");
 		}
+
 		return returnList;
 	}
 
@@ -185,7 +180,7 @@ public final class FileUtils {
 	 * @param document the document
 	 * @param newPage  the new page
 	 */
-	//TODO: resolve compilation error
+	// TODO: resolve compilation error
 	/*
 	 * public static void writeDataIntoPDFFile(String dataRow, Document document,
 	 * boolean newPage) { try { document.open(); document.add(new

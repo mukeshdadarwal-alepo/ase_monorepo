@@ -7,4 +7,3 @@ Export-Package: com.alepo.se.utils,\
     com.alepo.se.utils.constants,\
     com.alepo.se.utils.io,\
     com.alepo.se.utils.exception
-#Import-Package: org.reflections; version="[0.9.0,1.0.0)

@@ -4,15 +4,15 @@
 package com.alepo.se.utils;
 
 import com.liferay.portal.kernel.language.LanguageUtil;
+import com.liferay.portal.kernel.language.UTF8Control;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
-import java.io.File;
 import java.util.Locale;
 import java.util.NoSuchElementException;
-//TODO:
-//import org.apache.commons.configuration.HierarchicalINIConfiguration;
-//import org.apache.commons.configuration.reloading.FileChangedReloadingStrategy;
+import java.util.ResourceBundle;
+
 import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
@@ -25,22 +25,13 @@ public final class StatusCodeUtil {
 	private static final String SEPARATOR = "\n--------------------------------------------------------------------------";
 	/** The logger. */
 	private static Log logger = LogFactoryUtil.getLog(StatusCodeUtil.class);
-	/** The config. */
-	// private HierarchicalINIConfiguration config;
+	private ResourceBundle resourceBundle;
 
 	/**
 	 * Instantiates a new status code util.
 	 */
 	private StatusCodeUtil() {
-		try {
-			String fileName = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
-					+ File.separator + "WEB-INF" + File.separator + "classes" + File.separator + "resources"
-					+ File.separator + "Error_Messages.properties";
-			// setConfig(new HierarchicalINIConfiguration(fileName));
-			// getConfig().setReloadingStrategy(new FileChangedReloadingStrategy());
-		} catch (Exception ex) {
-			logger.error("Error occurred while loading status message" + ex);
-		}
+		setResourceBundle(ResourceBundle.getBundle("content.Error_Messages", UTF8Control.INSTANCE));
 	}
 
 	/**
@@ -60,24 +51,6 @@ public final class StatusCodeUtil {
 	public static StatusCodeUtil getInstance() {
 		return StatusCodeUtilSingletonHelper.INSTANCE;
 	}
-
-	/**
-	 * Gets the configuration.
-	 * 
-	 * @return the config
-	 */
-	/*
-	 * public HierarchicalINIConfiguration getConfig() { return config; }
-	 * 
-	 * 
-	 *//**
-		 * Sets the configuration.
-		 * 
-		 * @param config the new config
-		 *//*
-			 * public void setConfig(HierarchicalINIConfiguration config) { this.config =
-			 * config; }
-			 */
 
 	/**
 	 * Returns the status code and message.
@@ -109,9 +82,9 @@ public final class StatusCodeUtil {
 	public Long getStatusCode(String operation, String statusKey) {
 		Long statusCode = 0L;
 		try {
-			// HierarchicalINIConfiguration config = getInstance().getConfig();
+
 			String errorKey = getOperationStatusKey(operation, statusKey);
-			// statusCode = config.getLong(errorKey);
+			statusCode = this.getValue(errorKey);
 		} catch (NoSuchElementException e) {
 			try {
 				StringBuilder buffer = new StringBuilder(200);
@@ -119,7 +92,7 @@ public final class StatusCodeUtil {
 				buffer.append("\n Error code is missing for key :" + operation + "_" + statusKey);
 				buffer.append(SEPARATOR);
 				logger.warn(buffer.toString());
-				statusCode = 0L;// config.getLong(statusKey);
+				statusCode = this.getValue(statusKey);
 			} catch (NoSuchElementException ex) {
 				StringBuffer buffer = new StringBuffer(200);
 				buffer.append(SEPARATOR);
@@ -133,6 +106,16 @@ public final class StatusCodeUtil {
 		return statusCode;
 	}
 
+	private Long getValue(String errorKey) {
+		Long value = 0L;
+		try {
+			value = Long.valueOf(this.getResourceBundle().getString(errorKey));
+		} catch (RuntimeException e) {
+			logger.warn("Failed to get error key" + e.getMessage());
+		}
+		return value;
+	}
+
 	/**
 	 * Creates the status message.
 	 *
@@ -143,7 +126,7 @@ public final class StatusCodeUtil {
 	 */
 	private String createStatusMessage(String operation, String statusKey, String... args) {
 		String statusMessage = "";
-		Locale locale = CommonUtils.getUserLocale();
+		Locale locale = ServiceContextThreadLocal.getServiceContext().getLocale();
 		String operationStatusKey = getOperationStatusKey(operation, statusKey);
 		String languageKey = getOperationLanguageKey(operation, statusKey, operationStatusKey);
 		statusMessage = getOperationMessage(locale, languageKey, statusKey, operationStatusKey);
@@ -163,9 +146,9 @@ public final class StatusCodeUtil {
 	 * @return the operation message
 	 */
 	private String getOperationMessage(Locale locale, String languageKey, String statusKey, String operationStatusKey) {
-		String statusMessage = LanguageUtil.get(locale, languageKey);
+		String statusMessage = getTranslation(locale, languageKey);
 		if (statusMessage.equalsIgnoreCase(operationStatusKey)) {
-			statusMessage = LanguageUtil.get(locale, statusKey);
+			statusMessage = getTranslation(locale, languageKey);
 		}
 		if (statusMessage.equalsIgnoreCase(statusKey)) {
 			StringBuilder buffer = new StringBuilder(200);
@@ -176,6 +159,10 @@ public final class StatusCodeUtil {
 			logger.warn(buffer.toString());
 		}
 		return statusMessage;
+	}
+
+	private String getTranslation(Locale locale, String languageKey) {
+		return LanguageUtil.get(ResourceBundle.getBundle("content/Language", locale), languageKey);
 	}
 
 	/**
@@ -241,4 +228,13 @@ public final class StatusCodeUtil {
 			return messageToReplace.replaceAll("\\{[\\s]*" + argIndex + "[\\s]*\\}", arg);
 		}
 	}
+
+	public ResourceBundle getResourceBundle() {
+		return resourceBundle;
+	}
+
+	public void setResourceBundle(ResourceBundle resourceBundle) {
+		this.resourceBundle = resourceBundle;
+	}
+
 }
