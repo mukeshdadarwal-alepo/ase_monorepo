@@ -1,14 +1,30 @@
 package com.alepo.se.rest.api.impl;
 
+import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.utils.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.KeyParam;
 import com.alepo.se.workflow.pojo.KeyParamArray;
 import com.alepo.se.workflow.pojo.Response;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.stream.Collectors;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.ws.rs.core.MultivaluedMap;
 
 public class WSConverter {
 
@@ -103,5 +119,72 @@ public class WSConverter {
 			keyParamArrays[count++].setKeyParam(keyParams);
 		}
 		return keyParamArrays;
+	}
+
+	public static RestResponse createRestResponse(DelegateResponse delegateResponse) {
+		Response responseObject = WSConverter.createResponseObject(delegateResponse);
+		//
+		RestResponse restResponse = new RestResponse();
+		restResponse.setErrorCode(responseObject.getErrorCode());
+		restResponse.setErrorMessage(responseObject.getErrorMessage());
+
+		KeyParam[] responseKeyParam = responseObject.getKeyParam();
+		// Set RestResponse Object values
+		if (responseKeyParam != null) {
+			JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+			for (KeyParam param : responseKeyParam) {
+				repObjKeyParam.put(param.getKey(), param.getValue());
+			}
+			restResponse.setKeyParam(repObjKeyParam);
+		}
+		//
+		KeyParamArray[] responseKeyParamArray = responseObject.getKeyParamArray();
+
+		if (responseKeyParamArray != null) {
+			JSONArray keyParamArray = JSONFactoryUtil.createJSONArray();
+
+			for (KeyParamArray paramArray : responseKeyParamArray) {
+				KeyParam[] responseKeyParam1 = paramArray.getKeyParam();
+				JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+				for (KeyParam param : responseKeyParam1) {
+					repObjKeyParam.put(param.getKey(), param.getValue());
+				}
+				keyParamArray.put(repObjKeyParam);
+			}
+			restResponse.setKeyParamArray(keyParamArray);
+		}
+		return restResponse;
+	}
+
+	public static DelegateContext convertRequestToDelegateContext(MultivaluedMap<String, String> formParams,
+			HttpServletRequest httpServletRequest) throws AlepoCustomException {
+
+		Map<String, Object> keyparamMap = formParams.entrySet().stream()
+				.collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+		String operation = getOperationNameOrThrowError(keyparamMap);
+		User user = getUser(httpServletRequest);
+		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+		serviceContext.setUserId(user.getUserId());
+		DelegateContext context = new DelegateContext();
+		context.setOperationCode(operation);
+		context.getKeyparamMap().putAll(keyparamMap);
+		context.setUser(user);
+		return context;
+	}
+
+	private static String getOperationNameOrThrowError(Map<String, Object> keyparamMap) throws AlepoCustomException {
+		if (keyparamMap.containsKey("operation")) {
+			return GetterUtil.getString(keyparamMap.get("operation"));
+		}
+		throw new AlepoCustomException("OPERATION_NOT_SUPPORTED");
+	}
+
+	private static User getUser(HttpServletRequest httpServletRequest) {
+		try {
+			return PortalUtil.getUser(httpServletRequest);
+		} catch (PortalException e) {
+			return null;
+		}
+
 	}
 }

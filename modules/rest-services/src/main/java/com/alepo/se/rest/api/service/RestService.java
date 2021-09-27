@@ -16,7 +16,7 @@
 package com.alepo.se.rest.api.service;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
-import com.liferay.portal.kernel.model.User;
+import com.alepo.se.utils.exception.AlepoCustomException;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
@@ -26,15 +26,11 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface RestService {
 
-	public RestResponse get(String operation, MultivaluedMap<String, String> queryParams,
-			HttpServletRequest httpServletRequest);
+	public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 
-	public RestResponse post(String operation, MultivaluedMap<String, String> queryParams,
-			HttpServletRequest httpServletRequest);
+	public RestResponse post(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 
-	public RestResponse put(String operation, MultivaluedMap<String, String> queryParams,
-			HttpServletRequest httpServletRequest);
+	public RestResponse put(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 
-	public RestResponse delete(String operation, MultivaluedMap<String, String> queryParams,
-			HttpServletRequest httpServletRequest);
+	public RestResponse delete(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 }
