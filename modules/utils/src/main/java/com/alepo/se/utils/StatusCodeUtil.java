@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 
 import java.util.Locale;
+import java.util.MissingResourceException;
 import java.util.NoSuchElementException;
 import java.util.ResourceBundle;
 
@@ -82,7 +83,6 @@ public final class StatusCodeUtil {
 	public Long getStatusCode(String operation, String statusKey) {
 		Long statusCode = 0L;
 		try {
-
 			String errorKey = getOperationStatusKey(operation, statusKey);
 			statusCode = this.getValue(errorKey);
 		} catch (NoSuchElementException e) {
@@ -110,8 +110,9 @@ public final class StatusCodeUtil {
 		Long value = 0L;
 		try {
 			value = Long.valueOf(this.getResourceBundle().getString(errorKey));
-		} catch (RuntimeException e) {
+		} catch (MissingResourceException e) {
 			logger.warn("Failed to get error key" + e.getMessage());
+			throw new NoSuchElementException("Failed to get error key" + e.getMessage());
 		}
 		return value;
 	}
@@ -149,6 +150,9 @@ public final class StatusCodeUtil {
 		String statusMessage = getTranslation(locale, languageKey);
 		if (statusMessage.equalsIgnoreCase(operationStatusKey)) {
 			statusMessage = getTranslation(locale, languageKey);
+		}
+		if (statusMessage.equalsIgnoreCase(operationStatusKey)) {
+			statusMessage = getTranslation(locale, statusKey);
 		}
 		if (statusMessage.equalsIgnoreCase(statusKey)) {
 			StringBuilder buffer = new StringBuilder(200);
