@@ -10,6 +10,21 @@
 <%@ taglib uri="http://www.alepo.com/tld/core" prefix="alepo-core"%>
 <liferay-theme:defineObjects />
 <portlet:defineObjects />
+<!-- Liferay Dependancies -->
+<%@page import="com.liferay.portal.kernel.log.*"%>
+<%@page import="com.liferay.portal.kernel.util.*"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.*"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<!-- Java Dependancies -->
+<%@page import="java.util.*"%>
+<!-- 3rd Party Dependancies -->
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<!-- Applicatin Dependancies -->
+<%@page import="com.alepo.se.administrator.model.*"%>
+<%@page import="com.alepo.se.administrator.service.persistence.*"%>
+<%@page import="com.alepo.se.administrator.service.*"%>
+<%@page import="com.alepo.se.workflow.conf.*"%>
+<%@page import="com.alepo.se.workflow.utils.*"%>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
@@ -33,7 +48,8 @@
 <script>
 	var loadListInLast;
 </script>
-<script type="text/javascript" src="https://code.jquery.com/jquery-3.6.0.min.js"/>
+<script type="text/javascript" src="/o/administrator/js/jquery/jquery-3.6.0.js"/>
+<script type="text/javascript" src="/o/administrator/js/jquery/jquery.form.js"/>
 <script type="text/javascript" src="//cdn.datatables.net/1.7.5/js/jquery.dataTables.min.js"/>
 <script type="text/javascript" src="/o/administrator/js/datatable/jquery.datatable.grouping.js"/>
 <script type="text/javascript" src="/o/administrator/js/datatable/advanced_search.js"/>

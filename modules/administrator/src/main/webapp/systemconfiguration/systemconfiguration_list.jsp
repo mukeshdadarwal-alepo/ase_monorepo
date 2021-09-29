@@ -1,7 +1,8 @@
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayPortletURL"%>
+<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 
@@ -11,6 +12,26 @@
 	addURL.setParameter("CMD", "form");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 	//
+	PortletURL popupListURL = renderResponse.createRenderURL();
+	popupListURL.setParameter("mvcPath", "/systemconfiguration/popup_systemconfiguration_list.jsp");
+	popupListURL.setParameter("CMD", "form");
+	popupListURL.setWindowState(LiferayWindowState.POP_UP);
+	//
+	
+	PortletURL auiPopupListURL = renderResponse.createRenderURL();
+	auiPopupListURL.setParameter("mvcPath", "/systemconfiguration/aui_systemconfiguration_list.jsp");
+	auiPopupListURL.setParameter("CMD", "form");
+	auiPopupListURL.setWindowState(LiferayWindowState.POP_UP);
+	//
+	long plidGuest = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true,
+				"guestbook_web_GuestbookWebPortlet");
+	LiferayPortletURL renderOtherModulePortletURL =
+		PortletURLFactoryUtil.create(request, "guestbook_web_GuestbookWebPortlet", plidGuest, PortletRequest.RENDER_PHASE);
+	renderOtherModulePortletURL.setParameter("mvcPath", "/guestbookwebportlet/view.jsp");
+	renderOtherModulePortletURL.setParameter("CMD", "form");
+	renderOtherModulePortletURL.setWindowState(LiferayWindowState.POP_UP);
+	//
+	
 	PortletURL editURL = renderResponse.createRenderURL();
 	editURL.setParameter("struts_action", strutsPath);
 	editURL.setParameter("CMD", "edit");
@@ -34,9 +55,6 @@
 	resourceURL.setParameter("queryId", "systemConguration.list");
 %>
 <script type="text/javascript">
-
-
-
 function fnFormatSystemConfigurationDetails(aData )
 {
 	var sOut = '';
@@ -86,15 +104,11 @@ else
 }
 }
 
-
-
-
-
-
 	var searchColumns='';
 	var searchValues='';
 	var searchConditions='';
 	jQuery(document).ready(function() {
+		console.log(' list form In console log of the alepo-systemconfiguration-list');
 		//TableToolsInit.sSwfPath = swfPath;
 		//TableToolsInit.oFeatures.bPrint = false;
 		//TableToolsInit.oFeatures.bCopy = false;
@@ -202,15 +216,11 @@ function modalPopup(title, url) {
 	
 	Liferay.Util.openWindow(
 			{
-				dialog: {
-					//cssClass: 'aui-popup-example',
-					destroyOnHide: true,
-					height: 500,
-					width: 500
-				},
-				dialogIframe: {
-					//bodyCssClass: 'custom-css-class'
-				},
+				cssClass: 'aoc-pub-lightbox',
+	          	align: Liferay.Util.Window.ALIGN_CENTER,
+	          	toolbars: false,
+	          	resizable: true,
+	          	modal: true,
 				title: title,
 				uri: url
 			}
@@ -218,25 +228,55 @@ function modalPopup(title, url) {
 
 }
 </script>
-
+<aui:script use="aui-modal,aui-overlay-manager">
+A.one("#<portlet:namespace />openDiv").on('click',function(event){
+	var dialog = new A.Modal({
+		title: "AUI Modal Popup Title",
+		bodyContent: A.one("#my-content-div").html(),
+		headerContent: 'AUI Modal Heading',
+		centered: true,
+		modal: true,
+		height: 200,
+		width:300,
+		render: '#my-content-div',
+		close: true
+	});
+	dialog.render();
+});
+</aui:script>
 <form id="alepo-systemconfiguration-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
 <fieldset>
 	<legend>
 			<liferay-ui:message key="SYSTEM_CONFIGURATION" />
 		</legend>
 		<div class="actions">
-			<input id="add-button" TYPE="button"
-				value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>"
+			<input id="add-button" TYPE="button" value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>"
 				onClick="modalPopup('<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>','<%=addURL%>');" />
-			<input class="search-button" type="button"
-				value="<liferay-ui:message key="SHOW_FILTERS"/>"
+			<input class="search-button" type="button"	value="<liferay-ui:message key="SHOW_FILTERS"/>"
 				onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
+			
+			<input id="popup-list-button" TYPE="button" value="<liferay-ui:message key="POPUP_LIST"/>"
+				onClick="modalPopup('<liferay-ui:message key="POPUP_LIST"/>','<%=popupListURL%>');" />
+				
+			<input id="aui-popup-list-button" TYPE="button" value="<liferay-ui:message key="AUI_POPUP_LIST"/>"
+				onClick="modalPopup('<liferay-ui:message key="AUI_POPUP_LIST"/>','<%=auiPopupListURL%>');" />		
+				
+			<input id="other-portlet-portlet-button" TYPE="button" value="<liferay-ui:message key="OTHER_MODULE_PORTLET"/>"
+				onClick="modalPopup('<liferay-ui:message key="OTHER_MODULE_PORTLET"/>','<%=renderOtherModulePortletURL%>');" />	
+			<br>	
+			<aui:button id="openDiv" value="Open Popup Using Modal Dialog" />
+			<br>
+			<div id="my-content-div">
+				<div>
+					DIVContent Is Rendered In The AUI Modal Popup.
+				</div>
+			</div>	
 		</div>
-		<alepo-core:input  name='pointer'/>
+		<%-- <alepo-core:input  name='pointer'/>
 		<select name="demo">
 			<option value=""> Select </option>
 		</select>
-		<textarea name="description"> </textarea>
+		<textarea name="description"> </textarea> --%>
 		<table id="alepo-systemconfiguration-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">

@@ -3,10 +3,12 @@ package com.alepo.se.administrator.portlet;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.action.ActionResponseClass;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.list.SQLTableAjaxProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -15,12 +17,14 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Layout;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 import com.liferay.portal.kernel.servlet.SessionMessages;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.UnicodeProperties;
 import com.liferay.portal.kernel.util.WebKeys;
 
 import java.io.IOException;
@@ -76,8 +80,9 @@ public class GenericPortlet extends MVCPortlet {
 			setJsonResponseAdditionalAttributes(actionResponseClass, obj);
 
 			SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
-			//actionResponse.setRenderParameter("guestbookId", "0");
-			//actionResponse.setRenderParameter("mvcPath", actionRequest.getParameter("redirect"));
+			// actionResponse.setRenderParameter("guestbookId", "0");
+			// actionResponse.setRenderParameter("mvcPath",
+			// actionRequest.getParameter("redirect"));
 			logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
 			actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
 
@@ -118,14 +123,10 @@ public class GenericPortlet extends MVCPortlet {
 	 * @return the action response class
 	 */
 	public ActionResponseClass processOperation(DelegateContext ctx) {
-		// TODO: Jitendra
-		// DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-		DelegateResponse response = DelegateResponse.createResponse();
+		DelegateResponse response = DelegateHandler.getInstance().process(ctx);
 		ActionResponseClass actionResponseClass = new ActionResponseClass();
-		actionResponseClass.setStatusCode(0);
-		actionResponseClass.setStatusText("SUCCESS");
-		int systemConfigurationsesCount = SystemConfigurationsLocalServiceUtil.getSystemConfigurationsesCount();
-		logger.info("systemConfigurationsesCount : " + systemConfigurationsesCount);
+		actionResponseClass.setStatusCode(response.getStatusCode());
+		actionResponseClass.setStatusText(response.getStatusMessage());
 
 		if (!response.getKeyparamMap().isEmpty()) {
 			try {
@@ -145,6 +146,10 @@ public class GenericPortlet extends MVCPortlet {
 	public void render(RenderRequest request, RenderResponse response) throws IOException, PortletException {
 
 		ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
+		themeDisplay.setIncludePortletCssJs(true);
+		//
+		//Layout layout = ((Layout) request.getAttribute(WebKeys.LAYOUT));
+		//
 		long plid = themeDisplay.getPlid();
 		String portletId = themeDisplay.getPortletDisplay().getId();
 		String portletName = themeDisplay.getPortletDisplay().getPortletName();
@@ -153,14 +158,14 @@ public class GenericPortlet extends MVCPortlet {
 		_log.info("portletName :" + portletName);
 		_log.info(" portletInstanceId :" + portletInstanceId);
 		// set service bean
-		request.setAttribute("fooLocalService", "fooLocalService");
+		// request.setAttribute("fooLocalService", "fooLocalService");
 		String portletContextName = request.getPortletContext().getPortletContextName();
 		String portletResource = ParamUtil.getString(request, "portletResource");
-		_log.info("SystemConfigurationPortlet render" + plid + " portletResource. :" + portletResource
-				+ " portletContextName :" + portletContextName);
+		_log.info("GenericPortlet render" + plid + " portletResource. :" + portletResource + " portletContextName :"
+				+ portletContextName);
 
 		if (_log.isInfoEnabled()) {
-			_log.info("SystemConfigurationPortlet render" + plid);
+			_log.info("GenericPortlet render" + plid);
 		}
 
 		super.render(request, response);
@@ -250,7 +255,7 @@ public class GenericPortlet extends MVCPortlet {
 	public DelegateContext createContext(ActionRequest actionRequest) {
 		DelegateContext ctx = new DelegateContext();
 		String commandName = actionRequest.getParameter("CMD");
-		// ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(actionRequest.getParameterMap()));
+		ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(actionRequest.getParameterMap()));
 		ctx.setOperationCode(commandName);
 		return ctx;
 	}

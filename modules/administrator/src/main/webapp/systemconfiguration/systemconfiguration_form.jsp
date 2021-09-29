@@ -1,119 +1,243 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@ include file="../init.jsp"%>
-<script>
-	console.log('In form ....1');
+<liferay-ui:success key="ADDED_SUCCESSFULLY"
+	message="ADDED_SUCCESSFULLY" />
+<%
+	Log logger = LogFactoryUtil.getLog(SystemConfigurations.class);
+	SystemConfigurations systemConfigurations = null;
+	String struts_path = "/ase/systemconfiguration_action";
+	actionURL.setParameter("struts_action", struts_path);
+	String mode = request.getParameter("CMD") == null ? "form" : request.getParameter("CMD");
+	logger.info("mode==========" + mode);
+	logger.info("request parameter : " + request.getParameterMap());
+	long subSystemIndex = 0;
+	String configGroup = "";
+	String configKey = "";
+	String configValue = "";
+	String valueType = "";
+	String listValue = "";
+	String description = "";
+	String readonly = "";
+	boolean disabled = false;
+	if (mode.equals("form")) {
+		actionURL.setParameter("CMD", "addSystemConfiguration");
+		actionURL.setParameter("generatePrimaryKey", "false");
+	} else if (mode.equals("edit") || mode.equals("clone")) {
+		readonly = "readonly=\"readonly\"";
+		String recId = (String) request.getParameter("recId");
+		//logger.info("recId=========="+recId);
+		String[] pks = recId.split(",", -1);
+		subSystemIndex = Long.parseLong(pks[0]);
+		configGroup = pks[1];
+		configKey = pks[2];
+
+		SystemConfigurationsPK systemConfigurationsPK = new SystemConfigurationsPK(subSystemIndex, configGroup,
+				configKey);
+		systemConfigurations = SystemConfigurationsLocalServiceUtil
+				.getSystemConfigurations(systemConfigurationsPK);
+		configValue = systemConfigurations.getConfigValue();
+		valueType = systemConfigurations.getValueType();
+		listValue = systemConfigurations.getListValue();
+		description = systemConfigurations.getDescription();
+		disabled = systemConfigurations.getDisabled();
+		if (mode.equals("clone")) {
+			actionURL.setParameter("CMD", "addSystemConfiguration");
+		} else {
+			actionURL.setParameter("CMD", "updateSystemConfiguration");
+		}
+
+		actionURL.setParameter("recId", recId);
+	}
+	actionURL.setParameter("ENTITY", SystemConfigurations.class.getName());
+	actionURL.setParameter("redirect", "/systemconfiguration/systemconfiguration_form.jsp");
+	PortletURL renderEdit = renderResponse.createRenderURL();
+	renderEdit.setParameter("struts_action", "/ase/systemconfiguration_action");
+	renderEdit.setParameter("CMD", "view");
+	renderEdit.setWindowState(LiferayWindowState.NORMAL);
+%>
+<script type="text/javascript">
+console.log(' add form First script tag1');
 </script>
-<script>
-	console.log('In form ....2');
-</script>
-<script>
-YUI().use(
-		  'aui-datatable',
-		  'aui-datatype',
-		  'datatable-sort',
-		  'aui-pagination',
-		  function(Y) {
-		    var remoteData = [
-		      {active: 'yes', address: '1236 Some Street', amount: 5, city: 'San Francisco', colors:['red'], fruit:['banana','cherry'], last_login: '4/19/2007', name: 'John A. Smith', state: 'CA'},
-		      {active: 'maybe', address: '9996 Random Road', amount: 0, city: 'Los Angeles', colors:['green'], fruit:['cherry'], last_login:['4/10/2007'], name: 'Bob C. Uncle', state: 'CA'},
-		      {active: 'yes', address: '1623 Some Street', amount: 5, city: 'San Francisco', colors:['red'], fruit:['cherry'], last_login: '4/19/2007', name: 'John D. Smith', state: 'CA'},
-		      {active: 'no', address: '3217 Another Ave', amount: 3, city: 'New York', colors:['red','blue'], fruit:['apple','cherry'], last_login: '2/15/2006', name: 'Joan E. Jones', state: 'NY'},
-		      {active: 'maybe', address: '9899 Random Road', amount: 0, city: 'Los Angeles', colors:['green'], fruit:['banana'], last_login: '1/23/2004', name: 'Bob F. Uncle', state: 'CA'},
-		      {active: 'yes', address: '1723 Some Street', amount: 5, city: 'San Francisco', colors:['red'], fruit:['apple'], last_login: '4/19/2007', name: 'John G. Smith', state: 'CA'},
-		      {active: 'no', address: '3241 Another Ave', amount: 3, city: 'New York', colors:['red','blue'], fruit:['kiwi'], last_login: '2/15/2006', name: 'Joan H. Jones', state: 'NY'},
-		      {active: 'maybe', address: '9909 Random Road', amount: 0, city: 'Los Angeles', colors:['green'], fruit:['apple','banana'], last_login: '1/23/2004', name: 'Bob I. Uncle', state: 'CA'},
-		      {active: 'yes', address: '1623 Some Street', amount: 5, city: 'San Francisco', colors:['red'], fruit:['apple','cherry'], last_login: '4/19/2007', name: 'John J. Smith', state: 'CA'},
-		      {active: 'no', address: '3721 Another Ave', amount: 3, city: 'New York', colors:['red','blue'], fruit:['banana'], last_login: '2/15/2006', name: 'Joan K. Jones', state: 'NY'}
-		    ];
-
-		    var states = ['AL', 'AK', 'AZ', 'AR', 'CA', 'CO', 'CT', 'DE', 'DC', 'FL', 'GA', 'HI', 'ID', 'IL', 'IN', 'IA', 'KS', 'KY', 'LA', 'ME', 'MD', 'MA', 'MI', 'MN', 'MS', 'MO', 'MT', 'NE', 'NV', 'NH', 'NJ', 'NM', 'NY', 'NC', 'ND', 'OH', 'OK', 'OR', 'PA', 'RI', 'SC', 'SD', 'TN', 'TX', 'UT', 'VT', 'VA', 'WA', 'WV', 'WI', 'WY'];
-
-		    var nestedCols = [
-		      {
-		        key: 'name',
-		        sortable: true
-		      },
-		      {
-		        key: 'address',
-		        sortable: true
-		      },
-		      {
-		        key: 'city'
-		      },
-		      {
-		        key: 'state'
-		      },
-		      {
-		        key: 'amount'
-		      },
-		      {
-		        key: 'active'
-		      },
-		      {
-		        key: 'colors'
-		      },
-		      {
-		        key: 'last_login'
-		      },
-		      {
-		        key: 'fruit'
-		      }
-		    ];
-
-		    var dataTable = new Y.DataTable(
-		      {
-		        columns: nestedCols,
-		        data: remoteData,
-		        //pagedData: { location: 'footer', pageSizes: [5, 10, 20, 50, 'all'], rowsPerPage: 5, pageLinks: 2 }
-		        //editEvent: 'dblclick',
-		        plugins: [
-		          {
-		            cfg: {
-		              highlightRange: false
-		            },
-		            fn: Y.Plugin.DataTableHighlight
-		          }
-		        ]
-		      }
-		    ).render('#myDataTable');
-
-		    
-		    new Y.Pagination({
-		        contentBox: '#pagination .aui-pagination-content',
-		        page: 1,
-		        on: {
-		          changeRequest: function(event) {
-		        	 // Y.log('event',event);
-		            if (event.state.page === 1) {
-		              dataTable.set('data', remoteData.slice(0,5) );
-		            } else if (event.state.page === 2) {
-		              dataTable.set('data', remoteData.slice(5,10));
-		            } else if (event.state.page === 3) {
-		              dataTable.set('data', remoteData.slice(10,15));
-		            }
-		          }
-		        }
-		      }).render();
-		    
-		    dataTable.get('boundingBox').unselectable();
-		  }
-		);
+<script type="text/javascript" src="/o/administrator/js/jquery/jquery.form.js"/>
+<script type="text/javascript">
+console.log(' add form Second script tag2' , jQuery);
+	jQuery(document).ready(function() {
+		console.log(' add form In console log of the alepo-systemconfiguration-form');
+		//$("#alepo-systemconfiguration-form").validate();
+		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
+	});
 	
+	function onSuccessExecute(data){		
+		oTableSystemConfiguration.fnDraw(false);
+		<%if (mode.equals("edit")) {%>
+			window.location='<%=renderEdit%>';
+<%}%>
+	}
+	function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
+		console.log('',formId, doFormReset, extendSuccessAction)
+		var actionHTML;
+		jQuery('#' + formId).addClass('crudform');
+		jQuery('#' + formId).ajaxForm({
+			dataType: 'json',
+			beforeSubmit: function(){
+				return true;
+			},
+		    success: function(data) {
+		    	console.log('success - data',data);
+			},
+			error: function(data)
+			{
+				  console.log("testing......",data);
+			}
+		});
+	}
 </script>
-<div id="pagination">
-	  <ul class="pagination aui-pagination-content">
-	    <li><a href="#">Prev</a>
-	    </li>
-	    <li><a href="#">1</a>
-	    </li>
-	    <li><a href="#">2</a>
-	    </li>
-	    <li><a href="#">3</a>
-	    </li>
-	    <li><a href="#">Next</a>
-	    </li>
-	  </ul>
-	</div>
-	<div id="myDataTable"></div>
+
+<script type="text/javascript">
+	YUI().use('aui-form-validator', function(Y) {
+		new Y.FormValidator({
+			boundingBox : '#alepo-systemconfiguration-form'
+		});
+	});
+</script>
+<form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm"
+	action="<%=actionURL%>" method="POST">
+
+	<fieldset>
+		<table class="taglib-search-iterator" width="90%">
+			<tr valign="top">
+				<td>
+					<table class="taglib-search-iterator">
+						<tr align="left">
+							<td><label> <liferay-ui:message key="SUBSYSTEM_ID" /><font
+									color="red">*</font></label></td>
+							<td>
+								<%
+									if (mode.equals("form") || mode.equals("clone") || mode.equals("edit")) {
+								%> <select name="<portlet:namespace/>subSystemIndex"
+								class="form-control field-required">
+									<option value="">------ Select ------</option>
+
+									<option value="1" <%=subSystemIndex == 1 ? "selected" : ""%>>Admin</option>
+									<option value="2" <%=subSystemIndex == 2 ? "selected" : ""%>>WSRC</option>
+									<option value="3" <%=subSystemIndex == 3 ? "selected" : ""%>>Dunning</option>
+									<option value="4" <%=subSystemIndex == 4 ? "selected" : ""%>>Billing</option>
+
+							</select> <%
+ 	} else {
+ %> <select name="<portlet:namespace/>subSystemIndextemp"
+								disabled="disabled">
+									<option value="">------ Select ------</option>
+									<option value=""></option>
+							</select> <input type="hidden" name="<portlet:namespace/>subSystemIndex"
+								value="" /> <%
+ 	}
+ %>
+							</td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_GROUP" /><font color="red">*</font></label></td>
+							<td><input type="text"
+								name="<portlet:namespace/>configGroup" value="<%=configGroup%>"
+								<%=readonly%> class="form-control field-required" maxchars="75" />
+							</td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_KEY" /><font color="red">*</font></label></td>
+							<td><input type="text" name="<portlet:namespace/>configKey"
+								value="<%=configKey%>" <%=readonly%>
+								class="form-control field-required" maxchars="75" /></td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_VALUE" /><font color="red">*</font></label></td>
+							<td><textarea class="form-control field-required required"
+									name="<portlet:namespace/>configValue"><%=configValue%></textarea>
+							</td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_VALUE_TYPE" /></label></td>
+							<td><select name="<portlet:namespace/>valueType">
+									<option value="text"
+										<%=("text".equalsIgnoreCase(valueType)) ? "selected" : ""%>>Text</option>
+									<option value="list"
+										<%=("list".equalsIgnoreCase(valueType)) ? "selected" : ""%>>Select
+										Option</option>
+									<option value="textarea"
+										<%=("textarea".equalsIgnoreCase(valueType)) ? "selected" : ""%>>Large
+										Text</option>
+							</select></td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_LIST_VALUE" /></label></td>
+							<td><input type="text" name="<portlet:namespace/>listValue"
+								value="<%=listValue%>" maxchars="1024" /></td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_DESCRIPTION" /></label></td>
+							<td><textarea name="<portlet:namespace/>description"><%=description%></textarea>
+							</td>
+						</tr>
+						<tr align="left">
+							<td><label> <liferay-ui:message
+										key="CONGURATION_DISABLED" /></label></td>
+							<td><select name="<portlet:namespace/>disabled"
+								value="<%=description%>">
+									<option value="true" <%=(disabled) ? "selected" : ""%>>True</option>
+									<option value="false" <%=(!disabled) ? "selected" : ""%>>False</option>
+							</select> <input type="hidden"
+								name="<portlet:namespace/>primaryCheckColumns"
+								value="subSystemIndex,configGroup,configKey" /></td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
+		<div class="actions">
+			<%
+				if (mode.equals("form")) {
+			%>
+			<input type="submit" class="save-button"
+				value="<liferay-ui:message key="SAVE_BUTTON"/>"> <input
+				type="reset" class="reset-button"
+				value="<liferay-ui:message key="RESET"/>"
+				onclick="resetForm('alepo-systemconfiguration-form');"> <input
+				type="button" class="cancel-button"
+				value="<liferay-ui:message key="CANCEL" />"
+				onclick="Liferay.Popup.close(this);" />
+			<%
+				} else if (mode.equals("edit")) {
+			%>
+			<input type="submit" class="save-button"
+				value="<liferay-ui:message key="UPDATE"/>"> <input
+				type="reset" class="reset-button"
+				value="<liferay-ui:message key="RESET"/>"
+				onclick="resetForm('alepo-systemconfiguration-form');"> <input
+				type="button" class="cancel-button"
+				value="<liferay-ui:message key="CANCEL" />"
+				onclick="Liferay.Popup.close(this);" />
+			<%
+				} else if (mode.equals("clone")) {
+			%>
+			<input type="submit" class="save-button"
+				value="<liferay-ui:message key="CLONE"/>"> <input
+				type="reset" class="reset-button"
+				value="<liferay-ui:message key="RESET"/>"
+				onclick="resetForm('alepo-systemconfiguration-form');"> <input
+				type="button" class="cancel-button"
+				value="<liferay-ui:message key="CANCEL" />"
+				onclick="Liferay.Popup.close(this);" /> <br />
+			<br />
+			<font color="black">Note: Please select different Sub System
+				Id to Clone.</font>
+			<%
+				}
+			%>
+		</div>
+	</fieldset>
+
+</form>

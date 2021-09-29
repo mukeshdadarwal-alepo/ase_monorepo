@@ -634,6 +634,7 @@ function checkDeleteAll(elementName, buttonIdToHideShow) {
 }
 
 function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
+	console.log("makeAjaxSubmit", formId, doFormReset, extendSuccessAction);
 	var actionHTML;
 	$('#' + formId).addClass('crudform');
 	$('#' + formId)
@@ -643,12 +644,8 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 						beforeSubmit : function() {
 							$('.response').remove();
 							if ($('#' + formId).valid()) {
-								actionHTML = $('#' + formId).find('.actions')
-										.html();
-								$('#' + formId)
-										.find('.actions')
-										.html(
-												'<span class="processing">&nbsp;</span>');
+								actionHTML = $('#' + formId).find('.actions').html();
+								$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
 								return true;
 							}
 							var tabIndex = 0;
@@ -728,14 +725,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 						error : function(data) {
 							console.log("testing......", data);
 							if (data.status && data.status === 403) {
-								$('#' + formId)
-										.parent('<fieldset>')
-										.before(
-												'<span class="response portlet-msg-error"> Forbidden access/Invalid authentication token </span>');
-								$('#' + formId).find('.actions').html(
-										actionHTML);
-								if ($('#' + formId).parents(
-										'.ui-dialog-container').length == 0) {
+								$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Forbidden access/Invalid authentication token </span>');
+								$('#' + formId).find('.actions').html(actionHTML);
+								if ($('#' + formId).parents('.ui-dialog-container').length == 0) {
 									var top = $('.response').position().top;
 									$(window).scrollTop(top - 50);
 								}
@@ -744,14 +736,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 								}
 							} else {
 
-								$('#' + formId)
-										.parent('<fieldset>')
-										.before(
-												'<span class="response portlet-msg-error"> Unkown Error </span>');
-								$('#' + formId).find('.actions').html(
-										actionHTML);
-								if ($('#' + formId).parents(
-										'.ui-dialog-container').length == 0) {
+								$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+								$('#' + formId).find('.actions').html(actionHTML);
+								if ($('#' + formId).parents('.ui-dialog-container').length == 0) {
 									var top = $('.response').position().top;
 									$(window).scrollTop(top - 50);
 								}
@@ -894,8 +881,7 @@ function submitAjaxAction(actionURL, formId, extendSuccessAction) {
  * .dateimepicker-minuts')).val(today.getMinutes());
  * $(":selected",$('.ui-datepicker
  * .dateimepicker-second')).val(today.getSeconds()); this._selectDay(id,
- * today.getMonth(), today.getFullYear(), dateRef); } catch(err){
- *  } };
+ * today.getMonth(), today.getFullYear(), dateRef); } catch(err){ } };
  */
 
 function makeMonthYearPicker(className, fieldId) {
@@ -1127,7 +1113,7 @@ jQuery.ajaxq = function(queue, options) {
 		document.ajaxq.q[queue] = [];
 
 	if (typeof options != "undefined") // Request settings are given, enqueue
-										// the new request
+	// the new request
 	{
 		// Copy the original options, because options.complete is going to be
 		// overridden
@@ -1162,7 +1148,7 @@ jQuery.ajaxq = function(queue, options) {
 		if (document.ajaxq.q[queue].length == 1)
 			document.ajaxq.r = jQuery.ajax(options);
 	} else // No request settings are given, stop current request and clear the
-			// queue
+	// queue
 	{
 		if (document.ajaxq.r) {
 			document.ajaxq.r.abort();
@@ -1266,21 +1252,19 @@ function currencyFormater(amount, decimalPlaces) {
 function modalPopup(title, url) {
 
 	console.log('modalPopup:', title, url);
-	
-	Liferay.Util.openWindow(
-			{
-				dialog: {
-					//cssClass: 'aui-popup-example',
-					destroyOnHide: true,
-					height: 500,
-					width: 500
-				},
-				dialogIframe: {
-					//bodyCssClass: 'custom-css-class'
-				},
-				title: title,
-				uri: url
-			}
-		);
+
+	Liferay.Util.openWindow({
+		dialog : {
+			// cssClass: 'aui-popup-example',
+			destroyOnHide : true,
+			height : 500,
+			width : 500
+		},
+		dialogIframe : {
+		// bodyCssClass: 'custom-css-class'
+		},
+		title : title,
+		uri : url
+	});
 
 }
