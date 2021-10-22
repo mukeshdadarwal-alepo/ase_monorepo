@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
-public class WSConverter {
+public class RestConverter {
 
 	/**
 	 * Creates the response object.
@@ -122,7 +122,7 @@ public class WSConverter {
 	}
 
 	public static RestResponse createRestResponse(DelegateResponse delegateResponse) {
-		Response responseObject = WSConverter.createResponseObject(delegateResponse);
+		Response responseObject = RestConverter.createResponseObject(delegateResponse);
 		//
 		RestResponse restResponse = new RestResponse();
 		restResponse.setErrorCode(responseObject.getErrorCode());

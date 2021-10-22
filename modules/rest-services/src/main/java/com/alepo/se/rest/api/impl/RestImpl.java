@@ -32,48 +32,48 @@ public class RestImpl implements RestService {
 	public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest) {
 		DelegateResponse delegateResponse = new DelegateResponse();
 		try {
-			DelegateContext context = WSConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
+			DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
 			delegateResponse = _delegateHandlerService.process(context);
 		} catch (AlepoCustomException ae) {
 			delegateResponse.setStatus(ae);
 		}
-		return WSConverter.createRestResponse(delegateResponse);
+		return RestConverter.createRestResponse(delegateResponse);
 	}
 
 	@Override
 	public RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
 		DelegateResponse delegateResponse = new DelegateResponse();
 		try {
-			DelegateContext context = WSConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
 			delegateResponse = _delegateHandlerService.process(context);
 		} catch (AlepoCustomException ae) {
 			delegateResponse.setStatus(ae);
 		}
-		return WSConverter.createRestResponse(delegateResponse);
+		return RestConverter.createRestResponse(delegateResponse);
 	}
 
 	@Override
 	public RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
 		DelegateResponse delegateResponse = new DelegateResponse();
 		try {
-			DelegateContext context = WSConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
 			delegateResponse = _delegateHandlerService.process(context);
 		} catch (AlepoCustomException ae) {
 			delegateResponse.setStatus(ae);
 		}
-		return WSConverter.createRestResponse(delegateResponse);
+		return RestConverter.createRestResponse(delegateResponse);
 	}
 
 	@Override
 	public RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
 		DelegateResponse delegateResponse = new DelegateResponse();
 		try {
-			DelegateContext context = WSConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
 			delegateResponse = _delegateHandlerService.process(context);
 		} catch (AlepoCustomException ae) {
 			delegateResponse.setStatus(ae);
 		}
-		return WSConverter.createRestResponse(delegateResponse);
+		return RestConverter.createRestResponse(delegateResponse);
 	}
 
 	@Reference
