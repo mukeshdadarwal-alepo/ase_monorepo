@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping auto-import="false" default-lazy="false">
+	<import class="com.alepo.product.ase.model.BusinessDomain" />
+	<import class="com.alepo.product.ase.model.FunctionalDomain" />
+	<class name="com.alepo.product.ase.model.impl.BusinessDomainImpl" table="webserivce">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="WebserivceIndex" name="webserivceIndex" type="long">
+			<generator class="assigned" />
+		</id>
+	</class>
+	<class name="com.alepo.product.ase.model.impl.FunctionalDomainImpl" table="webserivce">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SupplierIndex" name="WebserivceIndex" type="long">
+			<generator class="assigned" />
+		</id>
+	</class>
+</hibernate-mapping>

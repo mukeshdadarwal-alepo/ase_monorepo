@@ -1,0 +1,13 @@
+dependencies {
+	compile project(":modules:generic-webservice:generic-webservice-api")
+	compileOnly project(":modules:administrator-db:administrator-db-api")
+    compileOnly project(":modules:utils")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
+}
+
+buildService {
+	apiDir = "../generic-webservice-api/src/main/java"
+}
+
+group = "com.alepo.product.ase"

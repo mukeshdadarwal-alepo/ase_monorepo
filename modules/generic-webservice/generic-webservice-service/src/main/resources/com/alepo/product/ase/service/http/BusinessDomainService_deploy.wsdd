@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<service name="Plugin_ase_BusinessDomainService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://generic.ase.product.alepo.com" qname="ns:ArrayOf_tns2_KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray[]" innerType="cmp-ns:KeyParamArray" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://model.ase.product.alepo.com" qname="ns:ArrayOf_tns3_KeyParam" type="java:com.alepo.product.ase.model.KeyParam[]" innerType="cmp-ns:KeyParam" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Request" type="java:com.alepo.product.ase.generic.Request" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Response" type="java:com.alepo.product.ase.generic.Response" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://model.ase.product.alepo.com" qname="ns:KeyParam" type="java:com.alepo.product.ase.model.KeyParam" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="ASE_BusinessService" qname="operNS:ASE_BusinessService" returnQName="ASE_BusinessServiceReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="request" type="tns:Request"></parameter>
+			<parameter xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="operation" type="tns:string"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="ASE_BusinessService" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.BusinessDomainServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://generic.ase.product.alepo.com,http://model.ase.product.alepo.com,urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="BusinessDomainServiceSoap" />
+		<parameter name="wsdlServiceElement" value="BusinessDomainServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_BusinessDomainService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+</deployment>

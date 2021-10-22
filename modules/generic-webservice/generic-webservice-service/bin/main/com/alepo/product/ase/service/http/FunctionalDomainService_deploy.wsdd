@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<service name="Plugin_ase_FunctionalDomainService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://generic.ase.product.alepo.com" qname="ns:ArrayOf_tns2_KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray[]" innerType="cmp-ns:KeyParamArray" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://model.ase.product.alepo.com" qname="ns:ArrayOf_tns3_KeyParam" type="java:com.alepo.product.ase.model.KeyParam[]" innerType="cmp-ns:KeyParam" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:KeyParamArray" type="java:com.alepo.product.ase.generic.KeyParamArray" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Request" type="java:com.alepo.product.ase.generic.Request" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://generic.ase.product.alepo.com" qname="ns:Response" type="java:com.alepo.product.ase.generic.Response" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<typeMapping xmlns:ns="http://model.ase.product.alepo.com" qname="ns:KeyParam" type="java:com.alepo.product.ase.model.KeyParam" serializer="org.apache.axis.encoding.ser.BeanSerializerFactory" deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></typeMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="addUserExt" qname="operNS:addUserExt" returnQName="addUserExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="deleteUser" qname="operNS:deleteUser" returnQName="deleteUserReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getEnum" qname="operNS:getEnum" returnQName="getEnumReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getFailedLogins" qname="operNS:getFailedLogins" returnQName="getFailedLoginsReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="getOnlineSessions" qname="operNS:getOnlineSessions" returnQName="getOnlineSessionsReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="listAccountLog" qname="operNS:listAccountLog" returnQName="listAccountLogReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="process" qname="operNS:process" returnQName="processReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="request" type="tns:Request"></parameter>
+			<parameter xmlns:tns="http://www.w3.org/2001/XMLSchema" qname="operation" type="tns:string"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="readUserDetailsExt" qname="operNS:readUserDetailsExt" returnQName="readUserDetailsExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="terminateSession" qname="operNS:terminateSession" returnQName="terminateSessionReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://generic.ase.product.alepo.com" name="updateUserDetailsExt" qname="operNS:updateUserDetailsExt" returnQName="updateUserDetailsExtReturn" returnType="rtns:Response" soapAction="">
+			<parameter xmlns:tns="http://generic.ase.product.alepo.com" qname="argVO" type="tns:Request"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="addUserExt deleteUser getEnum getFailedLogins getOnlineSessions listAccountLog process readUserDetailsExt terminateSession updateUserDetailsExt" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.FunctionalDomainServiceSoap" />
+		<parameter name="schemaUnqualified" value="http://generic.ase.product.alepo.com,http://model.ase.product.alepo.com,urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="FunctionalDomainServiceSoap" />
+		<parameter name="wsdlServiceElement" value="FunctionalDomainServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_FunctionalDomainService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+</deployment>
