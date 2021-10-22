@@ -1,7 +1,8 @@
 Bundle-Name: utils
 Bundle-SymbolicName: com.alepo.se.utils
 Bundle-Version: 1.0.0
-Export-Package: com.alepo.se.utils,\
+Export-Package: com.alepo.se.utils.user,\
+    com.alepo.se.utils,\
     com.alepo.se.utils.action,\
     com.alepo.se.utils.billing,\
     com.alepo.se.utils.constants,\
