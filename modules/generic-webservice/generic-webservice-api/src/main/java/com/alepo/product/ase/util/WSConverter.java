@@ -12,7 +12,6 @@ import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.liferay.portal.kernel.exception.NoSuchUserException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -194,37 +193,22 @@ public final class WSConverter {
 		User user;
 		try {
 			user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-			// IF Password Matches with that of CustomerCare (Hardcoded) . Its assumed
-			// that its an internal call
-			// from within Admin.
-			// As a Hack the source is passed in Session ID.
-			if (request.getSubSystemPassword().equalsIgnoreCase(DelegateContext.PASSWORD_ADMIN)) {
-				ctx.setSource(request.getSessionId());
-				try {
-					user = UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(),
-							request.getSubSystemId());
-				} catch (NoSuchUserException e) {
-					user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-				}
+			long userId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(),
+					CompanyConstants.AUTH_TYPE_SN, request.getSubSystemId(), request.getSubSystemPassword());
+			if (userId == 0) {
+				throw new AuthException("Failed to authenticate [subsystemId=" + request.getSubSystemId()
+						+ ", password=" + request.getSubSystemPassword() + "]");
+			}
+			if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", userId, true)) {
+				LogFactoryUtil.getLog(WSConverter.class).error("UserId: " + userId + ", User Roles:" + user.getRoles());
+				throw new AuthException("No Such User exist with Role API - [subsystemId=" + request.getSubSystemId()
+						+ ", password=" + request.getSubSystemPassword() + "]");
+			}
+			user = UserLocalServiceUtil.getUserById(userId);
+			if (StringUtils.isEmpty(user.getFullName())) {
+				ctx.setSource(user.getScreenName().toLowerCase());
 			} else {
-				long userId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(),
-						CompanyConstants.AUTH_TYPE_SN, request.getSubSystemId(), request.getSubSystemPassword());
-				if (userId == 0) {
-					throw new AuthException("Failed to authenticate [subsystemId=" + request.getSubSystemId()
-							+ ", password=" + request.getSubSystemPassword() + "]");
-				}
-				if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", userId, true)) {
-					LogFactoryUtil.getLog(WSConverter.class)
-							.error("UserId: " + userId + ", User Roles:" + user.getRoles());
-					throw new AuthException("No Such User exist with Role API - [subsystemId="
-							+ request.getSubSystemId() + ", password=" + request.getSubSystemPassword() + "]");
-				}
-				user = UserLocalServiceUtil.getUserById(userId);
-				if (StringUtils.isEmpty(user.getFullName())) {
-					ctx.setSource(user.getScreenName().toLowerCase());
-				} else {
-					ctx.setSource(user.getFullName());
-				}
+				ctx.setSource(user.getFullName());
 			}
 			ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
 			serviceContext.setUserId(user.getUserId());
