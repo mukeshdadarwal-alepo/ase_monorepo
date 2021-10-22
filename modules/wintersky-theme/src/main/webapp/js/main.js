@@ -26,7 +26,7 @@ AUI().ready(function() {
  * current portlet
  */
 Liferay.Portlet.ready(function(_portletId, _node) {
-	console.log('_portletId:', _portletId, '_node:', _node);
+	console.log('wintersky main _portletId:', _portletId, '_node:', _node);
 });
 
 /*
@@ -34,19 +34,5 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  * page.
  */
 Liferay.on('allPortletsReady', function() {
-	console.log('allPortletsReady in main js');
+	console.log('wintersky main allPortletsReady in main js');
 });
-
-jQuery(document).ready(function() {
-		console.log('In main js file ready function');
-		jQuery('input[type=text]').addClass('form-control');
-		jQuery('input[type=checkbox]').addClass('form-control');
-		jQuery('input[type=radio]').addClass('form-control');
-		jQuery('select').addClass('form-control');
-		jQuery('textarea').addClass('form-control');
-		jQuery('textarea').addClass('wintersky');
-
-		var formId = jQuery('form').attr('id');
-		console.log('formId:', formId);
-
-	});

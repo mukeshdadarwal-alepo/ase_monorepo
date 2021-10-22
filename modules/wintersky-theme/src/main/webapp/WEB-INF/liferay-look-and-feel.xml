@@ -8,6 +8,9 @@
 	<theme id="wintersky-theme" name="wintersky-theme">
 		<template-extension>ftl</template-extension>
 		<settings>
+			<setting configurable="true" key="navigation-type"
+				options="fixed-navigation,static-navigation" type="select"
+				value="fixed-navigation" />
 			<setting configurable="false" key="color-palette"
 				value="primary,success,danger,warning,info,dark,gray-dark,secondary,light,lighter,white" />
 			<setting configurable="true" key="show-footer"
