@@ -1,6 +1,7 @@
 package com.alepo.se.rest.api.impl;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -14,6 +15,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -100,7 +102,7 @@ public class RestConverter {
 		int count = 0;
 		for (Map<String, String> map : maps) {
 			keyParamArrays[count] = new KeyParamArray();
-			List keyParamList = new ArrayList();
+			List<KeyParam> keyParamList = new ArrayList<>();
 			KeyParam[] keyParams = null;
 			for (Entry<String, String> newEntry : map.entrySet()) {
 				String value = String.valueOf(newEntry.getValue());
@@ -113,8 +115,8 @@ public class RestConverter {
 			}
 			keyParams = new KeyParam[keyParamList.size()];
 			int counter = 0;
-			for (Object obj : keyParamList) {
-				keyParams[counter++] = (KeyParam) obj;
+			for (KeyParam keyParam : keyParamList) {
+				keyParams[counter++] = keyParam;
 			}
 			keyParamArrays[count++].setKeyParam(keyParams);
 		}
@@ -158,17 +160,26 @@ public class RestConverter {
 
 	public static DelegateContext convertRequestToDelegateContext(MultivaluedMap<String, String> formParams,
 			HttpServletRequest httpServletRequest) throws AlepoCustomException {
+		DelegateContext context = new DelegateContext();
+
+		User user = getUser(httpServletRequest);
+		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+		serviceContext.setUserId(user.getUserId());
 
 		Map<String, Object> keyparamMap = formParams.entrySet().stream()
 				.collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
 		String operation = getOperationNameOrThrowError(keyparamMap);
-		User user = getUser(httpServletRequest);
-		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-		serviceContext.setUserId(user.getUserId());
-		DelegateContext context = new DelegateContext();
-		context.setOperationCode(operation);
-		context.getKeyparamMap().putAll(keyparamMap);
-		context.setUser(user);
+		try {
+			if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true)) {
+				throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE,
+						"Insufficient Role - API - [subsystemId=" + user.getUserId() + "]");
+			}
+			context.setOperationCode(operation);
+			context.getKeyparamMap().putAll(keyparamMap);
+			context.setUser(user);
+		} catch (PortalException e) {
+			throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, e.getMessage());
+		}
 		return context;
 	}
 
