@@ -3,9 +3,9 @@ dependencies {
 	compileOnly group: "javax.ws.rs", name: "javax.ws.rs-api"
 	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations"
 	compileOnly group: "org.osgi", name: "org.osgi.service.jaxrs"
-	compileOnly project(":modules:administrator-db:administrator-db-api")
+	compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:utils")
-    compileOnly project(":modules:administrator-db:administrator-db-service")
+    compileOnly project(":modules:administrator:administrator-service")
 	compileOnly project(":modules:workflow")
 	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations", version: "1.3.0"
 	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel", version: "2.0.0"
