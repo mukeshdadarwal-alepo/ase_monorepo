@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="Core Library">
+		<portlet id="systemconfiguration" />
+		<portlet id="groupedconfiguration" />
+	</category>
+	<category name="Workflow">
+		<portlet id="pipelineportlet" />
+	</category>
+	<category name="Server Nodes">
+		<portlet id="servernodes"></portlet>
+	</category>
+</display>

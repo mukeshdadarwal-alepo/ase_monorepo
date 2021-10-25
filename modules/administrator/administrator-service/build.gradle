@@ -1,0 +1,13 @@
+dependencies {
+    compile group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
+	compile project(":modules:administrator:administrator-api")
+	compile project(":modules:utils")
+    compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../administrator-api/src/main/java"
+}
+
+group = "com.alepo.se.administrator"

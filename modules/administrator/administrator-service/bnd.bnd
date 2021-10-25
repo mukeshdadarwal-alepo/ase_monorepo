@@ -1,0 +1,9 @@
+Bundle-Name: Administrator DB Service
+Bundle-SymbolicName: com.alepo.se.administrator.service
+Bundle-Version: 1.0.0
+Liferay-Require-SchemaVersion: 1.0.0
+Liferay-Service: true
+-dsannotations-options: inherit
+Export-Package:\
+	com.alepo.se.administrator.model.impl
+#Import-Package: com.liferay.util.dao.orm;version="[7.4.1)"

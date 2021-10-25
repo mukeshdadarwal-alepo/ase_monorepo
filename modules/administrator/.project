@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <projectDescription>
 	<name>administrator</name>
-	<comment>Project administrator-war created by Buildship.</comment>
+	<comment>Project administrator created by Buildship.</comment>
 	<projects>
 	</projects>
 	<buildSpec>
@@ -32,6 +32,5 @@
 		<nature>org.eclipse.wst.common.modulecore.ModuleCoreNature</nature>
 		<nature>org.eclipse.jem.workbench.JavaEMFNature</nature>
 		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
-		<nature>com.liferay.ide.core.liferayNature</nature>
 	</natures>
 </projectDescription>
