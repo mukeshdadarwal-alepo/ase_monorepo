@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:liferay-extension:liferay-extension-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../liferay-extension-api/src/main/java"
+}
+
+group = "com.alepo.se.extension"

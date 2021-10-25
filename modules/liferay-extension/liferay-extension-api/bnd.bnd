@@ -1,0 +1,10 @@
+Bundle-Name: Liferay Extension API
+Bundle-SymbolicName: com.alepo.se.extension.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.extension.exception,\
+	com.alepo.se.extension.model,\
+	com.alepo.se.extension.service,\
+	com.alepo.se.extension.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../liferay-extension-service/service.xml
