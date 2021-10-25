@@ -200,4 +200,8 @@ public class BasicErrorCodes {
 
 	public static final String KEY_SELFCARE_AUTHENTICATION_FAILURE = "SELFCARE_AUTHENTICATION_FAILURE";
 
+	public static final String KEY_FILE_SIZE_BIGGER_THAN_ALLOWED = "FILE_SIZE_BIGGER_THAN_ALLOWED";
+
+	public static String KEY_INVALID_FILE_TYPE = "INVALID_FILE_TYPE";
+
 }

@@ -1,5 +1,5 @@
 dependencies {
-	compileOnly project(":modules:administrator-db:administrator-db-api")
+	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	//TODO:move to bnd
 	compileOnly 'commons-lang:commons-lang:2.6'
