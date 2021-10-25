@@ -1,12 +1,6 @@
 package com.alepo.se.rest.api.application;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
-import com.alepo.se.rest.api.service.RestService;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import java.util.Collections;
-import java.util.Set;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
@@ -16,45 +10,19 @@ import javax.ws.rs.POST;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
-import javax.ws.rs.core.Application;
 import javax.ws.rs.core.Context;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.MultivaluedMap;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
 
-import org.osgi.service.component.annotations.Activate;
-import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
-import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
+@Path("/subscriber")
+public class SubscriberResource {
 
-/**
- * @author jitendra.jaware
- */
-@Component(property = { JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/subscriber",
-		JaxrsWhiteboardConstants.JAX_RS_NAME + "=Subscriber.Rest",
-		JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, "
-				+ "application/x-www-form-urlencoded" }, service = Application.class)
-public class SubscriberApplication extends Application {
+	private RestApplication _restApplication = null;
 
-	@Reference
-	public void setRestLocalService(RestService restService) {
-		this._restLocalService = restService;
-	}
-
-	private RestService _restLocalService;
-
-	private static final Log _log = LogFactoryUtil.getLog(SubscriberApplication.class);
-
-	@Activate
-	public void activate() {
-		if (_log.isInfoEnabled()) {
-			_log.info("SubscriberApplication Rest service activated");
-		}
-	}
-
-	public Set<Object> getSingletons() {
-		return Collections.<Object>singleton(this);
+	public SubscriberResource(RestApplication restApplication) {
+		this._restApplication = restApplication;
 	}
 
 	/**
@@ -77,7 +45,8 @@ public class SubscriberApplication extends Application {
 		MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
 		queryParams.add("operation", operationName);
 		queryParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(queryParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(queryParams,
+				httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -101,7 +70,8 @@ public class SubscriberApplication extends Application {
 
 		formParams.add("operation", operationName);
 		formParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -144,7 +114,7 @@ public class SubscriberApplication extends Application {
 		formParams.add("operation", "getServiceParamterInfo");
 		formParams.add(param, paramvalue);
 		formParams.add("serviceParameter", responseParam);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -167,7 +137,7 @@ public class SubscriberApplication extends Application {
 		formParams.add("operation", "getServiceParamterInfo");
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("serviceParameter", responseParam);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -189,7 +159,8 @@ public class SubscriberApplication extends Application {
 			MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest) {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("operation", operationName);
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -210,7 +181,8 @@ public class SubscriberApplication extends Application {
 			@Context HttpServletRequest httpServletRequest) {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("operation", "updatePreferredLanguage");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -232,7 +204,8 @@ public class SubscriberApplication extends Application {
 			MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest) {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("operation", "log" + operationId + "history");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -255,7 +228,8 @@ public class SubscriberApplication extends Application {
 		queryParams.add("subscriberId", subscriberId);
 		queryParams.add("operation", "subscriberInfo");
 		queryParams.add("fieldName", fieldName);
-		RestResponse restResponse = this._restLocalService.get(queryParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(queryParams,
+				httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -277,7 +251,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("operation", "adjustValidity");
 		formParams.add("transactionType", "Credit");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -301,7 +276,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("BankName", bankName);
 		formParams.add("operation", "adjustBank");
 		formParams.add("transactionType", "Credit");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -326,7 +302,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("BankName", bankName);
 		formParams.add("operation", "refillBank");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -351,7 +328,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("bonusPoint", bonusPoint);
 		formParams.add("operation", "refillBonusPoint");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -374,7 +352,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("bonusPoint", rewardPoints);
 		formParams.add("operation", "refillBonusPoint");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -397,7 +376,8 @@ public class SubscriberApplication extends Application {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("pointCost", rewardPoints);
 		formParams.add("operation", "debitRewardPoints");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -419,7 +399,7 @@ public class SubscriberApplication extends Application {
 		MultivaluedMap<String, String> formParams = ui.getQueryParameters();
 		formParams.add("operation", "getRewardPoints");
 		formParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -441,7 +421,7 @@ public class SubscriberApplication extends Application {
 		MultivaluedMap<String, String> formParams = ui.getQueryParameters();
 		formParams.add("operation", "FetchSubscriberServiceBanks");
 		formParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -463,7 +443,7 @@ public class SubscriberApplication extends Application {
 		MultivaluedMap<String, String> formParams = ui.getQueryParameters();
 		formParams.add("operation", "bankInstanceList");
 		formParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -486,7 +466,7 @@ public class SubscriberApplication extends Application {
 		formParams.add("operation", "bankInstanceList");
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("allowanceId", allowanceId);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -500,7 +480,7 @@ public class SubscriberApplication extends Application {
 		MultivaluedMap<String, String> formParams = ui.getQueryParameters();
 		formParams.add("operation", "fetchSubscriber");
 		formParams.add("subscriberId", subscriberId);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -523,7 +503,7 @@ public class SubscriberApplication extends Application {
 		formParams.add("operation", "bankInstanceList");
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("categoryName", category);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -546,7 +526,7 @@ public class SubscriberApplication extends Application {
 		formParams.add("operation", "getPLPMembers");
 		formParams.add("serviceIdentifierName", param);
 		formParams.add("serviceIdentifierValue", paramvalue);
-		RestResponse restResponse = this._restLocalService.get(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(formParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -564,7 +544,8 @@ public class SubscriberApplication extends Application {
 	public Response addSubscriber(@HeaderParam("Authorization") String authHeader,
 			MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest) {
 		formParams.add("operation", "addSubscriber");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -585,8 +566,13 @@ public class SubscriberApplication extends Application {
 			@Context HttpServletRequest httpServletRequest) {
 		formParams.add("subscriberId", subscriberId);
 		formParams.add("operation", "updateSubscriberAdditionalInformation");
-		RestResponse restResponse = this._restLocalService.post(formParams, httpServletRequest);
+		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
+				httpServletRequest);
 		return restResponse.createResponse(true);
+	}
+
+	public RestApplication getRestApplication() {
+		return _restApplication;
 	}
 
 }

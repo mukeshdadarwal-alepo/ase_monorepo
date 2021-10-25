@@ -1,0 +1,57 @@
+package com.alepo.se.rest.api.application;
+
+import com.alepo.se.rest.api.service.RestService;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
+
+import javax.ws.rs.core.Application;
+
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
+
+/**
+ * @author jitendra.jaware
+ */
+@Component(property = { JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
+		JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices.Rest",
+		JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, "
+				+ "application/x-www-form-urlencoded" }, service = Application.class)
+public class RestApplication extends Application {
+
+	@Reference
+	public void setRestLocalService(RestService restService) {
+		this._restLocalService = restService;
+	}
+
+	private RestService _restLocalService;
+
+	private static final Log _log = LogFactoryUtil.getLog(RestApplication.class);
+
+	@Activate
+	public void activate() {
+		if (_log.isInfoEnabled()) {
+			_log.info("Subscriber Rest service activated");
+		}
+	}
+
+	public Set<Object> getSingletons() {
+		Collections.<Object>singleton(this);
+		Set<Object> singletons = new HashSet<Object>();
+
+		singletons.add(this);
+		singletons.add(new SubscriberResource(this));
+		singletons.add(new GenericResource(this));
+		return singletons;
+	}
+
+	public RestService getRestLocalService() {
+		return _restLocalService;
+	}
+
+}

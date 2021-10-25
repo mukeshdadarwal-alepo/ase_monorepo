@@ -177,6 +177,7 @@ public class RestConverter {
 			context.setOperationCode(operation);
 			context.getKeyparamMap().putAll(keyparamMap);
 			context.setUser(user);
+			context.setValue("performBy", user.getUserId());
 		} catch (PortalException e) {
 			throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, e.getMessage());
 		}
