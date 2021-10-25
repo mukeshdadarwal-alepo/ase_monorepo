@@ -17,6 +17,8 @@ import javax.ws.rs.core.Response;
 import javax.ws.rs.core.UriInfo;
 
 @Path("/subscriber")
+@Produces({ "application/xml", "application/json" })
+@Consumes({ "multipart/form-data", "application/xml", "application/json", "application/x-www-form-urlencoded" })
 public class SubscriberResource {
 
 	private RestApplication _restApplication = null;
