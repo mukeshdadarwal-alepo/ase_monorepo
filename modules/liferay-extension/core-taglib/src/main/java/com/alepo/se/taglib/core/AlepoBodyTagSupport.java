@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.theme.PortletDisplay;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -76,7 +77,7 @@ public class AlepoBodyTagSupport extends BodyTagSupport {
 	 */
 	public User getUser() {
 		HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-		ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute("THEME_DISPLAY");
+		ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
 		User user_ = themeDisplay.getUser();
 		return user_;
 	}
@@ -90,7 +91,7 @@ public class AlepoBodyTagSupport extends BodyTagSupport {
 		String nameSpace = "";
 		try {
 			HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-			ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute("THEME_DISPLAY");
+			ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
 			PortletDisplay portletDisplay = themeDisplay.getPortletDisplay();
 			nameSpace = portletDisplay.getNamespace();
 		} catch (Exception ex) {
