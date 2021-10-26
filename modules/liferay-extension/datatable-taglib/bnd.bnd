@@ -1,0 +1,10 @@
+Bundle-Name: Datatable Taglib
+Bundle-SymbolicName: com.alepo.se.taglib.datatable
+Bundle-Version: 1.0.0
+Export-Package: com.alepo.se.taglib.datatable
+Provide-Capability:\
+	osgi.extender;\
+		osgi.extender="jsp.taglib";\
+		uri="http://www.alepo.com/core";\
+		version:Version="${Bundle-Version}"
+Web-ContextPath: /datatable-taglib
