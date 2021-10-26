@@ -37,7 +37,7 @@ public class RestApplication extends Application {
 	@Activate
 	public void activate() {
 		if (_log.isInfoEnabled()) {
-			_log.info("Subscriber Rest service activated");
+			_log.info("Rest service activated");
 		}
 	}
 
@@ -48,6 +48,8 @@ public class RestApplication extends Application {
 		singletons.add(this);
 		singletons.add(new SubscriberResource(this));
 		singletons.add(new GenericResource(this));
+		singletons.add(new ApplicationResource(this));
+		singletons.add(new WhatsAppSubscriberResource(this));
 		return singletons;
 	}
 

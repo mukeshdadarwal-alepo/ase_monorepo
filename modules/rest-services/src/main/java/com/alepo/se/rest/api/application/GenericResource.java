@@ -1,8 +1,6 @@
 package com.alepo.se.rest.api.application;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
@@ -24,16 +22,14 @@ import org.glassfish.jersey.media.multipart.FormDataParam;
 @Path("/generic")
 @Produces({ "application/xml", "application/json" })
 @Consumes({ "multipart/form-data", "application/xml", "application/json", "application/x-www-form-urlencoded" })
-public class GenericResource {
+public class GenericResource extends RestResource {
 
-	private static final Log _log = LogFactoryUtil.getLog(GenericResource.class);
+	// TODO: Remove authHeader parameter and test
 
 	private static final String FILE_FIELD = "file";
 
-	private RestApplication _restApplication = null;
-
 	public GenericResource(RestApplication restApplication) {
-		this._restApplication = restApplication;
+		super(restApplication);
 	}
 
 	/**
@@ -54,8 +50,7 @@ public class GenericResource {
 			@Context HttpServletRequest httpServletRequest) {
 		MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
 		queryParams.add("operation", operationName);
-		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(queryParams,
-				httpServletRequest);
+		RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -78,8 +73,7 @@ public class GenericResource {
 		MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
 		queryParams.add("operation", operationName);
 		queryParams.add("MSISDN", param);
-		RestResponse restResponse = this.getRestApplication().getRestLocalService().get(queryParams,
-				httpServletRequest);
+		RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
 		return restResponse.createResponse(false);
 	}
 
@@ -100,8 +94,7 @@ public class GenericResource {
 			@PathParam("operationName") String operationName, MultivaluedMap<String, String> formParams,
 			@Context HttpServletRequest httpServletRequest) {
 		formParams.add("operation", operationName);
-		RestResponse restResponse = this.getRestApplication().getRestLocalService().post(formParams,
-				httpServletRequest);
+		RestResponse restResponse = this.getRestLocalService().post(formParams, httpServletRequest);
 		return restResponse.createResponse(true);
 	}
 
@@ -117,10 +110,6 @@ public class GenericResource {
 		RestResponse restResponse = new RestResponse();
 
 		return restResponse.createResponse(true);
-	}
-
-	public RestApplication getRestApplication() {
-		return _restApplication;
 	}
 
 }
