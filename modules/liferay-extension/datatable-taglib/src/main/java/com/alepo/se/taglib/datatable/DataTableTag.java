@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Portlet;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.LiferayWindowState;
 import com.liferay.portal.kernel.service.PortletLocalServiceUtil;
@@ -24,6 +25,8 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.model.impl.PortletImpl;
+import com.liferay.portlet.internal.PortletURLImpl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -33,10 +36,13 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import javax.portlet.MimeResponse;
+import javax.portlet.PortletRequest;
 import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 import javax.portlet.ResourceURL;
+import javax.portlet.WindowStateException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.JspWriter;
@@ -631,15 +637,18 @@ public class DataTableTag extends DataTableTagAttributes {
 		}
 		out.append("var " + tableIdentifier + "; ");
 		out.append("jQuery(document).ready(function() {");
-		//TODO: remove comment later
+		// TODO: remove comment later
 		/*
-		  out.append(String.format(
-		  "$(\"#%s .searchMultiSelect\").multiSelect({ oneOrMoreSelected: '*',showTooltip:true }); "
-		  , searchFormId));
-		 
-		out.append("TableToolsInit.sSwfPath = '/wintersky-theme/javascript/ase/media/swf/ZeroClipboard.swf'; "
-				+ "TableToolsInit.oFeatures.bPrint = false;   " + "   TableToolsInit.oFeatures.bCopy = false;   "
-				+ "  TableToolsInit.oFeatures.bXls = false; ");*/
+		 * out.append(String.format(
+		 * "$(\"#%s .searchMultiSelect\").multiSelect({ oneOrMoreSelected: '*',showTooltip:true }); "
+		 * , searchFormId));
+		 * 
+		 * out.
+		 * append("TableToolsInit.sSwfPath = '/wintersky-theme/javascript/ase/media/swf/ZeroClipboard.swf'; "
+		 * + "TableToolsInit.oFeatures.bPrint = false;   " +
+		 * "   TableToolsInit.oFeatures.bCopy = false;   " +
+		 * "  TableToolsInit.oFeatures.bXls = false; ");
+		 */
 		out.append(String.format(" %s = jQuery('#%s').dataTable({ ", tableIdentifier, tableId));
 		out.append(String.format("'bProcessing': %s , ", bProcessing));
 		out.append(String.format("'bServerSide': %s ,", bServerSide));
@@ -826,42 +835,53 @@ public class DataTableTag extends DataTableTagAttributes {
 	}
 
 	private PortletURL getImportURL() {
-		/*
-		 * ThemeDisplay themeDisplay = (ThemeDisplay)
-		 * renderRequest.getAttribute(WebKeys.THEME_DISPLAY); long plidval = 0; try {
-		 * plidval =
-		 * LayoutLocalServiceUtil.getDefaultPlid(themeDisplay.getLayout().getGroupId(),
-		 * true, "importexport_WAR_liferayextension5231"); } catch (SystemException e1)
-		 * { logger.error(e1); e1.printStackTrace(); } String pName1 =
-		 * "importexport_WAR_liferayextension5231"; HttpServletRequest request =
-		 * (HttpServletRequest) pageContext.getRequest(); PortletURL importUrl = new
-		 * PortletURLImpl(request, pName1, plidval, PortletRequest.RENDER_PHASE);
-		 * importUrl.setParameter("ENTITY", entityClass);
-		 * importUrl.setParameter("struts_action", "/ase/importexport_action");
-		 * importUrl.setParameter("CMD", "upload"); try {
-		 * importUrl.setWindowState(LiferayWindowState.EXCLUSIVE); } catch
-		 * (WindowStateException e) { e.printStackTrace(); } return importUrl;
-		 */
-		return null;
+		// TODO: Resolve language i18n usage
+
+		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
+		PortletURL importUrl = null;
+		try {
+			String plid = "importexport_WAR_liferayextension";
+			Portlet portlet = new PortletImpl(themeDisplay.getCompanyId(), plid);
+			HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
+			importUrl = new PortletURLImpl(request, portlet, themeDisplay.getLayout(), PortletRequest.RESOURCE_PHASE,
+					MimeResponse.Copy.NONE);
+			// (request, pName1, plidval, PortletRequest.RENDER_PHASE);
+			importUrl.setParameter("ENTITY", entityClass);
+			importUrl.setParameter("struts_action", "/ase/importexport_action");
+			importUrl.setParameter("CMD", "upload");
+			importUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+		} catch (WindowStateException e) {
+			e.printStackTrace();
+		} catch (SystemException e1) {
+			logger.error(e1);
+			e1.printStackTrace();
+		}
+		return importUrl;
+
 	}
 
 	private PortletURL getExportURL() {
-		/*
-		 * ThemeDisplay themeDisplay = (ThemeDisplay)
-		 * renderRequest.getAttribute(WebKeys.THEME_DISPLAY); long plidval = 0; try {
-		 * plidval =
-		 * LayoutLocalServiceUtil.getDefaultPlid(themeDisplay.getLayout().getGroupId(),
-		 * true, "importexport_WAR_liferayextension5231"); } catch (SystemException e1)
-		 * { logger.error(e1); e1.printStackTrace(); } String pName1 =
-		 * "importexport_WAR_liferayextension5231"; HttpServletRequest request =
-		 * (HttpServletRequest) pageContext.getRequest(); PortletURL exportURL = new
-		 * PortletURLImpl(request, pName1, plidval, PortletRequest.RESOURCE_PHASE);
-		 * exportURL.setParameter("ENTITY", entityClass);
-		 * exportURL.setParameter("struts_action", "/ase/importexport_action");
-		 * exportURL.setParameter("CMD", "export"); exportURL.setParameter("indices",
-		 * "INDEX_HOLDER"); return exportURL;
-		 */
-		return null;
+		// TODO: Resolve URL
+		PortletURL exportURL = null;
+		ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
+		try {
+
+			String plid = "importexport_WAR_liferayextension";
+			Portlet portlet = new PortletImpl(themeDisplay.getCompanyId(), plid);
+			HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
+			exportURL = new PortletURLImpl(request, portlet, themeDisplay.getLayout(), PortletRequest.RESOURCE_PHASE,
+					MimeResponse.Copy.NONE);
+			exportURL.setParameter("ENTITY", entityClass);
+			exportURL.setParameter("struts_action", "/ase/importexport_action");
+			exportURL.setParameter("CMD", "export");
+			exportURL.setParameter("indices", "INDEX_HOLDER");
+
+		} catch (SystemException e1) {
+			logger.error(e1);
+			e1.printStackTrace();
+		}
+		return exportURL;
+
 	}
 
 	/**

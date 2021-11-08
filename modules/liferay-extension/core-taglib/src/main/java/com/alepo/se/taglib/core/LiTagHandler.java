@@ -13,6 +13,7 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.alepo.se.taglib.util.RoleBasedAccess;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

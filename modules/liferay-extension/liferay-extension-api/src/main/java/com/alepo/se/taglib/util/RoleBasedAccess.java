@@ -1,9 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.taglib.core;
-
-import com.alepo.se.taglib.util.PortletMapClass;
+package com.alepo.se.taglib.util;
 
 import java.util.HashSet;
 import java.util.Map;

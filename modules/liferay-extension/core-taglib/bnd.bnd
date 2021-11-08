@@ -1,8 +1,7 @@
 Bundle-Name: Core Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.core
 Bundle-Version: 1.0.0
-Export-Package: com.alepo.se.taglib.core,\
-                com.alepo.se.taglib.util
+Export-Package: com.alepo.se.taglib.core
 Provide-Capability:\
 	osgi.extender;\
 		osgi.extender="jsp.taglib";\

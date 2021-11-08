@@ -3,6 +3,7 @@
  */
 package com.alepo.se.taglib.core;
 
+import com.alepo.se.taglib.util.RoleBasedAccess;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
