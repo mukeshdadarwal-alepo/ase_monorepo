@@ -1,0 +1,11 @@
+[GetBillsList][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
+JavaProcessor@|@com.alepo.se.workflow.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:users.userId:eq;billIndex:bills.billIndex:eq;startDate:bills.billStartDate[d]:ge;endDate:bills.billEndDate[d]:le;","response":"bills.billindex:invoiceNo;bills.CreateDate[d]:createDate;bills.dueDate[d]:dueDate;(Select Sum(c.charge) From BillsSections  c  Where bills.BillIndex = c.BillIndex) As total:total;bills.billType:billType;bills.billStartDate[d]:startDate;bills.emailed:sendEmail;bills.charged:charged;bills.billEndDate[d]:endDate;bills.emailedSessions:emailedSessions;bills.exported1:exported1;bills.exported2:exported2;bills.paymentBalance:paymentBalance;bills.subTotal:subTotal;bills.exported3:exported3;bills.invoicePath:invoicePath;bills.preferredCurrency:preferredCurrency;bills.foreignCurrencyTotal:foreignCurrencyTotal;bills.paymentNumber:paymentNumber","query":"GetBillsList","maxresultset":"3","orderby":"ASC"}
+
+[addSystemConfiguration][This Operation is used to delete Inventory items.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"add"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.workflow.processor.base.SystemConfigurationsUpdateProcessor","generatePrimaryKey":"false","command":"add"}
+
+[updateSystemConfiguration][This Operation is used to delete Inventory items.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"update"}

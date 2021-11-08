@@ -1,0 +1,10 @@
+{
+  "realm": "master",
+  "realm-public-key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApr36D0T4dEdQxeH8EPjfE+GNZzNtnnfekVPflOO1+ZVIQM5oofMI+/hBGzaJj6PQwzgxCAjXC8AH+KiBQ+rHQtOMwcI6SOKpDMcE4ESj8Bf6pEvCX12wi6ble7T1Wn2HbpnJvTk1vNvpbEdKlpxTCYwM7C0A61MzntW4j6aBf8R8yqFRUj1QtIgxAdDSIOHOdclO1f9Fu9xEcJe2kNisHxy7XCqtJ3s2Rjjt9iVol2SjJNw5B67x+ordn6iCLzjUa6PhrSS4FvUnQdwzF+H7CKVm7EUPwt8R9O9WG48nbatzB/ACX1X5h5/3LNOMJSuSegkVOGbclxpWNWqSkZFFEwIDAQAB",
+  "auth-server-url": "http://172.17.10.141:8080/auth",
+  "ssl-required": "external",
+  "resource": "PCRF_Client",
+  "public-client": true,
+  "use-resource-role-mappings": true
+}
+
