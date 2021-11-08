@@ -65,8 +65,8 @@ public abstract class RequestProcessorAbstract {
 		DelegateResponse response = getNewResponseObject();
 		try {
 			operation = ctx.getOperationCode();
-			//TODO:Jitendra
-			//logContext(ctx);
+			// TODO:Jitendra
+			// logContext(ctx);
 			response = processRequest(ctx);
 			logResponse(response);
 		} catch (Exception e) {
@@ -173,4 +173,14 @@ public abstract class RequestProcessorAbstract {
 		return properties;
 	}
 
+	/**
+	 * Returns the new response object.
+	 * 
+	 * @return the new response object
+	 */
+	protected DelegateResponse getSuccessResponse() {
+		DelegateResponse response = new DelegateResponse();
+		response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+		return response;
+	}
 }

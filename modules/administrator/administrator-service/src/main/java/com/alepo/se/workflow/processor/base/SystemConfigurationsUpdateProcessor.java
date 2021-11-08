@@ -55,7 +55,7 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest {
 	 */
 	@Override
 	public DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse response = getNewResponseObject();
+		DelegateResponse response = getSuccessResponse();
 		String operationCommand = getOperationCommand(ctx);
 		logger_.trace("Operation command : " + operationCommand);
 		try {
