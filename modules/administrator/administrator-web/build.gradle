@@ -18,7 +18,6 @@ dependencies {
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-service")
-    compileOnly project(":modules:workflow")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	implementation "org.reflections:reflections:0.9.11"
