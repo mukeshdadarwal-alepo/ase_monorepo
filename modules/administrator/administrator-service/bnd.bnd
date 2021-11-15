@@ -19,7 +19,10 @@ Export-Package:\
     com.alepo.se.workflow.processor.base,\
     com.alepo.se.workflow.service,\
     com.alepo.se.workflow.service.tracker,\
-    com.alepo.se.workflow.handler.resourcebundle
+    com.alepo.se.workflow.handler.resourcebundle,\
+    com.alepo.se.workflow.annotations
 
 Import-Package: com.alepo.se.administrator.processor.list,\
 	*
+-liferay-aggregate-resource-bundles: \
+	com.liferay.blade.resource.bundle
