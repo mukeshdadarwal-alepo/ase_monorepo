@@ -410,7 +410,7 @@ public final class OperationsHistoryHelper {
 			int APPLY_FOR) {
 		try {
 			logger.trace("Start Date : " + startRange + " and End Date : " + endRange);
-			DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(OperationsHistory.class);
+			DynamicQuery dynamicQuery = OperationsHistoryLocalServiceUtil.dynamicQuery();
 			dynamicQuery.add(PropertyFactoryUtil.forName("eventDate").ge(startRange));
 			dynamicQuery.add(PropertyFactoryUtil.forName("eventDate").le(endRange));
 			dynamicQuery.add(

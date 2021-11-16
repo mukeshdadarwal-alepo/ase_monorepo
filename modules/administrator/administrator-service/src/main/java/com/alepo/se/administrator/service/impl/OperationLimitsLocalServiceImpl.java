@@ -15,11 +15,11 @@
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.model.OperationLimits;
+import com.alepo.se.administrator.service.OperationLimitsLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
 import com.alepo.se.administrator.service.base.OperationLimitsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -117,7 +117,7 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
 	 */
 	public List<OperationLimits> getListByEventAndLimitType(long operationsEventIndex, int applyLimitFor)
 			throws SystemException {
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(OperationLimits.class);
+		DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
 		dynamicQuery.add(PropertyFactoryUtil.forName("applyLimitFor").eq(applyLimitFor));
 		List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
@@ -134,7 +134,7 @@ public class OperationLimitsLocalServiceImpl extends OperationLimitsLocalService
 	 */
 	public List<OperationLimits> getListByEventAndRoleId(long operationsEventIndex, long roleId)
 			throws SystemException {
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(OperationLimits.class);
+		DynamicQuery dynamicQuery = OperationLimitsLocalServiceUtil.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEventIndex));
 		dynamicQuery.add(PropertyFactoryUtil.forName("roleId").eq(roleId));
 		List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);

@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
+import org.graalvm.compiler.nodes.extended.GetClassNode;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -299,7 +300,8 @@ public class AjaxHelper {
 		if (appCriteria == null) {
 			return getTotalCount(modelClass);
 		}
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(modelClass).add(appCriteria);
+		DynamicQuery query = DynamicQueryFactoryUtil.forClass(modelClass, AjaxHelper.class.getClassLoader())
+				.add(appCriteria);
 		Class<?> localServiceUtil = Class.forName(
 				getServicePackage(modelClass.getPackage().getName()) + modelClass.getSimpleName() + "LocalServiceUtil");
 		long startTime = System.currentTimeMillis();

@@ -45,7 +45,7 @@ public class CRUDUtil {
 		logger.debug("columnPKeys : " + columnPKeys);
 		String operationCommand = operationVO.getOperationCommand();
 		if (StringUtils.isNotBlank(columnPKeys)) {
-			DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity());
+			DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
 			String[] columns = columnPKeys.split(",");
 			// List<String> pKey = new ArrayList<String>();
 			Object columnValue = null;
@@ -87,7 +87,8 @@ public class CRUDUtil {
 				String columnName = column.trim();
 				columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);
 				Object columnValue = methods.get(columnName).invoke(entityImplObj);
-				DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity())
+				DynamicQuery query = DynamicQueryFactoryUtil
+						.forClass(operationVO.getEntity(), getClass().getClassLoader())
 						.add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
 				Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
 				Object list = queryMethod.invoke(null, query);
@@ -117,7 +118,7 @@ public class CRUDUtil {
 		String compositeUniqueCheckColumns = operationVO.getCompositeUniqueCheckColumns();
 		if (StringUtils.isNotBlank(compositeUniqueCheckColumns)) {
 			String[] columns = compositeUniqueCheckColumns.split(",");
-			DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity());
+			DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
 			for (String column : columns) {
 				String columnName = column.trim();
 				columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);

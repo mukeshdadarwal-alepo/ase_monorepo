@@ -38,7 +38,7 @@ public final class DynamicQueryHelper {
 	public static List<?> getListByColumnFilter(Map<String, Object> filterMap, Class clas)
 			throws ClassNotFoundException, IllegalArgumentException, IllegalAccessException, InvocationTargetException,
 			SecurityException, NoSuchMethodException {
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(clas);
+		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(clas, DynamicQueryHelper.class.getClassLoader());
 		for (Entry<String, Object> e : filterMap.entrySet()) {
 			dynamicQuery.add(PropertyFactoryUtil.forName(e.getKey()).eq(e.getValue()));
 		}

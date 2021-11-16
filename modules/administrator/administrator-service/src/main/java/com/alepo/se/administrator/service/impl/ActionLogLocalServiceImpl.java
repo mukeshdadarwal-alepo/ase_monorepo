@@ -16,12 +16,12 @@ package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.model.impl.ActionLogImpl;
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -129,7 +129,7 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl {
 	 * @throws SystemException the system exception
 	 */
 	public List<ActionLog> getActionLogByTableNameRecordId(String tableName, String recordId) throws SystemException {
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(ActionLog.class)
+		DynamicQuery dynamicQuery = ActionLogLocalServiceUtil.dynamicQuery()
 				.add(PropertyFactoryUtil.forName("tableName").eq(tableName))
 				.add(PropertyFactoryUtil.forName("recordId").eq(recordId))
 				.addOrder(OrderFactoryUtil.desc("actionTime"));
