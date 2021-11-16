@@ -6,10 +6,13 @@ package com.alepo.se.workflow.handler.listener;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 
+import org.osgi.annotation.versioning.ProviderType;
+
 // TODO: Auto-generated Javadoc
 /**
  * This is the interface for DelegatePreOperationListener.
  */
+@ProviderType
 public interface DelegatePreOperationListener {
 
 	/**

@@ -59,6 +59,7 @@ public class RestrictionUtil {
 	 */
 	public void isAllowed(DelegateContext ctx) throws AlepoCustomException {
 		try {
+			logger.info("RestrictionUtil.isAllowed()");
 			String operationName = ctx.getOperationCode();
 			String SYSTEM_USERS_NAME = ConfUtil.get("restrictedUsers");
 			OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationName);

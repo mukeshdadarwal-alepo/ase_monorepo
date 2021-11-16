@@ -15,6 +15,8 @@
  */
 package com.alepo.se.workflow.handler;
 
+import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -27,4 +29,8 @@ public interface DelegateHandlerService {
 	public DelegateResponse process(DelegateContext ctx, String operation);
 
 	public void putDelegates(String operationName, PipelineOperationExecutor pipelineOperationExecutor);
+
+	public void registerPreListener(DelegatePreOperationListener delegatePreOperationListener);
+
+	public void registerPostListener(DelegatePostOperationListener delegatePostOperationListener);
 }

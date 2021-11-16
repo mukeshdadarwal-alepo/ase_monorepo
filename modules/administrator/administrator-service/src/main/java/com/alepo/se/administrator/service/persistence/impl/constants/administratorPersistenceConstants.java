@@ -15,6 +15,8 @@
 package com.alepo.se.administrator.service.persistence.impl.constants;
 
 import com.liferay.petra.string.StringBundler;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.framework.Bundle;
 import org.osgi.framework.BundleContext;
@@ -29,24 +31,24 @@ import org.osgi.service.component.annotations.Component;
 @Component(immediate = true, service = {})
 public class administratorPersistenceConstants {
 
-	public static final String BUNDLE_SYMBOLIC_NAME =
-		"com.alepo.se.administrator.service";
+	public static final String BUNDLE_SYMBOLIC_NAME = "com.alepo.se.administrator.service";
 
-	public static final String ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER =
-		"(origin.bundle.symbolic.name=" + BUNDLE_SYMBOLIC_NAME + ")";
+	public static final String ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER = "(origin.bundle.symbolic.name="
+			+ BUNDLE_SYMBOLIC_NAME + ")";
 
-	public static final String SERVICE_CONFIGURATION_FILTER =
-		"(&" + ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER + "(name=service))";
+	public static final String SERVICE_CONFIGURATION_FILTER = "(&" + ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER
+			+ "(name=service))";
+
+	/** The _logger. */
+	private static final Log _logger = LogFactoryUtil.getLog(administratorPersistenceConstants.class);
 
 	@Activate
 	protected void activate(BundleContext bundleContext) {
 		Bundle bundle = bundleContext.getBundle();
-
+		_logger.debug("AdministratorBundleActivator.activate()");
 		if (!BUNDLE_SYMBOLIC_NAME.equals(bundle.getSymbolicName())) {
-			throw new IllegalStateException(
-				StringBundler.concat(
-					"Incorrect ", Constants.BUNDLE_SYMBOLICNAME, " for bundle ",
-					bundle.getSymbolicName()));
+			throw new IllegalStateException(StringBundler.concat("Incorrect ", Constants.BUNDLE_SYMBOLICNAME,
+					" for bundle ", bundle.getSymbolicName()));
 		}
 	}
 

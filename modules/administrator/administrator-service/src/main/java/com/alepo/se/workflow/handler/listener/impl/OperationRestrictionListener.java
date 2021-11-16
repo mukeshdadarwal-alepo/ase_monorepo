@@ -6,9 +6,16 @@ package com.alepo.se.workflow.handler.listener.impl;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
+import com.alepo.se.workflow.helper.RestrictionUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -21,9 +28,24 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  *
  * @see OperationRestrictionEvent
  */
+@Component(immediate = true, service = DelegatePreOperationListener.class)
 public class OperationRestrictionListener implements DelegatePreOperationListener {
 
 	private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
+
+	@Activate
+	protected void activate(BundleContext bundleContext) {
+		_logger.debug("OperationRestrictionListener.activate()");
+
+		try {
+			_delegateHandlerService.registerPreListener(this);
+		} catch (Exception e) {
+			System.out.println("AdministratorBundleActivator.activate()" + e.getMessage());
+		}
+	}
+
+	@Reference
+	private DelegateHandlerService _delegateHandlerService;
 
 	/*
 	 * (non-Javadoc)
@@ -33,8 +55,7 @@ public class OperationRestrictionListener implements DelegatePreOperationListene
 	 */
 	@Override
 	public void processContext(DelegateContext ctx) throws AlepoCustomException {
-		// TODO:
-		// RestrictionUtil.getInstance().isAllowed(ctx);
+		RestrictionUtil.getInstance().isAllowed(ctx);
 		_logger.info("In OperationRestrictionListener...");
 	}
 }

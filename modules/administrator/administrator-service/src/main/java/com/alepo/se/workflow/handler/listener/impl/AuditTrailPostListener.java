@@ -4,11 +4,26 @@
 package com.alepo.se.workflow.handler.listener.impl;
 
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.apache.log4j.MDC;
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -21,23 +36,50 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  *
  * @see OperationRestrictionEvent
  */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class AuditTrailPostListener implements DelegatePostOperationListener {
 
-	private static Log logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
+	private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
+
+	@Activate
+	protected void activate(BundleContext bundleContext) {
+		_logger.debug("OperationRestrictionListener.activate()");
+		try {
+			_delegateHandlerService.registerPostListener(this);
+		} catch (Exception ex) {
+			_logger.error("Error in executing post response", ex);
+		}
+	}
+
+	@Reference
+	private DelegateHandlerService _delegateHandlerService;
+
+	private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
 
 	@Override
 	public void processResponse(DelegateContext ctx, DelegateResponse response) {
-		logger.warn("Skipping audit log writing :" + response.getStatusMessage());
+		AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+		if (response.getStatusCode() == 0 && threadObect.getList().size() > 0) {
+			String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+			Runnable thread = new AuditTrailAsyncDBWriterThread(AuditTrailThreadLocal.getThreadObect().getList(), ctx,
+					requestId);
+			executor.execute(thread);
+		} else {
+			_logger.warn("Skipping audit log writing :" + response.getStatusMessage());
+			threadObect.clearList();
+		}
 	}
 
-	/**
-	 * Registers the listeners.
-	 *
-	 * @throws Exception the exception
-	 */
-	public void registerListeners() throws Exception {
-		logger.debug("registerListeners called");
-		// DelegateHandler.getInstance().registerPostListener(this);
+	private static class AsyncThreadFactory implements ThreadFactory {
+
+		/** The integer. */
+		private final AtomicInteger integer = new AtomicInteger(1);
+
+		@Override
+		public Thread newThread(Runnable runnable) {
+			return new Thread(runnable,
+					Thread.currentThread().getName() + "-AuditTrail-Thread-" + integer.getAndIncrement());
+		}
 	}
 
 }
