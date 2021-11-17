@@ -1,4 +1,4 @@
-package com.alepo.se.workflow.hooks;
+package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.model.PipelineOperations;
 import com.alepo.se.administrator.model.PipelineProcessors;

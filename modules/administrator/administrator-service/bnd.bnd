@@ -8,14 +8,12 @@ Export-Package:\
 	com.alepo.se.administrator.model.impl,\
 	com.alepo.se.workflow.conf,\
     com.alepo.se.workflow.constants,\
-    com.alepo.se.workflow.exception,\
     com.alepo.se.workflow.handler,\
     com.alepo.se.workflow.handler.api,\
+    com.alepo.se.workflow.helper,\
     com.alepo.se.workflow.pojo,\
-    com.alepo.se.workflow.processor.list,\
     com.alepo.se.workflow.utils,\
     com.alepo.se.workflow.utils.context,\
-    com.alepo.se.workflow.hooks,\
     com.alepo.se.workflow.processor.base,\
     com.alepo.se.workflow.service,\
     com.alepo.se.workflow.service.tracker,\

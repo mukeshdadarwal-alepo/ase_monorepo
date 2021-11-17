@@ -12,10 +12,9 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.utils.exception.LicenseValidationException;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
-import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
-import com.alepo.se.workflow.hooks.PipelineImportHelper;
+import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.logger.PerformanceLogger;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
@@ -203,7 +202,6 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 	 * @param operation the operation
 	 * @return the delegate response
 	 */
-	@Loggable(level = "sample")
 	public DelegateResponse process(DelegateContext ctx, String operation) {
 		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
 		_logger.info("serviceContext :" + serviceContext);
