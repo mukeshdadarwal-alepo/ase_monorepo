@@ -10,3 +10,6 @@ Export-Package: \
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../liferay-extension-service/service.xml,@shiro-core-1.1.0.jar
 -sources: true
+Web-ContextPath: /SystemUserImportHookExt
+-jsp: *.jsp,*.jspf
+-plugin.jsp: com.liferay.ant.bnd.jsp.JspAnalyzerPlugin

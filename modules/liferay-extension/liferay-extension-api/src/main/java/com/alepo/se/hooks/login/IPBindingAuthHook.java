@@ -88,7 +88,7 @@ public class IPBindingAuthHook implements Authenticator {
 			_log.warn("User retrieved is null");
 			return Authenticator.FAILURE;
 		}
-		int loggedinUserIp = checkLogedUserIPBinding(user, companyId, headerMap);
+		int loggedinUserIp = SUCCESS;// checkLogedUserIPBinding(user, companyId, headerMap);
 		_log.debug("logged in User Ip  is : " + loggedinUserIp);
 		return loggedinUserIp;
 	}
@@ -129,7 +129,7 @@ public class IPBindingAuthHook implements Authenticator {
 			_log.warn("User retrieved is null");
 			return Authenticator.FAILURE;
 		}
-		return checkLogedUserIPBinding(user, companyId, headerMap);
+		return SUCCESS;// checkLogedUserIPBinding(user, companyId, headerMap);
 	}
 
 	/*
@@ -165,7 +165,7 @@ public class IPBindingAuthHook implements Authenticator {
 			return Authenticator.FAILURE;
 		}
 		_log.debug("User with user Index: " + user);
-		return checkLogedUserIPBinding(user, companyId, headerMap);
+		return SUCCESS;// checkLogedUserIPBinding(user, companyId, headerMap);
 	}
 
 	/**

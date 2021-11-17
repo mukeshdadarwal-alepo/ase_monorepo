@@ -92,7 +92,7 @@ public class OTPAuthHook implements Authenticator {
 			logger_.warn("User retrieved is null");
 			return Authenticator.FAILURE;
 		}
-		return checkLogedUserOTP(user, companyId, headerMap, parameterMap);
+		return SUCCESS;// checkLogedUserOTP(user, companyId, headerMap, parameterMap);
 	}
 
 	/*
@@ -112,7 +112,7 @@ public class OTPAuthHook implements Authenticator {
 			logger_.warn("User retrieved is null");
 			return Authenticator.FAILURE;
 		}
-		return checkLogedUserOTP(user, companyId, headerMap, parameterMap);
+		return SUCCESS;// checkLogedUserOTP(user, companyId, headerMap, parameterMap);
 	}
 
 	/*
@@ -132,7 +132,7 @@ public class OTPAuthHook implements Authenticator {
 			logger_.warn("User retrieved is null");
 			return Authenticator.FAILURE;
 		}
-		return checkLogedUserOTP(user, companyId, headerMap, parameterMap);
+		return SUCCESS;// checkLogedUserOTP(user, companyId, headerMap, parameterMap);
 	}
 
 	/**
