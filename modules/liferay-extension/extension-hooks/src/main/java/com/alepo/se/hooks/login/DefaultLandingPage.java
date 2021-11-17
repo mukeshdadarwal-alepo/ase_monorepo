@@ -7,6 +7,9 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.conf.ConfUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.events.Action;
+import com.liferay.portal.kernel.events.ActionException;
+import com.liferay.portal.kernel.events.LifecycleAction;
+import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
@@ -28,6 +31,8 @@ import javax.servlet.http.HttpSession;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -35,7 +40,29 @@ import org.apache.commons.logging.LogFactory;
  * user gets re-directed to.
  *
  */
-public class DefaultLandingPage extends Action {
+@Component(immediate = true, enabled = false, property = "key=login.events.post", service = LifecycleAction.class)
+public class DefaultLandingPage implements LifecycleAction {
+
+	@Activate
+	public void activate() {
+
+		if (_log.isInfoEnabled()) {
+			_log.info("activate");
+		}
+	}
+
+	@Override
+	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+
+		System.out.println("logout.events.pre=" + lifecycleEvent);
+
+		if (_log.isInfoEnabled()) {
+			_log.info("Logout Post Action");
+		}
+
+		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+
+	}
 
 	/*
 	 * (non-Javadoc)

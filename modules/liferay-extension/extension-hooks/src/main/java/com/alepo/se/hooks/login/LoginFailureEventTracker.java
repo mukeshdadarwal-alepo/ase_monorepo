@@ -33,7 +33,8 @@ import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 
-@Component(immediate = true, property = { "key=auth.failure" }, service = AuthFailure.class)
+@Component(immediate = true, property = { "key=auth.failure",
+		"service.ranking:Integer=1000" }, service = AuthFailure.class)
 public class LoginFailureEventTracker implements AuthFailure {
 
 	/*

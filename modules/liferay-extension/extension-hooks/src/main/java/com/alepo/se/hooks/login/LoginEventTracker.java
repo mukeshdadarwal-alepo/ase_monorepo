@@ -8,10 +8,12 @@ import com.alepo.se.extension.model.LoginTracker;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.LoginTrackerLocalServiceUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.hooks.custom.TabLeauAuthentication;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.events.Action;
 import com.liferay.portal.kernel.events.ActionException;
+import com.liferay.portal.kernel.events.LifecycleAction;
+import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
@@ -26,26 +28,42 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class LoginEventTracker is used to track the login events of system
  * users.
  */
-public class LoginEventTracker extends Action {
+@Component(immediate = true, property = { "key=login.events.post",
+		"service.ranking:Integer=1000" }, service = LifecycleAction.class)
+public class LoginEventTracker implements LifecycleAction {
 
-	/** The logger_. */
-	private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+	@Activate
+	public void activate() {
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see com.liferay.portal.kernel.events.Action#run(javax.servlet.http.
-	 * HttpServletRequest, javax.servlet.http.HttpServletResponse)
-	 */
+		if (_log.isInfoEnabled()) {
+			_log.info("activate");
+		}
+	}
+
 	@Override
+	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+
+		System.out.println("logout.events.pre=" + lifecycleEvent);
+
+		if (_log.isInfoEnabled()) {
+			_log.info("Logout Post Action");
+		}
+
+		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+
+	}
+
 	public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException {
 		try {
-			logger_.info("In LoginEventTracker");
+			_log.info("In LoginEventTracker");
 			User user = PortalUtil.getUser(request);
 			SystemUserExtended sysUserExtended = null;
 			HttpSession session = request.getSession();
@@ -65,10 +83,10 @@ public class LoginEventTracker extends Action {
 					}
 				}
 				loginTracker.setComments(headerMap.toString());
-				logger_.trace("User Info to log in LoginEventTracker:" + loginTracker);
+				_log.trace("User Info to log in LoginEventTracker:" + loginTracker);
 				LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
 			} else {
-				logger_.warn("User retrieved is null");
+				_log.warn("User retrieved is null");
 			}
 			if (user != null) {
 				session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
@@ -79,7 +97,7 @@ public class LoginEventTracker extends Action {
 					try {
 						sysUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
 					} catch (Exception e) {
-						logger_.warn("System Extended User retrieved is null");
+						_log.warn("System Extended User retrieved is null");
 					}
 					if (sysUserExtended != null) {
 						if (sysUserExtended.getAffiliateIndex() != 0L) {
@@ -93,7 +111,10 @@ public class LoginEventTracker extends Action {
 				}
 			}
 		} catch (Exception ex) {
-			logger_.fatal(ex);
+			_log.fatal(ex);
 		}
 	}
+
+	/** */
+	private static final Log _log = LogFactoryUtil.getLog(TabLeauAuthentication.class);
 }

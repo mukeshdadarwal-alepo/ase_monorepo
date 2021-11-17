@@ -1,0 +1,8 @@
+Bundle-Name: extension-hooks
+Bundle-SymbolicName: com.alepo.se.hooks
+Bundle-Version: 1.0.0
+Export-Package: com.alepo.se.hooks.constants
+-includeresource: @shiro-core-1.1.0.jar,@commons-httpclient-3.1.jar,@commons-codec-1.13.jar
+-sources: true
+-jsp: *.jsp,*.jspf
+-plugin.jsp: com.liferay.ant.bnd.jsp.JspAnalyzerPlugin

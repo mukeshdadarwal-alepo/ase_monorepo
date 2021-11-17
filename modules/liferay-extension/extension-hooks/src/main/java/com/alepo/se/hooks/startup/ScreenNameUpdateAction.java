@@ -18,16 +18,20 @@ package com.alepo.se.hooks.startup;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.util.PropsUtil;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 
 @Component(immediate = true, property = { "key=application.startup.events",
 		"service.ranking:Integer=1000" }, service = LifecycleAction.class)
-public class SystemUserImportAction implements LifecycleAction {
+public class ScreenNameUpdateAction implements LifecycleAction {
 
 	@Activate
 	public void activate() {
@@ -38,10 +42,19 @@ public class SystemUserImportAction implements LifecycleAction {
 
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
-		SystemUserImportHelper helper = new SystemUserImportHelper();
-		helper.importSystemUser();
+		_log.info("processLifecycleEvent");
+
+		try {
+			User user = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
+			user.setScreenName(PropsUtil.get("default.user.screen.name"));
+			UserLocalServiceUtil.updateUser(user);
+
+		} catch (PortalException e) {
+			_log.warn(e.getMessage());
+		}
+		_log.info("ScreenNameUpdater executed");
 	}
 
-	private static final Log _log = LogFactoryUtil.getLog(SystemUserImportAction.class);
+	private static final Log _log = LogFactoryUtil.getLog(ScreenNameUpdateAction.class);
 
 }

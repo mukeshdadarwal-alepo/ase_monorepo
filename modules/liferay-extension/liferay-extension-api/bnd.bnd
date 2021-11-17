@@ -3,12 +3,13 @@ Bundle-SymbolicName: com.alepo.se.extension.api
 Bundle-Version: 1.0.0
 Export-Package: \
 	com.alepo.se.extension.exception,\
+	com.alepo.auth.exceptions,\
 	com.alepo.se.extension.model,\
 	com.alepo.se.extension.service,\
 	com.alepo.se.extension.service.persistence,\
 	com.alepo.se.taglib.util
 -check: EXPORTS
--includeresource: META-INF/service.xml=../liferay-extension-service/service.xml,@shiro-core-1.1.0.jar
+-includeresource: META-INF/service.xml=../liferay-extension-service/service.xml
 -sources: true
 Web-ContextPath: /SystemUserImportHookExt
 -jsp: *.jsp,*.jspf
