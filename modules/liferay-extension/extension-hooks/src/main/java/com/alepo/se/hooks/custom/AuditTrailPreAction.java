@@ -23,7 +23,7 @@ public class AuditTrailPreAction implements LifecycleAction {
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
-		System.out.println("servlet.service.events.pre=" + lifecycleEvent);
+		//System.out.println("AuditTrailPreAction servlet.service.events.pre=" + lifecycleEvent);
 
 		if (_log.isInfoEnabled()) {
 			_log.info("AuditTrailPreAction");

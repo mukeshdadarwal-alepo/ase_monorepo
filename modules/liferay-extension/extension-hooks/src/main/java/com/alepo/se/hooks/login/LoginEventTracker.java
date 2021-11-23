@@ -51,7 +51,6 @@ public class LoginEventTracker implements LifecycleAction {
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
-		System.out.println("logout.events.pre=" + lifecycleEvent);
 
 		if (_log.isInfoEnabled()) {
 			_log.info("Logout Post Action");
@@ -116,5 +115,5 @@ public class LoginEventTracker implements LifecycleAction {
 	}
 
 	/** */
-	private static final Log _log = LogFactoryUtil.getLog(TabLeauAuthentication.class);
+	private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);
 }

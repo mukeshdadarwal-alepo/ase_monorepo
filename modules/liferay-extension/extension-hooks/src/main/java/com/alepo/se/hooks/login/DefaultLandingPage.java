@@ -6,7 +6,6 @@ package com.alepo.se.hooks.login;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.conf.ConfUtil;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.events.Action;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
@@ -145,9 +144,6 @@ public class DefaultLandingPage implements LifecycleAction {
 		LicenseMessageLoader(request);
 	}
 
-	/** The _log. */
-	private static Log _log = LogFactory.getLog(DefaultLandingPage.class);
-
 	/*
 	 * sets LicenseExpiryNotificationSender instance in the session which will be
 	 * used in to get License expiry message to display on the header of all pages
@@ -162,4 +158,7 @@ public class DefaultLandingPage implements LifecycleAction {
 			_log.error(e.getMessage());
 		}
 	}
+
+	/** The _log. */
+	private static Log _log = LogFactory.getLog(DefaultLandingPage.class);
 }

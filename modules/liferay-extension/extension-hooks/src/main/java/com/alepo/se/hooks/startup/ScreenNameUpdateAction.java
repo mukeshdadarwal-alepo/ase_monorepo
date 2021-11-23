@@ -46,8 +46,10 @@ public class ScreenNameUpdateAction implements LifecycleAction {
 
 		try {
 			User user = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
-			user.setScreenName(PropsUtil.get("default.user.screen.name"));
-			UserLocalServiceUtil.updateUser(user);
+			if (!PropsUtil.get("default.user.screen.name").equals(user.getScreenName())) {
+				user.setScreenName(PropsUtil.get("default.user.screen.name"));
+				UserLocalServiceUtil.updateUser(user);
+			}
 
 		} catch (PortalException e) {
 			_log.warn(e.getMessage());
