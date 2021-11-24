@@ -43,7 +43,7 @@ import org.apache.log4j.MDC;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
-@Component(immediate = true, service = DelegateHandlerService.class)
+@Component(property = { "service.ranking:Integer=100" }, service = DelegateHandlerService.class)
 public class DelegateHandler implements DelegateHandlerService, AopService {
 
 	/** The delegate request handler_. */

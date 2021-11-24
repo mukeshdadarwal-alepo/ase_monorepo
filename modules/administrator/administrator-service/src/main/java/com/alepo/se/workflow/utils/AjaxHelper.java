@@ -3,8 +3,8 @@
  */
 package com.alepo.se.workflow.utils;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;

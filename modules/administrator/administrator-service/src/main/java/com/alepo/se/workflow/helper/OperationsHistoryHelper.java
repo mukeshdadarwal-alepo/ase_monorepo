@@ -3,12 +3,12 @@
  */
 package com.alepo.se.workflow.helper;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.OperationLimits;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
 import com.alepo.se.utils.exception.AlepoCustomException;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;

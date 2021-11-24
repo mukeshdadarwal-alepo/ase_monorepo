@@ -25,7 +25,7 @@
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.administrator.service.persistence.*"%>
 <%@page import="com.alepo.se.administrator.service.*"%>
-<%@page import="com.alepo.se.workflow.conf.*"%>
+<%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <portlet:renderURL var="renderURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
 <portlet:actionURL var="actionURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>

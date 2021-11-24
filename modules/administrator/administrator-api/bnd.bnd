@@ -1,13 +1,15 @@
 Bundle-Name: Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
 Bundle-Version: 1.0.0
-Export-Package:\
+Export-Package: \
 	com.alepo.se.administrator.exception,\
 	com.alepo.se.administrator.model,\
 	com.alepo.se.administrator.service,\
 	com.alepo.se.administrator.service.persistence,\
 	com.alepo.se.administrator.custom.exception,\
+	com.alepo.se.administrator.conf,\
 	com.alepo.se.administrator.specs,\
-	com.alepo.se.administrator.pojo
+	com.alepo.se.administrator.pojo,\
+	com.alepo.se.administrator.security
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../administrator-service/service.xml

@@ -3,12 +3,12 @@
  */
 package com.alepo.se.workflow.helper;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationLimitsLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.utils.exception.AlepoCustomException;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;

@@ -7,11 +7,13 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.FileUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
 import java.text.DateFormat;
@@ -54,7 +56,7 @@ public class PipelineImportHelper {
 			Arrays.sort(listFiles);
 			for (File srcFile : listFiles) {
 				_log.info("Pipeline files to be imported:" + srcFile.getName());
-				if (srcFile.exists() && srcFile.getName().startsWith("export")) {
+				if (srcFile.exists() && srcFile.isFile() && srcFile.getName().startsWith("export")) {
 					boolean isFileAlreadyImported = false;
 					for (File alreadyImported : importedpipelineDir.listFiles()) {
 						if (alreadyImported.getName().split("__")[0].equals(srcFile.getName().split("\\.")[0])) {
@@ -111,10 +113,11 @@ public class PipelineImportHelper {
 	}
 
 	private String getDBSpecificPipelineExportFolder() throws Exception {
-		String folderName = PropsUtil.get("jdbc.default.driverClassName");
-		if (folderName.contains("mysql") || folderName.contains("mariadb")) {
+		DBType dbType = DBManagerUtil.getDB().getDBType();
+		String folderName = StringPool.BLANK;
+		if (dbType.equals(DBType.MARIADB) || dbType.equals(DBType.MYSQL)) {
 			folderName = "mysql";
-		} else if (folderName.contains("oracle")) {
+		} else if (dbType.equals(DBType.ORACLE)) {
 			folderName = "oracle";
 		}
 		return folderName;

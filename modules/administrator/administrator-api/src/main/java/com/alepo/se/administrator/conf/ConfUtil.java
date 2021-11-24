@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.workflow.conf;
+package com.alepo.se.administrator.conf;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;

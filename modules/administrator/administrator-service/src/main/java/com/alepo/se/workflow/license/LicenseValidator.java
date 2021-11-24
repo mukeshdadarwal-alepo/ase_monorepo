@@ -3,9 +3,9 @@
  */
 package com.alepo.se.workflow.license;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.utils.exception.LicenseValidationException;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;

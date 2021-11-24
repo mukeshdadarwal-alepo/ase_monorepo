@@ -6,7 +6,6 @@ Liferay-Service: true
 -dsannotations-options: inherit
 Export-Package:\
 	com.alepo.se.administrator.model.impl,\
-	com.alepo.se.workflow.conf,\
     com.alepo.se.workflow.constants,\
     com.alepo.se.workflow.handler,\
     com.alepo.se.workflow.handler.api,\
@@ -18,7 +17,7 @@ Export-Package:\
     com.alepo.se.workflow.service,\
     com.alepo.se.workflow.service.tracker,\
     com.alepo.se.workflow.handler.resourcebundle,\
-    com.alepo.se.workflow.annotations
+    com.alepo.se.workflow.annotations,\
 
 Import-Package: com.alepo.se.administrator.processor.list,\
 	*
