@@ -23,7 +23,7 @@ import org.apache.commons.lang.StringUtils;
 public final class StatusCodeUtil {
 
 	/** The Constant SEPARATOR. */
-	private static final String SEPARATOR = "\n--------------------------------------------------------------------------";
+	private static final String SEPARATOR = "";
 	/** The logger. */
 	private static Log logger = LogFactoryUtil.getLog(StatusCodeUtil.class);
 	private ResourceBundle resourceBundle;
