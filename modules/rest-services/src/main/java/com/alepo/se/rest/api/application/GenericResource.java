@@ -112,4 +112,24 @@ public class GenericResource extends RestResource {
 		return restResponse.createResponse(true);
 	}
 
+	/**
+	 * Perform operation on subscriber.
+	 *
+	 * @param authHeader    the auth header
+	 * @param subscriberId  the subscriber id
+	 * @param operationName the operation name
+	 * @param formParams    the form params
+	 * @return the response
+	 */
+	@POST
+	@Path("initializepipeline")
+	@Produces(MediaType.APPLICATION_JSON)
+	@Consumes({ "application/xml", "application/json", "application/x-www-form-urlencoded" })
+	public Response initializePipeline(@HeaderParam("Authorization") String authHeader,
+			@PathParam("operationName") String operationName, MultivaluedMap<String, String> formParams,
+			@Context HttpServletRequest httpServletRequest) {
+		formParams.add("operation", operationName);
+		RestResponse restResponse = this.getRestLocalService().initializePipeline();
+		return restResponse.createResponse(true);
+	}
 }

@@ -1,12 +1,14 @@
 package com.alepo.se.rest.api.impl;
 
+import com.alepo.se.custom.handler.listener.BeanExample;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -76,4 +78,17 @@ public class RestImpl implements RestService {
 	}
 
 	private DelegateHandlerService _delegateHandlerService;
+
+	@Override
+	public RestResponse initializePipeline() {
+		DelegateResponse delegateResponse = DelegateResponse.createResponse();
+		delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+		try {
+			PipelineImportHelper helper = new PipelineImportHelper();
+			helper.importPipeline();
+		} catch (RuntimeException e) {
+			// TODO: handle exception
+		}
+		return RestConverter.createRestResponse(delegateResponse);
+	}
 }
