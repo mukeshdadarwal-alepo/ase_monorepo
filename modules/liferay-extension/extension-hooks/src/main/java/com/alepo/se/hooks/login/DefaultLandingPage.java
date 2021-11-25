@@ -3,8 +3,8 @@
  */
 package com.alepo.se.hooks.login;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;

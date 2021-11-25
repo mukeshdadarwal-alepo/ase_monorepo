@@ -1,9 +1,9 @@
 package com.alepo.se.hooks.custom;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.LogedInTableauClientIp;
 import com.alepo.se.administrator.model.impl.LogedInTableauClientIpImpl;
 import com.alepo.se.administrator.service.LogedInTableauClientIpLocalServiceUtil;
-import com.alepo.se.workflow.conf.ConfUtil;
 import com.alepo.se.workflow.helper.TabLeauUtil;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;

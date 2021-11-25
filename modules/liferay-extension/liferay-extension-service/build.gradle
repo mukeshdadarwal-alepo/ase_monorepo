@@ -1,7 +1,7 @@
 dependencies {
 	compile project(":modules:liferay-extension:liferay-extension-api")
-
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
 }
 
 buildService {

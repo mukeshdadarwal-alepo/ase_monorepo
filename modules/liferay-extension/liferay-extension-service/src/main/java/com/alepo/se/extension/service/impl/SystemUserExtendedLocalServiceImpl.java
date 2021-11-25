@@ -15,7 +15,6 @@
 package com.alepo.se.extension.service.impl;
 
 import com.alepo.se.extension.service.base.SystemUserExtendedLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;
@@ -24,25 +23,21 @@ import org.osgi.service.component.annotations.Component;
  * The implementation of the system user extended local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.extension.service.SystemUserExtendedLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are
+ * added, rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.extension.service.SystemUserExtendedLocalService</code>
+ * interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security
+ * checks based on the propagated JAAS credentials because this service can only
+ * be accessed from within the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see SystemUserExtendedLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.extension.model.SystemUserExtended",
-	service = AopService.class
-)
-public class SystemUserExtendedLocalServiceImpl
-	extends SystemUserExtendedLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.extension.model.SystemUserExtended", service = AopService.class)
+public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.extension.service.SystemUserExtendedLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil</code>.
-	 */
 }
