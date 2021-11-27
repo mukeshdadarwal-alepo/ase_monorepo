@@ -1,0 +1,86 @@
+package com.alepo.se.extension.filters;
+
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
+import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceHandler;
+
+import java.io.IOException;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.Map.Entry;
+import java.util.Set;
+
+import javax.servlet.Filter;
+import javax.servlet.FilterChain;
+import javax.servlet.FilterConfig;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+
+/**
+ * @author Vitaliy Koshelenko
+ */
+@Component(immediate = true, property = { "servlet-context-name=", "servlet-filter-name=Keycloak Login Filter",
+		"url-pattern=/c/portal/login" }, service = Filter.class)
+public class KeycloakLoginFilter implements Filter {
+
+	@Override
+	public void init(FilterConfig filterConfig) {
+	}
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
+			throws IOException, ServletException {
+		try {
+			_log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
+			HttpServletRequest request = (HttpServletRequest) servletRequest;
+			HttpServletResponse response = (HttpServletResponse) servletResponse;
+
+			Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
+			for (Entry<String, String[]> entry : entrySet) {
+				_log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
+				request.setAttribute("redirect1", entry.getValue().length > 0 ? entry.getValue()[0] : "xyz");
+			}
+			// Get OpenId Providers
+			Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
+					.getOpenIdConnectProviderNames(PortalUtil.getDefaultCompanyId());
+			if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty()) {
+				filterChain.doFilter(servletRequest, servletResponse);
+				return;
+			}
+
+			// Get first OpenID Provider
+			String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
+
+			HttpSession session = request.getSession(false);
+			session.setAttribute("redirect_uri", "redirect_urixyz");
+			// Request Provider's authentication
+			openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
+
+		} catch (Exception e) {
+			_log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
+		} finally {
+			filterChain.doFilter(servletRequest, servletResponse);
+		}
+	}
+
+	@Override
+	public void destroy() {
+	}
+
+	@Reference
+	private OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
+	@Reference
+	private OpenIdConnectServiceHandler openIdConnectServiceHandler;
+
+	private static final Log _log = LogFactoryUtil.getLog(KeycloakLoginFilter.class);
+}

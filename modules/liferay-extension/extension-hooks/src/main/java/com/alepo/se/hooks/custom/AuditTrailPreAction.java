@@ -6,6 +6,9 @@ import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.Set;
+import java.util.Map.Entry;
+
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
@@ -23,11 +26,16 @@ public class AuditTrailPreAction implements LifecycleAction {
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
-		//System.out.println("AuditTrailPreAction servlet.service.events.pre=" + lifecycleEvent);
+		// System.out.println("AuditTrailPreAction servlet.service.events.pre=" +
+		// lifecycleEvent);
 
 		if (_log.isInfoEnabled()) {
 			_log.info("AuditTrailPreAction");
 		}
+
+		Set<Entry<String, String[]>> entrySet = lifecycleEvent.getRequest().getParameterMap().entrySet();
+		for (Entry<String, String[]> entry : entrySet)
+			_log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
 
 	}
 

@@ -19,10 +19,13 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.util.Arrays;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
+import java.util.Map.Entry;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -51,9 +54,8 @@ public class LoginEventTracker implements LifecycleAction {
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
-
 		if (_log.isInfoEnabled()) {
-			_log.info("Logout Post Action");
+			_log.info("Login Post Action");
 		}
 
 		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
@@ -66,6 +68,10 @@ public class LoginEventTracker implements LifecycleAction {
 			User user = PortalUtil.getUser(request);
 			SystemUserExtended sysUserExtended = null;
 			HttpSession session = request.getSession();
+			_log.trace("Key: " + request.getSession().getAttribute("redirect_uri"));
+			Set<Entry<String, String[]>> entrySet = request.getParameterMap().entrySet();
+			for (Entry<String, String[]> entry : entrySet)
+				_log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
 			if (user != null) {
 				LoginTracker loginTracker = LoginTrackerLocalServiceUtil
 						.createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
@@ -109,6 +115,7 @@ public class LoginEventTracker implements LifecycleAction {
 					}
 				}
 			}
+			response.sendRedirect("/group/admin");
 		} catch (Exception ex) {
 			_log.fatal(ex);
 		}
