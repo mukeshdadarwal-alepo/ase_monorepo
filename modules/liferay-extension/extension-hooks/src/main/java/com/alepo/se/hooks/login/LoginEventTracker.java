@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.struts.LastPath;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.Arrays;
@@ -115,7 +116,11 @@ public class LoginEventTracker implements LifecycleAction {
 					}
 				}
 			}
-			response.sendRedirect("/group/admin");
+			if (request.getSession().getAttribute("LAST_PATH") != null) {
+				LastPath lastPathObj = (LastPath) request.getSession().getAttribute("LAST_PATH");
+				response.sendRedirect(lastPathObj.getPath());
+			}
+			// response.sendRedirect(location);
 		} catch (Exception ex) {
 			_log.fatal(ex);
 		}
