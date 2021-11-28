@@ -1,2 +1,0 @@
-java -jar liquibase.jar update
-create database lportaltest character set utf8;
