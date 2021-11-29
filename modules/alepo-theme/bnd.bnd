@@ -1,5 +1,5 @@
-Bundle-Name: alepo-theme
-Bundle-SymbolicName: alepo.theme
+Bundle-Name: Alepo Theme
+Bundle-SymbolicName: com.alepo.se.theme
 Bundle-Version: 1.0.0
 Liferay-Theme-Contributor-Type: alepo-theme
 Web-ContextPath: /alepo-theme-theme-contributor
