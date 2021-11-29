@@ -1,6 +1,5 @@
 package com.alepo.se.rest.api.impl;
 
-import com.alepo.se.custom.handler.listener.BeanExample;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -87,8 +86,9 @@ public class RestImpl implements RestService {
 			PipelineImportHelper helper = new PipelineImportHelper();
 			helper.importPipeline();
 		} catch (RuntimeException e) {
-			// TODO: handle exception
+			_logger.debug("RuntimeException ..." + e.getLocalizedMessage());
 		}
 		return RestConverter.createRestResponse(delegateResponse);
 	}
+
 }

@@ -16,7 +16,6 @@
 package com.alepo.se.rest.api.service;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
-import com.alepo.se.utils.exception.AlepoCustomException;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
@@ -33,8 +32,6 @@ public interface RestService {
 	public RestResponse put(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 
 	public RestResponse delete(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
-
-	public RestResponse test();
 
 	public RestResponse initializePipeline();
 }
