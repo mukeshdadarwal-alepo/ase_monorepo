@@ -9,3 +9,12 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SystemConfigurationsUpdateP
 [updateSystemConfiguration][This Operation is used to delete Inventory items.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"update"}
+
+[beanShellExample][This Operation is used to delete Inventory items.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentnumber
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.administrator.conf.ConfUtil;
+String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath","Message.properties"); 
+ctx.setValue("outputfilePath", outputfilePath);
+</beanshell>
