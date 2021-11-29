@@ -19,7 +19,9 @@
 <@liferay_util["include"] page=body_top_include />
 
 <div class="d-flex flex-column min-vh-100">
-	<@liferay.control_menu />
+	<#if show_control_menu>
+        <@liferay.control_menu />
+    </#if>
 
 	<div class="d-flex flex-column flex-fill" id="wrapper">
 		<#if show_header>
