@@ -21,6 +21,17 @@ Export-Package:\
     com.alepo.se.administrator.processor.list,\
     com.alepo.se.workflow.handler.listener,\
     com.alepo.se.workflow.service.executor
+Import-Package:\
+	!com.thoughtworks.xstream.*,\
+	\
+	!javax.swing.*,\
+	\
+	!org.apache.commons.cli.*,\
+	!org.apache.ivy.*,\
+	\
+	!org.fusesource.jansi.*,\
+	\
+	*
 DynamicImport-Package: *
 -includeresource: @json-20210307.jar
 -liferay-aggregate-resource-bundles: \
