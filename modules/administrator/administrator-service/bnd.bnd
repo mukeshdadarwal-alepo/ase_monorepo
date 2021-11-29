@@ -18,8 +18,10 @@ Export-Package:\
     com.alepo.se.workflow.service.tracker,\
     com.alepo.se.workflow.handler.resourcebundle,\
     com.alepo.se.workflow.annotations,\
-
-Import-Package: com.alepo.se.administrator.processor.list,\
-	*
+    com.alepo.se.administrator.processor.list,\
+    com.alepo.se.workflow.handler.listener,\
+    com.alepo.se.workflow.service.executor
+DynamicImport-Package: *
+-includeresource: @json-20210307.jar
 -liferay-aggregate-resource-bundles: \
 	com.liferay.blade.resource.bundle
