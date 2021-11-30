@@ -12,6 +12,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.utils.exception.LicenseValidationException;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
@@ -178,6 +179,7 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 	 * @param ctx the ctx
 	 * @return the delegate response
 	 */
+	@Loggable(level = "INFO")
 	public DelegateResponse process(DelegateContext ctx) {
 		putMDCValuesInContext(ctx);
 		return process(ctx, ctx.getOperationCode());
@@ -277,7 +279,7 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 		setDataStampInContext(ctx);
 		addUserInContext(ctx);
 		// LicenseValidator check added to check user limit throws
-		validateLicence(ctx);
+		// validateLicence(ctx);
 		// execute prelisteners
 		executePreListeners(ctx);
 		// create record for taking operation lock

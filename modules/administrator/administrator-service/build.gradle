@@ -1,6 +1,25 @@
+compileJava {
+	setActions([])
+
+	doLast {
+		ant.taskdef classpath: configurations.ajc.asPath, resource: "org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties"
+
+		ant.iajc(classpath: compileJava.classpath.asPath, destDir: compileJava.destinationDir, source: compileJava.sourceCompatibility, target: compileJava.targetCompatibility, XlintFile: "src/main/resources/com/alepo/se/administrator/aspectj/Xlint.properties") {
+			sourceRoots {
+				sourceSets.main.java.srcDirs.each {
+					File dir ->
+
+					pathelement location: dir
+				}
+			}
+		}
+	}
+}
+
 configurations {
     // configuration that holds jars to include in the jar
     extraLibs
+    ajc
 }
 dependencies {
     compile group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
@@ -17,6 +36,10 @@ dependencies {
 	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
 	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	//
+	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
+	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
+	compile group: "org.aspectj", name: "aspectjweaver", version: "1.9.5"
 	//
 	extraLibs fileTree("../../../libs") {include "*.jar"}
     configurations.compile.extendsFrom(configurations.extraLibs)
