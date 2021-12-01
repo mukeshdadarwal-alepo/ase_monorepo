@@ -97,7 +97,7 @@ public class LoggingAspect {
 
 	@AfterReturning(pointcut = "execution(* com.alepo.se.administrator.service.base.*ServiceBaseImpl.update*(..))", returning = "objectToLog")
 	public void logAfterReturningUpdateEntity(JoinPoint joinPoint, Object objectToLog) throws Throwable {
-		_logger.info(("****Entity Update 6" + objectToLog.getClass().getName());
+		_logger.info("****Entity Update 6" + objectToLog.getClass().getName());
 
 		// Method Information
 		MethodSignature signature = (MethodSignature) joinPoint.getSignature();
