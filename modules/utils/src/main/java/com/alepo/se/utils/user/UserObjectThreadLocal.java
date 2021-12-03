@@ -40,17 +40,18 @@ public class UserObjectThreadLocal {
 		if (_log.isDebugEnabled()) {
 			_log.debug("getObject: " + threadObject);
 		}
-		if (threadObject == null) {
-			try {
+		try {
+			if (threadObject == null) {
 				ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
 				User u = UserLocalServiceUtil.getUser(serviceContext.getGuestOrUserId());
 				UserThreadObject thObj = new UserThreadObject(u);
 				thObj.setRemoteIp(serviceContext.getRemoteAddr());
 				setObject(thObj);
 				return thObj;
-			} catch (Exception e) {
 			}
+		} catch (Exception e) {
 		}
+
 		return threadObject;
 	}
 

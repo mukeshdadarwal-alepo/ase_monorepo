@@ -168,6 +168,8 @@ public final class CommonUtils {
 	 * @return the int value of Ip adress
 	 */
 	public long convertIpIntoLong(String ipadreess1) {
+		if (StringUtils.isEmpty(ipadreess1))
+			return 0L;
 		String addresType = getIpAddressType(ipadreess1);
 		String[] splitContent = null;
 		if (addresType != null) {
@@ -281,11 +283,11 @@ public final class CommonUtils {
 	public static Locale getUserLocale() {
 		long userId = ServiceContextThreadLocal.getServiceContext().getUserId();
 		try {
-			//TODO : Handle default user
+			// TODO : Handle default user
 			User user = UserLocalServiceUtil.getUser(userId);
 			return user.getLocale();
 		} catch (PortalException e) {
-			//e.printStackTrace();
+			// e.printStackTrace();
 		}
 		return Locale.getDefault();
 	}
