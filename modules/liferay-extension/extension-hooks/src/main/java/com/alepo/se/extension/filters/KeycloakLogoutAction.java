@@ -1,5 +1,6 @@
 package com.alepo.se.extension.filters;
 
+import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
@@ -14,6 +15,9 @@ import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
+import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
+
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -21,6 +25,7 @@ import javax.portlet.PortletPreferences;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.util.Collection;
+import java.util.Map;
 
 /**
  * @author Vitaliy Koshelenko
@@ -28,11 +33,20 @@ import java.util.Collection;
 @Component(immediate = true, property = "key=logout.events.post", service = LifecycleAction.class)
 public class KeycloakLogoutAction implements LifecycleAction {
 
+	@Activate
+	public void activate(Map<String, Object> properties) {
+		_log.info("activate");
+		openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
+	}
+
 	@SuppressWarnings("unchecked")
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
 		try {
+			if (!openIdConnectConfiguration.enabled()) {
+				return;
+			}
 			HttpServletRequest request = lifecycleEvent.getRequest();
 			HttpServletResponse response = lifecycleEvent.getResponse();
 			_log.trace("KeycloakLoginFilter: " + request.getRequestURI());
@@ -76,5 +90,6 @@ public class KeycloakLogoutAction implements LifecycleAction {
 	@Reference
 	private OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
 
+	private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
 	private static final Log _log = LogFactoryUtil.getLog(KeycloakLogoutAction.class);
 }

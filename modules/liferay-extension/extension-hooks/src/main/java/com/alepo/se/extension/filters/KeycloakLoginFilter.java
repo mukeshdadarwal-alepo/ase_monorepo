@@ -1,14 +1,17 @@
 package com.alepo.se.extension.filters;
 
+import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceHandler;
+import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
 
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
@@ -22,6 +25,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -32,6 +36,12 @@ import org.osgi.service.component.annotations.Reference;
 		"url-pattern=/c/portal/login" }, service = Filter.class)
 public class KeycloakLoginFilter implements Filter {
 
+	@Activate
+	public void activate(Map<String, Object> properties) {
+		_log.info("activate");
+		openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
+	}
+
 	@Override
 	public void init(FilterConfig filterConfig) {
 	}
@@ -41,6 +51,10 @@ public class KeycloakLoginFilter implements Filter {
 	public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
 			throws IOException, ServletException {
 		try {
+			if (!openIdConnectConfiguration.enabled()) {
+				filterChain.doFilter(servletRequest, servletResponse);
+				return;
+			}
 			_log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
 			HttpServletRequest request = (HttpServletRequest) servletRequest;
 			HttpServletResponse response = (HttpServletResponse) servletResponse;
@@ -57,7 +71,6 @@ public class KeycloakLoginFilter implements Filter {
 				filterChain.doFilter(servletRequest, servletResponse);
 				return;
 			}
-
 			// Get first OpenID Provider
 			String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
 
@@ -82,5 +95,7 @@ public class KeycloakLoginFilter implements Filter {
 	@Reference
 	private OpenIdConnectServiceHandler openIdConnectServiceHandler;
 
+	private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
+	//
 	private static final Log _log = LogFactoryUtil.getLog(KeycloakLoginFilter.class);
 }
