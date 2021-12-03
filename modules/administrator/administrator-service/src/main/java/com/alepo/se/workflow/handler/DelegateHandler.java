@@ -19,7 +19,6 @@ import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.logger.PerformanceLogger;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
-import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -37,10 +36,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.UUID;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -181,20 +177,7 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 	 */
 	@Loggable(level = "INFO")
 	public DelegateResponse process(DelegateContext ctx) {
-		putMDCValuesInContext(ctx);
 		return process(ctx, ctx.getOperationCode());
-	}
-
-	private void putMDCValuesInContext(DelegateContext ctx) {
-		String subscriberIndex = ctx.getStringValue("subscriberIndex");
-		String subscriberId = ctx.getStringValue("subscriberId");
-		String requestId = StringUtils.isNotEmpty(ctx.getStringValue("transactionId"))
-				? ctx.getStringValue("transactionId")
-				: MDC.get("RequestId") != null ? MDC.get("RequestId").toString() : UUID.randomUUID().toString();
-		MDC.put("subscriberIndex", subscriberIndex);
-		MDC.put("subscriberId", subscriberId);
-		MDC.put("RequestId", requestId);
-		MDC.put("instanceId", Subsystem.INSTANCE_ID);
 	}
 
 	/**
@@ -205,11 +188,6 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 	 * @return the delegate response
 	 */
 	public DelegateResponse process(DelegateContext ctx, String operation) {
-		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-		_logger.info("serviceContext :" + serviceContext);
-		_logger.info("serviceContext Remote IP :" + serviceContext.getRemoteAddr());
-		User user = UserObjectThreadLocal.getObject().getUser();
-		_logger.info("user : " + user);
 		long startTime = System.currentTimeMillis();
 		DelegateResponse response = new DelegateResponse();
 		try {
@@ -252,15 +230,8 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 					processTime, response.getStatusCode(), response.getStatusMessage());
 			DelegateHandlerThreadLocal.getThreadObect().reset();
 			DelegateHandlerThreadLocal.setObject(null);
-			removeMDCvaluesFromContext();
 		}
 		return response;
-	}
-
-	private void removeMDCvaluesFromContext() {
-		MDC.remove("subscriberIndex");
-		MDC.remove("subscriberId");
-		MDC.remove("RequestId");
 	}
 
 	/**
@@ -279,7 +250,7 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 		setDataStampInContext(ctx);
 		addUserInContext(ctx);
 		// LicenseValidator check added to check user limit throws
-		// validateLicence(ctx);
+		validateLicence(ctx);
 		// execute prelisteners
 		executePreListeners(ctx);
 		// create record for taking operation lock

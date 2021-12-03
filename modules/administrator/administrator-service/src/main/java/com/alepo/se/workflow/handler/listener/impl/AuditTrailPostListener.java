@@ -3,6 +3,7 @@
  */
 package com.alepo.se.workflow.handler.listener.impl;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -11,10 +12,14 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
-import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -42,11 +47,31 @@ public class AuditTrailPostListener implements DelegatePostOperationListener {
 
 	private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
 
+	List<String> defaultSkipOperationName = new ArrayList<>();
+
+	List<String> defaultSkipTableNames = new ArrayList<>();
+
+	List<String> skipTableList = new ArrayList<>();
+
 	@Activate
 	protected void activate(BundleContext bundleContext) {
 		_logger.debug("OperationRestrictionListener.activate()");
 		try {
 			_delegateHandlerService.registerPostListener(this);
+			//
+			defaultSkipTableNames = Arrays.asList("ACTIONLOG", "OPERATIONSHISTORY", "OPERATIONSERRORHISTORY",
+					"CONFIGURATIONS", "BATCHIMPORTEDRECORDS", "BATCHIMPORTFILES", "STOCKTRANSFERNOTES",
+					"STOCKTRANSFERITEMS", "NOTIFICATIONS", "WEBPAYMENTLOGS", "WEBPAYMENTRETRYRESPONSE",
+					"PACKAGEADVISORLOG", "PACKAGEADVISORACTIVITYLOG", "PROVISIONINGRETRYLOGS", "PROVISIONINGLOGS",
+					"LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY",
+					"TROUBLETICKETSHISTORY", "ENTITYLOCKS", "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER",
+					"USERBANKLOG");
+			//
+			skipTableList = Arrays.asList(SystemConfigurationsLocalServiceUtil
+					.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(","));
+			//
+			defaultSkipOperationName = Arrays.asList("addSubscriberMigration");
+
 		} catch (Exception ex) {
 			_logger.error("Error in executing post response", ex);
 		}
@@ -59,16 +84,18 @@ public class AuditTrailPostListener implements DelegatePostOperationListener {
 
 	@Override
 	public void processResponse(DelegateContext ctx, DelegateResponse response) {
+
 		AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
 		if (response.getStatusCode() == 0 && threadObect.getList().size() > 0) {
-			String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
 			Runnable thread = new AuditTrailAsyncDBWriterThread(AuditTrailThreadLocal.getThreadObect().getList(), ctx,
-					requestId, UserObjectThreadLocal.getObject());
+					GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK), UserObjectThreadLocal.getObject(),
+					defaultSkipTableNames, skipTableList, defaultSkipOperationName);
 			executor.execute(thread);
 		} else {
 			_logger.warn("Skipping audit log writing :" + response.getStatusMessage());
 			threadObect.clearList();
 		}
+
 	}
 
 	private static class AsyncThreadFactory implements ThreadFactory {

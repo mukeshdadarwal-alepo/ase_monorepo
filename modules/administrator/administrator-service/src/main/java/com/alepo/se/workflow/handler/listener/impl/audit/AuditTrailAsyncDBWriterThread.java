@@ -7,7 +7,6 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -17,7 +16,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.LinkedList;
 import java.util.List;
@@ -33,9 +31,13 @@ public class AuditTrailAsyncDBWriterThread implements Runnable {
 	LinkedList<Map<Integer, Object>> actionLogList = new LinkedList<>();
 	private UserThreadObject userThreadObject;
 	DelegateContext context = new DelegateContext();
+	private List<String> defaultSkipTableNames;
+	private List<String> skipTableList;
+	private List<String> defaultSkipOperationName;
 
 	public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, DelegateContext context,
-			String requestId, UserThreadObject userThreadObject) {
+			String requestId, UserThreadObject userThreadObject, List<String> defaultSkipTableNames,
+			List<String> skipTableList, List<String> defaultSkipOperationName) {
 		this.actionLogList = list;
 		this.context = context;
 		String subscriberIndex = context.getStringValue("subscriberIndex");
@@ -43,8 +45,10 @@ public class AuditTrailAsyncDBWriterThread implements Runnable {
 		MDC.put("subscriberIndex", subscriberIndex);
 		MDC.put("subscriberId", subscriberId);
 		MDC.put("RequestId", requestId);
-		MDC.put("instanceId", Subsystem.INSTANCE_ID);
 		this.userThreadObject = userThreadObject;
+		this.defaultSkipTableNames = defaultSkipTableNames;
+		this.skipTableList = skipTableList;
+		this.defaultSkipOperationName = defaultSkipOperationName;
 	}
 
 	@Override
@@ -77,7 +81,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable {
 				ActionLogLocalServiceUtil.addActionLog(actionLog);
 			}
 		} catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException
-				| NoSuchMethodException | InvocationTargetException e) {
+				| NoSuchMethodException | InvocationTargetException | NullPointerException e) {
 			logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
 			logger.debug("With error : " + e.getMessage());
 		}
@@ -132,12 +136,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable {
 	 * @param tableName the table name
 	 * @return true, if successful
 	 */
-	private static boolean canSkipToAuditLog(String tableName) {
-		String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil
-				.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(",");
-		List<String> skipTableList = Arrays.asList(systemConfigurationValues);
-		return !skipTableList.contains(tableName);
-
+	private boolean canSkipToAuditLog(String tableName) {
+		return !(getDefaultSkipOperationName().contains(context.getOperationCode())
+				|| getDefaultSkipTableNames().contains(tableName) || getSkipTableList().contains(tableName));
 	}
 
 	public UserThreadObject getUserThreadObject() {
@@ -146,6 +147,30 @@ public class AuditTrailAsyncDBWriterThread implements Runnable {
 
 	public void setUserThreadObject(UserThreadObject userThreadObject) {
 		this.userThreadObject = userThreadObject;
+	}
+
+	public List<String> getSkipTableList() {
+		return skipTableList;
+	}
+
+	public void setSkipTableList(List<String> skipTableList) {
+		this.skipTableList = skipTableList;
+	}
+
+	public List<String> getDefaultSkipOperationName() {
+		return defaultSkipOperationName;
+	}
+
+	public void setDefaultSkipOperationName(List<String> defaultSkipOperationName) {
+		this.defaultSkipOperationName = defaultSkipOperationName;
+	}
+
+	public List<String> getDefaultSkipTableNames() {
+		return defaultSkipTableNames;
+	}
+
+	public void setDefaultSkipTableNames(List<String> defaultSkipTableNames) {
+		this.defaultSkipTableNames = defaultSkipTableNames;
 	}
 
 }
