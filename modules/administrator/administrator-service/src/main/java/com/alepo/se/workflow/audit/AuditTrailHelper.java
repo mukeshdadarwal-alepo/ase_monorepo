@@ -5,7 +5,6 @@ import com.alepo.se.administrator.model.impl.ActionLogImpl;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
-import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -93,8 +92,7 @@ public class AuditTrailHelper {
 				actionLog.setRecordId(getRecordId(obj, tableName));
 				actionLog.setIPAddress(getRemoteIP());
 				actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName());
-				AuditTrailThreadLocal.getThreadObect().add(actionLog);
-				
+				//AuditTrailThreadLocal.getThreadObect().add(actionLog);
 			}
 		} catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException
 				| NoSuchMethodException | InvocationTargetException e) {

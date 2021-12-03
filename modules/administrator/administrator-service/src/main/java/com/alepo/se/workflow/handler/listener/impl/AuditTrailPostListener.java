@@ -3,6 +3,7 @@
  */
 package com.alepo.se.workflow.handler.listener.impl;
 
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -62,7 +63,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener {
 		if (response.getStatusCode() == 0 && threadObect.getList().size() > 0) {
 			String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
 			Runnable thread = new AuditTrailAsyncDBWriterThread(AuditTrailThreadLocal.getThreadObect().getList(), ctx,
-					requestId);
+					requestId, UserObjectThreadLocal.getObject());
 			executor.execute(thread);
 		} else {
 			_logger.warn("Skipping audit log writing :" + response.getStatusMessage());

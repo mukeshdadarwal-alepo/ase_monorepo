@@ -3,8 +3,6 @@
  */
 package com.alepo.se.workflow.handler.listener.impl.audit;
 
-import com.alepo.se.administrator.model.ActionLog;
-
 import java.util.LinkedList;
 import java.util.Map;
 
@@ -15,17 +13,17 @@ import java.util.Map;
  */
 public class AuditTrailThreadObject {
 
-	private LinkedList<ActionLog> list = new LinkedList<>();
+	private LinkedList<Map<Integer, Object>> list = new LinkedList<>();
 
-	public LinkedList<ActionLog> getList() {
+	public LinkedList<Map<Integer, Object>> getList() {
 		return list;
 	}
 
-	public void setList(LinkedList<ActionLog> list) {
+	public void setList(LinkedList<Map<Integer, Object>> list) {
 		this.list = list;
 	}
 
-	public void add(ActionLog list) {
+	public void add(Map<Integer, Object> list) {
 		this.list.add(list);
 	}
 
