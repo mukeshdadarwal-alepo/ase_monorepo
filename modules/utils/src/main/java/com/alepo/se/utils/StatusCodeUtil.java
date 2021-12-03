@@ -7,7 +7,10 @@ import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.language.UTF8Control;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.util.LocaleUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.Locale;
 import java.util.MissingResourceException;
@@ -126,7 +129,8 @@ public final class StatusCodeUtil {
 	 */
 	private String createStatusMessage(String operation, String statusKey, String... args) {
 		String statusMessage = "";
-		Locale locale = ServiceContextThreadLocal.getServiceContext().getLocale();
+		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+		Locale locale = serviceContext != null ? serviceContext.getLocale() : LocaleUtil.getDefault();
 		String operationStatusKey = getOperationStatusKey(operation, statusKey);
 		String languageKey = getOperationLanguageKey(operation, statusKey, operationStatusKey);
 		statusMessage = getOperationMessage(locale, languageKey, statusKey, operationStatusKey);
