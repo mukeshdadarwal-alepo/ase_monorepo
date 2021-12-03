@@ -298,10 +298,7 @@ public class DelegateHandler implements DelegateHandlerService, AopService {
 			OperationsEvent operationsEvent = OperationsEventLocalServiceUtil
 					.getOperationsEvent(ctx.getOperationCode());
 			ctx.setOperationEvent(operationsEvent);
-		} catch (PortalException pe) {
-			_logger.warn("No operation event exist with name :" + ctx.getOperationCode()
-					+ " in OperationsEvent table , will skip to write operation history");
-		} catch (SystemException e) {
+		} catch (PortalException | SystemException pe) {
 			_logger.warn("No operation event exist with name :" + ctx.getOperationCode()
 					+ " in OperationsEvent table , will skip to write operation history");
 		}

@@ -30,6 +30,7 @@ Import-Package:\
 	!org.apache.ivy.*,\
 	\
 	!org.fusesource.jansi.*,\
+	!org.aspectj.runtime.internal,\
 	\
 	*
 DynamicImport-Package: *
