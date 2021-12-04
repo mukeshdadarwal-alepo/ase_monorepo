@@ -5,35 +5,11 @@ Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
 Export-Package:\
-	com.alepo.se.administrator.model.impl,\
-    com.alepo.se.workflow.constants,\
-    com.alepo.se.workflow.handler,\
-    com.alepo.se.workflow.handler.api,\
-    com.alepo.se.workflow.helper,\
-    com.alepo.se.workflow.pojo,\
-    com.alepo.se.workflow.utils,\
-    com.alepo.se.workflow.utils.context,\
-    com.alepo.se.workflow.processor.base,\
-    com.alepo.se.workflow.service,\
-    com.alepo.se.workflow.service.tracker,\
-    com.alepo.se.workflow.handler.resourcebundle,\
-    com.alepo.se.workflow.annotations,\
-    com.alepo.se.administrator.processor.list,\
-    com.alepo.se.workflow.handler.listener,\
-    com.alepo.se.workflow.service.executor
+	com.alepo.se.administrator.model.impl
 Import-Package:\
-	!com.thoughtworks.xstream.*,\
-	\
-	!javax.swing.*,\
-	\
-	!org.apache.commons.cli.*,\
-	!org.apache.ivy.*,\
-	\
-	!org.fusesource.jansi.*,\
 	!org.aspectj.runtime.internal,\
 	\
-	*
+	*	
 DynamicImport-Package: *
--includeresource: @json-20210307.jar
 -liferay-aggregate-resource-bundles: \
 	com.liferay.blade.resource.bundle
