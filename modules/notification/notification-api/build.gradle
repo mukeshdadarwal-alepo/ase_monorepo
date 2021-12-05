@@ -1,0 +1,21 @@
+configurations {
+    // configuration that holds jars to include in the jar
+    extraLibs
+}
+dependencies {
+	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileInclude group: 'org.json', name: 'json', version: '20210307'
+	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	//
+	extraLibs fileTree("../../../libs") {include "*.jar"}
+    configurations.compile.extendsFrom(configurations.extraLibs)
+}
+
+jar {
+    from {
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+        }
+}

@@ -1,0 +1,12 @@
+dependencies {
+	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
+	compile project(":modules:notification:notification-api")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../notification-api/src/main/java"
+}
+
+group = "com.alepo.se.notification"

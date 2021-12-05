@@ -1,0 +1,1 @@
+create index IX_BA2049BA on notificationlogs (notificationId);

@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.notification.model.EmailRule">
+		<field name="ruleIndex" type="long" />
+		<field name="ruleName" type="String" />
+		<field name="run" type="String" />
+		<field name="runSchedule" type="String" />
+		<field name="runScheduleDescription" type="String" />
+		<field name="emailEventName" type="String" />
+		<field name="smsEventName" type="String" />
+		<field name="deliveryReports" type="String" />
+		<field name="sendDeliveryReportTo" type="String" />
+		<field name="successfulEmails" type="String" />
+		<field name="toSqlStatement" type="String" />
+		<field name="templateIndex" type="long" />
+		<field name="isDisabled" type="int" />
+		<field name="startDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.notification.model.EmailRuleLog">
+		<field name="emailRuleLogIndex" type="long" />
+		<field name="executionTime" type="Date" />
+		<field name="ruleName" type="String" />
+	</model>
+	<model name="com.alepo.se.notification.model.EmailRuleTransactionLog">
+		<field name="emailRuleTransactionLogIndex" type="long" />
+		<field name="emailRuleLogIndex" type="long" />
+		<field name="userIndex" type="String" />
+		<field name="emailEvent" type="String" />
+		<field name="smsEvent" type="String" />
+		<field name="failureReason" type="String" />
+	</model>
+	<model name="com.alepo.se.notification.model.Event">
+		<field name="eventname" type="String" />
+		<field name="eventtype" type="int" />
+		<field name="subject" type="String" />
+		<field name="contents" type="String" />
+		<field name="sentfrom" type="String" />
+		<field name="beforesc" type="String" />
+		<field name="aftersc" type="String" />
+		<field name="custom1" type="String" />
+		<field name="custom2" type="String" />
+		<field name="custom3" type="String" />
+		<field name="custom4" type="String" />
+		<field name="isUpdatableByCustomer" type="boolean" />
+		<field name="displayName" type="String" />
+		<field name="eventCategory" type="int" />
+	</model>
+	<model name="com.alepo.se.notification.model.EventType">
+		<field name="eventtypeid" type="int" />
+		<field name="classname" type="String" />
+		<field name="typename" type="String" />
+		<field name="htmlcontents" type="String" />
+		<field name="fieldconfig" type="String" />
+	</model>
+	<model name="com.alepo.se.notification.model.EventVariables">
+		<field name="variableName" type="String" />
+		<field name="executeScript" type="String" />
+	</model>
+	<model name="com.alepo.se.notification.model.NotificationLog">
+		<field name="notificationLogId" type="long" />
+		<field name="notificationId" type="long" />
+		<field name="createdDate" type="Date" />
+		<field name="processDate" type="Date" />
+		<field name="responseCode" type="int" />
+		<field name="responseString" type="String" />
+		<field name="currentRetryCount" type="int" />
+	</model>
+	<model name="com.alepo.se.notification.model.NotificationObj">
+		<field name="notificationId" type="long" />
+		<field name="contents" type="String" />
+		<field name="createdDate" type="Date" />
+		<field name="lastProcessDate" type="Date" />
+		<field name="responseCode" type="int" />
+		<field name="responseString" type="String" />
+		<field name="retryCount" type="int" />
+		<field name="timetolive" type="long" />
+		<field name="sync" type="boolean" />
+		<field name="eventName" type="String" />
+		<field name="eventTypeIndex" type="long" />
+		<field name="serializedObj" type="String" />
+	</model>
+	<model name="com.alepo.se.notification.model.SMPPConfiguration">
+		<field name="recId" type="int" />
+		<field name="host" type="String" />
+		<field name="port" type="String" />
+		<field name="systemtype" type="String" />
+		<field name="typeofnumberbind" type="String" />
+		<field name="planindicatorbind" type="String" />
+		<field name="servicetype" type="String" />
+		<field name="typeofnumberdest" type="String" />
+		<field name="planindicatordest" type="String" />
+		<field name="esmclass" type="String" />
+		<field name="typeofnumbersource" type="String" />
+		<field name="planindicatorsource" type="String" />
+		<field name="sourceaddress" type="String" />
+		<field name="systemid" type="String" />
+		<field name="password" type="String" />
+	</model>
+</model-hints>

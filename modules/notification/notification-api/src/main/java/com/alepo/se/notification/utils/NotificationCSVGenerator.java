@@ -1,0 +1,102 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.se.notification.utils;
+
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.io.FileOutputStream;
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.io.Writer;
+import java.nio.charset.Charset;
+import java.util.List;
+
+import org.apache.commons.lang.StringUtils;
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class NotificationCSVGenerator is used to generate the CSV notifications.
+ */
+public class NotificationCSVGenerator {
+
+	/** The query. */
+	private final String query;
+	/** The _log. */
+	private final Log _log = LogFactoryUtil.getLog(NotificationCSVGenerator.class);
+	/** The count. */
+	private final int count;
+	/** The headers. */
+	private String[] headers;
+
+	/**
+	 * Instantiates a new notification csv generator.
+	 * 
+	 * @param query the query
+	 * @param count the count
+	 */
+	public NotificationCSVGenerator(String query, int count) {
+		this.query = query;
+		this.count = count;
+		// generateReport();
+	}
+
+	/**
+	 * Instantiates a new notification csv generator.
+	 * 
+	 * @param query   the query
+	 * @param count   the count
+	 * @param headers the headers
+	 */
+	public NotificationCSVGenerator(String query, int count, String[] headers) {
+		this.query = query;
+		this.count = count;
+		this.headers = headers.clone();
+		// generateReport();
+	}
+
+	/**
+	 * Generates the report.
+	 * 
+	 * @return the string
+	 */
+	public String generateReport() {
+		PrintWriter writer = null;
+		String fileName = null;
+		try {
+			long fileId = CounterLocalServiceUtil.increment(NotificationCSVGenerator.class.getName());
+			StringBuffer path = new StringBuffer(System.getProperty("java.io.tmpdir"));
+			fileName = path.append("").append(fileId).append(".csv").toString();
+			List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, count);
+			Writer w = new OutputStreamWriter(new FileOutputStream(fileName), Charset.defaultCharset());
+			writer = new PrintWriter(w);
+			if (headers != null) {
+				writer.append(StringUtils.join(headers, ','));
+				writer.append("\n");
+			}
+			for (Object item : items) {
+				Object obj = item;
+				Object[] values = (Object[]) obj;
+				if (headers != null && headers.length < values.length) {
+					throw new Exception("Header and Values lenght should be same");
+				}
+				writer.append(StringUtils.join(values, ','));
+				writer.append("\n");
+			}
+		} catch (Exception e) {
+			_log.error(e);
+		} finally {
+			try {
+				if (writer != null) {
+					writer.close();
+				}
+			} catch (Exception ex) {
+				_log.error("error in close io " + ex);
+			}
+		}
+		return fileName;
+	}
+}
