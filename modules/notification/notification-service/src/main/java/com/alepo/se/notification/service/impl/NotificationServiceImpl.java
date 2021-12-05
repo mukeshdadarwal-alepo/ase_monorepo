@@ -92,6 +92,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl {
 		TriggerResponse[] response = new TriggerResponse[events.length];
 		LicenseValidator lic = LicenseValidator.getInstance();
 		_log.info("eventName:  " + events[0].getEventName());
+		// TODO: License Check should be removed from here
 		try {
 			lic.checklicenseForAfterExpirey();
 		} catch (LicenseValidationException e1) {

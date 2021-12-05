@@ -84,7 +84,6 @@ public final class DBProcessorImpl implements DBProcessor {
 										.append(trigger.getRequest().getEventName()).toString()));
 			} else {
 				EventType type = EventTypeLocalServiceUtil.getEventType(event.getEventtype());
-				//TODO: Deprecation Fix
 				Notification notObj = (Notification) Class.forName(type.getClassname()).newInstance();
 				notObj.setRequest(trigger.getRequest());
 				notObj.setNotificationId(trigger.getNotificationId());

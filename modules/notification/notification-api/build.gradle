@@ -9,6 +9,9 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileInclude group: 'org.json', name: 'json', version: '20210307'
 	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	compile 'com.sun.mail:jakarta.mail:1.6.6'
+	compileInclude 'org.jsmpp:jsmpp:2.1.1'
+	compileInclude 'com.google.guava:guava:30.1.1-jre'
 	//
 	extraLibs fileTree("../../../libs") {include "*.jar"}
     configurations.compile.extendsFrom(configurations.extraLibs)

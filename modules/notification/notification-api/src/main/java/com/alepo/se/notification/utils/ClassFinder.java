@@ -3,13 +3,15 @@
  */
 package com.alepo.se.notification.utils;
 
-/*
- * ClassFinder.java
- */
-import java.util.HashSet;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Set;
 
-import org.reflections.Reflections;
+import org.osgi.framework.Bundle;
+import org.osgi.framework.FrameworkUtil;
+import org.osgi.framework.InvalidSyntaxException;
+import org.osgi.framework.ServiceReference;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -17,25 +19,27 @@ import org.reflections.Reflections;
  */
 public class ClassFinder {
 
+	protected final Log logger = LogFactoryUtil.getLog(this.getClass());
+
 	/**
-	 * Finds the sub-classes.
+	 * Finds the sub classes.
 	 *
 	 * @param packageName the package name
 	 * @param className   the class name
 	 * @return the sets the
 	 */
-	public Set<String> findSubclasses(String packageName, String className) {
-		Set<String> sets = new HashSet<String>();
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public Set<String> findSubclasses(String packageName, Class claz) {
+		Bundle bundle = FrameworkUtil.getBundle(claz);
 		try {
-			Reflections reflections = new Reflections(packageName);
-			Set<?> subTypesOf = reflections.getSubTypesOf(Class.forName(className));
-			for (Object driver : subTypesOf) {
-				String driverName = ((Class) driver).getName();
-				sets.add(driverName);
-			}
-		} catch (Exception e) {
-			System.out.println(e);
+			Bundle[] bundles = bundle.getBundleContext().getBundles();
+			System.out.println("bundles:" + bundles);
+			ServiceReference<?>[] serviceReferences = bundle.getBundleContext().getServiceReferences(claz.getName(),
+					null);
+		} catch (InvalidSyntaxException e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
 		}
-		return sets;
+		return null;
 	}
 }
