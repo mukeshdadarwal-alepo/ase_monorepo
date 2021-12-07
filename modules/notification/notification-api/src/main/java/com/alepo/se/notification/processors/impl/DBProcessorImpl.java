@@ -24,7 +24,6 @@ import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -208,7 +207,7 @@ public final class DBProcessorImpl implements DBProcessor {
 	public List getFailedEvents(int start, int end) throws DBServiceException {
 		List list = new ArrayList();
 		try {
-			DynamicQuery query = DynamicQueryFactoryUtil.forClass(NotificationObj.class)
+			DynamicQuery query = NotificationObjLocalServiceUtil.dynamicQuery()
 					.add(PropertyFactoryUtil.forName("retryCount")
 							.le(Integer.valueOf(Integer
 									.parseInt(PropertiesUtil.getInstance().getString("notification.event.maxretry")))))

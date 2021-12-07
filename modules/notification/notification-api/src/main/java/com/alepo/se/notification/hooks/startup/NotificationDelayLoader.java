@@ -3,6 +3,7 @@
  */
 package com.alepo.se.notification.hooks.startup;
 
+
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.NotificationMessageListener;
@@ -10,7 +11,6 @@ import com.alepo.se.notification.processors.impl.NotificationMain;
 import com.alepo.se.notification.service.EventLocalServiceUtil;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -164,7 +164,7 @@ public class NotificationDelayLoader extends Thread {
 					if (updateEventType) {
 						String eventKey = event.getEventname().replace(" ", "_");
 						if (prop.containsKey(eventKey)) {
-							DynamicQuery query = DynamicQueryFactoryUtil.forClass(EventType.class)
+							DynamicQuery query = EventTypeLocalServiceUtil.dynamicQuery()
 									.add(PropertyFactoryUtil.forName("typename").eq(prop.get(eventKey)));
 							List resultList = EventTypeLocalServiceUtil.dynamicQuery(query);
 							if (!resultList.isEmpty()) {
