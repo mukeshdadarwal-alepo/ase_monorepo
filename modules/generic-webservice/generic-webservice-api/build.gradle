@@ -1,8 +1,7 @@
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	compileOnly project(":modules:administrator:administrator-api")
-	compileOnly project(":modules:administrator:administrator-service")
     compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'org.apache.axis:axis:1.4'
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
