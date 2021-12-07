@@ -2,10 +2,10 @@ package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.logger.PerformanceLogger;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

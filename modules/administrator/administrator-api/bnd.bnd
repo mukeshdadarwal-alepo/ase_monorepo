@@ -12,21 +12,8 @@ Export-Package: \
 	com.alepo.se.administrator.pojo,\
 	com.alepo.se.administrator.security,\
 	com.alepo.se.administrator.utils,\
-	com.alepo.se.administrator.processor.list,\
-	com.alepo.se.workflow.constants,\
-    com.alepo.se.workflow.handler,\
-    com.alepo.se.workflow.handler.api,\
-    com.alepo.se.workflow.helper,\
-    com.alepo.se.workflow.pojo,\
-    com.alepo.se.workflow.utils,\
-    com.alepo.se.workflow.utils.context,\
-    com.alepo.se.workflow.processor.base,\
-    com.alepo.se.workflow.service,\
-    com.alepo.se.workflow.service.tracker,\
-    com.alepo.se.workflow.annotations,\
-    com.alepo.se.workflow.handler.listener,\
-    com.alepo.se.workflow.service.executor,\
-    com.alepo.se.workflow.handler.listener.impl.audit
+	com.alepo.se.administrator.processor.*,\
+	com.alepo.se.workflow.*
 Import-Package:\
 	!com.thoughtworks.xstream.*,\
 	\
