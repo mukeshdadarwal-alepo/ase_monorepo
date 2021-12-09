@@ -34,14 +34,16 @@ public class NotificationStartupAction implements LifecycleAction {
 	@Activate
 	public void activate() {
 		if (_log.isInfoEnabled()) {
-			_log.info("activate");
+			_log.info("activate......1");
 		}
 	}
 
 	@Override
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+		System.out.println("NotificationStartupAction.processLifecycleEvent()");
 		if (!isRun) {
-			new NotificationDelayLoader().start();
+			Thread helper = new NotificationStartupHelper();
+			helper.start();
 			isRun = true;
 		}
 	}

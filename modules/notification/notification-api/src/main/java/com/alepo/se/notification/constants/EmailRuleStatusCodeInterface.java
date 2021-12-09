@@ -12,7 +12,7 @@ public interface EmailRuleStatusCodeInterface
 {
 
     /** The code success. */
-    int CODE_SUCCESS = 0;
+    int CODE_SUCCESS = 0; 
     
     /** The code fail. */
     int CODE_FAIL = -1;
