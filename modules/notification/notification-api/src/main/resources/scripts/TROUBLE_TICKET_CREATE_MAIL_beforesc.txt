@@ -1,0 +1,37 @@
+import org.apache.commons.lang.StringUtils;	
+import com.alepo.notification.processors.vo.*;
+import com.alepo.product.ase.service.*;
+import com.alepo.product.ase.model.*;
+import java.util.*;
+import com.liferay.portal.security.auth.UserObjectThreadLocal;
+import com.liferay.portal.model.*;
+import com.liferay.portal.service.*;
+
+resultMap.put("departmentEmail","defaultDept@alepo.com"); 
+resultMap.put("AffiliateEmail","default@alepo.com"); 
+if(StringUtils.isNotBlank(resultMap.get("assignedAffiliateIndex")) && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get("assignedAffiliateIndex"))) !=null 
+      && AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get("assignedAffiliateIndex"))).getEmail() != null)
+    {
+ 	resultMap.put("AffiliateEmail",AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(resultMap.get("assignedAffiliateIndex"))).getEmail());  
+}
+if (resultMap.containsKey("TROUBLETICKETINDEX"))
+{
+  	TroubleTickets troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(resultMap.get("troubleTicketIndex")));
+  	resultMap.put("subscriberIndex", String.valueOf(troubleTicket.getSubscriberIndex()));
+  	if (StringUtils.isNotBlank(troubleTicket.getTicketOwner()) && !("0".equals(troubleTicket.getTicketOwner())))
+  	{
+      	logger.info("--------------------------TicketOwner Found");
+    	resultMap.put("agentIndex", troubleTicket.getTicketOwner());
+  	}
+  	else
+  	{
+      	logger.info("--------------------------TicketOwner not sound, we set agent index as logged in user");
+    	resultMap.put("agentIndex", UserObjectThreadLocal.getObject().getUser().getUserId() + "");
+    	logger.debug(UserObjectThreadLocal.getObject().getUser().getEmailAddress());
+  	}
+  	if(troubleTicket.getUserGroupIndex() != null && troubleTicket.getUserGroupIndex() != 0 && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()) !=null 
+      && UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail() != null)
+    {
+  	resultMap.put("departmentEmail", UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicket.getUserGroupIndex()).getEmail());
+    }
+}
