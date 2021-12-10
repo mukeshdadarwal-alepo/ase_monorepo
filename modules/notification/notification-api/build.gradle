@@ -12,6 +12,7 @@ dependencies {
 	compile 'com.sun.mail:jakarta.mail:1.6.6'
 	compileInclude 'org.jsmpp:jsmpp:2.1.1'
 	compileInclude 'com.google.guava:guava:30.1.1-jre'
+	compileInclude group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
 	//
 	extraLibs fileTree("../../../libs") {include "*.jar"}
     configurations.compile.extendsFrom(configurations.extraLibs)
