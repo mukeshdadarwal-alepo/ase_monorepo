@@ -33,7 +33,6 @@ public class ClassFinder {
 		Bundle bundle = FrameworkUtil.getBundle(claz);
 		try {
 			Bundle[] bundles = bundle.getBundleContext().getBundles();
-			System.out.println("bundles:" + bundles);
 			ServiceReference<?>[] serviceReferences = bundle.getBundleContext().getServiceReferences(claz.getName(),
 					null);
 		} catch (InvalidSyntaxException e1) {

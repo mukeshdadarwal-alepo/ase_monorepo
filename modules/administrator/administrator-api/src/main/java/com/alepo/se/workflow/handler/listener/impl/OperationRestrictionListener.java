@@ -17,45 +17,52 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+
 // TODO: Auto-generated Javadoc
 /**
- * The class OperationRestrictionListener receives operation restriction events.
- * The class that is interested in processing a operation restriction event
- * implements this interface and the object created with that class is
- * registered with a component using the component's
- * <code>addOperationRestrictionListener<code> method. When the operation
+ * The class OperationRestrictionListener receives operation restriction events. The class
+ * that is interested in processing a operation restriction event implements this
+ * interface and the object created with that class is registered with a component using
+ * the component's <code>addOperationRestrictionListener<code> method. When the operation
  * restriction event occurs, that object's appropriate method is invoked.
  *
  * @see OperationRestrictionEvent
  */
 @Component(immediate = true, service = DelegatePreOperationListener.class)
-public class OperationRestrictionListener implements DelegatePreOperationListener {
+public class OperationRestrictionListener implements DelegatePreOperationListener
+{
 
-	private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
+    private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
 
-	@Activate
-	protected void activate(BundleContext bundleContext) {
-		_logger.debug("OperationRestrictionListener.activate()");
 
-		try {
-			_delegateHandlerService.registerPreListener(this);
-		} catch (Exception e) {
-			System.out.println("AdministratorBundleActivator.activate()" + e.getMessage());
-		}
-	}
+    @Activate
+    protected void activate(BundleContext bundleContext)
+    {
+        _logger.debug("OperationRestrictionListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPreListener(this);
+        }
+        catch (Exception e)
+        {
+            _logger.error("AdministratorBundleActivator.activate()" + e.getMessage());
+        }
+    }
 
-	@Reference
-	private DelegateHandlerService _delegateHandlerService;
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see com.alepo.delegate.handler.listener.DelegatePreOperationListener#
-	 * processContext(com.alepo.delegate.handler.DelegateContext)
-	 */
-	@Override
-	public void processContext(DelegateContext ctx) throws AlepoCustomException {
-		RestrictionUtil.getInstance().isAllowed(ctx);
-		_logger.info("In OperationRestrictionListener...");
-	}
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.delegate.handler.listener.DelegatePreOperationListener#
+     * processContext(com.alepo.delegate.handler.DelegateContext)
+     */
+    @Override
+    public void processContext(DelegateContext ctx) throws AlepoCustomException
+    {
+        RestrictionUtil.getInstance().isAllowed(ctx);
+        _logger.info("In OperationRestrictionListener...");
+    }
 }
