@@ -45,7 +45,7 @@ public class NotificationStartupAction
     @Activate
     public void activate()
     {
-        _log.info("NotificationStartupAction.doSomething()");
+        _log.info("NotificationStartupAction.activate()");
         Thread helper = new NotificationStartupHelper();
         helper.start();
     }

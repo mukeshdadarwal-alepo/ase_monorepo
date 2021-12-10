@@ -225,7 +225,7 @@ public class NotificationStartupHelper extends Thread
             DestinationConfiguration destinationConfig = DestinationConfiguration.createParallelDestinationConfiguration(destinationName);
             Destination parallelDestination = DestinationFactoryUtil.createDestination(destinationConfig);
             ClassLoader classLoader = NotificationMessageListener.class.getClassLoader();
-            MessageListener messageListener = (MessageListener) classLoader.loadClass(className).newInstance();
+            MessageListener messageListener = (MessageListener) classLoader.loadClass(className).getDeclaredConstructor().newInstance();
             parallelDestination.register(messageListener);
             MessageBusUtil.addDestination(parallelDestination);
         }
