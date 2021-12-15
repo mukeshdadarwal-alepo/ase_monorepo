@@ -13,7 +13,8 @@ Export-Package:\
 	com.alepo.se.notification.processors.intf,\
 	com.alepo.se.notification.utils,\
 	com.alepo.se.notification.hooks.startup,\
-	com.alepo.se.notification.exception.custom
+	com.alepo.se.notification.exception.custom,\
+	com.alepo.se.notification.messagebus.producer
 	
 Import-Package:\
 	!com.thoughtworks.xstream.*,\
