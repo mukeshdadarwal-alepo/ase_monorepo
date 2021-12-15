@@ -6,6 +6,7 @@ package com.alepo.se.notification.hooks.startup;
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.NotificationMessageListener;
+import com.alepo.se.notification.processors.impl.NotificationMain;
 import com.alepo.se.notification.service.EventLocalServiceUtil;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -63,12 +64,12 @@ public class NotificationStartupHelper extends Thread
      */
     private void initializeNotificationEngine()
     {
-        if (!initialized)
+        if (!isInitialized())
         {
             initializeConsumers();
-            importScripts();
-            registerListener();
         }
+        importScripts();
+        registerListener();
     }
 
 
@@ -212,6 +213,7 @@ public class NotificationStartupHelper extends Thread
 
     private void initializeConsumers()
     {
+        NotificationMain.getInstance().initializeActiveMQConsumers();
     }
 
 
@@ -255,5 +257,17 @@ public class NotificationStartupHelper extends Thread
                 _log.error(e);
             }
         }
+    }
+
+
+    public static boolean isInitialized()
+    {
+        return initialized;
+    }
+
+
+    public static void setInitialized(boolean initialized)
+    {
+        NotificationStartupHelper.initialized = initialized;
     }
 }

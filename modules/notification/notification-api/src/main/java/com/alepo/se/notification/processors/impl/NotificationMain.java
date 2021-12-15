@@ -7,6 +7,7 @@
 // Source File Name: NotificationMain.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.se.notification.hooks.startup.NotificationStartupHelper;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
@@ -57,7 +58,7 @@ public final class NotificationMain
     /**
      * Initializes the consumers.
      */
-    public void initializeConsumers()
+    public void initializeActiveMQConsumers()
     {
         initializing.getAndIncrement();
         synchronized (MUTEX)
@@ -66,7 +67,7 @@ public final class NotificationMain
             {
                 reinitializeAllConsumers();
                 FailedEventProcessor.startProcessing();
-                // NotificationDelayLoader.setNotinitialized(false);
+                NotificationStartupHelper.setInitialized(true);
             }
         }
         initializing.getAndDecrement();
@@ -84,8 +85,7 @@ public final class NotificationMain
         {
             if (eventConsumer != null)
             {
-                // TODO:
-                // eventConsumer.doCleanup();
+                eventConsumer.doCleanup();
             }
             startConsumerFactory();
         }
@@ -122,9 +122,7 @@ public final class NotificationMain
             List<EventType> types = EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
             for (EventType type : types)
             {
-                // TODO:
-                // consumersMap.put(type.getTypename(),
-                // eventConsumer.getConsumerCount(type.getTypename()));
+                consumersMap.put(type.getTypename(), eventConsumer.getConsumerCount(type.getTypename()));
             }
         }
         catch (Exception ex)
@@ -145,8 +143,7 @@ public final class NotificationMain
     {
         try
         {
-            // TODO:
-            return 1; // eventConsumer.reInitializeConsumer(consumerId);
+            return eventConsumer.reInitializeConsumer(consumerId);
         }
         catch (Exception ex)
         {

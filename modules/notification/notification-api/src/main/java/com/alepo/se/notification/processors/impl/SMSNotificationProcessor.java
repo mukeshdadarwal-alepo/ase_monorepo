@@ -381,7 +381,8 @@ public class SMSNotificationProcessor extends Notification
      * @param totalSegments the total segments
      * @return the byte[][]
      */
-    //TODO: Tobe removed
+    // TODO: Tobe removed
+    @SuppressWarnings("unused")
     private byte[][] splitIntoByteArray(byte[] msg, int pos, int totalSegments)
     {
         byte segmentData[][] = new byte[totalSegments][];
