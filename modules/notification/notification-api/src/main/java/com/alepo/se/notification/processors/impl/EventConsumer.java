@@ -7,6 +7,7 @@
 // Source File Name: EventConsumer.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.se.notification.messagebus.util.NotificationMDCHelper;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
@@ -408,6 +409,7 @@ public class EventConsumer extends Thread implements ExceptionListener
                 {
                     _log.info("Consumer Object Hash Code :" + this.hashCode());
                     ObjectMessage txtMsg = (ObjectMessage) message;
+                    NotificationMDCHelper.toMDCContextFromActiveMQObject(txtMsg);
                     Object eventObj = txtMsg.getObject();
                     _log.debug(new StringBuilder().append("Event consumed ").append(eventObj).toString());
                     if (eventObj instanceof TriggerNotificationRequest)

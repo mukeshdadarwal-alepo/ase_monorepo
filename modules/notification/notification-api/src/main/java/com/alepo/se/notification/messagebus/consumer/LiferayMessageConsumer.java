@@ -23,7 +23,7 @@ public class LiferayMessageConsumer implements MessageListener
         try
         {
             Dispatcher dispatcher = ProcessorObjectFactory.getDispatcher();
-            NotificationMDCHelper.putMDCValuesInContext(message);
+            NotificationMDCHelper.toMDCContextFromMessageBusObject(message);
             TriggerNotificationRequest request = (TriggerNotificationRequest) message.getPayload();
             _log.info("AutomaticRegisteredParellelMessageListener Message::" + request);
             dispatcher.dispatchEvent(request);

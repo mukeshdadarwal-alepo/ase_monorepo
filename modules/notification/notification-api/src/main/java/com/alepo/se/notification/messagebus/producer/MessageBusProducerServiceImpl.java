@@ -32,7 +32,7 @@ public class MessageBusProducerServiceImpl
         messageobj.setPayload(request);
         try
         {
-            NotificationMDCHelper.extractAndSetValuesInNotificationrequest(messageobj);
+            NotificationMDCHelper.fromMDCContextToMessageBusObject(messageobj);
             res.setNotificationId(request.getNotificationId());
             res.setStatusCode(102);
             res.setStatusMessage("Request queued successfully.");

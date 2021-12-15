@@ -52,7 +52,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-
 /**
  * The implementation of the notification remote service.
  *
@@ -284,7 +283,6 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
      * 
      * @param event the event
      */
-    @SuppressWarnings("unchecked")
     private void addSystemUserInParamters(TriggerRequest event)
     {
         try

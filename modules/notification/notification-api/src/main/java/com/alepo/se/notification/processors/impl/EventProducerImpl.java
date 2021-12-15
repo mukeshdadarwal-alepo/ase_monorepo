@@ -9,6 +9,7 @@ package com.alepo.se.notification.processors.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.notification.exception.custom.NotificationServiceException;
+import com.alepo.se.notification.messagebus.util.NotificationMDCHelper;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.intf.DBProcessor;
@@ -193,6 +194,7 @@ public final class EventProducerImpl implements EventProducerIntf
                 _log.info("Notification using queue " + notification.getEventType().getTypename() + " to publish message");
                 // setTimeToLive(event.getTimeToLive(), producer);
                 ObjectMessage message = createObjectMessage(request, event);
+                NotificationMDCHelper.fromMDCContextToActiveMQObject(message);
                 long startTimeSendMessage = System.currentTimeMillis();
                 queueMessage(producer, message, event.getTimeToLive());
                 message.acknowledge();
