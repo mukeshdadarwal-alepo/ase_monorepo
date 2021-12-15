@@ -14,8 +14,6 @@ package com.alepo.se.notification.service.impl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.notification.constants.NotificationAPIKeys;
-import com.alepo.se.notification.messagebus.producer.MessageSenderServiceImpl;
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.NotificationObj;
 import com.alepo.se.notification.processors.factory.ConsumerObjectFactory;
@@ -50,7 +48,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -158,7 +155,6 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
                     else
                     {
                         res = dispatcher.dispatchEvent(request);
-                        //messageSenderService.send(request, NotificationAPIKeys.DESTINATION_PARALLEL);
                     }
                 }
                 catch (Exception e)
@@ -316,13 +312,6 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
     private static final Log _log = LogFactoryUtil.getLog(NotificationServiceImpl.class);
     /** The transacted. */
     public static boolean transacted = Boolean.parseBoolean(PropertiesUtil.getInstance().getString("activemq.transacted"));
-    /** The persistent. */
-    public static final boolean persistent = Boolean.parseBoolean(PropertiesUtil.getInstance().getString("activemq.durable"));
     /** The notification disable. */
     public boolean notificationDisable = false;
-    /** The subject. */
-    public static final String subject = PropertiesUtil.getInstance().getString("activemq.queue.name");
-    //
-    @Reference
-    private MessageSenderServiceImpl messageSenderService;
 }

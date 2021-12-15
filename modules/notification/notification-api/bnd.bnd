@@ -13,8 +13,7 @@ Export-Package:\
 	com.alepo.se.notification.processors.intf,\
 	com.alepo.se.notification.utils,\
 	com.alepo.se.notification.hooks.startup,\
-	com.alepo.se.notification.exception.custom,\
-	com.alepo.se.notification.messagebus.producer
+	com.alepo.se.notification.exception.custom
 	
 Import-Package:\
 	!com.thoughtworks.xstream.*,\
@@ -67,6 +66,12 @@ Import-Package:\
 	!scala.*,\
 	!sun.nio.*,\
 	!sun.rmi.*,\
+	\
+	!com.jamonapi.*,\
+	!io.reactivex.*,\
+	!kotlin.*,\
+	!kotlinx.*,\
+	!org.apache.xbean.spring.context.*,\
 	*
 DynamicImport-Package: *	
 -check: EXPORTS
