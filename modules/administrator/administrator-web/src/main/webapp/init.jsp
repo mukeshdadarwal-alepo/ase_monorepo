@@ -27,6 +27,23 @@
 <%@page import="com.alepo.se.administrator.service.*"%>
 <%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
-<portlet:renderURL var="renderURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
-<portlet:actionURL var="actionURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
-<portlet:actionURL var="actionURL1" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
+<%
+	String ctxPath = request.getContextPath();
+	if (ctxPath != null && ctxPath.length()==1) {
+		ctxPath = "";
+	}
+
+	PortletURL renderURL = renderResponse.createRenderURL();
+	renderURL.setWindowState(WindowState.NORMAL);
+
+	PortletURL actionURL = renderResponse.createActionURL();
+	actionURL.setWindowState(WindowState.NORMAL);
+
+	PortletURL actionURL2 = renderResponse.createActionURL();
+	actionURL2.setWindowState(WindowState.NORMAL);
+
+	String plns = "";
+	if (renderRequest != null) {
+		plns = renderResponse.getNamespace();
+	}
+%>

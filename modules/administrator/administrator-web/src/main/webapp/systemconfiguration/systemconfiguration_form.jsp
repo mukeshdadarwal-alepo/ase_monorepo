@@ -65,38 +65,14 @@ console.log(' add form Second script tag2' , jQuery);
 		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
 	});
 	
-	function onSuccessExecute(data){		
+	function onSuccessExecute(data){
+		console.log('In onSuccessExecute');
 		oTableSystemConfiguration.fnDraw(false);
 		<%if (mode.equals("edit")) {%>
 			window.location='<%=renderEdit%>';
 <%}%>
 	}
-	function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
-		console.log('',formId, doFormReset, extendSuccessAction)
-		var actionHTML;
-		jQuery('#' + formId).addClass('crudform');
-		jQuery('#' + formId).ajaxForm({
-			dataType: 'json',
-			beforeSubmit: function(){
-				return true;
-			},
-		    success: function(data) {
-		    	console.log('success - data',data);
-			},
-			error: function(data)
-			{
-				  console.log("testing......",data);
-			}
-		});
-	}
-</script>
-
-<script type="text/javascript">
-	YUI().use('aui-form-validator', function(Y) {
-		new Y.FormValidator({
-			boundingBox : '#alepo-systemconfiguration-form'
-		});
-	});
+	
 </script>
 <form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">

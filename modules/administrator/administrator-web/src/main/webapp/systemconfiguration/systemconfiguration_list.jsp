@@ -153,7 +153,7 @@ else
 			},
 			"sPaginationType": "full_numbers",
 			"sDom": 'lCTrRtip',
-			"iDisplayLength" : 100,
+			"iDisplayLength" : 10,
 			"bAutoWidth": false,
 			"aaSorting": [[ 4, "desc" ]],
 			"aoColumnDefs": [

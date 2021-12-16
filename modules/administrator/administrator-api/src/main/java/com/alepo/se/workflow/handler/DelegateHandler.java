@@ -12,6 +12,7 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.logger.PerformanceLogger;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
@@ -21,11 +22,12 @@ import com.alepo.se.workflow.pojo.PipelineOperationVO;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -496,12 +498,15 @@ public class DelegateHandler implements DelegateHandlerService
      */
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
-        /*
-         * if (UserObjectThreadLocal.getObject() != null) {
-         * ctx.setUser(UserObjectThreadLocal.getObject().getUser()); } else {
-         * ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.
-         * getDefaultCompanyId())); }
-         */}
+        if (UserObjectThreadLocal.getObject() != null)
+        {
+            ctx.setUser(UserObjectThreadLocal.getObject().getUser());
+        }
+        else
+        {
+            ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()));
+        }
+    }
 
 
     /**
