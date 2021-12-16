@@ -4,7 +4,7 @@
 <%@ taglib uri="http://liferay.com/tld/portlet" prefix="liferay-portlet" %>
 <%@ taglib uri="http://liferay.com/tld/theme" prefix="liferay-theme" %>
 <%@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
-<%@ taglib uri="http://www.alepo.com/tld/core" prefix="alepo-core"%>
+<%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <liferay-theme:defineObjects />
 <portlet:defineObjects />
 

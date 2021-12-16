@@ -2,6 +2,8 @@ Bundle-Name: Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
 Bundle-Version: 1.0.0
 Export-Package: \
+	org.json,\
+	com.google.gson,\
 	com.alepo.se.administrator.exception,\
 	com.alepo.se.administrator.model,\
 	com.alepo.se.administrator.service,\
@@ -12,7 +14,8 @@ Export-Package: \
 	com.alepo.se.administrator.pojo,\
 	com.alepo.se.administrator.security,\
 	com.alepo.se.administrator.utils,\
-	com.alepo.se.administrator.processor.*,\
+	com.alepo.se.administrator.processor.ajax,\
+	com.alepo.se.administrator.processor.list,\
 	com.alepo.se.workflow.*
 Import-Package:\
 	!com.thoughtworks.xstream.*,\
