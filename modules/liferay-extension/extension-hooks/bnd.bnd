@@ -1,4 +1,4 @@
-Bundle-Name: extension-hooks
+Bundle-Name: Extension Hooks
 Bundle-SymbolicName: com.alepo.se.hooks
 Bundle-Version: 1.0.0
 Export-Package: com.alepo.se.hooks.constants

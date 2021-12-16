@@ -1,4 +1,4 @@
-Bundle-Name: customfields-taglib
+Bundle-Name: Customfields Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.customfields
 Bundle-Version: 1.0.0
 Export-Package: com.alepo.se.taglib.customfields

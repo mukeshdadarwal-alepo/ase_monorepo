@@ -10,6 +10,6 @@ Export-Package: com.alepo.se.taglib.datatable
 Provide-Capability:\
 	osgi.extender;\
 		osgi.extender="jsp.taglib";\
-		uri="http://www.alepo.com/datatable";\
+		uri="http://www.alepo.com/alepodatatable";\
 		version:Version="${Bundle-Version}"
 Web-ContextPath: /datatable-taglib
