@@ -20,3 +20,7 @@ body {
     position: relative;
     word-wrap: break-word;
 }
+.modal-open .modal {
+    overflow-x: hidden;
+    overflow-y: hidden;
+}
