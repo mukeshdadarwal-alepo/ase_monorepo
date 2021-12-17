@@ -1,6 +1,4 @@
 <%@ include file="../init.jsp"%>
-<liferay-ui:success key="ADDED_SUCCESSFULLY"
-	message="ADDED_SUCCESSFULLY" />
 <%
 	Log logger = LogFactoryUtil.getLog(SystemConfigurations.class);
 	SystemConfigurations systemConfigurations = null;
@@ -89,7 +87,7 @@ console.log(' add form Second script tag2' , jQuery);
 								<%
 									if (mode.equals("form") || mode.equals("clone") || mode.equals("edit")) {
 								%> <select name="<portlet:namespace/>subSystemIndex"
-								class="form-control field-required">
+								class="required">
 									<option value="">------ Select ------</option>
 
 									<option value="1" <%=subSystemIndex == 1 ? "selected" : ""%>>Admin</option>
@@ -114,7 +112,7 @@ console.log(' add form Second script tag2' , jQuery);
 										key="CONGURATION_GROUP" /><font color="red">*</font></label></td>
 							<td><input type="text"
 								name="<portlet:namespace/>configGroup" value="<%=configGroup%>"
-								<%=readonly%> class="form-control field-required" maxchars="75" />
+								<%=readonly%> class="required" maxchars="75" />
 							</td>
 						</tr>
 						<tr align="left">
@@ -122,12 +120,12 @@ console.log(' add form Second script tag2' , jQuery);
 										key="CONGURATION_KEY" /><font color="red">*</font></label></td>
 							<td><input type="text" name="<portlet:namespace/>configKey"
 								value="<%=configKey%>" <%=readonly%>
-								class="form-control field-required" maxchars="75" /></td>
+								class="required" maxchars="75" /></td>
 						</tr>
 						<tr align="left">
 							<td><label> <liferay-ui:message
 										key="CONGURATION_VALUE" /><font color="red">*</font></label></td>
-							<td><textarea class="form-control field-required required"
+							<td><textarea class="required"
 									name="<portlet:namespace/>configValue"><%=configValue%></textarea>
 							</td>
 						</tr>
@@ -180,10 +178,8 @@ console.log(' add form Second script tag2' , jQuery);
 				value="<liferay-ui:message key="SAVE_BUTTON"/>"> <input
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
-				onclick="resetForm('alepo-systemconfiguration-form');"> <input
-				type="button" class="cancel-button"
-				value="<liferay-ui:message key="CANCEL" />"
-				onclick="Liferay.Popup.close(this);" />
+				onclick="resetForm('alepo-systemconfiguration-form');">
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/> 
 			<%
 				} else if (mode.equals("edit")) {
 			%>
@@ -191,10 +187,8 @@ console.log(' add form Second script tag2' , jQuery);
 				value="<liferay-ui:message key="UPDATE"/>"> <input
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
-				onclick="resetForm('alepo-systemconfiguration-form');"> <input
-				type="button" class="cancel-button"
-				value="<liferay-ui:message key="CANCEL" />"
-				onclick="Liferay.Popup.close(this);" />
+				onclick="resetForm('alepo-systemconfiguration-form');"> 
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
 			<%
 				} else if (mode.equals("clone")) {
 			%>
@@ -202,10 +196,8 @@ console.log(' add form Second script tag2' , jQuery);
 				value="<liferay-ui:message key="CLONE"/>"> <input
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
-				onclick="resetForm('alepo-systemconfiguration-form');"> <input
-				type="button" class="cancel-button"
-				value="<liferay-ui:message key="CANCEL" />"
-				onclick="Liferay.Popup.close(this);" /> <br />
+				onclick="resetForm('alepo-systemconfiguration-form');"> 
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
 			<br />
 			<font color="black">Note: Please select different Sub System
 				Id to Clone.</font>

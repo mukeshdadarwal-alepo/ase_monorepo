@@ -216,23 +216,7 @@ function updateGroup(elem){
 	event.stopPropagation();
 	return false;
 }
-function modalPopup(title, url) {
 
-	console.log('modalPopup:', title, url);
-	
-	Liferay.Util.openWindow(
-			{
-				cssClass: 'aoc-pub-lightbox',
-	          	align: Liferay.Util.Window.ALIGN_CENTER,
-	          	toolbars: false,
-	          	resizable: false,
-	          	modal: true,
-				title: title,
-				uri: url
-			}
-		);
-
-}
 </script>
 <aui:script use="aui-modal,aui-overlay-manager">
 A.one("#<portlet:namespace />openDiv").on('click',function(event){

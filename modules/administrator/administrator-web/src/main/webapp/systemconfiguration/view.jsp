@@ -1,5 +1,6 @@
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
+<div class="container-fluid container-fluid-max-xl">
 <p class="caption">
 	<liferay-ui:message key="systemconfiguration.caption" />
 </p>
@@ -9,4 +10,4 @@
 <script type="text/javascript">
 	var oTableSystemConfiguration;
 </script>
-<liferay-ui:success key="ADDED_SUCCESSFULLY" message="ADDED_SUCCESSFULLY" />
+</div>
