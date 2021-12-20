@@ -179,7 +179,7 @@ console.log(' add form Second script tag2' , jQuery);
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
 				onclick="resetForm('alepo-systemconfiguration-form');">
-				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/> 
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/> 
 			<%
 				} else if (mode.equals("edit")) {
 			%>
@@ -188,7 +188,7 @@ console.log(' add form Second script tag2' , jQuery);
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
 				onclick="resetForm('alepo-systemconfiguration-form');"> 
-				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
 			<%
 				} else if (mode.equals("clone")) {
 			%>
@@ -197,7 +197,7 @@ console.log(' add form Second script tag2' , jQuery);
 				type="reset" class="reset-button"
 				value="<liferay-ui:message key="RESET"/>"
 				onclick="resetForm('alepo-systemconfiguration-form');"> 
-				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
+				<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
 			<br />
 			<font color="black">Note: Please select different Sub System
 				Id to Clone.</font>

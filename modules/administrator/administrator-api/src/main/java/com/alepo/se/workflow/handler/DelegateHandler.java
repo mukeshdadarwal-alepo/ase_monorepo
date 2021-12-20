@@ -29,12 +29,14 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -250,6 +252,12 @@ public class DelegateHandler implements DelegateHandlerService
             if (e instanceof AlepoCustomException)
             {
                 response.setStatus((AlepoCustomException) e);
+            }
+            else if (e instanceof ConstraintViolationException)
+            {
+                ConstraintViolationException exception = (ConstraintViolationException) e;
+                SQLException sqlException = exception.getSQLException();
+                response.setStatusKey(operation, BasicErrorCodes.KEY_DATABASE_ERROR, sqlException.getLocalizedMessage());
             }
             else
             {
