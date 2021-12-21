@@ -4,6 +4,8 @@
 	<category name="Core Library">
 		<portlet id="systemconfiguration" />
 		<portlet id="groupedconfiguration" />
+		<portlet id="versioninfo" />
+		<portlet id="licenseinformation" />
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />

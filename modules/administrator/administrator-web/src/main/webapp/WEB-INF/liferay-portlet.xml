@@ -24,7 +24,7 @@
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>pipelineportlet aleposewrapper</css-class-wrapper>
+		<css-class-wrapper>pipelineportlet</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>servernodes</portlet-name>
@@ -34,6 +34,20 @@
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>servernodes</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>versioninfo</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>versioninfo</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>licenseinformation</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>licenseinformation</css-class-wrapper>
 	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>

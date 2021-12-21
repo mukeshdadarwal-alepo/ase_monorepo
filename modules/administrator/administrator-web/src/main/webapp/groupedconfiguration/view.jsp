@@ -1,8 +1,8 @@
 <%@ include	file="../init.jsp"%>
 <%
 	boolean addSeperator = false;
-    String configuredGroups = layout.getTypeSettingsProperties().getProperty("meta-description_en_US");
-	String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywords_en_US");
+	String configuredGroups = layout.getDescription("en_US");
+	String fieldsetInfo = layout.getKeywords("en_US");
 	String[] keyVals = fieldsetInfo.split(",", - 1);
 	String fieldset = null;
 	String subsystemIndex = null;
@@ -29,6 +29,7 @@ jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, false);
 });
 </script>
+<div class="container-fluid container-fluid-max-xl">
 <form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
 	<fieldset>
 		<legend><%=(!StringUtils.isEmpty(fieldset) )? fieldset : ""%></legend>
@@ -42,7 +43,7 @@ jQuery(document).ready(function() {
         List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
         if(addSeperator){
 %>
-        <tr><td colspan="2"><br/><hr><a class="seperator" style="top: -14px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/></td></tr>
+        <tr><td colspan="2" style="display:flex"><br/><hr><a class="seperator" style="top: -14px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/></td></tr>
 <%
         }
         addSeperator = true;
@@ -65,7 +66,7 @@ jQuery(document).ready(function() {
 					<td width="5%">
 						<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
 					</td>
-					<td>
+					<td style="display:flex">
 						<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
 						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
 						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
@@ -104,3 +105,4 @@ jQuery(document).ready(function() {
 		</div>
 	</fieldset>
 </form>
+</div>

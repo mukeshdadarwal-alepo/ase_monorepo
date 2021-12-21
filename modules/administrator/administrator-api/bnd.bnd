@@ -16,8 +16,10 @@ Export-Package: \
 	com.alepo.se.administrator.utils,\
 	com.alepo.se.administrator.processor.ajax,\
 	com.alepo.se.administrator.processor.list,\
+	com.alepo.se.administrator.portlet.util,\
+	net.padlocksoftware.padlock.license,\
 	com.alepo.se.workflow.*
-Import-Package:\
+Import-Package: \
 	!com.thoughtworks.xstream.*,\
 	\
 	!javax.swing.*,\
@@ -34,3 +36,5 @@ DynamicImport-Package: *
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
 -liferay-aggregate-resource-bundles: \
 	com.liferay.blade.resource.bundle
+Revision: 1234
+RepositoryBranch: main
