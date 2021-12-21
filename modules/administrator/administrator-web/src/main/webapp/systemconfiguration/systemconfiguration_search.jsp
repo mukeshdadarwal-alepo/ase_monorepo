@@ -42,7 +42,13 @@
 					<td><label><liferay-ui:message key="CONGURATION_GROUP"/></label><br/>
 						<select class="search" name="table.b.configGroup" style="width:246px; max-width: 300px;">
 							<option value="" >All</option>
-							<option value="Admin">Admin</option>
+						<%
+						List<Object> configGroupList=CustomQueryLocalServiceUtil.queryResultSet("Select distinct(configGroup), 1 from systemconfigurations order by configGroup asc", 1000); 
+						for(Object obj:configGroupList)
+						{
+						%>
+							<option value="<%=((Object[])obj)[0] %>"><%=((Object[])obj)[0] %></option>
+						<%}%>
 						</select>
 					</td>
 					<td><label><liferay-ui:message key="CONGURATION_KEY"/></label><br/>
@@ -87,17 +93,13 @@
 	<input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
 </form>
 </fieldset>
+
 <script type="text/javascript">
 
 function reDrawTable(){
 	try{
-		console.log('reDrawTable 1');
 		oTableSystemConfiguration.fnDraw(true);
-		console.log('reDrawTable 2',oTableSystemConfiguration);
-		console.log('reDrawTable 3',oTableSystemConfiguration.fnDraw);
-	}catch(err){
-		console.log('Error Occurred :',err);
-	}
+	}catch(err){}
 	
 }
 			

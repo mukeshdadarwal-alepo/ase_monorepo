@@ -8,7 +8,7 @@
 		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>systemconfiguration</css-class-wrapper>
+		<css-class-wrapper>systemconfiguration aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>groupedconfiguration</portlet-name>
@@ -17,14 +17,14 @@
 		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>groupedconfiguration</css-class-wrapper>
+		<css-class-wrapper>groupedconfiguration aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>pipelineportlet</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>pipelineportlet</css-class-wrapper>
+		<css-class-wrapper>pipelineportlet aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>servernodes</portlet-name>

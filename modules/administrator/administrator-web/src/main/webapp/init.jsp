@@ -16,11 +16,13 @@
 <%@page import="com.liferay.portal.kernel.log.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.kernel.portlet.*"%>
+<%@page import="com.liferay.portal.kernel.service.*"%>
+<%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <!-- 3rd Party Dependancies -->
-<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.administrator.service.persistence.*"%>

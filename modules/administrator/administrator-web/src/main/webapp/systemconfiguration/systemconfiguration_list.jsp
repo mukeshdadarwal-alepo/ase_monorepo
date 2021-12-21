@@ -1,61 +1,35 @@
-
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayPortletURL"%>
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@ include file="../init.jsp"%>
-
+<%@ include file="../init.jsp" %>
 <%
-
-	String strutsPath = "/ase/systemconfiguration_action";
-	PortletURL addURL = renderResponse.createRenderURL();
+	String strutsPath="/ase/systemconfiguration_action";
+	PortletURL addURL = renderResponse.createRenderURL(); 
 	addURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
-	addURL.setParameter("CMD", "form");
+	addURL.setParameter("CMD", "form"); 
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 	//
-	PortletURL popupListURL = renderResponse.createRenderURL();
-	popupListURL.setParameter("mvcPath", "/systemconfiguration/popup_systemconfiguration_list.jsp");
-	popupListURL.setParameter("CMD", "form");
-	popupListURL.setWindowState(LiferayWindowState.POP_UP);
-	//
+    PortletURL editURL = renderResponse.createRenderURL();
+    editURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+    editURL.setParameter("CMD", "edit");
+    editURL.setParameter("recId", "recId_value");
+    editURL.setWindowState(LiferayWindowState.POP_UP);
+    //
+    PortletURL cloneURL = renderResponse.createRenderURL();
+    cloneURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+    cloneURL.setParameter("CMD", "clone");
+    cloneURL.setParameter("recId", "recId_value");
+    cloneURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL auiPopupListURL = renderResponse.createRenderURL();
-	auiPopupListURL.setParameter("mvcPath", "/systemconfiguration/aui_systemconfiguration_list.jsp");
-	auiPopupListURL.setParameter("CMD", "form");
-	auiPopupListURL.setWindowState(LiferayWindowState.POP_UP);
-	//
-	long plidGuest = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true,
-				"systemconfiguration_WAR_administrator");
-	LiferayPortletURL renderOtherModulePortletURL =
-		PortletURLFactoryUtil.create(request, "systemconfiguration_WAR_administrator", plidGuest, PortletRequest.RENDER_PHASE);
-	renderOtherModulePortletURL.setParameter("mvcPath", "/systemconfiguration/view.jsp");
-	renderOtherModulePortletURL.setParameter("CMD", "form");
-	renderOtherModulePortletURL.setWindowState(LiferayWindowState.POP_UP);
-	//
-	
-	PortletURL editURL = renderResponse.createRenderURL();
-	editURL.setParameter("struts_action", strutsPath);
-	editURL.setParameter("CMD", "edit");
-	editURL.setParameter("recId", "recId_value");
-	editURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	//
-	PortletURL cloneURL = renderResponse.createRenderURL();
-	cloneURL.setParameter("struts_action", strutsPath);
-	cloneURL.setParameter("CMD", "clone");
-	cloneURL.setParameter("recId", "recId_value");
-	cloneURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-
-	PortletURL groupURL = renderResponse.createRenderURL();
-	groupURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+	PortletURL groupURL = renderResponse.createRenderURL(); 
+	groupURL.setParameter("mvcPath", "/groupedconfiguration/groupedconfiguration_update.jsp");
 	groupURL.setParameter("CMD", "groupconfiguration");
 	groupURL.setWindowState(LiferayWindowState.POP_UP);
 	
-
 	ResourceURL resourceURL = renderResponse.createResourceURL();
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("queryId", "systemConguration.list");
-%>
-<script type="text/javascript" defer>
+ %>
+<script type="text/javascript">
+
+
 function fnFormatSystemConfigurationDetails(aData )
 {
 	var sOut = '';
@@ -85,7 +59,7 @@ function fnFormatSystemConfigurationDetails(aData )
 		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\' )"';
 		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
 	}
-
+var oTableSystemConfiguration;
 
 function systemConfigurationDetails(id) 
 {
@@ -93,24 +67,27 @@ var nTr = id.parentNode.parentNode;
 if ( id.src.match('minus') )
 {
     /* This row is already open - close it */
-    id.src = "/o/wintersky-theme/images/arrows/01_plus.png";
+    id.src = "/o/wintersky-theme/images/ase/plus.png";
     oTableSystemConfiguration.fnClose( nTr );
 }
 else
 {
    /* Open this row */
-   id.src = "/o/wintersky-theme/images/arrows/01_minus.png";
+   id.src = "/o/wintersky-theme/images/ase/minus.png";
    var aData = oTableSystemConfiguration.fnGetData( nTr );
    oTableSystemConfiguration.fnOpen( nTr, fnFormatSystemConfigurationDetails(aData), 'details');
 }
 }
 
+
+
+
+
+
 	var searchColumns='';
 	var searchValues='';
 	var searchConditions='';
 	jQuery(document).ready(function() {
-		console.log(' list form In console log of the alepo-systemconfiguration-list',jQuery);
-		hideSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
 		//TableToolsInit.sSwfPath = swfPath;
 		//TableToolsInit.oFeatures.bPrint = false;
 		//TableToolsInit.oFeatures.bCopy = false;
@@ -122,22 +99,16 @@ else
 			"fnServerData": function ( sSource, aoData, fnCallback ) {
 				$("#delete-button").css('display', 'none');
 				var search = getSearchCriteria('searchSystemConfiguration');
-				console.log('search:',search);
-				console.log('searchColumns:',searchColumns,' searchValues:',searchValues,' searchConditions:',searchConditions);
 				aoData.push( { "name": "searchColumns", "value": searchColumns},
 							 { "name": "searchValues", 	"value": searchValues},
 							 { "name": "searchConditions", "value": searchConditions}
                              );
-				console.log('aoData',aoData);
-				console.log('Before $.ajax :', jQuery.ajax);
-				jQuery.ajax( {
+				$.ajax( {
 					"dataType": 'json',
-					"type": "POST",
+					"type": "GET",
 					"url": sSource,
 					"data": aoData,
 					"success": function (json) {
-						console.log('json 2 ',json);
-						console.log('json stringify ',JSON.stringify( json));
 						if (json.iTotalDisplayRecords == 0){
 							showSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
 						}
@@ -145,21 +116,18 @@ else
 							hideSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
 						}
 						fnCallback(json);
-					},
-					"error":function(error){
-						console.log('error',error);
 					}
 				});
 			},
 			"sPaginationType": "full_numbers",
 			"sDom": 'lCTrRtip',
-			"iDisplayLength" : 10,
+			"iDisplayLength" : 100,
 			"bAutoWidth": false,
 			"aaSorting": [[ 4, "desc" ]],
 			"aoColumnDefs": [
 								{"sName" : "details",
 									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/o/wintersky-theme/images/arrows/01_plus.png" onclick="systemConfigurationDetails(this)">';
+										return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="systemConfigurationDetails(this)">';
 									}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
 								},
 								{"sName" : "table.b.subSystemIndex" , "bVisible": false , "bSortable": false , "aTargets":[1]},
@@ -216,79 +184,59 @@ function updateGroup(elem){
 	event.stopPropagation();
 	return false;
 }
-
 </script>
-<aui:script use="aui-modal,aui-overlay-manager">
-A.one("#<portlet:namespace />openDiv").on('click',function(event){
-	var dialog = new A.Modal({
-		title: "AUI Modal Popup Title",
-		bodyContent: A.one("#my-content-div").html(),
-		headerContent: 'AUI Modal Heading',
-		centered: true,
-		modal: true,
-		height: 200,
-		width:300,
-		render: '#my-content-div',
-		close: true
-	});
-	dialog.render();
-});
-</aui:script>
 <form id="alepo-systemconfiguration-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
 <fieldset>
 	<legend>
 			<liferay-ui:message key="SYSTEM_CONFIGURATION" />
 		</legend>
-		<div class="actions">
-			<input id="add-button" TYPE="button" value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>"
-				onClick="modalPopup('<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>','<%=addURL%>');" />
-			<input class="search-button" type="button"	value="<liferay-ui:message key="SHOW_FILTERS"/>"
-				onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
-			
-			<input id="popup-list-button" TYPE="button" value="<liferay-ui:message key="POPUP_LIST"/>"
-				onClick="modalPopup('<liferay-ui:message key="POPUP_LIST"/>','<%=popupListURL%>');" />
-				
-			<input id="aui-popup-list-button" TYPE="button" value="<liferay-ui:message key="AUI_POPUP_LIST"/>"
-				onClick="modalPopup('<liferay-ui:message key="AUI_POPUP_LIST"/>','<%=auiPopupListURL%>');" />		
-				
-			<input id="other-portlet-portlet-button" TYPE="button" value="<liferay-ui:message key="OTHER_MODULE_PORTLET"/>"
-				onClick="modalPopup('<liferay-ui:message key="OTHER_MODULE_PORTLET"/>','<%=renderOtherModulePortletURL%>');" />	
-			<br>	
-			<aui:button id="openDiv" value="Open Popup Using Modal Dialog" />
-			<br>
-			<div id="my-content-div">
-				<div>
-					DIVContent Is Rendered In The AUI Modal Popup.
-				</div>
-			</div>	
+	<div class="actions">
+		<input id="add-button" TYPE="button" value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>" onClick="modalPopup('<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>','<%=addURL%>');"/>
+		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
 		</div>
-		<%-- <alepo-core:input  name='pointer'/>
-		<select name="demo">
-			<option value=""> Select </option>
-		</select>
-		<textarea name="description"> </textarea> --%>
 		<table id="alepo-systemconfiguration-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
 					<th></th>
-					<th><liferay-ui:message key="CONFIGURATION_INDEX" /></th>
-					<th><liferay-ui:message key="SUBSYSTEM_ID" /></th>
-					<th><liferay-ui:message key="CONGURATION_GROUP" /></th>
-					<th><liferay-ui:message key="CONGURATION_KEY" /></th>
-					<th><liferay-ui:message key="CONGURATION_VALUE" /></th>
-					<th><liferay-ui:message key="CONGURATION_VALUE_TYPE" /></th>
-					<th><liferay-ui:message key="CONGURATION_LIST_VALUE" /></th>
-					<th><liferay-ui:message key="CONGURATION_DESCRIPTION" /></th>
-					<th><liferay-ui:message key="CONGURATION_DISABLED" /></th>
-					<th><liferay-ui:message key="CLONE" /></th>
+					<th>
+						<liferay-ui:message key="CONFIGURATION_INDEX" />
+					</th>
+					<th>
+						<liferay-ui:message key="SUBSYSTEM_ID" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_GROUP" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_KEY" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_VALUE" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_VALUE_TYPE" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_LIST_VALUE" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_DESCRIPTION" />
+					</th>
+					<th>
+						<liferay-ui:message key="CONGURATION_DISABLED" />
+					</th>
+					<th>
+						<liferay-ui:message key="CLONE" />
+					</th>					
 				</tr>
 			</thead>
 			<tbody>
 				<tr>
-					<td colspan="9" class="dataTables_empty">Loading data from
-						server</td>
+					<td colspan="9" class="dataTables_empty">
+						Loading data from server
+					</td>
 				</tr>
 			</tbody>
 		</table>
-	</fieldset>
+</fieldset>	
 </form>

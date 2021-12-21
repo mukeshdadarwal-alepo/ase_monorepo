@@ -1,13 +1,8 @@
-<%@ include file="../init.jsp" %>
-
-<p class="caption">
-	<liferay-ui:message key="groupedconfiguration.caption" />
-</p>
-
+<%@ include	file="../init.jsp"%>
 <%
 	boolean addSeperator = false;
-    String configuredGroups = layout.getDescription("en_US");
-	String fieldsetInfo = layout.getKeywords("en_US");
+    String configuredGroups = layout.getTypeSettingsProperties().getProperty("meta-description_en_US");
+	String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywords_en_US");
 	String[] keyVals = fieldsetInfo.split(",", - 1);
 	String fieldset = null;
 	String subsystemIndex = null;
@@ -29,37 +24,10 @@
 
 
 
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%><script>
+<script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, false);
 });
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
-	var actionHTML;
-	$('#' + formId).addClass('crudform');
-	$('#' + formId).ajaxForm({
-		dataType: 'json',
-		beforeSubmit: function(){
-			$('.alert').remove();
-			actionHTML = $('#' + formId).find('.actions').html();
-			$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
-			return true;
-		},
-	    success: function(data) {
-	    	console.log('success - data',data);
-	    	if(data.statusCode == 0)
-	    	{
-	    		console.log('printing status formId',formId);
-	    		$('#' + formId).before('<div class="alert alert-success"> '+ data.statusText +' </div>');
-	    		console.log('actionHTML:',actionHTML);
-	    		$('#' + formId).find('.actions').html(actionHTML);
-	    	}
-		},
-		error: function(data)
-		{
-			  console.log("testing......",data);
-		}
-	});
-}
 </script>
 <form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
 	<fieldset>
