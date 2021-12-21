@@ -1,4 +1,5 @@
-function modalPopup(_title, _url, _width=450 , _height=600, dialogId) {
+console.log('Hello i common ajax js');
+function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
@@ -46,13 +47,6 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
-	jQuery('.crudform select').addClass('form-control');
-	jQuery('.crudform input[type="text"]').addClass('form-control');
-	jQuery('.crudform textarea').addClass('form-control');
-	jQuery('.crudform button').addClass('btn').addClass('btn-secondary');
-	jQuery('.crudform input[type="button"]').addClass('btn').addClass('btn-secondary');
-	jQuery('.crudform input[type="submit"]').addClass('btn').addClass('btn-secondary');
-	jQuery('.crudform input[type="reset"]').addClass('btn').addClass('btn-secondary');
 	jQuery('#' + formId).ajaxForm({
 		dataType : 'json',
 		beforeSubmit : function() {
