@@ -1,6 +1,8 @@
 Bundle-Name: Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
-Bundle-Version: 1.0.0
+Bundle-Version: 12.0.0
+Revision: HEAD
+Branch: main
 Export-Package: \
 	org.json,\
 	com.google.gson,\
@@ -36,5 +38,3 @@ DynamicImport-Package: *
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
 -liferay-aggregate-resource-bundles: \
 	com.liferay.blade.resource.bundle
-Revision: 1234
-RepositoryBranch: main

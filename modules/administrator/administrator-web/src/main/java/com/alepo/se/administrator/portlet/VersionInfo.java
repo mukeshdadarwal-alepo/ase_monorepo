@@ -17,7 +17,7 @@ public class VersionInfo
     String version;
     String revision;
     String pluginName;
-    String repositoryBranch;
+    String branch;
     LocalDateTime buildOn;
     LocalDateTime lastModifiedOn;
 
@@ -70,15 +70,15 @@ public class VersionInfo
     }
 
 
-    public String getRepositoryBranch()
+    public String getBranch()
     {
-        return repositoryBranch;
+        return branch;
     }
 
 
-    public void setRepositoryBranch(String repositoryBranch)
+    public void setBranch(String repositoryBranch)
     {
-        this.repositoryBranch = repositoryBranch;
+        this.branch = repositoryBranch;
     }
 
 
@@ -113,7 +113,7 @@ public class VersionInfo
         this.setLastModifiedOn(lastBuildOn);
         this.setModuleName(GetterUtil.getString(bundle.getHeaders().get("Bundle-Name"), StringPool.BLANK));
         this.setPluginName(GetterUtil.getString(bundle.getSymbolicName(), StringPool.BLANK));
-        this.setRepositoryBranch(GetterUtil.getString(bundle.getHeaders().get("RepositoryBranch"), StringPool.BLANK));
+        this.setBranch(GetterUtil.getString(bundle.getHeaders().get("Branch"), StringPool.BLANK));
         this.setRevision(GetterUtil.getString(bundle.getHeaders().get("Revision"), StringPool.BLANK));
         this.setVersion(bundle.getVersion().toString());
         return this;
@@ -123,12 +123,6 @@ public class VersionInfo
     @Override
     public String toString()
     {
-        return moduleName+":"+
-                version+":"+
-                revision+":"+
-                pluginName+":"+
-                repositoryBranch+":"+
-                buildOn + ":" +
-                lastModifiedOn;
+        return moduleName + ":" + version + ":" + revision + ":" + pluginName + ":" + branch + ":" + buildOn + ":" + lastModifiedOn;
     }
 }

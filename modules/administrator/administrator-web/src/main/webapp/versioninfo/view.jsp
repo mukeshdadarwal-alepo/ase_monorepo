@@ -94,7 +94,7 @@
 				<td><%=versionInfo.getVersion() %></td>
 				<td><%=versionInfo.getRevision()%></td>
 				<td><%=versionInfo.getPluginName()%></td>
-				<td><%=versionInfo.getRepositoryBranch()%></td>
+				<td><%=versionInfo.getBranch()%></td>
 				<td><%=versionInfo.getBuildOn()%></td>
 			</tr>
 			<%
