@@ -1,6 +1,8 @@
 Bundle-Name: notification-api
 Bundle-SymbolicName: com.alepo.se.notification.api
-Bundle-Version: 1.0.0
+Bundle-Version: 12.0.0
+Revision: HEAD
+Branch: main
 Export-Package:\
 	com.alepo.se.notification.exception,\
 	com.alepo.se.notification.model,\

@@ -24,12 +24,14 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The Class NotificationEventProcessor.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class NotificationEventProcessor extends RequestProcessorAbstract
 {
 
