@@ -10,11 +10,14 @@ import com.alepo.se.workflow.utils.AjaxHelper;
 
 import java.util.Date;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The class DateCheckProcessor extends a request processor abstract class to check the date of an operation.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class DateCheckProcessor extends RequestProcessorAbstract
 {
 

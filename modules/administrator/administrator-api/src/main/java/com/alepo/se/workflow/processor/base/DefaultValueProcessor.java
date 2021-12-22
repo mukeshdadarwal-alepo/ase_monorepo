@@ -15,11 +15,14 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class DefaultValueProcessor processes the default value request for an
  * operation.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class DefaultValueProcessor extends RequestProcessorAbstract {
 
 	/** The default value mappings. */

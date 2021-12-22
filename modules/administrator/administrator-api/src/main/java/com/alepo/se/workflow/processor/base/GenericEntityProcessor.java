@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -17,6 +18,7 @@ import org.apache.commons.lang.StringUtils;
  * performs add, update and delete operation.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class GenericEntityProcessor extends GenericEntityRequest
 {
 
@@ -40,7 +42,7 @@ public class GenericEntityProcessor extends GenericEntityRequest
      */
     protected String getOperationCommand(DelegateContext ctx)
     {
-        String operationCommand = super.getOperationCommand(); 
+        String operationCommand = super.getOperationCommand();
         if (ctx.getValue(COMMAND) != null && StringUtils.isNotEmpty(ctx.getStringValue(COMMAND)))
         {
             operationCommand = String.valueOf(ctx.getValue(COMMAND));
@@ -53,8 +55,8 @@ public class GenericEntityProcessor extends GenericEntityRequest
      * Processes the request.
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

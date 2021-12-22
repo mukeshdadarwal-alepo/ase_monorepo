@@ -5,17 +5,22 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
-public class Processor extends RequestProcessorAbstract {
+import org.osgi.service.component.annotations.Component;
 
-	public Processor(String configurationParam, boolean checkProperty) throws AlepoCustomException {
-		super(configurationParam, checkProperty);
-		// TODO Auto-generated constructor stub
-	}
 
-	@Override
-	protected DelegateResponse processRequest(DelegateContext ctx) {
-		// TODO Auto-generated method stub
-		return null;
-	}
+@Component(service = RequestProcessorAbstract.class)
+public class Processor extends RequestProcessorAbstract
+{
 
+    public Processor(String configurationParam, boolean checkProperty) throws AlepoCustomException
+    {
+        super(configurationParam, checkProperty);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        return null;
+    }
 }

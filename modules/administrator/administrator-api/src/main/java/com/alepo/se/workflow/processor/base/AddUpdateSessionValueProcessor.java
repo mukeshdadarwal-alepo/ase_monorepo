@@ -12,11 +12,14 @@ import java.util.Iterator;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class AddUpdateSessionValueProcessor add a new default value of session
  * variable if doesn't exist or update the session variable value if exists
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateSessionValueProcessor extends RequestProcessorAbstract {
 
 	/** The default value mappings. */

@@ -16,11 +16,14 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class GenericBeanActions is used to create, update and delete the generic
  * bean actions.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class GenericBeanActions extends RequestProcessorAbstract {
 
 	/**

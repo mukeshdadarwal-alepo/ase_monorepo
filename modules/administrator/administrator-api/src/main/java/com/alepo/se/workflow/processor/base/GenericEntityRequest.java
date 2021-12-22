@@ -28,12 +28,14 @@ import java.util.Arrays;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 /**
  * The class GenericEntityRequest extends a request processor abstract class to
  * process, add, update and delete the generic entity data.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public abstract class GenericEntityRequest extends RequestProcessorAbstract {
 
 	/** The entity class. */

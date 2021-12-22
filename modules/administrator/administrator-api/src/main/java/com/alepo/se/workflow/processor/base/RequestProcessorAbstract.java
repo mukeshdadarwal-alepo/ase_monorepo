@@ -13,6 +13,9 @@ import java.util.Properties;
 
 import org.apache.commons.lang.StringUtils;
 
+import aQute.bnd.annotation.ProviderType;
+
+@ProviderType
 public abstract class RequestProcessorAbstract {
 
 	/** The configuration param_. */

@@ -10,11 +10,14 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class MandatoryContainsCheckProcessor verifies whether the input request
  * contains mandatory check parameters.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class MandatoryContainsCheckProcessor extends RequestProcessorAbstract {
 
 	/**

@@ -12,9 +12,11 @@ import com.alepo.se.workflow.pojo.KeyParam;
 import com.alepo.se.workflow.pojo.KeyParamArray;
 import com.alepo.se.workflow.pojo.Request;
 import com.alepo.se.workflow.pojo.Response;
-//TODO: resolve generic web services
-/*import com.alepo.websevice.generic.BusinessDomainServiceSoap;
-import com.alepo.websevice.generic.BusinessDomainServiceSoapServiceLocator;*/
+// TODO: resolve generic web services
+/*
+ * import com.alepo.websevice.generic.BusinessDomainServiceSoap; import
+ * com.alepo.websevice.generic.BusinessDomainServiceSoapServiceLocator;
+ */
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -24,6 +26,7 @@ import java.util.TreeMap;
 import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -31,6 +34,7 @@ import org.apache.commons.lang.StringUtils;
  * The class WebServiceProcessor processes the web service request and calls the web
  * server to get the final parameter.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class WebServiceProcessor extends RequestProcessorAbstract
 {
 
@@ -64,21 +68,21 @@ public class WebServiceProcessor extends RequestProcessorAbstract
         logger_.info("operation: " + operation);
         Response response = null;
         try
-		{
-        	//TODO: resolve generic web services
-			/*
-			 * BusinessDomainServiceSoapServiceLocator locator = new
-			 * BusinessDomainServiceSoapServiceLocator(); BusinessDomainServiceSoap f =
-			 * locator.getPortlet_ase_BusinessDomainService(new URL(endpointurl)); response
-			 * = f.ASE_BusinessService(request, operation); logger_.debug("response :" +
-			 * response); logger_.debug("errorCode: " + response.getErrorCode());
-			 * KeyParamArray[] keyParamArrays = response.getKeyParamArray(); if
-			 * (response.getErrorCode().equals("0") && keyParamArrays != null) { for
-			 * (KeyParamArray keyParamArray : keyParamArrays) { KeyParam[] columns =
-			 * keyParamArray.getKeyParam(); for (KeyParam column : columns) {
-			 * logger_.debug("key: " + column.getKey() + ", value: " + column.getValue()); }
-			 * } }
-			 */}
+        {
+            // TODO: resolve generic web services
+            /*
+             * BusinessDomainServiceSoapServiceLocator locator = new
+             * BusinessDomainServiceSoapServiceLocator(); BusinessDomainServiceSoap f =
+             * locator.getPortlet_ase_BusinessDomainService(new URL(endpointurl));
+             * response = f.ASE_BusinessService(request, operation);
+             * logger_.debug("response :" + response); logger_.debug("errorCode: " +
+             * response.getErrorCode()); KeyParamArray[] keyParamArrays =
+             * response.getKeyParamArray(); if (response.getErrorCode().equals("0") &&
+             * keyParamArrays != null) { for (KeyParamArray keyParamArray :
+             * keyParamArrays) { KeyParam[] columns = keyParamArray.getKeyParam(); for
+             * (KeyParam column : columns) { logger_.debug("key: " + column.getKey() +
+             * ", value: " + column.getValue()); } } }
+             */}
         catch (Throwable th)
         {
             logger_.error(th.getMessage());
@@ -92,8 +96,8 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      * Processes the request.
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -103,7 +107,7 @@ public class WebServiceProcessor extends RequestProcessorAbstract
         try
         {
             Request request = new Request();
-            //request.setSubSystemId(ctx.getUser().getScreenName());
+            // request.setSubSystemId(ctx.getUser().getScreenName());
             request.setSubSystemPassword(DelegateContext.PASSWORD_ADMIN);
             request.setSessionId(ctx.getSource());
             request.setKeyParam(getKeyParams(ctx.getKeyparamMap()));

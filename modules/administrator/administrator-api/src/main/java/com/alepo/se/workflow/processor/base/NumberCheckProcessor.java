@@ -11,12 +11,14 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import java.math.BigDecimal;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class NumberCheckProcessor verifies whether the input request contains number.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class NumberCheckProcessor extends RequestProcessorAbstract
 {
 

@@ -10,6 +10,9 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 
 import java.util.Map;
 import java.util.Map.Entry;
+
+import org.osgi.service.component.annotations.Component;
+
 import java.util.Properties;
 
 
@@ -17,6 +20,7 @@ import java.util.Properties;
 /**
  * The class KeyMappingProcessor is used to map the key process request and return the processed map.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class KeyMappingProcessor extends RequestProcessorAbstract
 {
 
