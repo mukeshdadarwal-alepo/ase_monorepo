@@ -1,19 +1,5 @@
-body{
-		font: 62.5% "Trebuchet MS", sans-serif;
-}
-table{
-		font: 100% "Trebuchet MS", sans-serif;
-}
-#pageslide {
-    /* These styles MUST be included. Do not change. */
-    display: none;
-    position: absolute;
-    top: 0;
-    height: 100%;   
-    /* Specify the width of your pageslide here */
-    width: 215px;
-    padding: 10px 0px;  
-    
+.pipelineportlet {
+	font: 62.5% "Trebuchet MS", sans-serif;
 }
 .ui-widget-header{
 	padding:5px;
@@ -32,8 +18,6 @@ div,table{
 	padding:0px;
 	margin:0px;
 }
-
-#modal { display: none; }
 
 .ui-form select,.ui-form textarea, .ui-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
     border: 1px solid #CECECE;
