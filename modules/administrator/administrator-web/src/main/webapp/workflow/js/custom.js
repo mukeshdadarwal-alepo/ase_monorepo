@@ -282,6 +282,7 @@ function createBeanShellDialog(){
 		modal: true,
 		buttons: {
 			"Update": function() {
+				console.log('editor1.getValue()',editor1.getValue());
 				$(eventTextArea).val(editor1.getValue());
 				$( this ).dialog( "close" );						
 			},

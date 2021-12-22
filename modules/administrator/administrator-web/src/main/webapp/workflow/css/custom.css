@@ -1,25 +1,25 @@
-.pipelineportlet {
+.jiten .pipelineportlet {
 	font: 62.5% "Trebuchet MS", sans-serif;
 }
-.ui-widget-header{
+.jiten .ui-widget-header{
 	padding:5px;
 	margin:0px;
 }
-.ui-widget-content{
+.jiten .ui-widget-content{
 	padding:5px;
 	margin-bottom:5px;
 	border-bottom-left-radius:5px;
 	border-bottom-right-radius:5px;
 }
-.ui-draggable{
+.jiten .ui-draggable{
 	cursor:pointer;
 }
-div,table{
+.jiten div,table{
 	padding:0px;
 	margin:0px;
 }
 
-.ui-form select,.ui-form textarea, .ui-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
+.jiten .ui-form select,.ui-form textarea, .ui-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
     border: 1px solid #CECECE;
     border-radius: 2px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) inset, 0 1px 0 rgba(255, 255, 255, 0.2);
@@ -28,13 +28,13 @@ div,table{
     transition: all 250ms ease-in-out 0s;
 }
 
-.operationsContainser{	
+.jiten .operationsContainser{	
 	margin:10px 0 0 0;
 }
-.operationsContainser a{	
+.jiten .operationsContainser a{	
 	text-decoration:none;
 }
-.operationsContainser  div.operation{
+.jiten .operationsContainser  div.operation{
 	border:1px solid #A6C9E2;	
 	background:#E8F2F8;
 	color:#336699;
@@ -44,7 +44,7 @@ div,table{
 }
 
 /* Clearfix for the menu */
-.ui-menu:after {
+.jiten .ui-menu:after {
     content: ".";
     display: block;
     clear: both;
@@ -52,86 +52,86 @@ div,table{
     line-height: 0;
     height: 0;
 }
-.ui-menu .ui-menu-item {
+.jiten .ui-menu .ui-menu-item {
     display: inline-block;
     float: left;
     margin: 0;
     padding: 0;
     width: auto;
 }
-#menu{
+.jiten #menu{
 	float:right;
 }
-#menu:after {
+.jiten #menu:after {
 	 clear: both;
 }
-label{
+.jiten label{
 	font-size:14px;
 	 float:left; 
   margin-right:0.5em;
   padding-top:0.3em;  
   font-weight:bold;	
 }
-.draggable-control{
+.jiten .draggable-control{
 	text-align:center;
 	margin:10px 0;
 }
-.fixed-controls{
+.jiten .fixed-controls{
 	width:50px;right:0px;top:37%;position:fixed;border:1px solid #A6C9E2;background:none repeat scroll 0 0 #E8F2F8;
 }
-.dropable{
+.jiten .dropable{
 	padding:5px 0px;
 }
-.dropable ol{
+.jiten .dropable ol{
 	margin:0px;
 	padding:0 0 10px 0 ;
 }
-.operationsContainser h4.ui-widget-header{
+.jiten .operationsContainser h4.ui-widget-header{
 cursor:pointer;
 }
-.ui-state-hover-hover{
+.jiten .ui-state-hover-hover{
 	background:#FF9D5C;
 }
-.ui-state-hover-active{
+.jiten .ui-state-hover-active{
 	background:#75D1FF;
 }
-.processing {
+.jiten .processing {
     background: url("../images/ajax-loader.gif") no-repeat scroll center center rgba(0, 0, 0, 0);
     display: block;
     font-weight: bold;
     margin: 1px 0 2px;
     padding: 10px;
 }
-.beanshellPanel,.processorPanel{
+.jiten .beanshellPanel,.processorPanel{
 	border-radius:5px;
 }
-.ifpanel{
+.jiten .ifpanel{
 	border-top-left-radius:5px;
 	border-top-right-radius:5px;
 }
-.ifcontaintpanel{
+.jiten .ifcontaintpanel{
 	border-top:none;
 	border-bottom-left-radius:5px;
 	border-bottom-right-radius:5px;
 }
-.statusDivPanel{
+.jiten .statusDivPanel{
 	display:none;
 	margin-bottom:4px;
 }
 
-.alert-info {
+.jiten .alert-info {
     background-color: #D9EDF7;
     border-color: #BCE8F1;
     color: #3A87AD;
 }
-.alert {
+.jiten .alert {
     border: 1px solid rgba(0, 0, 0, 0);
     border-radius: 4px;
     font-size: 12px;
     margin: 0;
     padding: 9px;
 }
-#loading-div-background{
+.jiten #loading-div-background{
     display: none;
     position: fixed;
     top: 0;
@@ -142,7 +142,7 @@ cursor:pointer;
 	z-index:99999;
 }
 
-#loading-div{
+.jiten #loading-div{
     width: 300px;
     padding: 15px;
     background-color: #fff;
@@ -159,14 +159,14 @@ cursor:pointer;
     border-radius: 5px;
     behavior: url("/css/pie/PIE.htc"); /* HANDLES IE */
 }
-.oprationscontrolls a{
+.jiten .oprationscontrolls a{
 	padding:5px;
 }
-.import_export_container{
+.jiten .import_export_container{
 	 border: 1px solid #A6C9E2;
 	 border-radius:5px;
 }
-.import_export_container .draggable-control{
+.jiten .import_export_container .draggable-control{
 	 float: left;
     padding-left: 20px;
     text-align: left;
@@ -179,46 +179,46 @@ cursor:pointer;
 /* IE7: setting "separate" results in bad visuals; all other browsers work fine with either value */
 /* if set to "separate", then this rule is also needed to prevent double vertical borders on hover:
 table.ui-styled-table tr * + th, table.ui-styled-table tr * + td  { border-left-width: 0px !important; } */
-table.ui-styled-table { border-collapse: collapse; }
+.jiten table.ui-styled-table { border-collapse: collapse; }
 
 /* undo the "bolding" that jQuery UI theme may cause on hovered elements
 /* IE7: does not support "inherit", so use a MS proprietary expression along with an IE <= 7 targeting hack
         to make the visuals consistent across all supported browsers */
-table.ui-styled-table td.ui-state-hover {
+.jiten table.ui-styled-table td.ui-state-hover {
     font-weight: inherit;
     *font-weight: expression(this.parentNode.currentStyle['fontWeight']);
 }
-table.ui-styled-table th{
+.jiten table.ui-styled-table th{
 	background:none repeat scroll 0 0 #E8F2F8 !important;
 	color:#336699 !important;
 }
 /* initally remove bottom border for all cells */
-table.ui-styled-table th, table.ui-styled-table td { border-bottom-width: 0px !important; padding:5px; font-size:13px; }
+.jiten table.ui-styled-table th, table.ui-styled-table td { border-bottom-width: 0px !important; padding:5px; font-size:13px; }
 
 /* hovered-row cells should show bottom border (will be highlighted) */
-table.ui-styled-table tbody tr:hover th,
-table.ui-styled-table tbody tr:hover td
+.jiten table.ui-styled-table tbody tr:hover th,
+.jiten table.ui-styled-table tbody tr:hover td
 { border-bottom-width: 1px !important; }
 
 /* remove top border if the above row is being hovered to prevent double horizontal borders */
-table.ui-styled-table tbody tr:hover + tr th,
-table.ui-styled-table tbody tr:hover + tr td
+.jiten table.ui-styled-table tbody tr:hover + tr th,
+.jiten table.ui-styled-table tbody tr:hover + tr td
 { border-top-width: 0px !important; }
 
 /* last-row cells should always show bottom border (not necessarily highlighted if not hovered) */
 /* IE7, IE8: selector dependent on CSS classes because of no support for :last-child */
-table.ui-styled-table tbody tr.last-child th,
-table.ui-styled-table tbody tr.last-child td
+.jiten table.ui-styled-table tbody tr.last-child th,
+.jiten table.ui-styled-table tbody tr.last-child td
 { border-bottom-width: 1px !important; }
 
 /* last-row cells should always show bottom border (not necessarily highlighted if not hovered) */
 /* IE8 BUG: if these (unsupported) selectors are added to a rule, other selectors for that rule will stop working as well! */
 /* IE9+, FF, Chrome: make sure the visuals are working even without the CSS classes crutch */
-table.ui-styled-table tbody tr:last-child th,
-table.ui-styled-table tbody tr:last-child td
+.jiten table.ui-styled-table tbody tr:last-child th,
+.jiten table.ui-styled-table tbody tr:last-child td
 { border-bottom-width: 1px !important; }
 
-.descriptionPanel{
+.jiten .descriptionPanel{
 		border:1px solid #A6C9E2;
 		background:none repeat scroll 0 0 #E8F2F8;
 		padding:2px 10px 10px;
