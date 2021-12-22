@@ -1,6 +1,8 @@
 Bundle-Name: Customfields Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.customfields
-Bundle-Version: 1.0.0
+Bundle-Version: 12.0.0
+Revision: HEAD
+Branch: main
 Export-Package: com.alepo.se.taglib.customfields
 Provide-Capability:\
 	osgi.extender;\
