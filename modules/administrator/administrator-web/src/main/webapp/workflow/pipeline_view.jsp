@@ -285,13 +285,13 @@ var exportAction = '<%=exportAction%>';
 			modal : true
 		});
 		//$('.second').click();
-		$("#menu").menu();
-		$(".draggable div").draggable({
+		//$("#menu").menu();
+		/*$(".draggable div").draggable({
 			appendTo : "body",
 			helper : "clone"
-		});
+		});*/
 
-		dropableEvent($(".dropable ol"));
+		//dropableEvent($(".dropable ol"));
 		$("[name=searchterm]").keyup(function() {
 			getOperations($(this).val(), 0, 10);
 		});
@@ -300,8 +300,8 @@ var exportAction = '<%=exportAction%>';
 			cancelCurrentOperation();
 			return false;
 		});
-		createBeanShellDialog();
-		createTestScreenDialog();
+		//createBeanShellDialog();
+		//createTestScreenDialog();
 		//createImportDialog();
 		//createSQLTableConfigDialog();
 		//createResponseDialog();
