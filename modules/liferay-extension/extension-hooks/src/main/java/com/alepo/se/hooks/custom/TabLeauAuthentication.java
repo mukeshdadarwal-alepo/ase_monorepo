@@ -48,7 +48,7 @@ public class TabLeauAuthentication implements LifecycleAction {
 	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
 
 		if (_log.isInfoEnabled()) {
-			_log.info("Logout Post Action");
+			_log.info("TabLeauAuthentication Action");
 		}
 
 		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());

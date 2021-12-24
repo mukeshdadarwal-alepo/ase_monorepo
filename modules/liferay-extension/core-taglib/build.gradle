@@ -10,7 +10,5 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly project(":modules:administrator:administrator-api")
-	compileOnly project(":modules:administrator:administrator-service")
-	compileOnly project(":modules:administrator:administrator-web")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
 }
