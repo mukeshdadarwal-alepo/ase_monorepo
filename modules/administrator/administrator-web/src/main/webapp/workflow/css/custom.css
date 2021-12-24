@@ -1,10 +1,32 @@
-.jiten .pipelineportlet {
-	font: 62.5% "Trebuchet MS", sans-serif;
+.pipelineportlet {
+	font: 80.5% "Trebuchet MS", sans-serif;
+}
+.jiten .controllsToolbar{
+	padding: 0px 0px 3px 0px;
 }
 .jiten .ui-widget-header{
-	padding:5px;
-	margin:0px;
+	padding: 5px;
+	margin: 0px;
+	border: 1px solid #4297d7;
+	background: #2191c0 url(../ui/images/ui-bg_gloss-wave_75_2191c0_500x100.png) 50% 50% repeat-x;
+	color: #eaf5f7;
+	font-weight: bold;
 }
+table.responsetable td, th {
+    padding: 5px;
+}
+.descriptionButton{
+	padding: 5px;
+    margin: 0px 10px;	
+}
+.contentDiv{
+	border: 1px solid #A6C9E2;
+	border-radius: 5px; 
+	height: 500px; 
+	padding: 5px; 
+	overflow: auto;
+}
+
 .jiten .ui-widget-content{
 	padding:5px;
 	margin-bottom:5px;
@@ -14,9 +36,10 @@
 .jiten .ui-draggable{
 	cursor:pointer;
 }
-.jiten div,table{
-	padding:0px;
-	margin:0px;
+.jiten #pipeline-content{
+	padding: 10px;
+    margin: 0;
+    display:flex;
 }
 
 .jiten .ui-form select,.ui-form textarea, .ui-form input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]) {
@@ -29,7 +52,7 @@
 }
 
 .jiten .operationsContainser{	
-	margin:10px 0 0 0;
+	margin:5px 0 0 0;
 }
 .jiten .operationsContainser a{	
 	text-decoration:none;
@@ -40,7 +63,8 @@
 	color:#336699;
 	font-weight:bold;
 	margin-bottom:5px;
-	padding:5px;	
+	padding:2px;	
+	border-radius:5px;
 }
 
 /* Clearfix for the menu */
@@ -77,7 +101,12 @@
 	margin:10px 0;
 }
 .jiten .fixed-controls{
-	width:50px;right:0px;top:37%;position:fixed;border:1px solid #A6C9E2;background:none repeat scroll 0 0 #E8F2F8;
+	width:50px;
+	right:10px;
+	top:37%;
+	position:fixed;
+	border:1px solid #A6C9E2;
+	background:none repeat scroll 0 0 #E8F2F8;
 }
 .jiten .dropable{
 	padding:5px 0px;
@@ -162,10 +191,7 @@ cursor:pointer;
 .jiten .oprationscontrolls a{
 	padding:5px;
 }
-.jiten .import_export_container{
-	 border: 1px solid #A6C9E2;
-	 border-radius:5px;
-}
+
 .jiten .import_export_container .draggable-control{
 	 float: left;
     padding-left: 20px;
@@ -175,6 +201,17 @@ cursor:pointer;
 	margin:5px 0;
 }
 
+.second div{
+    padding: 45px 3px;
+    border-bottom-right-radius: 5px;
+    border-top-right-radius: 5px;
+    background: none repeat scroll 0 0 #E8F2F8;
+    border: 1px solid #A6C9E2;
+    width: 20px;
+    top: 40%;
+    position: relative;
+    left: -17px;
+}
 
 /* IE7: setting "separate" results in bad visuals; all other browsers work fine with either value */
 /* if set to "separate", then this rule is also needed to prevent double vertical borders on hover:

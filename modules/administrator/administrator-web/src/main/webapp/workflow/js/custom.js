@@ -121,7 +121,7 @@ function getErrorMessage(message,objecttoappend){
 	 */
 }
 function getSuccessMessage(message,objecttoappend){
-	var message ='<p class="alert alert-info">'+message+'</p>';
+	var message ='<p class="alert alert-info" style="padding: 5px 10px;">'+message+'</p>';
 	if(objecttoappend!=null && objecttoappend!=undefined && objecttoappend!=""){
 		$(objecttoappend).html("");
 		$(objecttoappend).append(message);		
@@ -187,7 +187,7 @@ function getOperationJSON(obj){
 					return false;
 				}
 				tempObj.classArgument=$(".argumentText",$(headerObj)).val();
-				if(tempObj.classArgument=="" && tempObj.className=="com.alepo.delegate.processor.list.SqlTableConfigProcessor"){
+				if(tempObj.classArgument=="" && tempObj.className=="com.alepo.se.administrator.processor.list.SqlTableConfigProcessor"){
 					getErrorMessage("Please configure processor properly by clicking on settings button");
 					$(headerObj).addClass("ui-state-error");
 					status =false;
@@ -368,8 +368,8 @@ function createImportDialog(){
 					getErrorMessage("Please select file to import",$("#import-form .dialogcontainer"));
 				}else{
 					$("#loading-div-background").show();
-					$("#importform").submit();
-									
+					//$("#importform").submit();
+					uploadAndImport()				
 				}
 			},
 			Cancel: function() {
@@ -377,48 +377,67 @@ function createImportDialog(){
 			}
 		}	
 	});
-	 $("[name=importform_frame]").load(function (){
-		 
+}
+
+function uploadAndImport(){
+	var form = $('#importform')[0];
+	var data = new FormData(form);
+	$.ajax({
+		type: "POST",
+		enctype: 'multipart/form-data',
+		url: importAction,
+		data: data,
+		processData: false,
+		contentType: false,
+		cache: false,
+		timeout: 600000,
+		success: function (data) {
+			console.log("SUCCESS : ", data);
+			var responseObj = $.parseJSON(data);
+			console.log('responseObj:',responseObj);
 			$("#loading-div-background").hide();
 			$("#importform").reset();
 			
-			var contentObj =$("[name=importform_frame]").contents().find( "body" ).find("pre").html();
-			if(contentObj!=null && contentObj!=undefined && contentObj!=""){
-				var responseObj = $.parseJSON(contentObj);
-				if(responseObj.statusCode == "0"){
-					getSuccessMessage(responseObj.statusText,$("#import-form .dialogcontainer"));
-					getOperations($("[name=searchterm]").val(),0,10);
-					
-					
-				}else{
-					getErrorMessage(responseObj.statusText,$("#import-form .dialogcontainer"));
-				}
-				var jsonObject = responseObj.entity;
-				if(jsonObject!=null && jsonObject!=undefined && jsonObject!=""){
-					var table ="<table class='responsetable' width='100%' class='responseClass'>";
-					table +="<thead><tr><th>Operation</th><th>Response</th></tr></thead><tbody>"; 
-					jQuery.each(jsonObject, function(key, val) {
-						  table+="<tr><td>"+key+"</td><td>"+val+"</td></tr>";
-						  if(responseObj.statusCode == "0"){
-							  $(".operationProcessorClass").each(function(){
-									if($("operation[value="+key+"]",$(this)).length==0){
-										$(this).append('<option value="'+key+'">'+key+'</option>');
-									}
-							 }); 
-						  }
-					});
-					table +="</tbody></table>";
-					$("#import-form #operation_response").html(table).show();
-					$(".responsetable").styleTable();
-				}
+
+			var responseObj = $.parseJSON(data);
+			if(responseObj.statusCode == "0"){
+				getSuccessMessage(responseObj.statusText,$("#import-form .dialogcontainer"));
+				getOperations($("[name=searchterm]").val(),0,10);
+				
+				
+			}else{
+				getErrorMessage(responseObj.statusText,$("#import-form .dialogcontainer"));
 			}
-		});	
+			var jsonObject = responseObj.entity;
+			if(jsonObject!=null && jsonObject!=undefined && jsonObject!=""){
+				var table ="<table class='responsetable' width='100%' class='responseClass'>";
+				table +="<thead><tr><th>Operation</th><th>Response</th></tr></thead><tbody>"; 
+				jQuery.each(jsonObject, function(key, val) {
+					  table+="<tr><td>"+key+"</td><td>"+val+"</td></tr>";
+					  if(responseObj.statusCode == "0"){
+						  $(".operationProcessorClass").each(function(){
+								if($("operation[value="+key+"]",$(this)).length==0){
+									$(this).append('<option value="'+key+'">'+key+'</option>');
+								}
+						 }); 
+					  }
+				});
+				table +="</tbody></table>";
+				$("#import-form #operation_response").html(table).show();
+				$(".responsetable").styleTable();
+			}
+		},
+		error: function (e) {
+			console.log("ERROR : ", e);
+			$("#loading-div-background").hide();
+			$("#importform").reset();
+		}
+	});
 }
 function createTestScreenDialog(){
 	$("#t1").styleTable();
 	$("#t1").dynoTable({"lastRowRemovable":false});
-	
-	 $( "#test-dialog" ).dialog({
+	$( "#test-dialog" ).dialog({
 		autoOpen: false,
 		height: 420,
 		width: 650,
@@ -489,7 +508,7 @@ function createTestScreenDialog(){
 				$( this ).dialog( "close" );		
 			}
 		}	
-	}); 
+	});
 }
 function showResponseDialog(){
 	$("#operation-response-dialog").dialog('open');
@@ -559,7 +578,7 @@ function getProcessorDiv(text){
 function changeProcessArguement(selectObj, argmentval){
 	var selectVal = $(selectObj).val();
 	var alreadyHidden = false;
-	if(selectVal=="com.alepo.delegate.processor.list.SqlTableConfigProcessor"){
+	if(selectVal=="com.alepo.se.administrator.processor.list.SqlTableConfigProcessor"){
 		if(!$(selectObj).next(".argumentText").is(":visible")){
 			alreadyHidden = true;
 		}

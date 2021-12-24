@@ -39,8 +39,7 @@
                 if(options.hideTableOnEmpty && numRows == 0) {
                     $(tbod).parents("table").first().show();
                 }
-                
-                $(clonedRow).find('*').andSelf().filter('[id]').each( function() {
+                $(clonedRow).find('*').addBack().filter('[id]').each( function() {
                     //change to something else so we don't have ids with the same name
                     this.id += '__c';
                 });

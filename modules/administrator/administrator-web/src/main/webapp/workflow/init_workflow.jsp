@@ -29,11 +29,13 @@
 	}
 %>
 <script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/custom.js?<%=new java.util.Date() %>"></script>
+<script type="text/javascript" language="javascript" src="/o/administrator/workflow/ui/jquery-ui.min.js?<%=new java.util.Date() %>"></script>
 <script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/codemirror.js"></script>
 <script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/formatting.js"></script>
 <script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/clike.js"></script>
-<script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/dynotable.js?1"></script>
+<script type="text/javascript" language="javascript" src="/o/administrator/workflow/js/dynotable.js?11"></script>
 
+<link href="/o/administrator/workflow/ui/jquery-ui.min.css?1s1221"	rel="stylesheet">
 <link href="/o/administrator/workflow/css/custom-slider.css?1s1221"	rel="stylesheet">
 <link href="/o/administrator/workflow/css/custom.css?1s1221"	rel="stylesheet">
 <link href="/o/administrator/workflow/css/codemirror.css?21221222" rel="stylesheet">

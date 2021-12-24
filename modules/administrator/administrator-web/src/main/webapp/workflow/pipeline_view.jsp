@@ -28,32 +28,30 @@
 			importAction.setParameter("struts_action", "/ase/pipelineportlet_action");
 			importAction.setParameter("CMD", "importOperations");
 %>
-<div class="jiten" style="margin-left: -400px !important;">
+<div class="jiten">
 	  
 	<div id="pipeline-content">
 
-		<a href="#modal" class="second">Pane...</a>
+		<a href="#modal" class="second" onclick="toggleSlide();getOperations('',0,10);">
+		    <div><span class="drawer-span ui-icon ui-icon-circle-arrow-e"></span></div>
+		</a>
 
 		<div class="configuration-area">
 			<div class="wrapper">
 					<div class="statusDivPanel"></div>
 					<div class="controllsToolbar">
-						<div style="float: left; width: 70%; padding-top: 5px;">
-							<label>Operation</label> <input type="text" style="width: 70%"
-								name="operationName" placeholder="Enter Operation Name" />
-							<button class="descriptionButton">Button with icon only</button>
-							<input type="hidden" name="operationCommand" value="add" /> <input
-								type="hidden" name="operationIndex" value="0" />
-						</div>
-						<ul id="menu">
-							<li><a href="#" class="testOperation"><span
-									class="ui-icon ui-icon-flag"></span> Test</a></li>
-							<li><a href="#" class="saveOperation"><span
-									class="ui-icon ui-icon-circle-plus"></span> Save</a></li>
-							<li><a href="#" class="cancelOperation"><span
-									class="ui-icon ui-icon-closethick"></span> Cancel</a></li>
-						</ul>
-						<div style="clear: both"></div>
+						<div style="display: flex;"> 
+						    <label>Operation</label> 
+						    <input type="text" class="form-control" style="width: 70%" name="operationName" placeholder="Enter Operation Name"> 
+						    <button class="descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
+						    <input type="hidden" name="operationCommand" value="add"> 
+						    <input type="hidden" name="operationIndex" value="0"> 
+						    <div class="ui-dialog-buttonset" style="padding:5px">
+						    	<button type="button" class="testOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-flag"></span> Test</button>
+						    	<button type="button" class="saveOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-circle-plus"></span>Save</button>
+						    	<button type="button" class="cancelOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-closethick"></span>Cancel</button>
+						    </div>
+						   </div>
 						<div class="descriptionPanel">
 							<label>Description</label> <br />
 							<textarea name="description" style="width: 100%"></textarea>
@@ -70,76 +68,62 @@
 						</div>
 					</div>
 				</div>
-			
 		</div>
 
-		<div class="fixed-controls">
-			<div class="draggable">
-				<div class="draggable-control">
-					<img src="/o/administrator/images/Actions-office-chart-pie-icon.png" />
-					<span>BeanShell</span>
-				</div>
-			</div>
-			<div class="draggable">
-				<div class="draggable-control">
-					<img src="/o/administrator/images/bar-chart-icon.png" /> <span>Processor</span>
-				</div>
-			</div>
-			<div class="draggable">
-				<div class="draggable-control">
-					<img src="/o/administrator/images/Pie-chart-icon.png" /> <span>Condition</span>
-				</div>
-			</div>
-			<div class="draggable">
-				<div class="draggable-control">
-					<img src="/o/administrator/images/loop.png" /> &nbsp;<span>Loop</span>
-				</div>
-			</div>
-			<div class="draggable">
-				<div class="draggable-control">
-					<img src="/o/administrator/images/chart-icon.png" /> <span>Operation</span>
-				</div>
+	</div>
+	
+	<div class="fixed-controls">
+		<div class="draggable">
+			<div class="draggable-control">
+				<img src="/o/administrator/images/Actions-office-chart-pie-icon.png" />
+				<span>BeanShell</span>
 			</div>
 		</div>
-		
-		<div id="modal">
-            <h3 class="ui-widget-header">
-				Operations <a href="#" style="float: right"
-					onclick="$.pageslide.close();"><span
-					class="ui-icon ui-icon-circle-arrow-w"></span></a> <span
-					style="clear: both"></span>
-			</h3>
+		<div class="draggable">
+			<div class="draggable-control">
+				<img src="/o/administrator/images/bar-chart-icon.png" /> <span>Processor</span>
+			</div>
+		</div>
+		<div class="draggable">
+			<div class="draggable-control">
+				<img src="/o/administrator/images/Pie-chart-icon.png" /> <span>Condition</span>
+			</div>
+		</div>
+		<div class="draggable">
+			<div class="draggable-control">
+				<img src="/o/administrator/images/loop.png" /> &nbsp;<span>Loop</span>
+			</div>
+		</div>
+		<div class="draggable">
+			<div class="draggable-control">
+				<img src="/o/administrator/images/chart-icon.png" /> <span>Operation</span>
+			</div>
+		</div>
+	</div>
+	
+	<div id="modal">
+            <h3 class="ui-widget-header">Operations</h3>
 			<div class="ui-widget-content">
 				<div class="searchContainser">
 					<input type="text" name="searchterm" style="width: 100%"
-						class="searchfield" placeholder="Enter Search Term"></input>
+						class="searchfield form-control" placeholder="Enter Search Term"></input>
 				</div>
 				<div class="operationsSearchPanel"></div>
 	
 			</div>
-			<div class="import_export_container">
-				<div class="draggable-control"
-					style="border-right: 1px solid #A6C9E2; padding-right: 20px">
-					<a href="#" onclick="importOperations();return false;"> <img
-						src="/o/administrator/images/database-arrow-down-icon.png" /> <span>Import</span>
-					</a>
-				</div>
-				<div class="draggable-control"
-					style="border-right: 1px solid #A6C9E2; padding-right: 20px">
-					<a href="#" onclick="exportOperation();return false;"> <img
-						src="/o/administrator/images/database-arrow-up-icon.png" /> <span>Export</span>
-					</a>
-				</div>
-				<div class="draggable-control"
-					style="width: 50px; padding-left: 13px;">
-					<a href="#" onclick="reinitializeOperation();return false;"> <img
-						src="/o/administrator/images/PasswordResetIcon.png" /> <span>Re-Initialize</span>
-					</a>
-				</div>
-				<div style="clear: both"></div>
+			<div class="import_export_container" >
+			   <div> 
+			      <a href="#" onclick="importOperations();return false;"> <img src="/o/administrator/images/database-arrow-down-icon.png"> <span>Import</span> </a> 
+			   </div>
+			   <div> 
+			      <a href="#" onclick="exportOperation();return false;"> <img src="/o/administrator/images/database-arrow-up-icon.png"> <span>Export</span> </a> 
+			   </div>
+			   <div> 
+			      <a href="#" onclick="reinitializeOperation();return false;"> <img src="/o/administrator/images/PasswordResetIcon.png"> <br> <span>Re-Initialize</span> </a> 
+			   </div>
 			</div>
         </div>
-	</div>
+	
 	
 	<div id="dialog-form" title="Insert Script">
 		<fieldset>
@@ -160,49 +144,40 @@
 		</form>
 		<iframe name="importform_frame" style="display: none"></iframe>
 		<div id="operation_response"
-			style="display: none; overflow: auto; height: 300px;"></div>
+			style="display: none; overflow: auto; height: 300px;padding-top: 10px;"></div>
 	</div>
-
-
 	<div id="SqlConfigDialog" title="SQL Table Processor Config">
 		<div class="dialogcontainer" style="margin-bottom: 5px"></div>
 		<form onsubmit="return false;" id="sqltableform">
 			<fieldset>
-				<legend>Processor Configurations</legend>
 				<table width="100%">
 					<tr>
 						<td><label for="requestParam">Request Paramters <font
-								color="red">*</font></label> <br /> <textarea style="width: 100%"
-								name="requestParam"></textarea><br /> <input type="checkbox"
-							name="withoutWhereClauseParam" value="1" />Is Without Where
+								color="red">*</font></label> <br /> <textarea style="width: 100%;height: 50px;"
+								name="requestParam" class="form-control"></textarea><br /> <input type="checkbox"
+							name="withoutWhereClauseParam" value="1"  class="control-input"/>Is Without Where
 							Clause<br /></td>
 					</tr>
 					<tr>
 						<td><label>Response Paramters <font color="red">*</font></label>
-							<br /> <textarea style="width: 100%" name="responseParam"></textarea>
+							<br /> <textarea style="width: 100%;height: 50px;" name="responseParam" class="form-control"></textarea>
 						</td>
 					</tr>
 					<tr>
 						<td><label>Query <font color="red">*</font></label> <br /> <textarea
-								style="width: 100%" name="queryParam"></textarea></td>
+								style="width: 100%;height: 50px;" name="queryParam"  class="form-control"></textarea></td>
 					</tr>
 					<tr>
-						<td><label>Max Results Count</label>
-							<div style="float: left; padding-left: 10px">
-								<input type="text" style="width: 200px" value=""
-									name="resultsetParam" />
-							</div>
-							<div style="clear: both"></div></td>
+						<td style="display:flex;padding-top:5px"> 
+							<label style="vertical-align: middle;padding: 10px;width:150px">Max Results Count</label>
+							<input type="text" style="width: 150px" value="" name="resultsetParam" class="form-control"> 
+						</td>
 					</tr>
 					<tr>
-						<td><label style="width: 120px">Order By</label>
-							<div style="float: left; padding-left: 10px">
-								<select style="width: 200px" name="orderbyParam">
-									<option value="ASC">Ascending</option>
-									<option value="DESC">Decending</option>
-								</select>
-							</div>
-							<div style="clear: both"></div></td>
+						<td style="display:flex"> 
+							<label style="vertical-align: middle;padding: 10px;width:150px">Order By</label>
+							<select style="width: 150px" name="orderbyParam" class="form-control"> <option value="ASC">Ascending</option> <option value="DESC">Decending</option> </select> 
+						</td>		
 					</tr>
 				</table>
 			</fieldset>
@@ -276,6 +251,7 @@ var eventTextArea;
 var portletActionURL = '<%=portletAction%>';
 var operationsUrl = '<%=operationsUrl%>';
 var exportAction = '<%=exportAction%>';
+var importAction = '<%=importAction%>'
 
 	$(function() {
 
@@ -285,13 +261,13 @@ var exportAction = '<%=exportAction%>';
 			modal : true
 		});
 		//$('.second').click();
-		//$("#menu").menu();
-		/*$(".draggable div").draggable({
+		$("#menu").menu();
+		$(".draggable div").draggable({
 			appendTo : "body",
 			helper : "clone"
-		});*/
+		});
 
-		//dropableEvent($(".dropable ol"));
+		dropableEvent($(".dropable ol"));
 		$("[name=searchterm]").keyup(function() {
 			getOperations($(this).val(), 0, 10);
 		});
@@ -300,11 +276,11 @@ var exportAction = '<%=exportAction%>';
 			cancelCurrentOperation();
 			return false;
 		});
-		//createBeanShellDialog();
-		//createTestScreenDialog();
-		//createImportDialog();
-		//createSQLTableConfigDialog();
-		//createResponseDialog();
+		createBeanShellDialog();
+		createTestScreenDialog();
+		createImportDialog();
+		createSQLTableConfigDialog();
+		createResponseDialog();
 		$("#loading-div-background").css({
 			opacity : 1.0
 		});
@@ -323,7 +299,7 @@ var exportAction = '<%=exportAction%>';
 				primary : "ui-icon-plusthick"
 			},
 			text : false
-		}).css('margin-top', '-4px').click(function() {
+		}).click(function() {
 			if ($(".descriptionPanel").is(":visible")) {
 				$(this).button('option', {
 					icons : {
@@ -343,4 +319,12 @@ var exportAction = '<%=exportAction%>';
 		});
 		$(".descriptionPanel").hide();
 	});
+	
+	function toggleSlide() {
+		  if(!$('.searchContainser').is(':visible')){
+			  $('.drawer-span').addClass('ui-icon-circle-arrow-w').removeClass('ui-icon-circle-arrow-e');
+		  }else{
+			  $('.drawer-span').addClass('ui-icon-circle-arrow-e').removeClass('ui-icon-circle-arrow-w');
+		  }
+	};
 </script>
