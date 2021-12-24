@@ -1,7 +1,12 @@
 Bundle-Name: Datatable Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.datatable
 Bundle-Version: 1.0.0
+Import-Package:\
+	!com.liferay.portlet.internal,\
+	\
+	*
 Export-Package: com.alepo.se.taglib.datatable
+
 Provide-Capability:\
 	osgi.extender;\
 		osgi.extender="jsp.taglib";\

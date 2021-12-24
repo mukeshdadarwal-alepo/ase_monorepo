@@ -11,4 +11,9 @@ import com.liferay.portal.kernel.security.auth.AuthException;
  */
 public class OPTValidateException extends AuthException
 {
+
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -2243024586856042442L;
 }
