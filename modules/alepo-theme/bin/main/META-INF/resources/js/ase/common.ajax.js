@@ -1,1 +1,0 @@
-console.log('Hello i am common.ajax.js');

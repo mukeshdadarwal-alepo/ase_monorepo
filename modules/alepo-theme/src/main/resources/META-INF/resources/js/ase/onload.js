@@ -1,11 +1,20 @@
 console.log('Hello i am onload js');
-jQuery(document).ready(function() {/*
+jQuery(document).ready(function() {
+	console.log('Hello i am onload js in ready');
+	jQuery('.aleposewrapper select').addClass('form-control');
+	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
+	jQuery('.aleposewrapper textarea').addClass('form-control');
+	jQuery('.aleposewrapper button').addClass('btn').addClass('btn-secondary');
+	jQuery('.aleposewrapper input[type="button"]').addClass('btn').addClass('btn-secondary');
+	jQuery('.aleposewrapper input[type="submit"]').addClass('btn').addClass('btn-secondary');
+	jQuery('.aleposewrapper input[type="reset"]').addClass('btn').addClass('btn-secondary');
+	
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
 	jQuery('.Date').removeClass('Date').addClass('dateTime');
 	jQuery('#toDate').addClass('dateTime toDate');
 	jQuery('#fromDate').addClass('dateTime fromDate');
-	jQuery(".dateTime").datetimepicker({
+	/*jQuery(".dateTime").datetimepicker({
 		showButtonPanel: true,
 		showOn: "both",
 		buttonImage: "/o/wintersky-theme/images/file_system/large/calendar.png",
@@ -23,7 +32,7 @@ jQuery(document).ready(function() {/*
 			}
 			jQuery(this).focus();
 		}
-	});
+	});*/
 	
 	var formid = "#" + jQuery('form').attr('id');
 	
@@ -106,5 +115,5 @@ jQuery(document).ready(function() {/*
 		}));
 		// Select one option.
 		jQuery(this).val(selectedValue);
-	});*/
+	});
 });
