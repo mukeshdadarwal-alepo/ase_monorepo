@@ -84,19 +84,19 @@
 }
 
 .paginate_disabled_previous {
-	background-image: url('/wintersky-theme/images/ase/back_disabled.jpg');
+	background-image: url('/o/wintersky-theme/images/ase/back_disabled.jpg');
 }
 
 .paginate_enabled_previous {
-	background-image: url('/wintersky-theme/images/ase/back_enabled.jpg');
+	background-image: url('/o/wintersky-theme/images/ase/back_enabled.jpg');
 }
 
 .paginate_disabled_next {
-	background-image: url('/wintersky-theme/images/ase/forward_disabled.jpg');
+	background-image: url('/o/wintersky-theme/images/ase/forward_disabled.jpg');
 }
 
 .paginate_enabled_next {
-	background-image: url('/wintersky-theme/images/ase/forward_enabled.jpg');
+	background-image: url('/o/wintersky-theme/images/ase/forward_enabled.jpg');
 }
 
 
@@ -160,7 +160,7 @@ table.display td.center {
  */
 
 .sorting_asc {
-	background: url('/wintersky-theme/images/ase/sort_asc.png') no-repeat center right;
+	background: url('/o/wintersky-theme/images/ase/sort_asc.png') no-repeat center right;
 }
 
 .ie.dispay.sorting_asc {
@@ -187,29 +187,29 @@ table.display td.center {
 
 .ie.dispay.sorting {
 	background-color: transparent;
-	background-image: url('/wintersky-theme/images/ase/sort_both.png');
+	background-image: url('/o/wintersky-theme/images/ase/sort_both.png');
 	background-repeat: no-repeat;
 	background-position: center right;
 }
 
 .sorting_asc_disabled {
-	background: url('/wintersky-theme/images/ase/sort_asc_disabled.png') no-repeat center right;
+	background: url('/o/wintersky-theme/images/ase/sort_asc_disabled.png') no-repeat center right;
 }
 
 .ie.dispay.sorting_asc_disabled {
 	background-color: transparent;
-	background-image: url('/wintersky-theme/images/ase/sort_asc_disabled.png');
+	background-image: url('/o/wintersky-theme/images/ase/sort_asc_disabled.png');
 	background-repeat: no-repeat;
 	background-position: center right;
 }
 
 .sorting_desc_disabled {
-	background: url('/wintersky-theme/images/ase/sort_desc_disabled.png') no-repeat center right;
+	background: url('/o/wintersky-theme/images/ase/sort_desc_disabled.png') no-repeat center right;
 }
 
 .ie.dispay.sorting_desc_disabled {
 	background-color: transparent;
-	background-image: url('/wintersky-theme/images/ase/sort_desc_disabled.png');
+	background-image: url('/o/wintersky-theme/images/ase/sort_desc_disabled.png');
 	background-repeat: no-repeat;
 	background-position: center right;
 }
