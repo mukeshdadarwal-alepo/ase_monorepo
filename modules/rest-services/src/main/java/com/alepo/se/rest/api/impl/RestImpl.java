@@ -79,9 +79,9 @@ public class RestImpl implements RestService {
 	private DelegateHandlerService _delegateHandlerService;
 
 	@Override
-	public RestResponse initializePipeline() {
+    public RestResponse importPipeline() {
 		DelegateResponse delegateResponse = DelegateResponse.createResponse();
-		delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+		delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
 		try {
 			PipelineImportHelper helper = new PipelineImportHelper();
 			helper.importPipeline();
@@ -90,5 +90,18 @@ public class RestImpl implements RestService {
 		}
 		return RestConverter.createRestResponse(delegateResponse);
 	}
+	
+	@Override
+    public RestResponse initializePipeline() {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+        try {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.initializePipeline();
+        } catch (RuntimeException e) {
+            _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 }

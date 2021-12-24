@@ -34,4 +34,6 @@ public interface RestService {
 	public RestResponse delete(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
 
 	public RestResponse initializePipeline();
+
+	public RestResponse importPipeline();
 }
