@@ -1,10 +1,9 @@
 package com.alepo.se.rest.api.impl;
 
-import com.alepo.se.custom.handler.listener.BeanExample;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.rest.api.service.RestService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
-import com.alepo.se.utils.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -80,15 +79,29 @@ public class RestImpl implements RestService {
 	private DelegateHandlerService _delegateHandlerService;
 
 	@Override
-	public RestResponse initializePipeline() {
+    public RestResponse importPipeline() {
 		DelegateResponse delegateResponse = DelegateResponse.createResponse();
-		delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+		delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
 		try {
 			PipelineImportHelper helper = new PipelineImportHelper();
 			helper.importPipeline();
 		} catch (RuntimeException e) {
-			// TODO: handle exception
+			_logger.debug("RuntimeException ..." + e.getLocalizedMessage());
 		}
 		return RestConverter.createRestResponse(delegateResponse);
 	}
+	
+	@Override
+    public RestResponse initializePipeline() {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+        try {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.initializePipeline();
+        } catch (RuntimeException e) {
+            _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
 }

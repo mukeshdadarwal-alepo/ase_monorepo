@@ -1,6 +1,6 @@
 package com.alepo.se.rest.api.pojo;
 
-import com.alepo.se.utils.StatusCodeUtil;
+import com.alepo.se.administrator.utils.StatusCodeUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.petra.string.StringPool;
