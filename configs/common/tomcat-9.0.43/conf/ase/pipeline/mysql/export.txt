@@ -4,17 +4,24 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 [addSystemConfiguration][This Operation is used to delete Inventory items.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"add"}
+
+[addSystemConfiguration1][This Operation is used to delete Inventory items.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"add"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SystemConfigurationsUpdateProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"add"}
 
 [updateSystemConfiguration][This Operation is used to delete Inventory items.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@configGroup,configKey
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SystemConfigurations","generatePrimaryKey":"false","command":"update"}
 
-[beanShellExample][This Operation is used to delete Inventory items.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentnumber
-BeanShell@|@BeanShellProcessor
-<beanshell>
-import com.alepo.se.administrator.conf.ConfUtil;
-String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath","Message.properties"); 
-ctx.setValue("outputfilePath", outputfilePath);
-</beanshell>
+[emailProformaInvoice]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendProformaParams|SEND_EMAIL|false|false
+
+[sendPassword][This Operation is used to send password by SMS and Email]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPasswordParams|SEND_PASSWORD|false|false
+
+[sendOTP][This Operation is used to send password by SMS and Email]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPasswordParams|SEND_SUBSCRIBER_OTP_SMS|false|false
+
+[deletePipelineOperation][This operation is used to update the SMPP configurations]
+JavaProcessor@|@com.alepo.delegate.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.product.ase.model.PipelineOperations","command":"delete"}
