@@ -13,33 +13,37 @@ import org.osgi.framework.FrameworkUtil;
 import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceReference;
 
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ClassFinder is used to find the classes or sub classes.
  */
-public class ClassFinder {
+public class ClassFinder
+{
 
-	protected final Log logger = LogFactoryUtil.getLog(this.getClass());
+    protected final Log logger = LogFactoryUtil.getLog(this.getClass());
 
-	/**
-	 * Finds the sub classes.
-	 *
-	 * @param packageName the package name
-	 * @param className   the class name
-	 * @return the sets the
-	 */
-	@SuppressWarnings({ "rawtypes", "unchecked" })
-	public Set<String> findSubclasses(String packageName, Class claz) {
-		Bundle bundle = FrameworkUtil.getBundle(claz);
-		try {
-			Bundle[] bundles = bundle.getBundleContext().getBundles();
-			System.out.println("bundles:" + bundles);
-			ServiceReference<?>[] serviceReferences = bundle.getBundleContext().getServiceReferences(claz.getName(),
-					null);
-		} catch (InvalidSyntaxException e1) {
-			// TODO Auto-generated catch block
-			e1.printStackTrace();
-		}
-		return null;
-	}
+
+    /**
+     * Finds the sub classes.
+     *
+     * @param packageName the package name
+     * @param className the class name
+     * @return the sets the
+     */
+    public Set<String> findSubclasses(String packageName, Class claz)
+    {
+        Bundle bundle = FrameworkUtil.getBundle(claz);
+        try
+        {
+            Bundle[] bundles = bundle.getBundleContext().getBundles();
+            ServiceReference<?>[] serviceReferences = bundle.getBundleContext().getServiceReferences(claz.getName(), null);
+        }
+        catch (InvalidSyntaxException e1)
+        {
+            // TODO Auto-generated catch block
+            e1.printStackTrace();
+        }
+        return null;
+    }
 }

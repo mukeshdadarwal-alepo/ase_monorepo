@@ -1,0 +1,3 @@
+if(!resultMap.containsKey("EMAIL_TO")){
+	resultMap.put("EMAIL_TO","noreply@sts.com");
+}

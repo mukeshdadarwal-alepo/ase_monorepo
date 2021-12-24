@@ -77,7 +77,7 @@ public final class Dispatcher {
 	 * 
 	 * @return single instance of Dispatcher
 	 */
-	public static Dispatcher getInstance() {
+    public static Dispatcher getInstance() {
 		return obj;
 	}
 
