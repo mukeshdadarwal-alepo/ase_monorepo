@@ -5,6 +5,7 @@ package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -14,12 +15,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 // TODO: Auto-generated Javadoc
 /**
  * The class SqlTableConfigProcessor processes the Sql table configuration
  * parameter and fetches the response.
  */
+@Component(service = RequestProcessorAbstract.class)
 public final class SqlTableConfigProcessor extends SqlTableProcessor {
 
 	/** The request str. */
