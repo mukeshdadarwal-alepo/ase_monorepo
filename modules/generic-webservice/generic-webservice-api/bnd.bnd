@@ -1,6 +1,8 @@
 Bundle-Name: generic-webservice-api
 Bundle-SymbolicName: com.alepo.product.ase.api
-Bundle-Version: 1.0.0
+Bundle-Version: 12.0.0
+Revision: HEAD
+Branch: main
 Export-Package:\
 	com.alepo.product.ase.exception,\
 	com.alepo.product.ase.model,\
