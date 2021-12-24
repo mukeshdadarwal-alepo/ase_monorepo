@@ -1,6 +1,6 @@
 package com.alepo.se.administrator.util;
 
-import com.alepo.se.utils.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;

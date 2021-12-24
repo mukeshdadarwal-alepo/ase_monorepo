@@ -1,0 +1,536 @@
+package com.alepo.se.workflow.handler;
+
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.custom.exception.ErrorCodeProcessorException;
+import com.alepo.se.administrator.custom.exception.LicenseValidationException;
+import com.alepo.se.administrator.custom.exception.TransactionCommitExeception;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.service.TransactionHandlerLocalService;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.logger.PerformanceLogger;
+import com.alepo.se.workflow.annotations.Loggable;
+import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
+import com.alepo.se.workflow.helper.PipelineImportHelper;
+import com.alepo.se.workflow.license.LicenseValidator;
+import com.alepo.se.workflow.pojo.PipelineOperationVO;
+import com.alepo.se.workflow.service.PipelineWorkflowUtil;
+import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+
+
+@Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
+public class DelegateHandler implements DelegateHandlerService
+{
+
+    /** The delegate request handler_. */
+    private static DelegateHandler delegateRequestHandler_ = null;
+    /** The _logger. */
+    private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
+    /** The delegate map_. */
+    private static Map<String, PipelineOperationExecutor> delegateOperationMap = new TreeMap<String, PipelineOperationExecutor>(
+            String.CASE_INSENSITIVE_ORDER);
+    /** The delegate pre operation listeners. */
+    private List<DelegatePreOperationListener> delegatePreOperationListeners = new ArrayList<DelegatePreOperationListener>();
+    /** The delegate post operation listeners. */
+    private List<DelegatePostOperationListener> delegatePostOperationListeners = new ArrayList<DelegatePostOperationListener>();
+
+
+    //
+    @Reference(unbind = "-")
+    protected void setPipelineWorkflowProcessService(TransactionHandlerLocalService transactionHandlerLocalService)
+    {
+        _transactionHandlerLocalService = transactionHandlerLocalService;
+    }
+
+    private TransactionHandlerLocalService _transactionHandlerLocalService;
+
+
+    //
+    public DelegateHandler()
+    {
+        _logger.info("DelegateHandler constructor");
+        delegateRequestHandler_ = this;
+        initializeProcessors();
+    }
+
+
+    /**
+     * Returns the single instance of delegate handler.
+     * 
+     * @return single instance of DelegateHandler
+     */
+    public static synchronized DelegateHandler getInstance()
+    {
+        return delegateRequestHandler_;
+    }
+
+
+    /**
+     * Registers the pre listener.
+     * 
+     * @param delegatePreOperationListener the delegate pre operation listener
+     */
+    public void registerPreListener(DelegatePreOperationListener delegatePreOperationListener)
+    {
+        this.delegatePreOperationListeners.add(delegatePreOperationListener);
+    }
+
+
+    /**
+     * Registers the post listener.
+     * 
+     * @param delegatePostOperationListener the delegate post operation listener
+     */
+    public void registerPostListener(DelegatePostOperationListener delegatePostOperationListener)
+    {
+        this.delegatePostOperationListeners.add(delegatePostOperationListener);
+    }
+
+
+    /**
+     * Adds the delegate.
+     * 
+     * @param operationVO the operation vo
+     * @throws Exception the exception
+     */
+    public void addDelegates(PipelineOperationVO operationVO) throws Exception
+    {
+        PipelineOperationExecutor pipelineOperationExecutor = new PipelineOperationExecutor(operationVO);
+        delegateOperationMap.put(operationVO.getOperationName(), pipelineOperationExecutor);
+    }
+
+
+    /**
+     * Puts the delegate.
+     * 
+     * @param operationName the operation name
+     * @param pipelineOperationExecutor the pipeline operation executor
+     */
+    public void putDelegates(String operationName, PipelineOperationExecutor pipelineOperationExecutor)
+    {
+        delegateOperationMap.put(operationName, pipelineOperationExecutor);
+    }
+
+
+    /**
+     * Deletes the delegate.
+     * 
+     * @param operationName the operation name
+     */
+    public void deleteDelegates(String operationName)
+    {
+        if (delegateOperationMap.containsKey(operationName))
+        {
+            delegateOperationMap.remove(operationName);
+        }
+    }
+
+
+    /**
+     * Returns the operation.
+     * 
+     * @param operationName the operation name
+     * @return the operation
+     */
+    public PipelineOperationExecutor getOperation(String operationName)
+    {
+        if (delegateOperationMap.containsKey(operationName))
+        {
+            return delegateOperationMap.get(operationName);
+        }
+        return null;
+    }
+
+
+    /**
+     * Initializes the processor.
+     * 
+     * @throws Exception the exception
+     */
+    private void initializeProcessors()
+    {
+        Map<String, PipelineOperationVO> allOperations = PipelineWorkflowUtil.getInstance().getAllOperations();
+        // Importing file if not already imported
+        if (allOperations.size() == 0)
+        {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.importPipeline();
+        }
+        for (Map.Entry<String, PipelineOperationVO> entry : allOperations.entrySet())
+        {
+            PipelineOperationVO operationVO = entry.getValue();
+            try
+            {
+                addDelegates(operationVO);
+            }
+            catch (Throwable e)
+            {
+                _logger.error("Failed To Initialize Operation [" + operationVO.getOperationName() + "] - " + e.getMessage(), e);
+            }
+        }
+        _logger.info("cleaning processor map for future garbage collection of dynamically created operations");
+        DelegateFactory.getInstance().cleanProcessorMap();
+    }
+
+
+    /**
+     * Processes the response.
+     * 
+     * @param ctx the ctx
+     * @return the delegate response
+     */
+    @Loggable(level = "INFO")
+    public DelegateResponse process(DelegateContext ctx)
+    {
+        return process(ctx, ctx.getOperationCode());
+    }
+
+
+    /**
+     * Processes the response.
+     * 
+     * @param ctx the ctx
+     * @param operation the operation
+     * @return the delegate response
+     */
+    public DelegateResponse process(DelegateContext ctx, String operation)
+    {
+        long startTime = System.currentTimeMillis();
+        DelegateResponse response = new DelegateResponse();
+        try
+        {
+            if (delegateOperationMap.containsKey(operation))
+            {
+                processContextBeforeExecutingRequest(operation, ctx);
+                response = executeOperationRequest(operation, ctx);
+            }
+            else
+            {
+                _logger.error("Operation [" + operation + "] Not Supported");
+                response.setStatusKey(operation, BasicErrorCodes.KEY_OPERATION_NOT_SUPPORTED, operation);
+            }
+        }
+        catch (LicenseValidationException ex)
+        {
+            _logger.error("LicenseValidationException :" + ex.getMessage());
+            _logger.trace(ex);
+            response.setStatusKey(operation, BasicErrorCodes.KEY_LICENSE_EXPIRED, ex.getMessage());
+        }
+        catch (ErrorCodeProcessorException ae)
+        {
+            response.setStatus(ae);
+        }
+        catch (AlepoRollBackException ae)
+        {
+            response.setStatus(ae);
+        }
+        catch (Exception e)
+        {
+            if (e instanceof AlepoCustomException)
+            {
+                response.setStatus((AlepoCustomException) e);
+            }
+            else
+            {
+                response.setStatusKey(operation, BasicErrorCodes.KEY_UNKNOWN_ERROR);
+            }
+        }
+        finally
+        {
+            if (DelegateHandlerThreadLocal.getThreadObect().getErrorResponse() != null)
+            {
+                response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
+            }
+            decrementRecurrence();
+        }
+        // if thread object queue is not empty, execute provisioning executor
+        if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
+        {
+            // invoke notifiers here...
+            executePostListeners(ctx, response);
+            _logger.trace("DelegateHandler thread is in its original state [" + DelegateHandlerThreadLocal.getThreadObect().getRecurrence() + "]");
+            long processTime = System.currentTimeMillis() - startTime;
+            PerformanceLogger.logPerformance(this.getClass(), ctx.getOperationCode(), ctx.getValue("subscriberIndex"), processTime,
+                    response.getStatusCode(), response.getStatusMessage());
+            DelegateHandlerThreadLocal.getThreadObect().reset();
+            DelegateHandlerThreadLocal.setObject(null);
+        }
+        return response;
+    }
+
+
+    /**
+     * Processes the context before executing request.
+     * 
+     * @param operation the operation
+     * @param ctx the ctx
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
+            throws PortalException, SystemException, AlepoCustomException
+    {
+        // Setting operation event in context
+        addOperationEventInContext(ctx);
+        setDataStampInContext(ctx);
+        addUserInContext(ctx);
+        // LicenseValidator check added to check user limit throws
+        validateLicence(ctx);
+        // execute prelisteners
+        executePreListeners(ctx);
+        // create record for taking operation lock
+        createOperationLockRecord(ctx);
+        // increment operation recurrence
+        incrementRecurrence();
+    }
+
+
+    /**
+     * Adds the operation event in context.
+     * 
+     * @param ctx the ctx
+     */
+    private void addOperationEventInContext(DelegateContext ctx)
+    {
+        try
+        {
+            OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(ctx.getOperationCode());
+            ctx.setOperationEvent(operationsEvent);
+        }
+        catch (PortalException | SystemException pe)
+        {
+            _logger.warn("No operation event exist with name :" + ctx.getOperationCode()
+                    + " in OperationsEvent table , will skip to write operation history");
+        }
+    }
+
+
+    /**
+     * Creates the operation lock record.
+     * 
+     * @param ctx the ctx
+     */
+    private void createOperationLockRecord(DelegateContext ctx)
+    {
+        /*
+         * CustomerOperationLockService lockService =
+         * CustomerOperationLockService.getInstance(); lockService.createLockObject(ctx);
+         */}
+
+
+    /**
+     * Executes the post listeners.
+     * 
+     * @param ctx the ctx
+     * @param response the response
+     */
+    private void executePostListeners(DelegateContext ctx, DelegateResponse response)
+    {
+        // if thread object queue is not empty, execute provisioning executor
+        if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && this.delegatePostOperationListeners != null)
+        {
+            for (DelegatePostOperationListener listener : delegatePostOperationListeners)
+            {
+                try
+                {
+                    listener.processResponse(ctx, response);
+                }
+                catch (RuntimeException ex)
+                {
+                    _logger.error("Error in executing post response", ex);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Executes the pre listeners.
+     * 
+     * @param ctx the ctx
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private void executePreListeners(DelegateContext ctx) throws AlepoCustomException
+    {
+        // if thread object queue is not empty, execute provisioning executor
+        if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && this.delegatePreOperationListeners != null)
+        {
+            for (DelegatePreOperationListener listener : delegatePreOperationListeners)
+            {
+                listener.processContext(ctx);
+            }
+        }
+    }
+
+
+    /**
+     * Executes the operation request.
+     * 
+     * @param operation the operation
+     * @param ctx the ctx
+     * @return the delegate response
+     * @throws AlepoRollBackException the alepo roll back exception
+     * @throws ErrorCodeProcessorException the error code processor exception
+     */
+    private DelegateResponse executeOperationRequest(String operation, DelegateContext ctx) throws AlepoRollBackException, ErrorCodeProcessorException
+    {
+        DelegateResponse response = new DelegateResponse();
+        TransactionCommitHandlerVO commitHandlerVO = new TransactionCommitHandlerVO();
+        PipelineOperationExecutor pipelineOperationExecutor = delegateOperationMap.get(operation);
+        DelegateThreadObject object = DelegateHandlerThreadLocal.getThreadObect();
+        object.setContext(ctx);
+        commitHandlerVO.setProcessorIterator(pipelineOperationExecutor.getProcesssors().iterator());
+        boolean commitException = false;
+        do
+        {
+            try
+            {
+                object = DelegateHandlerThreadLocal.getThreadObect();
+                object.setContext(ctx);
+                commitException = false;
+                _transactionHandlerLocalService.process(commitHandlerVO);
+                if (object.getErrorResponse() != null)
+                {
+                    response = object.getErrorResponse();
+                }
+                else
+                {
+                    response = object.getResponse();
+                }
+            }
+            catch (TransactionCommitExeception ex)
+            {
+                commitException = true;
+                _logger.info("Transaction committed");
+            }
+        }
+        while (commitException);
+        return response;
+    }
+
+
+    /**
+     * Decrements the recurrence.
+     */
+    private void decrementRecurrence()
+    {
+        DelegateHandlerThreadLocal.getThreadObect().decrementRecurrence();
+        _logger.trace(
+                "Current Recurrence state of the processor After Decrementing [" + DelegateHandlerThreadLocal.getThreadObect().getRecurrence() + "]");
+    }
+
+
+    /**
+     * Increments the recurrence.
+     */
+    private void incrementRecurrence()
+    {
+        DelegateHandlerThreadLocal.getThreadObect().incrementRecurrence();
+        _logger.trace(
+                "Current Recurrence state of the processor After Incrementing [" + DelegateHandlerThreadLocal.getThreadObect().getRecurrence() + "]");
+    }
+
+
+    /**
+     * Sets the data stamp in context.
+     * 
+     * @param ctx the new data stamp in context
+     */
+    private void setDataStampInContext(DelegateContext ctx)
+    {
+        if (!ctx.containsKey("process_dateStamp"))
+        {
+            ctx.setValue("process_dateStamp", AjaxHelper.formatDate(new Date()));
+            _logger.debug("Date Time not passed in request so setting it to current date : " + ctx.getValue("process_dateStamp"));
+        }
+    }
+
+
+    /**
+     * Validates the licence.
+     * 
+     * @throws LicenseValidationException the license validation exception
+     */
+    private void validateLicence(DelegateContext ctx) throws LicenseValidationException
+    {
+        try
+        {
+            LicenseValidator.getInstance().validateExpiryDate();
+        }
+        catch (LicenseValidationException ve)
+        {
+            if (!LicenseValidator.getInstance().checklicenseForAfterExpirey(ctx.getOperationCode()))
+            {
+                throw ve;
+            }
+        }
+    }
+
+
+    /**
+     * Adds the user in context.
+     * 
+     * @param ctx the ctx
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
+    {
+        /*
+         * if (UserObjectThreadLocal.getObject() != null) {
+         * ctx.setUser(UserObjectThreadLocal.getObject().getUser()); } else {
+         * ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.
+         * getDefaultCompanyId())); }
+         */}
+
+
+    /**
+     * Checks whether its operation supported.
+     * 
+     * @param operationCode the operation code
+     * @return true, if is operation supported
+     */
+    public static boolean isOperationSupported(String operationCode)
+    {
+        return delegateOperationMap.containsKey(operationCode);
+    }
+
+
+    /**
+     * Returns the property.
+     * 
+     * @param key the key
+     * @return the property
+     * @throws SystemException the system exception
+     */
+    public String getProperty(String key) throws SystemException
+    {
+        String value = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PipelineConfig", key);
+        if (value.startsWith("config."))
+        {
+            String[] groupKey = value.replace("config.", "").split("\\.");
+            value = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", groupKey[0], groupKey[1]);
+        }
+        return value;
+    }
+}
