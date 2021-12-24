@@ -54,7 +54,7 @@ public final class GenerateRandomString
     {
         for (int index = 0; index < 10; index++)
         {
-            System.out.println(generateOTP());
+            //System.out.println(generateOTP());
         }
     }
 }
