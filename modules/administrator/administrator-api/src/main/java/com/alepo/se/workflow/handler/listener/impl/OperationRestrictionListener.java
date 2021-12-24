@@ -63,6 +63,5 @@ public class OperationRestrictionListener implements DelegatePreOperationListene
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
         RestrictionUtil.getInstance().isAllowed(ctx);
-        _logger.info("In OperationRestrictionListener...");
     }
 }

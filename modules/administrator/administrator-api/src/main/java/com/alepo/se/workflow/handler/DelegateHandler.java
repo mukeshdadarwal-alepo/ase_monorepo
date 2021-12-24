@@ -12,6 +12,7 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.logger.PerformanceLogger;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
@@ -21,18 +22,21 @@ import com.alepo.se.workflow.pojo.PipelineOperationVO;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -248,6 +252,12 @@ public class DelegateHandler implements DelegateHandlerService
             if (e instanceof AlepoCustomException)
             {
                 response.setStatus((AlepoCustomException) e);
+            }
+            else if (e instanceof ConstraintViolationException)
+            {
+                ConstraintViolationException exception = (ConstraintViolationException) e;
+                SQLException sqlException = exception.getSQLException();
+                response.setStatusKey(operation, BasicErrorCodes.KEY_DATABASE_ERROR, sqlException.getLocalizedMessage());
             }
             else
             {
@@ -496,12 +506,15 @@ public class DelegateHandler implements DelegateHandlerService
      */
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
-        /*
-         * if (UserObjectThreadLocal.getObject() != null) {
-         * ctx.setUser(UserObjectThreadLocal.getObject().getUser()); } else {
-         * ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.
-         * getDefaultCompanyId())); }
-         */}
+        if (UserObjectThreadLocal.getObject() != null)
+        {
+            ctx.setUser(UserObjectThreadLocal.getObject().getUser());
+        }
+        else
+        {
+            ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()));
+        }
+    }
 
 
     /**

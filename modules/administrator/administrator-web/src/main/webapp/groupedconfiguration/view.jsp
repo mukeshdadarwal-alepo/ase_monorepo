@@ -1,12 +1,7 @@
-<%@ include file="../init.jsp" %>
-
-<p class="caption">
-	<liferay-ui:message key="groupedconfiguration.caption" />
-</p>
-
+<%@ include	file="../init.jsp"%>
 <%
 	boolean addSeperator = false;
-    String configuredGroups = layout.getDescription("en_US");
+	String configuredGroups = layout.getDescription("en_US");
 	String fieldsetInfo = layout.getKeywords("en_US");
 	String[] keyVals = fieldsetInfo.split(",", - 1);
 	String fieldset = null;
@@ -29,38 +24,12 @@
 
 
 
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%><script>
+<script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, false);
 });
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
-	var actionHTML;
-	$('#' + formId).addClass('crudform');
-	$('#' + formId).ajaxForm({
-		dataType: 'json',
-		beforeSubmit: function(){
-			$('.alert').remove();
-			actionHTML = $('#' + formId).find('.actions').html();
-			$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
-			return true;
-		},
-	    success: function(data) {
-	    	console.log('success - data',data);
-	    	if(data.statusCode == 0)
-	    	{
-	    		console.log('printing status formId',formId);
-	    		$('#' + formId).before('<div class="alert alert-success"> '+ data.statusText +' </div>');
-	    		console.log('actionHTML:',actionHTML);
-	    		$('#' + formId).find('.actions').html(actionHTML);
-	    	}
-		},
-		error: function(data)
-		{
-			  console.log("testing......",data);
-		}
-	});
-}
 </script>
+<div class="container-fluid container-fluid-max-xl">
 <form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
 	<fieldset>
 		<legend><%=(!StringUtils.isEmpty(fieldset) )? fieldset : ""%></legend>
@@ -74,7 +43,7 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
         List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
         if(addSeperator){
 %>
-        <tr><td colspan="2"><br/><hr><a class="seperator" style="top: -14px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/></td></tr>
+        <tr><td colspan="2" style="display:flex"><br/><hr><a class="seperator" style="top: -14px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/></td></tr>
 <%
         }
         addSeperator = true;
@@ -97,7 +66,7 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 					<td width="5%">
 						<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
 					</td>
-					<td>
+					<td style="display:flex">
 						<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
 						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
 						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
@@ -136,3 +105,4 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 		</div>
 	</fieldset>
 </form>
+</div>

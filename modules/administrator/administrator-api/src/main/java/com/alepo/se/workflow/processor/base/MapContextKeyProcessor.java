@@ -14,6 +14,8 @@ import com.liferay.portal.kernel.json.JSONObject;
 
 import java.util.Iterator;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ConvertContextKeyProcessor converts the source column value to
@@ -22,6 +24,7 @@ import java.util.Iterator;
  * value of the primary key of inventory type entity. This processor can be used
  * for import operation where system user is not aware about the primary key.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class MapContextKeyProcessor extends RequestProcessorAbstract {
 
 	/** The configuration param. */

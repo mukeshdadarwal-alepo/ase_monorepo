@@ -16,17 +16,36 @@
 <%@page import="com.liferay.portal.kernel.log.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.kernel.portlet.*"%>
+<%@page import="com.liferay.portal.kernel.service.*"%>
+<%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <!-- 3rd Party Dependancies -->
-<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.administrator.service.persistence.*"%>
 <%@page import="com.alepo.se.administrator.service.*"%>
 <%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
-<portlet:renderURL var="renderURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
-<portlet:actionURL var="actionURL" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
-<portlet:actionURL var="actionURL1" windowState="<%=LiferayWindowState.NORMAL.toString()%>"/>
+<%
+	String ctxPath = request.getContextPath();
+	if (ctxPath != null && ctxPath.length()==1) {
+		ctxPath = "";
+	}
+
+	PortletURL renderURL = renderResponse.createRenderURL();
+	renderURL.setWindowState(WindowState.NORMAL);
+
+	PortletURL actionURL = renderResponse.createActionURL();
+	actionURL.setWindowState(WindowState.NORMAL);
+
+	PortletURL actionURL2 = renderResponse.createActionURL();
+	actionURL2.setWindowState(WindowState.NORMAL);
+
+	String plns = "";
+	if (renderRequest != null) {
+		plns = renderResponse.getNamespace();
+	}
+%>

@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -31,6 +32,7 @@ import org.apache.commons.lang.StringUtils;
  * value of the primary key of inventory type entity. This processor can be used
  * for import operation where system user is not aware about the primary key.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ConvertContextKeyProcessor extends RequestProcessorAbstract {
 
 	/** The configuration param. */

@@ -1,13 +1,11 @@
 <%@page import="com.alepo.se.administrator.model.PipelineOperations"%>
-<%@page import="com.alepo.se.administrator.util.ClassFinder"%>
-<%@page
-	import="com.alepo.se.workflow.processor.base.RequestProcessorAbstract"%>
+<%@page import="com.alepo.se.administrator.util.DelegateProcessotClassFinder"%>
 <%@page
 	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
 <%@ include file="init_workflow.jsp"%>
 <%@ page import="java.util.*"%>
 <%
-	Set<String> processorImplClasses = new HashSet(); 
+	Set<String> processorImplClasses = DelegateProcessotClassFinder.findDelegateProcessorSubclasses(); 
 	
 
 	ResourceURL operationsUrl = renderResponse.createResourceURL();

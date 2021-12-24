@@ -7,11 +7,14 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class DelayProcessor extends a request processor abstract class to delay
  * the response.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class DelayProcessor extends RequestProcessorAbstract {
 
 	/** The delay. */

@@ -10,10 +10,13 @@ import com.alepo.se.workflow.handler.DelegateFactory;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ThreadProcessor instantiates and processes the thread object.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ThreadProcessor extends RequestProcessorAbstract {
 
 	/** The processor_. */
