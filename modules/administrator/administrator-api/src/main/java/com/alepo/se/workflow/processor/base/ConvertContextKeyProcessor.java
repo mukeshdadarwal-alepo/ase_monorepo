@@ -32,6 +32,7 @@ import org.osgi.service.component.annotations.Component;
  * value of the primary key of inventory type entity. This processor can be used
  * for import operation where system user is not aware about the primary key.
  */
+//TODO;Fix runtime init issue
 @Component(service = RequestProcessorAbstract.class)
 public class ConvertContextKeyProcessor extends RequestProcessorAbstract {
 

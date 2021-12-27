@@ -6,6 +6,7 @@
 		<portlet id="groupedconfiguration" />
 		<portlet id="versioninfo" />
 		<portlet id="licenseinformation" />
+		<portlet id="audittrail" />
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
