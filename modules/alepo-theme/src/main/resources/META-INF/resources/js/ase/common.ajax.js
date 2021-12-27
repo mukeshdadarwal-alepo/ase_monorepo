@@ -1,4 +1,47 @@
 console.log('Hello i common ajax js');
+var searchDateFormat;
+var serverDateTime;
+var displayDateFormat;
+var customFieldPid;
+console.log('calling Liferay.Service');
+Liferay.Service(
+  '/ase.businessdomain/get-config-by-group',
+  {
+    groupName: 'Misc'
+  },
+  function(miscConfig) {
+	  var dateFormat = miscConfig['admin.date.format']?miscConfig['admin.date.format']:"dd-MMM-yyyy";
+	  var timeFormat = miscConfig['admin.time.format']?miscConfig['admin.time.format']:"HH:mm:ss";
+	  console.log('dateFormat:',dateFormat,' timeFormat:',timeFormat);
+	  searchDateFormat = new SimpleDateFormat(dateFormat + ' ' + timeFormat);
+	  displayDateFormat = new SimpleDateFormat(dateFormat);
+	  customFieldPid = '';
+	  serverDateTime = miscConfig['serverDateTime ']?miscConfig['serverDateTime ']:new Date();
+	  console.log('searchDateFormat:',searchDateFormat,' displayDateFormat:',displayDateFormat, ' customFieldPid:',customFieldPid,' serverDateTime :',serverDateTime );
+  }
+);
+
+var Request = {	
+	 	parameter: function(name) {
+	 		return this.parameters()[name];
+	 	},
+	 	
+	 	parameters: function() {
+	 		var result = {};
+	 		var url = window.location.href;
+	 		var parameters = url.slice(url.indexOf('?') + 1).split('&');
+	 		
+	 		for(var i = 0;  i < parameters.length; i++) {
+	 			var parameter = parameters[i].split('=');
+	 			result[parameter[0]] = parameter[1];
+	 		}
+	 		return result;
+	 	}
+	 }
+
+function popup(title, url){
+	modalPopup(title, url);
+}	
 function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
@@ -22,7 +65,6 @@ function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	jQuery('.alp-modal-lg-vertical').addClass('container-fluid container-fluid-max-lg');
 	jQuery('.alp-modal-xl-vertical').addClass('container-fluid container-fluid-max-xl');
 }
-
 function getModalClassByWidth(width) {
 	let cssClass = '' 
 	let _width = parseInt(width);
@@ -42,7 +84,6 @@ function closePopup(dialogId) {
 	}
 	Liferay.Util.getWindow(dialogId).destroy();
 }
-
 function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 	var actionHTML;
 	clearAlert();
@@ -100,4 +141,91 @@ function showErrorAlert(formId, statusText) {
 }
 function clearAlert() {
 	$('.alert').remove();
+}
+function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestrict)
+{
+	//setDefaultSearchDate(searchFordId, fromField, toField, 0);
+	var restrictionResult = setRestrictionOnDateSerach(searchFordId, fromField, toField, daysToRestrict);
+	var columns='';
+	var values='';
+	var conditions='';
+	if($('#' + searchFordId).valid() && restrictionResult)
+	{
+		var ssearch = getSearchCriteria(searchFordId);
+		columns = ssearch['SEARCH_COLUMNS'];
+		values = ssearch['SEARCH_VALUES'];
+		conditions = ssearch['SEARCH_CONDITIONS'];
+	}
+	var output = new Object();
+	var updated_values = '';
+	var formatter = new SimpleDateFormat('dd-MMM-yyyy HH:mm:ss');
+	values.split(',').forEach(function(element) {
+	  if(element.indexOf('[d]') === 0) {
+		  element = '[d]' + formatter.format(Date.parse(element.substring(3)));
+	  }
+	  updated_values = updated_values + element + ',';
+	});
+	console.log('updated_values: ' + updated_values);
+	output['SEARCH_COLUMNS'] = columns;
+	output['SEARCH_VALUES'] = updated_values;
+	output['SEARCH_CONDITIONS'] = conditions;
+	return output;
+}
+function setDefaultSearchDate(searchFordId, fromField, toField,days){
+	if(typeof days=='undefined'){
+	     days=0;
+	 }
+	var dates = new Object(); 
+	var toDate = new Date();
+	toDate.setHours(23, 59, 59, 0);
+	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
+	if (toFiledDate.length < 1){
+		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(searchDateFormat.format(toDate));
+	}
+	var fromDate = new Date();
+	fromDate.setDate(fromDate.getDate() - days);
+	fromDate.setHours(0,0,0,0);
+	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
+	if (toFiledDate.length < 1){
+		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(searchDateFormat.format(fromDate));
+	}
+}
+function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
+	if(typeof days=='undefined'){
+	     days=10;
+	 }
+	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
+	var toFiledParseDate = Date.parse(toFiledDate);
+	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
+	var formFieldParesDate=Date.parse(fromFieldDate);
+	var diffDays=Math.floor((toFiledParseDate-formFieldParesDate)/86400000);
+	 //skip the year diff 
+	 if(diffDays>=335)
+      {
+        	diffDays=diffDays-335;
+      }
+	if(diffDays>days){
+		alert('Date range for search should not exceed '+days + ' days');
+		return false;
+	}else{
+	  return true;
+	}
+
+}
+function toDateFormat(date){
+	return toDateTimeFormat(date); 
+}
+function toDateTimeFormat(date){
+	try
+	{
+		if (date == 0 || date == "" || date=='undefined' || date.length == 0){
+			return "--";
+		}
+		var d1=new Date(date);
+		var dateConverted=searchDateFormat.format(d1);
+		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
+	}
+	catch(err){
+		return "--";
+	}
 }
