@@ -42,6 +42,11 @@ var Request = {
 function popup(title, url){
 	modalPopup(title, url);
 }	
+function validateAndPopup(formId,title, url){
+	if($('#'+formId).valid()){
+		modalPopup(title, url);
+	}
+}
 function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
@@ -142,10 +147,10 @@ function showErrorAlert(formId, statusText) {
 function clearAlert() {
 	$('.alert').remove();
 }
-function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestrict)
-{
-	//setDefaultSearchDate(searchFordId, fromField, toField, 0);
+function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestrict){
+	setDefaultSearchDate(searchFordId, fromField, toField, 0);
 	var restrictionResult = setRestrictionOnDateSerach(searchFordId, fromField, toField, daysToRestrict);
+	console.log('restrictionResult:',restrictionResult);
 	var columns='';
 	var values='';
 	var conditions='';
@@ -161,7 +166,11 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 	var formatter = new SimpleDateFormat('dd-MMM-yyyy HH:mm:ss');
 	values.split(',').forEach(function(element) {
 	  if(element.indexOf('[d]') === 0) {
-		  element = '[d]' + formatter.format(Date.parse(element.substring(3)));
+		  var date = Date.parse(element.substring(3));
+		  if(typeof date == 'number'){
+			  date = new Date( date );
+		  }
+		  element = '[d]' + formatter.format(date);
 	  }
 	  updated_values = updated_values + element + ',';
 	});
@@ -183,7 +192,8 @@ function setDefaultSearchDate(searchFordId, fromField, toField,days){
 		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(searchDateFormat.format(toDate));
 	}
 	var fromDate = new Date();
-	fromDate.setDate(fromDate.getDate() - days);
+	console.log('fromDate :',fromDate , 'days:',days );
+	fromDate.setDate((fromDate.getDate() - days));
 	fromDate.setHours(0,0,0,0);
 	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 	if (toFiledDate.length < 1){
@@ -212,6 +222,34 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	}
 
 }
+function removeLastZeroOfDate(date){
+	try
+	{
+		if (date == 0 || date == ""){
+			return "--";
+		}
+		date = Date.parse(date);
+		return toDateTimeFormat(date); 
+	}
+	catch(err){
+		return "--";
+	}
+
+}
+function toOnlyDateFormat(date){
+	try
+	{
+		if (date == 0 || date == ""){
+			return "--";
+		}
+		var d1=new Date(date);
+		var dateConverted=displayDateFormat.format(d1);
+		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
+	}
+	catch(err){
+		return "--";
+	}
+}
 function toDateFormat(date){
 	return toDateTimeFormat(date); 
 }
@@ -228,4 +266,652 @@ function toDateTimeFormat(date){
 	catch(err){
 		return "--";
 	}
+}
+function call_ajax_search(oTableLocal){
+	var oSettings = oTableLocal.fnSettings();
+	for ( iColumn = 0; iColumn < oTableLocal.fnSettings().aoColumns.length; iColumn ++){
+		var search = jQuery("#"+oTableLocal.fnSettings().aoColumns[iColumn].sName).val();
+		var reverse = jQuery("#"+oTableLocal.fnSettings().aoColumns[iColumn].sName+"Check").val();
+		if (typeof search == 'undefined'){
+			search = "";
+		}
+		if (reverse == "like"){
+			search = "~=" + search;
+		} else if(reverse == "equals"){
+			search = "==" + search;
+		} else if(reverse == "notequals"){
+			search = "!=" + search;
+		} else if(reverse == "lessthan"){
+			search = "<<" + search;
+		} else if(reverse == "lessthanequal"){
+			search = "<=" + search;
+		} else if(reverse == "greaterthan"){
+			search = ">>" + search;
+		} else if(reverse == "greaterthanequal"){
+			search = ">=" + search;
+		} else if(reverse == "isnull"){
+			search = "<>" + search;
+		} else if(reverse == "isnotnull"){
+			search = "><" + search;
+		} else {
+			search = "";
+		}
+		oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
+		oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
+		oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
+	}
+	oTableLocal.fnDraw(true);
+}
+
+/* Get the rows which are currently selected */
+function fnGetSelected(oTableLocal) {
+	var aReturn = new Array();
+	var aTrs = oTableLocal.fnGetNodes();
+
+	for ( var i = 0; i < aTrs.length; i++) {
+		if ($(aTrs[i]).hasClass('row_selected')) {
+			aReturn.push(aTrs[i]);
+		}
+	}
+	return aReturn;
+}
+
+/* Add a click handler for the delete row */
+function deleteSelectedRecords(oTableLocal){
+	var anSelected = fnGetSelected(oTableLocal);
+ 	if (anSelected.length > 0){
+		if (oTableLocal.fnGetNodes().length < 2){
+			alert ("cannot be deleted");
+		}
+		else if (confirm("Delete Selected record ?")){
+			oTableLocal.fnDeleteRow(anSelected[0]);
+		}
+		else{
+			$(anSelected[0]).removeClass('row_selected');
+		}
+	}
+	else{
+		alert ("No records to be deteleted");
+	}
+}
+
+function confirmAction(message, url){
+	if (confirm(message))
+	{
+		submitForm(document.hrefFm, url);
+		return true;
+	}
+	return false;
+}
+function checkAll(obj,elementName, buttonIdToHideShow) {
+    
+    var x=obj.form.getElementsByTagName('input');
+    var len= x.length;
+    for(var i=0; i<len; i++ )
+    {
+    	if(x[i].type == "checkbox")
+    	{
+    		if(x[i].name != "check")
+    		{
+    			elementName=x[i].name;
+           }
+                	
+    	}
+    }           	
+    var items = document.getElementsByName(elementName);
+    for (var i=0; i<items.length && !items[i].disabled; i++) 
+    {
+    	items[i].checked = obj.checked;
+    }
+    checkDeleteAll(elementName,buttonIdToHideShow);
+}
+
+function confirmDel(param,url,elementName) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	msg = "Are you sure you want to delete record(s)?";
+	if(param == "delmultiple") {
+		if(getCheckedCount(elementName)==0){
+			alert("No Items are selected !");
+		} else {
+			msg = "Are you sure you want to delete record(s)?";
+			if(confirm(msg)) {
+				document.fm.submit();
+			}
+		}
+	} else if (param == "del") {
+		if(confirm(msg)) {
+			document.fm.submit();
+		}
+	} else {
+		if(confirm(msg)) {
+			document.fm.action = document.fm.action + "&"+elementName+"=" + param;
+			document.fm.submit();
+		}
+	}
+}
+
+function confirmAndDeleteMultiple(url, oTable) {
+	confirmDelRecords("delmultiple", url, oTable, '', '', 'json');
+}
+
+
+function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	if (typeof(checkBoxName) == "undefined"){
+		checkBoxName = "check";
+	}
+	//alert("elementName: "+elementName+", checkBoxName: "+checkBoxName)
+	if (typeof message != "undefined" && message.length > 0){
+		msg = message;
+	}
+	else{
+		msg = "Are you sure you want to delete records?";
+	}
+	var responseType = 'html'
+	if (typeof type != "undefined" && type.length > 0){
+		responseType = type;
+	}
+	if(param == "delmultiple") {
+		var checkCount=getCheckedCount(elementName);
+		if(checkCount==0){
+			alert("No Items are selected !");
+		} 
+		else 
+		{
+			if (typeof message != "undefined" && message.length > 0){
+				msg = message;
+			}
+			else{
+				msg = checkCount + " Record(s) selected. Are you sure to delete?";
+			}
+			if(confirm(msg)) {
+				document.getElementsByName(checkBoxName)[0].checked = false;
+				//alert(elementName);
+				var postData ={};
+				postData.operationIdentifer = 'processMultiple';
+				postData.processParamName = elementName;
+				postData[elementName] = [];
+				var items = document.getElementsByName(elementName);
+				for (i=0; i< items.length;i++)
+				{
+			        if(items[i].checked)
+			        {
+			        	//url = url + "&deleteItem=" + items[i].value;
+						postData[elementName].push(items[i].value);	
+			        }
+				}
+				if (responseType=='json'){
+					var actionHTML;
+					var boundary = $(oTable).parent().parent();
+					$.ajax({
+						url:  url,
+						type: 'POST',
+						dataType: 'json',
+						data:postData,
+						beforeSend: function(){
+							$('.response').remove();
+							actionHTML = $(boundary).find('.actions').html();
+							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							return true;
+						},
+						success:    function(data) {
+							if(data.statusCode == 0)
+							{
+								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+								oTable.fnDraw(true);
+								try
+					    		{
+					    			onSuccessExecute(data);
+					    		}
+					    		catch(err){
+					    		}
+					    		
+					    		try{
+									var onsuccess =  $(resultId).attr("onsuccess");
+									if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+					    				parent[onsuccess](data);
+					    			}
+								}catch(err){
+									// do nothing
+								}
+								$(boundary).find('.actions').html(actionHTML);
+								$('#delete-button').css('display', 'none');
+					   	   		$('.delete-button').css('display', 'none');
+
+							}
+							else
+							{
+								$(boundary).find('.actions').html(actionHTML);	
+								$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+								if(typeof(onfailureExecute) == "function"){
+									onfailureExecute();
+								}
+							}
+							
+						},
+						error: function(data)
+						{
+							$(boundary).before('<span class="response portlet-msg-error"> Unkown Error </span>');
+							$(boundary).find('.actions').html(actionHTML);
+							if(typeof(onfailureExecute) == "function"){
+								onfailureExecute();
+							}
+						}
+						
+					});
+				}
+				else{
+					$.ajax({
+						url:  url,
+						type: 'POST',
+						dataType: 'html',
+						data:postData,
+						beforeSend: function(){
+							$('.response').remove();
+							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing...</h3>' });
+							return true;
+						},
+						success: function(result){
+							$(resultId).before(result);
+							try{
+								var onsuccess =  $(resultId).attr("onsuccess");
+								if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+				    			  parent[onsuccess](result);
+				    			
+				    			}
+							}catch(err){
+								// do nothing
+							}
+							oTable.fnDraw(false);
+							$.unblockUI();
+						},error:function(){
+							if(typeof(onfailureExecute) == "function"){
+								onfailureExecute();
+							}
+						}
+					});
+				}
+			}
+		}
+	} else if (param == "del") {
+		if(confirm(msg)) {
+			submitForm(document.hrefFm, url);
+		}
+	} else {
+		if(confirm(msg)) {
+			url = url + "&"+elementName+"=" + param;
+			submitForm(document.hrefFm, url);
+		}
+	}
+}
+
+function submitAjaxAction(actionURL, formId){
+	var actionHTML;
+	$.ajax( {
+		"dataType": 'json',
+		"type": "POST",
+		"url": actionURL,
+		"data": {},
+		beforeSubmit: function(){
+			$('.response').remove();
+			if($('#' + formId).valid()){
+				actionHTML = $('#' + formId).find('.actions').html();
+				$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
+				return true;
+			}
+			return false;
+		},
+	    success:    function(data) {
+	    	if(data.statusCode == 0)
+	    	{
+	    		$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+	    		$('#' + formId).find('.actions').html(actionHTML);
+			}
+			else
+			{
+				$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+				$('#' + formId).find('.actions').html(actionHTML);
+			}
+	    	if($('#' + formId).parents('.ui-dialog-container').length == 0){
+	    		var top = $('.response').position().top;
+	    		$(window).scrollTop( top -50);
+	    	}
+	    	
+		},
+		error: function(data)
+		{
+			$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+			$('#' + formId).find('.actions').html(actionHTML);
+			if($('#' + formId).parents('.ui-dialog-container').length == 0){
+	    		var top = $('.response').position().top;
+	    		$(window).scrollTop( top -50);
+	    	}
+		}
+	});
+}
+
+function submitAjaxAction(actionURL, formId,extendSuccessAction){
+	var actionHTML;
+	$.ajax( {
+		"dataType": 'json',
+		"type": "POST",
+		"url": actionURL,
+		"data": {},
+		beforeSubmit: function(){
+			$('.response').remove();
+			if($('#' + formId).valid()){
+				actionHTML = $('#' + formId).find('.actions').html();
+				$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
+				return true;
+			}
+			return false;
+		},
+	    success:    function(data) {
+	    	if(data.statusCode == 0)
+	    	{
+	    		$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+	    		$('#' + formId).find('.actions').html(actionHTML);
+	    		try
+	    		{
+	    			if(extendSuccessAction){
+	    				try{
+		    				if(data.entity != null){
+		    					data.entity = $.parseJSON(data.entity);
+		    				}
+	    				}
+	    				catch(err){	    	    			
+	    	    		}
+	    				onSuccessExecute(data);
+	    			}
+	    		}
+	    		catch(err){
+	    			
+	    		}
+			}
+			else
+			{
+				$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+				$('#' + formId).find('.actions').html(actionHTML);
+			}
+	    	if($('#' + formId).parents('.ui-dialog-container').length == 0){
+	    		var top = $('.response').position().top;
+	    		$(window).scrollTop( top -50);
+	    	}
+	    	
+		},
+		error: function(data)
+		{
+			$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+			$('#' + formId).find('.actions').html(actionHTML);
+			if($('#' + formId).parents('.ui-dialog-container').length == 0){
+	    		var top = $('.response').position().top;
+	    		$(window).scrollTop( top -50);
+	    	}
+		}
+	});
+}
+
+function makeMonthYearPicker(className,fieldId){
+	$( "."+className ).datepicker({
+		changeMonth: true,
+		changeYear: true,
+		showButtonPanel: true,
+		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		showOn: "both",
+		dateFormat: 'mm/yy',
+		onClose: function() {
+			var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+			var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();						
+			var monthval = (parseInt(month)<9)?"0"+(parseInt(month)+1):""+(parseInt(month)+1);				
+			if(fieldId!=null && fieldId!=""){
+				$("#"+fieldId).val(year+""+monthval);
+			}
+			$(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));		
+			$(".ui-datepicker-calendar").show();
+			$(".ui-datepicker-current").show();
+		},
+	
+		beforeShow: function() {
+			if ((selDate = $(this).val()).length > 0) 
+			{			 
+				iYear = parseInt(selDate.substring(selDate.length - 4, selDate.length));				
+				iMonth = parseInt(selDate.substring(0, 2))-1;
+				var date = new Date();		  
+				date.setFullYear(parseInt(iYear), iMonth, 1);		 
+				$(this).datepicker('option', 'defaultDate', date);
+				$(this).datepicker('setDate', date);
+			}
+		}
+	});
+
+	$("."+className).focus(function () {
+		$(".ui-datepicker-calendar").hide();	
+		$(".ui-datepicker-buttonpane").css("clear","both");	
+		$(".ui-datepicker-current").hide();	
+	});
+}
+
+jQuery.fn.sort = function()
+{
+    return this.pushStack([].sort.apply(this, arguments), []);
+};
+jQuery.fn.sortOptions = function(sortCallback)
+{
+    jQuery('option', this)
+        .sort(sortCallback)
+        .appendTo(this);
+    return this;
+};
+jQuery.fn.sortOptionsBy = function(getValueCallback)
+{
+    var sortCallback = function(x, y)
+    {
+    	var xValue = getValueCallback(x);
+    	var yValue = getValueCallback(y);
+    	return (xValue < yValue) ? -1 : (xValue > yValue) ? 1 : 0;
+    };
+};
+jQuery.fn.sortOptionsByText = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return jQuery(opt).text().toUpperCase();
+    });
+};
+jQuery.fn.sortOptionsByValue = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return jQuery(opt).val();
+    });
+};
+jQuery.fn.sortOptionsByParsedValue = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return parseFloat(jQuery(opt).val());
+    });
+};
+
+function loadCustomFileds(entityName, recordId, divIdToPopulate){
+	var customFieldsURL = Liferay.PortletURL.createRenderURL();
+	customFieldsURL.setParameter("struts_action","/ase/customfields_action");
+	customFieldsURL.setParameter("CMD","helper");
+	customFieldsURL.setParameter("entity",entityName);
+	customFieldsURL.setParameter("recId",recordId);
+	customFieldsURL.setWindowState("exclusive");
+	customFieldsURL.setPlid(customFieldPid);
+	customFieldsURL.setPortletId("customfields_WAR_alepoutils5231");
+	$.ajaxq('ajaxQueue', {
+		mode:'queue',
+		type: "get",
+		url: customFieldsURL,
+		success: function(data)
+		{
+			$('#' + divIdToPopulate).html(data);
+		}
+	});
+}
+
+function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
+	if ( typeof(divToReplace) !="undefined"){
+		divToReplace = "#" + divToReplace;
+	}
+	else{
+		divToReplace = '#content-panel';
+	}
+	if ( typeof(actionDiv) !="undefined"){
+		actionDiv = "#"+ actionDiv;
+	}else{
+		actionDiv = divToReplace;
+	}
+	var actionHTML;
+	$.ajax({
+		type: "get",
+		url: url,
+		beforeSend: function()
+		{
+			actionHTML = $(actionDiv).find('.actions').html();
+			$(actionDiv).find('.actions').html('<span class="processing">&nbsp;</span>');
+			$('.response').remove();
+			return true;
+		},
+		success: function(data)
+		{
+			$(actionDiv).find('.actions').html(actionHTML);
+			var currectDate1 = new Date();
+			var currentTime1 = currectDate1.getTime();
+			$(divToReplace).html(data);
+			$(document).ajaxStop(
+					function(){
+						setTimeout(function(){
+							$(divToReplace).append('<script type="text/javascript" 	src="/o/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+						},100);				
+						$(document).unbind('ajaxStop');
+					}
+				);
+			if (typeof(extendSuccessAction)!="undefined"){
+				parent[extendSuccessAction](data);
+			}
+		},
+		error: function(data)
+		{
+			$(actionDiv).find('.actions').html(actionHTML);
+			$(actionDiv).before('<span class="response portlet-msg-error"> Error while loading page. Please contact System Admistrator </span>');
+		}
+});
+}
+jQuery.ajaxq = function (queue, options)
+{
+	// Initialize storage for request queues if it's not initialized yet
+	if (typeof document.ajaxq == "undefined") document.ajaxq = {q:{}, r:null};
+
+	// Initialize current queue if it's not initialized yet
+	if (typeof document.ajaxq.q[queue] == "undefined") document.ajaxq.q[queue] = [];
+	
+	if (typeof options != "undefined") // Request settings are given, enqueue the new request
+	{
+		// Copy the original options, because options.complete is going to be overridden
+
+		var optionsCopy = {};
+		for (var o in options) optionsCopy[o] = options[o];
+		options = optionsCopy;
+		
+		// Override the original callback
+
+		var originalCompleteCallback = options.complete;
+
+		options.complete = function (request, status)
+		{
+			// Dequeue the current request
+			document.ajaxq.q[queue].shift ();
+			document.ajaxq.r = null;
+			
+			// Run the original callback
+			if (originalCompleteCallback) originalCompleteCallback (request, status);
+
+			// Run the next request from the queue
+			if (document.ajaxq.q[queue].length > 0) document.ajaxq.r = jQuery.ajax (document.ajaxq.q[queue][0]);
+		};
+
+		// Enqueue the request
+		document.ajaxq.q[queue].push (options);
+
+		// Also, if no request is currently running, start it
+		if (document.ajaxq.q[queue].length == 1) document.ajaxq.r = jQuery.ajax (options);
+	}
+	else // No request settings are given, stop current request and clear the queue
+	{
+		if (document.ajaxq.r)
+		{
+			document.ajaxq.r.abort ();
+			document.ajaxq.r = null;
+		}
+
+		document.ajaxq.q[queue] = [];
+	}
+}
+
+function getResponseMessageWithCovertedCode(response){
+	var statusCode=padZeros(response.statusCode);
+    var _statusCode = ("" + statusCode).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1-");
+    return response.statusText + " [Error code " + _statusCode + "]";
+}
+function padZeros(num) {
+    var s = "000000000" + num;
+	return s.substr(s.length-9);
+}
+
+
+function processAjaxPostRequest(restAPIURL,postData, callBackFunction)
+{
+	
+	$.ajax({
+		"dataType": 'json',
+		"type" : 'post',
+		"url" : restAPIURL,
+		'data' : postData,
+		success: function(data)
+		{
+		   callBackFunction(null,data);	
+		},
+		error: function(erordata)
+		{
+			callBackFunction(erordata);
+		}
+	});
+		
+}
+
+/*
+* Functions to import 
+*/
+
+function openPopUpForImport(tplFileName,url,tableIdentifier){
+	modalPopup('Import',url);
+}
+
+function confirmExport(deleteMultiple,url,tableIdentifier,formId){
+	 var isInitial =true;
+	 var indices = "";
+     $("[name='deleteItem']:checked").each(function() {
+         if(isInitial){
+        	 indices = this.value;
+        	 isInitial = false;
+         }else{
+        	 indices = indices+","+this.value;
+         }
+     });
+	url = url.replace("INDEX_HOLDER",indices);
+	window.location =url;
+	
+}
+
+function currencyFormater(amount,decimalPlaces){
+	var decimals=decimalPlaces.split(".")[1].length;
+	return parseFloat(amount).toFixed(decimals);			 
 }
