@@ -2,7 +2,6 @@
 <%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp" %>
 <%
-    String strutsPath = "/ase/auditTrail_action";
     ResourceURL auditResourceURL = renderResponse.createResourceURL();
     auditResourceURL.setParameter("BLOCK_MODE", "true");
     auditResourceURL.setParameter("queryId", "auditTrail.list");
@@ -28,17 +27,17 @@
 <%@page import="javax.portlet.ResourceURL"%><script type="text/javascript">
 function addDetailLink(id){
 	<%PortletURL renderURL2 = renderResponse.createRenderURL();
-            renderURL2.setParameter("struts_action", strutsPath);
+			renderURL2.setParameter("mvcPath", "/audittrail/audit_trail_detail.jsp");
             renderURL2.setParameter("CMD", "details");%>
-	var url = '<%=renderURL2%>' + "&" + '<%=plns%>' + "recId=" + id;
+	var url = '<%=renderURL2%>' + "&" + '<%=plns%>' + "actionLogIndex=" + id;
 	return url;
 }
 
 function addHistoryLink(id){
 	<%PortletURL renderURL3 = renderResponse.createRenderURL();
-            renderURL3.setParameter("struts_action", strutsPath);
+            renderURL3.setParameter("mvcPath", "/audittrail/audit_trail_history.jsp");
             renderURL3.setParameter("CMD", "history");%>
-	var url = '<%=renderURL3%>' + "&" + '<%=plns%>' + "recId=" + id;
+	var url = '<%=renderURL3%>' + "&" + '<%=plns%>' + "actionLogIndex=" + id;
 	return url;
 }
 

@@ -33,28 +33,28 @@
 		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>servernodes</css-class-wrapper>
+		<css-class-wrapper>servernodes aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>versioninfo</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>versioninfo</css-class-wrapper>
+		<css-class-wrapper>versioninfo aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>licenseinformation</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>licenseinformation</css-class-wrapper>
+		<css-class-wrapper>licenseinformation aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>audittrail</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>audittrail</css-class-wrapper>
+		<css-class-wrapper>audittrail aleposewrapper</css-class-wrapper>
 	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>

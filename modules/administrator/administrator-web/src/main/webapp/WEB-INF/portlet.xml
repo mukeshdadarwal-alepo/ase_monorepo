@@ -229,7 +229,7 @@
 	<portlet>
 		<portlet-name>audittrail</portlet-name>
 		<display-name>Audit Trail</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.portlet.AuditTrailPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>

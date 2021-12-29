@@ -3,10 +3,9 @@
 <%@page import="java.text.SimpleDateFormat" %>
 <script type="text/javascript">
 jQuery(document).ready(function() {
-		// Options displayed in comma-separated list	
-		//TODO: Multiselect to correct
-		//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
+
 </script>
 <form id="auditTrailSearchForm" >
 	<table class="taglib-search-iterator" width="90%">

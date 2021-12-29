@@ -28,7 +28,7 @@ import org.osgi.service.component.annotations.Component;
 
 
 @Component(
-        immediate = true, property = {"com.liferay.portlet.display-category=category.sample", "com.liferay.portlet.instanceable=true",
+        immediate = true, property = {"com.liferay.portlet.display-category=category.hidden", "com.liferay.portlet.instanceable=true",
                 "javax.portlet.security-role-ref=power-user,user", "javax.portlet.display-name=AdministratorUtil Portlet"},
         service = Portlet.class)
 public class AdministratorUtilPortlet extends GenericPortlet

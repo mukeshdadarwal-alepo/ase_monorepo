@@ -42,14 +42,14 @@
 					<div class="controllsToolbar">
 						<div style="display: flex;"> 
 						    <label>Operation</label> 
-						    <input type="text" class="form-control" style="width: 70%" name="operationName" placeholder="Enter Operation Name"> 
+						    <input type="text" class="form-control" style="width: 60%" name="operationName" placeholder="Enter Operation Name"> 
 						    <button class="descriptionButton ui-button ui-corner-all ui-widget ui-button-icon-only" title="Button with icon only"><span class="ui-button-icon ui-icon ui-icon-minusthick"></span><span class="ui-button-icon-space"> </span>Button with icon only</button> 
 						    <input type="hidden" name="operationCommand" value="add"> 
 						    <input type="hidden" name="operationIndex" value="0"> 
-						    <div class="ui-dialog-buttonset" style="padding:5px">
-						    	<button type="button" class="testOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-flag"></span> Test</button>
-						    	<button type="button" class="saveOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-circle-plus"></span>Save</button>
-						    	<button type="button" class="cancelOperation ui-button ui-corner-all ui-widget"><span class="ui-icon ui-icon-closethick"></span>Cancel</button>
+						    <div style="padding:5px;display: flex;">
+						    	<button type="button" class="testOperation btn btn-secondary"><span class="ui-icon ui-icon-flag"></span> Test</button>
+						    	<button type="button" class="saveOperation btn btn-secondary"><span class="ui-icon ui-icon-circle-plus"></span>Save</button>
+						    	<button type="button" class="cancelOperation btn btn-secondary"><span class="ui-icon ui-icon-closethick"></span>Cancel</button>
 						    </div>
 						   </div>
 						<div class="descriptionPanel">

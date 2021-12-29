@@ -1,22 +1,26 @@
 
-<%@page import="com.alepo.action.audit.helper.AuditTrailDetailVO"%>
-<%@page import="com.alepo.action.audit.helper.AuditTrailCompareVO"%>
-<%@page import="com.alepo.action.audit.helper.AuditTrailVO"%>
-<%@page import="com.alepo.action.audit.helper.AuditTrailHistoryVO"%>
+<%@page import="com.alepo.se.administrator.portlet.helper.audit.*"%>
 <%@ include file="../init.jsp" %>
-
 <%
 List items = new ArrayList();
-if( session.getAttribute("auditTrailCompareList") != null ) {
-	items = (List) session.getAttribute("auditTrailCompareList");
+if( request.getAttribute("auditTrailCompareList") != null ) {
+	items = (List) request.getAttribute("auditTrailCompareList");
 }
 List columnDataList = new ArrayList();
-if( session.getAttribute("columnHeaderlist") != null ) {
-	columnDataList = (List) session.getAttribute("columnHeaderlist");
+if( request.getAttribute("columnHeaderlist") != null ) {
+	columnDataList = (List) request.getAttribute("columnHeaderlist");
 }
-String recId="";
-if(session.getAttribute("recId")!= null){
-	recId = (String) session.getAttribute("recId");
+String recordId="";
+if(request.getAttribute("recordId")!= null){
+	recordId = (String) request.getAttribute("recordId");
+}
+
+Long actionLogIndex = 0L;
+if(request.getAttribute("actionLogIndex")!= null){
+    actionLogIndex = (Long) request.getAttribute("actionLogIndex");
+}
+if(request.getParameter("actionLogIndex")!= null){
+    actionLogIndex = Long.parseLong( request.getParameter("actionLogIndex"));
 }
 AuditTrailCompareVO header1 = (AuditTrailCompareVO)columnDataList.get(0);
 AuditTrailCompareVO header2 = (AuditTrailCompareVO)columnDataList.get(1);
@@ -28,8 +32,6 @@ columnList2 = (List) items.get(1);
 Map<String,String> columnNameMap = new HashMap<String,String>();
 Map<String,String> record1 = new HashMap<String,String>();
 Map<String,String> record2 = new HashMap<String,String>();
-
-
 
 for(Object obj1:columnList1){
 	AuditTrailDetailVO auditTrailDetailVO = (AuditTrailDetailVO) obj1;
@@ -43,10 +45,13 @@ for(Object obj2:columnList2){
 }
 
 PortletURL renderURL2 = renderResponse.createRenderURL();
-renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
+renderURL2.setParameter("mvcPath", "/audittrail/audit_trail_history.jsp");
 renderURL2.setParameter("CMD", "history");
-renderURL2.setParameter("recId", recId);
+renderURL2.setParameter("actionLogIndex", String.valueOf(actionLogIndex) );
+renderURL2.setParameter("recordId", recordId);
+
 %>
+<div class="container-fluid container-fluid-max-xl">
 <fieldset>
 	<legend><big><liferay-ui:message key="AUDIT_TRAIL_COMPARE"/> </big></legend>
 	
@@ -92,4 +97,4 @@ renderURL2.setParameter("recId", recId);
 	<br/>
 	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderURL2.toString()%>'" ></td>
 </fieldset>
-
+<div class="container-fluid container-fluid-max-xl">

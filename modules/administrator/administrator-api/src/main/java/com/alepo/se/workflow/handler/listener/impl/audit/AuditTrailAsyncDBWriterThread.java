@@ -24,152 +24,182 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
-public class AuditTrailAsyncDBWriterThread implements Runnable {
 
-	private static Log logger = LogFactoryUtil.getLog(AuditTrailAsyncDBWriterThread.class);
-	LinkedList<Map<Integer, Object>> actionLogList = new LinkedList<>();
-	private UserThreadObject userThreadObject;
-	DelegateContext context = new DelegateContext();
-	private List<String> defaultSkipTableNames;
-	private List<String> skipTableList;
-	private List<String> defaultSkipOperationName;
+public class AuditTrailAsyncDBWriterThread implements Runnable
+{
 
-	public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, DelegateContext context,
-			String requestId, UserThreadObject userThreadObject, List<String> defaultSkipTableNames,
-			List<String> skipTableList, List<String> defaultSkipOperationName) {
-		this.actionLogList = list;
-		this.context = context;
-		String subscriberIndex = context.getStringValue("subscriberIndex");
-		String subscriberId = context.getStringValue("subscriberId");
-		MDC.put("subscriberIndex", subscriberIndex);
-		MDC.put("subscriberId", subscriberId);
-		MDC.put("RequestId", requestId);
-		this.userThreadObject = userThreadObject;
-		this.defaultSkipTableNames = defaultSkipTableNames;
-		this.skipTableList = skipTableList;
-		this.defaultSkipOperationName = defaultSkipOperationName;
-	}
+    private static Log logger = LogFactoryUtil.getLog(AuditTrailAsyncDBWriterThread.class);
+    LinkedList<Map<Integer, Object>> actionLogList = new LinkedList<>();
+    private UserThreadObject userThreadObject;
+    DelegateContext context = new DelegateContext();
+    private List<String> defaultSkipTableNames;
+    private List<String> skipTableList;
+    private List<String> defaultSkipOperationName;
 
-	@Override
-	public void run() {
-		while (!actionLogList.isEmpty()) {
-			Map<Integer, Object> auditedObjectMap = actionLogList.poll();
-			for (Entry<Integer, Object> entry : auditedObjectMap.entrySet()) {
-				addActionLog(entry.getKey(), entry.getValue());
-			}
-		}
-	}
 
-	private void addActionLog(int operation, Object auditedObject) {
-		String stringObject = StringPool.BLANK;
-		try {
-			String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
-			if (canSkipToAuditLog(tableName)) {
-				stringObject = getActionLogDataAsJSONString(auditedObject);
-				//
-				ActionLog actionLog = ActionLogLocalServiceUtil
-						.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
-				actionLog.setActionTime(new Date());
-				actionLog.setOperation(operation);
-				actionLog.setActionLogData(stringObject);
-				actionLog.setTableName(tableName);
-				actionLog.setRecordId(getRecordId(auditedObject, tableName));
-				actionLog
-						.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(getUserThreadObject().getRemoteIp()));
-				actionLog.setUserId(getUserThreadObject().getUser().getScreenName());
-				ActionLogLocalServiceUtil.addActionLog(actionLog);
-			}
-		} catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException
-				| NoSuchMethodException | InvocationTargetException | NullPointerException e) {
-			logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
-			logger.debug("With error : " + e.getMessage());
-		}
-	}
+    public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, DelegateContext context, String requestId,
+            UserThreadObject userThreadObject, List<String> defaultSkipTableNames, List<String> skipTableList, List<String> defaultSkipOperationName)
+    {
+        this.actionLogList = list;
+        this.context = context;
+        String subscriberIndex = context.getStringValue("subscriberIndex");
+        String subscriberId = context.getStringValue("subscriberId");
+        MDC.put("subscriberIndex", subscriberIndex);
+        MDC.put("subscriberId", subscriberId);
+        MDC.put("RequestId", requestId);
+        this.userThreadObject = userThreadObject;
+        this.defaultSkipTableNames = defaultSkipTableNames;
+        this.skipTableList = skipTableList;
+        this.defaultSkipOperationName = defaultSkipOperationName;
+    }
 
-	@SuppressWarnings("unused")
-	@Deprecated
-	private String getActionLogData(Object obj) {
-		String actionlog = obj.toString();
-		actionlog = actionlog.replace("null", "");
-		if (actionlog.startsWith("{")) {
-			actionlog = actionlog.substring(1, actionlog.length() - 1);
-		}
-		return actionlog;
-	}
 
-	// TODO: For storing the audited object to elastic search;
-	private String getActionLogDataAsJSONString(Object obj) {
-		JSONObject jsonObject = UIHelper.getJSONObject(obj);
-		jsonObject.remove("ModelAttributes");
-		jsonObject.remove("AttributeGetterFunctions");
-		jsonObject.remove("ModelClass");
-		jsonObject.remove("AttributeSetterBiConsumers");
-		jsonObject.remove("PrimaryKey");
-		jsonObject.remove("Class");
-		jsonObject.remove("ColumnBitmask");
-		return jsonObject.toJSONString();
-	}
+    @Override
+    public void run()
+    {
+        while (!actionLogList.isEmpty())
+        {
+            Map<Integer, Object> auditedObjectMap = actionLogList.poll();
+            for (Entry<Integer, Object> entry : auditedObjectMap.entrySet())
+            {
+                addActionLog(entry.getKey(), entry.getValue());
+            }
+        }
+    }
 
-	private String getRecordId(Object obj, String tableName) throws NoSuchMethodException, SecurityException,
-			IllegalAccessException, IllegalArgumentException, InvocationTargetException {
-		String recordId = StringPool.BLANK;
 
-		String primaryKeyColumnName = shouldDerivePromaryKeyFromEntiryObject(tableName);
-		if (StringUtils.isBlank(primaryKeyColumnName)) {
-			Method method = obj.getClass().getMethod("getPrimaryKey");
-			recordId = method.invoke(obj).toString();
-		} else {
-			recordId = UIHelper.invokeMethod(obj, primaryKeyColumnName);
-		}
-		return recordId;
-	}
+    private void addActionLog(int operation, Object auditedObject)
+    {
+        String stringObject = StringPool.BLANK;
+        try
+        {
+            String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
+            if (canSkipToAuditLog(tableName))
+            {
+                stringObject = getActionLogDataAsJSONString(auditedObject);
+                //
+                ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
+                actionLog.setActionTime(new Date());
+                actionLog.setOperation(operation);
+                actionLog.setActionLogData(stringObject);
+                actionLog.setTableName(tableName);
+                actionLog.setRecordId(getRecordId(auditedObject, tableName));
+                actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(getUserThreadObject().getRemoteIp()));
+                actionLog.setUserId(getUserThreadObject().getUser().getScreenName());
+                ActionLogLocalServiceUtil.addActionLog(actionLog);
+            }
+        }
+        catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException | NoSuchMethodException
+                | InvocationTargetException | NullPointerException e)
+        {
+            logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
+            logger.debug("With error : " + e.getMessage());
+        }
+    }
 
-	private String shouldDerivePromaryKeyFromEntiryObject(String tableName) {
-		return SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations",
-				"ActionLog." + tableName);
-	}
 
-	/**
-	 * Skips to audit log.
-	 * 
-	 * @param tableName the table name
-	 * @return true, if successful
-	 */
-	private boolean canSkipToAuditLog(String tableName) {
-		return !(getDefaultSkipOperationName().contains(context.getOperationCode())
-				|| getDefaultSkipTableNames().contains(tableName) || getSkipTableList().contains(tableName));
-	}
+    @SuppressWarnings("unused")
+    @Deprecated
+    private String getActionLogData(Object obj)
+    {
+        String actionlog = obj.toString();
+        actionlog = actionlog.replace("null", "");
+        if (actionlog.startsWith("{"))
+        {
+            actionlog = actionlog.substring(1, actionlog.length() - 1);
+        }
+        return actionlog;
+    }
 
-	public UserThreadObject getUserThreadObject() {
-		return userThreadObject;
-	}
 
-	public void setUserThreadObject(UserThreadObject userThreadObject) {
-		this.userThreadObject = userThreadObject;
-	}
+    // TODO: For storing the audited object to elastic search : Done
+    private String getActionLogDataAsJSONString(Object obj)
+    {
+        return UIHelper.getJSONObject(obj).toJSONString();
+    }
 
-	public List<String> getSkipTableList() {
-		return skipTableList;
-	}
 
-	public void setSkipTableList(List<String> skipTableList) {
-		this.skipTableList = skipTableList;
-	}
+    private String getRecordId(Object obj, String tableName)
+            throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException
+    {
+        String recordId = StringPool.BLANK;
+        String primaryKeyColumnName = shouldDerivePrimaryKeyFromEntryObject(tableName);
+        if (StringUtils.isBlank(primaryKeyColumnName))
+        {
+            Method method = obj.getClass().getMethod("getPrimaryKey");
+            recordId = method.invoke(obj).toString();
+        }
+        else
+        {
+            recordId = UIHelper.invokeMethod(obj, primaryKeyColumnName);
+        }
+        return recordId;
+    }
 
-	public List<String> getDefaultSkipOperationName() {
-		return defaultSkipOperationName;
-	}
 
-	public void setDefaultSkipOperationName(List<String> defaultSkipOperationName) {
-		this.defaultSkipOperationName = defaultSkipOperationName;
-	}
+    private String shouldDerivePrimaryKeyFromEntryObject(String tableName)
+    {
+        return SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "ActionLog." + tableName);
+    }
 
-	public List<String> getDefaultSkipTableNames() {
-		return defaultSkipTableNames;
-	}
 
-	public void setDefaultSkipTableNames(List<String> defaultSkipTableNames) {
-		this.defaultSkipTableNames = defaultSkipTableNames;
-	}
+    /**
+     * Skips to audit log.
+     * 
+     * @param tableName the table name
+     * @return true, if successful
+     */
+    private boolean canSkipToAuditLog(String tableName)
+    {
+        return !(getDefaultSkipOperationName().contains(context.getOperationCode()) || getDefaultSkipTableNames().contains(tableName)
+                || getSkipTableList().contains(tableName));
+    }
 
+
+    public UserThreadObject getUserThreadObject()
+    {
+        return userThreadObject;
+    }
+
+
+    public void setUserThreadObject(UserThreadObject userThreadObject)
+    {
+        this.userThreadObject = userThreadObject;
+    }
+
+
+    public List<String> getSkipTableList()
+    {
+        return skipTableList;
+    }
+
+
+    public void setSkipTableList(List<String> skipTableList)
+    {
+        this.skipTableList = skipTableList;
+    }
+
+
+    public List<String> getDefaultSkipOperationName()
+    {
+        return defaultSkipOperationName;
+    }
+
+
+    public void setDefaultSkipOperationName(List<String> defaultSkipOperationName)
+    {
+        this.defaultSkipOperationName = defaultSkipOperationName;
+    }
+
+
+    public List<String> getDefaultSkipTableNames()
+    {
+        return defaultSkipTableNames;
+    }
+
+
+    public void setDefaultSkipTableNames(List<String> defaultSkipTableNames)
+    {
+        this.defaultSkipTableNames = defaultSkipTableNames;
+    }
 }

@@ -74,13 +74,13 @@
 												<%=getDisabled("tableName")%> />
 										</td>
 									</tr>
-									<tr <%=getDisplay("recordId")%>>
+									<tr <%=getDisplay("recId")%>>
 										<td>
-											<liferay-ui:message key="RECORD_ID" /><%=getRequiredFont("recordId")%></td>
+											<liferay-ui:message key="RECORD_ID" /><%=getRequiredFont("recId")%></td>
 										<td>
 											<input type="text" name="<portlet:namespace/>recordId"
-												class="<%=getRequiredClass("recordId")%>"
-												<%=getDisabled("recordId")%> />
+												class="<%=getRequiredClass("recId")%>"
+												<%=getDisabled("recId")%> />
 										</td>
 									</tr>
 									<tr <%=getDisplay("fromDate")%>>

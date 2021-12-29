@@ -1,40 +1,42 @@
-<%@page import="com.alepo.action.audit.helper.AuditTrailVO"%>
-<%@page import="com.alepo.action.audit.helper.AuditTrailHistoryVO"%>
+<%@page import="com.alepo.se.administrator.portlet.helper.audit.*"%>
 <%@ include file="../init.jsp" %>
-
 <%
-
-System.out.println("I am in Audit Trail History List Page");
-
 List<AuditTrailHistoryVO> items = new ArrayList<AuditTrailHistoryVO>();
-if( session.getAttribute("auditTrailHisotryList") != null ) {
-	items = (List<AuditTrailHistoryVO>) session.getAttribute("auditTrailHisotryList");
-
+if( request.getAttribute("auditTrailHisotryList") != null ) {
+	items = (List<AuditTrailHistoryVO>) request.getAttribute("auditTrailHisotryList");
 }
 
 String recordId ="";
 String tableName = "";
-if(session.getAttribute("recordId")!= null){
-	recordId = (String) session.getAttribute("recordId");
+
+if(request.getAttribute("recordId")!= null){
+	recordId = (String) request.getAttribute("recordId");
 }
 
-if(session.getAttribute("tableName")!= null){
-	tableName = (String) session.getAttribute("tableName");
+if(request.getAttribute("tableName")!= null){
+	tableName = (String) request.getAttribute("tableName");
 }
-
-actionURL.setParameter("struts_action", "/ase/auditTrail_action");
+Long actionLogIndex = 0L;
+if(request.getAttribute("actionLogIndex")!= null){
+    actionLogIndex = (Long) request.getAttribute("actionLogIndex");
+}
+if(request.getParameter("actionLogIndex")!= null){
+    actionLogIndex = Long.parseLong( request.getParameter("actionLogIndex"));
+}
+actionURL.setParameter("mvcPath", "/audittrail/audit_trail_compare.jsp");
+actionURL.setParameter("recordId", recordId);
+actionURL.setParameter("actionLogIndex", String.valueOf( actionLogIndex ));
 actionURL.setParameter("CMD", "compareRevision");
 
-PortletURL renderURL2 = renderResponse.createRenderURL();
-renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
-
+PortletURL renderBackURL = renderResponse.createRenderURL();
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls =  false;
-		TableToolsInit.oFeatures.bPrint = false;
+		//TODO : TableToolsInit
+		//TableToolsInit.sSwfPath = swfPath;
+		//TableToolsInit.oFeatures.bCopy = false;
+		//TableToolsInit.oFeatures.bXls =  false;
+		//TableToolsInit.oFeatures.bPrint = false;
 		oTableAuditTrail = jQuery('#alepo-audittrail-table').dataTable({
 			"sPaginationType": "full_numbers",
 			"sDom": 'lCTrRtip',
@@ -44,23 +46,24 @@ renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
 	});
 	function checkCheckbox()
 	{
-		if($("[name=<portlet:namespace/>deleteItem]:checked").size() == 2)
+		if($("[name=deleteItem]:checked").length <= 2)
 		{
 			return true;
 		}
 		else
 		{
-			alert("Please select two entries to compare");
+			alert("Only two entries can be compared at a time!");
 			return false;
 		}
 	}
 </script>
+<div class="container-fluid container-fluid-max-xl">
 <form id="fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 	<fieldset>
 		<legend><big><liferay-ui:message key="AUDIT_TRAIL_HISOTRY"/> </big></legend>
 		<table class="taglib-search-iterator" width="90%">
 			<tr>
-				<td width="1%"><label><liferay-ui:message key="AUDIT_TRAIL_RECORD_ID"/></label></td>
+				<td width="10%"><label><liferay-ui:message key="AUDIT_TRAIL_RECORD_ID"/></label></td>
 				<td><%=recordId %></td>
 				<td></td>
 			</tr>
@@ -71,6 +74,9 @@ renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
 		</table>
 		<br/><hr/><br/>
 		<input class="save-button" type="submit" value="<liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>" onclick="return checkCheckbox();">
+		<input type="button" class="cancel-button"
+			value="<liferay-ui:message key='CANCEL'/>"
+			onClick="location.href='<%=renderBackURL.toString()%>'">
 		<br/><br/>
 		<table id="alepo-audittrail-table" class="display">
 		<thead>
@@ -88,7 +94,7 @@ renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
 				for(Iterator itr = items.iterator(); itr.hasNext();)
 				{
 					AuditTrailHistoryVO auditTrailHistoryVO = (AuditTrailHistoryVO) itr.next();
-					String checkBox2 = "<input type='checkbox' name='" + plns + "deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='" + plns + "checkAllRev(this);' />";
+					String checkBox2 = "<input type='checkbox' name='deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='return checkCheckbox();' />";
 					auditIndex = auditTrailHistoryVO.getAuditLogIndex();
 			 %>
 			<tr>
@@ -105,7 +111,4 @@ renderURL2.setParameter("struts_action", "/ase/auditTrail_action");
 	</table>
 </fieldset>
 </form>
-
-
-
-
+</div>

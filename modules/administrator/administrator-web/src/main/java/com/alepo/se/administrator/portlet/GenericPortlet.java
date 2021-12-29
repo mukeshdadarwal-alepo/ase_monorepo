@@ -161,7 +161,7 @@ public class GenericPortlet extends MVCPortlet
 
 
     @Override
-    public void render(RenderRequest request, RenderResponse response) throws IOException, PortletException
+    public final void render(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
         ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
         themeDisplay.setIncludePortletCssJs(true);
@@ -185,6 +185,7 @@ public class GenericPortlet extends MVCPortlet
             _log.info("GenericPortlet render" + plid);
         }
         renderSpecific(request, response);
+        super.render(request, response);
     }
 
 
