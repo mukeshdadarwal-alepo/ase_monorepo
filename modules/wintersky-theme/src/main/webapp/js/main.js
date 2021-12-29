@@ -17,6 +17,7 @@
  * loaded.
  */
 AUI().ready(function() {
+	console.log('AUI ready ',jQuery);
 });
 
 /*
@@ -34,5 +35,5 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  * page.
  */
 Liferay.on('allPortletsReady', function() {
-	console.log('wintersky main allPortletsReady in main js');
+	console.log('wintersky main allPortletsReady in main js',jQuery);
 });
