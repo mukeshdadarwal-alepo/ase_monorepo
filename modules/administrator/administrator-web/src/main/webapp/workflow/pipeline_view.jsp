@@ -261,7 +261,7 @@ var importAction = '<%=importAction%>'
 			modal : true
 		});
 		//$('.second').click();
-		$("#menu").menu();
+		//$("#menu").menu();
 		$(".draggable div").draggable({
 			appendTo : "body",
 			helper : "clone"
