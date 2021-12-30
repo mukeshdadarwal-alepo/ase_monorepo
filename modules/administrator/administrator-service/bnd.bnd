@@ -11,6 +11,7 @@ Export-Package:\
 Import-Package:\
 	!org.aspectj.runtime.internal,\
 	\
+	!groovyjarjarantlr
 	*	
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \

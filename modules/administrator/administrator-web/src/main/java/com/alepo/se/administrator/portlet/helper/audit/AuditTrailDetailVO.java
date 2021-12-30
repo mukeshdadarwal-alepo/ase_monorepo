@@ -8,7 +8,7 @@ import java.io.Serializable;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AuditTrailDetailVO lists the audit trial details on each update. 
+ * The class AuditTrailDetailVO lists the audit trial details on each update.
  */
 public class AuditTrailDetailVO implements Serializable
 {
@@ -73,5 +73,12 @@ public class AuditTrailDetailVO implements Serializable
     public static AuditTrailDetailVO createObject()
     {
         return new AuditTrailDetailVO();
+    }
+
+
+    @Override
+    public String toString()
+    {
+        return "{column_name:" + column_name + ", column_value " + column_value + "}";
     }
 }

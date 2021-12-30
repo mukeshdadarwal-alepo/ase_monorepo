@@ -161,7 +161,13 @@ public class AuditTrailPortlet extends GenericPortlet
     {
         Long actionLogIndex = GetterUtil.getLong(request.getParameter("actionLogIndex"), 0);
         ActionLog actionLog = ActionLogLocalServiceUtil.getActionLog(actionLogIndex);
-        request.setAttribute("auditTrailDetail", actionLog.getActionLogData());
+        List<AuditTrailDetailVO> intermediateList = new ArrayList<AuditTrailDetailVO>();
+        if (!StringUtils.isEmpty(actionLog.getActionLogData()))
+        {
+            String actionLogData = actionLog.getActionLogData();
+            intermediateList = createAuditTrailList(actionLogData);
+        }
+        request.setAttribute("auditTrailDetailList", intermediateList);
     }
 
 
@@ -245,20 +251,87 @@ public class AuditTrailPortlet extends GenericPortlet
         List<AuditTrailDetailVO> list = new ArrayList<AuditTrailDetailVO>();
         try
         {
-            JSONObject jSONObject = JSONFactoryUtil.createJSONObject(actionLogData);
-            Iterator<String> iterator = jSONObject.keys();
-            while (iterator.hasNext())
-            {
-                String key = iterator.next();
-                AuditTrailDetailVO auditTrailDetailVO = AuditTrailDetailVO.createObject();
-                auditTrailDetailVO.setColumn_name(key);
-                auditTrailDetailVO.setColumn_value(jSONObject.getString(key));
-                list.add(auditTrailDetailVO);
-            }
+            list = convertJSONToList(actionLogData);
         }
         catch (JSONException e)
         {
-            e.printStackTrace();
+            list = convertLegacyDataToList(actionLogData);
+        }
+        return list;
+    }
+
+
+    private List<AuditTrailDetailVO> convertLegacyDataToList(String actionLogData)
+    {
+        List<AuditTrailDetailVO> list = new ArrayList<AuditTrailDetailVO>();
+        String[] convertStringToArray = actionLogData.split(", ");
+        String columnName = StringPool.BLANK;
+        String columnValue = StringPool.BLANK;
+        for (String value : convertStringToArray)
+        {
+            AuditTrailDetailVO auditTrailDetailVO = AuditTrailDetailVO.createObject();
+            logger.info("value==" + value);
+            if (value.contains(StringPool.EQUAL))
+            {
+                String[] column = value.split(StringPool.EQUAL);
+                if (column.length > 2)
+                {
+                    if (value.contains(StringPool.EQUAL))
+                    {
+                        int index = value.indexOf(StringPool.EQUAL);
+                        columnName = column[0];
+                        if (value.length() > index)
+                        {
+                            columnValue = value.substring(index + 1);
+                        }
+                    }
+                }
+                else
+                {
+                    boolean flag = value.endsWith(StringPool.EQUAL);
+                    if (flag)
+                    {
+                        columnName = column[0];
+                        columnValue = StringPool.BLANK;
+                    }
+                    else
+                    {
+                        columnName = column[0];
+                        if (column.length > 1)
+                        {
+                            columnValue = column[1];
+                        }
+                    }
+                }
+                auditTrailDetailVO.setColumn_name(columnName);
+                auditTrailDetailVO.setColumn_value(columnValue);
+                list.add(auditTrailDetailVO);
+            }
+            else
+            {
+                auditTrailDetailVO = list.get(list.size() - 1);
+                columnValue = auditTrailDetailVO.getColumn_value() + ", " + value;
+                auditTrailDetailVO.setColumn_value(columnValue);
+                list.remove(list.size() - 1);
+                list.add(auditTrailDetailVO);
+            }
+        }
+        return list;
+    }
+
+
+    private List<AuditTrailDetailVO> convertJSONToList(String actionLogData) throws JSONException
+    {
+        List<AuditTrailDetailVO> list = new ArrayList<AuditTrailDetailVO>();
+        JSONObject jSONObject = JSONFactoryUtil.createJSONObject(actionLogData);
+        Iterator<String> iterator = jSONObject.keys();
+        while (iterator.hasNext())
+        {
+            String key = iterator.next();
+            AuditTrailDetailVO auditTrailDetailVO = AuditTrailDetailVO.createObject();
+            auditTrailDetailVO.setColumn_name(key);
+            auditTrailDetailVO.setColumn_value(jSONObject.getString(key));
+            list.add(auditTrailDetailVO);
         }
         return list;
     }
