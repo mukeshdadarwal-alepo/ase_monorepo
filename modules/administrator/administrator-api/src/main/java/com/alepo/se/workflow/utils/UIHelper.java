@@ -10,7 +10,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -32,7 +31,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
 import java.util.TreeMap;
 
 import javax.portlet.ActionRequest;
@@ -59,10 +57,6 @@ public final class UIHelper
     private static final String PROBLE_SETTING_THE_PROPERTY = "problem setting the property ";
     /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(UIHelper.class);
-    //
-    private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
-            "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
-    private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
 
 
     /**
@@ -880,23 +874,34 @@ public final class UIHelper
     private static JSONObject getEntityJSONObject(Object entityObject)
     {
         JSONObject object = JSONFactoryUtil.createJSONObject();
-        try
+        Method[] methods = entityObject.getClass().getMethods();
+        for (Method m : methods)
         {
-            String looseSerialize = JSONFactoryUtil.looseSerialize(entityObject);
-            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(looseSerialize);
-            Iterator<String> iterator = jsonObject.keys();
-            while (iterator.hasNext())
+            String fieldName = m.getName();
+            if (m.getName().startsWith(StringPoolExt.GET) && !fieldName.equalsIgnoreCase("getExpandoBridge"))
             {
-                String key = iterator.next();
-                if (!KEY_CONSTANT_LIST.contains(key) && !StringUtils.startsWith(key, "original"))
+                try
                 {
-                    object.put(key, jsonObject.get(key));
+                    fieldName = firstCharectorToUpper(m.getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK));
+                    Object fieldValue = m.invoke(entityObject);
+                    if (fieldValue == null)
+                    {
+                        object.put(fieldName, StringPool.BLANK);
+                    }
+                    else
+                    {
+                        object.put(fieldName, String.valueOf(fieldValue));
+                    }
+                }
+                catch (RuntimeException ex)
+                {
+                    object.put(fieldName, StringPool.BLANK);
+                }
+                catch (Exception ex)
+                {
+                    object.put(fieldName, StringPool.BLANK);
                 }
             }
-        }
-        catch (JSONException e)
-        {
-            e.printStackTrace();
         }
         return object;
     }

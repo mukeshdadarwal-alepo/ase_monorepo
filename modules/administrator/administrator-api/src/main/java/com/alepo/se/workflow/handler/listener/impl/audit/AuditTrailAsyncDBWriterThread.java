@@ -9,13 +9,17 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
@@ -35,6 +39,10 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private List<String> defaultSkipTableNames;
     private List<String> skipTableList;
     private List<String> defaultSkipOperationName;
+    //
+    private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
+            "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
+    private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
 
 
     public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, DelegateContext context, String requestId,
@@ -112,10 +120,34 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     }
 
 
-    // TODO: For storing the audited object to elastic search : Done
     private String getActionLogDataAsJSONString(Object obj)
     {
-        return UIHelper.getJSONObject(obj).toJSONString();
+        return getEntityJSONObject(obj).toJSONString();
+    }
+
+
+    private JSONObject getEntityJSONObject(Object entityObject)
+    {
+        JSONObject object = JSONFactoryUtil.createJSONObject();
+        try
+        {
+            String looseSerialize = JSONFactoryUtil.looseSerialize(entityObject);
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(looseSerialize);
+            Iterator<String> iterator = jsonObject.keys();
+            while (iterator.hasNext())
+            {
+                String key = iterator.next();
+                if (!KEY_CONSTANT_LIST.contains(key) && !StringUtils.startsWith(key, "original"))
+                {
+                    object.put(key, jsonObject.get(key));
+                }
+            }
+        }
+        catch (JSONException e)
+        {
+            e.printStackTrace();
+        }
+        return object;
     }
 
 

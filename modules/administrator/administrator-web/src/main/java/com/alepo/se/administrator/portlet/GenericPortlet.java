@@ -79,7 +79,7 @@ public class GenericPortlet extends MVCPortlet
             obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
             setJsonResponseEntity(actionResponseClass, obj);
             setJsonResponseAdditionalAttributes(actionResponseClass, obj);
-            SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
+            //SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
             // actionResponse.setRenderParameter("guestbookId", "0");
             // actionResponse.setRenderParameter("mvcPath",
             // actionRequest.getParameter("redirect"));

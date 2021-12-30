@@ -22,10 +22,10 @@ import org.osgi.framework.ServiceReference;
 /**
  * The class ClassFinder is used to find classes.
  */
-public class DelegateProcessotClassFinder
+public class DelegateProcessorClassFinder
 {
 
-    private static final Log _logger = LogFactoryUtil.getLog(DelegateProcessotClassFinder.class);
+    private static final Log _logger = LogFactoryUtil.getLog(DelegateProcessorClassFinder.class);
 
 
     /**
