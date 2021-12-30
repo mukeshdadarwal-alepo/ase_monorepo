@@ -32,9 +32,6 @@ public class BusinessDomainServiceWrapper
 		_businessDomainService = businessDomainService;
 	}
 
-	/**
-	 * The _logger.
-	 */
 	@Override
 	public com.alepo.product.ase.generic.Response ASE_BusinessService(
 			com.alepo.product.ase.generic.Request request, String operation)
@@ -42,6 +39,11 @@ public class BusinessDomainServiceWrapper
 			AlepoRollBackException {
 
 		return _businessDomainService.ASE_BusinessService(request, operation);
+	}
+
+	@Override
+	public java.util.Map<String, String> getConfigByGroup(String groupName) {
+		return _businessDomainService.getConfigByGroup(groupName);
 	}
 
 	/**

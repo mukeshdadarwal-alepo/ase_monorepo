@@ -64,9 +64,6 @@ import java.rmi.RemoteException;
 @Deprecated
 public class BusinessDomainServiceSoap {
 
-	/**
-	 * The _logger.
-	 */
 	public static com.alepo.product.ase.generic.Response ASE_BusinessService(
 			com.alepo.product.ase.generic.Request request, String operation)
 		throws RemoteException {

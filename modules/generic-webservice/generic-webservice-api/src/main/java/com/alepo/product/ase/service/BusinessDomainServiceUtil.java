@@ -14,6 +14,8 @@
 
 package com.alepo.product.ase.service;
 
+import java.util.Map;
+
 /**
  * Provides the remote service utility for BusinessDomain. This utility wraps
  * <code>com.alepo.product.ase.service.impl.BusinessDomainServiceImpl</code> and is an
@@ -33,17 +35,16 @@ public class BusinessDomainServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>com.alepo.product.ase.service.impl.BusinessDomainServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
-
-	/**
-	 * The _logger.
-	 */
 	public static com.alepo.product.ase.generic.Response ASE_BusinessService(
-			com.alepo.product.ase.generic.Request request,
-			java.lang.String operation)
+			com.alepo.product.ase.generic.Request request, String operation)
 		throws com.alepo.se.administrator.custom.exception.
 			AlepoRollBackException {
 
 		return getService().ASE_BusinessService(request, operation);
+	}
+
+	public static Map<String, String> getConfigByGroup(String groupName) {
+		return getService().getConfigByGroup(groupName);
 	}
 
 	/**
@@ -51,7 +52,7 @@ public class BusinessDomainServiceUtil {
 	 *
 	 * @return the OSGi service identifier
 	 */
-	public static java.lang.String getOSGiServiceIdentifier() {
+	public static String getOSGiServiceIdentifier() {
 		return getService().getOSGiServiceIdentifier();
 	}
 

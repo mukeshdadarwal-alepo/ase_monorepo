@@ -95,10 +95,44 @@ public class BusinessDomainServiceHttp {
 		}
 	}
 
+	public static java.util.Map<String, String> getConfigByGroup(
+		HttpPrincipal httpPrincipal, String groupName) {
+
+		try {
+			MethodKey methodKey = new MethodKey(
+				BusinessDomainServiceUtil.class, "getConfigByGroup",
+				_getConfigByGroupParameterTypes1);
+
+			MethodHandler methodHandler = new MethodHandler(
+				methodKey, groupName);
+
+			Object returnObj = null;
+
+			try {
+				returnObj = TunnelUtil.invoke(httpPrincipal, methodHandler);
+			}
+			catch (Exception exception) {
+				throw new com.liferay.portal.kernel.exception.SystemException(
+					exception);
+			}
+
+			return (java.util.Map<String, String>)returnObj;
+		}
+		catch (com.liferay.portal.kernel.exception.SystemException
+					systemException) {
+
+			_log.error(systemException, systemException);
+
+			throw systemException;
+		}
+	}
+
 	private static Log _log = LogFactoryUtil.getLog(
 		BusinessDomainServiceHttp.class);
 
 	private static final Class<?>[] _ASE_BusinessServiceParameterTypes0 =
 		new Class[] {com.alepo.product.ase.generic.Request.class, String.class};
+	private static final Class<?>[] _getConfigByGroupParameterTypes1 =
+		new Class[] {String.class};
 
 }
