@@ -102,7 +102,7 @@ public class AuditTrailPortlet extends GenericPortlet
      * javax.portlet.RenderRequest, javax.portlet.RenderResponse)
      */
     @Override
-    public void renderSpecific(RenderRequest request, RenderResponse res) throws IOException, PortletException
+    public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
         try
         {
@@ -119,6 +119,7 @@ public class AuditTrailPortlet extends GenericPortlet
             {
                 compareRevision(request);
             }
+            super.renderSpecific(request, response);
         }
         catch (SystemException e)
         {

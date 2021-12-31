@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
-import com.liferay.portal.kernel.servlet.SessionMessages;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ContentTypes;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -185,7 +184,7 @@ public class GenericPortlet extends MVCPortlet
             _log.info("GenericPortlet render" + plid);
         }
         renderSpecific(request, response);
-        super.render(request, response);
+        //super.render(request, response);
     }
 
 
