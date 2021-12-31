@@ -39,9 +39,69 @@ var Request = {
 	 	}
 	 }
 
+function renewSession(){
+
+	try{
+        var jqryWarn = new jQuery;
+        var warnElm = jqryWarn.find('.popup-alert-notice');
+        if (warnElm.length > 0) {
+            if (Liferay.Language.get('warning-your-session-will-expire').indexOf(warnElm[0].firstChild.nodeValue) == 0) {
+                warnElm.find('.popup-alert-close').click();
+                return true;
+            }
+        }
+        if (Liferay.Session._stateCheck) {
+            window.clearTimeout(Liferay.Session._stateCheck);
+            Liferay.Session._stateCheck = null;
+        }
+        Liferay.Session.extend();
+    }
+    catch(err){
+    }
+
+}
+
+function verifyAndSearch(oTable,formId){
+	$.each(Request.parameters(), function(key, value) {
+		$('[searchCondition=' + key + ']', '#' + formId).val(unescape(value));
+	});
+ 
+	if($('#' + formId).valid()){
+		oTable.fnDraw(true);
+	}
+	return false;
+} 
+
 function popup(title, url){
 	modalPopup(title, url);
 }	
+function popupWithData(title, url,urlData){
+	var currectDate1 = new Date();
+	var currentTime1 = currectDate1.getTime();
+	var popup = new Liferay.Popup( 
+	{ 
+		stack: true,
+		draggable: true,
+		title: title, 
+		position:[300,300],
+		modal: true, 
+		width: 'auto',
+		height: 'auto',
+		resizable: false,
+		url: url,
+		urlData: urlData,
+		open: function(event, ui) {			
+			$(document).ajaxStop(
+				function(){
+					setTimeout(function(){
+						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+					},100);				
+					$(document).unbind('ajaxStop');
+				}
+			);			
+		}
+	});
+}
 function validateAndPopup(formId,title, url){
 	if($('#'+formId).valid()){
 		modalPopup(title, url);
@@ -547,6 +607,94 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 			submitForm(document.hrefFm, url);
 		}
 	}
+}
+function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
+  	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
+		elementName = "deleteItem";
+		}
+	if(typeof(checkBoxName) == "undefined"){
+			checkBoxName = "check";
+	}
+	
+	var items = document.getElementsByName(elementName);
+	size = items.length;
+	
+	if(size == getCheckedCount(elementName)) 
+	{
+		for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
+		{
+			document.getElementsByName(checkBoxName)[i].checked = true;
+		}	
+	} 
+	else 
+	{     for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
+		{
+			document.getElementsByName(checkBoxName)[i].checked = false;
+		}	
+	}
+	
+	checkDeleteAll(elementName,buttonIdToHideShow);
+}
+function getCheckedCount(elementName) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	var items = document.getElementsByName(elementName);
+	checkedCount=0;
+	for (i=0; i< items.length; i++)
+	{
+        if(items[i].checked)
+        {
+        	checkedCount += 1;
+        }
+	}
+	return checkedCount;
+}
+
+function checkDeleteAll(elementName,buttonIdToHideShow) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	
+	var items = document.getElementsByName(elementName);
+	checkedCount=0;
+	for (i=0; i< items.length; i++)
+	{
+        if(items[i].checked)
+        {
+            checkedCount += 1;
+        }
+	}
+   	if(checkedCount >= 1){
+   		if(typeof(buttonIdToHideShow) == "undefined"){
+   			$('#delete-button').css('display', '');
+   	   		$('.delete-button').css('display', '');
+   	   		if($(".import-button").length!=0){
+   	   			$(".export-button").show();
+   	   			$(".import-button").hide();
+   	   		}
+   			
+   		}else{
+   			$("#"+buttonIdToHideShow).show();
+   			if($(".import-button").length!=0){
+   				$(".import-button").show();
+	   			$(".export-button").hide();
+   			}
+   		}
+   		
+   	}else{
+   		if(typeof(buttonIdToHideShow) == "undefined"){
+   			$('#delete-button').css('display', 'none');
+   	   		$('.delete-button').css('display', 'none');
+   	   		
+   		}else{
+   			$("#"+buttonIdToHideShow).hide();
+   		}
+   		$(".export-button").hide();
+   		$(".import-button").show();
+   	}
+	
+	return false;
 }
 
 function submitAjaxAction(actionURL, formId){
