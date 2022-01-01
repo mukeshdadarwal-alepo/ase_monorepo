@@ -1,6 +1,7 @@
 console.log('Hello i am onload js');
 jQuery(document).ready(function() {
 	console.log('Hello i am onload js in ready');
+	console.log(' onload globalDateFormat:',globalDateFormat,' globalTimeFormat:',globalTimeFormat,'globalServerDateTime :',globalServerDateTime );
 	jQuery('.aleposewrapper select').addClass('form-control');
 	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
 	jQuery('.aleposewrapper textarea').addClass('form-control');
@@ -27,7 +28,7 @@ jQuery(document).ready(function() {
 				var minuts = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-minuts')).val();
 				var second = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-second')).val();
 				var time = hour + ":" + minuts + ":" + second;
-				jQuery(this).val(searchDateFormat.format(new Date(selectedDate + " " + time)));
+				jQuery(this).val(getSearchDateFormat().format(new Date(selectedDate + " " + time)));
 			} else {
 				jQuery(this).val("");
 			}
