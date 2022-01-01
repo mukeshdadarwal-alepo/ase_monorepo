@@ -23,7 +23,7 @@
  *     ensure that you either have "example_alt_pagination" as a body class name, or better yet,
  *     modify that selector.
  *   Note that the path used for Images is relative. All images are by default located in
- *     /wintersky-theme/images/ase/ - relative to this CSS file.
+ *     /o/wintersky-theme/imagesase/ - relative to this CSS file.
  */
 
 
@@ -153,19 +153,19 @@ table.display thead th div.DataTables_sort_wrapper span {
 }
 
 .paginate_disabled_previous {
-	background-image: url('/wintersky-theme/images/ase/back_disabled.jpg');
+	background-image: url('/o/wintersky-theme/imagesase/back_disabled.jpg');
 }
 
 .paginate_enabled_previous {
-	background-image: url('/wintersky-theme/images/ase/back_enabled.jpg');
+	background-image: url('/o/wintersky-theme/imagesase/back_enabled.jpg');
 }
 
 .paginate_disabled_next {
-	background-image: url('/wintersky-theme/images/ase/forward_disabled.jpg');
+	background-image: url('/o/wintersky-theme/imagesase/forward_disabled.jpg');
 }
 
 .paginate_enabled_next {
-	background-image: url('/wintersky-theme/images/ase/forward_enabled.jpg');
+	background-image: url('/o/wintersky-theme/imagesase/forward_enabled.jpg');
 }
 
 

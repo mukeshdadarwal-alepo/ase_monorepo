@@ -18,6 +18,12 @@
 
 <@liferay_util["include"] page=body_top_include />
 
+<script type="text/javascript">
+	globalDateFormat = '${globalDateFormat}';
+	globalTimeFormat = '${globalTimeFormat}';
+	globalServerDateTime = '${globalServerDateTime}';
+	console.log('globalServerDateTime :',globalServerDateTime );
+</script>
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu>
         <@liferay.control_menu />
