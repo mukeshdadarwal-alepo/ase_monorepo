@@ -65,6 +65,7 @@ table.responsetable td, th {
 	margin-bottom:5px;
 	padding:2px;	
 	border-radius:5px;
+	display: flex;
 }
 
 /* Clearfix for the menu */
