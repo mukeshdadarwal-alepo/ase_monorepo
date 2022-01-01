@@ -2,6 +2,9 @@
 
 <display>
 	<category name="Core Library">
+		<portlet id="accounthistory" />
+		<portlet id="customfields" />
+		<portlet id="failureaccounthistory" />
 		<portlet id="systemconfiguration" />
 		<portlet id="groupedconfiguration" />
 		<portlet id="versioninfo" />

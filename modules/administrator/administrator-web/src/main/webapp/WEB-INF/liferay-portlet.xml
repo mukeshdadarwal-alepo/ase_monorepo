@@ -2,6 +2,33 @@
 
 <liferay-portlet-app>
 	<portlet>
+		<portlet-name>accounthistory</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>accounthistory aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>customfields</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>customfields aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>failureaccounthistory</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>failureaccounthistory aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
 		<portlet-name>systemconfiguration</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
