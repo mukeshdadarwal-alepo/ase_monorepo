@@ -45,32 +45,42 @@
 					console.log('aoData',aoData);
 		 			return aoData;
 		         }},
+		         "columnDefs": [
+		             { "targets": 0, "visible": false },
+		             { "targets": 3, "searchable": false,"orderable": false }
+		         ],
 		        "columns": [
-				 {
-					"data" : "subSystemIndex",
-					"name" : "table.b.subSystemIndex",
-					"title" : "SubSystemIndex",
-					render: function(data, type) {
-						let link = "http://datatables.net";
-	                    return '<a href="' + link + '">' + data + '</a>';
-	                }
-				}, {
-					"data" : "configGroup",
-					"name" : "table.b.configGroup",
-					"title" : "ConfigGroup"
-				}, {
-					"data" : "configKey",
-					"name" : "table.b.configKey",
-					"title" : "ConfigKey"
-				}, {
-					"data" : "configValue",
-					"name" : "table.b.configValue",
-					"title" : "ConfigValue"
-				} ],
-				"order": [[ 0, "desc" ],[ 1, "asc" ]]
+					{
+						"data" : "subSystemIndex",
+						"name" : "table.b.subSystemIndex",
+						"title" : "SubSystemIndex",
+						render: function(data, type) {
+							let link = "http://datatables.net";
+		                    return '<a href="' + link + '">' + data + '</a>';
+		                }
+					}, {
+						"data" : "configGroup",
+						"name" : "table.b.configGroup",
+						"title" : "ConfigGroup"
+					}, {
+						"data" : "configKey",
+						"name" : "table.b.configKey",
+						"title" : "ConfigKey"
+					}, {
+						"data" : "configValue",
+						"name" : "table.b.configValue",
+						"title" : "ConfigValue"
+					}
+				],
+				"order": [[ 0, "desc" ],[ 1, "asc" ]],
+				rowGroup: {
+					startRender: function ( rows, group ) {
+						console.log('rows:',rows, ", group :",group );
+		                return group +' ('+rows.count()+')';
+		            },
+		            dataSrc: "configGroup"
+		        }
 			});
-
-		//$('#example').dataTable().fnSetFilteringEnterPress();
 	});
 </script>
 <table id="example" class="display" style="width:100%">
