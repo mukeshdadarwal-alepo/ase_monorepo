@@ -64,7 +64,7 @@
 	        },
 	        "dom": '<"alptop"lB>rtip<"clear">',
 	        "buttons": [
-	            'copy', 'excel', 'pdf'
+	            'copy', 'excel', 'pdf', 'colvis'
 	        ],
 	        "colReorder": true,
 	        "columnDefs": [
