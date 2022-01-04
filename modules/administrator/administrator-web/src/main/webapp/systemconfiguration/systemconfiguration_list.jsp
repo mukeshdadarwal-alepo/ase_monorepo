@@ -29,7 +29,22 @@
  %>
 <script type="text/javascript">
 	var aoData = {};
-	
+	function returnRenderURL(dataValue, displayValue)
+	{
+		var renderURL = '<%=editURL.toString()%>';
+		renderURL.replace("recId_value", dataValue);
+		var popup_url=renderURL.replace("recId_value", dataValue);
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\' )"';
+		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
+	}
+	function returnCloneURL(dataValue, displayValue)
+	{
+		var renderURL = '<%=cloneURL.toString()%>';
+		renderURL.replace("recId_value", dataValue);
+		var popup_url=renderURL.replace("recId_value", dataValue);
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\' )"';
+		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
+	}
 	$(document).ready(function() {
 	    oTableSystemConfiguration = $('#example').DataTable( {
 	    	"processing": true,
@@ -43,54 +58,73 @@
 					aoData["searchColumns"]  = searchColumns;
 					aoData["searchValues"]  =  searchValues;
 					aoData["searchConditions"]  =  searchConditions;
-					console.log('aoData',aoData);
+					//console.log('aoData',aoData);
 		 			return aoData;
-		         }},
-		         "dom": '<"alptop"lB>rtip<"clear">',
-		         buttons: [
-		             'copy', 'excel', 'pdf'
-		         ],
-		         "columnDefs": [
-		             { "targets": 1, "visible": false },
-		             { "targets": 4, "searchable": false,"orderable": false }
-		         ],
-		        "columns": [
-		        	{
-		                "className":      'dt-control',
-		                "orderable":      false,
-		                "data":           '',
-		                "defaultContent": ''
-		            },
-					{
-						"data" : "subSystemIndex",
-						"name" : "table.b.subSystemIndex",
-						"title" : "SubSystemIndex",
-						render: function(data, type) {
-							let link = "http://datatables.net";
-		                    return '<a href="' + link + '">' + data + '</a>';
-		                }
-					}, {
-						"data" : "configGroup",
-						"name" : "table.b.configGroup",
-						"title" : "ConfigGroup"
-					}, {
-						"data" : "configKey",
-						"name" : "table.b.configKey",
-						"title" : "ConfigKey"
-					}, {
-						"data" : "configValue",
-						"name" : "table.b.configValue",
-						"title" : "ConfigValue"
-					}
-				],
-				"order": [[ 1, "asc" ],[ 2, "asc" ]],
-				rowGroup: {
-					startRender: function ( rows, group ) {
-		                return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
-		            },
-		            dataSrc: "configGroup"
-		        }
-			});
+		    	}
+	        },
+	        "dom": '<"alptop"lB>rtip<"clear">',
+	        "buttons": [
+	            'copy', 'excel', 'pdf'
+	        ],
+	        "colReorder": true,
+	        "columnDefs": [
+	            { "targets": 2, "visible": false },
+	            { "targets": 5, "searchable": false,"orderable": false }
+	        ],
+	        "columns": [
+	        	{
+	                "className":      'dt-control',
+	                "orderable":      false,
+	                "data":           null,
+	                "defaultContent": ''
+	            },
+				{
+					"data" : "subSystemIndex",
+					"name" : "table.b.subSystemIndex",
+					"title" : "SubSystemIndex",
+					render: function(data, type, row) {
+						if(data==1){   
+							return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'admin');
+						}else if (data==2){
+							return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'wsrc');
+						}else if(data==3){
+							return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'dunning');
+						}else if(data==4){
+							return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'billing');
+						}
+						return data;
+	                }
+				}, {
+					"data" : "configGroup",
+					"name" : "table.b.configGroup",
+					"title" : "ConfigGroup"
+				}, {
+					"data" : "configKey",
+					"name" : "table.b.configKey",
+					"title" : "ConfigKey"
+				}, {
+					"data" : "configValue",
+					"name" : "table.b.configValue",
+					"title" : "ConfigValue"
+				}, {
+	                "orderable":      false,
+	                "data":           null,
+	                "defaultContent": '',
+					render: function(data, type, row) {
+						console.log('row:',row, ', data:',data, ", type:",type);
+						//console.log('Cloning ..... subSystemIndex:',row['subSystemIndex'] + ',configGroup:'+ row['configGroup'] + ', configKey: '+ row['configKey']);
+						return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
+	                }
+	            }
+			],
+			"order": [[ 1, "asc" ],[ 2, "asc" ]],
+			"rowGroup": {
+				startRender: function ( rows, group ) {
+	                return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
+	            },
+	            dataSrc: "configGroup"
+	        }
+		});
 	    
 	    
 		 // Add event listener for opening and closing details
@@ -116,7 +150,7 @@
 	}
 	
 	function format ( d ) {
-		console.log('child data',d)
+		//console.log('child data',d)
 	    // `d` is the original data object for the row
 	    return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'+
 	        '<tr>'+
@@ -145,9 +179,10 @@
             <tr>
             	<th></th>
                 <th>ID</th>
-                <th>ConfigGroup</th>
+                <th><liferay-ui:message key="CONGURATION_GROUP" /></th>
                 <th>ConfigKey</th>
                 <th>ConfigValue</th>
+                <th><liferay-ui:message key="CLONE" /></th>
             </tr>
         </thead>
     </table>
