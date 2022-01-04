@@ -1,4 +1,4 @@
-#Tue Jul 27 13:14:23 IST 2021
+#Wed Dec 29 16:46:23 IST 2021
 property_enableAffiliates=Yes
 property_enableSWxInterface=Yes
 property_enableEAP=Yes
@@ -13,7 +13,7 @@ property_enableAlepoDCCAInterface=Yes
 property_enableGxInterface=Yes
 startDate=2014-12-22
 property_Enable-PCRF=Yes
-expirationDate=2021-10-30
+expirationDate=2022-04-30
 property_enableWifiMonetaziation=Yes
 property_Enable-OCS=Yes
 property_MaxConcurrentSessions=0
@@ -24,14 +24,14 @@ property_enableMobileSelfCare=Yes
 property_DownwardCompatibilityMode=0
 property_enableIPAddressManagement=Yes
 property_maxActiveSubscribers=0
-signature=302d0215008f2a8d96af4219a502b9cf936be2a78f58d01e9f02147c0c3fad2188f1417ff1bd119bcf618fc0c0ca4a
+signature=302c02144b1493d2bd0a8a4aff5b7eab13d253159652ee1102147d76800f926f088834760f56bfeb6fe8de60913d
 property_ServerInstanceCount=50
 property_maxInventoryTypes=0
 property_enableVoiceRating=Yes
 property_enableAAA=Yes
 property_enableAPI=Yes
 property_enableadvancedReports=Yes
-creationDate=2021-07-27
+creationDate=2021-12-29
 property_enableSWmInterface=Yes
 licensedTo=Alepo Support
 property_enableSoapAdaptor=Yes
