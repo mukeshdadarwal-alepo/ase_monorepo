@@ -47,10 +47,16 @@
 		         }},
 		         "dom": 'lrtip',
 		         "columnDefs": [
-		             { "targets": 0, "visible": false },
-		             { "targets": 3, "searchable": false,"orderable": false }
+		             { "targets": 1, "visible": false },
+		             { "targets": 4, "searchable": false,"orderable": false }
 		         ],
 		        "columns": [
+		        	{
+		                "className":      'dt-control',
+		                "orderable":      false,
+		                "data":           '',
+		                "defaultContent": ''
+		            },
 					{
 						"data" : "subSystemIndex",
 						"name" : "table.b.subSystemIndex",
@@ -73,7 +79,7 @@
 						"title" : "ConfigValue"
 					}
 				],
-				"order": [[ 0, "asc" ],[ 1, "asc" ]],
+				"order": [[ 1, "asc" ],[ 2, "asc" ]],
 				rowGroup: {
 					startRender: function ( rows, group ) {
 		                return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
@@ -81,14 +87,53 @@
 		            dataSrc: "configGroup"
 		        }
 			});
+	    
+	    
+		 // Add event listener for opening and closing details
+		    $('#example tbody').on('click', 'td.dt-control', function () {
+		        var tr = $(this).closest('tr');
+		        var row = oTableSystemConfiguration.row( tr );
+		 
+		        if ( row.child.isShown() ) {
+		            // This row is already open - close it
+		            row.child.hide();
+		            tr.removeClass('shown');
+		        }
+		        else {
+		            // Open this row
+		            row.child( format(row.data()) ).show();
+		            tr.addClass('shown');
+		        }
+		    } );
 	});
+	
 	function updateGroup(group ){
 		console.log(" group :",group );
+	}
+	
+	function format ( d ) {
+		console.log('child data',d)
+	    // `d` is the original data object for the row
+	    return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'+
+	        '<tr>'+
+	            '<td>Full name:</td>'+
+	            '<td> </td>'+
+	        '</tr>'+
+	        '<tr>'+
+	            '<td>Extension number:</td>'+
+	            '<td> </td>'+
+	        '</tr>'+
+	        '<tr>'+
+	            '<td>Extra info:</td>'+
+	            '<td>And any further details here (images etc)...</td>'+
+	        '</tr>'+
+	    '</table>';
 	}
 </script>
 <table id="example" class="display" style="width:100%">
         <thead>
             <tr>
+            	<th></th>
                 <th>ID</th>
                 <th>ConfigGroup</th>
                 <th>ConfigKey</th>
