@@ -45,6 +45,7 @@
 					console.log('aoData',aoData);
 		 			return aoData;
 		         }},
+		         "dom": 'lrtip',
 		         "columnDefs": [
 		             { "targets": 0, "visible": false },
 		             { "targets": 3, "searchable": false,"orderable": false }
@@ -72,16 +73,18 @@
 						"title" : "ConfigValue"
 					}
 				],
-				"order": [[ 0, "desc" ],[ 1, "asc" ]],
+				"order": [[ 0, "asc" ],[ 1, "asc" ]],
 				rowGroup: {
 					startRender: function ( rows, group ) {
-						console.log('rows:',rows, ", group :",group );
-		                return group +' ('+rows.count()+')';
+		                return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
 		            },
 		            dataSrc: "configGroup"
 		        }
 			});
 	});
+	function updateGroup(group ){
+		console.log(" group :",group );
+	}
 </script>
 <table id="example" class="display" style="width:100%">
         <thead>
