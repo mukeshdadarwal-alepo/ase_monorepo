@@ -34,7 +34,8 @@
 	    oTableSystemConfiguration = $('#example').DataTable( {
 	    	"processing": true,
 	        "serverSide": true,
-	        "pageLength": 5,
+	        "pageLength": 10,
+	        "lengthMenu": [[10, 25, 50, 100, 1000, 5000], [10, 25, 50, 100, 1000, 5000]],
 	        "ajax": {
 	            "url": '<%=resourceURL%>',
 	            "data": function ( aoData ) {
@@ -45,7 +46,10 @@
 					console.log('aoData',aoData);
 		 			return aoData;
 		         }},
-		         "dom": 'lrtip',
+		         "dom": '<"alptop"lB>rtip<"clear">',
+		         buttons: [
+		             'copy', 'excel', 'pdf'
+		         ],
 		         "columnDefs": [
 		             { "targets": 1, "visible": false },
 		             { "targets": 4, "searchable": false,"orderable": false }
@@ -130,6 +134,12 @@
 	    '</table>';
 	}
 </script>
+<style>
+.alptop .btn-group, .btn-group-vertical {
+    float: right;
+    vertical-align: middle;
+}
+</style>
 <table id="example" class="display" style="width:100%">
         <thead>
             <tr>
@@ -141,3 +151,5 @@
             </tr>
         </thead>
     </table>
+    
+    
