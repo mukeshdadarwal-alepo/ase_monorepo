@@ -17,6 +17,7 @@ import com.alepo.se.notification.service.NotificationObjLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -73,12 +74,10 @@ public final class FailedEventProcessor extends Thread
     public static void startProcessing()
     {
         retryTimeOut = 60000L;
-        maxRetry = 4;
-        retrymin = 2;
-        retrymin = Integer.parseInt(PropertiesUtil.getInstance().getString("notification.event.failedretrytime.min"));
+        retrymin = GetterUtil.getInteger(PropertiesUtil.getInstance().getString("notification.event.failedretrytime.min"), 2);
         retryTimeOut = retrymin * 1000L * 60;
         _log.info("notification.event.failedretrytime.min == " + retrymin);
-        maxRetry = Integer.parseInt(PropertiesUtil.getInstance().getString("notification.event.maxretry"));
+        maxRetry = GetterUtil.getInteger(PropertiesUtil.getInstance().getString("notification.event.maxretry"), 4);
         _log.info("notification.event.maxretry == " + maxRetry);
         if (maxRetry > 1)
         {
