@@ -53,16 +53,26 @@
 	        "lengthMenu": [[10, 25, 50, 100, 1000, 5000], [10, 25, 50, 100, 1000, 5000]],
 	        "ajax": {
 	            "url": '<%=resourceURL%>',
-	            "data": function ( aoData ) {
+	            "data": function ( data, callback ) {
+	            	console.log( 'data, callback, settings:',data, callback);
 	            	var search = getSearchCriteria('searchSystemConfiguration');
-					aoData["searchColumns"]  = searchColumns;
-					aoData["searchValues"]  =  searchValues;
-					aoData["searchConditions"]  =  searchConditions;
-					//console.log('aoData',aoData);
-		 			return aoData;
+	            	data["searchColumns"]  = searchColumns;
+	            	data["searchValues"]  =  searchValues;
+	            	data["searchConditions"]  =  searchConditions;
+					console.log('sending data to server',data);
+		 			return data;
 		    	}
 	        },
-	        "dom": '<"alptop"lB>rtip<"clear">',
+	        "drawCallback": function( settings ) {
+	            var api = this.api();
+	            if(api.rows().data().length == 0){
+	            	showSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
+				}
+				else{
+					hideSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
+				}
+	        },
+	        "dom": '<"alptabletop"lB>rtip<"alptablebottom">',
 	        "buttons": [
 	            'copy', 'excel', 'pdf', 'colvis'
 	        ],
@@ -174,17 +184,28 @@
     vertical-align: middle;
 }
 </style>
-<table id="example" class="display" style="width:100%">
-        <thead>
-            <tr>
-            	<th></th>
-                <th>ID</th>
-                <th><liferay-ui:message key="CONGURATION_GROUP" /></th>
-                <th>ConfigKey</th>
-                <th>ConfigValue</th>
-                <th><liferay-ui:message key="CLONE" /></th>
-            </tr>
-        </thead>
-    </table>
-    
+<form id="alepo-systemconfiguration-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
+	<fieldset>
+		<legend>
+			<liferay-ui:message key="SYSTEM_CONFIGURATION" />
+		</legend>
+		<div class="actions">
+		<input id="add-button" TYPE="button" value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>" onClick="modalPopup('<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>','<%=addURL%>');"/>
+		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
+		</div>
+		<table id="example" class="display" style="width:100%">
+	        <thead>
+	            <tr>
+	            	<th></th>
+	                <th>ID</th>
+	                <th><liferay-ui:message key="CONGURATION_GROUP" /></th>
+	                <th>ConfigKey</th>
+	                <th>ConfigValue</th>
+	                <th><liferay-ui:message key="CLONE" /></th>
+	            </tr>
+	        </thead>
+	    </table>
+	</fieldset>
+</form>
+
     

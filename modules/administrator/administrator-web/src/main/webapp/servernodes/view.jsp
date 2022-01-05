@@ -28,6 +28,4 @@
 	hidddenColumnsIndex="0,7,8,9" 
 	addVisible="true" 
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
-
-	
-	</alepo-datatable:datatable>
+</alepo-datatable:datatable>

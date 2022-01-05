@@ -30,7 +30,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -111,7 +110,7 @@ public class DataTableAjaxProcessor
             logger.trace("sCoumns=" + sColumns);
             String newQuery = buildQuery(request, sColumns, query, dataTableRequest);
             List<Object> items = new ArrayList<Object>();
-            int startIndex = pagination.getPageNumber() + 1;
+            int startIndex = pagination.getPageNumber();
             int amount = pagination.getPageSize();
             Date date = new Date();
             SimpleDateFormat dateFormat = new SimpleDateFormat(AjaxHelper.getAlepoDateTimeFormat());
