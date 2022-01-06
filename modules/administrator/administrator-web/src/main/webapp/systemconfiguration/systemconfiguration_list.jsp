@@ -1,48 +1,34 @@
-<%@ include file="../init.jsp" %>
+<%@ include file="../init.jsp"%>
 <%
-	String strutsPath="/ase/systemconfiguration_action";
-	PortletURL addURL = renderResponse.createRenderURL(); 
-	addURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
-	addURL.setParameter("CMD", "form"); 
-	addURL.setWindowState(LiferayWindowState.POP_UP);
-	//
-    PortletURL editURL = renderResponse.createRenderURL();
-    editURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
-    editURL.setParameter("CMD", "edit");
-    editURL.setParameter("recId", "recId_value");
-    editURL.setWindowState(LiferayWindowState.POP_UP);
-    //
-    PortletURL cloneURL = renderResponse.createRenderURL();
-    cloneURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
-    cloneURL.setParameter("CMD", "clone");
-    cloneURL.setParameter("recId", "recId_value");
-    cloneURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	PortletURL groupURL = renderResponse.createRenderURL(); 
-	groupURL.setParameter("mvcPath", "/groupedconfiguration/groupedconfiguration_update.jsp");
-	groupURL.setParameter("CMD", "groupconfiguration");
-	groupURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
-	resourceURL.setParameter("BLOCK_MODE", "true");
-	resourceURL.setParameter("queryId", "systemConguration.list");
- %>
+    String strutsPath = "/ase/systemconfiguration_action";
+			PortletURL addURL = renderResponse.createRenderURL();
+			addURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+			addURL.setParameter("CMD", "form");
+			addURL.setWindowState(LiferayWindowState.POP_UP);
+			//
+			PortletURL editURL = renderResponse.createRenderURL();
+			editURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+			editURL.setParameter("CMD", "edit");
+			editURL.setParameter("recId", "recId_value");
+			editURL.setWindowState(LiferayWindowState.POP_UP);
+			//
+			PortletURL cloneURL = renderResponse.createRenderURL();
+			cloneURL.setParameter("mvcPath", "/systemconfiguration/systemconfiguration_form.jsp");
+			cloneURL.setParameter("CMD", "clone");
+			cloneURL.setParameter("recId", "recId_value");
+			cloneURL.setWindowState(LiferayWindowState.POP_UP);
+
+			PortletURL groupURL = renderResponse.createRenderURL();
+			groupURL.setParameter("mvcPath", "/groupedconfiguration/groupedconfiguration_update.jsp");
+			groupURL.setParameter("CMD", "groupconfiguration");
+			groupURL.setWindowState(LiferayWindowState.POP_UP);
+
+			ResourceURL resourceURL = renderResponse.createResourceURL();
+			resourceURL.setParameter("BLOCK_MODE", "true");
+			resourceURL.setParameter("queryId", "systemConguration.list");
+%>
 <script type="text/javascript">
-
-
-function fnFormatSystemConfigurationDetails(aData )
-{
-	var sOut = '';
-	sOut += '<table class="taglib-search-iterator" width="90%">';
-	sOut += '<tr>';
-	sOut += '<td width="5%"><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label></td><td >' + aData[3] + '</td>';
-	sOut += '</tr>';
-	sOut += '<tr>';
-	sOut += '<td width="5%"><label><liferay-ui:message key="CONGURATION_DESCRIPTION" /></label></td><td >' + aData[9] + '</td>';
-	sOut += '</tr>';				
-	sOut += '</table>';
-	return sOut;
-}
+	var aoData = {};
 	function returnRenderURL(dataValue, displayValue)
 	{
 		var renderURL = '<%=editURL.toString()%>';
@@ -55,188 +41,103 @@ function fnFormatSystemConfigurationDetails(aData )
 	{
 		var renderURL = '<%=cloneURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
-		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\' )"';
-		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
+		var popup_url = renderURL.replace("recId_value", dataValue);
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url
+				+ '\' )"';
+		return "<a href='javascript:;;' "+return_url +">" + displayValue
+				+ "</a>";
 	}
-var oTableSystemConfiguration;
+	$(document).ready(function() {
+		// Add event listener for opening and closing details
+		$('#oTableSystemConfiguration-table tbody').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = oTableSystemConfiguration.row(tr);
 
-function systemConfigurationDetails(id) 
-{
-var nTr = id.parentNode.parentNode;
-if ( id.src.match('minus') )
-{
-    /* This row is already open - close it */
-    id.src = "/o/wintersky-theme/images/ase/plus.png";
-    oTableSystemConfiguration.fnClose( nTr );
-}
-else
-{
-   /* Open this row */
-   id.src = "/o/wintersky-theme/images/ase/minus.png";
-   var aData = oTableSystemConfiguration.fnGetData( nTr );
-   oTableSystemConfiguration.fnOpen( nTr, fnFormatSystemConfigurationDetails(aData), 'details');
-}
-}
-
-
-
-
-
-
-	var searchColumns='';
-	var searchValues='';
-	var searchConditions='';
-	jQuery(document).ready(function() {
-		//TableToolsInit.sSwfPath = swfPath;
-		//TableToolsInit.oFeatures.bPrint = false;
-		//TableToolsInit.oFeatures.bCopy = false;
-		//TableToolsInit.oFeatures.bXls = false;
-		oTableSystemConfiguration = jQuery('#alepo-systemconfiguration-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": '<%=resourceURL%>',
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				$("#delete-button").css('display', 'none');
-				var search = getSearchCriteria('searchSystemConfiguration');
-				aoData.push( { "name": "searchColumns", "value": searchColumns},
-							 { "name": "searchValues", 	"value": searchValues},
-							 { "name": "searchConditions", "value": searchConditions}
-                             );
-				$.ajax( {
-					"dataType": 'json',
-					"type": "GET",
-					"url": sSource,
-					"data": aoData,
-					"success": function (json) {
-						if (json.iTotalDisplayRecords == 0){
-							showSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
-						}
-						else{
-							hideSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');
-						}
-						fnCallback(json);
-					}
-				});
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"iDisplayLength" : 100,
-			"bAutoWidth": false,
-			"aaSorting": [[ 4, "desc" ]],
-			"aoColumnDefs": [
-								{"sName" : "details",
-									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="systemConfigurationDetails(this)">';
-									}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
-								},
-								{"sName" : "table.b.subSystemIndex" , "bVisible": false , "bSortable": false , "aTargets":[1]},
-								
-								{"sName" : "edit" , "bVisible": true , "bSortable": false , "aTargets":[2],
-									"fnRender": function( oObj ) {
-										
-                                                                     if(oObj.aData[1]==1){   
-										return returnRenderURL(oObj.aData[1] + ','+ oObj.aData[3] + ','+ oObj.aData[4],'admin');
-  										}else if (oObj.aData[1]==2){
-										return returnRenderURL(oObj.aData[1] + ','+ oObj.aData[3] + ','+ oObj.aData[4],'wsrc');
-										}else if(oObj.aData[1]==3){
-										return returnRenderURL(oObj.aData[1] + ','+ oObj.aData[3] + ','+ oObj.aData[4],'dunning');
-										}else if(oObj.aData[1]==4){
-										return returnRenderURL(oObj.aData[1] + ','+ oObj.aData[3] + ','+ oObj.aData[4],'billing');
-										}
-
-									}
-
-                                                        },
-
-								{"sName" : "table.b.configGroup" , "bVisible": true , "bSortable": true , "aTargets": [3]},
-								{"sName" : "table.b.configKey" , "bVisible": true , "bSortable": true , "aTargets": [4]},	
-								{"sName" : "table.b.configValue" , "bVisible": true , "bSortable": false , "aTargets": [5],
-									"fnRender": function ( oObj ) {
-										return '<div style="max-width:300px; word-wrap: break-word;">' + oObj.aData[5] + '</div>';
-									}
-								},
-								{"sName" : "table.b.valueType" , "bVisible": false , "bSortable": false , "aTargets": [6]},
-								{"sName" : "table.b.listValue" , "bVisible": false , "bSortable": false , "aTargets": [7]},
-								{"sName" : "table.b.description" , "bVisible": false , "bSortable": false , "aTargets": [8]},
-								{"sName" : "table.b.disabled" , "bVisible": false , "bSortable": true , "aTargets": [9],
-									"fnRender": function ( oObj ) {
-										if(oObj.aData[9]=='1') return "True";
-										else return "False";
-									}
-								},
-								{"sName" : "clone" , "bVisible": true , "bSortable": false , "aTargets": [10],
-									"fnRender": function( oObj ) {
-										return returnCloneURL(oObj.aData[1] + ','+ oObj.aData[3] + ','+ oObj.aData[4],'Clone');
-									}
-								}
-				     		]
-		}).rowGrouping({
-			iGroupingColumnIndex: 3,
-			bExpandableGrouping:true,
-			sGroupLabelPrefix:'<a href="javascript:;;" style="float:right;" onclick="return updateGroup(this)"/><liferay-ui:message key="UPDATE" /></a>'
+			if (row.child.isShown()) {
+				// This row is already open - close it
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				// Open this row
+				row.child(format(row.data())).show();
+				tr.addClass('shown');
+			}
 		});
-
 	});
-function updateGroup(elem){
-	var configGroup = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" />',"");
-	modalPopup('Update','<%=groupURL%>&configGroup='+configGroup);
-	event.stopPropagation();
-	return false;
-}
+
+	function updateGroup(elem){
+		console.log('updateGroup',elem);
+		var configGroup = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" />',"");
+		modalPopup('Update','<%=groupURL%>&configGroup='+configGroup);
+		event.stopPropagation();
+		return false;
+	}
+
+	function format(d) {
+		//console.log('child data',d)
+		// `d` is the original data object for the row
+		return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
+				+ '<tr>'
+				+ '<td>Full name:</td>'
+				+ '<td> </td>'
+				+ '</tr>'
+				+ '<tr>'
+				+ '<td>Extension number:</td>'
+				+ '<td> </td>'
+				+ '</tr>'
+				+ '<tr>'
+				+ '<td>Extra info:</td>'
+				+ '<td>And any further details here (images etc)...</td>'
+				+ '</tr>' + '</table>';
+	}
 </script>
-<form id="alepo-systemconfiguration-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
-<fieldset>
-	<legend>
-			<liferay-ui:message key="SYSTEM_CONFIGURATION" />
-		</legend>
-	<div class="actions">
-		<input id="add-button" TYPE="button" value="<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>" onClick="modalPopup('<liferay-ui:message key="ADD_SYSTEM_CONFIGURATION"/>','<%=addURL%>');"/>
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchSystemConfiguration','#alepo-systemconfiguration-list');" />
-		</div>
-		<table id="alepo-systemconfiguration-table" class="display">
-			<thead>
-				<tr class="portlet-section-header results-header">
-					<th></th>
-					<th>
-						<liferay-ui:message key="CONFIGURATION_INDEX" />
-					</th>
-					<th>
-						<liferay-ui:message key="SUBSYSTEM_ID" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_GROUP" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_KEY" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_VALUE" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_VALUE_TYPE" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_LIST_VALUE" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_DESCRIPTION" />
-					</th>
-					<th>
-						<liferay-ui:message key="CONGURATION_DISABLED" />
-					</th>
-					<th>
-						<liferay-ui:message key="CLONE" />
-					</th>					
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td colspan="9" class="dataTables_empty">
-						Loading data from server
-					</td>
-				</tr>
-			</tbody>
-		</table>
-</fieldset>	
-</form>
+<alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
+	datatableColumns="
+		null,
+		table.b.subSystemIndex,
+		table.b.configGroup,
+		table.b.configKey,
+		table.b.configValue,
+		table.b.valueType,
+		table.b.listValue,
+		table.b.description,
+		table.b.disabled,
+		clone"
+	searchColumns="
+		table.b.subSystemIndex,
+		table.b.configGroup,
+		table.b.configKey,
+		table.b.configValue"
+	queryId="systemConguration.list" 	
+	languageKeyPrefix="SYSTEM_CONFIGURATION"
+	entityClass="<%=SystemConfigurations.class.getName()%>"
+	hidddenColumnsIndex="2,6,7,8"
+	sortedColumnIndex="1,2" 
+	addVisible="true" 
+	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
+	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
+	<searchColumnValues columnName="table.b.configGroup">
+          =All,1=Admin,2=WSRC,Dunning=3,Billing=4
+	 </searchColumnValues>
+	<fnrender columnIndex="1">
+		if(data==1){   
+			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'admin');
+		}else if (data==2){
+			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'wsrc');
+		}else if(data==3){
+			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'dunning');
+		}else if(data==4){
+			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'billing');
+		}
+		return data;
+	</fnrender>
+	<fnrender columnIndex="7">
+		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
+	</fnrender>
+	<fnrender columnIndex="9">
+		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
+	</fnrender>
+	<rowGroupingJS columnName="configGroup">
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
+	</rowGroupingJS>
+</alepo-datatable:datatable>	

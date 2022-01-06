@@ -1,4 +1,4 @@
-package com.alepo.se.administrator.config;
+package com.alepo.se.administrator.rba.config;
 /**
  * Copyright 2000-present Liferay, Inc.
  *
