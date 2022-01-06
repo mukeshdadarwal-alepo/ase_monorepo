@@ -3,7 +3,7 @@
 <%@page import="java.text.SimpleDateFormat" %>
 <script type="text/javascript">
 jQuery(document).ready(function() {
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
 
 </script>
