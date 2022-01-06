@@ -1,26 +1,35 @@
 console.log('Hello i common ajax js');
-var searchDateFormat;
-var serverDateTime;
-var displayDateFormat;
 var customFieldPid;
-console.log('calling Liferay.Service');
-Liferay.Service(
-  '/ase.businessdomain/get-config-by-group',
-  {
-    groupName: 'Misc'
-  },
-  function(miscConfig) {
-	  var dateFormat = miscConfig['admin.date.format']?miscConfig['admin.date.format']:"dd-MMM-yyyy";
-	  var timeFormat = miscConfig['admin.time.format']?miscConfig['admin.time.format']:"HH:mm:ss";
-	  console.log('dateFormat:',dateFormat,' timeFormat:',timeFormat);
-	  searchDateFormat = new SimpleDateFormat(dateFormat + ' ' + timeFormat);
-	  displayDateFormat = new SimpleDateFormat(dateFormat);
-	  customFieldPid = '';
-	  serverDateTime = miscConfig['serverDateTime ']?miscConfig['serverDateTime ']:new Date();
-	  console.log('searchDateFormat:',searchDateFormat,' displayDateFormat:',displayDateFormat, ' customFieldPid:',customFieldPid,' serverDateTime :',serverDateTime );
-  }
-);
-
+//
+var globalDateFormat = "dd-MMM-yyyy";
+var globalTimeFormat = "HH:mm:ss";
+var globalServerDateTime;
+var swfPath = "/o/wintersky-theme/src/main/webapp/js/ase/media/swf/ZeroClipboard.swf";
+function getSearchDateFormat(){
+	var searchDateFormat ;
+	try {
+		searchDateFormat = new SimpleDateFormat(globalDateFormat + ' ' + globalTimeFormat);
+		console.log('searchDateFormat :',searchDateFormat);
+	} catch (e) {
+		// TODO: handle exception
+		console.error(e);
+	}
+	return searchDateFormat; 
+}
+function getDisplayDateFormat(){
+	try {
+		displayDateFormat = new SimpleDateFormat(dateFormat);
+		console.log('displayDateFormat :',displayDateFormat );
+	} catch (e) {
+		// TODO: handle exception
+		console.error(e);
+	}
+	return displayDateFormat ;
+}
+function getServerDateTime(){
+	console.log('globalServerDateTime :',globalServerDateTime );
+	return globalServerDateTime ? globalServerDateTime : '' ;
+}
 var Request = {	
 	 	parameter: function(name) {
 	 		return this.parameters()[name];
@@ -94,7 +103,7 @@ function popupWithData(title, url,urlData){
 			$(document).ajaxStop(
 				function(){
 					setTimeout(function(){
-						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
 					},100);				
 					$(document).unbind('ajaxStop');
 				}
@@ -108,6 +117,7 @@ function validateAndPopup(formId,title, url){
 	}
 }
 function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
+	console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
@@ -249,7 +259,7 @@ function setDefaultSearchDate(searchFordId, fromField, toField,days){
 	toDate.setHours(23, 59, 59, 0);
 	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
 	if (toFiledDate.length < 1){
-		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(searchDateFormat.format(toDate));
+		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(getSearchDateFormat().format(toDate));
 	}
 	var fromDate = new Date();
 	console.log('fromDate :',fromDate , 'days:',days );
@@ -257,7 +267,7 @@ function setDefaultSearchDate(searchFordId, fromField, toField,days){
 	fromDate.setHours(0,0,0,0);
 	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 	if (toFiledDate.length < 1){
-		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(searchDateFormat.format(fromDate));
+		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(getSearchDateFormat().format(fromDate));
 	}
 }
 function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
@@ -303,7 +313,7 @@ function toOnlyDateFormat(date){
 			return "--";
 		}
 		var d1=new Date(date);
-		var dateConverted=displayDateFormat.format(d1);
+		var dateConverted=getDisplayDateFormat().format(d1);
 		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
 	}
 	catch(err){
@@ -320,7 +330,7 @@ function toDateTimeFormat(date){
 			return "--";
 		}
 		var d1=new Date(date);
-		var dateConverted=searchDateFormat.format(d1);
+		var dateConverted=getSearchDateFormat().format(d1);
 		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
 	}
 	catch(err){
