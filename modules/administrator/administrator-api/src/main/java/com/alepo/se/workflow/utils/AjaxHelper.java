@@ -581,7 +581,7 @@ public class AjaxHelper {
 	 * @return the alepo time format
 	 */
 	public static String getAlepoTimeFormat() {
-		return GetterUtil.getString(ConfUtil.get("admin.date.format")).trim();
+		return GetterUtil.getString(ConfUtil.get("admin.time.format")).trim();
 	}
 
 	public static long getDateDifferenceBetweenMonths(Date fromDate, Date toDate) {

@@ -98,7 +98,8 @@
 
 function reDrawTable(){
 	try{
-		oTableSystemConfiguration.fnDraw(true);
+		console.log('oTableSystemConfiguration:',oTableSystemConfiguration);
+		oTableSystemConfiguration.draw();
 	}catch(err){}
 	
 }

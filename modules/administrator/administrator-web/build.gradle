@@ -19,6 +19,7 @@ dependencies {
     compileOnly project(":modules:administrator:administrator-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly "org.reflections:reflections:0.9.11"
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
