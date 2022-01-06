@@ -4,11 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-/**
- * The Class SortBy.
- * 
- * @author pavan.solapure
- */
 public class FilterBy
 {
 

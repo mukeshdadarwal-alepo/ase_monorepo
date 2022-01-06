@@ -190,7 +190,7 @@ public class DataTableRequest
             this.setSearch(request.getParameter("search[value]"));
             this.setRegex(Boolean.valueOf(request.getParameter("search[regex]")));
             List<DataTableColumnSpecs> columns = new ArrayList<DataTableColumnSpecs>();
-            if (!AppUtil.isObjectEmpty(this.getSearch()))
+            if (!DatatableUtil.isObjectEmpty(this.getSearch()))
             {
                 this.setGlobalSearch(true);
             }
@@ -200,17 +200,17 @@ public class DataTableRequest
             {
                 if (null != request.getParameter("columns[" + i + "][data]")
                         && !"null".equalsIgnoreCase(request.getParameter("columns[" + i + "][data]"))
-                        && !AppUtil.isObjectEmpty(request.getParameter("columns[" + i + "][data]")))
+                        && !DatatableUtil.isObjectEmpty(request.getParameter("columns[" + i + "][data]")))
                 {
                     DataTableColumnSpecs colSpec = new DataTableColumnSpecs(request, mapOfSortOrder, i);
                     columns.add(colSpec);
-                    if (!AppUtil.isObjectEmpty(colSpec.getSearch()))
+                    if (!DatatableUtil.isObjectEmpty(colSpec.getSearch()))
                     {
                         this.setGlobalSearch(false);
                     }
                 }
             }
-            if (!AppUtil.isObjectEmpty(columns))
+            if (!DatatableUtil.isObjectEmpty(columns))
             {
                 this.setColumns(columns);
             }
@@ -243,7 +243,7 @@ public class DataTableRequest
         for (int i = 0; i < maxParamsToCheck; i++)
         {
             if (null != request.getParameter("order[" + i + "][column]") && !"null".equalsIgnoreCase(request.getParameter("order[" + i + "][column]"))
-                    && !AppUtil.isObjectEmpty(request.getParameter("order[" + i + "][column]")))
+                    && !DatatableUtil.isObjectEmpty(request.getParameter("order[" + i + "][column]")))
             {
                 Integer columnIndex = Integer.parseInt(request.getParameter("order[" + i + "][column]"));
                 String sortOrder = request.getParameter("order[" + i + "][dir]");
@@ -266,7 +266,7 @@ public class DataTableRequest
         pagination.setPageNumber(this.getStart());
         pagination.setPageSize(this.getLength());
         SortBy sortBy = null;
-        if (!AppUtil.isObjectEmpty(this.getOrder()))
+        if (!DatatableUtil.isObjectEmpty(this.getOrder()))
         {
             sortBy = new SortBy();
             sortBy.addSort(this.getOrder().getData(), SortOrder.fromValue(this.getOrder().getSortDir()));
@@ -277,7 +277,7 @@ public class DataTableRequest
         {
             if (colSpec.isSearchable())
             {
-                if (!AppUtil.isObjectEmpty(this.getSearch()) || !AppUtil.isObjectEmpty(colSpec.getSearch()))
+                if (!DatatableUtil.isObjectEmpty(this.getSearch()) || !DatatableUtil.isObjectEmpty(colSpec.getSearch()))
                 {
                     filterBy.addFilter(colSpec.getData(), (this.isGlobalSearch()) ? this.getSearch() : colSpec.getSearch());
                 }

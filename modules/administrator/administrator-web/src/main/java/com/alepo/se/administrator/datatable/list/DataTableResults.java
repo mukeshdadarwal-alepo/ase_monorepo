@@ -6,12 +6,6 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 
-/**
- * The Class DataTableResults.
- *
- * @author pavan.solapure
- * @param <T> the generic type
- */
 public class DataTableResults
 {
 
