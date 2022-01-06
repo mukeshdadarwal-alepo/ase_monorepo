@@ -26,6 +26,7 @@ background: url(/o/wintersky-theme/images/ase/dropdown_active.gif) right center 
   margin-top: -1px;
   border: solid 1px #B2B2B2;
   background-color: #FFFFFF;
+  left: none !important
 }
 .multiSelectOptions {
   overflow: auto;
