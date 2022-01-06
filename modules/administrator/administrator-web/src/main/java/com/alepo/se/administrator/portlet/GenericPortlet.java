@@ -2,7 +2,7 @@ package com.alepo.se.administrator.portlet;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
-import com.liferay.portal.kernel.servlet.SessionMessages;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ContentTypes;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -79,7 +78,7 @@ public class GenericPortlet extends MVCPortlet
             obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
             setJsonResponseEntity(actionResponseClass, obj);
             setJsonResponseAdditionalAttributes(actionResponseClass, obj);
-            SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
+            // SessionMessages.add(actionRequest, "ADDED_SUCCESSFULLY");
             // actionResponse.setRenderParameter("guestbookId", "0");
             // actionResponse.setRenderParameter("mvcPath",
             // actionRequest.getParameter("redirect"));
@@ -161,7 +160,7 @@ public class GenericPortlet extends MVCPortlet
 
 
     @Override
-    public void render(RenderRequest request, RenderResponse response) throws IOException, PortletException
+    public final void render(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
         ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
         themeDisplay.setIncludePortletCssJs(true);
@@ -185,6 +184,7 @@ public class GenericPortlet extends MVCPortlet
             _log.info("GenericPortlet render" + plid);
         }
         renderSpecific(request, response);
+        // super.render(request, response);
     }
 
 
@@ -307,17 +307,12 @@ public class GenericPortlet extends MVCPortlet
         try
         {
             OutputStream portletOutputStream = resourceResponse.getPortletOutputStream();
-            // PrintWriter out = resourceResponse.getWriter();
             HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
             resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
-            SQLTableAjaxProcessor processor = SQLTableAjaxProcessor.getInstance();
+            DataTableAjaxProcessor processor = DataTableAjaxProcessor.getInstance();
             org.json.JSONObject responseJSON = processor.processRequest(request, request.getParameter("queryId"));
-            // responseJSON.get
             portletOutputStream.write(responseJSON.toString().getBytes(Charset.defaultCharset()));
             portletOutputStream.close();
-            // out.write(processor.processRequest(request,
-            // request.getParameter("queryId")).toString());
-            // out.close();
         }
         catch (Exception e)
         {

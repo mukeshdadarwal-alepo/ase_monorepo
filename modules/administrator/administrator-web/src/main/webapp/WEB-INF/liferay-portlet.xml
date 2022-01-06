@@ -2,10 +2,37 @@
 
 <liferay-portlet-app>
 	<portlet>
-		<portlet-name>systemconfiguration</portlet-name>
+		<portlet-name>accounthistory</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>accounthistory aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>customfields</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>customfields aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>failureaccounthistory</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>failureaccounthistory aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>systemconfiguration</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>systemconfiguration aleposewrapper</css-class-wrapper>
@@ -14,7 +41,7 @@
 		<portlet-name>groupedconfiguration</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
-		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>groupedconfiguration aleposewrapper</css-class-wrapper>
@@ -30,24 +57,31 @@
 		<portlet-name>servernodes</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
-		<configuration-action-class>com.alepo.se.administrator.config.RBAConfigurationAction
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>servernodes</css-class-wrapper>
+		<css-class-wrapper>servernodes aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>versioninfo</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>versioninfo</css-class-wrapper>
+		<css-class-wrapper>versioninfo aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>licenseinformation</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>licenseinformation</css-class-wrapper>
+		<css-class-wrapper>licenseinformation aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>audittrail</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>audittrail aleposewrapper</css-class-wrapper>
 	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>

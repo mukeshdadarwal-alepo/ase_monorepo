@@ -1,7 +1,6 @@
 package com.alepo.se.administrator.portlet;
 
 import com.alepo.se.administrator.portlet.util.AdministratorUtilPortlet;
-import com.alepo.se.administrator.util.DelegateProcessotClassFinder;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
