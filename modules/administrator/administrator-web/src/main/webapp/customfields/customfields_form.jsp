@@ -1,3 +1,4 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@ page isELIgnored ="false" %>
 <%@ include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK"%>

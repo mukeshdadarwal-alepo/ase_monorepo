@@ -57,13 +57,13 @@
 		return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="operationHistoryActiveDetails(this)">';
 	</fnrender>
 	<fnrender columnIndex="4">
-		return '<div style="max-width:100px; word-wrap: break-word;">' + oObj.aData[4].replace(".0","") + '</div>';
+		return '<div style="max-width:100px; word-wrap: break-word;">' + row['displayeventname'].replace(".0","") + '</div>';
 	</fnrender>
 	<fnrender columnIndex="5">
-		return oObj.aData[5]+' ['+oObj.aData[6]+']';
+		return row['commandname']+' ['+row['SOURCE']+']';
 	</fnrender>
 	<fnrender columnIndex="9">
-		return '<div style="max-width:100px; word-wrap: break-word;">' + oObj.aData[9].replace(".0","") + '</div>';
+		return '<div style="max-width:100px; word-wrap: break-word;">' + row['EVENTLOGINDEX'].replace(".0","") + '</div>';
 	</fnrender>
 	<searchColumnValues columnName="table.operationserrorhistory.operationsEventIndex">
         <%= SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true) %>
@@ -77,16 +77,16 @@
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + $(aData[4]).html(); + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + $(aData['displayeventname']).html(); + '</td>';
 		sOut += '</tr>';
 		sOut += '<tr>';
-		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData[5] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['commandname'] + '</td>';
 		sOut += '</tr>';	
 		sOut += '<tr>';
-		sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData[6] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['SOURCE'] + '</td>';
 		sOut += '</tr>';		
 		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + $(aData[9]).html(); + '</td>';
+		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + $(aData['EVENTLOGINDEX']).html(); + '</td>';
 		sOut += '</tr>';				
 		sOut += '</table>';
 		return sOut;
@@ -109,4 +109,22 @@
 		   oTablehistoryLog.fnOpen(nTr, fnFormatOperationHistoryActiveDetails(aData), 'details');
 		}
 	}
+	
+	$(document).ready(function() {
+		// Add event listener for opening and closing details
+		$('#oTableSystemConfiguration-table tbody').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = oTablehistoryLog.row(tr);
+
+			if (row.child.isShown()) {
+				// This row is already open - close it
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				// Open this row
+				row.child(fnFormatOperationHistoryActiveDetails(row.data())).show();
+				tr.addClass('shown');
+			}
+		});
+	});
 </script>

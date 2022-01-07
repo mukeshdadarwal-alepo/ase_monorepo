@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 
 <p class="caption">
-	<liferay-ui:message key="Server Nodes" />
+	<liferay-ui:message key="Server Nodes...." />
 </p>
 
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
@@ -26,8 +26,10 @@
 	languageKeyPrefix="BANKTYPES"
 	entityClass=""
 	hidddenColumnsIndex="0,7,8,9" 
-	addVisible="true" 
-	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
+	addVisible="true"
+	deleteCMD="deletePlan"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	
 	<searchColumnCriterias columnName="table.BANKTYPES.isActive">           
 	</searchColumnCriterias>
@@ -66,11 +68,6 @@
 		 }
 		</fnrender>
 		
-		<fnrender columnIndex="10"> 
-		   var checkBox = '<input type="checkbox" name="deleteItem" value="'+ data['bankTypeIndex'] + '-' + data['isActive'] + '" 
-						onClick="checksAllRev();" />';
-		return checkBox;
-		</fnrender>
      <actionHTML>
       <alepo-core:button id="activate-button" class="update-button" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
 	  <alepo-core:button id="deactivate-button"   class="update-button" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
