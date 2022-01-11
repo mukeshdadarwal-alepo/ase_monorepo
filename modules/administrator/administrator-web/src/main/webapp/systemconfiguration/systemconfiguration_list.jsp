@@ -100,6 +100,10 @@
 				+ '<td> '+d['description']+'</td>'
 				+ '</tr>' + '</table>';
 	}
+	function onSuccessExecute(data){	
+		console.log('onSuccessExecute list:',onSuccessExecute);
+		oTableSystemConfiguration.draw(false);
+	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
 	datatableColumns="
@@ -112,7 +116,8 @@
 		table.b.listValue,
 		table.b.description,
 		table.b.disabled,
-		clone"
+		clone,
+		checkbox"
 	searchColumns="
 		table.b.subSystemIndex,
 		table.b.configGroup,
@@ -124,9 +129,11 @@
 	entityClass="<%=SystemConfigurations.class.getName()%>"
 	hidddenColumnsIndex="2,6,7,8"
 	sortedColumnIndex="1,2" 
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
+	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
-	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
+	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           =All,1=Admin,2=WSRC,3=Dunning,4=Billing
 	 </searchColumnValues>
@@ -148,6 +155,13 @@
 	</fnrender>
 	<fnrender columnIndex="7">
 		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
+	</fnrender>
+	<fnrender columnIndex="8">
+		if(data == '1'){
+			return 'Yes';
+		}else{
+			return 'No';
+		}
 	</fnrender>
 	<fnrender columnIndex="9">
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');

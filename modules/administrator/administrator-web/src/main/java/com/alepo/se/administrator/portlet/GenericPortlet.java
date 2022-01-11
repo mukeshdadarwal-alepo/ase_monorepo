@@ -143,7 +143,7 @@ public class GenericPortlet extends MVCPortlet
     private ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
-        pKeys = UIHelper.getStringValues(actionRequest, multipleParamName);
+        pKeys = UIHelper.getStringValues(actionRequest, multipleParamName + "[]");
         ActionResponseClass actionResponseClass;
         int bulkOperationThreshold = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreshold", ""), 50);
         if (pKeys.length < bulkOperationThreshold)
@@ -159,7 +159,7 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
-    //TODO: ConcurrentProcessorUtil from inport-export needs to be resolved
+    // TODO: ConcurrentProcessorUtil from import-export needs to be resolved
     private ActionResponseClass processParallelly(ActionRequest actionRequest, Class<?> entity)
     {
         ActionResponseClass actionResponseClass = null;

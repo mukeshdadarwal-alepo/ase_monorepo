@@ -28,6 +28,7 @@
 <fieldset><legend><liferay-ui:message key="CUSTOMFIELDS_LIST" /></legend>
 <script type="text/javascript">
 	function onSuccessExecute(data){
+		console.log('onSuccessExecute in list',data);
 		oTableCustomFields.draw(true);
 	}
 	function addKey(popwin_name, editURL){ 
@@ -40,10 +41,7 @@
 		url = url.replace("recIdValue", recordId);
 		modalPopup('Update Custom Field',url);
 	}
-	var oTableCustomFields;
-	jQuery(document).ready(function() {
-		
-	});
+
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCustomFields"	
 	datatableColumns="

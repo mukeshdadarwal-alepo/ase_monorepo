@@ -60,8 +60,8 @@
 		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
 		
 	});
-	function onSuccessExecute(data){		
-		oTableSystemConfiguration.fnDraw(false);
+	function onSuccessExecute(data){
+		console.log('onSuccessExecute form:',onSuccessExecute);
 		<% if(mode.equals("edit")){%>
 		window.location='<%=renderEdit%>';
 		<%}%>

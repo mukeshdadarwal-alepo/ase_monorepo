@@ -32,16 +32,11 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
-		//TODO : TableToolsInit
-		//TableToolsInit.sSwfPath = swfPath;
-		//TableToolsInit.oFeatures.bCopy = false;
-		//TableToolsInit.oFeatures.bXls =  false;
-		//TableToolsInit.oFeatures.bPrint = false;
-		oTableAuditTrail = jQuery('#alepo-audittrail-table').dataTable({
+		oTableAuditTrail = jQuery('#alepo-audittrail-table').DataTable({
 			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 1, "asc" ]]
+			"sDom": '<"alptabletop"lB>rtip<"alptablebottom">',
+			"autoWidth": false,
+			"order": [[ 1, "asc" ]]
 		});
 	});
 	function checkCheckbox()

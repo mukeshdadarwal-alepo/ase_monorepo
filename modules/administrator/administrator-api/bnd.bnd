@@ -21,6 +21,7 @@ Export-Package: \
 	com.alepo.se.administrator.portlet.util,\
 	net.padlocksoftware.padlock.license,\
 	com.alepo.se.administrator.conf.*,\
+	com.alepo.se.administrator.util.*,\
 	com.alepo.se.workflow.*
 Import-Package: \
 	!com.thoughtworks.xstream.*,\
