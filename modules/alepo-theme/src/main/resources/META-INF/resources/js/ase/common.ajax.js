@@ -103,7 +103,7 @@ function popupWithData(title, url,urlData){
 			$(document).ajaxStop(
 				function(){
 					setTimeout(function(){
-						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
 					},100);				
 					$(document).unbind('ajaxStop');
 				}
@@ -121,6 +121,7 @@ function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
+	console.log('DialogId :',dialogId);
 	Liferay.Util.openWindow({
 		cssClass : 'alp-modal-sm-vertical',
 		align : Liferay.Util.Window.ALIGN_CENTER,
@@ -157,9 +158,10 @@ function closePopup(dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
+	console.log('DialogId :',dialogId);
 	Liferay.Util.getWindow(dialogId).destroy();
 }
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -182,11 +184,71 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 				showErrorAlert(formId, data.statusText);
 			}
 			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try{
+    			var onsuccess = $('#' + formId).attr("onsuccess");
+    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+    				parent[onsuccess](data);
+    			}
+    			
+    		}catch(err){
+    			
+    			// do nothing
+    		}
+    		if (doFormReset){
+    			resetForm(formId);
+    		}
+    		
+    		try
+    		{
+    			try{
+    				if(data.entity != null){
+    					data.entity = $.parseJSON(data.entity);
+    				}
+				}
+				catch(err){	    	    			
+	    		}
+    			
+				if(extendSuccessAction){
+					try{
+						if(onSuccessExecute){
+							onSuccessExecute(data);
+						}
+					}catch(e){
+						
+					}
+					try{
+						if(parent.onSuccessExecute){
+							parent.onSuccessExecute(data);	
+						}
+					}catch(e){
+						
+					}
+    			}
+    			if(onSuccessCallBack){
+    				onSuccessCallBack(data);
+    			}
+    			
+    		}
+    		catch(err){
+    			
+    		}
+    		
 		},
 		error : function(error) {
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try
+    		{
+    			if(onErrorCallBack){
+    				onErrorCallBack(error);
+    			}
+    		}
+    		catch(err){
+    			
+    		}
 		}
 	});
 	$('#' + formId).validate();
@@ -950,7 +1012,7 @@ function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
 			$(document).ajaxStop(
 					function(){
 						setTimeout(function(){
-							$(divToReplace).append('<script type="text/javascript" 	src="/o/alepo-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+							$(divToReplace).append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
 						},100);				
 						$(document).unbind('ajaxStop');
 					}
