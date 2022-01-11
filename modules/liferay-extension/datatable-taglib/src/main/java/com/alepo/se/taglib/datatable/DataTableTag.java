@@ -794,6 +794,8 @@ public class DataTableTag extends DataTableTagAttributes
             }
         }
         out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
+        //
+        //
         out.append(String.format(" data['queryId']  = '%s'; ", queryId));
         out.append(" data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
         out.append(" return data; } },");
@@ -822,11 +824,11 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("}); ");
         out.append("}); ");
         PortletURL createFormURL = renderResponse.createRenderURL();
-        //createFormURL.setParameter("struts_action", strutsPath);
+        // createFormURL.setParameter("struts_action", strutsPath);
         createFormURL.setParameter("mvcPath", addCMD);
         createFormURL.setParameter("ENTITY", entityClass);
         PortletURL updateFormURL = renderResponse.createRenderURL();
-        //updateFormURL.setParameter("struts_action", strutsPath);
+        // updateFormURL.setParameter("struts_action", strutsPath);
         updateFormURL.setParameter("mvcPath", updateCMD);
         updateFormURL.setParameter("ENTITY", entityClass);
         try
