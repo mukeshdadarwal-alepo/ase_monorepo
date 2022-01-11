@@ -11,6 +11,7 @@
 	var oTableLoginTrackers;
 	function getLoginEvent(event)
 	{
+		
 		<% for (String c : LoginEventMap.keySet()){%>
 			if(event=='<%=c%>')
 			{
@@ -23,41 +24,40 @@
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><label><liferay-ui:message key="FIRST_NAME" /></label></td><td >' + aData[7] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="FIRST_NAME" /></label></td><td >' + aData['FIRSTNAME'] + '</td>';
 		sOut += '</tr>';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><label><liferay-ui:message key="LAST_NAME" /></label></td><td >' + aData[8] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="LAST_NAME" /></label></td><td >' + aData['LASTNAME'] + '</td>';
 		sOut += '</tr>';
 		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="CUSTOMER_DETAILS_COMMENTS" /></label></td><td >' + aData[6] + '</td>';
+		sOut += '<td width="5%"><label><liferay-ui:message key="CUSTOMER_DETAILS_COMMENTS" /></label></td><td >' + aData['COMMENTS'] + '</td>';
 		sOut += '</tr>';				
 		sOut += '</table>';
 		return sOut;
 	}
 	
 
-	function loginTrackerDetails(id) 
-	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/o/wintersky-theme/images/ase/plus.png";
-		    oTableLoginTrackers.fnClose( nTr );
-		}
-		else
-		{
-		   /* Open this row */
-		   id.src = "/o/wintersky-theme/images/ase/minus.png";
-		   var aData = oTableLoginTrackers.fnGetData( nTr );
-		   oTableLoginTrackers.fnOpen( nTr, fnFormatLoginTrackersDetails(aData), 'details');
-		}
-	}
+	$(document).ready(function() {
+		// Add event listener for opening and closing details
+		$('#oTableLoginTrackers-table tbody').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = oTableLoginTrackers.row(tr);
+			if (row.child.isShown()) {
+				// This row is already open - close it
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				// Open this row
+				row.child(fnFormatLoginTrackersDetails(row.data())).show();
+				tr.addClass('shown');
+			}
+		});
+	});
 </script>
 <div class="container-fluid container-fluid-max-xl">
 <alepo-datatable:datatable tableIdentifier="oTableLoginTrackers"
 	datatableColumns="
-		Details,
+		null,
 		table.LOGINTRACKER.LOGINTRACKERINDEX,
 		table.LOGINTRACKER.USERID,
 		table.LOGINTRACKER.HOST,
@@ -67,6 +67,7 @@
 		table.B.FIRSTNAME,
 		table.B.LASTNAME"
 	queryId="LOGINTRACKER.LIST"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix="LOGINTRACKER"
 	addVisible="false"
 	entityClass="<%= LoginTracker.class.getName() %>"
@@ -83,11 +84,9 @@
 	<searchColumnValues columnName="table.LOGINTRACKER.STATUS">
             =All,1=Login,2=Logout,4=FailedLogin[Password Incorrect],5=FailedLogin[Max Concurrent User Sesscion Exceeded]
 	</searchColumnValues>
-	<fnrender columnIndex="0">
-		return '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="loginTrackerDetails(this)">';
-	</fnrender>
+
 	<fnrender columnIndex="4">
-		return getLoginEvent(oObj.aData[4]) ;
+		return getLoginEvent(row['STATUS']) ;
 	</fnrender>
 	
 </alepo-datatable:datatable>
