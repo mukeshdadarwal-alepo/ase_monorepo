@@ -45,7 +45,15 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper input[type="button"]').addClass('btn').addClass('btn-secondary');
 	jQuery('.aleposewrapper input[type="submit"]').addClass('btn').addClass('btn-secondary');
 	jQuery('.aleposewrapper input[type="reset"]').addClass('btn').addClass('btn-secondary');
-	
+	//
+	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
+	jQuery('.aleposewrapper .crudform input[type="text"]').css("width", "200px");
+	jQuery('.aleposewrapper .crudform select').css("width", "200px");
+	//
+	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
+	jQuery('.aleposewrapper .searchForm input[type="text"]').css("width", "200px");
+	jQuery('.aleposewrapper .searchForm select').css("width", "200px");
+	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
 	jQuery('.Date').removeClass('Date').addClass('dateTime');
