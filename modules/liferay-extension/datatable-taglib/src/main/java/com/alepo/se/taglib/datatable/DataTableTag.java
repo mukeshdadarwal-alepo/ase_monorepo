@@ -13,6 +13,8 @@ import com.alepo.se.taglib.util.PortletMapClass;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageBuilderUtil;
+import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Portlet;
@@ -224,29 +226,7 @@ public class DataTableTag extends DataTableTagAttributes
      */
     private String getLanguageValue(String key)
     {
-        /*
-         * if (key.contains("@")) { String key_withAtTheRate =
-         * key.substring(key.lastIndexOf("@") + 1); if
-         * (StringUtils.isNotBlank(key_withAtTheRate)) { key = key_withAtTheRate; } } key
-         * = key.replaceAll("@.*$", ""); key = key.replaceAll("\\)", ""); String value =
-         * LanguageUtil.get(pageContext, key); if (value != null && value.equals(key)) {
-         * if (value.indexOf("_") > -1) { value = value.substring(value.lastIndexOf("_") +
-         * 1); } value = StringUtils.capitalize(value.toLowerCase()); value =
-         * value.replaceAll(String.format("%s|%s|%s", "(?<=[A-Z])(?=[A-Z][a-z])",
-         * "(?<=[^A-Z])(?=[A-Z])", "(?<=[A-Za-z])(?=[^A-Za-z])"), " "); try { String
-         * localizedString = value; if (!StringUtils.isEmpty(localizedString)) {
-         * LanguageResources r = new LanguageResourcesImpl(); r.setLanguageKey(key);
-         * r.setLocale(LocaleUtil.toLanguageId(LocaleUtil.getDefault()));
-         * r.setContent(localizedString);
-         * LanguageResourcesLocalServiceUtil.addLanguageResources(r); } Company c =
-         * PortalUtil.getCompany(renderRequest);
-         * com.liferay.portal.language.LanguageResources messageResources =
-         * (com.liferay.portal.language.LanguageResources) WebAppPool
-         * .get(String.valueOf(c.getCompanyId()), WebKeys.LANGUAGE_RESOURCES);
-         * messageResources.reload(); } catch (Exception e) {
-         * logger.trace(e.getMessage()); } } return LanguageUtil.get(pageContext, key);
-         */
-        return key;
+        return LanguageUtil.get(renderRequest.getLocale(), key);
     }
 
 
@@ -802,7 +782,6 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("'drawCallback': function( settings ) { var api = this.api();");
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         {
-            out.append("console.log( 'row length' , api.rows().data().length);");
             out.append(String.format(" if(api.rows().data().length == 0){  showSearch('#%s','#%s'); } ", searchFormId, listFormId));
             out.append(String.format(" else { hideSearch('#%s','#%s'); } ", searchFormId, listFormId));
         }
@@ -824,17 +803,17 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("}); ");
         out.append("}); ");
         PortletURL createFormURL = renderResponse.createRenderURL();
-        // createFormURL.setParameter("struts_action", strutsPath);
-        createFormURL.setParameter("mvcPath", addCMD);
+        createFormURL.setParameter("mvcPath", addMvcPath);
+        createFormURL.setParameter("CMD", addCMD);
         createFormURL.setParameter("ENTITY", entityClass);
         PortletURL updateFormURL = renderResponse.createRenderURL();
-        // updateFormURL.setParameter("struts_action", strutsPath);
-        updateFormURL.setParameter("mvcPath", updateCMD);
+        updateFormURL.setParameter("mvcPath", updateMvcPath);
+        updateFormURL.setParameter("CMD", updateCMD);
         updateFormURL.setParameter("ENTITY", entityClass);
         try
         {
-            createFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-            updateFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+            createFormURL.setWindowState(LiferayWindowState.POP_UP);
+            updateFormURL.setWindowState(LiferayWindowState.POP_UP);
         }
         catch (Exception e)
         {
@@ -880,6 +859,7 @@ public class DataTableTag extends DataTableTagAttributes
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
             String columnNameKey = entry.getKey();
+            String columnLangKey = getColumnLangKey(columnNameKey);
             // Derived columns
             String zerothColumnName = getColumnNameByIndex(0);
             //
@@ -923,7 +903,7 @@ public class DataTableTag extends DataTableTagAttributes
                     columnNameKey = columnNameKey.replace("[cf]", "");
                 }
                 outText.append(String.format("{'data' : '%s'  , 'name': '%s', 'title': '%s'  %s} ", currentColumnName, columnNameKey,
-                        currentColumnName, fnRenderString));
+                        getLanguageValue(columnLangKey), fnRenderString));
             }
             if (totalColumns != i)
             {
@@ -932,6 +912,19 @@ public class DataTableTag extends DataTableTagAttributes
             i++;
         }
         return outText.toString();
+    }
+
+
+    private String getColumnLangKey(String columnNameKey)
+    {
+        try
+        {
+            return columnNameKey.replace("table.", "").replace(".", "_");
+        }
+        catch (RuntimeException e)
+        {
+            return columnNameKey;
+        }
     }
 
 
