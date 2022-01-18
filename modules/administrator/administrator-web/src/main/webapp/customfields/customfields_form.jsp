@@ -1,3 +1,4 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@ page isELIgnored ="false" %>
 <%@ include file="../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK"%>
@@ -14,8 +15,9 @@
 	request.setAttribute("record",record);
 %>
 <script>
-jQuery(document).ready(function() {	
-	makeAjaxSubmit('customfields-form',false,true);
+
+jQuery(document).ready(function() {
+	makeAjaxSubmit('customfields-form', false, true);
 	showHideValidations('${record.fieldtype}');
 	showHideExpression('${record.validation}');
 	$("[name=<portlet:namespace/>validation]").change(function(){
@@ -24,8 +26,8 @@ jQuery(document).ready(function() {
 	$("[name=<portlet:namespace/>fieldtype]").change(function(){
 		showHideValidations($(this).val());		
 	});
-	
-});	
+});
+
 function populateCheckboxs(){
 	$("[type=checkbox]",$("#customfields-form")).each(function(){		
 		if($(this).is(":checked")){
@@ -60,7 +62,6 @@ function showHideValidations(val){
 		$("[name=<portlet:namespace/>fieldvalues]").removeClass("required");
 	}
 }
-
 </script>
 
 <fieldset>

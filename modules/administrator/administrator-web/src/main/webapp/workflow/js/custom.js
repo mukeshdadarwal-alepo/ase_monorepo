@@ -897,6 +897,7 @@ function cancelCurrentOperation(){
 	if($(".second").is(":visible")){
 		$(".second").click();
 		$(".second").hide();
+		
 	}
 	$(".operationProcessorClass").each(function(){
 		$("option[disabled=disabled]",$(this)).removeAttr("disabled");

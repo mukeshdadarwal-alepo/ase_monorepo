@@ -26,6 +26,16 @@
 			ResourceURL resourceURL = renderResponse.createResourceURL();
 			resourceURL.setParameter("BLOCK_MODE", "true");
 			resourceURL.setParameter("queryId", "systemConguration.list");
+			
+			StringBuilder mapStringBuilder = new StringBuilder();
+			List<Object> configGroupList = CustomQueryLocalServiceUtil.queryResultSet("Select distinct(configGroup), 1 from systemconfigurations order by configGroup asc", 1000); 
+			for(Object obj:configGroupList)
+			{
+				mapStringBuilder.append(",");
+				mapStringBuilder.append(((Object[])obj)[0]);
+				mapStringBuilder.append("=");
+				mapStringBuilder.append(((Object[])obj)[0]);
+			}
 %>
 <script type="text/javascript">
 	var aoData = {};
@@ -59,7 +69,7 @@
 				tr.removeClass('shown');
 			} else {
 				// Open this row
-				row.child(format(row.data())).show();
+				row.child(fnFormatSystemConfigurationDetails(row.data())).show();
 				tr.addClass('shown');
 			}
 		});
@@ -73,22 +83,26 @@
 		return false;
 	}
 
-	function format(d) {
-		//console.log('child data',d)
+	function fnFormatSystemConfigurationDetails(d) {
+		console.log('child data',d)
 		// `d` is the original data object for the row
 		return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
 				+ '<tr>'
-				+ '<td>Full name:</td>'
-				+ '<td> </td>'
+				+ '<td><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label></td>'
+				+ '<td> '+ d['configGroup']+' </td>'
 				+ '</tr>'
 				+ '<tr>'
-				+ '<td>Extension number:</td>'
-				+ '<td> </td>'
+				+ '<td>List Value:</td>'
+				+ '<td> '+ d['listValue']+' </td>'
 				+ '</tr>'
 				+ '<tr>'
-				+ '<td>Extra info:</td>'
-				+ '<td>And any further details here (images etc)...</td>'
+				+ '<td>Descripiton:</td>'
+				+ '<td> '+d['description']+'</td>'
 				+ '</tr>' + '</table>';
+	}
+	function onSuccessExecute(data){	
+		console.log('onSuccessExecute list:',onSuccessExecute);
+		oTableSystemConfiguration.draw(false);
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
@@ -102,7 +116,8 @@
 		table.b.listValue,
 		table.b.description,
 		table.b.disabled,
-		clone"
+		clone,
+		checkbox"
 	searchColumns="
 		table.b.subSystemIndex,
 		table.b.configGroup,
@@ -110,16 +125,23 @@
 		table.b.configValue"
 	queryId="systemConguration.list" 	
 	languageKeyPrefix="SYSTEM_CONFIGURATION"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
 	hidddenColumnsIndex="2,6,7,8"
 	sortedColumnIndex="1,2" 
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
+	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
-	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
-	<searchColumnValues columnName="table.b.configGroup">
-          =All,1=Admin,2=WSRC,Dunning=3,Billing=4
+	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true">
+	<searchColumnValues columnName="table.b.subSystemIndex">
+          =All,1=Admin,2=WSRC,3=Dunning,4=Billing
+	 </searchColumnValues>
+	 <searchColumnValues columnName="table.b.configGroup">
+          =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
 	<fnrender columnIndex="1">
+		console.log('data:',data," configGroup:",row['configGroup']);
 		if(data==1){   
 			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'admin');
 		}else if (data==2){
@@ -133,6 +155,13 @@
 	</fnrender>
 	<fnrender columnIndex="7">
 		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
+	</fnrender>
+	<fnrender columnIndex="8">
+		if(data == '1'){
+			return 'Yes';
+		}else{
+			return 'No';
+		}
 	</fnrender>
 	<fnrender columnIndex="9">
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');

@@ -23,6 +23,7 @@ configurations {
 dependencies {
 	compile project(":modules:utils")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'commons-codec:commons-codec:1.13'
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
