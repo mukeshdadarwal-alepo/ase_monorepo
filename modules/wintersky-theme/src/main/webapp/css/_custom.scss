@@ -11,16 +11,14 @@
 
 @import 'custom_properties';
 
-@import "datatable/datatable.css";
-@import "datatable/datatable_jui.css";
-@import "datatable/ColVis.css";
-@import "datatable/TableTools.css";
-@import "datatable/ColReorder.css";
 
 @import "ase/crudform";
 @import "ase/alp-custom";
 @import "ase/form-validation";
 @import "ase/jquery.multiselect.css";
+
+@import "color_schemes/dark";
+@import "color_schemes/light";
 
 body {
 	header {
