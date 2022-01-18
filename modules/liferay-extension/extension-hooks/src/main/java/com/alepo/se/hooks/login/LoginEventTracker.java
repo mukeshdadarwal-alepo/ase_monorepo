@@ -8,25 +8,26 @@ import com.alepo.se.extension.model.LoginTracker;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.LoginTrackerLocalServiceUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
-import com.alepo.se.hooks.custom.TabLeauAuthentication;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.struts.LastPath;
 import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Set;
 import java.util.Map.Entry;
+import java.util.Set;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -35,97 +36,124 @@ import javax.servlet.http.HttpSession;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
+
 // TODO: Auto-generated Javadoc
 /**
- * The class LoginEventTracker is used to track the login events of system
- * users.
+ * The class LoginEventTracker is used to track the login events of system users.
  */
-@Component(immediate = true, property = { "key=login.events.post",
-		"service.ranking:Integer=1000" }, service = LifecycleAction.class)
-public class LoginEventTracker implements LifecycleAction {
+@Component(immediate = true, property = {"key=login.events.post", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
+public class LoginEventTracker implements LifecycleAction
+{
 
-	@Activate
-	public void activate() {
+    @Activate
+    public void activate()
+    {
+        if (_log.isInfoEnabled())
+        {
+            _log.info("activate");
+        }
+    }
 
-		if (_log.isInfoEnabled()) {
-			_log.info("activate");
-		}
-	}
 
-	@Override
-	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+    @Override
+    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
+    {
+        if (_log.isInfoEnabled())
+        {
+            _log.info("Login Post Action");
+        }
+        run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+    }
 
-		if (_log.isInfoEnabled()) {
-			_log.info("Login Post Action");
-		}
 
-		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+    public void run(HttpServletRequest request, HttpServletResponse response)
+    {
+        try
+        {
+            _log.info("In LoginEventTracker");
+            User user = PortalUtil.getUser(request);
+            SystemUserExtended sysUserExtended = null;
+            HttpSession session = request.getSession();
+            _log.trace("Key: " + request.getSession().getAttribute("redirect_uri"));
+            Set<Entry<String, String[]>> entrySet = request.getParameterMap().entrySet();
+            for (Entry<String, String[]> entry : entrySet)
+                _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
+            if (user != null)
+            {
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
+                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                loginTracker.setHost(request.getRemoteAddr());
+                loginTracker.setUserId(user.getScreenName());
+                loginTracker.setEventDate(new Date());
+                loginTracker.setStatus(1);
+                final Enumeration headerNames = request.getHeaderNames();
+                Map<String, String> headerMap = new LinkedHashMap<String, String>();
+                while (headerNames.hasMoreElements())
+                {
+                    String headerName = (String) headerNames.nextElement();
+                    if (!headerName.equalsIgnoreCase("PASSWORD"))
+                    {
+                        headerMap.put(headerName, request.getHeader(headerName));
+                    }
+                }
+                loginTracker.setComments(headerMap.toString());
+                _log.trace("User Info to log in LoginEventTracker:" + loginTracker);
+                LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
+            }
+            else
+            {
+                _log.warn("User retrieved is null");
+            }
+            if (user != null)
+            {
+                session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
+                if (RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId()))
+                {
+                    session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, "admin");
+                    session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, 0);
+                }
+                else
+                {
+                    try
+                    {
+                        sysUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+                    }
+                    catch (Exception e)
+                    {
+                        _log.warn("System Extended User retrieved is null");
+                    }
+                    if (sysUserExtended != null)
+                    {
+                        if (sysUserExtended.getAffiliateIndex() != 0L)
+                        {
+                            session.setAttribute(RoleBasedAccessConstants.AFFILIATEUSERID, sysUserExtended.getUserId());
+                            session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, sysUserExtended.getAffiliateIndex());
+                        }
+                        session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, user.getScreenName());
+                        session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, user.getUserId());
+                    }
+                }
+            }
+            if (request.getSession().getAttribute("LAST_PATH") != null)
+            {
+                LastPath lastPathObj = (LastPath) request.getSession().getAttribute("LAST_PATH");
+                response.sendRedirect(lastPathObj.getPath());
+            }
+        }
+        catch (RuntimeException ex)
+        {
+            _log.error("Failed to capture login event " + ex.getMessage());
+        }
+        catch (IOException ex)
+        {
+            _log.error("Failed to redirect after login event " + ex.getMessage());
+        }
+        catch (PortalException ex)
+        {
+            _log.error("Failed to get user on login event " + ex.getMessage());
+        }
+    }
 
-	}
-
-	public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException {
-		try {
-			_log.info("In LoginEventTracker");
-			User user = PortalUtil.getUser(request);
-			SystemUserExtended sysUserExtended = null;
-			HttpSession session = request.getSession();
-			_log.trace("Key: " + request.getSession().getAttribute("redirect_uri"));
-			Set<Entry<String, String[]>> entrySet = request.getParameterMap().entrySet();
-			for (Entry<String, String[]> entry : entrySet)
-				_log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
-			if (user != null) {
-				LoginTracker loginTracker = LoginTrackerLocalServiceUtil
-						.createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
-				loginTracker.setHost(request.getRemoteAddr());
-				loginTracker.setUserId(user.getScreenName());
-				loginTracker.setEventDate(new Date());
-				loginTracker.setStatus(1);
-				final Enumeration headerNames = request.getHeaderNames();
-				Map<String, String> headerMap = new LinkedHashMap<String, String>();
-				while (headerNames.hasMoreElements()) {
-					String headerName = (String) headerNames.nextElement();
-					if (!headerName.equalsIgnoreCase("PASSWORD")) {
-						headerMap.put(headerName, request.getHeader(headerName));
-					}
-				}
-				loginTracker.setComments(headerMap.toString());
-				_log.trace("User Info to log in LoginEventTracker:" + loginTracker);
-				LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
-			} else {
-				_log.warn("User retrieved is null");
-			}
-			if (user != null) {
-				session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
-				if (RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId())) {
-					session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, "admin");
-					session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, 0);
-				} else {
-					try {
-						sysUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
-					} catch (Exception e) {
-						_log.warn("System Extended User retrieved is null");
-					}
-					if (sysUserExtended != null) {
-						if (sysUserExtended.getAffiliateIndex() != 0L) {
-							session.setAttribute(RoleBasedAccessConstants.AFFILIATEUSERID, sysUserExtended.getUserId());
-							session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX,
-									sysUserExtended.getAffiliateIndex());
-						}
-						session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, user.getScreenName());
-						session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, user.getUserId());
-					}
-				}
-			}
-			if (request.getSession().getAttribute("LAST_PATH") != null) {
-				LastPath lastPathObj = (LastPath) request.getSession().getAttribute("LAST_PATH");
-				response.sendRedirect(lastPathObj.getPath());
-			}
-			// response.sendRedirect(location);
-		} catch (Exception ex) {
-			_log.fatal(ex);
-		}
-	}
-
-	/** */
-	private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);
+    /** */
+    private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);
 }
