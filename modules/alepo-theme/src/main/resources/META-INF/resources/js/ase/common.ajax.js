@@ -103,7 +103,7 @@ function popupWithData(title, url,urlData){
 			$(document).ajaxStop(
 				function(){
 					setTimeout(function(){
-						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
 					},100);				
 					$(document).unbind('ajaxStop');
 				}
@@ -121,6 +121,7 @@ function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
+	console.log('DialogId :',dialogId);
 	Liferay.Util.openWindow({
 		cssClass : 'alp-modal-sm-vertical',
 		align : Liferay.Util.Window.ALIGN_CENTER,
@@ -157,9 +158,10 @@ function closePopup(dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
+	console.log('DialogId :',dialogId);
 	Liferay.Util.getWindow(dialogId).destroy();
 }
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -182,11 +184,71 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 				showErrorAlert(formId, data.statusText);
 			}
 			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try{
+    			var onsuccess = $('#' + formId).attr("onsuccess");
+    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+    				parent[onsuccess](data);
+    			}
+    			
+    		}catch(err){
+    			
+    			// do nothing
+    		}
+    		if (doFormReset){
+    			resetForm(formId);
+    		}
+    		
+    		try
+    		{
+    			try{
+    				if(data.entity != null){
+    					data.entity = $.parseJSON(data.entity);
+    				}
+				}
+				catch(err){	    	    			
+	    		}
+    			
+				if(extendSuccessAction){
+					try{
+						if(onSuccessExecute){
+							onSuccessExecute(data);
+						}
+					}catch(e){
+						
+					}
+					try{
+						if(parent.onSuccessExecute){
+							parent.onSuccessExecute(data);	
+						}
+					}catch(e){
+						
+					}
+    			}
+    			if(onSuccessCallBack){
+    				onSuccessCallBack(data);
+    			}
+    			
+    		}
+    		catch(err){
+    			
+    		}
+    		
 		},
 		error : function(error) {
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try
+    		{
+    			if(onErrorCallBack){
+    				onErrorCallBack(error);
+    			}
+    		}
+    		catch(err){
+    			
+    		}
 		}
 	});
 	$('#' + formId).validate();
@@ -338,39 +400,42 @@ function toDateTimeFormat(date){
 	}
 }
 function call_ajax_search(oTableLocal){
-	var oSettings = oTableLocal.fnSettings();
-	for ( iColumn = 0; iColumn < oTableLocal.fnSettings().aoColumns.length; iColumn ++){
-		var search = jQuery("#"+oTableLocal.fnSettings().aoColumns[iColumn].sName).val();
-		var reverse = jQuery("#"+oTableLocal.fnSettings().aoColumns[iColumn].sName+"Check").val();
-		if (typeof search == 'undefined'){
-			search = "";
+	var oSettings = oTableLocal.settings().init();
+	for ( iColumn = 0; iColumn < oSettings.aoColumns.length; iColumn ++){
+		{
+			var ooColumn = oSettings.aoColumns[iColumn];
+			var search = jQuery("#"+ooColumn.sName).val();
+			var reverse = jQuery("#"+ooColumn.sName+"Check").val();
+			if (typeof search == 'undefined'){
+				search = "";
+			}
+			if (reverse == "like"){
+				search = "~=" + search;
+			} else if(reverse == "equals"){
+				search = "==" + search;
+			} else if(reverse == "notequals"){
+				search = "!=" + search;
+			} else if(reverse == "lessthan"){
+				search = "<<" + search;
+			} else if(reverse == "lessthanequal"){
+				search = "<=" + search;
+			} else if(reverse == "greaterthan"){
+				search = ">>" + search;
+			} else if(reverse == "greaterthanequal"){
+				search = ">=" + search;
+			} else if(reverse == "isnull"){
+				search = "<>" + search;
+			} else if(reverse == "isnotnull"){
+				search = "><" + search;
+			} else {
+				search = "";
+			}
+			oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
+			oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
+			oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
 		}
-		if (reverse == "like"){
-			search = "~=" + search;
-		} else if(reverse == "equals"){
-			search = "==" + search;
-		} else if(reverse == "notequals"){
-			search = "!=" + search;
-		} else if(reverse == "lessthan"){
-			search = "<<" + search;
-		} else if(reverse == "lessthanequal"){
-			search = "<=" + search;
-		} else if(reverse == "greaterthan"){
-			search = ">>" + search;
-		} else if(reverse == "greaterthanequal"){
-			search = ">=" + search;
-		} else if(reverse == "isnull"){
-			search = "<>" + search;
-		} else if(reverse == "isnotnull"){
-			search = "><" + search;
-		} else {
-			search = "";
-		}
-		oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
-		oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
-		oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
 	}
-	oTableLocal.fnDraw(true);
+	oTableLocal.draw(true);
 }
 
 /* Get the rows which are currently selected */
@@ -947,7 +1012,7 @@ function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
 			$(document).ajaxStop(
 					function(){
 						setTimeout(function(){
-							$(divToReplace).append('<script type="text/javascript" 	src="/o/wintersky-theme/javascript/ase/onload.js?t=' + currentTime1 + '"></script>');
+							$(divToReplace).append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
 						},100);				
 						$(document).unbind('ajaxStop');
 					}

@@ -390,7 +390,7 @@ if(jQuery) (function($){
     	  }
       });
       var selectName = $(this).prev('INPUT.multiSelect').attr("id").replace("_display","");
-      $('input[type=hidden][name="+selectName+"]').val(allSelectVal);
+      $("input[type=hidden][name="+selectName+"]").val(allSelectVal);
       $("#"+selectName).val(allSelectVal);
     },
 

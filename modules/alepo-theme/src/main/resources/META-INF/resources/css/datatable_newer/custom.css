@@ -1,4 +1,13 @@
-.alptabletop .btn-group, .btn-group-vertical {
-	float: right;
-	vertical-align: middle;
+.alptabletop .dt-buttons {
+    float: right;
+}
+.dataTables_length label {
+	display: flex;
+}
+
+.dataTables_length select {
+	padding-right: 5px;
+    margin-right: 5px;
+    margin-left: 5px;
+    height: 35px;
 }
