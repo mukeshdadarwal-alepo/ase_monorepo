@@ -129,6 +129,8 @@ public class DataTableTagAttributes extends BodyTagSupport
      * Enable export import and takes the tpl file name to import
      */
     protected String enableImportExport = null;
+    protected String addMvcPath = null;
+    protected String updateMvcPath = null;
 
 
     /**
@@ -915,6 +917,30 @@ public class DataTableTagAttributes extends BodyTagSupport
     public boolean isAutoAlignDates()
     {
         return autoAlignDates;
+    }
+
+
+    public String getAddMvcPath()
+    {
+        return addMvcPath;
+    }
+
+
+    public void setAddMvcPath(String addMvcPath)
+    {
+        this.addMvcPath = addMvcPath;
+    }
+
+
+    public String getUpdateMvcPath()
+    {
+        return updateMvcPath;
+    }
+
+
+    public void setUpdateMvcPath(String updateMvcPath)
+    {
+        this.updateMvcPath = updateMvcPath;
     }
 
 
