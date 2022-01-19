@@ -24,4 +24,4 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPasswordParams|SEND_SUBSCRIBER_OTP_SMS|false|false
 
 [deletePipelineOperation][This operation is used to update the SMPP configurations]
-JavaProcessor@|@com.alepo.delegate.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.product.ase.model.PipelineOperations","command":"delete"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.PipelineOperations","command":"delete"}
