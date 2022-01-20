@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="Notifications">
+		<portlet id="events"></portlet>
+	</category>
+</display>
