@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+
+<web-app version="3.0" xmlns="http://java.sun.com/xml/ns/javaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd">
+	<jsp-config>
+		<taglib>
+			<taglib-uri>http://www.alepo.com/core</taglib-uri>
+			<taglib-location>/WEB-INF/tld/alepo-core.tld</taglib-location>
+		</taglib>
+		<taglib>
+			<taglib-uri>http://www.alepo.com/alepodatatable</taglib-uri>
+			<taglib-location>/WEB-INF/tld/alepodatatable.tld</taglib-location>
+		</taglib>
+	</jsp-config>
+</web-app>
