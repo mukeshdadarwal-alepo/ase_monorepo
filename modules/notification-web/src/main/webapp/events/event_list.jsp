@@ -1,12 +1,19 @@
 <%@include file="../init.jsp"%>
 
-
 <%
+
+List<EventType> eventType = EventTypeLocalServiceUtil.getEventTypes(0,EventTypeLocalServiceUtil.getEventTypesCount());
+Map<String, String> eventTypeMap = new HashMap<String, String>();
+for(EventType et: eventType) {
+	String key = String.valueOf(et.getEventtypeid());
+	String value = et.getTypename();
+	eventTypeMap.put(key,value);
+}
+
 	String strutsPath = "/notify/event_action";
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	actionURL.setParameter("CMD", "deleteNotificationEvent");
 	actionURL.setParameter("ENTITY", Event.class.getName());
-	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 
 	
 	
@@ -15,7 +22,8 @@
   templatePath.append("iDisplayLength=1&");
   templatePath.append("modelClass="+Event.class.getName()+"&");    
   templatePath.append("sColumns=EVENTNAME%2CEVENTTYPE%2CSENTFROM%2CSUBJECT%2CAFTERSC%2CBEFORESC%2CCONTENTS%2Ccustom1%2Ccustom2%2Ccustom3%2Ccustom4%2CISUPDATABLEBYCUSTOMER%2CDISPLAYNAME%2CEVENTCATEGORY&");    
-  templatePath.append("appFilter=eventname:");    	   
+  templatePath.append("appFilter=eventname:");
+  
   
   
   StringBuilder templatePath1 = new StringBuilder(); 
@@ -27,13 +35,11 @@
   
 %>
 
-
 <script type="text/javascript">
 
-var scheduledEvents =new Array();
 <%
 List<SchedulerRequestNotification> scheduledEvents = NotificationSchedulerFactory.getInstance().getScheduledEvents();
-	for (SchedulerRequest sReq : scheduledEvents)
+	for (SchedulerRequestNotification sReq : scheduledEvents)
                 {
 			org.json.JSONObject json = new org.json.JSONObject(sReq.getMessageBody());
                     String eventId= (String)json.get("EventId");
@@ -49,7 +55,7 @@ var titleLength = '';
 		inAppNotificationTitleLength = "1000";
 	}
 %>
-	titleLength = <%=inAppNotificationTitleLength%>
+	titleLength = <%=inAppNotificationTitleLength%>;
 
 	jQuery(document).ready(function() {	
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });		
@@ -59,7 +65,8 @@ var titleLength = '';
 		});
 	});
 	var tinymceid = 'contents';
-	function editEvent(id){		
+	function editEvent(id){
+		console.log('editEvent');
 		var path = '<%=templatePath%>'+id;
 		jQuery.getJSON( path, null, function (json) { 	
 			
@@ -113,8 +120,7 @@ var titleLength = '';
 		
 	}
 	
-	function validateNitificationPreferences(json)
-	{			
+	function validateNitificationPreferences(json){
 		if(eventTypesSupported.get($("#eventtype option:selected").text()))
 		{			
 			setDisplayForNotPreferences("");
@@ -222,38 +228,40 @@ var titleLength = '';
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableevent"	
-	datatableColumns="
-		table.event.eventname,
-		table.eventtype.typeName,
-		table.event.sentfrom,
-		checkbox"
+
+
+<alepo-datatable:datatable tableIdentifier="oTableEvent"	
+	datatableColumns="table.event.eventname,
+	table.event.sentfrom,
+	table.eventtype.typeName,
+	checkbox"
 	searchColumns="
 		table.event.eventname,
-		table.eventtype.typeName"
-	queryId="notification.event_list"
-	languageKeyPrefix="EVENTNAME"
+		table.eventtype.EVENTTYPEID"
+	queryId="notification.event_list" 	
+	languageKeyPrefix="EVENT"
+	sortedColumnIndex="0,1"
+	aaSorting="[[ 0, 'asc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	entityClass="<%=SystemConfigurations.class.getName()%>"
-	sortedColumnIndex="1,2" 
-	addMvcPath="/events/event_view.jsp"
-	updateMvcPath="/events/event_view.jsp"
-	aaSorting="[[ 1, 'asc' ]"
-	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true">
+	deleteVisible="false"
+	addVisible="false"
+	entityClass="<%=Event.class.getName()%>">
+
+	<searchColumnCriterias columnName="table.eventtype.EVENTTYPEID">
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.eventtype.EVENTTYPEID">
+			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
+	</searchColumnValues>
 	
-	 <searchColumnValues columnName="table.eventtype.typeName">
-          =All<%=mapStringBuilder.toString()%>
-	 </searchColumnValues>
-	<fnrender columnIndex="0">
-		var link ='<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
-		return link;
-	</fnrender>
-	<fnrender columnIndex="3">
-		var checkboxHtml ='-';
-		if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
-		
-		 checkboxHtml ='<input type="checkbox" name="deleteItem"' +  ' value="'+ row['eventname'] + '"' + ' onClick="checkAllRev();" />';
-	    }
-		return checkboxHtml;
-	</fnrender>
+	<fnrender columnIndex="0"> 
+			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
+ 	</fnrender>
+
+	<actionHTML>
+		<input id="deleteButton" type="Button" class="delete-button"
+			value="<liferay-ui:message key="EVENT_DELETE"/>"
+			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableEvent,'oTableEvent-list','','json');"  style="display: none;"/>
+	</actionHTML> 
+	
 </alepo-datatable:datatable>	
+

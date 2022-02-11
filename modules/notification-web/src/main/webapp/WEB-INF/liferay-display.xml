@@ -3,5 +3,6 @@
 <display>
 	<category name="Notifications">
 		<portlet id="events"></portlet>
+		<portlet id="eventType"></portlet>
 	</category>
 </display>

@@ -2,14 +2,15 @@
 <%	
 	//added ajax specific code
 	String strutsActionPath = "/notify/event_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", Event.class.getName());
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	//actionURL.setParameter("CMD", "process");	
 	
 	 String[] eventTypesSupported = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported").split(",");
 %>
+
 <script type="text/javascript">
 	// Ajax function for duplicacy check
 	var eventTypesSupported  = new Map();
