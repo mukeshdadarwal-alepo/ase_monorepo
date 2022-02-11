@@ -34,7 +34,7 @@ public final class StatusCodeUtil {
 	 * Instantiates a new status code util.
 	 */
 	private StatusCodeUtil() {
-		setResourceBundle(ResourceBundle.getBundle("content.Error_Messages", UTF8Control.INSTANCE));
+        setResourceBundle(ResourceBundle.getBundle("content.Error_Messages", UTF8Control.INSTANCE));
 	}
 
 	/**

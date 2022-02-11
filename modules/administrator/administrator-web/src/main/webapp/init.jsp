@@ -27,7 +27,7 @@
 <%@page import="java.text.DateFormat"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
-<!-- Applicatin Dependancies -->
+<!-- Application Dependancies -->
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.administrator.service.persistence.*"%>
 <%@page import="com.alepo.se.administrator.service.*"%>

@@ -39,7 +39,8 @@ import javax.portlet.PortletURL;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class GenericCRUDAction executes the generic action class to process the action request and get the desired result.
+ * The class GenericCRUDAction executes the generic action class to process the action
+ * request and get the desired result.
  */
 public class GenericCRUDPortlet extends GenericPortlet
 {
@@ -51,7 +52,8 @@ public class GenericCRUDPortlet extends GenericPortlet
     /*
      * Processes the specific action request.
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest, javax.portlet.PortletURL, java.lang.Class)
+     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
+     * javax.portlet.PortletURL, java.lang.Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entityClass) throws Exception
@@ -127,7 +129,7 @@ public class GenericCRUDPortlet extends GenericPortlet
                             Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
                             Class<?> entityClass = Class.forName(entityName);
                             Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
-                            DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass)
+                            DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, this.getClass().getClassLoader())
                                     .add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
                             Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
                             Object list = queryMethod.invoke(null, query);
@@ -190,8 +192,8 @@ public class GenericCRUDPortlet extends GenericPortlet
                 Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
                 Class<?> entityClass = Class.forName(entityName);
                 Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass).add(PropertyFactoryUtil.forName(columnName).eq(columnValue))
-                        .setProjection(ProjectionFactoryUtil.max(columnName));
+                DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, this.getClass().getClassLoader())
+                        .add(PropertyFactoryUtil.forName(columnName).eq(columnValue)).setProjection(ProjectionFactoryUtil.max(columnName));
                 Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
                 Object list = queryMethod.invoke(null, query);
                 List listObj = (List) list;
@@ -279,13 +281,11 @@ public class GenericCRUDPortlet extends GenericPortlet
         catch (IOException e)
         {
             logger.error(e);
-            
             return new ActionResponseClass(9999, "File upload failed");
         }
         catch (Exception e)
         {
             logger.error(e);
-           
             return new ActionResponseClass(9999, "File upload failed");
         }
         return new ActionResponseClass(0, "File uploaded successfully");
