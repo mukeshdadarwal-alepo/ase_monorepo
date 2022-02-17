@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+
+<display>
+	<category name="CENTRAL CONFIGURATION">	
+		<portlet id="nodetypes" />
+	</category>
+</display>

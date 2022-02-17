@@ -1,0 +1,25 @@
+buildscript {
+	dependencies {
+		classpath group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+		classpath group: "com.liferay", name: "com.liferay.gradle.plugins.css.builder", version: "5.0.1"
+	}
+
+	repositories {
+		maven {
+			url "https://repository-cdn.liferay.com/nexus/content/groups/public"
+		}
+	}
+}
+
+apply plugin: "com.liferay.css.builder"
+
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+
+	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
+	compile project(":modules:config-management:config-management-api")
+	compile project(":modules:administrator:administrator-api")
+	compile project(":modules:administrator-web")
+	compileOnly group: 'org.json', name: 'json', version: '20210307'
+}
