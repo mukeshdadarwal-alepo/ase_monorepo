@@ -1,0 +1,73 @@
+#!/bin/bash
+
+############################################################################
+# Alepo  : Liferay Application Watchdog Script
+# Version: 1.0
+# Watchdog script to monitor the Application running on Liferay
+# If service is down it will try to start service, if failure to start
+# then it will broadcast message to logged in system users.
+#
+#
+# ###### Add watchdog for service monitoring to cron jobs
+# echo "10 * * * * sh <PATH OF WATCH DOG SCRIPT>/watchdog.sh" >> /var/spool/cron/crontabs/root
+#
+#
+############################################################################
+
+# Application Name for Logging Information
+APPNAME="JMX Agent"
+
+
+# Log file for watchdog script
+LOG="$JMX_HOME/Watchdog.log"
+
+
+ADMIN_CHK ()
+{
+        echo "`date` Checking $APPNAME......" >> $LOG
+        echo "-----------------------------------------------------------------" >> $LOG
+        RESULT=`ps auxwwww|grep ListenerServer |grep -v grep|wc -l`        
+        echo "-----------------------------------------------------------------" >> $LOG
+		if [ "$RESULT" = 0 ] 
+		then
+             echo "`date` $APPNAME not responding need to restart" >> $LOG
+             echo "`date` Trying to stop $APPNAME..." >> $LOG
+             sh $JMX_HOME/stop.sh >> $LOG
+             sleep 5
+             echo "`date` Starting Apache Tomcat...." >> $LOG
+             sh $JMX_HOME/start.sh >> $LOG
+             echo "sending mail" >> $LOG
+		 				 $JMX_HOME/EmailAlert.pl
+        else
+             echo "`date` Self check is done $APPNAME is working." >> $LOG
+        fi
+}
+ADMIN_CHK
+echo >> $LOG
+echo >> $LOG
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

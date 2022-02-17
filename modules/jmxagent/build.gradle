@@ -1,0 +1,6 @@
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	// https://mvnrepository.com/artifact/org.beanshell/bsh
+	compileInclude group: 'org.beanshell', name: 'bsh', version: '2.0b5'
+	compileOnly group: "commons-configuration", name: "commons-configuration", version: "1.10"
+}
