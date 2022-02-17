@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.config.management.model.ConfFilePath">
+		<field name="recId" type="long" />
+		<field name="nodeType" type="long" />
+		<field name="pathName" type="String" />
+		<field name="path" type="String" />
+		<field name="isGlobal" type="int" />
+		<field name="operationIds" type="String" />
+		<field name="isHidden" type="int" />
+		<field name="isSpecial" type="int" />
+	</model>
+	<model name="com.alepo.se.config.management.model.ConfigurationNodes">
+		<field name="recId" type="long" />
+		<field name="nodeId" type="long" />
+		<field name="svnVersion" type="long" />
+		<field name="configId" type="long" />
+		<field name="isProcessed" type="int" />
+		<field name="updatedDate" type="Date" />
+	</model>
+	<model name="com.alepo.se.config.management.model.Configurations">
+		<field name="configId" type="long" />
+		<field name="updatingHost" type="String" />
+		<field name="operationIds" type="String" />
+		<field name="confPathId" type="long" />
+		<field name="configurationFile" type="String" />
+		<field name="dateAdded" type="Date" />
+		<field name="configType" type="String" />
+		<field name="clusterOperation" type="int" />
+		<field name="nodeTypeId" type="long" />
+		<field name="updatingUser" type="String" />
+	</model>
+	<model name="com.alepo.se.config.management.model.ConfNode">
+		<field name="recId" type="long" />
+		<field name="nodeType" type="long" />
+		<field name="host" type="String" />
+		<field name="hostAddress" type="String" />
+		<field name="jmxUri" type="String" />
+		<field name="jmxUser" type="String" />
+		<field name="jmxPassword" type="String" />
+		<field name="isMaster" type="int" />
+		<field name="port" type="int" />
+	</model>
+	<model name="com.alepo.se.config.management.model.ConfNodeType">
+		<field name="recId" type="long" />
+		<field name="typeName" type="String" />
+		<field name="description" type="String" />
+		<field name="params" type="String" />
+		<field name="installationPath" type="String" />
+	</model>
+	<model name="com.alepo.se.config.management.model.ConfOperations">
+		<field name="recId" type="long" />
+		<field name="operationName" type="String" />
+		<field name="operationType" type="String" />
+		<field name="operationDescription" type="String" />
+		<field name="filePath" type="String" />
+		<field name="nodeType" type="long" />
+		<field name="isGlobal" type="int" />
+		<field name="isAsync" type="int" />
+	</model>
+	<model name="com.alepo.se.config.management.model.DSCNotification">
+		<field name="recId" type="long" />
+		<field name="configurationId" type="long" />
+		<field name="nodeId" type="long" />
+		<field name="notifyPort" type="String" />
+		<field name="modifiedData" type="String" />
+	</model>
+	<model name="com.alepo.se.config.management.model.LogPath">
+		<field name="recId" type="long" />
+		<field name="nodeType" type="long" />
+		<field name="pathName" type="String" />
+		<field name="path" type="String" />
+	</model>
+	<model name="com.alepo.se.config.management.model.TraceConfigurations">
+		<field name="recId" type="long" />
+		<field name="attributeName" type="String" />
+		<field name="attributeValue" type="String" />
+		<field name="fileName" type="String" />
+		<field name="isGlobal" type="int" />
+		<field name="nodeType" type="long" />
+		<field name="hostAddress" type="String" />
+		<field name="TraceFlag" type="boolean" />
+	</model>
+</model-hints>

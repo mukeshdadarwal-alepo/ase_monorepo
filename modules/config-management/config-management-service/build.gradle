@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:config-management:config-management-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../config-management-api/src/main/java"
+}
+
+group = "com.alepo.se.config.management"

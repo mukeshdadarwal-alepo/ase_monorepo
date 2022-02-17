@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
+
+<service-builder dependency-injector="ds" package-path="com.alepo.se.config.management">
+	<namespace>ase</namespace>
+	<!-- Central Configuration Mapping -->
+	<entity name="ConfNodeType" table="confnodetypes"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="typeName" type="String" />
+		<column name="description" type="String" />
+		<column name="params" type="String" />
+		<column name="installationPath" type="String" />
+	</entity>
+	<entity name="ConfNode" table="confnodes" local-service="true"
+		cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="nodeType" type="long" />
+		<column name="host" type="String" />
+		<column name="hostAddress" type="String" />
+		<column name="jmxUri" type="String" />
+		<column name="jmxUser" type="String" />
+		<column name="jmxPassword" type="String" />
+		<column name="isMaster" type="int" />
+		<column name="port" type="int" />
+	</entity>
+	<entity name="LogPath" table="logpaths" local-service="true"
+		cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="nodeType" type="long" />
+		<column name="pathName" type="String" />
+		<column name="path" type="String" />
+	</entity>
+	<entity name="ConfFilePath" table="conffilepaths"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="nodeType" type="long" />
+		<column name="pathName" type="String" />
+		<column name="path" type="String" />
+		<column name="isGlobal" type="int" />
+		<column name="operationIds" type="String" />
+		<column name="isHidden" type="int" />
+		<column name="isSpecial" type="int" />
+	</entity>
+	<!-- Operations / Commands Configurations -->
+	<entity name="ConfOperations" table="confoperations"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="operationName" type="String" />
+		<column name="operationType" type="String" />
+		<column name="operationDescription" type="String" />
+		<column name="filePath" type="String" />
+		<column name="nodeType" type="long" />
+		<column name="isGlobal" type="int" />
+		<column name="isAsync" type="int" />
+	</entity>
+	<!-- Configurations Seq -->
+	<entity name="Configurations" table="configurations"
+		local-service="true" cache-enabled="false">
+		<column name="configId" type="long" primary="true"
+			db-name="configId" />
+		<column name="updatingHost" type="String" />
+		<column name="operationIds" type="String" />
+		<column name="confPathId" type="long" />
+		<column name="configurationFile" type="String" />
+		<column name="dateAdded" type="Date" />
+		<column name="configType" type="String" />
+		<column name="clusterOperation" type="int" />
+		<column name="nodeTypeId" type="long" />
+		<column name="updatingUser" type="String" />
+	</entity>
+	<entity name="ConfigurationNodes" table="configurationnodes"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="nodeId" type="long" />
+		<column name="svnVersion" type="long" />
+		<column name="configId" type="long" />
+		<column name="isProcessed" type="int" />
+		<column name="updatedDate" type="Date" />
+	</entity>
+	<entity name="DSCNotification" table="dscnotifications"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="configurationId" type="long" />
+		<column name="nodeId" type="long" />
+		<column name="notifyPort" type="String" />
+		<column name="modifiedData" type="String" />
+	</entity>
+	<entity name="TraceConfigurations" table="TraceConfigurations"
+		local-service="true" cache-enabled="false">
+		<column name="recId" type="long" primary="true" db-name="recid" />
+		<column name="attributeName" type="String" />
+		<column name="attributeValue" type="String" />
+		<column name="fileName" type="String" />
+		<column name="isGlobal" type="int" />
+		<column name="nodeType" type="long" />
+		<column name="hostAddress" type="String" />
+		<column name="TraceFlag" type="boolean" />
+	</entity>
+</service-builder>
