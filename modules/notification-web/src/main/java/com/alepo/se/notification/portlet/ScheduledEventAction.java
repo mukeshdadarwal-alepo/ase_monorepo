@@ -1,0 +1,247 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.se.notification.portlet;
+
+import com.alepo.se.administrator.model.ActionLog;
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
+import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
+import com.alepo.se.notification.processors.pojo.SchedulerRequestNotification;
+import com.alepo.se.notification.utils.SchedulerAjaxProcessor;
+import com.alepo.se.workflow.audit.AuditTrailHelper;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.GenericPortlet;
+import javax.portlet.PortletException;
+import javax.portlet.PortletURL;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
+import javax.servlet.http.HttpServletRequest;
+
+import org.json.JSONObject;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class ScheduledEventAction extends a generic action class to perform the scheduled
+ * event and return action response.
+ */
+public class ScheduledEventAction extends GenericPortlet
+{
+
+    /** The factory. */
+    private static NotificationSchedulerFactory factory = NotificationSchedulerFactory.getInstance();
+    /** The log. */
+    private static Log log = LogFactoryUtil.getLog(ScheduledEventAction.class);
+    /** The Constant EVENT_PROCESSING_CLASS. */
+    private static final String EVENT_PROCESSING_CLASS = CustomScheduleEventProcessor.class.getName();
+
+
+    /*
+     * Processes the specific action request.
+     * 
+     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
+     * javax.portlet.PortletURL, java.lang.Class)
+     */
+    public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
+    {
+        String cmd = GetterUtil.getString(req.getParameter("CMD"));
+        if ("AddUpdateJob".equals(cmd))
+        {
+            String eventName = GetterUtil.getString(req.getParameter("eventName"));
+            String startDateText = GetterUtil.getString(req.getParameter("startDate"));
+            String cronText = GetterUtil.getString(req.getParameter("cronText"));
+            String endDateText = GetterUtil.getString(req.getParameter("endDate"));
+            Date startDate = null;
+            Date endDate = null;
+            if (!startDateText.equalsIgnoreCase(""))
+            {
+                startDate = AjaxHelper.parseDate(startDateText);
+            }
+            if (!endDateText.equalsIgnoreCase(""))
+            {
+                endDate = AjaxHelper.parseDate(endDateText);
+            }
+            factory.scheduleEvent(eventName, cronText, startDate, endDate, EVENT_PROCESSING_CLASS);
+            ActionResponseClass actionResponse = new ActionResponseClass();
+            actionResponse.setStatusCode(0);
+            actionResponse.setStatusText("Event Scheduled Successfully");
+            generateAuditTrails(req, eventName, AuditTrailHelper.ADD);
+            return actionResponse;
+        }
+        else if ("RemoveScheduleEvent".equals(cmd))
+        {
+            return processScheduleDelete(req, entity);
+        }
+        else if ("PauseEvent".equals(cmd))
+        {
+            return processSchedulePauseEvent(req, entity);
+        }
+        else if ("ResumeEvent".equals(cmd))
+        {
+            return processScheduleResumeEvent(req, entity);
+        }
+        else if ("ExecuteNow".equals(cmd))
+        {
+            return processExecuteNowEvent(req, entity);
+        }
+        return new ActionResponseClass(99999, "Invalid CMD");
+    }
+
+
+    /**
+     * Processes the scheduled pause event.
+     * 
+     * @param req the req
+     * @param entity the entity
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processSchedulePauseEvent(ActionRequest req, Class<?> entity) throws Exception
+    {
+        String jobName = GetterUtil.getString(req.getParameter("jobId"));
+        factory.pause(jobName);
+        return new ActionResponseClass(0, "Record(s) Deleted Successfully");
+    }
+
+
+    /**
+     * Processes the scheduled resume event.
+     * 
+     * @param req the req
+     * @param entity the entity
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processScheduleResumeEvent(ActionRequest req, Class<?> entity) throws Exception
+    {
+        String jobName = GetterUtil.getString(req.getParameter("jobId"));
+        factory.resume(jobName);
+        return new ActionResponseClass(0, "Record(s) Deleted Successfully");
+    }
+
+
+    /**
+     * Processes the execute now event.
+     * 
+     * @param req the req
+     * @param entity the entity
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processExecuteNowEvent(ActionRequest req, Class<?> entity) throws Exception
+    {
+        String jobName = GetterUtil.getString(req.getParameter("jobId"));
+        factory.trigger(jobName);
+        return new ActionResponseClass(0, "Executed Successfully");
+    }
+
+
+    /**
+     * Processes the scheduled delete action.
+     * 
+     * @param req the req
+     * @param entity the entity
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processScheduleDelete(ActionRequest req, Class<?> entity) throws Exception
+    {
+        String[] pKeys = req.getParameterValues("deleteItem");
+        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
+        parameterMap.put("pKeys", pKeys);
+        if (pKeys != null && pKeys.length != 0)
+        {
+            for (int i = 0; i < pKeys.length; i++)
+            {
+                generateAuditTrails(req, pKeys[i], AuditTrailHelper.DELETE);
+                factory.removeScheduledJob(pKeys[i]);
+            }
+        }
+        return new ActionResponseClass(0, "Record(s) Deleted Successfully");
+    }
+
+
+    /**
+     * Generates the audit trails.
+     * 
+     * @param req the req
+     * @param name the name
+     * @param operation the operation
+     */
+    protected void generateAuditTrails(ActionRequest req, String name, int operation)
+    {
+        try
+        {
+            List<SchedulerRequestNotification> scList = factory.getScheduledEvents();
+            Date currentDate = new Date();
+            ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(0L);
+            for (SchedulerRequestNotification sc : scList)
+            {
+                if (sc.getJobName().equals(name) || sc.getDescription().equals(name))
+                {
+                    actionLog.setPrimaryKey(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
+                    actionLog.setActionTime(currentDate);
+                    actionLog.setOperation(operation);
+                    actionLog.setUserId(PortalUtil.getUser(req).getScreenName());
+                    String actionlog = "JobName=" + sc.getJobName() + ", EventName=" + sc.getDescription() + ", Cron Text=" + sc.getCronText()
+                            + ", StartDate=" + sc.getStartDate() + ", EndDate=" + sc.getEndDate();
+                    actionLog.setActionLogData(actionlog);
+                    actionLog.setTableName("SchedulerRequest");
+                    actionLog.setRecordId(sc.getDescription());
+                    ActionLogLocalServiceUtil.addActionLog(actionLog);
+                    return;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            log.debug(e.getMessage());
+        }
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.action.GenericAction#serveResource(org.apache.struts.action.
+     * ActionMapping, org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
+     * javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
+     */
+    @Override
+    public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws PortletException, IOException
+    {
+        PrintWriter pw = PortalUtil.getHttpServletResponse(resourceResponse).getWriter();
+        JSONObject obj = new JSONObject();
+        try
+        {
+            HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
+            String cmd = GetterUtil.getString(resourceRequest.getParameter("CMD"));
+            if (cmd.equalsIgnoreCase("ListScheduledEvents"))
+            {
+                obj = new SchedulerAjaxProcessor(request, SchedulerRequestNotification.class).processRequest();
+            }
+        }
+        catch (Exception ex)
+        {
+            log.error(ex.getMessage(), ex);
+        }
+        pw.write(obj.toString());
+        pw.close();
+    }
+}
