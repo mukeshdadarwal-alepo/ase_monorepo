@@ -14,7 +14,8 @@ buildscript {
 apply plugin: "com.liferay.css.builder"
 
 dependencies {
-	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compile group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
+    compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
