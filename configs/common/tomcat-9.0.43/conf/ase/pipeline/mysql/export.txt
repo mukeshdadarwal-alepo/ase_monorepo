@@ -27,4 +27,4 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.PipelineOperations","command":"delete"}
 
 [updateOperationEvent][This processor deletes the sub category attached to a category in trouble ticket.]
-JavaProcessor@|@com.alepo.delegate.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.product.ase.model.OperationsEvent","command":"update","uniqueCheckColumns":"commandName"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.OperationsEvent","command":"update","uniqueCheckColumns":"commandName"}
