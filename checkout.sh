@@ -3,7 +3,7 @@ PRODUCT=$1
 printHelp(){
    echo "usage: sh checkout.sh [PRODUCT]"
    echo ""
-   echo "Following are the options for the PRODUCT variable."
+   echo "Following are the options for the PRODUCT ."
    echo "	AAAEMS   : Clone all the repositories specified in the AAAEMS.propeties"
    echo "	CRM	   : Clone all the repositories specified in the CRM.propeties"
    echo "	PCRFEMS  : Clone all the repositories specified in the PCRFEMS.propeties"
@@ -14,17 +14,28 @@ printHelp(){
 cloneRepos(){
    input="./$PRODUCT.properties"
    COUNT=0;
+   echo "Please ensure your code is committed, before proceeding....."
+   echo -en "This will delete the modules folder, Do you really want proceed! [Y/N] :"
+   read DELETE_FLAG
+   if [ "${DELETE_FLAG^^}" == 'Y' ];
+	then
+      echo "'modules' folder deletion is in progress, please wait"	
+      rm -rf ./modules
+      echo "Deletion completed, proceeding....."
+	else	
+      echo "Exiting the clone module process"
+      exit 1 
+	fi
    while IFS= read -r line
    do
       line=$(echo $line | tr -d '\r') 
       IFS=: read -r module branch <<< "$line"
       finalModuleName=$(echo $module | sed 's/_lbss//g')
       echo "Cloning $module"
-      rm -rf ./modules
       git clone --branch $branch https://bitbucket.org/alepolab/$module ./modules/$finalModuleName
       ((COUNT=COUNT+1))
    done < "$input"
-   echo "$COUNT modules cloned into modules folder, You are all set to start developing!"
+   echo "$COUNT modules cloned into modules folder, You are all set to start development!"
 }
 if [ -z "$PRODUCT" ]; 
    then
