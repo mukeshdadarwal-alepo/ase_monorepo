@@ -10,7 +10,7 @@
 	
 	 String[] eventTypesSupported = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported").split(",");
 %>
-
+ctxPath : <%=ctxPath %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
 	var eventTypesSupported  = new Map();

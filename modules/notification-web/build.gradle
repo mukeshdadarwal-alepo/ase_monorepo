@@ -15,11 +15,14 @@ apply plugin: "com.liferay.css.builder"
 
 dependencies {
 	compile group: "biz.aQute.bnd", name: "biz.aQute.bndlib", version: "3.1.0"
+	compileOnly project(":modules:utils")
+	compileOnly project(":modules:administrator:administrator-api")
+	compile project(":modules:administrator-web")
+	compileOnly project(":modules:notification:notification-api")
     compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
-	compile project(":modules:administrator-web")
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly group: 'org.quartz-scheduler', name: 'quartz', version: '2.3.2'

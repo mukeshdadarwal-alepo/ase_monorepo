@@ -47,7 +47,7 @@
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
-
+	
 	PortletURL renderURL = renderResponse.createRenderURL();
 	renderURL.setWindowState(WindowState.NORMAL);
 

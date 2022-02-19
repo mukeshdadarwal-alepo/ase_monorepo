@@ -1,6 +1,5 @@
 <%@include file="../init.jsp"%>
 
-test list
 <alepo-datatable:datatable tableIdentifier="oTableEventType"	
 	datatableColumns="table.eventtype.EVENTTYPEID,
 	table.eventtype.CLASSNAME,
@@ -16,7 +15,8 @@ test list
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	deleteVisible="false"
 	addVisible="true"
-	entityClass="<%=EventType.class.getName()%>">
+	entityClass="<%=EventType.class.getName()%>"
+	hidddenColumnsIndex="0">
 </alepo-datatable:datatable>
 
 
