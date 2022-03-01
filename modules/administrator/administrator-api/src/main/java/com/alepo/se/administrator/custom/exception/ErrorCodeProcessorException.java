@@ -53,4 +53,12 @@ public class ErrorCodeProcessorException extends Exception implements AlepoExcep
         // TODO Auto-generated method stub
         return null;
     }
+
+
+    @Override
+    public String[] getArgs()
+    {
+        // TODO Auto-generated method stub
+        return null;
+    }
 }
