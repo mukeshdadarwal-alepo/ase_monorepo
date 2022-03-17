@@ -3,7 +3,7 @@
  */
 package com.alepo.se.administrator.processor.list;
 
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.WebServiceProcessor;

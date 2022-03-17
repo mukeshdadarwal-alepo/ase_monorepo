@@ -6,7 +6,7 @@ package com.alepo.se.administrator.server.cachereload;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.ServerNode;
 import com.alepo.se.administrator.service.ServerNodeLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.liferay.petra.string.CharPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

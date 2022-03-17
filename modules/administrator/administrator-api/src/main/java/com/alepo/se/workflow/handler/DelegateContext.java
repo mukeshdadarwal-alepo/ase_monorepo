@@ -1,7 +1,7 @@
 package com.alepo.se.workflow.handler;
 
 import com.alepo.se.administrator.model.OperationsEvent;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
