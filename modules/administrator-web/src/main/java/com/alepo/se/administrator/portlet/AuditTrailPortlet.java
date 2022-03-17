@@ -5,7 +5,7 @@ import com.alepo.se.administrator.portlet.helper.audit.AuditTrailCompareVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailDetailVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailHistoryVO;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
