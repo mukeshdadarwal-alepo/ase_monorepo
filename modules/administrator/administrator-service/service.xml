@@ -4,6 +4,34 @@
 <service-builder dependency-injector="ds"
 	package-path="com.alepo.se.administrator">
 	<namespace>administrator</namespace>
+	<!-- HelpDocs -->
+	<entity name="HelpDoc" table="helpdoc" local-service="true"
+		cache-enabled="false" remote-service="false">
+		<column name="helpDocId" db-name="helpdocid" type="long"
+			primary="true" />
+		<column name="pointer" type="String" />
+		<column name="link" type="String" />
+		<column name="description" type="String" />
+		<column name="helpDocConfigurationId"
+			db-name="helpdocconfigurationid" type="long" />
+		<finder return-type="HelpDoc" name="pointer">
+			<finder-column name="pointer" />
+		</finder>
+	</entity>
+
+	<!-- HelpDocsConfiguration -->
+	<entity name="HelpDocConfiguration" table="helpdocconfiguration"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="helpDocConfigurationId"
+			db-name="helpdocconfigurationid" type="long" primary="true" />
+		<column name="pagename" type="String" />
+		<column name="url" type="String" />
+		<column name="suffix" type="String" />
+		<column name="urlparameters" type="String" />
+		<finder return-type="HelpDocConfiguration" name="pagename">
+			<finder-column name="pagename" />
+		</finder>
+	</entity>
 	<!-- CustomQuery -->
 	<entity name="CustomQuery" table="QustomQuery"
 		local-service="true" remote-service="false">
