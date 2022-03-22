@@ -28,6 +28,8 @@
 		<column name="tableName" type="String" db-name="tableName" />
 		<column name="recordId" type="String" db-name="recordId" />
 		<column name="IPAddress" type="long" db-name="IPAddress" />
+		<!-- This column is added as it is required in the AAA-EMS code base -->
+		<column name="comments" type="String" db-name="comments" />
 		<column name="actionLogData" type="String"
 			db-name="actionLogData" />
 	</entity>

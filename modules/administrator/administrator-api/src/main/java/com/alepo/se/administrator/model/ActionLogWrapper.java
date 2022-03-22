@@ -49,6 +49,7 @@ public class ActionLogWrapper
 		attributes.put("tableName", getTableName());
 		attributes.put("recordId", getRecordId());
 		attributes.put("IPAddress", getIPAddress());
+		attributes.put("comments", getComments());
 		attributes.put("actionLogData", getActionLogData());
 
 		return attributes;
@@ -98,6 +99,12 @@ public class ActionLogWrapper
 			setIPAddress(IPAddress);
 		}
 
+		String comments = (String)attributes.get("comments");
+
+		if (comments != null) {
+			setComments(comments);
+		}
+
 		String actionLogData = (String)attributes.get("actionLogData");
 
 		if (actionLogData != null) {
@@ -133,6 +140,16 @@ public class ActionLogWrapper
 	@Override
 	public Date getActionTime() {
 		return model.getActionTime();
+	}
+
+	/**
+	 * Returns the comments of this action log.
+	 *
+	 * @return the comments of this action log
+	 */
+	@Override
+	public String getComments() {
+		return model.getComments();
 	}
 
 	/**
@@ -228,6 +245,16 @@ public class ActionLogWrapper
 	@Override
 	public void setActionTime(Date actionTime) {
 		model.setActionTime(actionTime);
+	}
+
+	/**
+	 * Sets the comments of this action log.
+	 *
+	 * @param comments the comments of this action log
+	 */
+	@Override
+	public void setComments(String comments) {
+		model.setComments(comments);
 	}
 
 	/**

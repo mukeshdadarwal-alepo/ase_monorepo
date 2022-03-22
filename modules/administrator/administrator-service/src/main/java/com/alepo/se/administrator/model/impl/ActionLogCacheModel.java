@@ -62,7 +62,7 @@ public class ActionLogCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(17);
+		StringBundler sb = new StringBundler(19);
 
 		sb.append("{actionLogIndex=");
 		sb.append(actionLogIndex);
@@ -78,6 +78,8 @@ public class ActionLogCacheModel
 		sb.append(recordId);
 		sb.append(", IPAddress=");
 		sb.append(IPAddress);
+		sb.append(", comments=");
+		sb.append(comments);
 		sb.append(", actionLogData=");
 		sb.append(actionLogData);
 		sb.append("}");
@@ -123,6 +125,13 @@ public class ActionLogCacheModel
 
 		actionLogImpl.setIPAddress(IPAddress);
 
+		if (comments == null) {
+			actionLogImpl.setComments("");
+		}
+		else {
+			actionLogImpl.setComments(comments);
+		}
+
 		if (actionLogData == null) {
 			actionLogImpl.setActionLogData("");
 		}
@@ -146,6 +155,7 @@ public class ActionLogCacheModel
 		recordId = objectInput.readUTF();
 
 		IPAddress = objectInput.readLong();
+		comments = objectInput.readUTF();
 		actionLogData = objectInput.readUTF();
 	}
 
@@ -179,6 +189,13 @@ public class ActionLogCacheModel
 
 		objectOutput.writeLong(IPAddress);
 
+		if (comments == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(comments);
+		}
+
 		if (actionLogData == null) {
 			objectOutput.writeUTF("");
 		}
@@ -194,6 +211,7 @@ public class ActionLogCacheModel
 	public String tableName;
 	public String recordId;
 	public long IPAddress;
+	public String comments;
 	public String actionLogData;
 
 }

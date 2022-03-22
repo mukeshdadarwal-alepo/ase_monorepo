@@ -24,6 +24,7 @@ create table actionlog (
 	tableName VARCHAR(75) null,
 	recordId VARCHAR(75) null,
 	IPAddress LONG,
+	comments VARCHAR(75) null,
 	actionLogData VARCHAR(75) null
 );
 
