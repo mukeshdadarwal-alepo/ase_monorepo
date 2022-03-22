@@ -11,7 +11,8 @@ Export-Package:\
 	com.alepo.se.config.management.cm.hooks,\
 	com.alepo.se.config.management.cm.notify,\
 	com.alepo.se.config.management.helpers,\
-	com.alepo.se.config.management.intf
+	com.alepo.se.config.management.intf,\
+	com.alepo.se.config.management.factory
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../config-management-service/service.xml
 Import-Package:\
