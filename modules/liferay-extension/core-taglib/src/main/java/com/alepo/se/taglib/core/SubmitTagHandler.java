@@ -30,18 +30,17 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
 
     /** The dependson. */
     private String dependson;
-    
     /** The language key. */
     private String languageKey;
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
-    private static Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    private static Log _logger = LogFactoryUtil.getLog(SubmitTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -50,7 +49,9 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -65,7 +66,7 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             }
             RoleBasedAccess rolebasedAccess = new RoleBasedAccess(getAlepoPortletMapClass());
             HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-            String value=LanguageUtil.get(request.getLocale(), languageKey);
+            String value = LanguageUtil.get(request.getLocale(), languageKey);
             JspWriter out = pageContext.getOut();
             StringBuilder attributes = new StringBuilder();
             if (dependson == null)
@@ -80,11 +81,12 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             }
             if (!StringUtils.isEmpty(str))
             {
-                out.println("<input type='submit'  name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='"+ value +"' /> ");
+                out.println(
+                        "<input type='submit'  name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "' /> ");
             }
             else
             {
-                out.println("<input type='submit' name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='"+ value +"' /> ");
+                out.println("<input type='submit' name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "' /> ");
             }
         }
         catch (Exception e)
@@ -162,8 +164,12 @@ public class SubmitTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException
