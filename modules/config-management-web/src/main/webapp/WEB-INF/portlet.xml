@@ -4,7 +4,7 @@
 	<portlet>
 		<portlet-name>nodetypes</portlet-name>
 		<display-name>Node Types</display-name>
-		<portlet-class>com.alepo.se.config.management.portlet.ConfigPortlet</portlet-class>
+		<portlet-class>com.alepo.se.config.management.web.portlet.ConfigPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
