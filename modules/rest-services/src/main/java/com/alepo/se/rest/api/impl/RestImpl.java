@@ -8,6 +8,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -17,91 +18,134 @@ import javax.ws.rs.core.MultivaluedMap;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+
 @Component(service = RestService.class)
-public class RestImpl implements RestService {
+public class RestImpl implements RestService
+{
 
-	/** The _logger. */
-	private static final Log _logger = LogFactoryUtil.getLog(RestImpl.class);
+    /** The _logger. */
+    private static final Log _logger = LogFactoryUtil.getLog(RestImpl.class);
 
-	@Override
-	public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		try {
-			DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
-			delegateResponse = _delegateHandlerService.process(context);
-		} catch (AlepoCustomException ae) {
-			delegateResponse.setStatus(ae);
-		}
-		return RestConverter.createRestResponse(delegateResponse);
-	}
 
-	@Override
-	public RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		try {
-			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
-			delegateResponse = _delegateHandlerService.process(context);
-		} catch (AlepoCustomException ae) {
-			delegateResponse.setStatus(ae);
-		}
-		return RestConverter.createRestResponse(delegateResponse);
-	}
+    @Override
+    public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
+            delegateResponse = _delegateHandlerService.process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
-	@Override
-	public RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		try {
-			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
-			delegateResponse = _delegateHandlerService.process(context);
-		} catch (AlepoCustomException ae) {
-			delegateResponse.setStatus(ae);
-		}
-		return RestConverter.createRestResponse(delegateResponse);
-	}
 
-	@Override
-	public RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		try {
-			DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
-			delegateResponse = _delegateHandlerService.process(context);
-		} catch (AlepoCustomException ae) {
-			delegateResponse.setStatus(ae);
-		}
-		return RestConverter.createRestResponse(delegateResponse);
-	}
+    @Override
+    public RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = _delegateHandlerService.process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
-	@Reference
-	public void setDelegateHandlerService(DelegateHandlerService delegateHandlerService) {
-		this._delegateHandlerService = delegateHandlerService;
-	}
 
-	private DelegateHandlerService _delegateHandlerService;
+    @Override
+    public RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = _delegateHandlerService.process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
-	@Override
-    public RestResponse importPipeline() {
-		DelegateResponse delegateResponse = DelegateResponse.createResponse();
-		delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
-		try {
-			PipelineImportHelper helper = new PipelineImportHelper();
-			helper.importPipeline();
-		} catch (RuntimeException e) {
-			_logger.debug("RuntimeException ..." + e.getLocalizedMessage());
-		}
-		return RestConverter.createRestResponse(delegateResponse);
-	}
-	
-	@Override
-    public RestResponse initializePipeline() {
+
+    @Override
+    public RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = _delegateHandlerService.process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    @Reference
+    public void setDelegateHandlerService(DelegateHandlerService delegateHandlerService)
+    {
+        this._delegateHandlerService = delegateHandlerService;
+    }
+
+    private DelegateHandlerService _delegateHandlerService;
+
+
+    @Override
+    public RestResponse importPipeline()
+    {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
-        delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
-        try {
+        delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
             PipelineImportHelper helper = new PipelineImportHelper();
-            helper.initializePipeline();
-        } catch (RuntimeException e) {
+            helper.importPipeline();
+        }
+        catch (RuntimeException e)
+        {
             _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
         }
         return RestConverter.createRestResponse(delegateResponse);
     }
 
+
+    @Override
+    public RestResponse initializePipeline()
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.initializePipeline();
+        }
+        catch (RuntimeException e)
+        {
+            _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    @Override
+    public RestResponse clearQueries()
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("clearQueries", BasicErrorCodes.KEY_SUCCESS);
+        SqlQueriesUtil.getInstance().clearAllQueries();
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 }
