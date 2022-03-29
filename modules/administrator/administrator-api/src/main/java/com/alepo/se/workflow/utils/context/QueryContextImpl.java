@@ -44,7 +44,7 @@ public class QueryContextImpl implements QueryContext
     /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(QueryContextImpl.class);
     /** The configured query list. */
-    List<String> configuredQueryList = null;
+    List<String> configuredQueryList = new ArrayList<String>();
     /** The props. */
     private static Hashtable<Object, Object> props;
 
@@ -61,8 +61,15 @@ public class QueryContextImpl implements QueryContext
      */
     public QueryContextImpl(String queryId) throws QueryNotFoundException, SystemException
     {
-        configuredQueryList = Arrays.asList(SystemConfigurationsLocalServiceUtil
-                .getSystemConfigurationValue("admin", "SECONDARY_DATA_SOURCE", " secondaryDataSource").split(","));
+        try
+        {
+            configuredQueryList = Arrays.asList(SystemConfigurationsLocalServiceUtil
+                    .getSystemConfigurationValue("admin", "SECONDARY_DATA_SOURCE", " secondaryDataSource").split(","));
+        }
+        catch (RuntimeException e)
+        {
+            logger.warn("Secondary database configuration not found!");
+        }
         if (configuredQueryList.contains(queryId))
         {
             this.hibernateSessionId = "secondarySessionFactory";

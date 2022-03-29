@@ -188,7 +188,7 @@ public class DelegateHandler implements DelegateHandlerService
             }
             catch (Throwable e)
             {
-                _logger.error("Failed To Initialize Operation [" + operationVO.getOperationName() + "] - " + e.getMessage(), e);
+                _logger.error("Failed To Initialize Operation [" + operationVO.getOperationName() + "] - " + e.getMessage());
             }
         }
         _logger.info("cleaning processor map for future garbage collection of dynamically created operations");
