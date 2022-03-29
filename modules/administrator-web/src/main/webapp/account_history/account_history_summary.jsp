@@ -115,6 +115,6 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 	<br/>
 </fieldset>
 	<br/>
-	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onclick="Liferay.Popup.close(this);" >
+	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onclick="closePopup();" >
 
 

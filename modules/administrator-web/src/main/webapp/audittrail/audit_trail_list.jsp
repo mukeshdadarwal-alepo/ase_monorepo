@@ -63,7 +63,7 @@ jQuery(document).ready(function() {
 			table.actionLog.tableName,
 			table.actionLog.recordId"
 		queryId="auditTrail.list" 	
-		languageKeyPrefix="AUDITTRAIL_AHDITTRAILLIST"
+		languageKeyPrefix="AUDITTRAIL_AHDITTRAIL"
 		entityClass=""
 		hidddenColumnsIndex="0" 
 		addVisible="true" 

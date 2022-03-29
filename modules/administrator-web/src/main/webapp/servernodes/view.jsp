@@ -1,9 +1,7 @@
 <%@ include file="../init.jsp"%>
-
 <p class="caption">
 	<liferay-ui:message key="Server Nodes...." />
 </p>
-
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
 	datatableColumns="
 		table.BANKTYPES.bankTypeIndex,
@@ -22,7 +20,7 @@
 		table.BANKTYPES.isActive,
 		table.BANKTYPES.bankCategory,
 		table.BANKTYPES.isSharedBank"
-	queryId="bankTypes.list" 	
+	queryId="bankTypes.list"
 	languageKeyPrefix="BANKTYPES"
 	entityClass=""
 	hidddenColumnsIndex="0,7,8,9" 

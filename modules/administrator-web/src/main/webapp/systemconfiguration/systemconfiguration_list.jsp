@@ -153,6 +153,9 @@
 		}
 		return data;
 	</fnrender>
+	<fnrender columnIndex="4">
+		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
+	</fnrender>
 	<fnrender columnIndex="7">
 		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
 	</fnrender>

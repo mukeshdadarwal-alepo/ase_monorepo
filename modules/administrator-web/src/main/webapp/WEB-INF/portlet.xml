@@ -6,7 +6,7 @@
 	version="3.0">
 	<portlet>
 		<portlet-name>accounthistory</portlet-name>
-		<display-name>Account History</display-name>
+		<display-name>Account History (Operations History)</display-name>
 		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
