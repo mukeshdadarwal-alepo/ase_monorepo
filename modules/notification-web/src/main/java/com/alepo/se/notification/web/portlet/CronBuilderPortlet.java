@@ -24,7 +24,7 @@ import org.apache.commons.lang.StringUtils;
  * The class CronBuilderAction is used to build and validate the cron
  * expression.
  */
-public class CronBuilderAction extends GenericPortlet {
+public class CronBuilderPortlet extends GenericPortlet {
 
 	/*
 	 * (non-Javadoc)

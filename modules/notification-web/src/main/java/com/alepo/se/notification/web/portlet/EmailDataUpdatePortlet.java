@@ -21,7 +21,7 @@ import javax.portlet.PortletURL;
  * The class EmailDataUpdateAction extend a generic action class request to
  * update the email data.
  */
-public class EmailDataUpdateAction extends GenericPortlet {
+public class EmailDataUpdatePortlet extends GenericPortlet {
 
 	/**
 	 * Processes the specific action request.

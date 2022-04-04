@@ -126,7 +126,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/smppconf/view.jsp</value>
+            <value>/smppconf/smppconf_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -165,7 +165,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/notificationLogs/view.jsp</value>
+            <value>/notificationlogs/notificationlogs_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -236,14 +236,14 @@
     <portlet>
         <portlet-name>SchedulerView</portlet-name>
         <display-name>SchedulerView</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.notification.web.portlet.ScheduledEventPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/SchedulerView/view.jsp</value>
+            <value>/scheduler/scheduler_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -275,14 +275,14 @@
     <portlet>
         <portlet-name>EmailUpdate</portlet-name>
         <display-name>EmailUpdate</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.notification.web.portlet.EmailDataUpdatePortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/EmailUpdate/view.jsp</value>
+            <value>/emailupdate/email_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -314,14 +314,14 @@
     <portlet>
         <portlet-name>ConsumerInfo</portlet-name>
         <display-name>ActiveMQ Consumers Information</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.notification.web.portlet.ConsumerInitializePortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/ConsumerInfo/view.jsp</value>
+            <value>/consumerinfo/consumers_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -399,7 +399,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/CronBuilder/view.jsp</value>
+            <value>/cronbuilder/cronbuilder_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

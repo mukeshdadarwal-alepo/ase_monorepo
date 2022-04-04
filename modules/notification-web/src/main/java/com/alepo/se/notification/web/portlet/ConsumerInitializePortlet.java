@@ -18,7 +18,7 @@ import javax.portlet.PortletURL;
  * The class ConsumerInitializeAction extends a generic action class to
  * initialize the consumer and process the action request.
  */
-public class ConsumerInitializeAction extends GenericPortlet {
+public class ConsumerInitializePortlet extends GenericPortlet {
 
 	/*
 	 * Processes the specific action request.

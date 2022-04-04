@@ -1,9 +1,4 @@
-<%@page import="com.alepo.product.ase.model.Event"%>
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-
-
 <%
 	//added ajax specific code
 	String strutsActionPath = "/notify/scheduler_action";
@@ -11,11 +6,11 @@
 	actionURL.setParameter("CMD", "AddUpdateJob");
 	actionURL.setParameter("ENTITY", EventType.class.getName());	
 	List eventNames =null;
-	DynamicQuery query1 =DynamicQueryFactoryUtil.forClass(EventType.class).add(PropertyFactoryUtil.forName("typename").eq("SCHEDULER"));
+	DynamicQuery query1 = EventTypeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("typename").eq("SCHEDULER"));
 	List eventypes = EventTypeLocalServiceUtil.dynamicQuery(query1);
 	if(eventypes!=null && eventypes.size()>0){
 		int eventId = ((EventType)eventypes.get(0)).getEventtypeid();
-		DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(Event.class).add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
+		DynamicQuery query2 = EventLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
 		eventNames = EventLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("eventname")));
 	}
 	

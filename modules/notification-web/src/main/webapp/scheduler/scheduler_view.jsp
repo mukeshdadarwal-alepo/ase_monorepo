@@ -34,5 +34,4 @@ $( "#dialog" ).dialog({
 function closeDialog(elem){
 	$( "#dialog" ).dialog( "close" );
 }
-
 </script>

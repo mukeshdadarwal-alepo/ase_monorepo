@@ -1,8 +1,3 @@
-<%@page import="com.alepo.product.ase.service.SMPPConfigurationLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.SMPPConfiguration"%>
-
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
 
 <%
@@ -12,7 +7,7 @@
 	actionURL.setParameter("CMD", "updateSMPPConfiguration");
 %>
 <script type="text/javascript" language="javascript"
-	src="<%=ctxPath%>/html/js/custom_notification.js"></script>
+	src="<%=ctxPath%>/js/custom_notification.js"></script>
 	
 <script type="text/javascript">
 	// Ajax function for duplicacy check	

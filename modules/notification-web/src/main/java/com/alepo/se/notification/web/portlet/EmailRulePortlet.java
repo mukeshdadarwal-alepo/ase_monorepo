@@ -34,11 +34,11 @@ import javax.portlet.PortletURL;
  * The class EmailRuleAction is used to process the email rule as well as perform the
  * email rule operation.
  */
-public class EmailRuleAction extends GenericCRUDPortlet
+public class EmailRulePortlet extends GenericCRUDPortlet
 {
 
     /** The log. */
-    private static Log log = LogFactoryUtil.getLog(EmailRuleAction.class);
+    private static Log log = LogFactoryUtil.getLog(EmailRulePortlet.class);
     /** The factory. */
     private static NotificationSchedulerFactory factory = NotificationSchedulerFactory.getInstance();
     /** The Constant EVENT_PROCESSING_CLASS. */
@@ -52,7 +52,7 @@ public class EmailRuleAction extends GenericCRUDPortlet
     /**
      * Instantiates a new email rule action.
      */
-    public EmailRuleAction()
+    public EmailRulePortlet()
     {
         calendar = Calendar.getInstance();
         log.debug("Create calander object. ");
