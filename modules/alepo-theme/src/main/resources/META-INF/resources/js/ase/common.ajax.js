@@ -76,7 +76,7 @@ function verifyAndSearch(oTable,formId){
 	});
  
 	if($('#' + formId).valid()){
-		oTable.fnDraw(true);
+		oTable.draw(true);
 	}
 	return false;
 } 
@@ -171,7 +171,7 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			clearAlert();
 			if ($('#' + formId).valid()) {
 				actionHTML = $('#' + formId).find('.actions').html();
-				showProgressAlert(formId, "Processing request!");
+				showProgressAlert($('#' + formId), "Processing request!");
 				return true;
 			}
 			return false;
@@ -179,9 +179,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		success : function(data) {
 			clearAlert();
 			if (data.statusCode == 0) {
-				showSuccessAlert(formId, data.statusText);
+				showSuccessAlert($('#' + formId), data.statusText);
 			} else {
-				showErrorAlert(formId, data.statusText);
+				showErrorAlert($('#' + formId), data.statusText);
 			}
 			$('#' + formId).find('.actions').html(actionHTML);
 			
@@ -254,23 +254,23 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 	$('#' + formId).validate();
 }
 function showProgressAlert(formId, statusText) {
-	$('#' + formId)
+	$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-info processing" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Info:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('#' + formId).find('.actions').html(
+	$(formId).find('.actions').html(
 			'<span class="processing">&nbsp;</span>');
 }
 function showSuccessAlert(formId, statusText) {
-	$('#' + formId)
+	$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
 }
 function showErrorAlert(formId, statusText) {
-	$('#' + formId)
+	$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
 							+ statusText
@@ -528,11 +528,13 @@ function confirmDel(param,url,elementName) {
 }
 
 function confirmAndDeleteMultiple(url, oTable) {
+	console.log('confirmAndDeleteMultiple 531');
 	confirmDelRecords("delmultiple", url, oTable, '', '', 'json');
 }
 
 
 function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
+	console.log('confirmDelRecords 536');
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
@@ -581,56 +583,41 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 				}
 				if (responseType=='json'){
 					var actionHTML;
-					var boundary = $(oTable).parent().parent();
+					var boundary = $('.portlet-body').find('fieldset').first();
 					$.ajax({
 						url:  url,
 						type: 'POST',
 						dataType: 'json',
 						data:postData,
 						beforeSend: function(){
-							$('.response').remove();
+							clearAlert();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							showProgressAlert(boundary, "Processing request!");
 							return true;
 						},
 						success:    function(data) {
-							if(data.statusCode == 0)
-							{
-								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-								oTable.fnDraw(true);
-								try
-					    		{
-					    			onSuccessExecute(data);
-					    		}
-					    		catch(err){
-					    		}
-					    		
-					    		try{
-									var onsuccess =  $(resultId).attr("onsuccess");
-									if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
-					    				parent[onsuccess](data);
-					    			}
-								}catch(err){
-									// do nothing
-								}
-								$(boundary).find('.actions').html(actionHTML);
-								$('#delete-button').css('display', 'none');
-					   	   		$('.delete-button').css('display', 'none');
-
+							clearAlert();
+							if (data.statusCode == 0) {
+								showSuccessAlert(boundary, data.statusText);
+							} else {
+								showErrorAlert(boundary, data.statusText);
 							}
-							else
-							{
-								$(boundary).find('.actions').html(actionHTML);	
-								$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
-								if(typeof(onfailureExecute) == "function"){
-									onfailureExecute();
-								}
-							}
-							
+							oTable.draw(true);
+							try
+				    		{
+				    			onSuccessExecute(data);
+				    		}
+				    		catch(err){
+				    		}
+                            
+							$(boundary).find('.actions').html(actionHTML);
+							$('#delete-button').css('display', 'none');
+				   	   		$('.delete-button').css('display', 'none');
 						},
 						error: function(data)
 						{
-							$(boundary).before('<span class="response portlet-msg-error"> Unkown Error </span>');
+							console.log('error 635',data);
+							showErrorAlert(boundary, data.statusText);
 							$(boundary).find('.actions').html(actionHTML);
 							if(typeof(onfailureExecute) == "function"){
 								onfailureExecute();
@@ -647,7 +634,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
 							return true;
 						},
 						success: function(result){
@@ -661,7 +648,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 							}catch(err){
 								// do nothing
 							}
-							oTable.fnDraw(false);
+							oTable.draw(false);
 							$.unblockUI();
 						},error:function(){
 							if(typeof(onfailureExecute) == "function"){
@@ -833,47 +820,80 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 			}
 			return false;
 		},
-	    success:    function(data) {
-	    	if(data.statusCode == 0)
-	    	{
-	    		$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-	    		$('#' + formId).find('.actions').html(actionHTML);
-	    		try
-	    		{
-	    			if(extendSuccessAction){
-	    				try{
-		    				if(data.entity != null){
-		    					data.entity = $.parseJSON(data.entity);
-		    				}
-	    				}
-	    				catch(err){	    	    			
-	    	    		}
-	    				onSuccessExecute(data);
-	    			}
-	    		}
-	    		catch(err){
-	    			
-	    		}
-			}
-			else
-			{
-				$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+	    success:    function(data) {clearAlert();
+				if (data.statusCode == 0) {
+					showSuccessAlert($('#' + formId), data.statusText);
+				} else {
+					showErrorAlert($('#' + formId), data.statusText);
+				}
 				$('#' + formId).find('.actions').html(actionHTML);
-			}
-	    	if($('#' + formId).parents('.ui-dialog-container').length == 0){
-	    		var top = $('.response').position().top;
-	    		$(window).scrollTop( top -50);
-	    	}
-	    	
+				
+				try{
+					var onsuccess = $('#' + formId).attr("onsuccess");
+					if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+						parent[onsuccess](data);
+					}
+					
+				}catch(err){
+					console.log('err :',err)
+				}
+
+				try
+				{
+					try{
+						if(data.entity != null){
+							data.entity = $.parseJSON(data.entity);
+						}
+					}
+					catch(err){
+						console.log('err :',err)
+		    		}
+					
+					if(extendSuccessAction){
+						try{
+							if(onSuccessExecute){
+								onSuccessExecute(data);
+							}
+						}catch(err){
+							console.log('err :',err)
+						}
+						try{
+							if(parent.onSuccessExecute){
+								parent.onSuccessExecute(data);	
+							}
+						}catch(err){
+							console.log('err :',err)
+						}
+					}
+					if(onSuccessCallBack){
+						onSuccessCallBack(data);
+					}
+					
+				}
+				catch(err){
+					console.log('err :',err)
+				}
+		    	//TODO: Fix this code if required
+				/*if($('#' + formId).parents('.ui-dialog-container').length == 0){
+		    		var top = $('.response').position().top;
+		    		$(window).scrollTop( top -50);
+		    	}*/
 		},
 		error: function(data)
 		{
-			$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+			clearAlert();
+			showErrorAlert($('#' + formId), data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
-			if($('#' + formId).parents('.ui-dialog-container').length == 0){
-	    		var top = $('.response').position().top;
-	    		$(window).scrollTop( top -50);
-	    	}
+			
+			try
+    		{
+    			if(onErrorCallBack){
+    				onErrorCallBack(error);
+    			}
+    		}
+    		catch(err){
+    			
+    		}
 		}
 	});
 }
