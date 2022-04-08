@@ -1,56 +1,133 @@
 <%@page import="com.alepo.se.notification.utils.SchedulerAjaxProcessor"%>
 <%@ include file="../init.jsp"%>
 <%
- 	
-	//added ajax specific code
-	String strutsActionPath = "/notify/scheduler_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
-	//actionURL.setParameter("CMD", "process");
-	actionURL.setParameter("CMD", "RemoveScheduleEvent");
-	actionURL.setParameter("ENTITY", Event.class.getName());	
-	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-	
-	ResourceURL serverProcessingPath = renderResponse.createResourceURL();
-	//serverProcessingPath.setParameter("struts_action", strutsActionPath);
-	serverProcessingPath.setParameter("CMD", "ListScheduledEvents");	
-	
-	PortletURL actionURLPause = renderResponse.createActionURL();
-	actionURLPause.setWindowState(WindowState.NORMAL);
-	actionURLPause.setParameter("struts_action", strutsActionPath);
-	actionURLPause.setParameter("CMD", "PauseEvent");
-	actionURLPause.setParameter("ENTITY", Event.class.getName());	
-	
-	PortletURL actionURLResume = renderResponse.createActionURL();
-	actionURLResume.setWindowState(WindowState.NORMAL);
-	actionURLResume.setParameter("struts_action", strutsActionPath);
-	actionURLResume.setParameter("CMD", "ResumeEvent");
-	actionURLResume.setParameter("ENTITY", Event.class.getName());	
-	
-	
-	PortletURL actionURLExecute = renderResponse.createActionURL();
-	actionURLExecute.setWindowState(WindowState.NORMAL);
-	actionURLExecute.setParameter("struts_action", strutsActionPath);
-	actionURLExecute.setParameter("CMD", "ExecuteNow");
-	actionURLExecute.setParameter("ENTITY", Event.class.getName());	
-	
- %>
- 
- <alepo-datatable:datatable tableIdentifier="oTableScheduler"	
+    //added ajax specific code
+    actionURL.setParameter("CMD", "RemoveScheduleEvent");
+    actionURL.setParameter("ENTITY", Event.class.getName());
+    //
+    ResourceURL serverProcessingPath = renderResponse.createResourceURL();
+    serverProcessingPath.setParameter("CMD", "ListScheduledEvents");
+    //
+    PortletURL actionURLPause = renderResponse.createActionURL();
+    actionURLPause.setWindowState(WindowState.NORMAL);
+    actionURLPause.setParameter("CMD", "PauseEvent");
+    actionURLPause.setParameter("ENTITY", Event.class.getName());
+    //
+    PortletURL actionURLResume = renderResponse.createActionURL();
+    actionURLResume.setWindowState(WindowState.NORMAL);
+    actionURLResume.setParameter("CMD", "ResumeEvent");
+    actionURLResume.setParameter("ENTITY", Event.class.getName());
+    //
+    PortletURL actionURLExecute = renderResponse.createActionURL();
+    actionURLExecute.setWindowState(WindowState.NORMAL);
+    actionURLExecute.setParameter("CMD", "ExecuteNow");
+    actionURLExecute.setParameter("ENTITY", Event.class.getName());
+%>
+<script type="text/javascript">
+	function changeStatus(status,jobid){
+		if(status=="NORMAL"){
+			$.ajax({
+				url:  '<%=actionURLPause%>',
+				type: 'POST',
+				dataType: 'json',
+				data: {'jobId':jobid},
+				beforeSend: function(){
+					$(".response").remove();
+					$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+					return true;
+				},
+				success: function(result) {
+					oTableevent.fnDraw(false);
+					$.unblockUI();
+				},
+				error: function(data)
+				{
+					oTableevent.fnDraw(false);
+					$.unblockUI();
+				}
+			});
+		}else{
+			$.ajax({
+				url:  '<%=actionURLResume%>',
+				type: 'POST',
+				dataType: 'json',
+				data: {'jobId':jobid},
+				beforeSend: function(){
+					$(".response").remove();
+					$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+					return true;
+				},
+				success: function(result) {
+					oTableevent.fnDraw(false);
+					$.unblockUI();
+				},
+				error: function(data)
+				{
+					oTableevent.fnDraw(false);
+					$.unblockUI();
+				}
+			});
+		}
+		return false;
+	}
+	function executeNow(jobid){
+		$.ajax({
+			url:  '<%=actionURLExecute%>',
+			type: 'POST',
+			dataType: 'json',
+			data: {'jobId':jobid},
+			beforeSend: function(){
+				$(".response").remove();
+				$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+				return true;
+			},
+			success: function(result) {
+				$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-success"> Event triggered successfully. </span>');
+				$.unblockUI();
+				oTableevent.fnDraw(false);
+			},
+			error: function(data)
+			{		
+				$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-error"> Failed to trigger event. </span>');		
+				$.unblockUI();
+			}
+		});
+	}
+</script>
+
+<alepo-datatable:datatable tableIdentifier="oTableScheduler"
 	datatableColumns="jobName,
-	messageBody,
+	eventId,
 	cronText,
 	startDate,
 	endDate,
 	lastFireDate,
 	nextFireDate,
 	state,
-	checkbox"
-	queryId="notification.event_list" 	
+	checkBox"
+	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
 	sortedColumnIndex="0,1"
+	hidddenColumnsIndex="0,2" 
 	aaSorting="[[ 0, 'asc' ]]"
-	sAjaxSource="<%=serverProcessingPath.toString() %>"
-	deleteVisible="false"
+	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"
+	deleteVisible="false" 
 	addVisible="false"
 	entityClass="<%=Event.class.getName()%>">
+	
+	<fnrender columnIndex="7">
+		var link ='';
+		var status = data;
+		if(status=="NORMAL"){
+			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Pause</a>]" ;
+		}else{
+			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Start</a>]" ;
+		}
+		return link + "<a href='#' onclick='return executeNow(\""+data+"\")'>Trigger Now</a>";
+	</fnrender>
+	<actionHTML>
+		<input type="button" class="delete-button" value='Delete sch'
+		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
+		 style="display: none">
+	</actionHTML> 
 </alepo-datatable:datatable>

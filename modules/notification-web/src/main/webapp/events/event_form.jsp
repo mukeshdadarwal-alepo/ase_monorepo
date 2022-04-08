@@ -8,9 +8,8 @@
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	//actionURL.setParameter("CMD", "process");	
 	
-	 String[] eventTypesSupported = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported").split(",");
+	 String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
 %>
-ctxPath : <%=ctxPath %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
 	var eventTypesSupported  = new Map();
@@ -88,7 +87,7 @@ ctxPath : <%=ctxPath %>
 			            tinyMCE.execCommand('mceRemoveControl', false, tinymceid); 
 			     }	        
 			}
-	    	oTableevent.fnDraw(false);
+	    	oTableEvent.draw(true);
 	    	$('[type=submit]').removeAttr("disabled");
 	    	if(data.statusCode == 0){
 	    		if(!$("input[name=<portlet:namespace/>eventname]").is('[readonly]')){

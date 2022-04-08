@@ -37,11 +37,12 @@ for(EventType et: eventType) {
 
 <script type="text/javascript">
 
+var scheduledEvents =new Array();
 <%
 List<SchedulerRequestNotification> scheduledEvents = NotificationSchedulerFactory.getInstance().getScheduledEvents();
 	for (SchedulerRequestNotification sReq : scheduledEvents)
                 {
-			org.json.JSONObject json = new org.json.JSONObject(sReq.getMessageBody());
+			org.json.JSONObject json = new org.json.JSONObject(sReq.getMessageBodyMap());
                     String eventId= (String)json.get("EventId");
 %>
 			scheduledEvents.push('<%=eventId%>');
@@ -136,13 +137,23 @@ var titleLength = '';
 	}
 	
 	function loadFieldInfo(val){
+		console.log('loadFieldInfoval',val);
 		var isInAppEvent = false;
 		if (22 == val) {
 			isInAppEvent = true;
 		}
 		var path = '<%=templatePath1%>'+val;
 		jQuery.getJSON( path, null, function (json) {
-			var obj = jQuery.parseJSON(json.aaData[0][2]);			
+			console.log('json:',json);
+			console.log('label :',json.aaData[0][2]);
+			var obj;
+			try{
+				obj = jQuery.parseJSON(json.aaData[0][2]);
+			}catch(e){
+				var temp = json.aaData[0][2];
+				temp = temp.replaceAll("\'","\"");
+				obj = jQuery.parseJSON(temp);
+			}
 			jQuery(".fromLable").html(obj.from.label);
 			jQuery(".subjectLable").html(obj.subject.label);
 			jQuery(".contentsLable").html(obj.contents.label);
@@ -255,6 +266,15 @@ var titleLength = '';
 	
 	<fnrender columnIndex="0"> 
 			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
+ 	</fnrender>
+ 	
+ 	<fnrender columnIndex="3">
+ 			var checkboxHtml ='-';
+			if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
+			 checkboxHtml ='<input type="checkbox" name="deleteItem"' +  ' value="'+ row['eventname'] + '"' + ' onClick="checkAllRev();" />';
+           	}
+
+           	return checkboxHtml;
  	</fnrender>
 
 	<actionHTML>

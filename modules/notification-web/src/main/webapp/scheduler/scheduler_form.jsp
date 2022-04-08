@@ -27,7 +27,7 @@
 	});
 	
 	function onSuccessExecute(data){		
-		oTableevent.fnDraw(false);
+		oTableScheduler.draw(true);
 	}
 	
 	function validateDate(formId){
@@ -52,21 +52,11 @@
 		$(field).prev().prev().val("");
 	}
 	function viewBuildPopup(){
-		popup('Build Cron Expression','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal %>" 
-					portletName="CronBuilder_WAR_notification5231">
-						<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
-						<liferay-portlet:param name="popupMode" value="true"/>
-						<liferay-portlet:param name="assignField" value="[name=_SchedulerView_WAR_notification5231_cronText]"/>						
-					</liferay-portlet:renderURL >');
+		
 	}
 	function viewHelpPopup(){
-		popup('Help','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=schedularPlidVal %>" 
-				portletName="SchedulerView_WAR_notification5231">
-					<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
-					<liferay-portlet:param name="CMD" value="help" />
-					<liferay-portlet:param name="popupMode" value="true"/>
-				</liferay-portlet:renderURL >');
-}
+		
+	}
 </script> 
 	
 
@@ -113,7 +103,7 @@
 	<hr/>
 	<br/>
 	<div class="actions">
-		<input type="submit" class="save-button" value="Save" onclick="return validateDate('scheduler-fm');"/>
+		<input type="submit" class="save-button" value="Save"/>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
 		<input id="reset-button" type="reset" value="Reset">
 	</div>

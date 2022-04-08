@@ -3,6 +3,7 @@
  */
 package com.alepo.se.notification.web.portlet;
 
+import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
@@ -162,7 +163,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      */
     public ActionResponseClass processScheduleDelete(ActionRequest req, Class<?> entity) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = req.getParameterValues("deleteItem[]");
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         parameterMap.put("pKeys", pKeys);
         if (pKeys != null && pKeys.length != 0)
@@ -227,21 +228,20 @@ public class ScheduledEventPortlet extends GenericPortlet
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws PortletException, IOException
     {
         PrintWriter pw = PortalUtil.getHttpServletResponse(resourceResponse).getWriter();
-        JSONObject obj = new JSONObject();
         try
         {
             HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
-            String cmd = GetterUtil.getString(resourceRequest.getParameter("CMD"));
-            if (cmd.equalsIgnoreCase("ListScheduledEvents"))
-            {
-                obj = new SchedulerAjaxProcessor(request, SchedulerRequestNotification.class).processRequest();
-            }
+            String cmd = GetterUtil.getString(request.getParameter("CMD"));
+            SchedulerAjaxProcessor processor = SchedulerAjaxProcessor.getInstance();
+            pw.print(processor.processRequest(request));
         }
         catch (Exception ex)
         {
             log.error(ex.getMessage(), ex);
         }
-        pw.write(obj.toString());
-        pw.close();
+        finally
+        {
+            pw.close();
+        }
     }
 }
