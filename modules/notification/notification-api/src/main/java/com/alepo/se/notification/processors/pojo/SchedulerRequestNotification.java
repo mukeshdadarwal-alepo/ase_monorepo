@@ -3,10 +3,11 @@
  */
 package com.alepo.se.notification.processors.pojo;
 
-import com.liferay.portal.kernel.scheduler.SchedulerEngineHelper;
+import com.liferay.portal.kernel.scheduler.SchedulerEngineHelperUtil;
 import com.liferay.portal.kernel.scheduler.messaging.SchedulerResponse;
 
 import java.util.Date;
+import java.util.Map;
 
 
 // TODO: Auto-generated Javadoc
@@ -41,6 +42,9 @@ public class SchedulerRequestNotification
     private String messageBody;
     /** The state. */
     private String state;
+    /** The eventId. */
+    private String eventId;
+    private Map<String, Object> messageBodyMap;
 
 
     /**
@@ -50,20 +54,21 @@ public class SchedulerRequestNotification
      * @param _schedulerEngineHelper
      * @return the scheduler request notification
      */
-    public static SchedulerRequestNotification createSchedulerRequest(SchedulerResponse schedulerResponse,
-            SchedulerEngineHelper _schedulerEngineHelper)
+    public static SchedulerRequestNotification createSchedulerRequest(SchedulerResponse schedulerResponse)
     {
         SchedulerRequestNotification schedulerRequest = new SchedulerRequestNotification();
         schedulerRequest.setJobName(schedulerResponse.getJobName());
+        schedulerRequest.setEventId(schedulerResponse.getMessage().getValues().get("EventId").toString());
         schedulerRequest.setGroupName(schedulerResponse.getGroupName());
         schedulerRequest.setStartDate(schedulerResponse.getTrigger().getStartDate());
         schedulerRequest.setEndDate(schedulerResponse.getTrigger().getEndDate());
         schedulerRequest.setDescription(schedulerResponse.getDescription());
         schedulerRequest.setDestination(schedulerResponse.getDestinationName());
         schedulerRequest.setMessageBody(schedulerResponse.getMessage().getPayload().toString());
-        schedulerRequest.setLastFireDate(_schedulerEngineHelper.getPreviousFireTime(schedulerResponse));
-        schedulerRequest.setNextFireDate(_schedulerEngineHelper.getNextFireTime(schedulerResponse));
-        schedulerRequest.setState(_schedulerEngineHelper.getJobState(schedulerResponse).toString());
+        schedulerRequest.setMessageBodyMap(schedulerResponse.getMessage().getValues());
+        schedulerRequest.setLastFireDate(SchedulerEngineHelperUtil.getPreviousFireTime(schedulerResponse));
+        schedulerRequest.setNextFireDate(SchedulerEngineHelperUtil.getNextFireTime(schedulerResponse));
+        schedulerRequest.setState(SchedulerEngineHelperUtil.getJobState(schedulerResponse).toString());
         return schedulerRequest;
     }
 
@@ -341,5 +346,29 @@ public class SchedulerRequestNotification
     public String getState()
     {
         return state;
+    }
+
+
+    public String getEventId()
+    {
+        return eventId;
+    }
+
+
+    public void setEventId(String eventId)
+    {
+        this.eventId = eventId;
+    }
+
+
+    public Map<String, Object> getMessageBodyMap()
+    {
+        return messageBodyMap;
+    }
+
+
+    public void setMessageBodyMap(Map<String, Object> messageBodyMap)
+    {
+        this.messageBodyMap = messageBodyMap;
     }
 }

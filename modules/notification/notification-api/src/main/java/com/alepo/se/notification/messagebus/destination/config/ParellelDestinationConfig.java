@@ -24,7 +24,6 @@ import org.osgi.service.component.annotations.Reference;
 public class ParellelDestinationConfig
 {
 
-    
     @Activate
     protected void activate(BundleContext bundleContext)
     {
@@ -54,7 +53,7 @@ public class ParellelDestinationConfig
         Dictionary<String, Object> destinationProperties = HashMapDictionaryBuilder.<String, Object> put("destination.name", destination.getName())
                 .build();
         _destinationServiceRegistration = _bundleContext.registerService(Destination.class, destination, destinationProperties);
-        _log.info("Destination is registred with Service Regisration ..");
+        _log.info("Destination is registred with Service Regisration .." + destination.getName());
     }
 
 
