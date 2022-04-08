@@ -39,6 +39,7 @@ Liferay.on('allPortletsReady', function() {
 	
 	jQuery('.aleposewrapper select').addClass('form-control');
 	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
+	jQuery('.aleposewrapper input[type="password"]').addClass('form-control');
 	jQuery('.aleposewrapper textarea').addClass('form-control');
 	jQuery('.aleposewrapper .multiSelect').addClass('form-control');
 	jQuery('.aleposewrapper button').addClass('btn').addClass('btn-secondary');
@@ -48,6 +49,7 @@ Liferay.on('allPortletsReady', function() {
 	//
 	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
 	jQuery('.aleposewrapper .crudform input[type="text"]').css("width", "200px");
+	jQuery('.aleposewrapper .crudform input[type="password"]').css("width", "200px");
 	jQuery('.aleposewrapper .crudform select').css("width", "200px");
 	//
 	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
