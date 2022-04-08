@@ -448,6 +448,7 @@ public class GenericPortlet extends MVCPortlet
     {
         super.serveResource(resourceRequest, resourceResponse);
         _log.info("serveResource...: ");
+        PrintWriter out = resourceResponse.getWriter();
         try
         {
             if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
@@ -457,7 +458,6 @@ public class GenericPortlet extends MVCPortlet
             }
             else
             {
-                PrintWriter out = resourceResponse.getWriter();
                 HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
                 resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
                 if ("REMOTE".equalsIgnoreCase(request.getParameter("MODE")))
@@ -479,12 +479,15 @@ public class GenericPortlet extends MVCPortlet
                     SQLTableAjaxProcessor processor = SQLTableAjaxProcessor.getInstance();
                     out.print(processor.processRequest(request, request.getParameter("queryId")));
                 }
-                out.close();
             }
         }
         catch (Exception e)
         {
             throw new PortletException(e.getMessage());
+        }
+        finally
+        {
+            out.close();
         }
     }
 
