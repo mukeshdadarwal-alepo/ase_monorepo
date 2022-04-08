@@ -180,6 +180,10 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			clearAlert();
 			if (data.statusCode == 0) {
 				showSuccessAlert($('#' + formId), data.statusText);
+				//Form should be reset in case of success
+				if (doFormReset){
+	    			resetForm(formId);
+	    		}
 			} else {
 				showErrorAlert($('#' + formId), data.statusText);
 			}
@@ -194,9 +198,6 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
     		}catch(err){
     			
     			// do nothing
-    		}
-    		if (doFormReset){
-    			resetForm(formId);
     		}
     		
     		try
