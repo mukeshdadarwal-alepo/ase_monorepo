@@ -117,7 +117,9 @@
 				+ '</tr>' + '</table>';
 	}
 	function onSuccessExecute(data){	
-		console.log('onSuccessExecute list:',onSuccessExecute);
+		//In the popup it was not able to redirect complete page.
+		//Manual reload will be needed to get the latest system configuration 
+		//Or ajax should be implemented to get new config group
 		oTableSystemConfiguration.draw(false);
 	}
 	function wrapAndShrinkWord(data){
