@@ -66,7 +66,7 @@ jQuery(document).ready(function() {
 		languageKeyPrefix="AUDITTRAIL_AHDITTRAIL"
 		entityClass=""
 		hidddenColumnsIndex="0" 
-		addVisible="true" 
+		addVisible="false" 
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
 		defaultDate="1"
