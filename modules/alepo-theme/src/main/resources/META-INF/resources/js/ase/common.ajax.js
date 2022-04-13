@@ -122,24 +122,26 @@ function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
 	console.log('DialogId :',dialogId);
-	Liferay.Util.openWindow({
-		cssClass : 'alp-modal-sm-vertical',
-		align : Liferay.Util.Window.ALIGN_CENTER,
-		toolbars : false,
-		resizable : false,
-		modal : true,
-		height : _height,
-		width : _width,
-		id : dialogId,
-		title : Liferay.Language.get(_title),
-		destroyOnHide : true,
-		uri : _url
-	});
-	jQuery('.modal-open .modal').addClass(getModalClassByWidth(_width));
-	jQuery('.alp-modal-sm-vertical').addClass('container-fluid container-fluid-max-sm');
-	jQuery('.alp-modal-md-vertical').addClass('container-fluid container-fluid-max-md');
-	jQuery('.alp-modal-lg-vertical').addClass('container-fluid container-fluid-max-lg');
-	jQuery('.alp-modal-xl-vertical').addClass('container-fluid container-fluid-max-xl');
+	Liferay.Util.openWindow(
+		{
+			dialog: {
+				cssClass: 'container-fluid-max-sm',
+				destroyOnHide: true,
+				centered: true,
+				//toolbars : false,
+				resizable : false,
+				modal : true,
+				height: _height,
+				width: _width
+			},
+			dialogIframe: {
+				bodyCssClass: 'custom-css-class'
+			},
+			id : dialogId,
+			title: Liferay.Language.get(""+_title),
+			uri: _url
+		}
+	);
 }
 function getModalClassByWidth(width) {
 	let cssClass = '' 
@@ -177,9 +179,18 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			return false;
 		},
 		success : function(data) {
+			console.log('Success data:',data);
 			clearAlert();
-			if (data.statusCode == 0) {
-				showSuccessAlert($('#' + formId), data.statusText);
+			/**
+			 * If extendSuccessAction is true do not show show 	
+			 */
+			if (data.statusCode == 0 ) {
+				if(extendSuccessAction){
+					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
+				}else{
+					showSuccessAlert($('#' + formId), data.statusText);
+				}
+				
 				//Form should be reset in case of success
 				if (doFormReset){
 	    			resetForm(formId);
@@ -187,56 +198,29 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			} else {
 				showErrorAlert($('#' + formId), data.statusText);
 			}
-			$('#' + formId).find('.actions').html(actionHTML);
 			
+			$('#' + formId).find('.actions').html(actionHTML);
+			/**
+			 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
+			 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
+			 * redundant is not supported henceforth 
+			 */
+			/*var onsuccess = $('#' + formId).attr("onsuccess");
 			try{
-    			var onsuccess = $('#' + formId).attr("onsuccess");
     			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
     				parent[onsuccess](data);
     			}
     			
     		}catch(err){
-    			
-    			// do nothing
-    		}
-    		
-    		try
-    		{
+    			console.log('err',err);
     			try{
-    				if(data.entity != null){
-    					data.entity = $.parseJSON(data.entity);
-    				}
-				}
-				catch(err){	    	    			
-	    		}
-    			
-				if(extendSuccessAction){
-					try{
-						if(onSuccessExecute){
-							onSuccessExecute(data);
-						}
-					}catch(e){
-						
-					}
-					try{
-						if(parent.onSuccessExecute){
-							parent.onSuccessExecute(data);	
-						}
-					}catch(e){
-						
-					}
-    			}
-    			if(onSuccessCallBack){
-    				onSuccessCallBack(data);
-    			}
-    			
-    		}
-    		catch(err){
-    			
-    		}
+    				window[onsuccess](data);
+    			}catch(e){}
+    		}*/
     		
 		},
 		error : function(error) {
+			console.log('Failure error:',error);
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
@@ -254,6 +238,44 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 	});
 	$('#' + formId).validate();
 }
+function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
+	try
+	{
+		try{
+			if(data.entity != null){
+				data.entity = $.parseJSON(data.entity);
+			}
+		}
+		catch(err){	    	    			
+		}
+		
+		if(extendSuccessAction){
+			try{
+				if(onSuccessExecute){
+					onSuccessExecute(data);
+				}
+			}catch(e){
+				console.error('Error while executing onSuccessExecute',e);
+			}
+			try{
+				if(parent.onSuccessExecute){
+					parent.onSuccessExecute(data);	
+				}
+			}catch(e){
+				console.error('Error while executing parent.onSuccessExecute',e);
+			}
+		}
+		if(onSuccessCallBack){
+			onSuccessCallBack(data);
+		}
+		
+	}
+	catch(err){
+		console.error('Error executing the extendSuccessActionCall',err);	
+	}
+}
+
+
 function showProgressAlert(formId, statusText) {
 	$(formId)
 			.before(
@@ -269,6 +291,7 @@ function showSuccessAlert(formId, statusText) {
 					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	$('.alert').fadeOut(10000);
 }
 function showErrorAlert(formId, statusText) {
 	$(formId)
@@ -276,6 +299,7 @@ function showErrorAlert(formId, statusText) {
 					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	$('.alert').fadeOut(10000);
 }
 function clearAlert() {
 	$('.alert').remove();
