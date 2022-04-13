@@ -37,12 +37,12 @@
 					return true;
 				},
 				success: function(result) {
-					oTableevent.fnDraw(false);
+					oTableScheduler.draw(false);
 					$.unblockUI();
 				},
 				error: function(data)
 				{
-					oTableevent.fnDraw(false);
+					oTableScheduler.draw(false);
 					$.unblockUI();
 				}
 			});
@@ -58,12 +58,12 @@
 					return true;
 				},
 				success: function(result) {
-					oTableevent.fnDraw(false);
+					oTableScheduler.draw(false);
 					$.unblockUI();
 				},
 				error: function(data)
 				{
-					oTableevent.fnDraw(false);
+					oTableScheduler.draw(false);
 					$.unblockUI();
 				}
 			});
@@ -82,13 +82,15 @@
 				return true;
 			},
 			success: function(result) {
-				$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-success"> Event triggered successfully. </span>');
+				//$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-success"> Event triggered successfully. </span>');
+				showSuccessAlert($('#alepo-nodes-list'), "Event triggered successfully");
 				$.unblockUI();
-				oTableevent.fnDraw(false);
+				oTableScheduler.draw(false);
 			},
 			error: function(data)
 			{		
-				$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-error"> Failed to trigger event. </span>');		
+				showErrorAlert($('#alepo-nodes-list'), getResponseMessageWithCovertedCode(data));
+				//$('#alepo-nodes-list').parent('<filedset>').before('<span class="response portlet-msg-error"> Failed to trigger event. </span>');		
 				$.unblockUI();
 			}
 		});
@@ -108,7 +110,7 @@
 	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
 	sortedColumnIndex="0,1"
-	hidddenColumnsIndex="0,2" 
+	hidddenColumnsIndex="0" 
 	aaSorting="[[ 0, 'asc' ]]"
 	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"
 	deleteVisible="false" 
@@ -126,7 +128,7 @@
 		return link + "<a href='#' onclick='return executeNow(\""+data+"\")'>Trigger Now</a>";
 	</fnrender>
 	<actionHTML>
-		<input type="button" class="delete-button" value='Delete sch'
+		<input type="button" class="delete-button" value='Delete'
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
 		 style="display: none">
 	</actionHTML> 

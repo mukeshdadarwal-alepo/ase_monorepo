@@ -41,11 +41,11 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=NotificationObj.class.getName() %>"
 	queryId="notification.logs_list"
-	hidddenColumnsIndex="3,6"
+	hidddenColumnsIndex="1,3,6"
 	addVisible="false"
+	deleteVisible="false"
 	deleteCMD="deleteNotificationLogs"
-	dataColumnToAddDefaultDateSerach="table.notifications.createdDate"
-	>
+	dataColumnToAddDefaultDateSerach="table.notifications.createdDate">
 	<fnrender columnIndex="4">
 		if(data == 102){
 			return "Success";
@@ -56,7 +56,7 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="7">
-		var link =  '<input type="button" value="View Contents" onclick="return viewContents(\''+row['notificationId']+'\')"/>';
+		var link =  '<input type="button" value="View Contents" class="btn btn-outline-secondary" onclick="return viewContents(\''+row['notificationId']+'\')"/>';
   	  return link;
     </fnrender>
     <fnrender columnIndex="1">
@@ -122,6 +122,6 @@ function closeDialog(elem){
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
     <p style="padding:10px 10px 10px 0;"> 
-		<input type="button" onclick="return closeDialog(this)" value="Cancel" id="cancel-button" />
+		<input type="button" onclick="return closeDialog(this)" value="Cancel" class="btn btn-outline-danger" id="cancel-button" />
 	</p>
 </div>

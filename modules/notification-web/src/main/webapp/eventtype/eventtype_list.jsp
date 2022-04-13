@@ -125,7 +125,7 @@ if (!Array.prototype.reduce)
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	deleteCMD="deleteNotificationEventType"
 	deleteVisible="true"
-	addVisible="true"
+	addVisible="false"
 	entityClass="<%=EventType.class.getName()%>"
 	hidddenColumnsIndex="0">
 	

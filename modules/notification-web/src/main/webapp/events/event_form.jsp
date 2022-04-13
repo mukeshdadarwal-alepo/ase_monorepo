@@ -93,17 +93,19 @@
 	    		if(!$("input[name=<portlet:namespace/>eventname]").is('[readonly]')){
 	    			resetEventForm();
 	    		}
-				$("#event-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+				//$("#event-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+				showSuccessAlert($("#event-fm"), data.statusText)
 	    	}
 	    	else{
-	    		$('#event-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+	    		//$('#event-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+	    		showErrorAlert($('#event-fm'), getResponseMessageWithCovertedCode(data));
 	    	}
-	    	$('.response').fadeOut(10000);
+	    	//$('.response').fadeOut(10000);
 		},
 		error: function(data)
 		{
 			$('[type=submit]').removeAttr("disabled");
-			$('#event-fm').before('<span class="response portlet-msg-error"> Failed to Process Request </span>');
+			showErrorAlert($('#event-fm'), "Failed to Process Request ");
 		}
 	});
 	
@@ -281,14 +283,14 @@
 			<td>
 				<input type="hidden" name="<portlet:namespace/>beforesc" />	
 				<div style="display:none;width: 700px; padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>beforescdiv"></div>				
-				<input type="button" id="<portlet:namespace/>beforesclnk" class="" value="Edit"/>
+				<input type="button" class="edit-button" id="<portlet:namespace/>beforesclnk" value="Edit"/>
 			</td>
 		</tr>
 		<tr>
 			<td ><label><liferay-ui:message key="AUDIT_SHELL_SCRIPT"/></label></td>
 			<td><input type="hidden" name="<portlet:namespace/>aftersc" />							
 				<div style="display:none;width: 700px;padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>afterscdiv"></div>		
-				<input type="button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
+				<input type="button" class="edit-button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
 			</td>
 		</tr>
 		
@@ -355,8 +357,6 @@ $( "#<portlet:namespace/>afterscdialog,#<portlet:namespace/>beforescdialog" ).di
 	width: 700,
 	modal: true,
 	stack: true,
-	draggable: true,
-	position:[300,0],
 	resizable: false
 });
 editor1 = CodeMirror.fromTextArea(document.getElementById("<portlet:namespace/>beforescdialog_field"), {

@@ -1,6 +1,5 @@
-
-
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.notification.utils.PropertiesUtil"%>
 <%	
 	String strutsActionPath = "/notify/consumerinfo_action";
 	actionURL.setParameter("struts_action", strutsActionPath);

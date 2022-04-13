@@ -1,10 +1,5 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@ include file="../init.jsp" %>
-
-<%@page import="org.apache.commons.lang.StringUtils"%>
-
-<%@page import="com.liferay.portal.kernel.util.StringPool"%>
-
-
 <%
 	String strutsActionPath = "/notify/cronbuilder_action";
 	actionURL.setParameter("struts_action", strutsActionPath);
@@ -21,22 +16,16 @@
 <fieldset>
 	<legend></legend>	
 		<div id="messageBox"></div>
-		
-		<div id="tabs" >
-			<ul>
-				<li><a href="#tabs-1">Minutes</a></li>
+		<div id="tabs">
+		  <ul>
+		    	<li><a href="#tabs-1">Minutes</a></li>
 				<li><a href="#tabs-2">Hourly</a></li>
 				<li><a href="#tabs-3">Daily</a></li>
 				<li><a href="#tabs-4">Weekly</a></li>
 				<li><a href="#tabs-5">Monthly</a></li>
 				<li><a href="#tabs-6">Yearly</a></li>
-			</ul>
-		</div>
-		<div style="clear:both"></div>
-		
-		<div style="padding:10px;border-top:none;height:80px" class="cronbuilder_panel">
-			
-			<div id="tabs-1" title="day">
+		  </ul>
+		  <div id="tabs-1" title="day">
 				<p>
 					<form method="POST" class="cronform">
 						<table class='taglib-search-iterator' >
@@ -48,7 +37,7 @@
 					</form>
 				</p>
 			</div>
-			<div id="tabs-2" title="hour">
+			<div id="tabs-2" title="hour" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -115,7 +104,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-3" title="daily">
+			<div id="tabs-3" title="daily" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -182,7 +171,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-4" title="week">
+			<div id="tabs-4" title="week" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -314,7 +303,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-5" title="month">
+			<div id="tabs-5" title="month" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -402,7 +391,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-6" title="year">
+			<div id="tabs-6" title="year" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -522,6 +511,7 @@
 			</div>
 			
 		</div>
+		 		
 		<br />
 		<br />
 		<form id="cron-fm" onsuccess="onSuccessExecuteCron" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
@@ -562,13 +552,13 @@
 <% 	if(popupMode) { %>
 	<hr>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
-			<input type="button" value="Select and Close" class="add-button" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();Liferay.Popup.close(this);">
+			<input type="button" value="Select and Close" class="add-button" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
 	<% 	} %>
-	<input type="button" value="Close" id="cancel-button" onClick="Liferay.Popup.close(this);">
+	<input type="button" value="Close" id="cancel-button" onClick="closePopup('cronDialog');">
 <%	} %>
 <script type="text/javascript">
 	$(document).ready(function(){
-		makeAjaxSubmit('cron-fm',true,false);
+		makeAjaxSubmit('cron-fm',true,true);
 		var $tabs = $( "#tabs" ).tabs(
 				{
 					select: function( index ) {
@@ -588,7 +578,8 @@
 					}
 				}
 		);		
-		var $current_tab = $('#'+$('a',$("#tabs ul li.current")).attr('href').replace('#',''));
+		console.log('checking ....');
+		var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 		var checkedRadio  = $("[type=radio]:checked",$current_tab);
 		if(checkedRadio.length> 0 ){
 			var classtomarkReq = $(checkedRadio).attr("name")+$(checkedRadio).val();
@@ -598,7 +589,7 @@
 		}
 
 		$("[type=radio]").click(function(){
-			var $current_tab = $('#'+$('a',$("#tabs ul li.current")).attr('href').replace('#',''));
+			var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 			$("#messageBox .error,.response").remove();
 			$(".cronbuilder_panel input.error,.cronbuilder_panel select.error").removeClass("error");
 			$(".cronbuilder_panel input[type=text].required").each(function(){
@@ -624,14 +615,15 @@
 	
 	function assingValueToParentField()
 	{
-		$('<%=assignField%>').val($("#finalExpression").val());
-		$('<%=assignCronDescriptionField%>').val($("#finalExpressionDescription").val());
+		$(window.parent.document).find('<%=assignField%>').val($("#finalExpression").val())
+		$(window.parent.document).find('<%=assignCronDescriptionField%>').val($("#finalExpressionDescription").val());
 	}
 	
 	function triggerGenerateExpression()
 	{		
-		var currentTabId = '#'+$('a',$("#tabs ul li.current")).attr('href').replace('#','');
-		var $current_tab = $(currentTabId);
+		var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
+		//var currentTabId = '#'+$('a',$("#tabs ul li.current")).attr('href').replace('#','');
+		//var $current_tab = $(currentTabId);
 		$("#messageBox .error,.response").remove();
 		$(".cronbuilder_panel input.error,.cronbuilder_panel select.error").removeClass("error");
 		$(".cronbuilder_panel input[type=text].required").each(function(){
@@ -721,8 +713,9 @@
 		return '';
 	}
 	
-	function onSuccessExecuteCron(data)
+	function onSuccessExecute(data)
 	{
+		console.log('onSuccessExecuteCron',data);
 		$("#startdate").html(data.additional.startDate);
 		$("#nextfiredates").html(data.additional.nextFireDates);
 		$("#expression").html(data.additional.cronExpression);
@@ -766,5 +759,11 @@
 
 .resultTable td{
 	padding:4px 35px 4px 0;	
+}
+tr{
+	display: flex
+}
+td{
+	display: flex
 }
 </style>

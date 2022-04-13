@@ -3,7 +3,7 @@
  */
 package com.alepo.se.notification.web.portlet;
 
-import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
@@ -15,6 +15,8 @@ import com.alepo.se.notification.utils.SchedulerAjaxProcessor;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -22,6 +24,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.text.ParseException;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -34,7 +37,7 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.servlet.http.HttpServletRequest;
 
-import org.json.JSONObject;
+import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc
@@ -100,6 +103,10 @@ public class ScheduledEventPortlet extends GenericPortlet
         else if ("ExecuteNow".equals(cmd))
         {
             return processExecuteNowEvent(req, entity);
+        }
+        else if (cmd.equalsIgnoreCase("build"))
+        {
+            return buildAndValidateExpression(req);
         }
         return new ActionResponseClass(99999, "Invalid CMD");
     }
@@ -243,5 +250,40 @@ public class ScheduledEventPortlet extends GenericPortlet
         {
             pw.close();
         }
+    }
+
+
+    /**
+     * Builds and validates the cron expression.
+     *
+     * @param req the req
+     * @return the action response class
+     * @throws ParseException the parse exception
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private ActionResponseClass buildAndValidateExpression(ActionRequest req) throws ParseException, AlepoCustomException
+    {
+        String cronExpression = GetterUtil.getString(req.getParameter("cronExpression"));
+        if (StringUtils.isEmpty(cronExpression))
+        {
+            throw new AlepoCustomException("Invalid cron expression");
+        }
+        JSONObject additionalAttributes = JSONFactoryUtil.createJSONObject();
+        StringBuilder nextFireDates = new StringBuilder();
+        // TODO: compiler resolve
+        // CronExpression exp = new CronExpression(cronExpression);
+        Date dd = new Date();
+        additionalAttributes.put("startDate", AjaxHelper.formatDate(dd));
+        for (int itrator = 1; itrator <= 8; itrator++)
+        {
+            // dd = exp.getNextValidTimeAfter(dd);
+            nextFireDates.append(itrator + ". " + AjaxHelper.formatDate(dd) + "</br>");
+            dd.setTime(dd.getTime() + 1000);
+        }
+        ActionResponseClass response = new ActionResponseClass(0, "Request processed successfully");
+        additionalAttributes.put("nextFireDates", nextFireDates.toString());
+        additionalAttributes.put("cronExpression", cronExpression);
+        response.setAdditionalAttributes(additionalAttributes);
+        return response;
     }
 }

@@ -79,7 +79,7 @@ var titleLength = '';
 				loadFieldInfo(json.aaData[0][1]);			
 				jQuery("input[name=<portlet:namespace/>eventname]").attr('readonly','readonly');
 				jQuery("select[name=<portlet:namespace/>eventtype]").val(json.aaData[0][1]);				
-				jQuery("select[name=<portlet:namespace/>eventtype]").css("display","none").next().html("<input type='text' readonly='readonly' value='"+jQuery("select[name=<portlet:namespace/>eventtype] :selected").text()+"' />");				
+				jQuery("select[name=<portlet:namespace/>eventtype]").css("display","none").next().html("<input type='text' class='form-control' readonly='readonly' value='"+jQuery("select[name=<portlet:namespace/>eventtype] :selected").text()+"' />");				
 				
 				
 				jQuery("input[name=<portlet:namespace/>eventname]").val(json.aaData[0][0]);
@@ -238,9 +238,6 @@ var titleLength = '';
 		
 	}
 </script>
-
-
-
 <alepo-datatable:datatable tableIdentifier="oTableEvent"	
 	datatableColumns="table.event.eventname,
 	table.event.sentfrom,

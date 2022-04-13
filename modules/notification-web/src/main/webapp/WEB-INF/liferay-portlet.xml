@@ -5,7 +5,7 @@
         <instanceable>false</instanceable>
         <requires-namespaced-parameters>false</requires-namespaced-parameters>
         <header-portal-css>/css/main.css</header-portal-css>
-        <css-class-wrapper>events aleposewrapper</css-class-wrapper>
+        <css-class-wrapper>events notificationwrapper</css-class-wrapper>
     </portlet>
     <portlet>
         <portlet-name>templateVariables</portlet-name>
