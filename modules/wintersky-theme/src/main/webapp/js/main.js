@@ -36,16 +36,37 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  */
 Liferay.on('allPortletsReady', function() {
 	console.log('wintersky main allPortletsReady in main js',jQuery,'  globalDateFormat:' ,globalDateFormat,' globalTimeFormat:',globalTimeFormat,'globalServerDateTime :',globalServerDateTime );
-	
+	// Search Panel fields are aligned
+	jQuery('#search-list-panel .taglib-search-iterator tr').css('display','inline-flex');
+	jQuery('#search-list-panel .taglib-search-iterator td').css('display','inline-flex');
+	//
 	jQuery('.aleposewrapper select').addClass('form-control');
 	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
 	jQuery('.aleposewrapper input[type="password"]').addClass('form-control');
 	jQuery('.aleposewrapper textarea').addClass('form-control');
 	jQuery('.aleposewrapper .multiSelect').addClass('form-control');
-	jQuery('.aleposewrapper button').addClass('btn').addClass('btn-secondary');
-	jQuery('.aleposewrapper input[type="button"]').addClass('btn').addClass('btn-secondary');
-	jQuery('.aleposewrapper input[type="submit"]').addClass('btn').addClass('btn-secondary');
-	jQuery('.aleposewrapper input[type="reset"]').addClass('btn').addClass('btn-secondary');
+	//
+	jQuery('.aleposewrapper #add-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .add-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #save-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .save-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #edit-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .edit-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .update-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	
 	//
 	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
 	jQuery('.aleposewrapper .crudform input[type="text"]').css("width", "200px");
@@ -55,6 +76,32 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
 	jQuery('.aleposewrapper .searchForm input[type="text"]').css("width", "200px");
 	jQuery('.aleposewrapper .searchForm select').css("width", "200px");
+	jQuery('.aleposewrapper .search-condition-select').css("width", "80px");
+	// Notification module css
+	jQuery('.notificationwrapper select').addClass('form-control');
+	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
+	jQuery('.notificationwrapper input[type="password"]').addClass('form-control');
+	jQuery('.notificationwrapper textarea').addClass('form-control');
+	jQuery('.notificationwrapper .multiSelect').addClass('form-control');
+	//
+	jQuery('.notificationwrapper #save-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper .save-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper #edit-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper .edit-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	
+	jQuery('.notificationwrapper #event-fm .form-control').width(800)
+	jQuery('.notificationwrapper #event-fm #eventtype').width(780)
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
@@ -163,4 +210,8 @@ Liferay.on('allPortletsReady', function() {
 		// Select one option.
 		jQuery(this).val(selectedValue);
 	});
+	
+	//Date related 
+	jQuery('.ui-datepicker-trigger').width(30).height(30);
+	jQuery('.ui-datepicker-trigger').css('margin-top','5px');
 });
