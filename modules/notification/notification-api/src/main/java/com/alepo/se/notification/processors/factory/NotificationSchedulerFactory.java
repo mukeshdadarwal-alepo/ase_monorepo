@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.scheduler.TriggerState;
 import com.liferay.portal.kernel.scheduler.messaging.SchedulerResponse;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -120,6 +119,7 @@ public final class NotificationSchedulerFactory
         Message message = new Message();
         message.put("EventId", eventIdentifier);
         message.put("EventProcessingClass", eventProcessingClass);
+        message.put("cronText", cronText);
         SchedulerEngineHelperUtil.schedule(trigger, StorageType.PERSISTED, "Sample description for event job: " + eventIdentifier, DESTINATION_NAME,
                 message, EXCEPTIONS_MAX_SIZE);
     }

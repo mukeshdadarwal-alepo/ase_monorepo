@@ -3,8 +3,10 @@
  */
 package com.alepo.se.notification.processors.pojo;
 
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.scheduler.SchedulerEngineHelperUtil;
 import com.liferay.portal.kernel.scheduler.messaging.SchedulerResponse;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
 import java.util.Map;
@@ -64,8 +66,9 @@ public class SchedulerRequestNotification
         schedulerRequest.setEndDate(schedulerResponse.getTrigger().getEndDate());
         schedulerRequest.setDescription(schedulerResponse.getDescription());
         schedulerRequest.setDestination(schedulerResponse.getDestinationName());
-        schedulerRequest.setMessageBody(schedulerResponse.getMessage().getPayload().toString());
         schedulerRequest.setMessageBodyMap(schedulerResponse.getMessage().getValues());
+        schedulerRequest.setMessageBody(GetterUtil.getString(schedulerResponse.getMessage().getPayload(), "{}"));
+        schedulerRequest.setCronText(GetterUtil.getString(schedulerResponse.getMessage().getValues().get("cronText"), StringPool.BLANK));
         schedulerRequest.setLastFireDate(SchedulerEngineHelperUtil.getPreviousFireTime(schedulerResponse));
         schedulerRequest.setNextFireDate(SchedulerEngineHelperUtil.getNextFireTime(schedulerResponse));
         schedulerRequest.setState(SchedulerEngineHelperUtil.getJobState(schedulerResponse).toString());
