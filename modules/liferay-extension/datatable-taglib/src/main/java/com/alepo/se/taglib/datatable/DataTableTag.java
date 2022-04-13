@@ -13,7 +13,6 @@ import com.alepo.se.taglib.util.PortletMapClass;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.language.LanguageBuilderUtil;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -205,13 +204,14 @@ public class DataTableTag extends DataTableTagAttributes
         StringBuilder out = new StringBuilder();
         out.append("<div id=\"search-list-panel\">");
         String prefString = preferenceSearchConditions();
-        if ((getSearchColumns() != null && !getSearchColumns().equals(StringPool.BLANK)) || (prefString != null && !prefString.equals(StringPool.BLANK)))
+        if ((getSearchColumns() != null && !getSearchColumns().equals(StringPool.BLANK))
+                || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
             out.append(String.format("<fieldset><legend>%s</legend>", getLanguageValue("SEARCH")));
             getSearchTableHTMLForm(out, prefString);
             out.append("</fieldset>");
         }
-        out.append(String.format("<fieldset><legend>%s</legend>", getLanguageValue(languageKeyPrefix + "_LIST")));
+        out.append(String.format("<fieldset ><legend>%s</legend>", getLanguageValue(languageKeyPrefix + "_LIST")));
         getSearchTableHTML(out);
         getSearchTableJavaScript(out);
         out.append("</fieldset>");
@@ -256,8 +256,7 @@ public class DataTableTag extends DataTableTagAttributes
     private void getSearchTableHTMLForm(StringBuilder out, String prefString)
     {
         String searchFormId = tableIdentifier + "-search";
-        out.append(
-                String.format("<form id=\"%s\" class=\"searchForm\"> <table class=\"taglib-search-iterator\">  <tr align=\"left\">", searchFormId));
+        out.append(String.format("<form id=\"%s\" class=\"searchForm\"> <div class=\"form-group\">  <div class=\"row\">", searchFormId));
         String searchColumnArray[] = StringUtils.split(getSearchColumns(), ",");
         searchColumnArray = mergeSearchConditions(searchColumnArray, prefString);
         String searchColumns = StringUtils.join(searchColumnArray, ",");
@@ -273,8 +272,6 @@ public class DataTableTag extends DataTableTagAttributes
         List<String> hiddenFields = new ArrayList<String>();
         if (defaultFieldsCount > 0)
         {
-            out.append("<td>");
-            out.append("<table class=\"taglib-search-iterator\">  <tr align=\"left\">");
             int j = 1;
             for (int i = 0; i < searchColumnArray.length; i++)
             {
@@ -300,7 +297,7 @@ public class DataTableTag extends DataTableTagAttributes
                     }
                     if (searchFieldHTML.containsKey(searchColumnName))
                     {
-                        out.append(String.format("<td><label>%s</label><br>%s</td>", getLanguageValue(searchColumnLanguage),
+                        out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br>%s</div>", getLanguageValue(searchColumnLanguage),
                                 searchFieldHTML.get(searchColumnName)));
                     }
                     else
@@ -375,20 +372,16 @@ public class DataTableTag extends DataTableTagAttributes
                             {
                                 hiddenTextTmp = "style=\"display:none\"";
                             }
-                            out.append(String.format("<td><label>%s</label><br/> <select id=\"%s\" %s >%s</select> %s</td>",
+                            out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select> %s</div></div>",
                                     getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp, selectTextBuilder.toString(),
                                     selectValueText.toString()));
                         }
                         else
                         {
                             selectValueText = new StringBuilder(selectValueText.toString().replace("size=\"25\"", "size=\"39\""));
-                            out.append(String.format("<td><label>%s</label><br/>%s</td>", getLanguageValue(searchColumnLanguage),
+                            out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>%s</div>", getLanguageValue(searchColumnLanguage),
                                     selectValueText.toString()));
                         }
-                    }
-                    if ((j++) % searchColumnCountLocal == 0)
-                    {
-                        out.append("</tr><tr align=\"left\">");
                     }
                 }
                 else if (StringUtils.countMatches(searchColumnName, "[hidden]") > 0)
@@ -400,17 +393,6 @@ public class DataTableTag extends DataTableTagAttributes
                     dateFields.add(searchColumnNameOrig);
                 }
             }
-            if (!autoAlignDates)
-            {
-                // add remaining td's to align properly
-                int currentCount = searchColumnCountLocal - (j - 1) % searchColumnCountLocal;
-                for (int remaining = 0; remaining < currentCount; remaining++)
-                {
-                    out.append("<td width=\"33%\">&nbsp;</td>");
-                }
-            }
-            out.append("</tr></table>");
-            out.append("</td>");
         }
         else
         {
@@ -418,33 +400,9 @@ public class DataTableTag extends DataTableTagAttributes
         }
         if (dateFieldCount > 0)
         {
-            if (autoAlignDates && defaultFieldsCount > 0)
-            {
-                out.append("<TD ></td>  ");
-            }
-            if (autoAlignDates)
-            {
-                out.append("<td valign=\"top\"><table class=\"taglib-search-iterator\">  ");
-            }
-            else
-            {
-                // close table
-                out.append("</tr></table> ");
-                // start new table
-                out.append("<table class=\"taglib-search-iterator\"> <tr>");
-            }
             int i = 1;
             for (String searchColumnName : dateFields)
             {
-                if (autoAlignDates && i++ > 1)
-                {
-                    out.append("<tr align=\"left\"><td></td></tr>");
-                }
-                if (!autoAlignDates)
-                {
-                    out.append("<td><table class=\"taglib-search-iterator\">");
-                }
-                out.append("<tr align=\"left\">");
                 String searchColumnFromId = searchColumnName.substring(searchColumnName.lastIndexOf(StringPool.PERIOD) + 1) + "FromCheck";
                 String searchColumnToId = searchColumnName.substring(searchColumnName.lastIndexOf(StringPool.PERIOD) + 1) + "ToCheck";
                 String[] tmp = searchColumnName.split("\\.");
@@ -465,51 +423,34 @@ public class DataTableTag extends DataTableTagAttributes
                 searchColumnName = searchColumnName.replaceAll("\\[ms\\]", StringPool.BLANK);
                 if (searchFieldHTML.containsKey(searchColumnName))
                 {
-                    out.append(String.format("<tr><td>%s</td></tr>", searchFieldHTML.get(searchColumnName)));
+                    out.append(String.format("<div class=\"col-md-4\">%s</div>", searchFieldHTML.get(searchColumnName)));
                 }
                 else
                 {
-                    out.append(String.format("<tr><td><label>%s</a></label><br/>", getLanguageValue(searchColumnLanguage)));
+                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
                     out.append(String.format(
-                            "<select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\">",
+                            "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\">",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
                     out.append(String.format(
                             "<label>%s</label>" + " <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
                                     + "</select><input type=\"text\" class=\"toDate search"
-                                    + " sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></td></tr>",
+                                    + " sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
                             getLanguageValue("TO"), searchColumnToId, searchColumnName, searchColumnToId));
-                    if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK) && getDataColumnToAddDefaultDateSerach() != null
+                    if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
+                            && getDataColumnToAddDefaultDateSerach() != null
                             && getDataColumnToAddDefaultDateSerach().equalsIgnoreCase(searchColumnName))
                     {
                         setDefaultDateSetText(String.format(" setDefaultSearchDate('%s','%s','%s','%s'); ", searchFormId, searchColumnFromId,
                                 searchColumnToId, getDefaultDate()));
                     }
                 }
-                if (!autoAlignDates)
-                {
-                    out.append("</table></td>");
-                    if ((i++) % searchColumnCountLocal == 0)
-                    {
-                        out.append("</tr><tr>");
-                    }
-                }
-            }
-            if (autoAlignDates)
-            {
-                out.append("</table></td>");
-            }
-            else
-            {
-                // close the table
-                out.append("</td></tr></table>");
-                out.append("<table class=\"taglib-search-iterator\"> ");
             }
         }
         if (hiddenFields.size() > 0)
         {
             int j = 1;
-            out.append("<tr style='display:none'>");
-            out.append("<td><table class=\"taglib-search-iterator\">  <tr align=\"left\">");
+            out.append("<div style='display:none'> <div class=\"row\">");
+            out.append("<div class=\"col-md-4\"><div class=\"form-group\">  <div class=\"row\">");
             for (String searchColumnName : hiddenFields)
             {
                 String searchColumnNameTmp[] = searchColumnName.split("=", -1);
@@ -531,7 +472,7 @@ public class DataTableTag extends DataTableTagAttributes
                 }
                 if (searchFieldHTML.containsKey(searchColumnName))
                 {
-                    out.append(String.format("<td>%s</td>", searchFieldHTML.get(searchColumnName)));
+                    out.append(String.format("<div class=\"col-md-4\">%s</div>", searchFieldHTML.get(searchColumnName)));
                 }
                 else
                 {
@@ -573,17 +514,13 @@ public class DataTableTag extends DataTableTagAttributes
                         }
                         selectValueText.append("</select>");
                     }
-                    out.append(String.format("<td><label>%s</label><br/> <select id=\"%s\">%s</select> %s</td>",
+                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
                             getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(), selectValueText.toString()));
-                    if ((j++) % searchColumnCountLocal == 0)
-                    {
-                        out.append("</tr><tr align=\"left\">");
-                    }
                 }
             }
-            out.append("</tr></table></td></tr>");
+            out.append("</div></div></div>");
         }
-        out.append("</table><br/><hr><br/>");
+        out.append("</div><br/><hr><br/>");
         out.append(String.format("<input id='search-button' class='search-button' TYPE='submit' value='" + getLanguageValue("SEARCH_BUTTON")
                 + "' onclick='%s.draw(true);return false;'/> ", tableIdentifier));
         out.append(
@@ -935,7 +872,7 @@ public class DataTableTag extends DataTableTagAttributes
     {
         try
         {
-            return columnNameKey.replace("table.", StringPool.BLANK).replace(StringPool.PERIOD , StringPool.UNDERLINE);
+            return columnNameKey.replace("table.", StringPool.BLANK).replace(StringPool.PERIOD, StringPool.UNDERLINE);
         }
         catch (RuntimeException e)
         {
@@ -1150,28 +1087,28 @@ public class DataTableTag extends DataTableTagAttributes
         if (Boolean.valueOf(addVisible))
         {
             addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button " + formId
-                    + "_addbutton\" onclick=\"" + portletId + "addRecord()\" type=\"Button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD")
+                    + "_addbutton\" onclick=\"" + portletId + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD")
                     + "\" /></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
         {
-            importButtonHTML = "<input id=\"import-button\" class=\"import-button\" type=\"Button\" value=\"" + getLanguageValue("IMPORT")
+            importButtonHTML = "<input id=\"import-button\" class=\"import-button\" type=\"button\" value=\"" + getLanguageValue("IMPORT")
                     + "\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "'," + tableIdentifier + ",'#"
                     + formId + "','','json');\"  />";
-            exportButtonHTML = "<input id=\"export-button\" class=\"export-button\" type=\"Button\" value=\"" + getLanguageValue("EXPORT")
+            exportButtonHTML = "<input id=\"export-button\" class=\"export-button\" type=\"button\" value=\"" + getLanguageValue("EXPORT")
                     + "\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier + ",'#" + formId
                     + "','','json');\" style=\"display: none;\"  />";
         }
         if (Boolean.valueOf(deleteVisible))
         {
-            deleteButtonHTML = "<input id=\"delete-button\" class=\"delete-button\" type=\"Button\" value=\"" + getLanguageValue("DELETE")
+            deleteButtonHTML = "<input id=\"delete-button\" class=\"delete-button\" type=\"button\" value=\"" + getLanguageValue("DELETE")
                     + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + createFormURL + "'," + tableIdentifier + ",'#" + formId
                     + "','','json');\" style=\"display: none;\" />";
         }
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         {
             String searchFormId = tableIdentifier + "-search";
-            searchButtonHTML = String.format("<input id=\"search-button\"  class=\"search-button\" type=\"Button\" value=\""
+            searchButtonHTML = String.format("<input id=\"search-button\"  class=\"search-button show-search\" type=\"Button\" value=\""
                     + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\" />", searchFormId, formId);
         }
         out.append(String.format("<div class=\"actions\">%s %s %s %s %s %s</div>", addButtonHTML, searchButtonHTML, importButtonHTML,
