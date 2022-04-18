@@ -42,8 +42,8 @@
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = renderResponse.createRenderURL();
-	renderURL.setWindowState(WindowState.NORMAL);
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL.setWindowState(LiferayWindowState.NORMAL);
 
 	PortletURL actionURL = renderResponse.createActionURL();
 	actionURL.setWindowState(WindowState.NORMAL);

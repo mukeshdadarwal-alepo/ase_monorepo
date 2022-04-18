@@ -1,6 +1,7 @@
-package com.alepo.se.administrator.portlet;
+package com.alepo.se.administrator.web.portlet;
 
-import com.alepo.se.administrator.portlet.util.AdministratorUtilPortlet;
+import com.alepo.se.administrator.portlet.AdministratorUtilPortlet;
+import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

@@ -124,7 +124,7 @@
 	<portlet>
 		<portlet-name>systemconfiguration</portlet-name>
 		<display-name>System Configuration</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.SystemConfigurationPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.web.portlet.SystemConfigurationPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
@@ -163,7 +163,7 @@
 	<portlet>
 		<portlet-name>groupedconfiguration</portlet-name>
 		<display-name>Grouped Configuration</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.SystemConfigurationPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.web.portlet.SystemConfigurationPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
@@ -202,7 +202,7 @@
 	<portlet>
 		<portlet-name>pipelineportlet</portlet-name>
 		<display-name>Operations Workflow</display-name>
-		<portlet-class>com.alepo.se.administrator.action.PipelineWorkflowAction</portlet-class>
+		<portlet-class>com.alepo.se.administrator.web.portlet.PipelineWorkflowPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
@@ -210,6 +210,10 @@
 		<init-param>
 			<name>view-template</name>
 			<value>/workflow/pipeline_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/managepermission_view.jsp</value>
 		</init-param>
 		<expiration-cache>0</expiration-cache>
 		<supports>
@@ -276,7 +280,7 @@
 	<portlet>
 		<portlet-name>versioninfo</portlet-name>
 		<display-name>Version Info</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.VersionInfoPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.web.portlet.VersionInfoPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
@@ -346,7 +350,7 @@
 	<portlet>
 		<portlet-name>audittrail</portlet-name>
 		<display-name>Audit Trail</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.AuditTrailPortlet</portlet-class>
+		<portlet-class>com.alepo.se.administrator.web.portlet.AuditTrailPortlet</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>

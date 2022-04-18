@@ -1,6 +1,7 @@
-package com.alepo.se.administrator.portlet;
+package com.alepo.se.administrator.web.portlet;
 
 import com.alepo.se.administrator.model.ActionLog;
+import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailCompareVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailDetailVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailHistoryVO;

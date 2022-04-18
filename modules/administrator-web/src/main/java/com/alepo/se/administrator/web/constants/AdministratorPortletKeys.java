@@ -1,5 +1,5 @@
 
-package com.alepo.se.administrator.constants;
+package com.alepo.se.administrator.web.constants;
 
 /**
  * @author jitendra.jaware
