@@ -18,7 +18,7 @@ Export-Package: \
 	com.alepo.se.administrator.utils,\
 	com.alepo.se.administrator.processor.ajax,\
 	com.alepo.se.administrator.processor.list,\
-	com.alepo.se.administrator.portlet.util,\
+	com.alepo.se.administrator.portlet,\
 	net.padlocksoftware.padlock.license,\
 	com.alepo.se.administrator.conf.*,\
 	com.alepo.se.administrator.util.*,\
