@@ -12,7 +12,3 @@ Export-Package: \
 	com.alepo.se.taglib.util
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../liferay-extension-service/service.xml
--sources: true
-Web-ContextPath: /SystemUserImportHookExt
--jsp: *.jsp,*.jspf
--plugin.jsp: com.liferay.ant.bnd.jsp.JspAnalyzerPlugin

@@ -18,7 +18,6 @@ import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.model.impl.RoleImpl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -81,8 +80,12 @@ public final class RoleBasedAccessUtility
             String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("ROLEBASEACCESS.ROLEQUERY");
             String[] sqlRoleQueryFilter = new String[]{"VIEW", portletNameVar};
             Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-            classMap.put("Role_", RoleImpl.class);
-            List<Role> roleList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, sqlRoleQueryFilter, classMap, null);
+            classMap.put("Role_", Role.class);
+            // TODO : Check why the query is used
+            // List<Role> roleList = (List)
+            // CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery,
+            // sqlRoleQueryFilter, classMap, null);
+            List<Role> roleList = (List) RoleLocalServiceUtil.getRoles(0, RoleLocalServiceUtil.getRolesCount());
             for (Role role : roleList)
             {
                 Long roleId = role.getRoleId();
