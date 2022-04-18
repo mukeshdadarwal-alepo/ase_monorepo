@@ -3,5 +3,7 @@
 <display>
 	<category name="Liferay Extensions">
 		<portlet id="logintracker" />
+		<portlet id="liferayusers" />
+		<portlet id="managerba" />
 	</category>
 </display>
