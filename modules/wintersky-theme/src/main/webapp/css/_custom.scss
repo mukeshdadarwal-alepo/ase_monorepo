@@ -124,3 +124,8 @@ body {
 #alepo-systemconfiguration-form input.form-control {
     width: 90% !important;
 }
+.yui3-widget-hd.modal-header {
+    color: var(--btn-outline-primary-color);
+    border-color: var(--btn-outline-primary-border-color);
+    background-color: var(--btn-outline-primary-hover-background-color);
+}
