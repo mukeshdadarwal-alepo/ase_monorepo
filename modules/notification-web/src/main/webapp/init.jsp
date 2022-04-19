@@ -42,6 +42,7 @@
 <%@page import="com.alepo.se.notification.processors.intf.EventProducerIntf"%>
 <%@page import="com.alepo.se.notification.utils.*"%>
 <%@page import="com.alepo.se.notification.processors.impl.*"%>
+<%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
