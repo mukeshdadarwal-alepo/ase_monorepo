@@ -35,6 +35,7 @@
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
+<%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
