@@ -948,7 +948,7 @@ public final class UIHelper
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
-        return Arrays.stream(request.getParameterMap().get(param)).map(item -> item == null ? StringPool.BLANK : item).toArray(String[]::new);
+        return Arrays.stream(request.getParameterMap().get(param + "[]")).map(item -> item == null ? StringPool.BLANK : item).toArray(String[]::new);
     }
 
 
