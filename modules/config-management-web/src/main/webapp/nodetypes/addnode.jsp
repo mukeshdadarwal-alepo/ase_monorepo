@@ -28,7 +28,7 @@
 	    cloneNode = ConfNodeLocalServiceUtil.getConfNode(recId);
 	    actionURL.setParameter("CMD", "cloneNode");	
 	}
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("isMaster").eq(1)).add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(request.getParameter("nodeType")))).add(PropertyFactoryUtil.forName("recId").ne(record.getRecId()));
+	DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("isMaster").eq(1)).add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(request.getParameter("nodeType")))).add(PropertyFactoryUtil.forName("recId").ne(record.getRecId()));
 	List ls = ConfNodeLocalServiceUtil.dynamicQuery(query);
 	
 	

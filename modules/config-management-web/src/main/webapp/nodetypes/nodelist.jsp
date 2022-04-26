@@ -10,7 +10,7 @@
 <%@page import="com.alepo.product.ase.model.ConfNodeType"%>
 
 <%
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNodeType.class);
+DynamicQuery query = ConfNodeTypeLocalServiceUtil.dynamicQuery();
 List<Object> items =new ArrayList<Object>();
 items = ConfNodeTypeLocalServiceUtil.dynamicQuery(query);
 %>

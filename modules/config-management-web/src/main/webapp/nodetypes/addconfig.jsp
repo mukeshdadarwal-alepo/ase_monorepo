@@ -73,15 +73,14 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 	if(isGlobal.equals("1")){
 	 	// get cluster specific operations...
 	 	long nodeTypeId = GetterUtil.getLong(request.getParameter("nodeType"));
-	 	DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class).add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
+	 	DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
 		commands = ConfNodeLocalServiceUtil.dynamicQuery(query);		
 	 	
 	}else{
 	    // get cluster specific operations... and node specific operations...
 	    ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(request.getParameter("nodeType")));
 	    
-	    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
-	    .add(RestrictionsFactoryUtil.or(
+	    DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.or(
 	            RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),PropertyFactoryUtil.forName("isGlobal").eq(1))
 	            ,
 	            RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getRecId()),PropertyFactoryUtil.forName("isGlobal").eq(0))

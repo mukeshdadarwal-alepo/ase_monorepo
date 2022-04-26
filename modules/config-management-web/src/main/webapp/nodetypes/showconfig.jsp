@@ -33,7 +33,7 @@
 	
 	boolean isMaster = true;
 	if(request.getParameter("global")!=null && request.getParameter("global").equals("1") ){
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(record.getNodeType()));
+		DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(record.getNodeType()));
 		List ls = ConfNodeLocalServiceUtil.dynamicQuery(query);
 		 if(ls.size() > 0){
 		     isMaster = true;

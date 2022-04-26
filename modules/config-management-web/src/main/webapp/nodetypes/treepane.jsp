@@ -65,16 +65,16 @@
 		showconfig.setParameter("nodeType",""+type.getRecId());
 				
 		// get Nodes
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+		DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
 		List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query.addOrder(OrderFactoryUtil.asc("host")));
 		
 		// get logs
-		DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(LogPath.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+		DynamicQuery query1 =  LogPathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
 		List logfiles = LogPathLocalServiceUtil.dynamicQuery(query1.addOrder(OrderFactoryUtil.asc("pathName")));
 		
 		
 		// get logs
-		DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(1)).add(PropertyFactoryUtil.forName("isHidden").eq(0));
+		DynamicQuery query2 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(1)).add(PropertyFactoryUtil.forName("isHidden").eq(0));
 		List configfiles = ConfFilePathLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("pathName")));
 		
 	%>
@@ -93,7 +93,7 @@
 							
 							
 							// get logs
-							DynamicQuery query3 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class).add(PropertyFactoryUtil.forName("nodeType").eq(node.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
+							DynamicQuery query3 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(node.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
 							List configfilesnode = ConfFilePathLocalServiceUtil.dynamicQuery(query3.addOrder(OrderFactoryUtil.asc("pathName")));
 							
 					%>		

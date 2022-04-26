@@ -44,7 +44,7 @@
 								for(ConfNodeType nodetype : nodetypes){
 								    
 								 // get Nodes
-									DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
+									DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
 									List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);										
 							%>	
 								<div class="statuspane">

@@ -75,7 +75,7 @@ OCS_HOME=OCS_HOME+"/Logs/Trace";
 
 LogPath logpath=null;
 
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(
                             PropertyFactoryUtil.forName("path").eq(OCS_HOME));
 
                          
