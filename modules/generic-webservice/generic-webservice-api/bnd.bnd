@@ -1,4 +1,4 @@
-Bundle-Name: generic-webservice-api
+Bundle-Name: Generic Webservice API
 Bundle-SymbolicName: com.alepo.product.ase.api
 Bundle-Version: 12.0.0
 Revision: HEAD
