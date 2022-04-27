@@ -3,5 +3,8 @@
 <display>
 	<category name="Liferay Extensions">
 		<portlet id="logintracker" />
+		<portlet id="liferayusers" />
+		<portlet id="managerba" />
+		<portlet id="managepipelinepermission" />
 	</category>
 </display>

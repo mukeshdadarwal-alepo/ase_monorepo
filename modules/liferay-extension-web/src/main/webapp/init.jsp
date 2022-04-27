@@ -2,7 +2,7 @@
 <%@page import="javax.portlet.PortletURL"%>
 <%@page import="javax.portlet.ResourceURL"%>
 <%@ taglib uri="http://java.sun.com/portlet_2_0" prefix="portlet" %>
-
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://liferay.com/tld/aui" prefix="aui" %>
 <%@ taglib uri="http://liferay.com/tld/portlet" prefix="liferay-portlet" %>
 <%@ taglib uri="http://liferay.com/tld/theme" prefix="liferay-theme" %>
@@ -21,6 +21,7 @@
 <%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
+<%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
@@ -31,14 +32,18 @@
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
+<%@page import="com.alepo.se.taglib.util.*"%>
+<%@page import="com.alepo.se.extension.model.*"%>
+<%@page import="com.alepo.se.extension.service.*"%>
+<%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = renderResponse.createRenderURL();
-	renderURL.setWindowState(WindowState.NORMAL);
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL.setWindowState(LiferayWindowState.NORMAL);
 
 	PortletURL actionURL = renderResponse.createActionURL();
 	actionURL.setWindowState(WindowState.NORMAL);
