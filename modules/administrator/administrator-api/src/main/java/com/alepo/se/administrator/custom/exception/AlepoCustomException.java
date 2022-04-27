@@ -9,7 +9,8 @@ import com.alepo.se.administrator.utils.StatusCodeUtil;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AlepoCustomException extends exception and implements Alepo's custom exception.
+ * The class AlepoCustomException extends exception and implements Alepo's custom
+ * exception.
  */
 public class AlepoCustomException extends Exception implements AlepoException
 {
@@ -51,17 +52,18 @@ public class AlepoCustomException extends Exception implements AlepoException
 
 
     /**
-     * Instantiates a new Alepo custom exception based on operation and Alepo roll back exception.
+     * Instantiates a new Alepo custom exception based on operation and Alepo roll back
+     * exception.
      *
      * @param operation the operation
      * @param exception the exception
      */
     public AlepoCustomException(String operation, AlepoRollBackException exception)
     {
-		Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, exception.getErrorKey(), exception.getArg());
+        Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, exception.getErrorKey(), exception.getArgs());
         this.errorKey = exception.getErrorKey();
         this.errorCode = status.getStatusCode();
-        this.setArgs(exception.getArg());
+        this.setArgs(exception.getArgs());
         this.errorMessage = status.getStatusMessage();
     }
 
@@ -101,7 +103,8 @@ public class AlepoCustomException extends Exception implements AlepoException
 
 
     /**
-     * Instantiates a new Alepo custom exception based on operation, error key and multiple arguments.
+     * Instantiates a new Alepo custom exception based on operation, error key and
+     * multiple arguments.
      * 
      * @param operation the operation
      * @param errorKey the error key
@@ -114,7 +117,8 @@ public class AlepoCustomException extends Exception implements AlepoException
 
 
     /**
-     * Instantiates a new Alepo custom exception based on operation, error key, throwable exception and multiple arguments.
+     * Instantiates a new Alepo custom exception based on operation, error key, throwable
+     * exception and multiple arguments.
      *
      * @param operation the operation
      * @param errorKey the error key
@@ -183,7 +187,8 @@ public class AlepoCustomException extends Exception implements AlepoException
 
 
     /**
-     * Sets the error key based on Alepo roll back exception, operation, error key and multiple arguments.
+     * Sets the error key based on Alepo roll back exception, operation, error key and
+     * multiple arguments.
      * 
      * @param exception the exception
      * @param operation the operation

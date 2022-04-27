@@ -4,7 +4,7 @@
 package com.alepo.se.administrator.processor.ajax;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.liferay.portal.kernel.dao.orm.Junction;
 import com.liferay.portal.kernel.util.DateUtil;
 

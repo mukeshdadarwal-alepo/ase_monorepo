@@ -22,8 +22,6 @@ import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPersiste
 import com.alepo.se.administrator.service.persistence.CustomQueryFinder;
 import com.alepo.se.administrator.service.persistence.CustomQueryPersistence;
 import com.alepo.se.administrator.service.persistence.DataTableViewPreferencesPersistence;
-import com.alepo.se.administrator.service.persistence.HelpDocConfigurationPersistence;
-import com.alepo.se.administrator.service.persistence.HelpDocPersistence;
 import com.alepo.se.administrator.service.persistence.LanguageResourcesPersistence;
 import com.alepo.se.administrator.service.persistence.LogedInTableauClientIpPersistence;
 import com.alepo.se.administrator.service.persistence.OperationLimitsPersistence;
@@ -500,12 +498,6 @@ public abstract class PipelineProcessorsLocalServiceBaseImpl
 	@Reference
 	protected DataTableViewPreferencesPersistence
 		dataTableViewPreferencesPersistence;
-
-	@Reference
-	protected HelpDocPersistence helpDocPersistence;
-
-	@Reference
-	protected HelpDocConfigurationPersistence helpDocConfigurationPersistence;
 
 	@Reference
 	protected LanguageResourcesPersistence languageResourcesPersistence;

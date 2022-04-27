@@ -4,8 +4,8 @@ Bundle-Version: 12.0.0
 Revision: HEAD
 Branch: main
 Export-Package: \
-	org.json,\
-	com.google.gson,\
+	org.json.*,\
+	com.google.gson.*,\
 	com.alepo.se.administrator.exception,\
 	com.alepo.se.administrator.model,\
 	com.alepo.se.administrator.service,\
@@ -18,10 +18,12 @@ Export-Package: \
 	com.alepo.se.administrator.utils,\
 	com.alepo.se.administrator.processor.ajax,\
 	com.alepo.se.administrator.processor.list,\
-	com.alepo.se.administrator.portlet.util,\
+	com.alepo.se.administrator.portlet,\
 	net.padlocksoftware.padlock.license,\
 	com.alepo.se.administrator.conf.*,\
 	com.alepo.se.administrator.util.*,\
+	com.alepo.se.administrator.datatable.list,\
+	com.alepo.se.administrator.rba.config,\
 	com.alepo.se.workflow.*
 Import-Package: \
 	!com.thoughtworks.xstream.*,\

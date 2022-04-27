@@ -6,7 +6,7 @@ package com.alepo.se.workflow.helper;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;

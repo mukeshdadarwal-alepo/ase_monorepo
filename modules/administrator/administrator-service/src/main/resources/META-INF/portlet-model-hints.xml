@@ -9,6 +9,7 @@
 		<field name="tableName" type="String" />
 		<field name="recordId" type="String" />
 		<field name="IPAddress" type="long" />
+		<field name="comments" type="String" />
 		<field name="actionLogData" type="String" />
 	</model>
 	<model name="com.alepo.se.administrator.model.CustomFieldsEntity">
@@ -35,20 +36,6 @@
 		<field name="hiddenColumns" type="String" />
 		<field name="searchColumns" type="String" />
 		<field name="columnOrder" type="String" />
-	</model>
-	<model name="com.alepo.se.administrator.model.HelpDoc">
-		<field name="helpDocId" type="long" />
-		<field name="pointer" type="String" />
-		<field name="link" type="String" />
-		<field name="description" type="String" />
-		<field name="helpDocConfigurationId" type="long" />
-	</model>
-	<model name="com.alepo.se.administrator.model.HelpDocConfiguration">
-		<field name="helpDocConfigurationId" type="long" />
-		<field name="pagename" type="String" />
-		<field name="url" type="String" />
-		<field name="suffix" type="String" />
-		<field name="urlparameters" type="String" />
 	</model>
 	<model name="com.alepo.se.administrator.model.LanguageResources">
 		<field name="languageKey" type="String" />

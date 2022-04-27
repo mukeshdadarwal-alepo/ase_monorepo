@@ -157,6 +157,21 @@ public interface ActionLogModel extends BaseModel<ActionLog> {
 	public void setIPAddress(long IPAddress);
 
 	/**
+	 * Returns the comments of this action log.
+	 *
+	 * @return the comments of this action log
+	 */
+	@AutoEscape
+	public String getComments();
+
+	/**
+	 * Sets the comments of this action log.
+	 *
+	 * @param comments the comments of this action log
+	 */
+	public void setComments(String comments);
+
+	/**
 	 * Returns the action log data of this action log.
 	 *
 	 * @return the action log data of this action log

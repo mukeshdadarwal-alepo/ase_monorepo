@@ -10,6 +10,7 @@ import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
+import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
@@ -45,8 +46,6 @@ import org.osgi.service.component.annotations.Reference;
 public class DelegateHandler implements DelegateHandlerService
 {
 
-    /** The delegate request handler_. */
-    private static DelegateHandler delegateRequestHandler_ = null;
     /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
     /** The delegate map_. */
@@ -72,7 +71,6 @@ public class DelegateHandler implements DelegateHandlerService
     public DelegateHandler()
     {
         _logger.info("DelegateHandler constructor");
-        delegateRequestHandler_ = this;
         initializeProcessors();
     }
 
@@ -84,7 +82,7 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public static synchronized DelegateHandler getInstance()
     {
-        return delegateRequestHandler_;
+        return new DelegateHandler();
     }
 
 
@@ -188,7 +186,7 @@ public class DelegateHandler implements DelegateHandlerService
             }
             catch (Throwable e)
             {
-                _logger.error("Failed To Initialize Operation [" + operationVO.getOperationName() + "] - " + e.getMessage(), e);
+                _logger.error("Failed To Initialize Operation [" + operationVO.getOperationName() + "] - " + e.getMessage());
             }
         }
         _logger.info("cleaning processor map for future garbage collection of dynamically created operations");
@@ -418,7 +416,7 @@ public class DelegateHandler implements DelegateHandlerService
                 object = DelegateHandlerThreadLocal.getThreadObect();
                 object.setContext(ctx);
                 commitException = false;
-                _transactionHandlerLocalService.process(commitHandlerVO);
+                TransactionHandlerLocalServiceUtil.process(commitHandlerVO);
                 if (object.getErrorResponse() != null)
                 {
                     response = object.getErrorResponse();
