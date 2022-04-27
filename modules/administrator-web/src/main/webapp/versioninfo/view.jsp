@@ -9,7 +9,7 @@
 <%@page import="com.liferay.portal.kernel.util.PropertiesUtil"%>
 <%@page import="java.util.Properties"%>
 <%@page import="java.util.List"%>
-<%@page import="com.alepo.se.administrator.portlet.VersionInfo"%>
+<%@page import="com.alepo.se.administrator.web.portlet.VersionInfo"%>
 <script>
 	jQuery(document).ready(function() {
 		oTableImportTemplates = jQuery('#versioninfo-table').dataTable({

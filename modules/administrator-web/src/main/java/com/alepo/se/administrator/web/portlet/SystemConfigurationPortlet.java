@@ -1,7 +1,8 @@
-package com.alepo.se.administrator.portlet;
+package com.alepo.se.administrator.web.portlet;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.SystemConfigurations;
+import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;

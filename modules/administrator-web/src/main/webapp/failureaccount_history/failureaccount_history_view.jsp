@@ -21,12 +21,9 @@
 		}
 	}
 %>
-
-
-
 <alepo-datatable:datatable tableIdentifier="oTablehistoryLog"	
 	datatableColumns="
-		details,
+		null,
 		table.operationserrorhistory.userId,		
 		table.operationserrorhistory.operationerrorcode,
 		table.operationserrorhistory.operationerrormessage,
@@ -50,12 +47,10 @@
 	entityClass="<%=OperationsErrorHistory.class.getName()%>"
 	hidddenColumnsIndex="8,9,11" 
 	aaSorting="[[ 9, \"desc\" ]]"
-	addVisible="false" 
+	addVisible="false"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	defaultDate="0" 
     dataColumnToAddDefaultDateSerach="table.operationserrorhistory.eventdate">
-	<fnrender columnIndex="0">
-		return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="operationHistoryActiveDetails(this)">';
-	</fnrender>
 	<fnrender columnIndex="4">
 		return '<div style="max-width:100px; word-wrap: break-word;">' + row['displayeventname'].replace(".0","") + '</div>';
 	</fnrender>
@@ -72,12 +67,13 @@
 <script type="text/javascript">
 	var oTablehistoryLog;
 	
-	function fnFormatOperationHistoryActiveDetails (aData )
+	function fnFormatOperationHistoryActiveDetails(aData )
 	{
+		console.log('aData',aData);
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + $(aData['displayeventname']).html(); + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['displayeventname']; + '</td>';
 		sOut += '</tr>';
 		sOut += '<tr>';
 		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['commandname'] + '</td>';
@@ -86,33 +82,15 @@
 		sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['SOURCE'] + '</td>';
 		sOut += '</tr>';		
 		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + $(aData['EVENTLOGINDEX']).html(); + '</td>';
+		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + aData['COMMENTS'] + '</td>';
 		sOut += '</tr>';				
 		sOut += '</table>';
 		return sOut;
 	}
-		
-	function operationHistoryActiveDetails(id) 
-	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    oTablehistoryLog.fnClose(nTr);
-		}
-		else
-		{
-		   /* Open this row */
-		   id.src = "/wintersky-theme/images/ase/minus.png";
-		   var aData = oTablehistoryLog.fnGetData( nTr );
-		   oTablehistoryLog.fnOpen(nTr, fnFormatOperationHistoryActiveDetails(aData), 'details');
-		}
-	}
-	
+
 	$(document).ready(function() {
 		// Add event listener for opening and closing details
-		$('#oTableSystemConfiguration-table tbody').on('click', 'td.dt-control', function() {
+		$('#oTablehistoryLog-table tbody').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTablehistoryLog.row(tr);
 
