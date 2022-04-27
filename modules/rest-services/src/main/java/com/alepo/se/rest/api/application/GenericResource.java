@@ -1,19 +1,19 @@
 package com.alepo.se.rest.api.application;
 
 import com.alepo.se.rest.api.pojo.RestResponse;
-/*import com.alepo.se.config.management.model.ConfNodeType;
-import com.alepo.se.config.management.service.ConfNodeTypeLocalServiceUtil;
-
-import com.alepo.secondary.model.ConfNode;
-import com.alepo.secondary.service.ConfNodeLocalServiceUtil;
-import com.liferay.counter.kernel.service.CounterLocalServiceUtil;*/
-
-import java.util.Collection;
-import java.util.Collections;
+/*
+ * import com.alepo.se.config.management.model.ConfNodeType; import
+ * com.alepo.se.config.management.service.ConfNodeTypeLocalServiceUtil;
+ * 
+ * import com.alepo.secondary.model.ConfNode; import
+ * com.alepo.secondary.service.ConfNodeLocalServiceUtil; import
+ * com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+ */
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.GET;
+import javax.ws.rs.PUT;
 import javax.ws.rs.HeaderParam;
 import javax.ws.rs.POST;
 import javax.ws.rs.Path;
@@ -144,16 +144,39 @@ public class GenericResource extends RestResource
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
         formParams.add("operation", operationName);
-        /*ConfNodeType confNodeType = ConfNodeTypeLocalServiceUtil.createConfNodeType(CounterLocalServiceUtil.increment(ConfNodeType.class.getName()));
-        confNodeType.setTypeName("typeName");
-        confNodeType.setDescription("description");
-        ConfNodeTypeLocalServiceUtil.addConfNodeType(confNodeType);
-        //
-        ConfNode confNode = ConfNodeLocalServiceUtil.createConfNode(CounterLocalServiceUtil.increment(ConfNode.class.getName()));
-        confNode.setPort(8888);
-        ConfNodeLocalServiceUtil.addConfNode(confNode);*/
+        /*
+         * ConfNodeType confNodeType =
+         * ConfNodeTypeLocalServiceUtil.createConfNodeType(CounterLocalServiceUtil.
+         * increment(ConfNodeType.class.getName())); confNodeType.setTypeName("typeName");
+         * confNodeType.setDescription("description");
+         * ConfNodeTypeLocalServiceUtil.addConfNodeType(confNodeType); // ConfNode
+         * confNode =
+         * ConfNodeLocalServiceUtil.createConfNode(CounterLocalServiceUtil.increment(
+         * ConfNode.class.getName())); confNode.setPort(8888);
+         * ConfNodeLocalServiceUtil.addConfNode(confNode);
+         */
         //
         RestResponse restResponse = this.getRestLocalService().initializePipeline();
+        return restResponse.createResponse(true);
+    }
+
+
+    /**
+     * Perform operation on subscriber.
+     *
+     * @param authHeader the auth header
+     * @param subscriberId the subscriber id
+     * @param operationName the operation name
+     * @param formParams the form params
+     * @return the response
+     */
+    @PUT
+    @Path("clearQueries")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
+    public Response sqlQueries(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName)
+    {
+        RestResponse restResponse = this.getRestLocalService().clearQueries();
         return restResponse.createResponse(true);
     }
 }
