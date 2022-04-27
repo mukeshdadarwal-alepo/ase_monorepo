@@ -27,15 +27,15 @@ public class TRTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
 
     /** The dependson. */
     private String dependson;
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
-    Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    Log _logger = LogFactoryUtil.getLog(TRTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doInitBody()
      */
     @Override
@@ -46,7 +46,9 @@ public class TRTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -55,7 +57,9 @@ public class TRTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -155,8 +159,12 @@ public class TRTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

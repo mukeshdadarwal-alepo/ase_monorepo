@@ -33,7 +33,7 @@ public class SpanTagHandler extends AlepoBodyTagSupport implements DynamicAttrib
 	/** The tag attributes. */
 	private Map<String, Object> tagAttributes = new HashMap<String, Object>();
 	/** The _logger. */
-	Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+	Log _logger = LogFactoryUtil.getLog(SpanTagHandler.class);
 
 	/*
 	 * (non-Javadoc)

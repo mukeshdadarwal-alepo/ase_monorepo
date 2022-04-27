@@ -70,7 +70,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     /** The s pagination type. */
     protected String sPaginationType = "full_numbers";
     /** The s dom. */
-    protected String sDom = "<\"alptabletop\"lB>rtip<\"alptablebottom\">";
+    protected String sDom = "<\"alptabletop\"lB>r<\"alptablewrapper\"t>ip<\"alptablebottom\">";
     /** The b auto width. */
     protected String bAutoWidth = "false";
     /** The aa sorting. */

@@ -34,7 +34,7 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
     
     /** The _logger. */
-    Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    Log _logger = LogFactoryUtil.getLog(MessageTagHandler.class);
 
 
     /* (non-Javadoc)

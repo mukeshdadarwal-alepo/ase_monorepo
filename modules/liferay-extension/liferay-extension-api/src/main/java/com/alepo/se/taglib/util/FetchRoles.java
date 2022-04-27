@@ -70,7 +70,8 @@ public class FetchRoles {
 		Map<String, String> portletFieldMandatoryMap = new ConcurrentSkipListMap<String, String>(
 				String.CASE_INSENSITIVE_ORDER);
 		Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();
-		String portletNameVar = portletNameSpace.substring(1, portletNameSpace.length() - 1);
+		//String portletNameVar = portletNameSpace.substring(1, portletNameSpace.length() - 1);
+		String portletNameVar = portletNameSpace;
 		PortletMapClass portletMapClass = null;
 		HttpSession session = null;
 		if (fromEditPermissionPage) {

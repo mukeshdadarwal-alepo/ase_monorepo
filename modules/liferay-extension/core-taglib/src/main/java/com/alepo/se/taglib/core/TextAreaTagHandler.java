@@ -27,12 +27,13 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
 
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
-    Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    Log _logger = LogFactoryUtil.getLog(TextAreaTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -41,7 +42,9 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -145,8 +148,12 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

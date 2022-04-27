@@ -42,7 +42,7 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
     
     /** The Constant _logger. */
-    private static final Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    private static final Log _logger = LogFactoryUtil.getLog(ConfigSelect.class);
 
 
     /* (non-Javadoc)

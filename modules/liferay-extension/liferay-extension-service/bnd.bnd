@@ -6,3 +6,6 @@ Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
+Export-Package:\
+	com.alepo.se.extension.service.impl,\
+	com.alepo.se.extension.model.impl
