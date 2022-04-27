@@ -1,9 +1,10 @@
 package com.alepo.se.theme;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
@@ -29,9 +30,66 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     {
         contextObjects.put("sample_text", "This is some sample text");
         contextObjects.put("show_control_menu", canShowControl(httpServletRequest));
-        contextObjects.put("globalDateFormat", AjaxHelper.getAlepoDateFormat());
-        contextObjects.put("globalTimeFormat", AjaxHelper.getAlepoTimeFormat());
-        contextObjects.put("globalServerDateTime", AjaxHelper.formatDate(new Date()));
+        contextObjects.put("globalDateFormat", globalDateFormat());
+        contextObjects.put("globalTimeFormat", globalTimeFormat());
+        contextObjects.put("globalServerDateTime", globalServerDateTime());
+    }
+
+
+    private String globalServerDateTime()
+    {
+        String dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
+        try
+        {
+            dateFormat = AjaxHelper.formatDate(new Date());
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Administrator module not initialized ! SystemException:" + e.getMessage());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+        }
+        return dateFormat;
+    }
+
+
+    private String globalTimeFormat()
+    {
+        String dateFormat = "HH:mm:ss";
+        try
+        {
+            dateFormat = AjaxHelper.getAlepoTimeFormat();
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Administrator module not initialized ! SystemException:" + e.getMessage());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+        }
+        return dateFormat;
+    }
+
+
+    private String globalDateFormat()
+    {
+        String dateFormat = "yyyy-MM-dd";
+        try
+        {
+            dateFormat = AjaxHelper.getAlepoDateFormat();
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Administrator module not initialized ! SystemException:" + e.getMessage());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+        }
+        return dateFormat;
     }
 
 
@@ -48,4 +106,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
             return false;
         }
     }
+
+    /** The Constant logger. */
+    private static final Log LOGGER = LogFactoryUtil.getLog(AlepoTemplateContextContributor.class);
 }
