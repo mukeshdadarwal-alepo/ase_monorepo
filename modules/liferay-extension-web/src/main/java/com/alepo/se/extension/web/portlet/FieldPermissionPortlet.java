@@ -10,6 +10,7 @@ import com.alepo.se.extension.model.PortletFieldsTable;
 import com.alepo.se.extension.service.PortletFieldsPermissionLocalServiceUtil;
 import com.alepo.se.extension.service.PortletFieldsTableLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -17,6 +18,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.IOException;
@@ -69,9 +71,9 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             String portletName = (String) request.getParameter(PORTLET_NAME);
             logger.info("portletName:" + portletName);
             // update all selected mandatory fields for portlet
-            String[] mandatoryArr = request.getParameterValues("mandatory");
+            String[] mandatoryArr = ParamUtil.getStringValues(request, "mandatory", new String[0]);
             logger.info("mandatoryArr :" + Arrays.toString(mandatoryArr));
-            String[] fieldIds = request.getParameterValues("fieldIds");
+            String[] fieldIds = ParamUtil.getStringValues(request, "fieldIds", new String[0]);
             logger.info("fieldIds length:" + fieldIds.length);
             for (String fieldId : fieldIds)
             {
@@ -92,11 +94,11 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
             listPortletFieldsTableMap.put(portletName, listPortletFieldsTableInit);
             application.setAttribute("listPortletFieldsTableMap", listPortletFieldsTableMap);
             operationOnPortletFieldsPermission(request, portletName, fieldIds);
-            String source = (String) request.getParameter("source");
+            String source = ParamUtil.getString(request, "source", StringPool.BLANK);
             logger.info("source:" + source);
-            String destination = (String) request.getParameter("destination");
+            String destination = ParamUtil.getString(request, "destination", StringPool.BLANK);
             logger.info("destination:" + destination);
-            String checkAll = request.getParameter("checkAll");
+            String checkAll = ParamUtil.getString(request, "checkAll", StringPool.BLANK);
             logger.info("checkAll:" + checkAll);
             if (!StringUtils.isEmpty(source) && !StringUtils.isEmpty(destination))
             {
@@ -185,7 +187,7 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
     private void operationOnPortletFieldsPermission(HttpServletRequest request, String portletName, String[] fieldIds)
             throws NumberFormatException, PortalException, SystemException
     {
-        String[] roleIds = request.getParameterValues("roleIds");
+        String[] roleIds = ParamUtil.getStringValues(request, "roleIds", new String[0]);
         if (roleIds != null)
         {
             logger.info("roleIds length:" + roleIds.length);
@@ -195,9 +197,10 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
                 {
                     String roleName = RoleLocalServiceUtil.getRole(Long.parseLong(roleId)).getName();
                     logger.trace("ROLENAME: " + roleName);
-                    if (null != request.getParameter("permission:" + fieldId + ":" + roleId))
+                    String paramKey = "permission" + StringPool.COLON + fieldId + StringPool.COLON + roleId;
+                    String value = ParamUtil.getString(request, paramKey, StringPool.BLANK);
+                    if (StringUtils.isNotEmpty(value))
                     {
-                        String value = (String) request.getParameter("permission:" + fieldId + ":" + roleId);
                         logger.trace("value: " + value);
                         // add permission for portlet
                         DynamicQuery queryPortletFieldsPermission = PortletFieldsPermissionLocalServiceUtil.dynamicQuery()

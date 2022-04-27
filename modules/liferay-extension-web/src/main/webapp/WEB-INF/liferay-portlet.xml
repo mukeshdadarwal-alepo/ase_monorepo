@@ -24,6 +24,13 @@
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>managerba aleposewrapper</css-class-wrapper>
 	</portlet>
+	<portlet>
+		<portlet-name>managepipelinepermission</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>managepipelinepermission aleposewrapper</css-class-wrapper>
+	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>
 		<role-link>Administrator</role-link>

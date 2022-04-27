@@ -1,30 +1,4 @@
-
-<%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.se.taglib.util.*"%>
-<%@page import="com.alepo.se.extension.model.*"%>
-<%@page import="com.alepo.se.extension.service.*"%>
-<%
-    if (request.getSession().getAttribute("filterKey") == null) {
-				Map searchMap = new HashMap();
-				searchMap.put("customerId", new ArrayList());
-				searchMap.put("recId", new ArrayList());
-				request.getSession().setAttribute("filterKey", searchMap);
-			}
-			Map search = (Map) request.getSession().getAttribute("filterKey");
-			if (search.get("customerId") == null) {
-				search.put("customerId", new ArrayList());
-			}
-			if (search.get("recId") == null) {
-				search.put("recId", new ArrayList());
-			}
-			String portletResource = request.getParameter("portletResource");
-			//TODO: To be commented
-			String portletNameVar = portletResource + "5231";
-
-			PortletMapClass portletMapClass = FetchRoles.getPortletMapClass(portletNameVar, request, user);
-			Map<Long, String> roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
-%>
 <script>
 var oTableImportTemplates;
 	jQuery(document).ready(function() {
@@ -107,11 +81,16 @@ var oTableImportTemplates;
 		document.getElementById("select:" + id).style.display = "block";
 		document.getElementById("text:" + id).style.display = "none";
 	}
+	function back(){
+		
+	}
 </script>
 <%
     actionURL.setParameter("struts_action", "/ase/fieldpermission_action");
     actionURL.setParameter("CMD", "edit");
     actionURL.setParameter("ENTITY", PortletFieldsPermission.class.getName());
+    String renderType =  ParamUtil.getString(request, "renderType","");
+    String returnURL =  ParamUtil.getString(request, "returnURL","");
 %>
 	<form id="fieldPermission-fm" action="<%=actionURL%>" method="post">
 
@@ -347,11 +326,14 @@ var oTableImportTemplates;
 		</table>
 		<br /> <br />
 		<div class="actions">
-			<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE" />"
+			<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE" />" class="btn btn-outline-primary"
 				onclick="return checkmandatoryfields();">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CLOSE" />" onclick="closePopup();"/>
+				<%if("ajax".equalsIgnoreCase(renderType)){%>
+					<input type="button" class="cancel-button" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onClick="location.href='<%=returnURL.toString()%>'"/>			    
+				<%}else{%>
+				    <input type="button" class="cancel-button" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onclick="closePopup();"/>
+				<%} %>
 		</div>
-
 	</form>
 <style>
 .portal-popup:not(.article-preview) #main-content{
