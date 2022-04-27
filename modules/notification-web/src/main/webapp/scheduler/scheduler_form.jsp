@@ -1,9 +1,4 @@
-<%@page import="com.alepo.product.ase.model.Event"%>
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-
-
 <%
 	//added ajax specific code
 	String strutsActionPath = "/notify/scheduler_action";
@@ -11,19 +6,34 @@
 	actionURL.setParameter("CMD", "AddUpdateJob");
 	actionURL.setParameter("ENTITY", EventType.class.getName());	
 	List eventNames =null;
-	DynamicQuery query1 =DynamicQueryFactoryUtil.forClass(EventType.class).add(PropertyFactoryUtil.forName("typename").eq("SCHEDULER"));
+	DynamicQuery query1 = EventTypeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("typename").eq("SCHEDULER"));
 	List eventypes = EventTypeLocalServiceUtil.dynamicQuery(query1);
 	if(eventypes!=null && eventypes.size()>0){
 		int eventId = ((EventType)eventypes.get(0)).getEventtypeid();
-		DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(Event.class).add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
+		DynamicQuery query2 = EventLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
 		eventNames = EventLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("eventname")));
 	}
 	
-	String portletId = "CronBuilder_WAR_notification5231";
+	String portletId = "CronBuilder_WAR_notification";
 	long plidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
 	
-	String schedularViewPortletId = "SchedulerView_WAR_notification5231";
+	PortletURL cronBuilderRenderURL = renderResponse.createRenderURL();
+	cronBuilderRenderURL.setWindowState(LiferayWindowState.POP_UP);
+	cronBuilderRenderURL.setParameter("plid", String.valueOf(plidVal));
+	cronBuilderRenderURL.setParameter("portletName", portletId);
+	cronBuilderRenderURL.setParameter("mvcPath", "/cronbuilder/cronbuilder_view.jsp");
+	cronBuilderRenderURL.setParameter("popupMode", "true");
+	cronBuilderRenderURL.setParameter("assignField", "[name=_SchedulerView_WAR_notification_cronText]");
+	
+	String schedularViewPortletId = "SchedulerView_WAR_notification";
 	long schedularPlidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), schedularViewPortletId);
+	
+	PortletURL helpPopupRenderURL = renderResponse.createRenderURL();
+	helpPopupRenderURL.setWindowState(LiferayWindowState.POP_UP);
+	helpPopupRenderURL.setParameter("mvcPath", "/scheduler/scheduler_help.jsp");
+	helpPopupRenderURL.setParameter("popupMode", "true");
+	helpPopupRenderURL.setParameter("CMD", "help");
+	
 %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
@@ -32,7 +42,7 @@
 	});
 	
 	function onSuccessExecute(data){		
-		oTableevent.fnDraw(false);
+		oTableScheduler.draw(true);
 	}
 	
 	function validateDate(formId){
@@ -57,25 +67,12 @@
 		$(field).prev().prev().val("");
 	}
 	function viewBuildPopup(){
-		popup('Build Cron Expression','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal %>" 
-					portletName="CronBuilder_WAR_notification5231">
-						<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
-						<liferay-portlet:param name="popupMode" value="true"/>
-						<liferay-portlet:param name="assignField" value="[name=_SchedulerView_WAR_notification5231_cronText]"/>						
-					</liferay-portlet:renderURL >');
+		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 'cronDialog', 750, 700);
 	}
 	function viewHelpPopup(){
-		popup('Help','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=schedularPlidVal %>" 
-				portletName="SchedulerView_WAR_notification5231">
-					<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
-					<liferay-portlet:param name="CMD" value="help" />
-					<liferay-portlet:param name="popupMode" value="true"/>
-				</liferay-portlet:renderURL >');
-}
+		modalPopup("test","<%=helpPopupRenderURL.toString()%>", 'helpDialog', 750, 700);
+	}
 </script> 
-	
-
-	
 
 <form id="scheduler-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 	<legend><liferay-ui:message key="EVENT_SCHEDULE_ACTIONS" /></legend>	
@@ -99,26 +96,26 @@
 		
 		<tr>
 			<td><label><liferay-ui:message key="CRON_TEXT"/><font color="red">*</font></label></td>
-			<td>
+			<td style="display: flex;">
 				<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
-				<input type="button" value="Build" onclick='viewBuildPopup();	return false;' /> 
-				<input type="button" value="Help" onclick='viewHelpPopup();	return false;' /> 
+				<input type="button" class="edit-button" value="Build" onclick='viewBuildPopup();	return false;' /> 
+				<input type="button" class="edit-button" value="Help" onclick='viewHelpPopup();return false;' /> 
 			</td>
 		</tr>			
 		<tr>
 			<td><label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label></td>
-			<td><input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
+			<td style="display: flex"><input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
 		</tr>
 		<tr>
 			<td><label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label></td>
-			<td><input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
+			<td style="display: flex"><input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
 		</tr>		
 	</table>
 	<br/>
 	<hr/>
 	<br/>
 	<div class="actions">
-		<input type="submit" class="save-button" value="Save" onclick="return validateDate('scheduler-fm');"/>
+		<input type="submit" class="save-button" value="Save"/>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
 		<input id="reset-button" type="reset" value="Reset">
 	</div>

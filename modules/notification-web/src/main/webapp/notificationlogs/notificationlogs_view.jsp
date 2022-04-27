@@ -1,11 +1,8 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@include file="../init.jsp"%>
-<alepo-core:help name="messages-guide"/>
 <%  
             
     StringBuilder templatePath = new StringBuilder(ctxPath); 
-    templatePath.append("/html/notification_contents.jsp?");    
+    templatePath.append("/notificationlogs/notification_contents.jsp?");    
     templatePath.append("nfid=");
     String eventTypeSearch="=All";
     List<EventType> list =EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
@@ -13,7 +10,7 @@
 		eventTypeSearch +=","+type.getEventtypeid()+"="+type.getTypename();
 	}
 %>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/jquery.xml2json.js?12111111"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.xml2json.js?12111111"></script>
 <style>
 .multiSelect{
 	display: inline;
@@ -41,28 +38,29 @@
 	languageKeyPrefix="SCHEDULER"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 2, 'desc' ]]"	
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=NotificationObj.class.getName() %>"
 	queryId="notification.logs_list"
-	hidddenColumnsIndex="3,6"
+	hidddenColumnsIndex="1,3,6"
 	addVisible="false"
+	deleteVisible="false"
 	deleteCMD="deleteNotificationLogs"
-	dataColumnToAddDefaultDateSerach="table.notifications.createdDate"
-	>
+	dataColumnToAddDefaultDateSerach="table.notifications.createdDate">
 	<fnrender columnIndex="4">
-		if(oObj.aData[4] == 102){
+		if(data == 102){
 			return "Success";
-		}else if(oObj.aData[4] == 100){
+		}else if(data == 100){
 			return "Failed";
 		}else{
 			return "Pending";
 		}
 	</fnrender>
 	<fnrender columnIndex="7">
-		var link =  '<input type="button" value="View Contents" onclick="return viewContents(\''+oObj.aData[0]+'\')"/>';
+		var link =  '<input type="button" value="View Contents" class="btn btn-outline-secondary" onclick="return viewContents(\''+row['notificationId']+'\')"/>';
   	  return link;
     </fnrender>
     <fnrender columnIndex="1">
-		return oObj.aData[1];
+		return data;
     </fnrender>
 	<searchColumnValues columnName="table.notifications.eventTypeIndex">
 		[multiselect]<%=eventTypeSearch %>
@@ -73,7 +71,6 @@ jQuery(document).ready(function() {
 	$( "#dialog" ).dialog({
 	    autoOpen: false,          
 	    width:600,
-		height:355,
 	    model:true   
 	});
 });	
@@ -84,7 +81,7 @@ $.getJSON(contentUrl,function(data){
 	if(data.contents !=null ||data.contents !=""){
 		var contentsObj = $.xml2json(data.contents);
 		var colData = contentsObj.column;
-		var htmlContent = "<fieldset><legend>Request Details</legend><table class='taglib-search-iterator' width='90%'>";
+		var htmlContent = "<fieldset><legend>Request Details</legend><table class='taglib-search-iterator'>";
 		var arrayLength = colData.length;
 		var dataItems;
 		for (var i = 0; i < arrayLength; i++) {
@@ -121,10 +118,10 @@ function closeDialog(elem){
 }
 </script>
 <div id="dialog" title="Notification Contents">	
-    <div style="background:#FFF;border:#ddd 1px solid;width:95%">
-		<div   id="nfcontents" style="padding:10px  10px 0 10px;height:242px;overflow:auto;"></div>		
+    <div style="background:#FFF;border:#ddd 1px solid;">
+		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
     <p style="padding:10px 10px 10px 0;"> 
-		<input type="button" onclick="return closeDialog(this)" value="Cancel" id="cancel-button" />
+		<input type="button" onclick="return closeDialog(this)" value="Cancel" class="btn btn-outline-danger" id="cancel-button" />
 	</p>
 </div>
