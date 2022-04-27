@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -948,7 +949,8 @@ public final class UIHelper
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
-        return Arrays.stream(request.getParameterMap().get(param + "[]")).map(item -> item == null ? StringPool.BLANK : item).toArray(String[]::new);
+        return Arrays.stream(ParamUtil.getStringValues(request, param + "[]")).map(item -> item == null ? StringPool.BLANK : item)
+                .toArray(String[]::new);
     }
 
 
