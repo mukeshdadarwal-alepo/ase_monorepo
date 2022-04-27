@@ -9,11 +9,11 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.messaging.Message;
-import com.liferay.portal.kernel.scheduler.SchedulerEngineHelper;
+import com.liferay.portal.kernel.messaging.MessageBusUtil;
+import com.liferay.portal.kernel.scheduler.SchedulerEngineHelperUtil;
 import com.liferay.portal.kernel.scheduler.SchedulerException;
 import com.liferay.portal.kernel.scheduler.StorageType;
 import com.liferay.portal.kernel.scheduler.Trigger;
-import com.liferay.portal.kernel.scheduler.TriggerFactory;
 import com.liferay.portal.kernel.scheduler.TriggerFactoryUtil;
 import com.liferay.portal.kernel.scheduler.TriggerState;
 import com.liferay.portal.kernel.scheduler.messaging.SchedulerResponse;
@@ -27,7 +27,6 @@ import java.util.UUID;
 
 import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 
 
 // TODO: Auto-generated Javadoc
@@ -120,7 +119,8 @@ public final class NotificationSchedulerFactory
         Message message = new Message();
         message.put("EventId", eventIdentifier);
         message.put("EventProcessingClass", eventProcessingClass);
-        _schedulerEngineHelper.schedule(trigger, StorageType.PERSISTED, "Sample description for event job: " + eventIdentifier, DESTINATION_NAME,
+        message.put("cronText", cronText);
+        SchedulerEngineHelperUtil.schedule(trigger, StorageType.PERSISTED, "Sample description for event job: " + eventIdentifier, DESTINATION_NAME,
                 message, EXCEPTIONS_MAX_SIZE);
     }
 
@@ -149,11 +149,12 @@ public final class NotificationSchedulerFactory
     {
         try
         {
+            boolean registered = MessageBusUtil.getDestination(DESTINATION_NAME).isRegistered();
             List<SchedulerRequestNotification> list = new ArrayList<SchedulerRequestNotification>();
-            List<SchedulerResponse> scheduledJobs = _schedulerEngineHelper.getScheduledJobs(GROUPNAME, StorageType.PERSISTED);
+            List<SchedulerResponse> scheduledJobs = SchedulerEngineHelperUtil.getScheduledJobs(GROUPNAME, StorageType.PERSISTED);
             for (SchedulerResponse request : scheduledJobs)
             {
-                list.add(SchedulerRequestNotification.createSchedulerRequest(request, _schedulerEngineHelper));
+                list.add(SchedulerRequestNotification.createSchedulerRequest(request));
             }
             return list;
         }
@@ -189,7 +190,7 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            _schedulerEngineHelper.unschedule(jobName, GROUPNAME, StorageType.PERSISTED);
+            SchedulerEngineHelperUtil.unschedule(jobName, GROUPNAME, StorageType.PERSISTED);
         }
         catch (Exception e)
         {
@@ -236,7 +237,7 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            _schedulerEngineHelper.pause(jobName, GROUPNAME, StorageType.PERSISTED);
+            SchedulerEngineHelperUtil.pause(jobName, GROUPNAME, StorageType.PERSISTED);
         }
         catch (Exception e)
         {
@@ -254,7 +255,7 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            _schedulerEngineHelper.resume(jobName, GROUPNAME, StorageType.PERSISTED);
+            SchedulerEngineHelperUtil.resume(jobName, GROUPNAME, StorageType.PERSISTED);
         }
         catch (Exception e)
         {
@@ -273,7 +274,7 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            TriggerState jobState = _schedulerEngineHelper.getJobState(jobName, GROUPNAME, StorageType.PERSISTED);
+            TriggerState jobState = SchedulerEngineHelperUtil.getJobState(jobName, GROUPNAME, StorageType.PERSISTED);
             return jobState.toString();
         }
         catch (Exception e)
@@ -300,10 +301,4 @@ public final class NotificationSchedulerFactory
             log.error(e);
         }
     }
-
-    @Reference
-    private SchedulerEngineHelper _schedulerEngineHelper;
-    //
-    @Reference
-    private TriggerFactory _triggerFactory;
 }

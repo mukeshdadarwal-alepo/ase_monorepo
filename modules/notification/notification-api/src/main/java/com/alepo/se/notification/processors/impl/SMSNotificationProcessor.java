@@ -13,6 +13,7 @@ import com.alepo.se.notification.processors.pojo.DataItem;
 import com.alepo.se.notification.processors.pojo.Notification;
 import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.utils.PropertiesUtil;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
@@ -42,6 +43,7 @@ import org.jsmpp.bean.SMSCDeliveryReceipt;
 import org.jsmpp.extra.NegativeResponseException;
 import org.jsmpp.extra.ResponseTimeoutException;
 import org.jsmpp.session.SMPPSession;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -49,6 +51,7 @@ import org.jsmpp.session.SMPPSession;
  * The class SMSNotificationProcessor extends Notification class to send SMS notifications
  * to the subscriber.
  */
+@Component(service = Notification.class)
 public class SMSNotificationProcessor extends Notification
 {
 
