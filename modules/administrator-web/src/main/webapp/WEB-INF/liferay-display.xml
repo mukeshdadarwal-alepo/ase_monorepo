@@ -14,7 +14,6 @@
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
 		<portlet id="convertpipeline" />
-		<portlet id="imposerestriction" />
 	</category>
 	<category name="Server Nodes">
 		<portlet id="servernodes"></portlet>
