@@ -1,5 +1,6 @@
-package com.alepo.se.rest.api.application;
+package com.alepo.se.rest.api.resource;
 
+import com.alepo.se.rest.api.application.RestApplication;
 import com.alepo.se.rest.api.pojo.RestResponse;
 /*
  * import com.alepo.se.config.management.model.ConfNodeType; import
@@ -9,6 +10,7 @@ import com.alepo.se.rest.api.pojo.RestResponse;
  * com.alepo.secondary.service.ConfNodeLocalServiceUtil; import
  * com.liferay.counter.kernel.service.CounterLocalServiceUtil;
  */
+import com.alepo.se.rest.api.service.RestResource;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
@@ -58,13 +60,13 @@ public class GenericResource extends RestResource
     @Path("{operationName}")
     @Produces(MediaType.APPLICATION_JSON)
     @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
-    public Response querySubscriberInfo(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName,
-            @Context UriInfo ui, @Context HttpServletRequest httpServletRequest)
+    public Response get(@HeaderParam("Authorization") String authHeader, @PathParam("operationName") String operationName, @Context UriInfo ui,
+            @Context HttpServletRequest httpServletRequest)
     {
         MultivaluedMap<String, String> queryParams = ui.getQueryParameters();
         queryParams.add("operation", operationName);
         RestResponse restResponse = this.getRestLocalService().get(queryParams, httpServletRequest);
-        return restResponse.createResponse(false);
+        return restResponse.createResponse(true);
     }
 
 

@@ -1,6 +1,8 @@
-package com.alepo.se.rest.api.application;
+package com.alepo.se.rest.api.resource;
 
+import com.alepo.se.rest.api.application.RestApplication;
 import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.rest.api.service.RestResource;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
