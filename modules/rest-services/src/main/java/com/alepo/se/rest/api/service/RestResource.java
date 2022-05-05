@@ -1,6 +1,6 @@
-package com.alepo.se.rest.api.application;
+package com.alepo.se.rest.api.service;
 
-import com.alepo.se.rest.api.service.RestService;
+import com.alepo.se.rest.api.application.RestApplication;
 
 public class RestResource {
 

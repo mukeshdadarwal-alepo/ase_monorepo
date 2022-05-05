@@ -1,5 +1,9 @@
 package com.alepo.se.rest.api.application;
 
+import com.alepo.se.rest.api.resource.ApplicationResource;
+import com.alepo.se.rest.api.resource.GenericResource;
+import com.alepo.se.rest.api.resource.SubscriberResource;
+import com.alepo.se.rest.api.resource.WhatsAppSubscriberResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
