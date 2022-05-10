@@ -181,4 +181,5 @@ public interface BasicErrorCodes
     public static String KEY_INVALID_FILE_TYPE = "INVALID_FILE_TYPE";
     /** The key authentication failure. */
     public static final String KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE = "AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE";
+    public static final String KEY_MESSAGE_RECORD_NOT_FOUND = "MESSAGE_RECORD_NOT_FOUND";
 }
