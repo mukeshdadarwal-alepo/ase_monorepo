@@ -14,13 +14,13 @@
 		eventNames = EventLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("eventname")));
 	}
 	
-	String portletId = "CronBuilder_WAR_notification";
-	long plidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
+	String cronPortletId = "CronBuilder_WAR_notification";
+	long plidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), cronPortletId);
 	
 	PortletURL cronBuilderRenderURL = renderResponse.createRenderURL();
 	cronBuilderRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	cronBuilderRenderURL.setParameter("plid", String.valueOf(plidVal));
-	cronBuilderRenderURL.setParameter("portletName", portletId);
+	cronBuilderRenderURL.setParameter("portletName", cronPortletId);
 	cronBuilderRenderURL.setParameter("mvcPath", "/cronbuilder/cronbuilder_view.jsp");
 	cronBuilderRenderURL.setParameter("popupMode", "true");
 	cronBuilderRenderURL.setParameter("assignField", "[name=_SchedulerView_WAR_notification_cronText]");
