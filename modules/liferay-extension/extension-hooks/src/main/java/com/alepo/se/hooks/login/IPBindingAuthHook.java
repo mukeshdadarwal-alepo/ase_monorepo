@@ -16,11 +16,11 @@
 package com.alepo.se.hooks.login;
 
 import com.alepo.auth.exceptions.IPBindingAuthException;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -61,7 +61,7 @@ public class IPBindingAuthHook implements Authenticator {
 				"classpath:restrictloginsystemuser/userauth.ini");
 
 		SecurityUtils.setSecurityManager(factory.getInstance());
-
+		Date
 		if (_log.isInfoEnabled()) {
 			_log.info("activate");
 		}

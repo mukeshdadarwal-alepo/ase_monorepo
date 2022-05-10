@@ -1004,7 +1004,7 @@ public class DataTableTag extends DataTableTagAttributes
             importUrl.setParameter("ENTITY", entityClass);
             importUrl.setParameter("struts_action", "/ase/importexport_action");
             importUrl.setParameter("CMD", "upload");
-            importUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+            importUrl.setWindowState(LiferayWindowState.POP_UP);
         }
         catch (WindowStateException e)
         {
