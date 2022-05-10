@@ -5,6 +5,7 @@ import com.alepo.se.administrator.specs.QueryContext;
 import com.liferay.portal.dao.orm.hibernate.SessionFactoryImpl;
 import com.liferay.portal.dao.orm.hibernate.VerifySessionFactoryWrapper;
 import com.liferay.portal.kernel.dao.jdbc.DataSourceFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.dao.orm.QueryPos;
 import com.liferay.portal.kernel.dao.orm.SQLQuery;
 import com.liferay.portal.kernel.dao.orm.Session;
@@ -264,6 +265,10 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
                         + queryList.size() + "]");
                 logger.trace(buff.toString());
             }
+        }
+        catch (ORMException e)
+        {
+            throw new SystemException(e);
         }
         catch (Exception e)
         {

@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Map;
+import java.util.concurrent.ConcurrentSkipListMap;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -26,7 +27,7 @@ public final class SqlQueriesUtil
     /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(SqlQueriesUtil.class);
     /** The query map. */
-    private Map<String, String> queryMap;
+    private Map<String, String> queryMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
 
 
     /**
@@ -65,7 +66,7 @@ public final class SqlQueriesUtil
      */
     public Map<String, String> fetchQueriesFromDataBase()
     {
-        if (null == queryMap || queryMap.size() == 0)
+        if (queryMap.isEmpty())
         {
             this.queryMap = SqlQueryLocalServiceUtil.getSQLMapByDatabaseType(DBManagerUtil.getDB().getDBType().getName());
         }
@@ -84,8 +85,7 @@ public final class SqlQueriesUtil
         String query = "";
         String dbspecificFetchedQuery;
         String dbSpecificQuery = _queryId + "." + DBManagerUtil.getDB().getDBType().getName();
-        if (queryMap.isEmpty())
-            fetchQueriesFromDataBase();
+        fetchQueriesFromDataBase();
         dbspecificFetchedQuery = queryMap.get(dbSpecificQuery);
         if (StringUtils.isNotBlank(dbspecificFetchedQuery))
         {
