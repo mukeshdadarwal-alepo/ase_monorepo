@@ -9,6 +9,7 @@ import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.server.cachereload.CacheReloadClient;
 import com.alepo.se.administrator.service.ServerNodeLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.config.management.exception.CMException;
 import com.alepo.se.config.management.factory.CMProcessingFactory;
 import com.alepo.se.config.management.helpers.SVNHelper;
@@ -28,7 +29,6 @@ import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
 import com.alepo.se.config.management.service.LogPathLocalServiceUtil;
 import com.alepo.se.config.management.service.TraceConfigurationsLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
