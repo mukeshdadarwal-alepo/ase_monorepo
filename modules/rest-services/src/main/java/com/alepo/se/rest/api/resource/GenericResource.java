@@ -1,6 +1,5 @@
 package com.alepo.se.rest.api.resource;
 
-import com.alepo.se.rest.api.application.RestApplication;
 import com.alepo.se.rest.api.pojo.RestResponse;
 /*
  * import com.alepo.se.config.management.model.ConfNodeType; import
@@ -11,13 +10,14 @@ import com.alepo.se.rest.api.pojo.RestResponse;
  * com.liferay.counter.kernel.service.CounterLocalServiceUtil;
  */
 import com.alepo.se.rest.api.service.RestResource;
+import com.alepo.se.rest.api.service.RestService;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.GET;
-import javax.ws.rs.PUT;
 import javax.ws.rs.HeaderParam;
 import javax.ws.rs.POST;
+import javax.ws.rs.PUT;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
@@ -41,9 +41,9 @@ public class GenericResource extends RestResource
     private static final String FILE_FIELD = "file";
 
 
-    public GenericResource(RestApplication restApplication)
+    public GenericResource(RestService restLocalService)
     {
-        super(restApplication);
+        super(restLocalService);
     }
 
 
