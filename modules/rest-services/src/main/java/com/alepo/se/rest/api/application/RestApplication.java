@@ -17,6 +17,7 @@ import javax.ws.rs.core.MediaType;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.ConfigurationPolicy;
 import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 
@@ -28,6 +29,7 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
         property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices.Rest",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
                         + MediaType.MULTIPART_FORM_DATA},
+        configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
         service = Application.class)
 public class RestApplication extends Application
 {
