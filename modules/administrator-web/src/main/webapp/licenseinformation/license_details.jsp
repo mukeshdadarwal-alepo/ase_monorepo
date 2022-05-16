@@ -11,7 +11,6 @@ String simpleDateFormat = ConfUtil.get("admin.date.format");
 SimpleDateFormat dateFormat = new SimpleDateFormat(simpleDateFormat);
 License license = LicenseValidator.getInstance().getLicenseObject();
 %>
-<div class="container-fluid container-fluid-max-xl">
 <fieldset class="crudform">
 	<table class="taglib-search-iterator">
 		<tr>
@@ -49,7 +48,6 @@ License license = LicenseValidator.getInstance().getLicenseObject();
 	</table>
 	<hr/>
 	<div id="actions">
-		<input class="cancel-button" TYPE="button"" value="<liferay-ui:message key="CANCEL"/>" onclick="closePopup();"/>
+		<input class="cancel-button" TYPE="button"" value="<liferay-ui:message key="CLOSE"/>" onclick="closePopup();"/>
 	</div>
 </fieldset>
-</div>

@@ -209,7 +209,7 @@
 		</init-param>
 		<init-param>
 			<name>view-template</name>
-			<value>/workflow/pipeline_view.jsp</value>
+			<value>/workflow/pipeline_main.jsp</value>
 		</init-param>
 		<init-param>
 			<name>config-template</name>

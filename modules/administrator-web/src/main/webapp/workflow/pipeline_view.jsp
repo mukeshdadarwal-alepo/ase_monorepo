@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
 <%@page import="com.alepo.se.administrator.model.PipelineOperations"%>
 <%@page
 	import="com.alepo.se.administrator.util.DelegateProcessorClassFinder"%>
@@ -8,7 +9,8 @@
 <%
     Set<String> processorImplClasses = DelegateProcessorClassFinder.findDelegateProcessorSubclasses();
 
-			ResourceURL operationsUrl = renderResponse.createResourceURL();
+			ResourceURL operationsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+			//ResourceURL operationsUrl = renderResponse.createResourceURL();
 			operationsUrl.setParameter("struts_action", "/ase/pipelineportlet_action");
 			operationsUrl.setParameter("processorType", SQLTableAjaxProcessor.class.getName());
 			operationsUrl.setParameter("queryId", "operation.names");

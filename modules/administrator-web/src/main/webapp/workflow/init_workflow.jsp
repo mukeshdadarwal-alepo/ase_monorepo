@@ -1,6 +1,7 @@
 <%@page import="javax.portlet.WindowState"%>
 <%@page import="javax.portlet.PortletURL"%>
 <%@page import="javax.portlet.ResourceURL"%>
+<%@page import="javax.portlet.PortletRequest"%>
 <%@ taglib uri="http://java.sun.com/portlet_2_0" prefix="portlet" %>
 <%@ taglib uri="http://liferay.com/tld/aui" prefix="aui" %>
 <%@ taglib uri="http://liferay.com/tld/portlet" prefix="liferay-portlet" %>
@@ -13,14 +14,17 @@
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
-
-	PortletURL renderURL = renderResponse.createRenderURL();
+	
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	//PortletURL renderURL = renderResponse.createRenderURL();
 	renderURL.setWindowState(WindowState.NORMAL);
 
-	PortletURL actionURL = renderResponse.createActionURL();
+	PortletURL actionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	//PortletURL actionURL = renderResponse.createActionURL();
 	actionURL.setWindowState(WindowState.NORMAL);
 
-	PortletURL actionURL2 = renderResponse.createActionURL();
+	PortletURL actionURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	//PortletURL actionURL2 = renderResponse.createActionURL();
 	actionURL2.setWindowState(WindowState.NORMAL);
 
 	String plns = "";

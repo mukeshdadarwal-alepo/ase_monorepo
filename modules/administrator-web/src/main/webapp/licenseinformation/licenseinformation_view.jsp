@@ -11,7 +11,6 @@
     
     if(license!=null){
 %>		
-<div class="container-fluid container-fluid-max-xl">
 <fieldset class="info crudform">
 	<div> 
 		<legend><liferay-ui:message key="SERVER_INFORMATION" /></legend>
@@ -30,9 +29,9 @@
 					PortletURL licenseDetailURL = renderResponse.createRenderURL();
 					licenseDetailURL.setParameter("mvcPath", "/licenseinformation/license_details.jsp");
 					licenseDetailURL.setParameter("CMD", "license_details");
-					licenseDetailURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+					licenseDetailURL.setWindowState(LiferayWindowState.POP_UP);
 					%>
-					<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>');">(<liferay-ui:message key="SHOW_LICENSE_INFORMATION" />)</a>
+					<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',null,600);">(<liferay-ui:message key="SHOW_LICENSE_INFORMATION" />)</a>
 					
 				</td>
 			</tr>
@@ -48,5 +47,4 @@
 		</table>
 		</div>
 	</fieldset>
-	</div>
 <%}%>
