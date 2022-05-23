@@ -116,7 +116,7 @@ function validateAndPopup(formId,title, url){
 		modalPopup(title, url);
 	}
 }
-function modalPopup(_title, _url, dialogId, _width=700, _height=700) {
+function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 	console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
