@@ -116,7 +116,7 @@ function validateAndPopup(formId,title, url){
 		modalPopup(title, url);
 	}
 }
-function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
+function modalPopup(_title, _url, dialogId, _width=700, _height=700) {
 	console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
@@ -185,10 +185,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			 * If extendSuccessAction is true do not show show 	
 			 */
 			if (data.statusCode == 0 ) {
+				showSuccessAlert($('#' + formId), data.statusText);
 				if(extendSuccessAction){
 					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
-				}else{
-					showSuccessAlert($('#' + formId), data.statusText);
 				}
 				
 				//Form should be reset in case of success
