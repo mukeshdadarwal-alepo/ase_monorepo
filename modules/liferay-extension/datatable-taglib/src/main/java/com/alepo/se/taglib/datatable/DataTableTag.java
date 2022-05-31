@@ -712,7 +712,7 @@ public class DataTableTag extends DataTableTagAttributes
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
         out.append(String.format("'sTaglibSearchColumns': '%s' ,", getSearchColumns()));
-        out.append(String.format("'ajax': { 'url': '%s', 'data': function ( data, callback ) {", sAjaxSourceInternal));
+        out.append(String.format("'ajax': { 'url': '%s', 'type': 'POST', 'data': function ( data, callback ) {", sAjaxSourceInternal));
         out.append(String.format("jQuery('.delete-button','%s').css('display', 'none'); ", listFormId));
         if (!StringUtils.isEmpty(getBeforecallbackfunction()))
         {
@@ -813,7 +813,6 @@ public class DataTableTag extends DataTableTagAttributes
         int i = 0, totalColumns = columnDataMap.size() - 1;
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
-            logger.info("linkColumnIndex  : " + linkColumnIndex);
             String columnNameKey = entry.getKey();
             String columnLangKey = getColumnLangKey(columnNameKey);
             // Derived columns
@@ -916,7 +915,7 @@ public class DataTableTag extends DataTableTagAttributes
             String currentColumn = ((String) columnDataMap.keySet().toArray()[0]);
             currentColumn = currentColumn.substring(currentColumn.lastIndexOf(StringPool.PERIOD) + 1, currentColumn.length());
             //
-            outText.append(String.format("{'targets': %d, 'searchable': false, 'visible' : %s,'orderable': %s } ", i, bVisible, bSortable));
+            outText.append(String.format("{'targets': %d, 'visible' : %s,'orderable': %s } ", i, bVisible, bSortable));
             //
             if (totalColumns != i)
             {
