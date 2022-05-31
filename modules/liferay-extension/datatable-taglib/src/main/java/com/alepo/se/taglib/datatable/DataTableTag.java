@@ -372,7 +372,8 @@ public class DataTableTag extends DataTableTagAttributes
                             {
                                 hiddenTextTmp = "style=\"display:none\"";
                             }
-                            out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select> %s</div></div>",
+                            out.append(String.format(
+                                    "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select> %s</div></div>",
                                     getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp, selectTextBuilder.toString(),
                                     selectValueText.toString()));
                         }
@@ -808,15 +809,15 @@ public class DataTableTag extends DataTableTagAttributes
         String nameSpace = renderResponse.getNamespace();
         String portletId = nameSpace.substring(1, nameSpace.length() - 1);
         StringBuilder outText = new StringBuilder();
+        Integer linkColumnIndex = GetterUtil.getInteger(getLinkColumnIndex(), 1);
         int i = 0, totalColumns = columnDataMap.size() - 1;
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
+            logger.info("linkColumnIndex  : " + linkColumnIndex);
             String columnNameKey = entry.getKey();
             String columnLangKey = getColumnLangKey(columnNameKey);
             // Derived columns
             String zerothColumnName = getColumnNameByIndex(0);
-            //
-            String firstColumnName = getColumnNameByIndex(1);
             //
             String currentColumnName = getColumnNameByIndex(i);
             if (columnNameKey.equalsIgnoreCase("null") || columnNameKey.equalsIgnoreCase("details"))
@@ -841,10 +842,11 @@ public class DataTableTag extends DataTableTagAttributes
                 {
                     fnRenderString = ", \"render\": function (  data, type, row  ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
                 }
-                else if (i == 1 && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
+                else if (i == linkColumnIndex && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
                 {
                     fnRenderString = ", \"render\": function (  data, type, row ) { return '<a href=\"#\" onclick=\"javascript:return " + portletId
-                            + "updateRecord(\\''+row['" + zerothColumnName + "']+'\\');\">'+row['" + firstColumnName + "']+'</a>' }";
+                            + "updateRecord(\\''+row['" + zerothColumnName + "']+'\\');\">'+row['" + getColumnNameByIndex(linkColumnIndex)
+                            + "']+'</a>' }";
                 }
                 else if (fnRenderString.equals(StringPool.BLANK) && columnNameKey.startsWith(dtConstant))
                 {

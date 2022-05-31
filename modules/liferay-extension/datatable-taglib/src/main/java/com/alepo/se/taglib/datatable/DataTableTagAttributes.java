@@ -131,6 +131,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String enableImportExport = null;
     protected String addMvcPath = null;
     protected String updateMvcPath = null;
+    protected String linkColumnIndex = "1";
 
 
     /**
@@ -941,6 +942,18 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setUpdateMvcPath(String updateMvcPath)
     {
         this.updateMvcPath = updateMvcPath;
+    }
+
+
+    public String getLinkColumnIndex()
+    {
+        return linkColumnIndex;
+    }
+
+
+    public void setLinkColumnIndex(String linkColumnIndex)
+    {
+        this.linkColumnIndex = linkColumnIndex;
     }
 
 
