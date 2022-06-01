@@ -9,6 +9,7 @@ import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.server.cachereload.CacheReloadClient;
 import com.alepo.se.administrator.service.ServerNodeLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.config.management.exception.CMException;
 import com.alepo.se.config.management.factory.CMProcessingFactory;
 import com.alepo.se.config.management.helpers.SVNHelper;
@@ -28,7 +29,6 @@ import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
 import com.alepo.se.config.management.service.LogPathLocalServiceUtil;
 import com.alepo.se.config.management.service.TraceConfigurationsLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -278,7 +278,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
+                    DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("recId").eq(GetterUtil.getLong(nodeType)));
                     List<ConfNode> listConfNode = (List) ConfNodeLocalServiceUtil.dynamicQuery(query);
                     if (listConfNode != null && listConfNode.size() > 0)
@@ -393,7 +393,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         TreeMap<String, String> TraceLogMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Tracelogs");
         String maxAllowedTraceInstance = TraceLogMap.get("MaxAllowedTraceInstance");
         // Get the total number of trace instance that are configured in system.
-        DynamicQuery queryTracelog = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class);
+        DynamicQuery queryTracelog = TraceConfigurationsLocalServiceUtil.dynamicQuery();
         List total_rows = TraceConfigurationsLocalServiceUtil.dynamicQuery(queryTracelog);
         _log.info("maxAllowedTraceInstance is :=" + maxAllowedTraceInstance);
         if (total_rows.size() >= Integer.parseInt(maxAllowedTraceInstance))
@@ -406,7 +406,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         {
             try
             {
-                DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class)
+                DynamicQuery query1 = TraceConfigurationsLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("attributeName").eq(attributeName))
                         .add(PropertyFactoryUtil.forName("attributeValue").eq(attributeValue));
                 if (recId != null && !recId.equals("0"))
@@ -594,7 +594,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 if (methods.containsKey("primaryKey"))
                 {
                     String pkey = String.valueOf(pKeys[i]);
-                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
+                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(ConfFilePathLocalServiceUtil.dynamicQuery()
                             .add(RestrictionsFactoryUtil.ilike("operationIds", "%," + String.valueOf(pkey) + ",%")));
                     if (list.size() > 0)
                     {
@@ -731,7 +731,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             {
                 // cluster operations...
                 // operations...
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(Configurations.class).add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
+                DynamicQuery query = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
                         .add(PropertyFactoryUtil.forName("nodeTypeId").eq(node.getNodeType()))
                         .addOrder(PropertyFactoryUtil.forName("configId").asc());
                 List configs = ConfigurationsLocalServiceUtil.dynamicQuery(query);
@@ -753,7 +753,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 {
                     ConfNode cloneNode = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(req.getParameter("cloneNodeId")));
                     // copy config files...
-                    DynamicQuery query3 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
+                    DynamicQuery query3 = ConfFilePathLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("nodeType").eq(cloneNode.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
                     List configfilesnode = ConfFilePathLocalServiceUtil.dynamicQuery(query3);
                     for (Object o : configfilesnode)
@@ -1070,7 +1070,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+                    DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery()
                             .add(RestrictionsFactoryUtil.and(
                                     RestrictionsFactoryUtil.or(
                                             RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),
@@ -1192,8 +1192,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         long operationId = 0;
         try
         {
-            DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
-                    .add(PropertyFactoryUtil.forName("operationName").eq(operationName));
+            DynamicQuery query1 = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("operationName").eq(operationName));
             if (recId != null && !recId.equals("0"))
             {
                 int operationIndex = GetterUtil.getInteger(recId);
@@ -1269,8 +1268,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     if (globalInt)
                     {
                         ConfNodeType type = ConfNodeTypeLocalServiceUtil.getConfNodeType(GetterUtil.getLong(req.getParameter("nodeType")));
-                        DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
-                                .add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+                        DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
                         List nodes1 = ConfNodeLocalServiceUtil.dynamicQuery(query);
                         nodes = (List<ConfNode>) nodes1;
                     }
