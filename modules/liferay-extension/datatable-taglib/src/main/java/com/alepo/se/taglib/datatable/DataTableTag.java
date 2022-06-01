@@ -733,6 +733,19 @@ public class DataTableTag extends DataTableTagAttributes
         //
         out.append(String.format(" data['queryId']  = '%s'; ", queryId));
         out.append(" data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
+        // Adding function for date range restriction
+        StringBuffer dateRestrictionBuffer = new StringBuffer();
+        if (StringUtils.isNotBlank(getDateRangeRestriction()))
+        {
+            dateRestrictionBuffer
+                    .append("var search = validateAndGetSearchData('" + tableIdentifier + "-search','" + getDateRangeRestrictionFromColumn() + "','"
+                            + getDateRangeRestrictionToColumn() + "','" + getDateRangeRestrictionLimit() + "');");
+            dateRestrictionBuffer.append("data['searchColumns'] = search['SEARCH_COLUMNS'];");
+            dateRestrictionBuffer.append("data['searchValues'] = search['SEARCH_VALUES'];");
+            dateRestrictionBuffer.append("data['searchConditions'] = search['SEARCH_CONDITIONS'];");
+            dateRestrictionBuffer.append("data['DISPLAY_ALL']='false';");
+        }
+        out.append(dateRestrictionBuffer.toString());
         out.append(" return data; } },");
         out.append("'drawCallback': function( settings ) { var api = this.api();");
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))

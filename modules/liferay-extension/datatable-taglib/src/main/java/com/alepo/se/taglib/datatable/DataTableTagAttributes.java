@@ -4,6 +4,7 @@
 package com.alepo.se.taglib.datatable;
 
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
@@ -133,6 +134,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String updateMvcPath = null;
     protected String linkColumnIndex = "1";
     private String usePostMethod = "false";
+    private String dateRangeRestriction = StringPool.BLANK;
 
 
     /**
@@ -967,6 +969,63 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setUsePostMethod(String usePostMethod)
     {
         this.usePostMethod = usePostMethod;
+    }
+
+
+    public String getDateRangeRestrictionFromColumn()
+    {
+        String searchColumnFromId = StringPool.BLANK;
+        try
+        {
+            String searchColumnName = dateRangeRestriction.split(":")[0];
+            searchColumnFromId = searchColumnName.substring(searchColumnName.lastIndexOf(StringPool.PERIOD) + 1) + "FromCheck";
+        }
+        catch (RuntimeException e)
+        {
+            // return StringPool.BLANK;
+        }
+        return searchColumnFromId;
+    }
+
+
+    public String getDateRangeRestrictionToColumn()
+    {
+        String searchColumnToId = StringPool.BLANK;
+        try
+        {
+            String searchColumnName = dateRangeRestriction.split(":")[0];
+            searchColumnToId = searchColumnName.substring(searchColumnName.lastIndexOf(StringPool.PERIOD) + 1) + "ToCheck";
+        }
+        catch (Exception e)
+        {
+            // TODO: handle exception
+        }
+        return searchColumnToId;
+    }
+
+
+    public String getDateRangeRestrictionLimit()
+    {
+        try
+        {
+            return dateRangeRestriction.split(":")[1];
+        }
+        catch (Exception e)
+        {
+            return "10";
+        }
+    }
+
+
+    public String getDateRangeRestriction()
+    {
+        return dateRangeRestriction;
+    }
+
+
+    public void setDateRangeRestriction(String dateRangeRestriction)
+    {
+        this.dateRangeRestriction = dateRangeRestriction;
     }
 
 
