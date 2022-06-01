@@ -132,6 +132,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String addMvcPath = null;
     protected String updateMvcPath = null;
     protected String linkColumnIndex = "1";
+    private String usePostMethod = "false";
 
 
     /**
@@ -954,6 +955,18 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setLinkColumnIndex(String linkColumnIndex)
     {
         this.linkColumnIndex = linkColumnIndex;
+    }
+
+
+    public String getUsePostMethod()
+    {
+        return usePostMethod;
+    }
+
+
+    public void setUsePostMethod(String usePostMethod)
+    {
+        this.usePostMethod = usePostMethod;
     }
 
 
