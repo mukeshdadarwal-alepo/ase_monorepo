@@ -712,7 +712,8 @@ public class DataTableTag extends DataTableTagAttributes
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
         out.append(String.format("'sTaglibSearchColumns': '%s' ,", getSearchColumns()));
-        out.append(String.format("'ajax': { 'url': '%s', 'type': 'POST', 'data': function ( data, callback ) {", sAjaxSourceInternal));
+        String usePostMethod = GetterUtil.getBoolean(getUsePostMethod(), false) ? "'type': 'POST'," : StringPool.BLANK;
+        out.append(String.format("'ajax': { 'url': '%s', " + usePostMethod + " 'data': function ( data, callback ) {", sAjaxSourceInternal));
         out.append(String.format("jQuery('.delete-button','%s').css('display', 'none'); ", listFormId));
         if (!StringUtils.isEmpty(getBeforecallbackfunction()))
         {
