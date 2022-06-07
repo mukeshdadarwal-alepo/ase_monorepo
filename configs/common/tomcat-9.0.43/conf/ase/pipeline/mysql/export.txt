@@ -26,7 +26,6 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [InsertSQLQuery][This operation is used to De-Activate BankTypes]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SqlQuery","generatePrimaryKey":"false","command":"ADD"}
-Operation@|@CLEAR_QUERIES
 
 
 [deleteNotificationLogs][This operation is used to update rate plan period of rate plan.]

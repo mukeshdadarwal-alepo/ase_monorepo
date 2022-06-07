@@ -1,2 +1,0 @@
-ALTER TABLE `logintracker`
-	CHANGE COLUMN `Comments` `Comments` TEXT NULL COLLATE 'utf8_general_ci' AFTER `Status`;
