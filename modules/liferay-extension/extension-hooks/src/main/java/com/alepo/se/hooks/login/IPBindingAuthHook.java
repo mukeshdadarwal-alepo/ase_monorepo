@@ -61,7 +61,6 @@ public class IPBindingAuthHook implements Authenticator {
 				"classpath:restrictloginsystemuser/userauth.ini");
 
 		SecurityUtils.setSecurityManager(factory.getInstance());
-		Date
 		if (_log.isInfoEnabled()) {
 			_log.info("activate");
 		}
