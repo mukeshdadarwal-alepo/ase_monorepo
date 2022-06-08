@@ -7,7 +7,6 @@ import com.alepo.se.administrator.model.CustomFieldsEntity;
 import com.alepo.se.administrator.service.CustomFieldsEntityLocalServiceUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK;
-import com.alepo.se.administrator.util.DelegateProcessorClassFinder;
 import com.alepo.se.taglib.util.FetchRoles;
 import com.alepo.se.taglib.util.PortletMapClass;
 import com.alepo.se.taglib.util.RoleBasedAccess;
@@ -22,7 +21,6 @@ import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.Method;
 import java.util.List;
-import java.util.Set;
 
 import javax.portlet.RenderResponse;
 import javax.servlet.ServletRequest;
@@ -222,6 +220,10 @@ public class CustomFieldsTaglib extends TagSupport
             }
             case "SystemUserExtended" : {
                 fqdnClassName = "com.alepo.se.extension.model.SystemUserExtended";
+                break;
+            }
+            case "AAAUsers" : {
+                fqdnClassName = "com.alepo.aaa.ems.server.model.AAAUsers";
                 break;
             }
             case "TroubleTickets" : {
