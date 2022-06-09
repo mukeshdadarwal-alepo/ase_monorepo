@@ -715,6 +715,8 @@ public class DataTableTag extends DataTableTagAttributes
         String usePostMethod = GetterUtil.getBoolean(getUsePostMethod(), false) ? "'type': 'POST'," : StringPool.BLANK;
         out.append(String.format("'ajax': { 'url': '%s', " + usePostMethod + " 'data': function ( data, callback ) {", sAjaxSourceInternal));
         out.append(String.format("jQuery('.delete-button','%s').css('display', 'none'); ", listFormId));
+        //BSSI-95:Changes done for capability to change queryID at runtime
+        out.append(String.format(" data['queryId']  = '%s'; ", queryId));
         if (!StringUtils.isEmpty(getBeforecallbackfunction()))
         {
             out.append(String.format("parent['%s']('%s',data); ", getBeforecallbackfunction(), searchFormId));
@@ -731,7 +733,6 @@ public class DataTableTag extends DataTableTagAttributes
         out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
         //
         //
-        out.append(String.format(" data['queryId']  = '%s'; ", queryId));
         out.append(" data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
         // Adding function for date range restriction
         StringBuffer dateRestrictionBuffer = new StringBuffer();
