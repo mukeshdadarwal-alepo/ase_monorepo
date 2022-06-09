@@ -281,6 +281,17 @@ public class SQLTableAjaxProcessor
                 {
                     if (!StringUtils.isEmpty(keyVal[1]))
                     {
+                        // WIND-45 - To support ipv6 address search
+                        // input format should be
+                        // <column-name>:[ipv6]<search-string>:<condition>
+                        /// This code snippet taken from EMS - start
+                        if (keyVal[1].startsWith("[ipv6]") && keyVal.length > 2)
+                        {
+                            keyVal[1] = filterString.substring(filterString.indexOf(":") + 1, filterString.lastIndexOf(":"));
+                            keyVal[2] = filterString.substring(filterString.lastIndexOf(":") + 1);
+                            keyVal[2] = (keyVal[2].equalsIgnoreCase("eq")) ? " = " : keyVal[2];
+                        }
+                        /// This code snippet taken from EMS - start
                         String value = valueToSearch(entityAttr, keyVal[1]);
                         logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
                         String condition = " = ";
