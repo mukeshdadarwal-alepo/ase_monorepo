@@ -135,6 +135,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected String linkColumnIndex = "1";
     private String usePostMethod = "false";
     private String dateRangeRestriction = StringPool.BLANK;
+    private String deleteKeyColumnIndex = "0";
 
 
     /**
@@ -354,7 +355,7 @@ public class DataTableTagAttributes extends BodyTagSupport
      */
     public String getDatatableColumns()
     {
-        return datatableColumns.replaceAll("[\\n\\r\\t\\s]", "");
+        return datatableColumns.replaceAll("[\\n\\r\\t]", StringPool.BLANK);
     }
 
 
@@ -1026,6 +1027,18 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setDateRangeRestriction(String dateRangeRestriction)
     {
         this.dateRangeRestriction = dateRangeRestriction;
+    }
+
+
+    public String getDeleteKeyColumnIndex()
+    {
+        return deleteKeyColumnIndex;
+    }
+
+
+    public void setDeleteKeyColumnIndex(String deleteKeyColumnIndex)
+    {
+        this.deleteKeyColumnIndex = deleteKeyColumnIndex;
     }
 
 
