@@ -1004,4 +1004,17 @@ public final class UIHelper
     {
         return string == null ? StringPool.BLANK : GetterUtil.getString(String.valueOf(string));
     }
+    public static boolean isInList(String name, String[] checkList)
+    {
+        boolean exists = false;
+        for (int i = 0; i < checkList.length; i++)
+        {
+            if (name.equals(checkList[i]))
+            {
+                exists = true;
+                break;
+            }
+        }
+        return exists; 
+    }
 }
