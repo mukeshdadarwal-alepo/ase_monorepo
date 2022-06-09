@@ -831,7 +831,7 @@ public class DataTableTag extends DataTableTagAttributes
             String columnNameKey = entry.getKey();
             String columnLangKey = getColumnLangKey(columnNameKey);
             // Derived columns
-            String zerothColumnName = getColumnNameByIndex(0);
+            String deleteItemColumnName = getColumnNameByIndex(GetterUtil.getInteger(getDeleteKeyColumnIndex(), 0));
             //
             String currentColumnName = getColumnNameByIndex(i);
             if (columnNameKey.equalsIgnoreCase("null") || columnNameKey.equalsIgnoreCase("details"))
@@ -841,7 +841,7 @@ public class DataTableTag extends DataTableTagAttributes
             else if (columnNameKey.equalsIgnoreCase("checkBox"))
             {
                 String fnRenderString = ", \"render\": function ( data, type, row ) {"
-                        + "return '<input type=\"checkbox\" name=\"deleteItem\"' +  ' value=\"'+ row['" + zerothColumnName
+                        + "return '<input type=\"checkbox\" name=\"deleteItem\"' +  ' value=\"'+ row['" + deleteItemColumnName
                         + "'] + '\"' + 'onClick=\"checkAllRev();\" />'; " + "}";
                 if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
                 {
@@ -859,7 +859,7 @@ public class DataTableTag extends DataTableTagAttributes
                 else if (i == linkColumnIndex && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
                 {
                     fnRenderString = ", \"render\": function (  data, type, row ) { return '<a href=\"#\" onclick=\"javascript:return " + portletId
-                            + "updateRecord(\\''+row['" + zerothColumnName + "']+'\\');\">'+row['" + getColumnNameByIndex(linkColumnIndex)
+                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\">'+row['" + getColumnNameByIndex(linkColumnIndex)
                             + "']+'</a>' }";
                 }
                 else if (fnRenderString.equals(StringPool.BLANK) && columnNameKey.startsWith(dtConstant))
