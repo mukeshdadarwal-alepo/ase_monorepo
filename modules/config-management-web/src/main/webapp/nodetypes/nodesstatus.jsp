@@ -1,18 +1,3 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfOperationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfigurationNodes"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfigurationNodesLocalServiceUtil"%>
-
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 

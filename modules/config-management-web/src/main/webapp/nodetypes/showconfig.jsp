@@ -1,13 +1,3 @@
-<%@page import="com.alepo.product.factory.CMProcessingFactory"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.helpers.SVNHelper"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.service.ConfFilePathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-
 <%@ include file="../init.jsp"%>
 <%
  	int recId = Integer.parseInt(request.getParameter("recId"));
@@ -33,7 +23,7 @@
 	
 	boolean isMaster = true;
 	if(request.getParameter("global")!=null && request.getParameter("global").equals("1") ){
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(record.getNodeType()));
+		DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(record.getNodeType()));
 		List ls = ConfNodeLocalServiceUtil.dynamicQuery(query);
 		 if(ls.size() > 0){
 		     isMaster = true;
@@ -45,8 +35,9 @@
 	PortletURL showsvnlogs = renderResponse.createRenderURL();
 	showsvnlogs.setWindowState(LiferayWindowState.POP_UP);
 	showsvnlogs.setParameter("CMD", "showsvnlogs");
-	showsvnlogs.setParameter("struts_action", "/ase/nodetypes_action");
+	showsvnlogs.setParameter("mvcPath", "/nodetypes/svnlogs.jsp");
 	showsvnlogs.setParameter("conffile",""+ record.getRecId());
+	
 	
  %>	
  

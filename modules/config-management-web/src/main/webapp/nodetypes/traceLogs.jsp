@@ -1,8 +1,3 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.TraceConfigurations"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/confmanage_action"; 
@@ -19,11 +14,13 @@ String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);
 PortletURL addtrace = renderResponse.createRenderURL();
 addtrace.setWindowState(LiferayWindowState.POP_UP);
 addtrace.setParameter("CMD", "addtrace");
+addtrace.setParameter("mvcPath", "/nodetypes/addtrace.jsp");
 addtrace.setParameter("ENTITY", TraceConfigurations.class.getName());
 addtrace.setParameter("nodeType", request.getParameter("nodeType"));
 
 PortletURL showlogs =renderResponse.createRenderURL();
 showlogs.setParameter("CMD", "showlog");
+showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
@@ -31,6 +28,7 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 
 PortletURL showTracelogs =renderResponse.createRenderURL();
 showTracelogs.setParameter("CMD", "showTracelogs");
+showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("nodeId",request.getParameter("nodeType"));
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
@@ -55,13 +53,15 @@ DisableTrace.setParameter("global", request.getParameter("global"));
 
 
  PortletURL traceLogs = renderResponse.createRenderURL();
- traceLogs.setWindowState(LiferayWindowState.EXCLUSIVE);
+ traceLogs.setWindowState(LiferayWindowState.POP_UP);
  traceLogs.setParameter("CMD", "traceLogs");
+ traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
  traceLogs.setParameter("nodeType", request.getParameter("nodeType"));
  traceLogs.setParameter("global", "1");
 
 PortletURL showClusterlogs =renderResponse.createRenderURL();
 showClusterlogs.setParameter("CMD", "showClusterlogs");
+showClusterlogs.setParameter("mvcPath", "/nodetypes/confnodes_list.jsp");
 showClusterlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showClusterlogs.setParameter("nodeType",request.getParameter("nodeType"));
 showClusterlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
@@ -75,11 +75,7 @@ OCS_HOME=OCS_HOME+"/Logs/Trace";
 
 LogPath logpath=null;
 
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
-                            PropertyFactoryUtil.forName("path").eq(OCS_HOME));
-
-                         
-                            
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("path").eq(OCS_HOME));
 List<LogPath> listLogPath = (List) LogPathLocalServiceUtil.dynamicQuery(query);
 
 if (listLogPath != null && listLogPath.size() > 0)

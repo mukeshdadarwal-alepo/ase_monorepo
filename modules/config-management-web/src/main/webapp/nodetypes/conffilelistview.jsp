@@ -1,6 +1,3 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
@@ -13,6 +10,7 @@ String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);
 PortletURL addConfig = renderResponse.createRenderURL();
 addConfig.setWindowState(LiferayWindowState.POP_UP);
 addConfig.setParameter("CMD", "addconfig");
+addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 addConfig.setParameter("nodeType", request.getParameter("nodeType"));
 addConfig.setParameter("global", request.getParameter("global"));
 %>

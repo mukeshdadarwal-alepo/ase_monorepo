@@ -1,5 +1,3 @@
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
 <%@ include file="../init.jsp"%>
 <%
 	

@@ -1,6 +1,3 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/confmanage_action"; 
@@ -16,6 +13,8 @@ addOps.setWindowState(LiferayWindowState.POP_UP);
 addOps.setParameter("CMD", "addops");
 addOps.setParameter("ENTITY", ConfOperations.class.getName());
 addOps.setParameter("nodeType", request.getParameter("nodeType"));
+addOps.setParameter("mvcPath", "/nodetypes/addoperation.jsp");
+
 
 String globalValue = GetterUtil.getString(request.getParameter("global"));
 addOps.setParameter("global",globalValue);

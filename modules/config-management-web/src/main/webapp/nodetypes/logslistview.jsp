@@ -1,6 +1,3 @@
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
@@ -13,6 +10,7 @@ PortletURL addLog = renderResponse.createRenderURL();
 addLog.setWindowState(LiferayWindowState.POP_UP);
 addLog.setParameter("CMD", "addlog");
 addLog.setParameter("nodeType", request.getParameter("nodeType"));
+addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp"
 
 
 %>

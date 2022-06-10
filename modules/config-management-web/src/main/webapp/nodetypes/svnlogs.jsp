@@ -1,14 +1,3 @@
-<%@page import="javax.portlet.ActionRequest"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.helpers.SVNHelper"%>
-<%@page import="com.alepo.product.ase.service.ConfFilePathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
 <%@ include file="../init.jsp"%>
 
 

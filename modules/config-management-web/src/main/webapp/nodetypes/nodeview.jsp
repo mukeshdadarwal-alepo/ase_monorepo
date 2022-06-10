@@ -1,15 +1,3 @@
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="java.util.regex.Matcher"%>
-<%@page import="java.util.regex.Pattern"%>
 <%@ include file="../init.jsp"%>
 <%
 
@@ -84,7 +72,7 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 		<% if(nodeType.getParams().contains("NODESERVER")){ %>
 		<div class="conficon" <%=getDisplay("versioninfo") %>>
 			<a href="#" onClick="return loadContents('<%=versionUrl%>')">
-				<img src="<%=ctxPath %>/html/images/versionicon.png" />
+				<img src="<%=ctxPath %>/images/versionicon.png" />
 					<liferay-ui:message key="NODETYPES_VERSION_INFO" />
 			</a>
 		</div>			
@@ -92,7 +80,7 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 		<% if(nodeType.getParams().contains("LICENCE")){ %>
 		<div class="conficon" <%=getDisplay("showlicense") %>>
 			<a href="#" onClick="return loadContents('<%=licenceUrl%>')">
-				<img src="<%=ctxPath %>/html/images/licenceicon.png" />
+				<img src="<%=ctxPath %>/images/licenceicon.png" />
 					<liferay-ui:message key="NODETYPES_LICENSE_INFO" />
 			</a>
 		</div>			
@@ -100,33 +88,33 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 		<% if(nodeType.getParams().contains("PROBE")){ %>
 		<div class="conficon" <%=getDisplay("systeminfo") %>>
 			<a href="#" onClick="openDialog('<%=probeUrl%>','System Information')">
-				<img src="<%=ctxPath %>/html/images/systeminfo.png" />
+				<img src="<%=ctxPath %>/images/systeminfo.png" />
 					<liferay-ui:message key="NODETYPES_SYSTEM_INFO" />
 			</a>
 		</div>			
 		<% } %>
 		<div class="conficon" <%=getDisplay("configmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewConfig%>')">
-				<img src="<%=ctxPath %>/html/images/configfileicon.png" />
+				<img src="<%=ctxPath %>/images/configfileicon.png" />
 					<liferay-ui:message key="NODETYPES_MANAGE_CONFIG_FILES" />
 			</a>
 		</div>	
 			<div class="conficon" <%=getDisplay("nodestatus") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodeStatus%>')">
-				<img src="<%=ctxPath %>/html/images/nodestatusicon.png" />
+				<img src="<%=ctxPath %>/images/nodestatusicon.png" />
 					<liferay-ui:message key="NODETYPES_NODE_STATUS" />
 			</a>
 		</div>			
 		<div class="conficon" <%=getDisplay("operationmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewOperation%>')">
-				<img src="<%=ctxPath %>/html/images/operationicon.png" />
+				<img src="<%=ctxPath %>/images/operationicon.png" />
 					<liferay-ui:message key="NODETYPES_MANAGE_OPERATIONS" />
 			</a>
 		</div>
 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 		<div class="conficon" <%=getDisplay("tracelog") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewtraceLogs%>')">
-				<img src="<%=ctxPath %>/html/images/operationicon1.png" />
+				<img src="<%=ctxPath %>/images/operationicon1.png" />
 				<liferay-ui:message key="NODETYPES_TRACE_LOGS" />
 			</a>
 		</div>

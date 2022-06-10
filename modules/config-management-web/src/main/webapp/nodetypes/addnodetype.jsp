@@ -1,8 +1,3 @@
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 	
@@ -29,7 +24,6 @@
 	
 </script> 
 	
-<div style="width:600px;">
 <form id="node-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">		
 	<table class="taglib-search-iterator" width="90%">
 		<tr>
@@ -57,5 +51,4 @@
 	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
 	<input id="reset-button" type="reset" value="Reset">			
 </form>
-</div>
 <% } %>

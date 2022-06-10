@@ -1,7 +1,3 @@
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
 <%@ include file="../init.jsp"%>
 <%
  	int recId = Integer.parseInt(request.getParameter("recId"));
@@ -20,7 +16,7 @@
 	
 	ResourceURL serverProcessingPath = renderResponse.createResourceURL();
 	serverProcessingPath.setParameter("struts_action", strutsActionPath);
-	serverProcessingPath.setParameter("CMD", "showTracelogs");	
+	serverProcessingPath.setParameter("CMD", "showTracelogs");
 	serverProcessingPath.setParameter("recId",request.getParameter("recId"));
 	serverProcessingPath.setParameter("nodeId",request.getParameter("nodeId"));
 	serverProcessingPath.setParameter("traceInstace",request.getParameter("traceInstace"));
@@ -29,6 +25,7 @@
 	
 	PortletURL showlogs =renderResponse.createRenderURL();
 	showlogs.setParameter("CMD", "showlog");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 	showlogs.setParameter("recId",request.getParameter("recId"));
 	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
 	showlogs.setParameter("global", request.getParameter("global"));

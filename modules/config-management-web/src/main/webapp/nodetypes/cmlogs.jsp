@@ -1,12 +1,3 @@
-
-<%@page import="com.alepo.product.ase.model.Configurations"%>
-<%@page import="com.alepo.product.ase.service.ConfigurationsLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfigurationNodes"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
@@ -19,7 +10,7 @@ ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(request.
 
 
 //ConfigurationsLocalServiceUtil.dynamicQuery(dynamicQuery);
-DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(Configurations.class);
+DynamicQuery query1 = ConfigurationsLocalServiceUtil.dynamicQuery();
 query1.setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("configurationFile")));
 List<Object> list = ConfigurationsLocalServiceUtil.dynamicQuery(query1);
 

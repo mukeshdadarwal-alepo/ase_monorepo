@@ -1,8 +1,3 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/confmanage_action";
@@ -11,11 +6,13 @@ String FileName= request.getParameter("filePath");
 
 PortletURL showlogs =renderResponse.createRenderURL();
 showlogs.setParameter("CMD", "showlog");
+showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 //Added for new requ on 25-11-14
 PortletURL showTracelogs =renderResponse.createRenderURL();
 showTracelogs.setParameter("CMD", "showTracelogs");
+showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 /// Dynamic Query to get log's folder recid.
@@ -24,8 +21,8 @@ OCS_HOME=System.getenv("OCS_HOME");
 OCS_HOME=OCS_HOME+"/Logs/Trace";
 LogPath logpath=null;
 
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
-                            PropertyFactoryUtil.forName("path").eq(OCS_HOME));
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery()
+.add(PropertyFactoryUtil.forName("path").eq(OCS_HOME));
 
                          
                             

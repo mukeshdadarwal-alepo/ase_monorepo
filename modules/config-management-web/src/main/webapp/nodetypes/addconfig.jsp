@@ -1,20 +1,3 @@
-<%@page import="com.alepo.product.ase.service.ConfFilePathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalService"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.Junction"%>
-<%@page import="com.alepo.product.ase.service.ConfOperationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 	
@@ -73,14 +56,14 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 	if(isGlobal.equals("1")){
 	 	// get cluster specific operations...
 	 	long nodeTypeId = GetterUtil.getLong(request.getParameter("nodeType"));
-	 	DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class).add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
+	 	DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
 		commands = ConfNodeLocalServiceUtil.dynamicQuery(query);		
 	 	
 	}else{
 	    // get cluster specific operations... and node specific operations...
 	    ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(request.getParameter("nodeType")));
 	    
-	    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+	    DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery()
 	    .add(RestrictionsFactoryUtil.or(
 	            RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),PropertyFactoryUtil.forName("isGlobal").eq(1))
 	            ,

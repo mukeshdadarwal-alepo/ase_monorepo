@@ -1,7 +1,3 @@
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
 <%@ include file="../init.jsp"%>
 <%
  	int recId = Integer.parseInt(request.getParameter("recId"));
@@ -27,6 +23,7 @@
 	
 	PortletURL showlogs =renderResponse.createRenderURL();
 	showlogs.setParameter("CMD", "showlog");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlogfolder.jsp");
 	showlogs.setParameter("recId",request.getParameter("recId"));
 	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
 	showlogs.setParameter("global","0");

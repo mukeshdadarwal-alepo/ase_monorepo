@@ -12,13 +12,27 @@ buildscript {
 }
 
 apply plugin: "com.liferay.css.builder"
-
+configurations {
+    // configuration that holds jars to include in the jar
+    extraLibs
+}
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
-	compile project(":modules:config-management:config-management-api")
-	compile project(":modules:administrator:administrator-api")
-	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:config-management:config-management-api")
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'commons-io:commons-io:2.8.0'
+	// 
+	extraLibs fileTree("src/main/resources/lib") {include "*.jar"}
+    configurations.compile.extendsFrom(configurations.extraLibs)
+}
+
+jar {
+    from {
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+        }
 }
