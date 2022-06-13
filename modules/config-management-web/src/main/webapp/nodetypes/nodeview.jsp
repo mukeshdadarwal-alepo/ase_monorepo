@@ -1,62 +1,54 @@
 <%@ include file="../init.jsp"%>
 <%
-
-ConfNode node = ConfNodeLocalServiceUtil
-			.getConfNode(Integer.parseInt(request
-					.getParameter("nodeId")));	
-
+ConfNode node = ConfNodeLocalServiceUtil.getConfNode(Integer.parseInt(request.getParameter("nodeId")));	
 ConfNodeType nodeType = ConfNodeTypeLocalServiceUtil.getConfNodeType(node.getNodeType()); 
 
-
-
-HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-String portletId = portletDislay.getId();
-long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-
-
-PortletURL viewConfig = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewConfig.setParameter("p_p_state","exclusive");
+PortletURL viewConfig = renderResponse.createRenderURL();
+viewConfig.setWindowState(LiferayWindowState.POP_UP);
 viewConfig.setParameter("CMD", "conffilelistview");
 viewConfig.setParameter("nodeType", ""+node.getRecId());
 viewConfig.setParameter("global", "0");
+viewConfig.setParameter("mvcPath", "/nodetypes/conffilelistview.jsp");
 
-PortletURL viewOperation = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewOperation.setParameter("p_p_state","exclusive");
+PortletURL viewOperation = renderResponse.createRenderURL();
+viewOperation.setWindowState(LiferayWindowState.POP_UP);
 viewOperation.setParameter("CMD", "manageops");
 viewOperation.setParameter("nodeType", ""+node.getRecId());
 viewOperation.setParameter("global", "0");
+viewOperation.setParameter("mvcPath", "/nodetypes/operations.jsp");
 
-PortletURL probeUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-probeUrl.setParameter("p_p_state","exclusive");
+PortletURL probeUrl = renderResponse.createRenderURL();
+probeUrl.setWindowState(LiferayWindowState.POP_UP);
 probeUrl.setParameter("CMD", "showprobe");
 probeUrl.setParameter("nodeId", ""+node.getRecId());
+probeUrl.setParameter("mvcPath", "/nodetypes/showprobe.jsp");
 
-PortletURL versionUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-versionUrl.setParameter("p_p_state","exclusive");
+PortletURL versionUrl = renderResponse.createRenderURL();
+versionUrl.setWindowState(LiferayWindowState.POP_UP);
 versionUrl.setParameter("CMD", "showversion");
 versionUrl.setParameter("nodeId", ""+node.getRecId());
-viewOperation.setParameter("global", "0");
+versionUrl.setParameter("mvcPath", "/nodetypes/showversion.jsp");
 
-PortletURL viewNodeStatus = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewNodeStatus.setParameter("p_p_state","exclusive");
+PortletURL viewNodeStatus = renderResponse.createRenderURL();
+viewNodeStatus.setWindowState(LiferayWindowState.POP_UP);
 viewNodeStatus.setParameter("CMD", "nodesstatus");
 viewNodeStatus.setParameter("nodeType", ""+node.getRecId());
 viewNodeStatus.setParameter("global", "0");
+viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 
-PortletURL licenceUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-licenceUrl.setParameter("p_p_state","exclusive");
+PortletURL licenceUrl = renderResponse.createRenderURL();
+licenceUrl.setWindowState(LiferayWindowState.POP_UP);
 licenceUrl.setParameter("CMD", "showlicence");
 licenceUrl.setParameter("nodeType", ""+node.getRecId());
 licenceUrl.setParameter("global", "0");
+licenceUrl.setParameter("mvcPath", "/nodetypes/showlicence.jsp");
 
-PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
- viewtraceLogs.setParameter("p_p_state","exclusive");
+PortletURL viewtraceLogs = renderResponse.createRenderURL();
+ viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
  viewtraceLogs.setParameter("CMD", "traceLogs");
  viewtraceLogs.setParameter("nodeType", ""+node.getRecId());
  viewtraceLogs.setParameter("global", "0");
-
+ viewtraceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
 %>
 <div>
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_NODE_HOST" /></label><%=node.getHost()%></span>

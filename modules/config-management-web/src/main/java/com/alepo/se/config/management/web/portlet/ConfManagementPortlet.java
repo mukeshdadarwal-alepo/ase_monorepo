@@ -1,9 +1,8 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.config.management.web.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.ServerNode;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.server.cachereload.CacheReloadClient;
@@ -29,18 +28,23 @@ import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
 import com.alepo.se.config.management.service.LogPathLocalServiceUtil;
 import com.alepo.se.config.management.service.TraceConfigurationsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -53,6 +57,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -67,23 +72,15 @@ import java.util.TreeMap;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.ActionResponse;
-import javax.portlet.PortletConfig;
+import javax.portlet.MimeResponse.Copy;
 import javax.portlet.PortletException;
+import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.json.JSONArray;
-import org.json.JSONObject;
 
-
-// TODO: Auto-generated Javadoc
-/**
- * The class ConfManagementAction enables configuration management of external nodes and
- * displays the data.
- * 
- */
 public class ConfManagementPortlet extends GenericCRUDPortlet
 {
 
@@ -91,82 +88,126 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     private static Log _log = LogFactoryUtil.getLog(ConfManagementPortlet.class);
 
 
-    /*
-     * Processes the action.
-     * 
-     * @see
-     * com.alepo.action.GenericAction#processAction(org.apache.struts.action.ActionMapping
-     * , org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
-     * javax.portlet.ActionRequest, javax.portlet.ActionResponse)
-     */
-    public void processAction(PortletConfig config, ActionRequest req, ActionResponse res) throws Exception
+    @SuppressWarnings("deprecation")
+    @Override
+    public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
+    {
+        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
+        parameterMap.putAll(actionRequest.getParameterMap());
+        PortalUtil.getHttpServletResponse(actionResponse).setContentType("application/json");
+        PortalUtil.getHttpServletResponse(actionResponse).setHeader("Cache-Control", "no-store");
+        PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
+        PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
+        String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
+        logger.info("Initializing request processing for command : " + cmd);
+        try
+        {
+            Class<?> entityClass = getEntityClass(actionRequest);
+            ActionResponseClass actionResponseClass = new ActionResponseClass();
+            obj = customProcessSpecific(actionRequest, url, entityClass);
+            // obj.put(StringPoolExt.STATUS_CODE, actionResponseClass.getStatusCode());
+            // obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
+            // setJsonResponseEntity(actionResponseClass, obj);
+            // setJsonResponseAdditionalAttributes(actionResponseClass, obj);
+            logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
+            actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
+        }
+        catch (InvocationTargetException ie)
+        {
+            Exception ex = (Exception) ie.getTargetException();
+            if (ex.getCause() != null)
+            {
+                ex = (Exception) ex.getCause();
+            }
+            setErrorMessageToResponse(obj, ex);
+        }
+        catch (AlepoCustomException ex)
+        {
+            setAlepoErrorMessageToResponse(obj, ex);
+        }
+        catch (AlepoRollBackException ex)
+        {
+            setAlepoErrorMessageToResponse(obj, ex);
+        }
+        catch (Exception ex)
+        {
+            setErrorMessageToResponse(obj, ex);
+        }
+        pw.write(obj.toString());
+        pw.close();
+    }
+
+
+    public JSONObject customProcessSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         _log.info("process action");
-        PortalUtil.getHttpServletResponse(res).setContentType("application/json");
-        PortalUtil.getHttpServletResponse(res).setHeader("Cache-Control", "no-store");
-        PrintWriter pw = PortalUtil.getHttpServletResponse(res).getWriter();
-        JSONObject obj = new JSONObject();
+        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
+        parameterMap.putAll(req.getParameterMap());
+        // CommonUserUtils.setLoggedInUser(req, parameterMap);
+        ActionResponseClass actionResponseClass = new ActionResponseClass();
         String cmd = req.getParameter("CMD");
         _log.info("CMD ==" + cmd);
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         try
         {
             if (cmd != null)
             {
                 if (cmd.equalsIgnoreCase("showlogs"))
                 {
-                    obj = readLogs(req, res);
+                    obj = readLogs(req);
                 }
                 else if (cmd.equalsIgnoreCase("showconfig"))
                 {
-                    obj = readConfig(req, res);
+                    obj = readConfig(req);
                 }
                 else if (cmd.equalsIgnoreCase("createoperation"))
                 {
-                    obj = processOperation(req, res);
+                    obj = processOperation(req);
                 }
                 else if (cmd.equalsIgnoreCase("executeOperation"))
                 {
-                    obj = executeOperation(req, res);
+                    obj = executeOperation(req);
                 }
                 else if (cmd.equalsIgnoreCase("saveconfig"))
                 {
-                    obj = saveConfigurationFile(req, res);
+                    obj = saveConfigurationFile(req);
                 }
                 else if (cmd.equalsIgnoreCase("opsdelete"))
                 {
-                    obj = deleteOperations(req, res);
+                    obj = deleteOperations(req);
                 }
                 else if (cmd.equalsIgnoreCase("deletetrace"))
                 {
-                    obj = deleteTrace(req, res);
+                    obj = deleteTrace(req);
                 }
                 else if (cmd.equalsIgnoreCase("importlicence"))
                 {
-                    obj = importLicenceKey(req, res);
+                    obj = importLicenceKey(req);
                 }
                 else if (cmd.equalsIgnoreCase("getSVNFile"))
                 {
-                    obj = getSVNFile(req, res);
+                    obj = getSVNFile(req);
                 }
                 else if (cmd.equalsIgnoreCase("editnode") || cmd.equalsIgnoreCase("processnode") || cmd.equalsIgnoreCase("cloneNode"))
                 {
-                    obj = processNode(req, res);
+                    obj = processNode(req);
                 }
                 else if (cmd.equalsIgnoreCase("createtraceentity"))
                 {
-                    obj = processTraceEntity(req, res);
+                    obj = processTraceEntity(req);
                 }
                 else if (cmd.equalsIgnoreCase("enabletrace"))
                 {
-                    obj = enableTrace(req, res);
+                    obj = enableTrace(req);
                 }
                 else if (cmd.equalsIgnoreCase("disabletrace"))
                 {
-                    obj = disableTrace(req, res);
+                    obj = disableTrace(req);
                 }
                 else if (cmd.equalsIgnoreCase("savelic"))
                 {
-                    obj = saveLicenseFile(req, res);
+                    obj = saveLicenseFile(req);
                 }
             }
         }
@@ -176,9 +217,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             obj.put("statusCode", 99999);
             obj.put("statusText", ex.getMessage());
         }
-        // setForward(req, ActionConstants.COMMON_NULL);
-        pw.write(obj.toString());
-        pw.close();
+        return obj;
     }
 
 
@@ -190,7 +229,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject enableTrace(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject enableTrace(ActionRequest req) throws Exception
     {
         return toggleTrace(req, true);
     }
@@ -210,7 +249,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     @SuppressWarnings({"unchecked", "rawtypes"})
     private JSONObject toggleTrace(ActionRequest req, boolean enable) throws ClassNotFoundException, Exception, SystemException, PortalException
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         String commandName = null;
         String nodeType = req.getParameter("nodeType");
         String[] pKeys = req.getParameterValues("Tracecmd");
@@ -278,7 +317,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery()
+                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
                             .add(PropertyFactoryUtil.forName("recId").eq(GetterUtil.getLong(nodeType)));
                     List<ConfNode> listConfNode = (List) ConfNodeLocalServiceUtil.dynamicQuery(query);
                     if (listConfNode != null && listConfNode.size() > 0)
@@ -320,7 +359,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject disableTrace(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject disableTrace(ActionRequest req) throws Exception
     {
         return toggleTrace(req, false);
     }
@@ -334,9 +373,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject deleteTrace(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject deleteTrace(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         String entityString = req.getParameter("ENTITY");
         Class<?> entity = Class.forName(entityString);
         String[] pKeys = req.getParameterValues("deleteItem");
@@ -377,9 +416,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @throws Exception the exception
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public JSONObject processTraceEntity(ActionRequest req, ActionResponse res) throws Exception
+    public JSONObject processTraceEntity(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         String fileName = null;
         String commandName = null;
         String attributeName = req.getParameter("attributeName");
@@ -393,7 +432,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         TreeMap<String, String> TraceLogMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Tracelogs");
         String maxAllowedTraceInstance = TraceLogMap.get("MaxAllowedTraceInstance");
         // Get the total number of trace instance that are configured in system.
-        DynamicQuery queryTracelog = TraceConfigurationsLocalServiceUtil.dynamicQuery();
+        DynamicQuery queryTracelog = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class);
         List total_rows = TraceConfigurationsLocalServiceUtil.dynamicQuery(queryTracelog);
         _log.info("maxAllowedTraceInstance is :=" + maxAllowedTraceInstance);
         if (total_rows.size() >= Integer.parseInt(maxAllowedTraceInstance))
@@ -406,7 +445,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         {
             try
             {
-                DynamicQuery query1 = TraceConfigurationsLocalServiceUtil.dynamicQuery()
+                DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class)
                         .add(PropertyFactoryUtil.forName("attributeName").eq(attributeName))
                         .add(PropertyFactoryUtil.forName("attributeValue").eq(attributeValue));
                 if (recId != null && !recId.equals("0"))
@@ -556,9 +595,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the SVN file
      * @throws Exception the exception
      */
-    private JSONObject getSVNFile(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject getSVNFile(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         int recId = Integer.parseInt(req.getParameter("filePathId"));
         long revision = GetterUtil.getLong(req.getParameter("revision"));
         ConfFilePath record = ConfFilePathLocalServiceUtil.getConfFilePath(recId);
@@ -575,9 +614,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject deleteOperations(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject deleteOperations(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         String entityString = req.getParameter("ENTITY");
         Class<?> entity = Class.forName(entityString);
         String[] pKeys = req.getParameterValues("deleteItem");
@@ -594,7 +633,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 if (methods.containsKey("primaryKey"))
                 {
                     String pkey = String.valueOf(pKeys[i]);
-                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(ConfFilePathLocalServiceUtil.dynamicQuery()
+                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
                             .add(RestrictionsFactoryUtil.ilike("operationIds", "%," + String.valueOf(pkey) + ",%")));
                     if (list.size() > 0)
                     {
@@ -625,10 +664,10 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     }
 
 
-    public JSONObject saveLicenseFile(ActionRequest req, ActionResponse res) throws Exception
+    public JSONObject saveLicenseFile(ActionRequest req) throws Exception
     {
         _log.info(" ---- Start of saveLicenseFile ----");
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         Map<String, Object> parameterMap = new HashMap<String, Object>();
         String licenseFileContents = null, fileName = "Alepo-License.lic", progressfileName = "Progress.txt";
         Map<String, String> respMap = null;
@@ -713,9 +752,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @throws Exception the exception
      */
     @SuppressWarnings("rawtypes")
-    private JSONObject processNode(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject processNode(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         String entity = req.getParameter("ENTITY");
         Class<?> entityClass = Class.forName(entity);
         ActionResponseClass actionResponseClass = null;
@@ -731,7 +770,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             {
                 // cluster operations...
                 // operations...
-                DynamicQuery query = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
+                DynamicQuery query = DynamicQueryFactoryUtil.forClass(Configurations.class).add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
                         .add(PropertyFactoryUtil.forName("nodeTypeId").eq(node.getNodeType()))
                         .addOrder(PropertyFactoryUtil.forName("configId").asc());
                 List configs = ConfigurationsLocalServiceUtil.dynamicQuery(query);
@@ -753,7 +792,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 {
                     ConfNode cloneNode = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(req.getParameter("cloneNodeId")));
                     // copy config files...
-                    DynamicQuery query3 = ConfFilePathLocalServiceUtil.dynamicQuery()
+                    DynamicQuery query3 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
                             .add(PropertyFactoryUtil.forName("nodeType").eq(cloneNode.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
                     List configfilesnode = ConfFilePathLocalServiceUtil.dynamicQuery(query3);
                     for (Object o : configfilesnode)
@@ -829,8 +868,18 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
+        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+        if (cmd.equalsIgnoreCase("showlogfolder") || cmd.equalsIgnoreCase("showTracelogs"))
+            oldServceResource(actionRequest, actionResponse);
+        else
+            super.serveResource(actionRequest, actionResponse);
+    }
+
+
+    private void oldServceResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException
+    {
         PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         try
         {
             HttpServletRequest request = PortalUtil.getHttpServletRequest(actionRequest);
@@ -865,10 +914,10 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @throws CMException the CM exception
      * @throws JSONException the JSON exception
      */
-    private JSONObject showLogFolder(HttpServletRequest req, HttpServletResponse res)
+    private JSONObject showLogFolder(HttpServletRequest req, HttpServletResponse actionResponse)
             throws PortalException, SystemException, CMException, JSONException
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(req.getParameter("nodeId")));
         LogPath path = LogPathLocalServiceUtil.getLogPath(GetterUtil.getLong(req.getParameter("recId")));
         List<String> responseMap = CMProcessingFactory.getInstance().processLogFolder(node, path);
@@ -915,7 +964,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     private JSONObject showTraceLogs(HttpServletRequest req, HttpServletResponse res)
             throws PortalException, SystemException, CMException, JSONException
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(req.getParameter("nodeId")));
         LogPath path = LogPathLocalServiceUtil.getLogPath(GetterUtil.getLong(req.getParameter("recId")));
         long traceInstaceId = GetterUtil.getLong(req.getParameter("traceInstace"));
@@ -961,7 +1010,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      */
     private JSONArray getJSONOArray(HttpServletRequest request_, List<String> sColumns, List<String> items) throws JSONException
     {
-        JSONArray array = new JSONArray();
+        JSONArray array = JSONFactoryUtil.createJSONArray();
         int startIndex = AjaxHelper.getStart(ParamUtil.getString(request_, "iDisplayStart"));
         logger.debug("startIndex => " + startIndex);
         int amount = AjaxHelper.getCount(ParamUtil.getString(request_, "iDisplayLength"));
@@ -984,27 +1033,27 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         List<String> subList = items.subList(startIndex, endIndex);
         for (String item : subList)
         {
-            JSONArray ja = new JSONArray();
+            JSONArray ja = JSONFactoryUtil.createJSONArray();
             String itemVal[] = item.split(",");
             for (int i = 0; i < sColumns.size(); i++)
             {
                 String columnName = sColumns.get(i);
                 if (columnName.equals("filename"))
                 {
-                    ja.put(i, itemVal[0]);
+                    ja.put(itemVal[0]);
                 }
                 else if (columnName.equals("path"))
                 {
-                    ja.put(i, itemVal[1]);
+                    ja.put(itemVal[1]);
                 }
                 else if (columnName.equals("length"))
                 {
                     long kbSize = GetterUtil.getLong(itemVal[2]) / 1024;
-                    ja.put(i, kbSize + "KB");
+                    ja.put(kbSize + "KB");
                 }
                 else
                 {
-                    ja.put(i, "");
+                    ja.put(StringPool.BLANK);
                 }
             }
             array.put(ja);
@@ -1021,12 +1070,12 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject saveConfigurationFile(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject saveConfigurationFile(ActionRequest req) throws Exception
     {
         StringBuilder auditString = new StringBuilder();
         _log.info("SaveConfigurationFile Action");
-        JSONObject obj = new JSONObject();
-        Map<String, String> respMap = CMProcessingFactory.getInstance().saveConfigurationFile(req, res);
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
+        Map<String, String> respMap = CMProcessingFactory.getInstance().saveConfigurationFile(req);
         String global = GetterUtil.getInteger(req.getParameter("global")) == 1 ? "Cluster" : "Node";
         long confPathId = GetterUtil.getLong(req.getParameter("recId"));
         CMProcessingFactory.getInstance().generateMapAuditTrails(req, "cmconfigurationfile", global + "_" + confPathId, auditString.toString(),
@@ -1049,10 +1098,10 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @throws Exception the exception
      */
     @SuppressWarnings("rawtypes")
-    private JSONObject executeOperation(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject executeOperation(ActionRequest req) throws Exception
     {
         _log.debug("executeOperation");
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         long nodeId = GetterUtil.getLong(req.getParameter("nodeid"));
         boolean fetchIdFromName = GetterUtil.getBoolean(req.getParameter("fetchIdFromName"));
         boolean synchOps = GetterUtil.getBoolean(req.getParameter("async"));
@@ -1070,7 +1119,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery()
+                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
                             .add(RestrictionsFactoryUtil.and(
                                     RestrictionsFactoryUtil.or(
                                             RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),
@@ -1119,9 +1168,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject readConfig(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject readConfig(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         Map<String, String> logs = null;
         ConfFilePath path = ConfFilePathLocalServiceUtil.getConfFilePath(GetterUtil.getLong(req.getParameter("recId")));
         if (req.getParameter("global").equals("0"))
@@ -1150,9 +1199,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    private JSONObject readLogs(ActionRequest req, ActionResponse res) throws Exception
+    private JSONObject readLogs(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         CMProcessingFactory factory = CMProcessingFactory.getInstance();
         long pageno = 0;
         if (req.getParameter("page") != null)
@@ -1178,10 +1227,10 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @throws Exception the exception
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public JSONObject processOperation(ActionRequest req, ActionResponse res) throws Exception
+    public JSONObject processOperation(ActionRequest req) throws Exception
     {
         // PortletContext pc = req.getPortletSession().getPortletContext();
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         Map<String, String[]> parameterMap = req.getParameterMap();
         String operationFilePath = CMProcessingFactory.getFilePath("operation");
         String fileName = null;
@@ -1192,7 +1241,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         long operationId = 0;
         try
         {
-            DynamicQuery query1 = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("operationName").eq(operationName));
+            DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+                    .add(PropertyFactoryUtil.forName("operationName").eq(operationName));
             if (recId != null && !recId.equals("0"))
             {
                 int operationIndex = GetterUtil.getInteger(recId);
@@ -1268,7 +1318,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     if (globalInt)
                     {
                         ConfNodeType type = ConfNodeTypeLocalServiceUtil.getConfNodeType(GetterUtil.getLong(req.getParameter("nodeType")));
-                        DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+                        DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
+                                .add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
                         List nodes1 = ConfNodeLocalServiceUtil.dynamicQuery(query);
                         nodes = (List<ConfNode>) nodes1;
                     }
@@ -1325,9 +1376,9 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSON object
      * @throws Exception the exception
      */
-    public JSONObject importLicenceKey(ActionRequest req, ActionResponse res) throws Exception
+    public JSONObject importLicenceKey(ActionRequest req) throws Exception
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         Map<String, Object> inputMap = new HashMap<String, Object>();
         boolean statusCode = false;
         if (!GetterUtil.getString(req.getParameter("dataFile")).equals(""))

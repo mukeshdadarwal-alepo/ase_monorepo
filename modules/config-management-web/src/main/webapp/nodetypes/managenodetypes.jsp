@@ -8,8 +8,7 @@ resourceURL.setParameter("CMD", "managenodetype");
 		table.ConfNodeTypes.typeName,
 		table.ConfNodeTypes.params,
 		table.ConfNodeTypes.installationPath"
-	searchColumns="
-		table.ConfNodeTypes.typeName"
+	sDom="<\"wrapper\"flipt>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodeTypes.list"
 	languageKeyPrefix="NODETYPES_MANAGE_NODE_TYPES"

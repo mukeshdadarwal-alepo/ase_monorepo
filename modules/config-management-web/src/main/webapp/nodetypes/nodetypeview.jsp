@@ -43,11 +43,6 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
  traceLogs.setParameter("global", "1");
  traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
 
-/* PortletURL addConfig = renderResponse.createRenderURL();
-addConfig.setWindowState(LiferayWindowState.POP_UP);
-addConfig.setParameter("CMD", "addconfig");
-addConfig.setParameter("nodeType", ""+nodeType.getRecId()); */
-
 %>
 <div>
 	<span class="portlet-title"><%=nodeType.getTypeName()%></span>

@@ -22,14 +22,13 @@ cloneNode.setParameter("clone", "1");
 cloneNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 
 %>
-<alepo-datatable:datatable tableIdentifier="oTableNodeList"	
+<alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfNodes.recId,
 		table.ConfNodes.host,
 		table.ConfNodes.port,
 		clone,
 		checkBox"
-	searchColumns="
-		table.ConfNodes.typeName"
+	sDom="lfrtip"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"

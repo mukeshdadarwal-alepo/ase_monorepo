@@ -30,7 +30,7 @@
 		$('#MySplitter').width(1200).height(700).split({
 			orientation : 'vertical',
 			limit : 100,
-			position : '30%',
+			position : '25%',
 			percent : true
 		});
 		//createAccordian();
