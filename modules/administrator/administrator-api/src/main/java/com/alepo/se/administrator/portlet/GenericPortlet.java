@@ -344,7 +344,7 @@ public class GenericPortlet extends MVCPortlet
      * @param obj the obj
      * @param ex the ex
      */
-    private void setErrorMessageToResponse(JSONObject obj, Exception ex)
+    protected void setErrorMessageToResponse(JSONObject obj, Exception ex)
     {
         obj.put(StringPoolExt.STATUS_CODE, 99999);
         obj.put(StringPoolExt.STATUS_TEXT, GetterUtil.getString(ex.getMessage(), "Unknown Error. Contact Administrator for Details."));
@@ -358,7 +358,7 @@ public class GenericPortlet extends MVCPortlet
      * @return the entity class
      * @throws ClassNotFoundException the class not found exception
      */
-    private Class<?> getEntityClass(ActionRequest actionRequest) throws ClassNotFoundException
+    protected Class<?> getEntityClass(ActionRequest actionRequest) throws ClassNotFoundException
     {
         String entity = ParamUtil.getString(actionRequest, "ENTITY");
         if (StringUtils.isNotBlank(entity))
@@ -413,14 +413,14 @@ public class GenericPortlet extends MVCPortlet
      * @param ex the ex
      */
     // TODO: merge methods
-    private void setAlepoErrorMessageToResponse(JSONObject obj, AlepoCustomException ex)
+    protected void setAlepoErrorMessageToResponse(JSONObject obj, AlepoCustomException ex)
     {
         obj.put(StringPoolExt.STATUS_CODE, ex.getErrorCode());
         obj.put(StringPoolExt.STATUS_TEXT, GetterUtil.getString(ex.getErrorMessage(), "Unknown Error. Contact Administrator for Details."));
     }
 
 
-    private void setAlepoErrorMessageToResponse(JSONObject obj, AlepoRollBackException ex)
+    protected void setAlepoErrorMessageToResponse(JSONObject obj, AlepoRollBackException ex)
     {
         obj.put(StringPoolExt.STATUS_CODE, ex.getErrorCode());
         obj.put(StringPoolExt.STATUS_TEXT, GetterUtil.getString(ex.getErrorMessage(), "Unknown Error. Contact Administrator for Details."));
