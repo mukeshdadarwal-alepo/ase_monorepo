@@ -1004,6 +1004,13 @@ public final class UIHelper
     {
         return string == null ? StringPool.BLANK : GetterUtil.getString(String.valueOf(string));
     }
+    
+    /**
+     * 
+     * @param name
+     * @param checkList
+     * @return
+     */
     public static boolean isInList(String name, String[] checkList)
     {
         boolean exists = false;
@@ -1015,6 +1022,6 @@ public final class UIHelper
                 break;
             }
         }
-        return exists; 
+        return exists;
     }
 }

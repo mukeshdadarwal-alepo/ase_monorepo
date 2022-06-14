@@ -64,7 +64,7 @@ public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
      * Processes the request.
      * 
      * @see
-     * com.alepo.util.tools.ajax.SQLTableAjaxProcessor#processRequest(javax.servlet.http
+     * com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor#processRequest(javax.servlet.http
      * .HttpServletRequest, java.lang.String)
      */
     public JSONObject processRequest(HttpServletRequest request, String operation)
