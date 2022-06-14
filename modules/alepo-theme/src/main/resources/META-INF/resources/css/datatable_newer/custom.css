@@ -16,3 +16,10 @@
 	width: 100%;
     overflow-x: auto;
 }
+.taglib-search-iterator {
+	width: 100%;
+}
+
+.taglib-search-iterator td {
+    padding: 4px;
+}

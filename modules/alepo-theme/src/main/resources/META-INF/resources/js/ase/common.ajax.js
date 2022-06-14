@@ -1,4 +1,12 @@
 console.log('Hello i common ajax js');
+Liferay = { ...Liferay,
+	    Popup : {
+	        close(){
+	            console.log('popup closing');
+	            closePopup();
+	        }
+	    }
+	}
 var customFieldPid;
 //
 var globalDateFormat = "dd-MMM-yyyy";
@@ -116,12 +124,12 @@ function validateAndPopup(formId,title, url){
 		modalPopup(title, url);
 	}
 }
-function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
-	console.log('globalServerDateTime:',globalServerDateTime);
+function modalPopup(_title, _url, dialogId, _width=450, _height=630) {
+	//console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
-	console.log('DialogId :',dialogId);
+	//console.log('DialogId :',dialogId);
 	Liferay.Util.openWindow(
 		{
 			dialog: {
@@ -143,6 +151,12 @@ function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
 		}
 	);
 }
+/**
+ * Following function is not required 
+ * @param dialogId
+ * @returns
+ */
+/*
 function getModalClassByWidth(width) {
 	let cssClass = '' 
 	let _width = parseInt(width);
@@ -155,7 +169,7 @@ function getModalClassByWidth(width) {
 	else if(  _width > 1000)
 		cssClass = 'alp-modal-xl-vertical';
 	return cssClass;
-}
+}*/
 function closePopup(dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
@@ -163,6 +177,7 @@ function closePopup(dialogId) {
 	console.log('DialogId :',dialogId);
 	Liferay.Util.getWindow(dialogId).destroy();
 }
+
 function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
 	var actionHTML;
 	clearAlert();
@@ -185,9 +200,10 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			 * If extendSuccessAction is true do not show show 	
 			 */
 			if (data.statusCode == 0 ) {
-				showSuccessAlert($('#' + formId), data.statusText);
 				if(extendSuccessAction){
 					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
+				}else{
+					showSuccessAlert($('#' + formId), data.statusText);
 				}
 				
 				//Form should be reset in case of success
@@ -274,7 +290,12 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 	}
 }
 
-
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
 function showProgressAlert(formId, statusText) {
 	console.log('formId, statusText',formId, statusText)
 	$(formId)
@@ -285,6 +306,12 @@ function showProgressAlert(formId, statusText) {
 	$(formId).find('.actions').html(
 			'<span class="processing">&nbsp;</span>');
 }
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
 function showSuccessAlert(formId, statusText) {
 	$(formId)
 			.before(
@@ -293,6 +320,12 @@ function showSuccessAlert(formId, statusText) {
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
 	//$('.alert').fadeOut(10000);
 }
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
 function showErrorAlert(formId, statusText) {
 	$(formId)
 			.before(
@@ -365,6 +398,7 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	var toFiledParseDate = Date.parse(toFiledDate);
 	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 	var formFieldParesDate=Date.parse(fromFieldDate);
+	console.log('fromFieldDate :',fromFieldDate ,'toFiledDate:',toFiledDate);
 	var diffDays=Math.floor((toFiledParseDate-formFieldParesDate)/86400000);
 	 //skip the year diff 
 	 if(diffDays>=335)
@@ -696,6 +730,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 	}
 }
 function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
+	console.log('checkAllRev from common ajax js');
   	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
 		elementName = "deleteItem";
 		}
@@ -739,6 +774,7 @@ function getCheckedCount(elementName) {
 }
 
 function checkDeleteAll(elementName,buttonIdToHideShow) {
+	console.log('checkDeleteAll');
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
