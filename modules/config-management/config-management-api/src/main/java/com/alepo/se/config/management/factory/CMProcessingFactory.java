@@ -495,7 +495,7 @@ public final class CMProcessingFactory
         if (node != null)
         {
             String hostAddress = node.getHostAddress();
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class).add(RestrictionsFactoryUtil
+            DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil
                     .and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()), PropertyFactoryUtil.forName("operationName").eq(operation)));
             List l = ConfOperationsLocalServiceUtil.dynamicQuery(query);
             if (l.size() > 0)
@@ -652,7 +652,7 @@ public final class CMProcessingFactory
      * @return the map
      * @throws Exception the exception
      */
-    public Map<String, String> saveConfigurationFile(ActionRequest req, ActionResponse res) throws Exception
+    public Map<String, String> saveConfigurationFile(ActionRequest req) throws Exception
     {
         Map<String, String> resultMap = new HashMap<String, String>();
         String configFolderPath = CMProcessingFactory.getFilePath("config");;
@@ -718,8 +718,7 @@ public final class CMProcessingFactory
             if (global)
             {
                 ConfNodeType type = ConfNodeTypeLocalServiceUtil.getConfNodeType(GetterUtil.getLong(req.getParameter("nodeTypeId")));
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
-                        .add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+                DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
                 List nodes1 = ConfNodeLocalServiceUtil.dynamicQuery(query);
                 nodes = (List<ConfNode>) nodes1;
             }
@@ -827,8 +826,7 @@ public final class CMProcessingFactory
             }
             // get opereations...
             String v[] = conf.getOperationIds().split(",");
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
-                    .add(PropertyFactoryUtil.forName("recId").in(convertOperationArray(v)));
+            DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("recId").in(convertOperationArray(v)));
             List l = ConfOperationsLocalServiceUtil.dynamicQuery(query);
             List<ConfOperations> operations = (List<ConfOperations>) l;
             for (ConfOperations operation : operations)
@@ -1237,14 +1235,13 @@ public final class CMProcessingFactory
                     }
                 }
                 ConfFilePath confFile = null;
-                DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
-                        .add(PropertyFactoryUtil.forName("pathName").eq(configFileName));
+                DynamicQuery query2 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("pathName").eq(configFileName));
                 List confFiles = ConfFilePathLocalServiceUtil.dynamicQuery(query2);
                 if (confFiles.size() > 0)
                     confFile = (ConfFilePath) confFiles.get(0);
                 if (confFile != null)
                 {
-                    DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(ConfNodeType.class)
+                    DynamicQuery query1 = ConfNodeTypeLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("typeName").eq(configurations.get("pcrfclustername")));
                     List confNodeType = ConfNodeTypeLocalServiceUtil.dynamicQuery(query1);
                     if (confNodeType.size() > 0)
@@ -1332,14 +1329,13 @@ public final class CMProcessingFactory
                     }
                 }
                 ConfFilePath confFile = null;
-                DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(ConfNodeType.class)
+                DynamicQuery query1 = ConfNodeTypeLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("typeName").eq(configurations.get(clusterName)));
                 List confNodeType = ConfNodeTypeLocalServiceUtil.dynamicQuery(query1);
                 if (confNodeType.size() > 0)
                 {
                     ConfNodeType type = (ConfNodeType) confNodeType.get(0);
-                    DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
-                            .add(PropertyFactoryUtil.forName("pathName").eq(configFileName));
+                    DynamicQuery query2 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("pathName").eq(configFileName));
                     query2.add(PropertyFactoryUtil.forName("isGlobal").eq(1));
                     query2.add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
                     List confFiles = ConfFilePathLocalServiceUtil.dynamicQuery(query2);
@@ -1457,7 +1453,7 @@ public final class CMProcessingFactory
      */
     private List<ConfNode> getNodes(ConfNodeType type) throws SystemException
     {
-        DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+        DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
         List nodes1 = ConfNodeLocalServiceUtil.dynamicQuery(query);
         return (List<ConfNode>) nodes1;
     }
