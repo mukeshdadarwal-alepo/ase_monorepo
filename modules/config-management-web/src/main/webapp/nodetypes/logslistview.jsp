@@ -12,7 +12,7 @@ addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 		table.LogPaths.pathName,
 		table.LogPaths.path_,
 		checkBox"
-	sDom="lfrtip"
+	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="LogPaths.list"
 	languageKeyPrefix="NODETYPES_LOGFILELIST"

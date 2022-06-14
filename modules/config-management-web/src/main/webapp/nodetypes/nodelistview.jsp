@@ -28,7 +28,7 @@ cloneNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 		table.ConfNodes.port,
 		clone,
 		checkBox"
-	sDom="lfrtip"
+	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"

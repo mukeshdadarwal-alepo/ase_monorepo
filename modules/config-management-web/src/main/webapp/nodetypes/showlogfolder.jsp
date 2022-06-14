@@ -1,6 +1,4 @@
 <%@ include file="../init.jsp"%>
-recId: <%=request.getParameter("recId") %>
-nodeId: <%=request.getParameter("nodeId") %>
 <%
  	int recId = Integer.parseInt(request.getParameter("recId"));
 	LogPath record = LogPathLocalServiceUtil.getLogPath(recId);	
@@ -32,7 +30,7 @@ nodeId: <%=request.getParameter("nodeId") %>
 		length,
 		path,
 		view"
-	sDom="lfrtip"
+	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
 	sAjaxSource="<%=serverProcessingPath.toString() %>"
 	queryId="LogPaths.list"
 	languageKeyPrefix="NODETYPES_LOGFILELIST"

@@ -6,7 +6,7 @@
 		table.ConfNodes.host,
 		status,
 		checkBox"
-	sDom="lfrtip"	
+	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"

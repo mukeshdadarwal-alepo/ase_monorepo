@@ -9,7 +9,7 @@
 		table.TraceConfigurations.TraceFlag,
 		table.TraceConfigurations.attributeName,
 		checkBox"
-	sDom="lfrtip"	
+	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
