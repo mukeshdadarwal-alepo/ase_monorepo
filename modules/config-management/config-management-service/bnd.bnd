@@ -6,3 +6,8 @@ Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
+Export-Package:\
+	com.alepo.se.config.management.model.impl
+DynamicImport-Package: *
+-liferay-aggregate-resource-bundles: \
+	com.liferay.blade.resource.bundle
