@@ -4,7 +4,7 @@
 		table.ConfOperations.operationName,
 		table.ConfOperations.operationType,
 		checkBox"
-	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfOperations.list"
 	languageKeyPrefix="NODETYPES_MANAGE_OPERATIONS"

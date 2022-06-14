@@ -4,7 +4,7 @@
 		table.ConfFilePaths.pathName,
 		table.ConfFilePaths.path_,
 		checkBox"
-	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfFilePaths.list"
 	languageKeyPrefix="NODETYPES_CONFIGURATION_FILELIST"

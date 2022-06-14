@@ -8,7 +8,7 @@ resourceURL.setParameter("CMD", "managenodetype");
 		table.ConfNodeTypes.typeName,
 		table.ConfNodeTypes.params,
 		table.ConfNodeTypes.installationPath"
-	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodeTypes.list"
 	languageKeyPrefix="NODETYPES_MANAGE_NODE_TYPES"

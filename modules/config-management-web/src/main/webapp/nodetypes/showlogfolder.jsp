@@ -30,7 +30,7 @@
 		length,
 		path,
 		view"
-	sDom="<\\\"alptabletop\\\"lf>r<\\\"alptablewrapper\\\"t>ip<\\\"alptablebottom\\\">"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=serverProcessingPath.toString() %>"
 	queryId="LogPaths.list"
 	languageKeyPrefix="NODETYPES_LOGFILELIST"
