@@ -3,7 +3,7 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/nodetypes_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfNodeType.class.getName());	
 		
@@ -21,6 +21,9 @@
 	jQuery(document).ready(function() {		
 		makeAjaxSubmit('node-fm',false,true);		
 	});	
+	 function onSuccessExecute(data){
+		 oTableNodeTypes.draw(true);
+	 }
 	
 </script> 
 	

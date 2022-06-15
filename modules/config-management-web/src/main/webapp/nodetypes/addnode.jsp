@@ -3,7 +3,7 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfNode.class.getName());
 	actionURL.setParameter("generatePrimaryKey", "true");	
@@ -16,9 +16,9 @@
 		if(request.getParameter("recId")!=null){
 			int recId = Integer.parseInt(request.getParameter("recId"));
 			record = ConfNodeLocalServiceUtil.getConfNode(recId);
-			actionURL.setParameter("CMD", "editnode");	
+			actionURL.setParameter("CMD", "edit");	
 		}else{
-			actionURL.setParameter("CMD", "processnode");	
+			actionURL.setParameter("CMD", "process");	
 		}
 	}else{
 	    int recId = Integer.parseInt(request.getParameter("recId"));
@@ -35,8 +35,11 @@
 	// Ajax function for duplicacy check
 	
 	jQuery(document).ready(function() {		
-		makeAjaxSubmit('node-fm',false,true);		
+		makeAjaxSubmit('node-fm',true,false);		
 	});	
+	function onSuccessExecute(data){
+		oTableNodeList.draw(true);
+	 }
 	
 </script> 
 

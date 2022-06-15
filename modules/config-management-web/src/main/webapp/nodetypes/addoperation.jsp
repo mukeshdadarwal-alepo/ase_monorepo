@@ -3,8 +3,8 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
-	actionURL.setParameter("CMD", "createoperation");
+	actionURL.setParameter("mvcPath", "/nodetypes/addoperation.jsp");
+	//actionURL.setParameter("CMD", "createoperation");
 	actionURL.setParameter("nodeType", request.getParameter("nodeType"));
 	actionURL.setParameter("ENTITY", ConfOperations.class.getName());	
 	actionURL.setParameter("global", request.getParameter("global"));	
@@ -14,7 +14,9 @@
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfOperationsLocalServiceUtil.getConfOperations(recId);
-		operation = "edit";
+		//operation = "edit";
+		actionURL.setParameter("CMD", "edit");	
+		
 	}
 %>	
 
@@ -23,9 +25,9 @@
 	
 	
 	jQuery(document).ready(function() {
-		makeAjaxSubmit('command_fm',false,true);
+		makeAjaxSubmit('command_fm',false,false);
 	});	
-	
+		
 	
 	function checkExtension(){
 		var val = jQuery("input[name=<portlet:namespace/>dataFile]").val();
@@ -49,6 +51,10 @@
 	{
 	  return s.match("^[a-zA-Z\(\)]+$");    
 	}
+	 function onSuccessExecute(data){
+		 oTableNodeList.draw(true);
+	 }
+	
 	
 </script> 
 

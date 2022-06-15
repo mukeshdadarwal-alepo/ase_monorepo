@@ -19,6 +19,5 @@ resourceURL.setParameter("CMD", "managenodetype");
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="true" 
 	addUpdateWithPopup="true"
-	popupWidthHeight="500,450"
 	linkColumnIndex="1">
 </alepo-datatable:datatable>
