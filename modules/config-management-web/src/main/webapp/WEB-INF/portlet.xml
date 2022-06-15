@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>nodetypes</portlet-name>
         <display-name>nodetypes</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+        <portlet-class>com.alepo.se.config.management.web.portlet.ConfManagementPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

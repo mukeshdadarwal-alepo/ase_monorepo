@@ -1,8 +1,6 @@
 package com.alepo.se.config.management.web.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.ServerNode;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.server.cachereload.CacheReloadClient;
@@ -36,7 +34,6 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -57,7 +54,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
-import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
@@ -72,9 +68,7 @@ import java.util.TreeMap;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.ActionResponse;
-import javax.portlet.MimeResponse.Copy;
 import javax.portlet.PortletException;
-import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.servlet.http.HttpServletRequest;
@@ -88,127 +82,87 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     private static Log _log = LogFactoryUtil.getLog(ConfManagementPortlet.class);
 
 
-    @SuppressWarnings("deprecation")
     @Override
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
-        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
-        parameterMap.putAll(actionRequest.getParameterMap());
-        PortalUtil.getHttpServletResponse(actionResponse).setContentType("application/json");
-        PortalUtil.getHttpServletResponse(actionResponse).setHeader("Cache-Control", "no-store");
-        PrintWriter pw = PortalUtil.getHttpServletResponse(actionResponse).getWriter();
-        JSONObject obj = JSONFactoryUtil.createJSONObject();
-        PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
-        String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
-        logger.info("Initializing request processing for command : " + cmd);
-        try
+        String strutsAction = ParamUtil.getString(actionRequest, StringPoolExt.STRUTS_ACTION);
+        if (strutsAction.equalsIgnoreCase("/ase/nodetypes_action"))
         {
-            Class<?> entityClass = getEntityClass(actionRequest);
-            ActionResponseClass actionResponseClass = new ActionResponseClass();
-            obj = customProcessSpecific(actionRequest, url, entityClass);
-            // obj.put(StringPoolExt.STATUS_CODE, actionResponseClass.getStatusCode());
-            // obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
-            // setJsonResponseEntity(actionResponseClass, obj);
-            // setJsonResponseAdditionalAttributes(actionResponseClass, obj);
-            logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
-            actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
+            super.processAction(actionRequest, actionResponse);
         }
-        catch (InvocationTargetException ie)
+        else
         {
-            Exception ex = (Exception) ie.getTargetException();
-            if (ex.getCause() != null)
-            {
-                ex = (Exception) ex.getCause();
-            }
-            setErrorMessageToResponse(obj, ex);
+            oldProcessAction(actionRequest, actionResponse);
         }
-        catch (AlepoCustomException ex)
-        {
-            setAlepoErrorMessageToResponse(obj, ex);
-        }
-        catch (AlepoRollBackException ex)
-        {
-            setAlepoErrorMessageToResponse(obj, ex);
-        }
-        catch (Exception ex)
-        {
-            setErrorMessageToResponse(obj, ex);
-        }
-        pw.write(obj.toString());
-        pw.close();
     }
 
 
-    public JSONObject customProcessSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
+    public void oldProcessAction(ActionRequest req, ActionResponse res) throws IOException, PortletException
     {
         _log.info("process action");
-        Map<String, String[]> parameterMap = new HashMap<String, String[]>();
-        parameterMap.putAll(req.getParameterMap());
-        // CommonUserUtils.setLoggedInUser(req, parameterMap);
-        ActionResponseClass actionResponseClass = new ActionResponseClass();
-        String cmd = req.getParameter("CMD");
-        _log.info("CMD ==" + cmd);
+        PortalUtil.getHttpServletResponse(res).setContentType("application/json");
+        PortalUtil.getHttpServletResponse(res).setHeader("Cache-Control", "no-store");
+        PrintWriter pw = PortalUtil.getHttpServletResponse(res).getWriter();
         JSONObject obj = JSONFactoryUtil.createJSONObject();
+        String cmd = ParamUtil.getString(req, StringPoolExt.CMD, StringPool.BLANK);
+        _log.info("CMD ==" + cmd);
         try
         {
-            if (cmd != null)
+            if (cmd.equalsIgnoreCase("showlogs"))
             {
-                if (cmd.equalsIgnoreCase("showlogs"))
-                {
-                    obj = readLogs(req);
-                }
-                else if (cmd.equalsIgnoreCase("showconfig"))
-                {
-                    obj = readConfig(req);
-                }
-                else if (cmd.equalsIgnoreCase("createoperation"))
-                {
-                    obj = processOperation(req);
-                }
-                else if (cmd.equalsIgnoreCase("executeOperation"))
-                {
-                    obj = executeOperation(req);
-                }
-                else if (cmd.equalsIgnoreCase("saveconfig"))
-                {
-                    obj = saveConfigurationFile(req);
-                }
-                else if (cmd.equalsIgnoreCase("opsdelete"))
-                {
-                    obj = deleteOperations(req);
-                }
-                else if (cmd.equalsIgnoreCase("deletetrace"))
-                {
-                    obj = deleteTrace(req);
-                }
-                else if (cmd.equalsIgnoreCase("importlicence"))
-                {
-                    obj = importLicenceKey(req);
-                }
-                else if (cmd.equalsIgnoreCase("getSVNFile"))
-                {
-                    obj = getSVNFile(req);
-                }
-                else if (cmd.equalsIgnoreCase("editnode") || cmd.equalsIgnoreCase("processnode") || cmd.equalsIgnoreCase("cloneNode"))
-                {
-                    obj = processNode(req);
-                }
-                else if (cmd.equalsIgnoreCase("createtraceentity"))
-                {
-                    obj = processTraceEntity(req);
-                }
-                else if (cmd.equalsIgnoreCase("enabletrace"))
-                {
-                    obj = enableTrace(req);
-                }
-                else if (cmd.equalsIgnoreCase("disabletrace"))
-                {
-                    obj = disableTrace(req);
-                }
-                else if (cmd.equalsIgnoreCase("savelic"))
-                {
-                    obj = saveLicenseFile(req);
-                }
+                obj = readLogs(req);
+            }
+            else if (cmd.equalsIgnoreCase("showconfig"))
+            {
+                obj = readConfig(req);
+            }
+            else if (cmd.equalsIgnoreCase("createoperation"))
+            {
+                obj = processOperation(req);
+            }
+            else if (cmd.equalsIgnoreCase("executeOperation"))
+            {
+                obj = executeOperation(req);
+            }
+            else if (cmd.equalsIgnoreCase("saveconfig"))
+            {
+                obj = saveConfigurationFile(req);
+            }
+            else if (cmd.equalsIgnoreCase("opsdelete"))
+            {
+                obj = deleteOperations(req);
+            }
+            else if (cmd.equalsIgnoreCase("deletetrace"))
+            {
+                obj = deleteTrace(req);
+            }
+            else if (cmd.equalsIgnoreCase("importlicence"))
+            {
+                obj = importLicenceKey(req);
+            }
+            else if (cmd.equalsIgnoreCase("getSVNFile"))
+            {
+                obj = getSVNFile(req);
+            }
+            else if (cmd.equalsIgnoreCase("editnode") || cmd.equalsIgnoreCase("processnode") || cmd.equalsIgnoreCase("cloneNode"))
+            {
+                obj = processNode(req);
+            }
+            else if (cmd.equalsIgnoreCase("createtraceentity"))
+            {
+                obj = processTraceEntity(req);
+            }
+            else if (cmd.equalsIgnoreCase("enabletrace"))
+            {
+                obj = enableTrace(req);
+            }
+            else if (cmd.equalsIgnoreCase("disabletrace"))
+            {
+                obj = disableTrace(req);
+            }
+            else if (cmd.equalsIgnoreCase("savelic"))
+            {
+                obj = saveLicenseFile(req);
             }
         }
         catch (Exception ex)
@@ -217,7 +171,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             obj.put("statusCode", 99999);
             obj.put("statusText", ex.getMessage());
         }
-        return obj;
+        pw.write(obj.toString());
+        pw.close();
     }
 
 
@@ -317,7 +272,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
+                    DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("recId").eq(GetterUtil.getLong(nodeType)));
                     List<ConfNode> listConfNode = (List) ConfNodeLocalServiceUtil.dynamicQuery(query);
                     if (listConfNode != null && listConfNode.size() > 0)
@@ -432,7 +387,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         TreeMap<String, String> TraceLogMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Tracelogs");
         String maxAllowedTraceInstance = TraceLogMap.get("MaxAllowedTraceInstance");
         // Get the total number of trace instance that are configured in system.
-        DynamicQuery queryTracelog = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class);
+        DynamicQuery queryTracelog = TraceConfigurationsLocalServiceUtil.dynamicQuery();
         List total_rows = TraceConfigurationsLocalServiceUtil.dynamicQuery(queryTracelog);
         _log.info("maxAllowedTraceInstance is :=" + maxAllowedTraceInstance);
         if (total_rows.size() >= Integer.parseInt(maxAllowedTraceInstance))
@@ -445,7 +400,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         {
             try
             {
-                DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(TraceConfigurations.class)
+                DynamicQuery query1 = TraceConfigurationsLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("attributeName").eq(attributeName))
                         .add(PropertyFactoryUtil.forName("attributeValue").eq(attributeValue));
                 if (recId != null && !recId.equals("0"))
@@ -525,7 +480,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                             // method2.invoke(obj1, commandName,
                             // param,operation_.getHostAddress());
                             ConfNode confnode = null;
-                            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
+                            DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery()
                                     .add(PropertyFactoryUtil.forName("recId").eq(GetterUtil.getLong(nodeType)));
                             List<ConfNode> listConfNode = (List) ConfNodeLocalServiceUtil.dynamicQuery(query);
                             if (listConfNode != null && listConfNode.size() > 0)
@@ -547,7 +502,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     ConfNode confnode = null;
                     if (!globalInt)
                     {
-                        DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
+                        DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery()
                                 .add(PropertyFactoryUtil.forName("recId").eq(GetterUtil.getLong(nodeType)));
                         List<ConfNode> listConfNode = (List) ConfNodeLocalServiceUtil.dynamicQuery(query);
                         if (listConfNode != null && listConfNode.size() > 0)
@@ -633,7 +588,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 if (methods.containsKey("primaryKey"))
                 {
                     String pkey = String.valueOf(pKeys[i]);
-                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
+                    List<Object> list = ConfFilePathLocalServiceUtil.dynamicQuery(ConfFilePathLocalServiceUtil.dynamicQuery()
                             .add(RestrictionsFactoryUtil.ilike("operationIds", "%," + String.valueOf(pkey) + ",%")));
                     if (list.size() > 0)
                     {
@@ -770,7 +725,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             {
                 // cluster operations...
                 // operations...
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(Configurations.class).add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
+                DynamicQuery query = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
                         .add(PropertyFactoryUtil.forName("nodeTypeId").eq(node.getNodeType()))
                         .addOrder(PropertyFactoryUtil.forName("configId").asc());
                 List configs = ConfigurationsLocalServiceUtil.dynamicQuery(query);
@@ -792,7 +747,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 {
                     ConfNode cloneNode = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(req.getParameter("cloneNodeId")));
                     // copy config files...
-                    DynamicQuery query3 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class)
+                    DynamicQuery query3 = ConfFilePathLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("nodeType").eq(cloneNode.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
                     List configfilesnode = ConfFilePathLocalServiceUtil.dynamicQuery(query3);
                     for (Object o : configfilesnode)
@@ -807,7 +762,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         confFile.setIsGlobal(file.getIsGlobal());
                         ConfFilePathLocalServiceUtil.addConfFilePath(confFile);
                     }
-                    DynamicQuery query4 = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+                    DynamicQuery query4 = ConfOperationsLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("nodeType").eq(cloneNode.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
                     List configOperations = ConfOperationsLocalServiceUtil.dynamicQuery(query4);
                     for (Object o : configOperations)
@@ -819,8 +774,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         operations.setRecId((int) recId);
                         ConfOperationsLocalServiceUtil.addConfOperations(operations);
                     }
-                    DynamicQuery lquery = DynamicQueryFactoryUtil.forClass(Configurations.class)
-                            .add(PropertyFactoryUtil.forName("clusterOperation").eq(0))
+                    DynamicQuery lquery = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(0))
                             .add(PropertyFactoryUtil.forName("nodeTypeId").eq(cloneNode.getRecId()));
                     List cconfigs = ConfigurationsLocalServiceUtil.dynamicQuery(lquery);
                     for (Object c : cconfigs)
@@ -868,7 +822,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
-        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+        String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
         if (cmd.equalsIgnoreCase("showlogfolder") || cmd.equalsIgnoreCase("showTracelogs"))
             oldServceResource(actionRequest, actionResponse);
         else
@@ -884,7 +838,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         {
             HttpServletRequest request = PortalUtil.getHttpServletRequest(actionRequest);
             HttpServletResponse response = PortalUtil.getHttpServletResponse(actionResponse);
-            String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+            String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
             if (cmd.equalsIgnoreCase("showlogfolder"))
             {
                 obj = showLogFolder(request, response);
@@ -923,7 +877,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         List<String> responseMap = CMProcessingFactory.getInstance().processLogFolder(node, path);
         if (responseMap == null)
             responseMap = new ArrayList<String>();
-        String aValues = ParamUtil.getString(req, "sSearch");
+        String aValues = ParamUtil.getString(req, "search[value]");
         if ((aValues == null || aValues.equals("")) && !ParamUtil.getBoolean(req, "DISPLAY_ALL", true))
         {
             logger.debug("Search Not Required.. Returning");
@@ -1119,7 +1073,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 }
                 else
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+                    DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery()
                             .add(RestrictionsFactoryUtil.and(
                                     RestrictionsFactoryUtil.or(
                                             RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),
@@ -1241,8 +1195,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         long operationId = 0;
         try
         {
-            DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
-                    .add(PropertyFactoryUtil.forName("operationName").eq(operationName));
+            DynamicQuery query1 = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("operationName").eq(operationName));
             if (recId != null && !recId.equals("0"))
             {
                 int operationIndex = GetterUtil.getInteger(recId);
@@ -1318,8 +1271,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     if (globalInt)
                     {
                         ConfNodeType type = ConfNodeTypeLocalServiceUtil.getConfNodeType(GetterUtil.getLong(req.getParameter("nodeType")));
-                        DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class)
-                                .add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+                        DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
                         List nodes1 = ConfNodeLocalServiceUtil.dynamicQuery(query);
                         nodes = (List<ConfNode>) nodes1;
                     }
