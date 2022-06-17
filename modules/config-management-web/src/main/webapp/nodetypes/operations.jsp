@@ -1,4 +1,12 @@
 <%@ include file="../init.jsp"%>
+
+<script type="text/javascript">
+
+		function onSuccessExecute(data){
+			 oTableNodeList.draw(true);
+		}
+
+</script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfOperations.recId,
 		table.ConfOperations.operationName,
@@ -8,8 +16,7 @@
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfOperations.list"
 	languageKeyPrefix="NODETYPES_MANAGE_OPERATIONS"
-	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	entityClass="<%=ConfOperations.class.getName() %>"
 	addVisible="true"
 	addMvcPath="/nodetypes/addoperation.jsp"
 	updateMvcPath="/nodetypes/addoperation.jsp"
@@ -17,7 +24,4 @@
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
-	<fnrender columnIndex="3">
-		return 'status';
-	</fnrender>
 </alepo-datatable:datatable>

@@ -1,21 +1,22 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.config.management.model.ConfNode" %>
 <%
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/nodetypes_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", LogPath.class.getName());	
-	actionURL.setParameter("CMD", "edit");	
+	actionURL.setParameter("CMD", "editnode");	
 	actionURL.setParameter("generatePrimaryKey", "true");	
 	
 	LogPath record = LogPathLocalServiceUtil.createLogPath(0);
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = LogPathLocalServiceUtil.getLogPath(recId);
-		actionURL.setParameter("CMD", "edit");	
+		actionURL.setParameter("CMD", "editnode");	
 	}else{
-		actionURL.setParameter("CMD", "process");	
+		actionURL.setParameter("CMD", "processnode");	
 	}
 	
 %>	
@@ -55,8 +56,12 @@
 				$('[type=submit]').removeAttr("disabled");
 				$('#node-fm').html('<span class="response portlet-msg-error"> Failed to Process Request </span>');
 			}
-		});		
+		});	
+		makeAjaxSubmit('node-fm',false,true);
 	});
+	function onSuccessExecute(data){
+		oTableLogsList.draw(true);
+	}
 	
 </script> 
 	

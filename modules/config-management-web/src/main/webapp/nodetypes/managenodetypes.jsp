@@ -13,7 +13,6 @@ resourceURL.setParameter("CMD", "managenodetype");
 	queryId="ConfNodeTypes.list"
 	languageKeyPrefix="NODETYPES_MANAGE_NODE_TYPES"
 	entityClass="<%=ConfNodeType.class.getName() %>"
-	hidddenColumnsIndex="0"
 	addVisible="false"
 	updateMvcPath="/nodetypes/addnodetype.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"

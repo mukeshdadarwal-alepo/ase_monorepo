@@ -11,7 +11,7 @@
 	if(request.getParameter("recId")!=null){
 		long recId = GetterUtil.getLong(request.getParameter("recId"));
 		record = ConfNodeTypeLocalServiceUtil.getConfNodeType(recId);
-		actionURL.setParameter("CMD", "edit");	
+		actionURL.setParameter("CMD", "editnode");	
 	
 	
 %>	
@@ -19,7 +19,7 @@
 	// Ajax function for duplicacy check
 	
 	jQuery(document).ready(function() {		
-		makeAjaxSubmit('node-fm',false,true);		
+		makeAjaxSubmit('node-fm',false,false);		
 	});	
 	 function onSuccessExecute(data){
 		 oTableNodeTypes.draw(true);

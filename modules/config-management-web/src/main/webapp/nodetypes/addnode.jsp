@@ -16,9 +16,9 @@
 		if(request.getParameter("recId")!=null){
 			int recId = Integer.parseInt(request.getParameter("recId"));
 			record = ConfNodeLocalServiceUtil.getConfNode(recId);
-			actionURL.setParameter("CMD", "edit");	
+			actionURL.setParameter("CMD", "editnode");	
 		}else{
-			actionURL.setParameter("CMD", "process");	
+			actionURL.setParameter("CMD", "processnode");	
 		}
 	}else{
 	    int recId = Integer.parseInt(request.getParameter("recId"));
@@ -35,7 +35,7 @@
 	// Ajax function for duplicacy check
 	
 	jQuery(document).ready(function() {		
-		makeAjaxSubmit('node-fm',true,false);		
+		makeAjaxSubmit('node-fm',true,true);		
 	});	
 	function onSuccessExecute(data){
 		oTableNodeList.draw(true);
