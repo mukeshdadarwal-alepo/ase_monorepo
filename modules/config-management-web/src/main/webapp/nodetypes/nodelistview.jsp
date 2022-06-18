@@ -38,7 +38,7 @@ cloneNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 	addMvcPath="/nodetypes/addnodetype.jsp"
 	updateMvcPath="/nodetypes/addnodetype.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="true"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
 </alepo-datatable:datatable>

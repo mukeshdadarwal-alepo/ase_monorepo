@@ -141,7 +141,7 @@
 		padding-right:5px;
 	}
 	.nodestatus{
-		width:180px;
+		width:280px;
 		float:left;
 		border:#DDD 1px solid;
 		margin:5px;
@@ -149,9 +149,12 @@
 	}
 	
 	div .addButton {
-    padding-top: 50px;
-    padding-right: 20px;
-    padding-bottom: 5px;
-    padding-left: 0px;
-}
+	    padding-top: 50px;
+	    padding-right: 20px;
+	    padding-bottom: 5px;
+	    padding-left: 0px;
+	}
+	.ui-accordion-content{
+		height: 85px;
+	}
 </style>
