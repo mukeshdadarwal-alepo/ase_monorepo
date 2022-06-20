@@ -730,8 +730,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 	}
 }
 function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
-	console.log('checkAllRev from common ajax js');
-  	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
+	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
 		elementName = "deleteItem";
 		}
 	if(typeof(checkBoxName) == "undefined"){
