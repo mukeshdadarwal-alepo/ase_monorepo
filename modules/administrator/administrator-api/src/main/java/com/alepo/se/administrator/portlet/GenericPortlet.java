@@ -72,7 +72,6 @@ public class GenericPortlet extends MVCPortlet
     String[] pKeys;
 
 
-    @SuppressWarnings("deprecation")
     @Override
     public void processAction(ActionRequest actionRequest, ActionResponse actionResponse) throws IOException, PortletException
     {
