@@ -715,11 +715,17 @@ public class DataTableTag extends DataTableTagAttributes
         String usePostMethod = GetterUtil.getBoolean(getUsePostMethod(), false) ? "'type': 'POST'," : StringPool.BLANK;
         out.append(String.format("'ajax': { 'url': '%s', " + usePostMethod + " 'data': function ( data, callback ) {", sAjaxSourceInternal));
         out.append(String.format("jQuery('.delete-button','%s').css('display', 'none'); ", listFormId));
-        //BSSI-95:Changes done for capability to change queryID at runtime
+        // BSSI-95:Changes done for capability to change queryID at runtime
         out.append(String.format(" data['queryId']  = '%s'; ", queryId));
         if (!StringUtils.isEmpty(getBeforecallbackfunction()))
         {
+            out.append("try{");
             out.append(String.format("parent['%s']('%s',data); ", getBeforecallbackfunction(), searchFormId));
+            out.append("}catch(err){ ");
+            out.append(" console.log('in catch for pushfunction',err); ");
+            out.append(String.format("this['%s']('%s',data); ", getBeforecallbackfunction(), searchFormId));
+            out.append(" console.log('after this pushfunction'); ");
+            out.append("}");
         }
         out.append(String.format(" data['processorType']  = '%s'; ", processorClass));
         if (!StringUtils.isEmpty(getPushVariables()))
@@ -792,10 +798,10 @@ public class DataTableTag extends DataTableTagAttributes
         // with popup
         if (isAddUpdateWithPopup())
         {
-            out.append(
-                    "function " + portletId + "updateRecord(recId){popup('Edit','" + updateFormURL.toString() + "&recId='+recId);return false; } ");
-            out.append("function " + portletId + "addRecord(){ popup('" + getLanguageValue(languageKeyPrefix + "_ADD") + "','"
-                    + createFormURL.toString() + "');return false;} ");
+            out.append("function " + portletId + "updateRecord(recId){" + "modalPopup('Edit','" + updateFormURL.toString() + "&recId='+recId,null,"
+                    + getPopupWidth() + "," + getPopupHeight() + ");" + "return false; } ");
+            out.append("function " + portletId + "addRecord(){ " + "modalPopup('" + getLanguageValue(languageKeyPrefix + "_ADD") + "','"
+                    + createFormURL.toString() + "',null," + getPopupWidth() + "," + getPopupHeight() + ");" + "return false;} ");
         }
         else
         {
@@ -841,8 +847,8 @@ public class DataTableTag extends DataTableTagAttributes
             else if (columnNameKey.equalsIgnoreCase("checkBox"))
             {
                 String fnRenderString = ", \"render\": function ( data, type, row ) {"
-                        + "return '<input type=\"checkbox\" name=\"deleteItem\"' +  ' value=\"'+ row['" + deleteItemColumnName
-                        + "'] + '\"' + 'onClick=\"checkAllRev();\" />'; " + "}";
+                + "return '<input type=\"checkbox\" name=\"deleteItem\" value=\"'+ row['" + deleteItemColumnName
+                + "'] + '\" onClick=\"checkAllRev(\\'deleteItem\\',\\'check\\',\\'" + tableIdentifier + "_delete-button\\');\" />'; " + "}";
                 if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
                 {
                     fnRenderString = ", \"render\": function ( data, type, row ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
@@ -1117,9 +1123,9 @@ public class DataTableTag extends DataTableTagAttributes
         }
         if (Boolean.valueOf(deleteVisible))
         {
-            deleteButtonHTML = "<input id=\"delete-button\" class=\"delete-button\" type=\"button\" value=\"" + getLanguageValue("DELETE")
-                    + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + createFormURL + "'," + tableIdentifier + ",'#" + formId
-                    + "','','json');\" style=\"display: none;\" />";
+            deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button\" type=\"button\" value=\""
+                    + getLanguageValue("DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + createFormURL + "',"
+                    + tableIdentifier + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
         }
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         {
@@ -1137,7 +1143,9 @@ public class DataTableTag extends DataTableTagAttributes
         {
             if (entry.getKey().equalsIgnoreCase("checkBox"))
             {
-                String checkBox = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
+                String checkBox = "<input type=\"checkbox\" name=\"check\" onClick=\"checkAll(this,'deleteItem','" + tableIdentifier
+                        + "_delete-button');\"/>";
+                logger.info("checkBox" + checkBox);
                 out.append("<th>" + checkBox + "</th>");
             }
             else if (entry.getKey().equalsIgnoreCase("null"))

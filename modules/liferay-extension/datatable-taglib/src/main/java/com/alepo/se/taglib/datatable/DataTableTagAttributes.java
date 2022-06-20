@@ -136,6 +136,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     private String usePostMethod = "false";
     private String dateRangeRestriction = StringPool.BLANK;
     private String deleteKeyColumnIndex = "0";
+    private String popupWidthHeight = "450,630";
 
 
     /**
@@ -1039,6 +1040,30 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setDeleteKeyColumnIndex(String deleteKeyColumnIndex)
     {
         this.deleteKeyColumnIndex = deleteKeyColumnIndex;
+    }
+
+
+    public String getPopupWidthHeight()
+    {
+        return popupWidthHeight;
+    }
+
+
+    public void setPopupWidthHeight(String popupWidthHeight)
+    {
+        this.popupWidthHeight = popupWidthHeight;
+    }
+
+
+    public int getPopupWidth()
+    {
+        return GetterUtil.getInteger(popupWidthHeight.split(",")[0], 450);
+    }
+
+
+    public int getPopupHeight()
+    {
+        return GetterUtil.getInteger(popupWidthHeight.split(",")[1], 630);
     }
 
 
