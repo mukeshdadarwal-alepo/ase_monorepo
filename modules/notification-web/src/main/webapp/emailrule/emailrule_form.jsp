@@ -10,8 +10,8 @@
 
 <%@page import="com.alepo.product.ase.delegate.constants.IxfBusinessDelegateConstants"%>
 <%@page import="com.alepo.product.ase.delegate.constants.DelegateErrorCode"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.utils.AseInfoLogger"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%@ include file="../init.jsp" %>
 
