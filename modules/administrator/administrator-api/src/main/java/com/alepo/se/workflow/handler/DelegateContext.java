@@ -77,8 +77,9 @@ public class DelegateContext
     {
         source_ = source;
         keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
-        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        //TODO: This is to be resolved for CRM 
+        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
     }
 
 
