@@ -63,7 +63,7 @@ public class AuditTrailPortlet extends GenericPortlet
                 logger.info("In compareRevision Method=====");
                 Map<String, String[]> parameterMap1 = actionRequest.getParameterMap();
                 List<AuditTrailCompareVO> columnHeaderlist = new ArrayList<AuditTrailCompareVO>();
-                String[] pKeys = parameterMap1.get("deleteItem");
+                String[] pKeys = parameterMap1.get("deleteItem[]");
                 List<List<AuditTrailDetailVO>> compareList = new ArrayList<>();
                 for (int i = 0; i < pKeys.length; i++)
                 {
