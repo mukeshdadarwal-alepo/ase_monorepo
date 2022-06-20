@@ -116,7 +116,7 @@ public class EmailRulePortlet extends GenericCRUDPortlet
     {
         ActionResponseClass response = new ActionResponseClass(9999, "Request not processed");
         JSONObject json = JSONFactoryUtil.createJSONObject();
-        String[] primaryKeys = req.getParameterValues("deleteItem");
+        String[] primaryKeys = req.getParameterValues("deleteItem[]");
         try
         {
             if (primaryKeys != null && primaryKeys.length != 0)
