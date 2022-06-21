@@ -1,4 +1,4 @@
-package com.alepo.se.jmx.beans;
+package com.alepo.jmx.beans;
 
 import java.util.List;
 import java.util.Map;

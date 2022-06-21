@@ -1,4 +1,4 @@
-package com.alepo.se.jmx.api;
+package com.alepo.jmx.api;
 
 /**
  * @author jitendra.jaware

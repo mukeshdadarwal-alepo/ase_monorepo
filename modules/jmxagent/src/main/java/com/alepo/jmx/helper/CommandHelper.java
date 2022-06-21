@@ -1,6 +1,6 @@
-package com.alepo.se.jmx.helper;
+package com.alepo.jmx.helper;
 
-import com.alepo.se.jmx.process.BeanShellExecuter;
+import com.alepo.jmx.process.BeanShellExecuter;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

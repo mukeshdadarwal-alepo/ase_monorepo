@@ -1,4 +1,4 @@
-package com.alepo.se.jmx.helper;
+package com.alepo.jmx.helper;
 
 public class TailReturn
 {
