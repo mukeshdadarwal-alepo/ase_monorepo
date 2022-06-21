@@ -1,9 +1,13 @@
 Bundle-Name: JMX Agent
-Bundle-SymbolicName: com.alepo.se.jmx
+Bundle-SymbolicName: com.alepo.jmx
 Bundle-Version: 1.0.0
-Export-Package: com.alepo.se.jmx.api,\
-	com.alepo.se.jmx.beans,\
-	com.alepo.se.jmx.helper,\
-	com.alepo.se.jmx.main,\
-	com.alepo.se.jmx.process
-Import-Package: !awt.peer 	
+Export-Package: com.alepo.jmx.api,\
+	com.alepo.jmx.beans,\
+	com.alepo.jmx.helper,\
+	com.alepo.jmx.main,\
+	com.alepo.jmx.process
+Import-Package: !awt.peer,\
+	!java.awt.peer,\
+	!org.apache.bsf.*,\
+	!org.apache.commons.configuration,\
+	*
