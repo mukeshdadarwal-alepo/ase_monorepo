@@ -1,12 +1,4 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="java.io.File"%>
 <%
  	String struts_path = "/ase/nodetypes_action";
     actionURL.setParameter("struts_action", struts_path);

@@ -1,17 +1,11 @@
-<%@page import="java.util.regex.Matcher"%>
+<%@page import="com.alepo.se.config.management.factory.CMProcessingFactory"%>
 <%@page import="java.util.regex.Pattern"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.jmx.beans.AlepoConfiguration"%>
-
-<%@page import="com.alepo.product.factory.CMProcessingFactory"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="java.util.regex.Matcher"%>
 <%@ include file="../init.jsp"%>
 <%
    	PortletURL nodeUrl = renderResponse.createRenderURL();
-	nodeUrl.setParameter("p_p_state","exclusive");
+	nodeUrl.setParameter("p_p_state","pop_up");
+	nodeUrl.setParameter("mvcPath", "/nodetypes/nodeview.jsp");
 	nodeUrl.setParameter("CMD", "nodeview");
     nodeUrl.setParameter("nodeId",""+request.getParameter("nodeId"));
     ConfNode node = ConfNodeLocalServiceUtil.getConfNode(Integer.parseInt(request.getParameter("nodeId")));

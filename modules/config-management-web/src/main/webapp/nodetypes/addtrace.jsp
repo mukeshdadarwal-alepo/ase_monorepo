@@ -1,8 +1,3 @@
-<%@page import="com.alepo.product.ase.service.TraceConfigurationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.TraceConfigurations"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-
 <%@ include file="../init.jsp"%>
 <%
 	//added ajax specific code

@@ -85,6 +85,6 @@ function downselect(obj){
 
 
 function onSuccessExecute(data){		
-	oTableevent.fnDraw(true);	
+	oTableevent.draw(true);	
 	loadTreeView();
 }

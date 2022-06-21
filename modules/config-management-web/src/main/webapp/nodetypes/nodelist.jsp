@@ -1,14 +1,4 @@
-<%@page import="org.hibernate.criterion.Projections"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
 <%@ include file="../init.jsp" %>
-<%@ page language="java" import="java.util.*" pageEncoding="ISO-8859-1"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-
 <%
 DynamicQuery query = ConfNodeTypeLocalServiceUtil.dynamicQuery();
 List<Object> items =new ArrayList<Object>();

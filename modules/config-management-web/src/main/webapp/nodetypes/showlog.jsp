@@ -1,14 +1,4 @@
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.intf.CMConstants"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.model.TraceConfigurations"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="java.lang.String"%>
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
 	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
@@ -37,8 +27,9 @@
 	actionURL.setParameter("filePath", filePath);
 	
 	PortletURL showlogs = renderResponse.createRenderURL();
-	showlogs.setWindowState(LiferayWindowState.EXCLUSIVE);	
-	showlogs.setParameter("CMD", "showlogfolder");	
+	showlogs.setWindowState(LiferayWindowState.POP_UP);	
+	showlogs.setParameter("CMD", "showlogfolder");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlogfolder.jsp");
 	showlogs.setParameter("nodeId", request.getParameter("nodeId"));	
 	showlogs.setParameter("recId",""+recId);
 	
@@ -47,10 +38,11 @@
 		showFile.setWindowState(LiferayWindowState.POP_UP);
 	}
 	else{
-		showFile.setWindowState(LiferayWindowState.EXCLUSIVE);	
+		showFile.setWindowState(LiferayWindowState.POP_UP);	
 	}*/
-	showFile.setWindowState(LiferayWindowState.EXCLUSIVE);	
+	showFile.setWindowState(LiferayWindowState.POP_UP);	
 	showFile.setParameter("CMD", "showlog");	
+	showFile.setParameter("mvcPath", "/nodetypes/showlog.jsp");	
 	showFile.setParameter("nodeId", request.getParameter("nodeId"));	
 	showFile.setParameter("recId",""+recId);
 	showFile.setParameter("directoryname",""+dir);
@@ -62,9 +54,10 @@
 	PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
 	//viewtraceLogs.setParameter("CMD", "traceLogs");
 	viewtraceLogs.setParameter("CMD", "showTracelogs");
+	viewtraceLogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 	viewtraceLogs.setParameter("recId",""+recId);
 	viewtraceLogs.setParameter("p_p_state","exclusive");
-	viewtraceLogs.setWindowState(LiferayWindowState.EXCLUSIVE);	
+	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);	
 	viewtraceLogs.setParameter("ENTITY", TraceConfigurations.class.getName());
 	viewtraceLogs.setParameter("nodeId", request.getParameter("nodeId"));
 	viewtraceLogs.setParameter("nodeType", request.getParameter("nodeId"));
@@ -192,12 +185,12 @@ var bytesperpage = <%=CMConstants.BYTES_PER_PAGE%>;
 </script>
 <style>
 #next-button {
-	background: url('/wintersky-theme/images/ase/Next.png') no-repeat
+	background: url('/o/wintersky-theme/images/ase/Next.png') no-repeat
 		scroll 5px 50% transparent;
 	padding-left: 25px;
 }
 #previous-button {
-	background: url('/wintersky-theme/images/ase/Previous.png') no-repeat scroll
+	background: url('/o/wintersky-theme/images/ase/Previous.png') no-repeat scroll
 		5px 50% transparent;
 	padding-left: 25px;
 }

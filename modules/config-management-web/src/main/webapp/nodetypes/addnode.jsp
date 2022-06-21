@@ -1,6 +1,3 @@
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@ include file="../init.jsp"%>
 <%
 	

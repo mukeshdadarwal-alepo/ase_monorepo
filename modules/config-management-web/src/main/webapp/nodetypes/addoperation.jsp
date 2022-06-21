@@ -1,5 +1,3 @@
-<%@page import="com.alepo.product.ase.service.ConfOperationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
 <%@ include file="../init.jsp"%>
 <%
 	
