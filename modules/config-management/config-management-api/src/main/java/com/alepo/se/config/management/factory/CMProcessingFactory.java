@@ -3,6 +3,7 @@
  */
 package com.alepo.se.config.management.factory;
 
+import com.alepo.jmx.beans.AlepoConfigurationMBean;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
@@ -25,11 +26,9 @@ import com.alepo.se.config.management.service.ConfOperationsLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationNodesLocalServiceUtil;
 import com.alepo.se.config.management.service.ConfigurationsLocalServiceUtil;
 import com.alepo.se.config.management.service.DSCNotificationLocalServiceUtil;
-import com.alepo.se.jmx.beans.AlepoConfigurationMBean;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -71,7 +70,6 @@ import javax.management.remote.JMXConnector;
 import javax.management.remote.JMXConnectorFactory;
 import javax.management.remote.JMXServiceURL;
 import javax.portlet.ActionRequest;
-import javax.portlet.ActionResponse;
 
 import org.apache.commons.io.FileUtils;
 import org.json.JSONObject;
@@ -177,7 +175,7 @@ public final class CMProcessingFactory
             _log.error(e);
             throw new CMBeanException(e.getMessage(), e);
         }
-        return null;
+        throw new CMBeanException("Failed to connect to JMXServer", new Exception("Failed to connect to JMXServer"));
     }
 
 
@@ -297,9 +295,8 @@ public final class CMProcessingFactory
         try
         {
             Map<String, String> responseMap = new HashMap<String, String>();
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class, this.getClass().getClassLoader())
-                    .add(PropertyFactoryUtil.forName("nodeType").eq(path.getNodeType()));
-            List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);
+            DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(path.getNodeType()));
+            List<Object> nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);
             if (nodes.size() > 0)
             {
                 ConfNode node = null;
@@ -497,7 +494,7 @@ public final class CMProcessingFactory
             String hostAddress = node.getHostAddress();
             DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil
                     .and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()), PropertyFactoryUtil.forName("operationName").eq(operation)));
-            List l = ConfOperationsLocalServiceUtil.dynamicQuery(query);
+            List<Object> l = ConfOperationsLocalServiceUtil.dynamicQuery(query);
             if (l.size() > 0)
             {
                 _log.info("Printing confoperation list :  " + l);
