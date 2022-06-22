@@ -50,11 +50,7 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 </div>
 <br />
 <div id="customstatusdiv" style="display:none"></div>
-<div class="accordion">
-	<h5 class="portlet-msg-accordian">
-		<a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a>
-	</h5>
-	<div class="ui-accordion ui-accordion-content ui-widget-content">
+		<legend><a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a></legend>
 		<%-- <div class="conficon">
 			<a href="#" onClick="return addContentsPopup('Add Node','<%=addNodes%>',500,250)">
 				<img src="<%=ctxPath %>/images/icon.png" />
@@ -105,13 +101,7 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 			</div>
 		<%}%>
 	   <div style="clear:both"></div>
-	</div>
-</div>
-<script>
-jQuery(document).ready(function(){
-createAccordian();
-});
-</script>
+
 <div id="nodeInnerContents">
 </div>
 

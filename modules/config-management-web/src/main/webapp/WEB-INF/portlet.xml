@@ -21,9 +21,9 @@
         </supports>
         <resource-bundle>content.Language</resource-bundle>
         <portlet-info>
-            <title>AAA Servers</title>
-            <short-title>AAA Servers</short-title>
-            <keywords>AAA Servers</keywords>
+            <title>Configuration Management Console</title>
+            <short-title>Configuration Management Console</short-title>
+            <keywords>Configuration Management Console</keywords>
         </portlet-info>
         <security-role-ref>
             <role-name>administrator</role-name>

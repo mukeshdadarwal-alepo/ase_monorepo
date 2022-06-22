@@ -56,11 +56,9 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 </div>
 <br />
 <div id="customstatusdiv" style="display:none"></div>
-<div class="accordion">
 	<h5 class="portlet-msg-accordian">
 		<a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a>
 	</h5>
-	<div class="ui-accordion ui-accordion-content ui-widget-content">
 		<% if(nodeType.getParams().contains("NODESERVER")){ %>
 		<div class="conficon" <%=getDisplay("versioninfo") %>>
 			<a href="#" onClick="return loadContents('<%=versionUrl%>')">
@@ -112,11 +110,9 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 		</div>
 		<%}%>
 	   <div style="clear:both"></div>
-	</div>
-</div>
 <script>
 jQuery(document).ready(function(){
-createAccordian();
+//createAccordian();
 });
 
 function openDialog(url,title){

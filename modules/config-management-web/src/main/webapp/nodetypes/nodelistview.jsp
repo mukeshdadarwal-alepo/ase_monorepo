@@ -43,7 +43,7 @@ function onSuccessExecute(data){
 	addMvcPath="/nodetypes/addnode.jsp"
 	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="true"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
 	</alepo-datatable:datatable>

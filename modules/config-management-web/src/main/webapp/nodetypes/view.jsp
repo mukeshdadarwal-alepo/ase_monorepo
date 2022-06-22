@@ -27,7 +27,7 @@
 <script>
 	jQuery(function($) {
 		console.log('portlet-body width:',$('.portlet-body').width());
-		$('#MySplitter').width(1200).height(700).split({
+		$('#MySplitter').width(800).height(700).split({
 			orientation : 'vertical',
 			limit : 100,
 			position : '25%',
