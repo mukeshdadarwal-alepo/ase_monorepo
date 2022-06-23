@@ -19,7 +19,7 @@
 	// Ajax function for duplicacy check
 	
 	jQuery(document).ready(function() {		
-		makeAjaxSubmit('node-fm',false,false);		
+		makeAjaxSubmit('node-fm',false,true);		
 	});	
 	 function onSuccessExecute(data){
 		 oTableNodeTypes.draw(true);
@@ -34,7 +34,7 @@
 			<td><input type="text" name="<portlet:namespace/>typeName" value ="<%=record.getTypeName() %>" size="40" class="required"></td>
 		</tr>	
 		<tr>
-			<td><liferay-ui:message key="NODETYPES_INSTALLATION_PATH" /></label> <font color="red">*</font><label></td>
+			<td><liferay-ui:message key="INSTALLATION_PATH" /></label> <font color="red">*</font><label></td>
 			<td><input type="text" name="<portlet:namespace/>installationPath" size="40"  value ="<%=record.getInstallationPath() %>" class="required"></td>
 		</tr>	
 		<tr>

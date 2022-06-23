@@ -3,6 +3,14 @@
 resourceURL.setParameter("CMD", "managenodetype");
 
 %>
+<script type="text/javascript">
+	
+	 function onSuccessExecute(data){
+		 oTableNodeTypes.draw(true);
+	 }
+	
+</script> 
+	
 <alepo-datatable:datatable tableIdentifier="oTableNodeTypes"	
 	datatableColumns="table.ConfNodeTypes.recId,
 		table.ConfNodeTypes.typeName,
@@ -18,5 +26,6 @@ resourceURL.setParameter("CMD", "managenodetype");
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="true" 
 	addUpdateWithPopup="true"
-	linkColumnIndex="1">
+	linkColumnIndex="1"
+	popupWidthHeight="550,450">
 </alepo-datatable:datatable>

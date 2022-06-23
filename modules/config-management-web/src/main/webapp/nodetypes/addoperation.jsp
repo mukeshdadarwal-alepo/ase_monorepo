@@ -14,8 +14,8 @@
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfOperationsLocalServiceUtil.getConfOperations(recId);
-		operation = "edit";
-		//actionURL.setParameter("CMD", "edit");	
+		//operation = "editnode";
+		actionURL.setParameter("CMD", "editnode");	
 		
 	}
 %>	
@@ -25,7 +25,7 @@
 	
 	
 	jQuery(document).ready(function() {
-		makeAjaxSubmit('command_fm',true,false);
+		makeAjaxSubmit('command_fm',false,true);
 	});	
 		
 	

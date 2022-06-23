@@ -8,13 +8,15 @@ actionURL.setParameter("DEPENDENTDELETEENTITIES",ConfigurationNodes.class.getNam
 String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
 
-PortletURL addNode = renderResponse.createRenderURL();
+PortletURL addNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 addNode.setWindowState(LiferayWindowState.POP_UP);
 addNode.setParameter("CMD", "addnode");
 addNode.setParameter("nodeType", request.getParameter("nodeType"));
 addNode.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 
-PortletURL cloneNode = renderResponse.createRenderURL();
+PortletURL cloneNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 cloneNode.setWindowState(LiferayWindowState.POP_UP);
 cloneNode.setParameter("CMD", "addnode");
 cloneNode.setParameter("nodeType", request.getParameter("nodeType"));
@@ -45,5 +47,6 @@ function onSuccessExecute(data){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true"
 	addUpdateWithPopup="true"
-	linkColumnIndex="1">
+	linkColumnIndex="1"
+	popupWidthHeight="550,450">
 	</alepo-datatable:datatable>

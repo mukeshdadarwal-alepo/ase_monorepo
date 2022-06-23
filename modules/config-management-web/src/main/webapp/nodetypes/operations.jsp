@@ -23,5 +23,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
-	linkColumnIndex="1">
+	linkColumnIndex="1"
+	deleteCMD="opsdelete">
+	
 </alepo-datatable:datatable>
