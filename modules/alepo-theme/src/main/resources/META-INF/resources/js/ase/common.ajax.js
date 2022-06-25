@@ -313,6 +313,7 @@ function showProgressAlert(formId, statusText) {
  * @returns
  */
 function showSuccessAlert(formId, statusText) {
+	console.log('showSuccessAlert',formId, statusText);
 	$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
@@ -553,11 +554,16 @@ function checkAll(obj,elementName, buttonIdToHideShow) {
     	}
     }           	
     var items = document.getElementsByName(elementName);
+    if(obj){
+		var tableId = $(obj).closest('table')[0].id;
+		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
+	}
+	console.log('in checkAll items:',items);
     for (var i=0; i<items.length && !items[i].disabled; i++) 
     {
     	items[i].checked = obj.checked;
     }
-    checkDeleteAll(elementName,buttonIdToHideShow);
+    checkDeleteAll(elementName,buttonIdToHideShow,obj);
 }
 
 function confirmDel(param,url,elementName) {
@@ -642,7 +648,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 				}
 				if (responseType=='json'){
 					var actionHTML;
-					var boundary = $('.portlet-body').find('fieldset').first();
+					var boundary = resultId;
 					$.ajax({
 						url:  url,
 						type: 'POST',
@@ -772,13 +778,19 @@ function getCheckedCount(elementName) {
 	return checkedCount;
 }
 
-function checkDeleteAll(elementName,buttonIdToHideShow) {
-	console.log('checkDeleteAll');
+function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
+	console.log('checkDeleteAll' , obj);
+	console.log('checkDeleteAll jqurey' , obj);
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
-	
 	var items = document.getElementsByName(elementName);
+	if(obj){
+		var tableId = $(obj).closest('table')[0].id;
+		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
+	}
+	
+	console.log('items:',items);
 	checkedCount=0;
 	for (i=0; i< items.length; i++)
 	{
