@@ -14,8 +14,8 @@
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfOperationsLocalServiceUtil.getConfOperations(recId);
-		//operation = "editnode";
-		actionURL.setParameter("CMD", "editnode");	
+		operation = "editnode";
+		//actionURL.setParameter("CMD", "editnode");	
 		
 	}
 %>	

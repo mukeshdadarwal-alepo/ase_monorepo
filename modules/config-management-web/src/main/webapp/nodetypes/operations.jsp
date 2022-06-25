@@ -24,6 +24,8 @@
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
-	deleteCMD="opsdelete">
+	deleteCMD="opsdelete"
+	popupWidthHeight="600,550">
+	
 	
 </alepo-datatable:datatable>
