@@ -342,13 +342,14 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 		table.TraceConfigurations.fileName,
 		trace,
 		table.TraceConfigurations.TraceFlag,
+		attributeName1,
 		checkBox"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
-	hidddenColumnsIndex="4,6"
+	hidddenColumnsIndex="4,6,7"
 	addVisible="true"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
@@ -356,18 +357,32 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
+	<fnrender columnIndex="1">
+		var checkboxHtml =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['attributeName']+' </a>';
+	     return checkboxHtml;
+	</fnrender>
 	
 	<fnrender columnIndex="3">
 		<%if(request.getParameter("global").equals("1")){ %>
 			var checkboxHtml =  '<input type="button" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
 		<%}else{ %>
-			var checkboxHtml =  '<input type="button" value="View Logs" onClick=\'return loadLogs("'+row['row['fileName']']+'")\'>';	
+			var checkboxHtml =  '<input type="button" value="View Logs" onClick=\'return loadLogs("'+row['fileName']+'")\'>';	
 		<%} %>
 		return checkboxHtml;
 	</fnrender>
+	<fnrender columnIndex="5">
+		if(row['TraceFlag']=="false"){
+			var checkboxHtml =  '<input type="button" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
+		}
+		else{
+			var checkboxHtml =  '<input type="button" name="Tracecmd" value="DisableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';	
+		}
+	    return checkboxHtml;
+										
+	</fnrender>	
 	
 	   <fnrender columnIndex="8">
-	  	var checkboxHtml =  '<input type="checkbox" name="deleteItem"' +  'value="'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row[fileName])+'"' + ' onclick="checkAllRev(this);" />';
+	  	var checkboxHtml =  '<input type="checkbox" name="deleteItem"' +  'value="'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+'"' + ' onclick="checkAllRev(this);" />';
 		return checkboxHtml;
 	   </fnrender>
 </alepo-datatable:datatable>
