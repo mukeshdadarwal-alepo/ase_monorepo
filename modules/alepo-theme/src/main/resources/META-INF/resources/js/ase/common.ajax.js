@@ -5,8 +5,16 @@ Liferay = { ...Liferay,
 	            console.log('popup closing');
 	            closePopup();
 	        }
+	    },
+	    Portal : {
+	    	ToolTip: {
+	    		show(){
+	    			console.log('ToolTip show');
+	    		}
+	    	}
 	    }
 	}
+
 var customFieldPid;
 //
 var globalDateFormat = "dd-MMM-yyyy";
@@ -1105,7 +1113,7 @@ function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
 					function(){
 						setTimeout(function(){
 							$(divToReplace).append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
-						},100);				
+						},10);				
 						$(document).unbind('ajaxStop');
 					}
 				);

@@ -540,7 +540,12 @@ console.log('Hello i am jQuery Validation Plugin v1.19.3');
 									min : $.validator
 											.format("Please enter a value greater than or equal to {0}."),
 									step : $.validator
-											.format("Please enter a multiple of {0}.")
+											.format("Please enter a multiple of {0}."),
+									ipAddress: "<br/>Require valid IPv4 address<br/> in dotted format.",
+									mobile: "<br/>Not a valid Mobile number.",
+									ipv4: "<br/>Invalid IP v4 address.",
+									cidr: "Invalid CIDR format.",
+									ipv6: "<br/>Require valid IPv6 address <br/>in colon separated format."		
 								},
 
 								autoCreateRanges : false,
@@ -1701,6 +1706,18 @@ console.log('Hello i am jQuery Validation Plugin v1.19.3');
 									},
 									creditcard : {
 										creditcard : true
+									},
+									ipAddress : {
+										ipAddress : true
+									},
+									mobile : {
+										mobile : true
+									},
+									ipv4 : {
+										ipv4 : true
+									},
+									ipv6 : {
+										ipv6 : true
 									}
 								},
 
@@ -2292,6 +2309,22 @@ console.log('Hello i am jQuery Validation Plugin v1.19.3');
 																	}
 																}, param));
 										return "pending";
+									},
+									ipAddress: function(value, element){
+										return this.optional(element)
+										|| /^([0-9]|[1-9][0-9]|1([0-9][0-9])|2([0-4][0-9]|5[0-5]))\.([0-9]|[1-9][0-9]|1([0-9][0-9])|2([0-4][0-9]|5[0-5]))\.([0-9]|[1-9][0-9]|1([0-9][0-9])|2([0-4][0-9]|5[0-5]))\.([0-9]|[1-9][0-9]|1([0-9][0-9])|2([0-4][0-9]|5[0-5]))$/
+											.test(value);
+									},
+									mobile : function(value, element) {
+										return this.optional(element)
+												|| /^(\+|\d)[0-9]{1,20}$/
+														.test(value);
+									},
+									ipv4 : function(value, element) {
+										return this.optional(element) || /^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/i.test(value);
+									},
+									ipv6 : function(value, element) {
+										return this.optional(element) || /^((([0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){6}:[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){5}:([0-9A-Fa-f]{1,4}:)?[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){4}:([0-9A-Fa-f]{1,4}:){0,2}[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){3}:([0-9A-Fa-f]{1,4}:){0,3}[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){2}:([0-9A-Fa-f]{1,4}:){0,4}[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){6}((\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b)\.){3}(\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b))|(([0-9A-Fa-f]{1,4}:){0,5}:((\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b)\.){3}(\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b))|(::([0-9A-Fa-f]{1,4}:){0,5}((\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b)\.){3}(\b((25[0-5])|(1\d{2})|(2[0-4]\d)|(\d{1,2}))\b))|([0-9A-Fa-f]{1,4}::([0-9A-Fa-f]{1,4}:){0,5}[0-9A-Fa-f]{1,4})|(::([0-9A-Fa-f]{1,4}:){0,6}[0-9A-Fa-f]{1,4})|(([0-9A-Fa-f]{1,4}:){1,7}:))$/i.test(value);
 									}
 								}
 
