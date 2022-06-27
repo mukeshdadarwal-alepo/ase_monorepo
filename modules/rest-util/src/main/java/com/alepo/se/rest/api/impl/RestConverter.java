@@ -68,6 +68,11 @@ public class RestConverter
             }
             webserviceResponse = setKeyParamsInResponse(webserviceResponse, listKeyParam, listKeyParamArray, keyParamArrays);
         }
+        if (delegateResponse.getKeyparamMap().containsKey("errorMsg"))
+        {
+            webserviceResponse.setErrorCode(delegateResponse.getStatusMessage());
+            webserviceResponse.setErrorMessage(GetterUtil.getString(delegateResponse.getKeyparamMap().get("errorMsg"), StringPool.BLANK));
+        }
         return webserviceResponse;
     }
 
