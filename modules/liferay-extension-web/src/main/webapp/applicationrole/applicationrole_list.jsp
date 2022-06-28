@@ -1,9 +1,7 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.model.Role"%>
 <%@page import="com.liferay.portal.service.RoleLocalServiceUtil"%>
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%
 	List<Role> items = RoleBasedAccessUtility.getInstance().getRoleList();
 	String roles="(";
@@ -141,3 +139,38 @@ function renderURL(userId, recId){
 		</table>
 	</fieldset>
 </form>
+
+<alepo-datatable:datatable tableIdentifier="oTableApplicationRole"	
+	datatableColumns="
+		table.a.roleid,
+		table.a.name,
+		table.b.parentrole,
+		checkBox"
+	queryId="accessProfileTemplate.list" 	
+	languageKeyPrefix= "APPLICATION_ROLE"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	entityClass="<%=RoleMapping.class.getName()%>"
+	hidddenColumnsIndex="0,6,7,8"
+	sortedColumnIndex="1,2"
+	addVisible="true"
+	addMvcPath="/groups/groups_form.jsp"
+	updateMvcPath="/groups/groups_update.jsp"
+	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
+	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+	<fnrender columnIndex="1">
+	return '<a href="' + addUpdateLink(row['GroupIndex'],row['GroupName'] )+ '">'+row['GroupName']+'</a>';
+	</fnrender>
+	<fnrender columnIndex="2">
+		if(row['active']=='1') return "Active";
+		else return "InActive";
+	</fnrender>
+	<fnrender columnIndex="7">
+		return Math.floor(row['sessionLimit']/(60*60)).toFixed(2) ;
+	</fnrender>
+	<fnrender columnIndex="8">
+		return Math.floor(row['idleTime']/(60)).toFixed(2) ;
+	</fnrender>
+	
+	
+</alepo-datatable:datatable>	
+
