@@ -32,7 +32,6 @@ addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 </alepo-datatable:datatable>
 <script>
 function addPopup(){
-	console.log('addPopup');
-	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>',null, 450, 450);
+	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>', 450, 450,null);
 }
 </script>
