@@ -129,3 +129,11 @@ body {
     border-color: var(--btn-outline-primary-border-color);
     background-color: var(--btn-outline-primary-hover-background-color);
 }
+
+
+.loadingdiv {
+    background-image: url(/o/wintersky-theme/images/ase/loading.gif);
+    height: 100px;
+	background-repeat: no-repeat;
+	background-position: center;
+}
