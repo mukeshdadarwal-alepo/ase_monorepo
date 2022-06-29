@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Portlet;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.LiferayWindowState;
-import com.liferay.portal.kernel.service.PortletLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ArrayUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -101,12 +100,6 @@ public class DataTableTag extends DataTableTagAttributes
         {
             renderResponse = (RenderResponse) pageContext.getAttribute("renderResponse");
             renderRequest = (RenderRequest) pageContext.getAttribute("renderRequest");
-            String nameSpace = renderResponse.getNamespace();
-            String portletId = nameSpace.substring(1, nameSpace.length() - 1);
-            if (getStrutsPath() == null)
-            {
-                strutsPath = getStrutsPath(renderRequest, portletId);
-            }
             if (sAjaxSource == null)
             {
                 ResourceURL resourceURL = renderResponse.createResourceURL();
@@ -122,6 +115,7 @@ public class DataTableTag extends DataTableTagAttributes
             String[] splitText = StringUtil.split(getDatatableColumns());
             for (String text : splitText)
             {
+                text = text.trim();
                 String[] tmp = text.split("\\.");
                 String searchColumnLanguage = StringPool.BLANK;
                 if (tmp.length > 2)
@@ -272,7 +266,6 @@ public class DataTableTag extends DataTableTagAttributes
         List<String> hiddenFields = new ArrayList<String>();
         if (defaultFieldsCount > 0)
         {
-            int j = 1;
             for (int i = 0; i < searchColumnArray.length; i++)
             {
                 String searchColumnNameOrig = searchColumnArray[i];
@@ -401,7 +394,6 @@ public class DataTableTag extends DataTableTagAttributes
         }
         if (dateFieldCount > 0)
         {
-            int i = 1;
             for (String searchColumnName : dateFields)
             {
                 String searchColumnFromId = searchColumnName.substring(searchColumnName.lastIndexOf(StringPool.PERIOD) + 1) + "FromCheck";
@@ -449,7 +441,6 @@ public class DataTableTag extends DataTableTagAttributes
         }
         if (hiddenFields.size() > 0)
         {
-            int j = 1;
             out.append("<div style='display:none'> <div class=\"row\">");
             out.append("<div class=\"col-md-4\"><div class=\"form-group\">  <div class=\"row\">");
             for (String searchColumnName : hiddenFields)
@@ -798,10 +789,10 @@ public class DataTableTag extends DataTableTagAttributes
         // with popup
         if (isAddUpdateWithPopup())
         {
-            out.append("function " + portletId + "updateRecord(recId){" + "modalPopup('Edit','" + updateFormURL.toString() + "&recId='+recId,null,"
+            out.append("function " + portletId + "updateRecord(recId){" + "modalPopup('Edit','" + updateFormURL.toString() + "&recId='+recId,"
                     + getPopupWidth() + "," + getPopupHeight() + ");" + "return false; } ");
             out.append("function " + portletId + "addRecord(){ " + "modalPopup('" + getLanguageValue(languageKeyPrefix + "_ADD") + "','"
-                    + createFormURL.toString() + "',null," + getPopupWidth() + "," + getPopupHeight() + ");" + "return false;} ");
+                    + createFormURL.toString() + "'," + getPopupWidth() + "," + getPopupHeight() + ");" + "return false;} ");
         }
         else
         {
@@ -827,14 +818,13 @@ public class DataTableTag extends DataTableTagAttributes
      */
     private String getColumns()
     {
-        String nameSpace = renderResponse.getNamespace();
-        String portletId = nameSpace.substring(1, nameSpace.length() - 1);
+        String portletId = derivePortletId();
         StringBuilder outText = new StringBuilder();
         Integer linkColumnIndex = GetterUtil.getInteger(getLinkColumnIndex(), 1);
         int i = 0, totalColumns = columnDataMap.size() - 1;
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
-            String columnNameKey = entry.getKey();
+            String columnNameKey = entry.getKey().trim();
             String columnLangKey = getColumnLangKey(columnNameKey);
             // Derived columns
             String deleteItemColumnName = getColumnNameByIndex(GetterUtil.getInteger(getDeleteKeyColumnIndex(), 0));
@@ -847,8 +837,8 @@ public class DataTableTag extends DataTableTagAttributes
             else if (columnNameKey.equalsIgnoreCase("checkBox"))
             {
                 String fnRenderString = ", \"render\": function ( data, type, row ) {"
-                + "return '<input type=\"checkbox\" name=\"deleteItem\" value=\"'+ row['" + deleteItemColumnName
-                + "'] + '\" onClick=\"checkAllRev(\\'deleteItem\\',\\'check\\',\\'" + tableIdentifier + "_delete-button\\');\" />'; " + "}";
+                        + "return '<input type=\"checkbox\" name=\"deleteItem\" value=\"'+ row['" + deleteItemColumnName
+                        + "'] + '\" onClick=\"checkAllRev(\\'deleteItem\\',\\'check\\',\\'" + tableIdentifier + "_delete-button\\');\" />'; " + "}";
                 if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
                 {
                     fnRenderString = ", \"render\": function ( data, type, row ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
@@ -890,6 +880,17 @@ public class DataTableTag extends DataTableTagAttributes
     }
 
 
+    private String derivePortletId()
+    {
+        if (renderResponse != null && renderResponse.getNamespace().length() > 0)
+        {
+            String nameSpace = renderResponse.getNamespace();
+            return nameSpace.substring(1, nameSpace.length() - 1);
+        }
+        return StringPool.BLANK;
+    }
+
+
     private String getColumnLangKey(String columnNameKey)
     {
         try
@@ -917,8 +918,6 @@ public class DataTableTag extends DataTableTagAttributes
      */
     private String getColumnDefinations()
     {
-        String nameSpace = renderResponse.getNamespace();
-        String portletId = nameSpace.substring(1, nameSpace.length() - 1);
         StringBuilder outText = new StringBuilder();
         int i = 0, totalColumns = columnDataMap.size() - 1;
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
@@ -945,26 +944,6 @@ public class DataTableTag extends DataTableTagAttributes
             i++;
         }
         return outText.toString();
-    }
-
-
-    /**
-     * Returns the struts path.
-     *
-     * @param renderRequest the render request
-     * @param portletId the portlet id
-     * @return the struts path
-     */
-    private String getStrutsPath(RenderRequest renderRequest, String portletId)
-    {
-        try
-        {
-            return PortletLocalServiceUtil.getPortletById(PortalUtil.getCompanyId(renderRequest), portletId).getInitParams().get("view-action");
-        }
-        catch (Exception ex)
-        {
-            return StringPool.BLANK;
-        }
     }
 
 
@@ -1076,7 +1055,6 @@ public class DataTableTag extends DataTableTagAttributes
     {
         // delete url
         PortletURL createFormURL = renderResponse.createActionURL();
-        createFormURL.setParameter("struts_action", strutsPath);
         createFormURL.setParameter("CMD", deleteCMD);
         createFormURL.setParameter("ENTITY", entityClass);
         if (!StringUtils.isEmpty(getDeleteParameters()))
