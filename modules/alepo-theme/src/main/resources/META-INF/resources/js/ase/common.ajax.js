@@ -208,10 +208,10 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			 * If extendSuccessAction is true do not show show 	
 			 */
 			if (data.statusCode == 0 ) {
+				showSuccessAlert($('#' + formId), data.statusText);
 				if(extendSuccessAction){
+					
 					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
-				}else{
-					showSuccessAlert($('#' + formId), data.statusText);
 				}
 				
 				//Form should be reset in case of success
@@ -273,15 +273,17 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 		}
 		
 		if(extendSuccessAction){
+			var successActionExecuted1 = false;
 			try{
 				if(onSuccessExecute){
 					onSuccessExecute(data);
+					successActionExecuted1 = true;
 				}
 			}catch(e){
 				console.error('Error while executing onSuccessExecute',e);
 			}
 			try{
-				if(parent.onSuccessExecute){
+				if(parent.onSuccessExecute && !successActionExecuted1){
 					parent.onSuccessExecute(data);	
 				}
 			}catch(e){
@@ -839,50 +841,6 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 	return false;
 }
 
-function submitAjaxAction(actionURL, formId){
-	var actionHTML;
-	$.ajax( {
-		"dataType": 'json',
-		"type": "POST",
-		"url": actionURL,
-		"data": {},
-		beforeSubmit: function(){
-			$('.response').remove();
-			if($('#' + formId).valid()){
-				actionHTML = $('#' + formId).find('.actions').html();
-				$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
-				return true;
-			}
-			return false;
-		},
-	    success:    function(data) {
-	    	if(data.statusCode == 0)
-	    	{
-	    		$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-	    		$('#' + formId).find('.actions').html(actionHTML);
-			}
-			else
-			{
-				$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
-				$('#' + formId).find('.actions').html(actionHTML);
-			}
-	    	if($('#' + formId).parents('.ui-dialog-container').length == 0){
-	    		var top = $('.response').position().top;
-	    		$(window).scrollTop( top -50);
-	    	}
-	    	
-		},
-		error: function(data)
-		{
-			$('#' + formId).parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
-			$('#' + formId).find('.actions').html(actionHTML);
-			if($('#' + formId).parents('.ui-dialog-container').length == 0){
-	    		var top = $('.response').position().top;
-	    		$(window).scrollTop( top -50);
-	    	}
-		}
-	});
-}
 
 function submitAjaxAction(actionURL, formId,extendSuccessAction){
 	var actionHTML;
@@ -892,11 +850,11 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 		"url": actionURL,
 		"data": {},
 		beforeSubmit: function(){
-			$('.response').remove();
 			if($('#' + formId).valid()){
-				actionHTML = $('#' + formId).find('.actions').html();
-				$('#' + formId).find('.actions').html('<span class="processing">&nbsp;</span>');
-				return true;
+				clearAlert();
+				actionHTML = $(boundary).find('.actions').html();
+				showProgressAlert(boundary, "Processing request!");
+				return true;;
 			}
 			return false;
 		},
@@ -930,15 +888,18 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 		    		}
 					
 					if(extendSuccessAction){
+						var successActionExecuted = false;
 						try{
 							if(onSuccessExecute){
 								onSuccessExecute(data);
+								successActionExecuted = true;
 							}
 						}catch(err){
 							console.log('err :',err)
 						}
+						console.log('successActionExecuted',successActionExecuted);
 						try{
-							if(parent.onSuccessExecute){
+							if(parent.onSuccessExecute && !successActionExecuted){
 								parent.onSuccessExecute(data);	
 							}
 						}catch(err){
