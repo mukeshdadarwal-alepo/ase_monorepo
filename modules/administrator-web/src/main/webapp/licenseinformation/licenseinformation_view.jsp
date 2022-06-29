@@ -31,7 +31,7 @@
 					licenseDetailURL.setParameter("CMD", "license_details");
 					licenseDetailURL.setWindowState(LiferayWindowState.POP_UP);
 					%>
-					<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',null,600);">(<liferay-ui:message key="SHOW_LICENSE_INFORMATION" />)</a>
+					<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',600);">(<liferay-ui:message key="SHOW_LICENSE_INFORMATION" />)</a>
 					
 				</td>
 			</tr>

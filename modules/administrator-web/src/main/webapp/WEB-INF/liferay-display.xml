@@ -10,6 +10,7 @@
 		<portlet id="versioninfo" />
 		<portlet id="licenseinformation" />
 		<portlet id="audittrail" />
+		<portlet id="adminstration" />
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
