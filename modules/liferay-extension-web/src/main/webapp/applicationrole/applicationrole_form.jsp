@@ -1,14 +1,6 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.util.PropsValues"%>
-
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
-
+<%@page import="com.liferay.portal.kernel.model.Role"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
 <style type="text/css">
 	
 #alepo-applicationRole-fm input[type="text"]{
