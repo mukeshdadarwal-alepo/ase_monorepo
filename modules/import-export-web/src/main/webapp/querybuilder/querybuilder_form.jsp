@@ -1,0 +1,532 @@
+
+<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
+<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="java.util.Date"%>
+<%@page import="com.liferay.portal.util.PortalUtil"%>
+<%@ include file="../init.jsp" %>
+<%@ include file="../js/multiselect.jsp" %>
+
+<%
+	//String mode=request.getParameter("CMD");
+	String strutsPath = "/querybuilder/querybuilder_action"; 
+	List<String> tableName = TemplateContentGenerator.fetchTables();
+	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("CMD", "export");
+	//actionURL.setParameter("forward", mode);
+	
+	PortletURL ajaxRenderURL = renderResponse.createRenderURL();
+	ajaxRenderURL.setParameter("struts_action",strutsPath);
+	ajaxRenderURL.setParameter("CMD", "processAjax");
+	ajaxRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	PortletURL addUrl = renderResponse.createActionURL();
+	addUrl.setParameter("struts_action",strutsPath);
+	addUrl.setParameter("CMD", "process");
+	addUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	addUrl.setParameter("ENTITY",ExportTemplate.class.getName());
+	addUrl.setParameter("generatePrimaryKey", "true");
+	
+	PortletURL editUrl = renderResponse.createActionURL();
+	editUrl.setParameter("struts_action",strutsPath);
+	editUrl.setParameter("CMD", "edit");
+	editUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	editUrl.setParameter("ENTITY",ExportTemplate.class.getName());
+	
+	PortletURL templateListUrl = renderResponse.createRenderURL();
+	templateListUrl.setParameter("struts_action",strutsPath);
+	templateListUrl.setParameter("CMD", "templateList");
+	templateListUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	
+	PortletURL showUrl = renderResponse.createRenderURL();
+	showUrl.setParameter("struts_action",strutsPath);
+	showUrl.setParameter("CMD", "show");
+	showUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	PortletURL cancelUrl = renderResponse.createRenderURL();
+	cancelUrl.setParameter("struts_action",strutsPath);
+	cancelUrl.setParameter("CMD", "view");
+	
+%>
+
+<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+
+<script type="text/javascript">
+var processAjax = "<%=ajaxRenderURL%>";
+var addUrl = "<%=addUrl%>";
+var editUrl = "<%=editUrl%>";
+var showUrl = "<%=showUrl%>";
+var actionUrl = "<%=actionURL%>";
+
+function cancelPage(){
+  
+ 	window.location = "<%=cancelUrl%>";
+ 
+ 
+
+}
+
+jQuery(document).ready(function() {
+	 //$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	populateTemplateList();
+	$('#alepo-managetemplates-form').ajaxForm({
+		dataType: 'json',
+		beforeSubmit: function(){
+			$('.response').remove();
+			if($('#alepo-managetemplates-form').valid()){
+				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				return true;
+			}
+			return false;
+		}, 
+	    success:    function(data) { 
+	    	populateTemplateList();
+	    	doReset();
+	    	$("#tSelect").change();
+	    	if(data.statusCode == 0)
+	    	{
+				$("#alepo-managetemplates-form").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+			}
+			else
+			{
+				$("#alepo-managetemplates-form").before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+			}
+			$.unblockUI();
+		}
+	});
+	$('#tSelect').change(function(){
+		if($(this).val()=="-1"){
+			$("#templateName").val("");
+			$("#templateDescription").val("");
+			$("#fieldList").html("");
+			$("#selectedFields").html("");
+			$("#whereclause").val("1=1");
+			$("#add-button").show();
+			$("#edit-button").hide();
+			$("#save-button").hide();
+			$("#table-list option").each(function(i, option){ 
+				$(option).removeAttr("selected");
+			});
+			$("#save-button").hide();
+		}else{
+			$("#table-list option").each(function(i, option){ 
+				$(option).removeAttr("selected");
+			});
+			$("#add-button").hide();
+			$("#edit-button").show();
+			$("#save-button").show();
+			getObject($(this).val() );
+		}
+	
+	});
+	
+	$('#and').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " AND ");	
+	});
+	$('#or').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " OR ");	
+	});
+	$('#openbrace').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " ( ");	
+	});
+	$('#closebrace').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " ) ");	
+	});
+	$('#clear').click(function(){
+		$('#whereclause').val('1=1');	
+	});
+	$('#condition').change(function(){
+		if($('#condition').val() != "" || $('#condition').val() != "isnull" || $('#condition').val() != "isnotnull")
+		{
+			$('#value').removeAttr('disabled');
+			$('#value').val('');
+		}
+		else
+		{
+			$('#value').val('');
+			$('#value').attr('disabled','disabled');
+		}	
+	});
+	$('#addToClause').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " " + $('[name=<portlet:namespace/>columnList]').val() + " " + getCondition($('[name=<portlet:namespace/>conditon]').val()) + " " + $('#value').val() + " ");
+		$('#value').val('');	
+	});
+	$('#table-list').change(function() {
+		$('#save-button').removeAttr("disabled");
+		fetchColumnList('table-list');
+	});
+	$('#addColumnsToClause').click(function(){
+		$('#whereclause').val($('#whereclause').val() + " " + $('[name=<portlet:namespace/>leftColumnList]').val() + " " + getCondition($('[name=<portlet:namespace/>columnConditon]').val()) + " " + $('[name=<portlet:namespace/>rightColumnList]').val() + " ");
+		$('#value').val('');	
+	});
+	$("#save-button").click(function(){
+		$("#alepo-managetemplates-form").attr("action",addUrl);
+	
+	});
+	$("#edit-button").click(function(){
+		$("#alepo-managetemplates-form").attr("action",editUrl);
+	
+	});
+	$("#export-button").click(function(){
+		$("#alepo-managetemplates-form").attr("action",actionUrl);
+	});
+});
+</script>
+<script type="text/javascript">
+
+	function getObject(index){
+		$.ajax({
+				type: "POST",
+				url: showUrl,
+				data:"index="+index,
+				dataType: 'json',
+				beforeSend: function(){
+					return true;
+				}, 
+				success: function(response)
+				{
+					
+					var jsonObj = response["obj"];
+					$("#templateName").val(jsonObj.TemplateName);
+					$("#whereclause").val(jsonObj.WhereClause);
+					$("#templateDescription").val(jsonObj.TemplateDescription);
+					$("#templateIndex").val(jsonObj.TemplateIndex);
+					var tplTables = jsonObj.TplTables;
+					var arrTplTables = tplTables.split(",");
+					var selectedFields = jsonObj.SelectedFields;
+					$("#table-list option").each(function(i, option){ 
+						  for(var k=0;k<arrTplTables.length;k++){
+							  s_op = arrTplTables[k];
+							  	if(s_op==$(option).text()){
+							  		$(option).attr("selected","selected");
+							  		fetchColumnList('table-list', selectedFields);
+							  	}
+						  
+						  }
+					});
+					
+				},
+				error: function(data)
+				{
+					doReset();
+				}
+			});
+	}
+	function populateTemplateList(){
+		$.ajax({
+				type: "POST",
+				url: '<%=templateListUrl%>',
+				dataType: 'json',
+				beforeSend: function(){
+					return true;
+				}, 
+				success: function(response)
+				{
+						var optionList = "<option value='-1'>Define Template</option>";
+						var templateArray = response.templateList;
+						for(var i=0;i<templateArray.length;i++){
+							var temp = "<option value='"+templateArray[i].templateIndex+"'>"+templateArray[i].templateName+"</option>"
+							optionList = optionList+temp;
+						}
+						$("#tSelect").html(optionList);
+				},
+				error: function(data)
+				{
+					doReset();
+				}
+			});
+	
+	}
+	function fetchColumnList(tableName, selectedFields)
+	{		
+		if($("#"+tableName+" option:selected").val()!="") {		  
+			$.ajax({
+				type: "POST",
+				url: '<%=ajaxRenderURL%>',
+				dataType: 'json',
+				data: "tableName="+$("#"+tableName).val(),
+				beforeSend: function(){
+					return true;
+				}, 
+				success: function(response)
+				{
+					var allFields = response.columnList;
+					$('[name=<portlet:namespace/>selectedFields]').empty();
+					$('[name=<portlet:namespace/>fieldList]').empty();
+					$('[name=<portlet:namespace/>leftColumnList]').empty();
+					$('[name=<portlet:namespace/>rightColumnList]').empty();
+					$('[name=<portlet:namespace/>columnList]').empty();
+					for(var j=0;j<allFields.length;j++)
+					{
+					
+						if(allFields[j]!="UserDetails.Comments")
+						{
+							var sField = new Array();
+							var isAllowed = true;
+							if((selectedFields+'')!='undefined'){
+								sField = selectedFields.split(",");
+							}
+							for(var count=0;count<sField.length;count++ ){
+								if(sField[count]==allFields[j]){
+									isAllowed = false;
+								}
+							}
+							if(isAllowed){
+	  							$('[name=<portlet:namespace/>fieldList]').append("<option value='"+allFields[j]+"'>"+allFields[j]+"</option>");
+	  						}else{
+	  							$('[name=<portlet:namespace/>selectedFields]').append("<option value='"+allFields[j]+"'>"+allFields[j]+"</option>");
+	  						}
+	  					}
+					}
+					$('[name=<portlet:namespace/>fieldList] option').each(function(){
+						$(this).attr("selected","selected");
+					});
+					if($('[name=<portlet:namespace/>tplTables]').attr('multiple'))
+					{
+						$('#showColumns').css('display','');
+						for(var j=0;j<allFields.length;j++)
+						{
+							if(allFields[j]!="UserDetails.Comments")
+							{
+		  						$('[name=<portlet:namespace/>leftColumnList]').append("<option value='"+allFields[j]+"' selected=\"selected\">"+allFields[j]+"</option>");
+		  						$('[name=<portlet:namespace/>columnList]').append("<option value='"+allFields[j]+"' selected=\"selected\">"+allFields[j]+"</option>");
+		  						$('[name=<portlet:namespace/>rightColumnList]').append("<option value='"+allFields[j]+"' selected=\"selected\">"+allFields[j]+"</option>");
+		  					}
+						}
+						$('[name=<portlet:namespace/>columnConditon]').removeAttr('disabled');
+					}
+					$('[name=<portlet:namespace/>conditon]').removeAttr('disabled');
+					//sortOptions();
+				},
+				error: function(data)
+				{
+					doReset();
+				}
+			});
+		}
+		else
+		{
+			doReset();
+		}
+	}
+	function selectOption(theSel)
+	{
+		$("#"+theSel+" option").each( function(i) {
+	  	$(this).attr("selected","selected");
+	  });
+	}
+
+	function doReset(){
+		$('.response').remove();
+		var formId = '#alepo-managetemplates-form';
+		$(':password, :file', formId).val('');
+		$(':input', formId).removeAttr('checked');
+		$("select", formId).each(function() {
+				$(this).val($("#" + $(this).attr("id") + " option:first").val());
+			});
+		$('[name=<portlet:namespace/>tplIndex]').val('0');
+		$('[name=<portlet:namespace/>tplDescription]').val('');
+		$('[name=<portlet:namespace/>fieldList]').empty();
+		$('[name=<portlet:namespace/>selectedFields]').empty();
+		$('[name=<portlet:namespace/>columnList]').empty();
+		$('#showColumns').css('display','none');
+		$('[name=<portlet:namespace/>leftColumnList]').empty();
+		$('[name=<portlet:namespace/>rightColumnList]').empty();
+		$('[name=<portlet:namespace/>columnConditon]').attr('disabled','disabled');
+		$('[name=<portlet:namespace/>conditon]').attr('disabled','disabled');
+		$('[name=<portlet:namespace/>value]').attr('disabled','disabled');
+		$('#save-button').attr('disabled','disabled');
+		$('#whereclause').val('1=1');
+		$('#templateDescription').val('');
+	}
+	
+	function getCondition(reverse)
+	{
+		if (reverse == "like"){
+			return "LIKE";
+		} else if(reverse == "equals"){
+			return "="
+		} else if(reverse == "notequals"){
+			return "<>"
+		} else if(reverse == "lessthan"){
+			return "<";
+		} else if(reverse == "lessthanequal"){
+			return "<=";
+		} else if(reverse == "greaterthan"){
+			return ">";
+		} else if(reverse == "greaterthanequal"){
+			return ">=";
+		} else if(reverse == "isnull"){
+			return "= null";
+		} else if(reverse == "isnotnull"){
+			return "<> null";
+		}
+	}
+</script>
+<fieldset>
+		<legend><liferay-ui:message key="QUERY_BUILDER"/></legend>
+<form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+	<input type="hidden" name="<portlet:namespace/>tplIndex" value="0"/>
+	<input type="hidden" id="templateIndex" name="templateIndex"/>
+				<select style="display:none;" name="tSelect" id="tSelect" >
+					<option value="-1">Define Template</option>
+				</select>
+	<table class="taglib-search-iterator" width="90%"><%String currDate = AjaxHelper.formatDate(new Date());%>
+				<input type="hidden" value="<%=PortalUtil.getUser(request).getUserId()%>" name="<portlet:namespace/>createdBy"/>
+				<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
+		<tr>
+			<td width="10%"><label><liferay-ui:message key="TEMPLATE_NAME"/><font style="color:red">*</font></label> </td>
+			<td width="10%"><input type="text" class="required" id="templateName" name="templateName"/></td>
+			<td width="10%"><label>	<liferay-ui:message key="TEMPLATE_DESC"/><font style="color:red">*</font></label></td>
+			<td width="10%">
+				<textarea name="templateDescription" id="templateDescription" class="required"> </textarea>
+			</td>
+			<td width="60%" colspan="3">
+			</td>
+		</tr>
+		<tr>
+			<td width="10%"><label><liferay-ui:message key="LIST_OF_TABLES"/></label></td>
+			<td width="10%">
+				<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 209px;" multiple="multiple">
+				<option value="">Select Table</option>
+				<%
+					for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
+		            {
+		                String tableNameValue = (String) iterator.next();
+		        %>
+		        	<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
+		        <%
+		            }
+				 %>
+				 </select>
+			</td>
+			<td width="10%"><label><liferay-ui:message key="LIST_OF_FIELDS"/></label></td>
+			<td width="10%">
+				<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 209px;" multiple="multiple">
+				 </select>
+			</td>
+			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td>
+			<td width="10%"><b><liferay-ui:message key="SELECTED_FIELDS"/></b>
+			<br>
+				<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 209px;" multiple="multiple">
+				</select>
+			</td>
+			<td width="40%">
+				<img src="/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
+				<br/>
+				<br/>
+				<img src="/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
+			</td>
+		</tr>
+		<tr>
+			<td width="10%"><label><liferay-ui:message key="WHERE_CLAUSE"/></label></td>
+			<td colspan="6" width="90%">
+				<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 590px; height: 60px;" >1=1</textarea>
+			</td>
+		</tr>
+		<tr>
+			<td width="10%"> </td>
+			<td colspan="6">
+				<input type="button" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
+				<input type="button" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
+				<input type="button" id="openbrace" value="(" name="openbrace"/>
+				<input type="button" id="closebrace" value=")" name="closebrace"/>
+				<input type="button" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
+			</td>
+		</tr>
+		<tr id="showColumns" style="display: none;">
+			<td width="10%"> </td>
+			<td colspan="6">
+				<select name="<portlet:namespace/>leftColumnList" id="leftColumnList" style="width: 180px;">
+					<option></option>
+				</select>
+				<select name="<portlet:namespace/>columnConditon" id="columnConditon" style="width: 180px;" disabled="disabled">
+					<option value="" SELECTED="selected">
+						Choose Condition
+					</option>
+					<option value="like">
+						Contains
+					</option>
+					<option value="lessthan">
+						Less Than
+					</option>
+					<option value="lessthanequal">
+						Less Than Equal
+					</option>
+					<option value="equals">
+						Equals
+					</option>
+					<option value="notequals">
+						Not Equals
+					</option>
+					<option value="greaterthan">
+						Greater Than
+					</option>
+					<option value="greaterthanequal">
+						Greater Than Equal
+					</option>
+					<option value="isnull">
+						Is Null
+					</option>
+					<option value="isnotnull">
+						Is not Null
+					</option>
+				</select>
+				<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
+					<option></option>
+				</select>
+				<input type="button" id="addColumnsToClause" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+			</td>
+		</tr>
+		<tr>
+			<td width="10%"> </td>
+			<td colspan="6">
+				<select name="<portlet:namespace/>columnList" id="columnList">
+					<option></option>
+				</select>
+				<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
+					<option value="" SELECTED="selected">
+						Choose Condition
+					</option>
+					<option value="like">
+						Contains
+					</option>
+					<option value="lessthan">
+						Less Than
+					</option>
+					<option value="lessthanequal">
+						Less Than Equal
+					</option>
+					<option value="equals">
+						Equals
+					</option>
+					<option value="notequals">
+						Not Equals
+					</option>
+					<option value="greaterthan">
+						Greater Than
+					</option>
+					<option value="greaterthanequal">
+						Greater Than Equal
+					</option>
+					<option value="isnull">
+						Is Null
+					</option>
+					<option value="isnotnull">
+						Is not Null
+					</option>
+				</select>
+				<input type="text" id="value" style="width: 168px;" name="<portlet:namespace/>value" disabled="disabled"/>
+				<input type="button" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+			</td>
+		</tr>
+	</table>
+	
+	<br/>
+	<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
+	<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
+	<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onclick="cancelPage();" />
+</form>
+</fieldset>

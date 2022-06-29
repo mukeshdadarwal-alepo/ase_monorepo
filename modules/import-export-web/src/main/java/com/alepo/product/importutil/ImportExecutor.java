@@ -1,0 +1,156 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.product.importutil;
+
+import java.util.List;
+
+import org.apache.axis.utils.StringUtils;
+import org.apache.log4j.Logger;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.liferay.portal.security.auth.CompanyThreadLocal;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class ImportExecutor runs the executor in order to perform data import.
+ */
+public class ImportExecutor implements Runnable
+{
+
+    /** The import data_. */
+    private final String[] importData_;
+    
+    /** The command_. */
+    private final String command_;
+    
+    /** The import processor_. */
+    private final ImportFileProcessor importProcessor_;
+    
+    /** The logger. */
+    private final Logger logger = Logger.getLogger(ImportExecutor.class);
+    
+    /** The company id. */
+    private final long companyId;
+
+
+    /**
+     * Instantiates a new import executor.
+     *
+     * @param columns the columns
+     * @param command the command
+     * @param importFileProcessor the import file processor
+     * @param companyId the company id
+     * @throws Exception the exception
+     */
+    public ImportExecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, long companyId) throws Exception
+    {
+        importData_ = columns.clone();
+        command_ = command;
+        importProcessor_ = importFileProcessor;
+        this.companyId = companyId;
+    };
+
+
+    /**
+     * Creates the import executor.
+     *
+     * @param columns the columns
+     * @param command the command
+     * @param importFileProcessor the import file processor
+     * @param companyId the company id
+     * @return the import executor
+     * @throws Exception the exception
+     */
+    public static ImportExecutor createExcecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, long companyId)
+            throws Exception
+    {
+        return new ImportExecutor(columns, command, importFileProcessor, companyId);
+    }
+
+
+    /* (non-Javadoc)
+     * @see java.lang.Runnable#run()
+     */
+    @Override
+    public void run()
+    {
+        try
+        {
+            CompanyThreadLocal.setCompanyId(companyId);
+            DelegateContext ctx = new DelegateContext(DelegateContext.SOURCE_IMPORT);
+            ctx.setOperationCode(command_);
+            List<String> importHeader = importProcessor_.getImportHeader();
+            for (int index = 0; index < importData_.length; index++)
+            {
+                String value = importData_[index];
+                if (!StringUtils.isEmpty(value))
+                {
+                    value = value.trim();
+                }
+                // call Method
+                ctx = prepareContext(importHeader, value, ctx, index);
+            }
+            DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+            if (response.getStatusCode() == 0)
+            {
+                importProcessor_.logSuccess(importData_);
+            }
+            else
+            {
+                importProcessor_.logFailure(response.getStatusCode(), response.getStatusMessage(), importData_);
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error(e);
+            importProcessor_.logFailure(-9999, e.getMessage(), importData_);
+        }
+    }
+
+
+    /**
+     * Sets the context according to import header.
+     *
+     * @param importHeader the import header
+     * @param value the value
+     * @param ctx the ctx
+     * @param index the index
+     * @return DelegateContext
+     */
+    private DelegateContext prepareContext(List<String> importHeader, String value, DelegateContext ctx, int index)
+    {
+        String serviceName = "";
+        if (((String) importHeader.get(index)).equals("service_option"))
+        {
+            String[] array = value.split(",");
+            for (String str : array)
+            {
+                String[] tempArray = str.split("=");
+                serviceName = tempArray[0].trim();
+                ctx.setValue("service_" + tempArray[0].trim(), tempArray[1].trim());
+            }
+        }
+        else if (((String) importHeader.get(index)).equals("identifier"))
+        {
+            ctx.setValue(serviceName + "_identifier", value);
+        }
+        else if (((String) importHeader.get(index)).equals("service_parameters"))
+        {
+            String[] array = value.split("#");
+            for (String str : array)
+            {
+                String[] tempArray = str.split("\\^");
+                ctx.setValue(tempArray[0].trim() + "_parameters", tempArray[1].trim());
+            }
+        }
+        else
+        {
+            ctx.setValue((String) importHeader.get(index), value);
+        }
+        return ctx;
+    }
+}

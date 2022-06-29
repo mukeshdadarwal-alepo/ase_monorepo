@@ -1,0 +1,256 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.action;
+
+import java.io.File;
+import java.io.FileReader;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.FileInputStream;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletConfig;
+import javax.portlet.PortletURL;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
+
+import org.apache.struts.action.ActionForm;
+import org.apache.struts.action.ActionMapping;
+
+import com.alepo.ase.action.ActionResponseClass;
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.product.ase.model.BatchImportLogs;
+import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.product.importutil.helper.BatchImportHelper;
+import com.alepo.product.importutil.vo.BatchImportData;
+import com.alepo.utils.UIHelper;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.upload.UploadPortletRequest;
+import com.liferay.portal.kernel.util.FileUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.model.User;
+import com.liferay.portal.util.PortalUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class ImportUtilityAction allows to perform and manage the bulk import operation of
+ * data/records into the system.
+ */
+public class ImportUtilityAction extends GenericAction
+{
+
+    /** The logger. */
+    private static Log logger = LogFactoryUtil.getLog(ImportUtilityAction.class);
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.action.GenericAction#processSpecific(ActionRequest, PortletURL,
+     * Class)
+     */
+    public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
+    {
+        String cmd = GetterUtil.getString(req.getParameter("CMD"));
+        if ("import".equalsIgnoreCase(cmd))
+        {
+            return processImport(req, url, entity);
+        }
+        else if ("getImportStatus".equalsIgnoreCase(cmd))
+        {
+            return getImportStatus(req);
+        }
+        else if ("cancelImport".equalsIgnoreCase(cmd))
+        {
+            return cancelImport(req);
+        }
+        else if ("delete".equalsIgnoreCase(cmd))
+        {
+            return processDelete(req);
+        }
+        else if ("importUserList".equalsIgnoreCase(cmd))
+        {
+            return processImportUserList(req);
+        }
+        else
+        {
+            return super.processSpecific(req, url, entity);
+        }
+    }
+
+
+    @Override
+    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+            ResourceResponse actionResponse) throws Exception
+    {
+        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+        if ("downloadImportFile".equalsIgnoreCase(cmd))
+        {
+            File file = downloadImportFile(actionRequest);
+            if (file != null && file.exists())
+            {
+                super.downloadFile(actionResponse, file.getAbsolutePath());
+            }
+        }
+        else
+        {
+            super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
+        }
+    }
+
+
+    /**
+     * Downloads the import file.
+     *
+     * @param req the req
+     * @return the File
+     * @throws Exception the exception
+     */
+    private File downloadImportFile(ResourceRequest req) throws Exception
+    {
+        long importIndex = ParamUtil.getLong(req, "batchImportLogIndex");
+        File viewFile = BatchImportHelper.getInstance().createViewFile(importIndex);
+        return viewFile;
+    }
+
+
+    /**
+     * Cancels the import.
+     *
+     * @param req the req
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    private ActionResponseClass cancelImport(ActionRequest req) throws Exception
+    {
+        long importIndex = ParamUtil.getLong(req, "batchImportLogIndex");
+        BatchImportHelper.getInstance().cancelImport(importIndex);
+        return new ActionResponseClass(0, "Import cancelled");
+    }
+
+
+    /**
+     * Returns the import status.
+     *
+     * @param req the req
+     * @return the import status
+     * @throws Exception the exception
+     */
+    private ActionResponseClass getImportStatus(ActionRequest req) throws Exception
+    {
+        long importIndex = ParamUtil.getLong(req, "batchImportLogIndex");
+        BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(importIndex);
+        /*
+         * if (batchImportStatusObj.getStatus() == 1) {
+         * FileImporter.getInstance().logCurrentStatus(importIndex); batchImportStatusObj
+         * = BatchImportLogsLocalServiceUtil.getBatchImportLogs(importIndex); }
+         */
+        return new ActionResponseClass(0, "Read successful", batchImportStatusObj);
+    }
+
+
+    /**
+     * Processes the import.
+     *
+     * @param req the req
+     * @param url the url
+     * @param entity the entity
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processImport(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
+    {
+        try
+        {
+            logger.info("Started processing uploaded file");
+            BatchImportHelper helperObj = BatchImportHelper.getInstance();
+            UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
+            File sourceUploaded = uploadRequest.getFile("dataFile");
+            String fileName = uploadRequest.getFileName("dataFile");
+            String fileLocation = System.getProperty("catalina.base") + File.separator + "batchImports";
+            File importFolder = new File(fileLocation);
+            if (!importFolder.exists())
+            {
+                boolean folderCreated = importFolder.mkdirs();
+                if (!folderCreated)
+                {
+                    logger.error("Failed to create import folder :" + importFolder.getAbsolutePath());
+                }
+            }
+            File source = new File(importFolder, fileName);
+            logger.info("File Location  " + source.getAbsolutePath());
+            FileUtil.move(sourceUploaded, source);
+            logger.info("Import file copied to  " + source.getAbsolutePath());
+            User user = PortalUtil.getUser(req);
+            BatchImportData importData = (BatchImportData) UIHelper.getObject(req, BatchImportData.class);
+            importData.setFileName(fileName);
+            importData.setImportFile(source);
+            importData.setImportedByUserId(user.getScreenName());
+            BatchImportLogs batchImportStatusObj = helperObj.importBatchImport(importData);
+            logger.info("Import processing completed, responding " + batchImportStatusObj.toString());
+            return new ActionResponseClass(0, "Import process started", batchImportStatusObj);
+        }
+        catch (AlepoCustomException e)
+        {
+            // TODO Auto-generated catch block
+            logger.error(e.getMessage(), e);
+            return new ActionResponseClass(9998, "Failed : " + e.getMessage());
+        }
+        /*
+         * catch (Exception e) { // TODO Auto-generated catch block
+         * logger.error(e.getMessage(), e); return new ActionResponseClass(9999,
+         * "Failed : " + e.getMessage()); }
+         */
+    }
+
+
+    /**
+     * Processes the delete action request.
+     *
+     * @param req the req
+     * @return the action response class
+     * @throws Exception the exception
+     */
+    public ActionResponseClass processDelete(ActionRequest req) throws Exception
+    {
+        String[] primaryKeys = req.getParameterValues("deleteItem");
+        if (primaryKeys != null && primaryKeys.length != 0)
+        {
+            for (int index = 0; index < primaryKeys.length; index++)
+            {
+                BatchImportLogsLocalServiceUtil.deleteBatchImportLogs(GetterUtil.getLong(String.valueOf(primaryKeys[index])));
+            }
+        }
+        return new ActionResponseClass(0, "Record(s) deleted successfully");
+    }
+
+
+    public ActionResponseClass processImportUserList(ActionRequest req) throws Exception
+    {
+        logger.info("Started processing uploaded file");
+        UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
+        File sourceUploaded = uploadRequest.getFile("dataFile");
+        BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(sourceUploaded), "UTF-8"));
+        StringBuilder stringBuilder = new StringBuilder();
+        int count = 0;
+        String string = br.readLine();
+        stringBuilder.append(string);
+        while ((string = br.readLine()) != null)
+        {
+            count++;
+            stringBuilder.append("," + string);
+        }
+        DelegateContext ctx = createContext(req);
+        req.removeAttribute("dataFile");
+        ctx.setValue("deleteItem", stringBuilder.toString());
+        ctx.setValue("append", req.getParameter("append"));
+        ctx.setOperationCode("addCustomersToTargetList");
+        logger.info("ActionResponseClass " + req.getParameter("append"));
+        return processOperation(ctx);
+    }
+}

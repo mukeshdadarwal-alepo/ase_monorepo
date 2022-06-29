@@ -1,0 +1,165 @@
+<%@page import="com.alepo.product.importutil.helper.BatchImportHelper"%>
+<%@ include file="../init.jsp"%>
+<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
+<%@page import="java.util.Date"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%
+
+	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
+
+%>
+<alepo-core:help name="importData-guide"/>
+<script>
+
+var oldJQuery = jQuery.noConflict();
+</script>
+<script src="<%=ctxPath %>/html/js/jquery.js"></script>
+<script src="<%=ctxPath %>/html/js/ajaxFormUpload.js"></script>
+<script src="<%=ctxPath %>/html/js/script.js"></script>
+<script>
+var jqnew = jQuery.noConflict();
+$ = jQuery = oldJQuery;
+</script>
+<style>
+	.progress { position:relative; width:400px; border: 1px solid #ddd; padding: 1px; border-radius: 3px; float:left;}
+	.bar { background-color: #B4F5B4; width:0%; height:20px; border-radius: 3px; }
+	.percent { position:absolute; display:inline-block; top:3px; left:48%; }
+	#status {float:left;padding:5px;}	
+</style>
+<%
+	PortletURL renderURL2 = renderResponse.createRenderURL();
+	renderURL2.setParameter("CMD", "current");
+	renderURL2.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	String strutsPath = "/importutility/importutility_action"; 
+    actionURL.setParameter("struts_action",strutsPath);
+    actionURL.setParameter("CMD", "getImportStatus");   
+    
+    actionURL2.setParameter("struts_action",strutsPath);
+    actionURL2.setParameter("CMD", "cancelImport");  
+    
+    ResourceURL actionURL3 = renderResponse.createResourceURL();
+    actionURL3.setParameter("struts_action",strutsPath);
+    actionURL3.setParameter("CMD", "downloadImportFile"); 
+    
+	   
+%>
+<script>
+	function updateImportStatus(importLogIndex){		
+		if($("#import_status_identifier_"+importLogIndex).length > 0){					
+			$.ajax({
+				url:  '<%=actionURL%>',
+				type: 'POST', 
+				dataType: 'json',
+				data: {"batchImportLogIndex" : importLogIndex},
+				async: false,			
+				success: function(data) {
+					var entity = data.entity;
+					var status;
+					if((entity.Status == 2)) {
+						status =  "Finished";	
+					}else if((entity.Status == 3)) {
+						status = "Cancelled";	
+					}else if((entity.Status == 5)) {
+						status =  "Failed";	
+					}else if((entity.Status == 1)) {
+						status =  "Running";	
+					}else{
+						status =  "Queued";
+					}
+					$("#status_"+entity.BatchImportLogIndex).html(status);
+					$("#importInfo_"+entity.BatchImportLogIndex).html(entity.ImportInfo);
+					if(entity.Status !=1 ){
+						$("#cancel_button_"+entity.BatchImportLogIndex).remove();
+						$("#import_in_progress_"+entity.BatchImportLogIndex).remove();
+					}
+					if(entity.Status == 1){						
+						setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 10000);
+					}	
+					window['otable'+ entity.BatchImportLogIndex].fnDraw(true);		
+				},
+				error: function(error, data){
+				}
+			});
+		}
+	}
+	function cancelImport(importLogIndex){	
+		var actionHTMLCancel;
+		$.ajax({
+			url:  '<%=actionURL2%>',
+			type: 'POST', 
+			dataType: 'json',
+			data: {"batchImportLogIndex" : importLogIndex},
+			async: false,		
+			beforeSend: function(){
+				$('.response').remove();
+				actionHTMLCancel = $('#statusFieldset_'+importLogIndex).find('.actions').html();
+				$('#statusFieldset_'+importLogIndex).find('.actions').html('<span class="processing">&nbsp;</span>');
+				return true;
+			}, 	
+			success: function(data) {
+				if(data.statusCode == 0)
+		    	{				
+					$('#statusFieldset_'+importLogIndex).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					$('#statusFieldset_'+importLogIndex).find('.actions').html(actionHTMLCancel);
+					updateImportStatus(importLogIndex);
+					$("#cancel_button_"+importLogIndex).remove();
+		    	}else{
+		    		$('#statusFieldset_'+importLogIndex).before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+		    		$('#statusFieldset_'+importLogIndex).find('.actions').html(actionHTMLCancel);
+			    }
+			    
+			},
+			error: function(error, data){
+				$('#statusFieldset_'+importLogIndex).before('<span class="response portlet-msg-error"> Unkown Error </span>');
+				$('#statusFieldset_'+importLogIndex).find('.actions').html(actionHTMLCancel);	
+			}
+		});
+	}
+	
+	function downloadFile(importLogIndex)
+	{	
+		window.open('<%=actionURL3%>&batchImportLogIndex='+importLogIndex);
+	}
+</script>
+<div id="content-panel">
+<alepo-datatable:datatable 
+	tableIdentifier="obatchimporttable"
+	datatableColumns="
+		table.BatchImportLogs.BatchImportLogIndex,
+		table.BatchImportLogs.ImportFileName,	
+		table.BatchImportLogs.Status,	
+		[d]table.BatchImportLogs.ImportDate,	
+		table.BatchImportLogs.ImportedBy,			
+		checkbox"	
+	searchColumns="
+		table.BatchImportLogs.BatchImportLogIndex,
+		table.BatchImportLogs.Status,		
+		table.BatchImportLogs.ImportFileName,
+		[d]table.BatchImportLogs.ImportDate"
+	languageKeyPrefix="BATCHIMPORT"
+	addUpdateWithPopup="false"
+	aaSorting="[[ 3, 'desc' ]]"	
+	entityClass="<%=BatchImportLogs.class.getName() %>"
+	queryId="importlogs.list"
+	showUpdateLink = "true"
+	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate"
+	>			
+	<actionHTML>	
+		 <input type="Button" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+	</actionHTML>
+	<searchColumnValues columnName="table.BatchImportLogs.Status">
+		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued
+	</searchColumnValues>
+	<fnrender columnIndex="2">
+		if((oObj.aData[2] == 2)) {
+			return "Finished";	
+		}else if((oObj.aData[2] == 3)) {
+			return "Cancelled";	
+		}else if((oObj.aData[2] == 5)) {
+			return "Failed";	
+		}
+		return "Queued";
+	</fnrender>
+</alepo-datatable:datatable>
+</div>
