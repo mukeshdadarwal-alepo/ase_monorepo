@@ -1,6 +1,6 @@
-<%@page import="com.alepo.product.importutil.helper.BatchImportHelper"%>
+<%@page import="com.alepo.se.batchjob.model.BatchImportLogs"%>
+<%@page import="com.alepo.se.batchjob.importutil.helper.BatchImportHelper"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
 <%@page import="java.util.Date"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%
@@ -29,17 +29,17 @@ $ = jQuery = oldJQuery;
 <%
 	PortletURL renderURL2 = renderResponse.createRenderURL();
 	renderURL2.setParameter("CMD", "current");
-	renderURL2.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	String strutsPath = "/importutility/importutility_action"; 
-    actionURL.setParameter("struts_action",strutsPath);
+    actionURL.setParameter("mvcPath",strutsPath);
     actionURL.setParameter("CMD", "getImportStatus");   
     
-    actionURL2.setParameter("struts_action",strutsPath);
+    actionURL2.setParameter("mvcPath",strutsPath);
     actionURL2.setParameter("CMD", "cancelImport");  
     
     ResourceURL actionURL3 = renderResponse.createResourceURL();
-    actionURL3.setParameter("struts_action",strutsPath);
+    actionURL3.setParameter("mvcPath",strutsPath);
     actionURL3.setParameter("CMD", "downloadImportFile"); 
     
 	   
@@ -143,8 +143,7 @@ $ = jQuery = oldJQuery;
 	entityClass="<%=BatchImportLogs.class.getName() %>"
 	queryId="importlogs.list"
 	showUpdateLink = "true"
-	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate"
-	>			
+	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
 		 <input type="Button" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
 	</actionHTML>

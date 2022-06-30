@@ -1,10 +1,8 @@
 
-<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
+<%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
 <%@page import="java.util.Date"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/multiselect.jsp" %>
 
@@ -51,7 +49,7 @@
 	
 %>
 
-<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+<%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
 
 <script type="text/javascript">
 var processAjax = "<%=ajaxRenderURL%>";

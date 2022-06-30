@@ -1,4 +1,4 @@
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.io.File;
 import java.io.IOException;
@@ -8,11 +8,13 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
 import org.apache.commons.lang.StringUtils;
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.liferay.portal.SystemException;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

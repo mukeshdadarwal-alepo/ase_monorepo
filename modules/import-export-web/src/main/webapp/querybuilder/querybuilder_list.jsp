@@ -1,6 +1,5 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
 <%@ include file="../init.jsp" %>
 <%
 	String strutsPath = "/querybuilder/querybuilder_action";

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.exception;
+package com.alepo.se.batchjob.importutil.exception;
 
 // TODO: Auto-generated Javadoc
 /**

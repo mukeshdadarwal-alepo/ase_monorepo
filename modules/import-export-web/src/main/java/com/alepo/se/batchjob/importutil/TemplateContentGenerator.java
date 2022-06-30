@@ -1,4 +1,4 @@
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -8,21 +8,20 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-
-
-import com.alepo.ase.utils.CommonUtils;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.security.EncoderAlgo;
-import com.alepo.security.EncoderFactory;
-import com.alepo.utils.AjaxHelper;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.model.ClassName;
-import com.liferay.portal.service.ClassNameLocalServiceUtil;
+import com.liferay.portal.kernel.model.ClassName;
+import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
+
 
 
 public class TemplateContentGenerator

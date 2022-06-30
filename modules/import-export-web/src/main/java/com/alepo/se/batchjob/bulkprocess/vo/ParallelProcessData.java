@@ -1,9 +1,10 @@
-package com.alepo.product.bulkprocess.vo;
+package com.alepo.se.batchjob.bulkprocess.vo;
 
 import javax.portlet.ActionRequest;
 
-import com.alepo.action.GenericAction;
-import com.alepo.product.bulkprocess.util.ConcurrentProcessorUtil;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil;
 
 
 public class ParallelProcessData
@@ -33,15 +34,15 @@ public class ParallelProcessData
     }
 
 
-    public GenericAction getGenericAction()
+    public GenericPortlet getGenericAction()
     {
-        return genericAction;
+        return genericPortlet;
     }
 
 
-    public void setGenericAction(GenericAction genericAction)
+    public void setGenericAction(GenericPortlet genericPortlet)
     {
-        this.genericAction = genericAction;
+        this.genericPortlet = genericPortlet;
     }
 
 
@@ -58,7 +59,7 @@ public class ParallelProcessData
 
     private long batchImportLogIndex;
     private String[] pKeys;
-    private GenericAction genericAction;
+    private GenericPortlet genericPortlet;
     private ConcurrentProcessorUtil concurrentProcessorUtil;
     private ActionRequest actionRequest;
 

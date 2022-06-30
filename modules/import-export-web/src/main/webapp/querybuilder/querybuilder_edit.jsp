@@ -1,16 +1,12 @@
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
+<%@page import="com.alepo.se.batchjob.service.ExportTemplateLocalServiceUtil"%>
+
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.service.ExportTemplateLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="java.util.Date"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-
 <%
 final Log logger = LogFactoryUtil.getLog("querybuilder_edit.jsp");
 String recId = request.getParameter("recId");

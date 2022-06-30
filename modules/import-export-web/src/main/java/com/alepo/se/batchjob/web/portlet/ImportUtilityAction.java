@@ -1,39 +1,40 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.action;
+package com.alepo.se.batchjob.web.portlet;
 
 import java.io.File;
 import java.io.FileReader;
+import java.io.IOException;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.FileInputStream;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletConfig;
+import javax.portlet.PortletException;
 import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionMapping;
-
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.importutil.helper.BatchImportHelper;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.alepo.utils.UIHelper;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.batchjob.importutil.helper.BatchImportHelper;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.model.User;
-import com.liferay.portal.util.PortalUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 
 
 // TODO: Auto-generated Javadoc
@@ -41,7 +42,7 @@ import com.liferay.portal.util.PortalUtil;
  * The class ImportUtilityAction allows to perform and manage the bulk import operation of
  * data/records into the system.
  */
-public class ImportUtilityAction extends GenericAction
+public class ImportUtilityAction extends GenericCRUDPortlet
 {
 
     /** The logger. */
@@ -85,21 +86,38 @@ public class ImportUtilityAction extends GenericAction
 
 
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest resourceRequest,
+            ResourceResponse resourceResponse) throws PortletException, IOException
     {
-        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+        String cmd = GetterUtil.getString(resourceRequest.getParameter("CMD"));
         if ("downloadImportFile".equalsIgnoreCase(cmd))
         {
-            File file = downloadImportFile(actionRequest);
+            File file = null;
+            try
+            {
+                file = downloadImportFile(resourceRequest);
+            }
+            catch (Exception e)
+            {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
             if (file != null && file.exists())
             {
-                super.downloadFile(actionResponse, file.getAbsolutePath());
+                try
+                {
+                    super.downloadFile(resourceResponse, file.getAbsolutePath());
+                }
+                catch (Exception e)
+                {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
             }
         }
         else
         {
-            super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
+            super.serveResource( resourceRequest, resourceResponse);
         }
     }
 

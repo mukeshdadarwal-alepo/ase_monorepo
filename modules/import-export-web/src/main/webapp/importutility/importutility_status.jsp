@@ -1,8 +1,9 @@
+<%@page import="com.alepo.se.batchjob.model.BatchImportedRecords"%>
+<%@page import="com.alepo.se.batchjob.model.BatchImportLogs"%>
+<%@page import="com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.BatchImportedRecords"%>
-<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
-<%@page import="com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil"%>
+
 <%
    long logindex = ParamUtil.getLong(request,"recId");
    boolean fromimport = ParamUtil.getBoolean(request,"fromimport");

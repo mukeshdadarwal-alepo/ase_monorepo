@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.helper;
+package com.alepo.se.batchjob.importutil.helper;
 
 import java.io.File;
 import java.net.InetAddress;
@@ -10,22 +10,20 @@ import java.rmi.dgc.VMID;
 import java.util.Date;
 import java.util.Set;
 
-import javax.xml.bind.DatatypeConverter;
-
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.product.ase.model.BatchImportFiles;
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.service.BatchImportFilesLocalServiceUtil;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.importutil.FileImporter;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.alepo.util.CompressionUtils;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.batchjob.importutil.FileImporter;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportFiles;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportFilesLocalServiceUtil;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.utils.CompressionUtils;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

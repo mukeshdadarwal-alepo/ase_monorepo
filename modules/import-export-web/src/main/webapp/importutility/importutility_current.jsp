@@ -1,5 +1,5 @@
-<%@page import="com.alepo.product.importutil.ImportFileProcessor"%>
-<%@page import="com.alepo.product.importutil.FileImporter"%>
+<%@page import="com.alepo.se.batchjob.importutil.ImportFileProcessor"%>
+<%@page import="com.alepo.se.batchjob.importutil.FileImporter"%>
 <%@page import="java.util.concurrent.ConcurrentSkipListMap"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>

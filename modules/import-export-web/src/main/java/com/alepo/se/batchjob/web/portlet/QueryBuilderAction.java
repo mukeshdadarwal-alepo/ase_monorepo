@@ -1,4 +1,4 @@
-package com.alepo.action;
+package com.alepo.se.batchjob.web.portlet;
 
 import java.io.File;
 import java.io.PrintWriter;
@@ -16,26 +16,24 @@ import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.importutil.TemplateContentGenerator;
-import com.alepo.product.importutil.TemplateHelper;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.batchjob.importutil.TemplateContentGenerator;
+import com.alepo.se.batchjob.importutil.TemplateHelper;
+import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.struts.ActionConstants;
-import com.liferay.portal.util.PortalUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 
-public class QueryBuilderAction extends GenericCRUDAction
+
+public class QueryBuilderAction extends GenericCRUDPortlet
 {
 
     private static Log logger = LogFactoryUtil.getLog(QueryBuilderAction.class);
@@ -120,7 +118,7 @@ public class QueryBuilderAction extends GenericCRUDAction
         do
         {
             templteGenerator = TemplateContentGenerator.parseInsertableData(columnList,
-                    TemplateHelper.exportData(tableNames, columnList, whereClause, count, 1000));
+            TemplateHelper.exportData(tableNames, columnList, whereClause, count, 1000));
             templteGeneratorArray = templteGenerator.get("validDataValues");
             resultValues = TemplateHelper.parseDataContent(Arrays.asList(templteGeneratorArray), true, 1, "\n");
             count = count + resultValues.size();
