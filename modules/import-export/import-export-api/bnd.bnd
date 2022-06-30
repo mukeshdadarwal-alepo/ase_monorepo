@@ -6,5 +6,14 @@ Export-Package:\
 	com.alepo.se.batchjob.model,\
 	com.alepo.se.batchjob.service,\
 	com.alepo.se.batchjob.service.persistence
+DynamicImport-Package: *	
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../import-export-service/service.xml
+Import-Package:\
+	!javax.microedition.io,\
+	!net.sf.ehcache.*,\
+	!org.apache.commons.configuration.*,\
+	!org.apache.commons.digester.*,\
+	!org.apache.commons.pool.*,\
+	!org.bouncycastle.*,\
+	*

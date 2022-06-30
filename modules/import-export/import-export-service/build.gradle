@@ -1,6 +1,6 @@
 dependencies {
 	compile project(":modules:import-export:import-export-api")
-
+	compile project(":modules:administrator:administrator-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 }
 
