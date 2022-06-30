@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:import-export:import-export-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../import-export-api/src/main/java"
+}
+
+group = "com.alepo.se.batchjob"
