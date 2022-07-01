@@ -171,7 +171,7 @@ public class PurgeDataAction extends GenericCRUDPortlet
 
     private void addActionLog(ActionRequest req, String tableNamePurge, String purgeToDate)
     {
-        ActionLog actionLog = null ; // TODO @Jitendra Jaware Please check :was  ActionLog actionLog = new ActionImpl();
+        ActionLog actionLog = new ActionLogImpl();
         long primaryKey = 0;
         try
         {

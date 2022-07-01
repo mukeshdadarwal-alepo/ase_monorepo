@@ -26,8 +26,10 @@ $ = jQuery = oldJQuery;
 	#status {float:left;padding:5px;}	
 </style>
 <%
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL2.setParameter("CMD", "current");
+	renderURL2.setParameter("mvcPath","/importutility/importutility_current.jsp");
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	String strutsPath = "/importutility/importutility_action"; 
@@ -75,7 +77,7 @@ $ = jQuery = oldJQuery;
 					if(entity.Status == 1){						
 						setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 10000);
 					}	
-					window['otable'+ entity.BatchImportLogIndex].fnDraw(true);		
+					window['otable'+ entity.BatchImportLogIndex].draw(true);		
 				},
 				error: function(error, data){
 				}
@@ -140,21 +142,22 @@ $ = jQuery = oldJQuery;
 	addUpdateWithPopup="false"
 	aaSorting="[[ 3, 'desc' ]]"	
 	entityClass="<%=BatchImportLogs.class.getName() %>"
+	addMvcPath="/importutility/importutility_form.jsp"
 	queryId="importlogs.list"
 	showUpdateLink = "true"
 	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
-		 <input type="Button" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+		 <input type="Button" class="btn btn-outline-primary" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
 	</actionHTML>
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued
 	</searchColumnValues>
 	<fnrender columnIndex="2">
-		if((oObj.aData[2] == 2)) {
+		if((row['Status'] == 2)) {
 			return "Finished";	
-		}else if((oObj.aData[2] == 3)) {
+		}else if((row['Status'] == 3)) {
 			return "Cancelled";	
-		}else if((oObj.aData[2] == 5)) {
+		}else if((row['Status'] == 5)) {
 			return "Failed";	
 		}
 		return "Queued";
