@@ -37,7 +37,7 @@ System.out.println("mode---" + mode);
 	{
 	    actionURL.setParameter("struts_action", "/ase/applicationrole_action");
 	    actionURL.setParameter("CMD", "processRole");
-	    renderURL.setParameter("struts_action", "/ase/applicationrole_action");	 
+	    renderURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp");	 
 	    recordMapping = RoleMappingLocalServiceUtil.createRoleMapping(0);
 	}
 	else if (mode.equals("edit"))
@@ -47,8 +47,8 @@ System.out.println("mode---" + mode);
 	    actionURL.setParameter("struts_action", "/ase/applicationrole_action");
 	    actionURL.setParameter("CMD", "editRole");
 	    actionURL.setParameter("recId", recId);
-	    renderURL.setParameter("struts_action", "/ase/applicationrole_action");
-	    DynamicQuery  dynamicQuery = DynamicQueryFactoryUtil.forClass(RoleMapping.class).add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
+	    renderURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp");
+	    DynamicQuery  dynamicQuery = RoleMappingLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
 		List<RoleMapping> roleMapping=  (List)RoleMappingLocalServiceUtil.dynamicQuery(dynamicQuery) ;
 		if(roleMapping.size()>=1){
 			recordMapping = roleMapping.get(0);
@@ -61,7 +61,7 @@ System.out.println("mode---" + mode);
 	    disableStr = "disabled=\"disabled\"";
 	    String recId = (String) request.getParameter("recId");
 	    record = RoleLocalServiceUtil.getRole(Long.parseLong(recId));
-	    DynamicQuery  dynamicQuery = DynamicQueryFactoryUtil.forClass(RoleMapping.class).add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
+	    DynamicQuery  dynamicQuery = RoleMappingLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
 		List<RoleMapping> roleMapping=  (List)RoleMappingLocalServiceUtil.dynamicQuery(dynamicQuery) ;
 		if(roleMapping.size()>=1){
 			recordMapping = roleMapping.get(0);
@@ -71,10 +71,10 @@ System.out.println("mode---" + mode);
 	    actionURL.setParameter("struts_action", "/ase/applicationrole_action");
 	    actionURL.setParameter("CMD", "deleteRole");
 	    actionURL.setParameter("deleteItem", recId);
-	    renderURL.setParameter("struts_action", "/ase/applicationrole_action");
+	    renderURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp");
 	    renderURL.setParameter("CMD", "edit");
 	    renderURL.setParameter("recId", recId);
-	    renderURL2.setParameter("struts_action", "/ase/applicationrole_action");
+	    renderURL2.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp");
 	}
 	
 	 Map<String,Long> applicationRoleMap=RoleBasedAccessUtility.getInstance().getSystemRoles();	
@@ -121,7 +121,7 @@ System.out.println("mode---" + mode);
 	 });
 
 	 function onSuccessExecute(data){
-		 oTableApplicationRole.fnDraw(true);
+		 oTableApplicationRole.draw(true);
 	 }
 	 function showHideIPRange(val){
 			if(val == 'STATICIP'){
@@ -211,7 +211,7 @@ System.out.println("mode---" + mode);
 					 <%} %>
 				<%} else if(mode.equals("edit") || mode.equals("detail")) {%>
 					<%						
-					DynamicQuery  dynamicQuery = DynamicQueryFactoryUtil.forClass(RoleMapping.class).add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
+					DynamicQuery  dynamicQuery = RoleMappingLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("childRole").eq(record.getName()));
 					List<RoleMapping> roleMapping=  (List)RoleMappingLocalServiceUtil.dynamicQuery(dynamicQuery) ;
 					
 						RoleMapping role = null;

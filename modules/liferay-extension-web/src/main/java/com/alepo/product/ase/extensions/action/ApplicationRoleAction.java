@@ -10,13 +10,16 @@ import javax.portlet.PortletURL;
 
 import org.apache.commons.lang.ArrayUtils;
 
+import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.extension.model.RoleMapping;
-import com.alepo.product.ase.model.impl.RoleMappingImpl;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -25,15 +28,16 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
-import com.liferay.portal.model.impl.RoleImpl;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ApplicationRoleAction allows to perform an action on the role from the application role panel.
+ * The class ApplicationRoleAction allows to perform an action on the role from the
+ * application role panel.
  */
 public class ApplicationRoleAction extends GenericCRUDPortlet
 {
@@ -56,11 +60,11 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
         _logger.debug("CMD in Action class " + cmd);
         if (cmd != null && cmd.equals("processRole"))
         {
-            Role entityImpl = new RoleImpl();
+            Role entityImpl = RoleLocalServiceUtil.createRole(0L);
             try
             {
-                DynamicQuery duplicateRoleQuery = DynamicQueryFactoryUtil.forClass(Role.class)
-                        .add(PropertyFactoryUtil.forName("name").eq(req.getParameter("name")));
+                String name = ParamUtil.getString(req, "name");
+                DynamicQuery duplicateRoleQuery = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(name));
                 List<Object> role = RoleLocalServiceUtil.dynamicQuery(duplicateRoleQuery);
                 if (role.size() > 0)
                 {
@@ -68,7 +72,10 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 }
                 _logger.debug("In Application Role, Request parameterMap:" + req.getParameterMap());
                 Role parentRoleType = RoleLocalServiceUtil.getRole(PortalUtil.getCompanyId(req), req.getParameter("parentRole"));
-                entityImpl = (RoleImpl) UIHelper.getObject(req, RoleImpl.class);
+                // entityImpl = (RoleImpl) UIHelper.getObject(req, RoleImpl.class);
+                //entityImpl = (Role) UIHelper.getObject(req, UIHelper.returnEntityIMPL(Role.class));
+                entityImpl.setName(name);
+                entityImpl.setTitle(name);
                 long pKey = CounterLocalServiceUtil.increment(Role.class.getName());
                 entityImpl.setPrimaryKey(pKey);
                 entityImpl.setClassPK(pKey);
@@ -81,7 +88,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 AuditTrailHelper.getInstance().logAddAuditTrail(entityImpl);
                 // Add Roll Mapping
                 _logger.debug("calling RoleMappingUtil..");
-                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, RoleMappingImpl.class);
+                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, UIHelper.returnEntityIMPL(RoleMapping.class));
                 // RoleMapping roleMappping = new RoleMappingImpl();
                 // roleMappping.setMappingIndex(CounterLocalServiceUtil.increment(RoleMapping.class.getName()));
                 roleMappping.setParentRole(req.getParameter("parentRole"));
@@ -91,7 +98,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
             }
             catch (Exception e)
             {
-                RoleLocalServiceUtil.deleteRole(entityImpl.getPrimaryKey());
+                // RoleLocalServiceUtil.deleteRole(entityImpl.getPrimaryKey());
                 _logger.debug("rollback created role.");
                 throw e;
             }
@@ -99,7 +106,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
         else if (cmd != null && cmd.equals("deleteRole"))
         {
             _logger.debug("In process......................." + req.getParameterMap());
-            String[] pKeys = req.getParameterValues("deleteItem");
+            String[] pKeys = ParamUtil.getStringValues(req, StringPoolExt.DELETEITEM);
             boolean isdeleted = false;
             _logger.debug("pKeys" + ArrayUtils.toString(pKeys));
             if ((pKeys != null) && (pKeys.length != 0))
@@ -109,8 +116,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                     Role role = RoleLocalServiceUtil.getRole(Long.parseLong(pKeys[i]));
                     String parentRole = role.getName();
                     _logger.debug("Role Name To Delete:" + parentRole);
-                    DynamicQuery dqRole = DynamicQueryFactoryUtil.forClass(RoleMapping.class)
-                            .add(PropertyFactoryUtil.forName("parentRole").eq(parentRole));
+                    DynamicQuery dqRole = RoleMappingLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("parentRole").eq(parentRole));
                     List<RoleMapping> applicationRoles = (List) RoleMappingLocalServiceUtil.dynamicQuery(dqRole);
                     if (applicationRoles.size() > 0)
                     {
@@ -127,7 +133,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                         }
                         else
                         {
-                            DynamicQuery dqchildRole = DynamicQueryFactoryUtil.forClass(RoleMapping.class)
+                            DynamicQuery dqchildRole = RoleMappingLocalServiceUtil.dynamicQuery()
                                     .add(PropertyFactoryUtil.forName("childRole").eq(role.getName()));
                             List<RoleMapping> childRolelist = (List) RoleMappingLocalServiceUtil.dynamicQuery(dqchildRole);
                             if (childRolelist.size() > 0)
@@ -147,12 +153,15 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
             return new ActionResponseClass("deleteRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
         }
         else if (cmd != null && cmd.equals("editRole"))
-        {
+        {   
+            String name = ParamUtil.getString(req, "name");
             _logger.debug("Updating Role...");
             String recId = req.getParameter("recId");
             long pKey = Long.parseLong(recId);
-            Role entityImpl = new RoleImpl();
-            entityImpl = (RoleImpl) UIHelper.getObject(req, RoleImpl.class);
+            Role entityImpl = RoleLocalServiceUtil.createRole(0L);
+            // entityImpl = (Role) UIHelper.getObject(req, UIHelper.returnEntityIMPL(Role.class));
+            entityImpl.setName(name);
+            entityImpl.setTitle(name);
             entityImpl.setPrimaryKey(pKey);
             Role actualImpl = RoleLocalServiceUtil.getRole(pKey);
             String childRolebeforeUpdate = actualImpl.getName();
@@ -161,7 +170,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
             AuditTrailHelper.getInstance().logUpdateAuditTrail(actualImpl);
             // Update Roll Mapping
             _logger.debug("calling RoleMappingUtil..");
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(RoleMapping.class)
+            DynamicQuery dynamicQuery = RoleMappingLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("childRole").eq(childRolebeforeUpdate));
             List<RoleMapping> roleMapping = (List) RoleMappingLocalServiceUtil.dynamicQuery(dynamicQuery);
             RoleMapping role = null;
@@ -170,14 +179,14 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 role = roleMapping.get(0);
                 _logger.debug("Parent Role To Update:" + role.getParentRole());
                 role.setParentRole(req.getParameter("parentRole"));
-                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, RoleMappingImpl.class);
+                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, UIHelper.returnEntityIMPL(RoleMapping.class));
                 UIHelper.copyBean(role, roleMappping, req);
                 RoleMappingLocalServiceUtil.updateRoleMapping(role);
                 return new ActionResponseClass("updateRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
             }
             else
             {
-                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, RoleMappingImpl.class);
+                RoleMapping roleMappping = (RoleMapping) UIHelper.getObject(req, UIHelper.returnEntityIMPL(RoleMapping.class));
                 roleMappping.setMappingIndex(CounterLocalServiceUtil.increment(RoleMapping.class.getName()));
                 roleMappping.setParentRole(req.getParameter("parentRole"));
                 roleMappping.setChildRole(childRolebeforeUpdate);
@@ -185,6 +194,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 return new ActionResponseClass("updateRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
             }
         }
+        
         return null;
     }
 }

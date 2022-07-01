@@ -234,7 +234,7 @@
 	<portlet>
 		<portlet-name>applicationrole</portlet-name>
 		<display-name>Application Role</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.product.ase.extensions.action.ApplicationRoleAction</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>

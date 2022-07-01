@@ -40,12 +40,12 @@
     editURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp"); 
     editURL.setParameter("CMD", "edit"); 
     editURL.setParameter("recId", "recId_value");
-    editURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    editURL.setWindowState(LiferayWindowState.POP_UP);
     
     PortletURL addURL = renderResponse.createRenderURL(); 
     addURL.setParameter("struts_action", strutsPath); 
     addURL.setParameter("CMD", "form"); 
-    addURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    addURL.setWindowState(LiferayWindowState.POP_UP);
     int countColumn=0;
     
 %>
@@ -85,7 +85,8 @@ function renderURL(userId, recId){
 	addMvcPath="/applicationrole/applicationrole_form.jsp"
 	updateMvcPath="/applicationrole/applicationrole_form.jsp"
 	aaSorting="[[ 0, 'asc' ]]"
-	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true">
+	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true"
+	deleteCMD ="deleteRole" >
 	<fnrender columnIndex="1">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
