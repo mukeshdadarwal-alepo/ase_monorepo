@@ -93,13 +93,13 @@
 		<css-class-wrapper>convertpipeline aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
-		<portlet-name>adminstration</portlet-name>
+		<portlet-name>administration</portlet-name>
 		<instanceable>false</instanceable>
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
 		</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>accounthistory aleposewrapper</css-class-wrapper>
+		<css-class-wrapper>administration aleposewrapper</css-class-wrapper>
 	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>
