@@ -70,7 +70,7 @@ public class PurgeDataAction extends GenericCRUDPortlet
         {
             String cmd = req.getParameter("CMD");
             if (cmd.equalsIgnoreCase("purgeData"))
-            {
+            {   
                 return purgeData(req);
             }
             else if (cmd.equalsIgnoreCase("resetStats"))
@@ -112,15 +112,21 @@ public class PurgeDataAction extends GenericCRUDPortlet
             Date date = AjaxHelper.convertStringToDate(purgeToDate);
             sqlQuery = "Delete From " + tableNamePurge + " Where " + columnNamePurge + "<='" + formattoQuery.format(date) + "'";
         }
-        logger.debug("SQL Query to fire=" + sqlQuery);
+        logger.info("SQL Query to fire=" + sqlQuery);
         int result = executeQuery(sqlQuery);
         ActionResponseClass response = new ActionResponseClass();
-        response.setStatusCode(0);
-        response.setStatusText(result + " records from " + tableNamePurge + " deleted successfully.");
-        if (result > 0)
-        {
-            addActionLog(req, tableNamePurge, purgeToDate);
+        if(result > 0) {
+            response.setStatusCode(0);
+            response.setStatusText(result + " records from " + tableNamePurge + " deleted successfully.");
         }
+        else {
+            response.setStatusCode(0);
+            response.setStatusText("No records available");
+        }
+//        if (result > 0)
+//        {
+//            addActionLog(req, tableNamePurge, purgeToDate);
+//        }
         return response;
     }
 
@@ -142,15 +148,15 @@ public class PurgeDataAction extends GenericCRUDPortlet
             sqlQuery.append(" WHERE ");
             sqlQuery.append(whereClause);
         }
-        logger.debug("SQL Query to fire=" + sqlQuery);
+        logger.info("SQL Query to fire=" + sqlQuery);
         int result = executeQuery(sqlQuery.toString());
         ActionResponseClass response = new ActionResponseClass();
         response.setStatusCode(0);
         response.setStatusText(result + " records from " + tableNameReset + " deleted successfully.");
-        if (result > 0)
-        {
-            addActionLog(req, tableNameReset, new Date() + StringPool.BLANK);
-        }
+//        if (result > 0)
+//        {
+//            addActionLog(req, tableNameReset, new Date() + StringPool.BLANK);
+//        }
         return response;
     }
 
@@ -165,7 +171,7 @@ public class PurgeDataAction extends GenericCRUDPortlet
 
     private void addActionLog(ActionRequest req, String tableNamePurge, String purgeToDate)
     {
-        ActionLog actionLog = new ActionImpl();
+        ActionLog actionLog = null ; // TODO @Jitendra Jaware Please check :was  ActionLog actionLog = new ActionImpl();
         long primaryKey = 0;
         try
         {

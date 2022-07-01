@@ -8,14 +8,13 @@
 	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
 
 %>
-<alepo-core:help name="importData-guide"/>
 <script>
 
 var oldJQuery = jQuery.noConflict();
 </script>
-<script src="<%=ctxPath %>/html/js/jquery.js"></script>
-<script src="<%=ctxPath %>/html/js/ajaxFormUpload.js"></script>
-<script src="<%=ctxPath %>/html/js/script.js"></script>
+<script src="<%=ctxPath %>/js/jquery.js"></script>
+<script src="<%=ctxPath %>/js/ajaxFormUpload.js"></script>
+<script src="<%=ctxPath %>/js/script.js"></script>
 <script>
 var jqnew = jQuery.noConflict();
 $ = jQuery = oldJQuery;

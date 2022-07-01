@@ -108,8 +108,8 @@ public class TemplateHelper
         return false;
     }
 
-
-    public static Map<String, String[]> importData(String tableName, String columnList, List<String> valueList) throws Exception
+// TODO @Jitendra Jaware Please check
+ /*   public static Map<String, String[]> importData(String tableName, String columnList, List<String> valueList) throws Exception
     {
         String[] invalidDatavalues = null;
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
@@ -149,7 +149,7 @@ public class TemplateHelper
         }
         return resultMap;
     }
-
+*/
 
     public static List<String> parseDataContent(List dataContent, boolean flag, int columnNumbers, String parsingChar)
     {

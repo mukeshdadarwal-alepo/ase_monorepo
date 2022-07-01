@@ -1,21 +1,22 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<alepo-core:help name="purgeData-guide"/>
 <%
 	PortletURL purgeUrl = renderResponse.createActionURL();
 	purgeUrl.setParameter("CMD","purgeData");
-	purgeUrl.setParameter("struts_action", "/history/purgedata_action");
 	PortletURL resetUrl = renderResponse.createActionURL();
 	resetUrl.setParameter("CMD","resetStats");
-	resetUrl.setParameter("struts_action", "/history/purgedata_action");
 %>
 <script>
 jQuery(document).ready(function() {
 	$('[name=tableNamePurge]').change(function(){
-		$('[name=columnNamePurge]').attr('selectedIndex',$(this).attr('selectedIndex'))
+		var sel = document.getElementById('tableNamePurge');
+		console.log("tableNamePurge index : " + sel.selectedIndex );
+		$('[name=columnNamePurge]').prop('selectedIndex',sel.selectedIndex);
+		var selcol = document.getElementById('columnNamePurge');
+		console.log("columnNamePurge index : "+ selcol.selectedIndex );
+		
 	});
 	makeAjaxSubmit('purgeDataForm', true, false);
-	makeAjaxSubmit('resetDataForm', true, false);
 	$('[name=tableNameReset]').change(function(){
 	
 		if($('[name=tableNameReset]').val()=='ActiveSessions'){
@@ -36,24 +37,26 @@ jQuery(document).ready(function() {
 					<label style="white-space: nowrap;" ><liferay-ui:message key="TABLE_NAME" /></label>									
 				</td>									
 				<td>
-				<select name="tableNamePurge">										
+				<select name="tableNamePurge" id="tableNamePurge">										
 					<option value="AccountingLog">Accounting Log</option>
 					<option value="ActionLog">Action Log</option>
+					<option value="AuthenticationLog">Authentication Log</option>
 					<!-- changes as per  Bug 14477 - Provisioning Logs: 'ProvisioningLogs' table should be available for purging -->
-					<option value="provisioninglogs">Provisioning Logs</option>							
-					<option value="Notifications">Notification F\W Logs</option>							
-					<option value="NotificationLogs">Notification F\W Processing Logs</option>
-					<option value="OperationsHistory">Operations History</option>
-					<option value="externaltransactionlog">External Transaction Logs</option>
+<!-- 					<option value="provisioninglogs">Provisioning Logs</option>							 -->
+<!-- 					<option value="Notifications">Notification F\W Logs</option>							 -->
+<!-- 					<option value="NotificationLogs">Notification F\W Processing Logs</option> -->
+<!-- 					<option value="OperationsHistory">Operations History</option> -->
+<!-- 					<option value="externaltransactionlog">External Transaction Logs</option> -->
 				</select>
-				<select name="columnNamePurge" style="display: none;">										
+				<select name="columnNamePurge" id="columnNamePurge" style="display: none;">										
 					<option value="acctDate">Accounting Log</option>
 					<option value="ActionTime">Action Log</option>
-					<option value="dateofprovisioning">Date Of Provisioning</option>
-					<option value="createdDate">Created Date</option>								
-					<option value="processDate">Process Date</option>
-					<option value="eventDate">Event Date</option>
-					<option value="transactiontime">Transaction Time</option>
+					<option value="timeStamp">Authentication Log</option>
+<!-- 					<option value="dateofprovisioning">Date Of Provisioning</option> -->
+<!-- 					<option value="createdDate">Created Date</option>								 -->
+<!-- 					<option value="processDate">Process Date</option> -->
+<!-- 					<option value="eventDate">Event Date</option> -->
+<!-- 					<option value="transactiontime">Transaction Time</option> -->
 				</select>
 				</td>
 			</tr>

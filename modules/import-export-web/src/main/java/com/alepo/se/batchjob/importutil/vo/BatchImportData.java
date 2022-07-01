@@ -3,12 +3,15 @@
  */
 package com.alepo.se.batchjob.importutil.vo;
 
+
+
 import com.alepo.se.batchjob.model.BatchImportLogs;
 
 import java.io.File;
 import java.io.Serializable;
 
 import org.apache.commons.lang.builder.ToStringBuilder;
+
 
 
 

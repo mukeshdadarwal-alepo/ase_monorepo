@@ -86,16 +86,16 @@ public class ImportUtilityAction extends GenericCRUDPortlet
 
 
     @Override
-    public void serveResource(ResourceRequest resourceRequest,
-            ResourceResponse resourceResponse) throws PortletException, IOException
+    public void serveResource( ResourceRequest actionRequest,
+            ResourceResponse actionResponse) throws IOException, PortletException
     {
-        String cmd = GetterUtil.getString(resourceRequest.getParameter("CMD"));
+        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
         if ("downloadImportFile".equalsIgnoreCase(cmd))
         {
             File file = null;
             try
             {
-                file = downloadImportFile(resourceRequest);
+                file = downloadImportFile(actionRequest);
             }
             catch (Exception e)
             {
@@ -106,7 +106,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             {
                 try
                 {
-                    super.downloadFile(resourceResponse, file.getAbsolutePath());
+                    super.downloadFile(actionResponse, file.getAbsolutePath());
                 }
                 catch (Exception e)
                 {
@@ -117,10 +117,9 @@ public class ImportUtilityAction extends GenericCRUDPortlet
         }
         else
         {
-            super.serveResource( resourceRequest, resourceResponse);
+            super.serveResource( actionRequest, actionResponse);
         }
     }
-
 
     /**
      * Downloads the import file.

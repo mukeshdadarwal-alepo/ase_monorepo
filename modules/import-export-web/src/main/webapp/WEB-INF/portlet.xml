@@ -1,15 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?><portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
+<?xml version="1.0"?>
+<portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
     <portlet>
         <portlet-name>importutility</portlet-name>
         <display-name>importutility</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.batchjob.web.portlet.ImportUtilityAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/importutility/view.jsp</value>
+            <value>/importutility/importutility_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -41,14 +42,14 @@
     <portlet>
         <portlet-name>querybuilder</portlet-name>
         <display-name>Generic Export</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.batchjob.web.portlet.QueryBuilderAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/querybuilder/view.jsp</value>
+            <value>/querybuilder/querybuilder_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -77,17 +78,17 @@
             <role-name>user</role-name>
         </security-role-ref>
     </portlet>
-        <portlet>
+    <portlet>
         <portlet-name>purgedata</portlet-name>
         <display-name>Purge Data</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.batchjob.web.portlet.PurgeDataAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/history/view.jsp</value>
+            <value>/purgedata/purgedata_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
