@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -21,6 +22,8 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
+
+import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -290,6 +293,30 @@ public final class CommonUtils
     }
 
 
+    /**
+     * Converts the string array to string.
+     * 
+     * @param inputMap the input map
+     * @return the map
+     */
+    public static Map<String, String> convertObjectMapTOStringMap(Map<String, Object> inputMap)
+    {
+        if (inputMap == null)
+        {
+            return new HashMap<String, String>();
+        }
+        Map<String, String> map = new HashMap<String, String>();
+        for (Entry<String, Object> entry : inputMap.entrySet())
+        {
+            if (entry.getValue() != null)
+            {
+                map.put(entry.getKey(), String.valueOf(entry.getValue()));
+            }
+        }
+        return map;
+    }
+
+
     public String convertBytesToGB_MB_KB(double total)
     {
         StringBuffer strBuffer = new StringBuffer();
@@ -469,6 +496,23 @@ public final class CommonUtils
         catch (NumberFormatException nfe)
         {
             return false;
+        }
+    }
+
+
+    public static String getRealIpFromRequest(HttpServletRequest request)
+    {
+        if (StringUtils.isNotEmpty(GetterUtil.getString(request.getHeader("X-Forwarded-For"))))
+        {
+            return GetterUtil.getString(request.getHeader("X-Forwarded-For"));
+        }
+        else if (StringUtils.isNotEmpty(GetterUtil.getString(request.getHeader("HTTP_X_FORWARDED_FOR"))))
+        {
+            return GetterUtil.getString(request.getHeader("HTTP_X_FORWARDED_FOR"));
+        }
+        else
+        {
+            return request.getRemoteAddr();
         }
     }
 }
