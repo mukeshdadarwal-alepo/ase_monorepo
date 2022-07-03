@@ -82,8 +82,10 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         try
         {
             String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
-            if (canSkipToAuditLog(tableName))
+            if (!canSkipToAuditLog(tableName))
             {
+                logger.trace("Audit Information :" + operation + " and Object : " + stringObject);
+                //
                 stringObject = getActionLogDataAsJSONString(auditedObject);
                 //
                 ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
@@ -183,8 +185,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      */
     private boolean canSkipToAuditLog(String tableName)
     {
-        return !(getDefaultSkipOperationName().contains(operation) || getDefaultSkipTableNames().contains(tableName)
-                || getSkipTableList().contains(tableName));
+        return getDefaultSkipOperationName().contains(operation) || getDefaultSkipTableNames().contains(tableName)
+                || getSkipTableList().contains(tableName);
     }
 
 
