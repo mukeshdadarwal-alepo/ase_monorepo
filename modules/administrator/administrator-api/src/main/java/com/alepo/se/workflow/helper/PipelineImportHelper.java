@@ -56,7 +56,7 @@ public class PipelineImportHelper
             boolean isCreated = importedpipelineDir.mkdirs();
             if (!isCreated)
             {
-                _log.error("Failed to create import directory " + importedpipelineDir.getAbsolutePath());
+                _log.warn("Import directory is not present , it will create" + importedpipelineDir.getAbsolutePath());
             }
             _log.info("Searching pipeline files in folder :" + dir.toString());
             File directory = new File(dir);
