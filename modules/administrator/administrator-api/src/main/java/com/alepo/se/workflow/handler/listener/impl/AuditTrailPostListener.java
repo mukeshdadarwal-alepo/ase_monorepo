@@ -57,7 +57,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     @Modified
     protected void activate(BundleContext bundleContext)
     {
-        _logger.debug("OperationRestrictionListener.activate()");
+        _logger.debug("AuditTrailPostListener.activate()");
         try
         {
             _delegateHandlerService.registerPostListener(this);
