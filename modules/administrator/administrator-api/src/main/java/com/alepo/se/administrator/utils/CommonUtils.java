@@ -290,6 +290,30 @@ public final class CommonUtils
     }
 
 
+    /**
+     * Converts the string array to string.
+     * 
+     * @param inputMap the input map
+     * @return the map
+     */
+    public static Map<String, String> convertObjectMapTOStringMap(Map<String, Object> inputMap)
+    {
+        if (inputMap == null)
+        {
+            return new HashMap<String, String>();
+        }
+        Map<String, String> map = new HashMap<String, String>();
+        for (Entry<String, Object> entry : inputMap.entrySet())
+        {
+            if (entry.getValue() != null)
+            {
+                map.put(entry.getKey(), String.valueOf(entry.getValue()));
+            }
+        }
+        return map;
+    }
+
+
     public String convertBytesToGB_MB_KB(double total)
     {
         StringBuffer strBuffer = new StringBuffer();

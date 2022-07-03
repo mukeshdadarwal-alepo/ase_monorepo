@@ -17,6 +17,7 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.handler.listener.impl.AuditTrailPostListener;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -93,6 +94,7 @@ public class GenericPortlet extends MVCPortlet
             obj.put(StringPoolExt.STATUS_TEXT, actionResponseClass.getStatusText());
             setJsonResponseEntity(actionResponseClass, obj);
             setJsonResponseAdditionalAttributes(actionResponseClass, obj);
+            AuditTrailPostListener.genericActionAudit(cmd, parameterMap, actionResponseClass);
             logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
             actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
         }

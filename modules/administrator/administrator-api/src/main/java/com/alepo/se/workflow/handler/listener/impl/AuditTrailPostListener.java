@@ -4,6 +4,8 @@
 package com.alepo.se.workflow.handler.listener.impl;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -19,7 +21,10 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -48,9 +53,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
 {
 
     private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
-    List<String> defaultSkipOperationName = new ArrayList<>();
-    List<String> defaultSkipTableNames = new ArrayList<>();
-    List<String> skipTableList = new ArrayList<>();
+    private static List<String> defaultSkipOperationName = new ArrayList<>();
+    private static List<String> defaultSkipTableNames = new ArrayList<>();
+    private static List<String> skipTableList = new ArrayList<>();
 
 
     @Activate
@@ -87,12 +92,14 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
+        String operation = ctx.getOperationCode();
         AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
         if (response.getStatusCode() == 0 && threadObect.getList().size() > 0)
         {
-            Runnable thread = new AuditTrailAsyncDBWriterThread(AuditTrailThreadLocal.getThreadObect().getList(), ctx,
-                    GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK), UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                    defaultSkipOperationName);
+            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
+            Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
+                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
             executor.execute(thread);
         }
         else
@@ -113,6 +120,25 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         public Thread newThread(Runnable runnable)
         {
             return new Thread(runnable, Thread.currentThread().getName() + "-AuditTrail-Thread-" + integer.getAndIncrement());
+        }
+    }
+
+
+    public static void genericActionAudit(String operation, Map<String, String[]> requestKeyparamMap, ActionResponseClass actionResponseClass)
+    {
+        AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+        if (actionResponseClass.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        {
+            Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
+            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
+                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            executor.execute(thread);
+        }
+        else
+        {
+            _logger.warn("Skipping audit log writing :" + actionResponseClass.getStatusText());
+            threadObect.clearList();
         }
     }
 }
