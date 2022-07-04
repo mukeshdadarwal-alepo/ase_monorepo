@@ -53,7 +53,7 @@ public interface StringPoolExt
     /** The Constant DELETEDEPENDENTCHECK. */
     public static final String DELETEDEPENDENTCHECK = "deletedependentcheck";
     /** The Constant DELETEITEM. */
-    public static final String DELETEITEM = "deleteItem[]";
+    public static final String DELETEITEM = "deleteItem";
     /** The Constant IMPORTSEPARATOR. */
     public static final String IMPORTSEPARATOR = "@|@";
     /** The Constant OPERATION. */
