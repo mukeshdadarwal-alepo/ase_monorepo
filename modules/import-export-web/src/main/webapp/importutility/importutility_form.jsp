@@ -30,7 +30,7 @@
    });
    function showTemplate(){
    	var templateId = $("[name=<portlet:namespace/>commandName]").val();
-   	popup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId);
+   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId,850,500);
    	return false;
    }
    

@@ -33,7 +33,7 @@ $ = jQuery = oldJQuery;
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	String strutsPath = "/importutility/importutility_action"; 
-    actionURL.setParameter("mvcPath",strutsPath);
+    actionURL.setParameter("mvcPath","/importutility/importutility_status.jsp");
     actionURL.setParameter("CMD", "getImportStatus");   
     
     actionURL2.setParameter("mvcPath",strutsPath);
@@ -142,7 +142,9 @@ $ = jQuery = oldJQuery;
 	addUpdateWithPopup="false"
 	aaSorting="[[ 3, 'desc' ]]"	
 	entityClass="<%=BatchImportLogs.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	addMvcPath="/importutility/importutility_form.jsp"
+	updateMvcPath="/importutility/importutility_status.jsp"
 	queryId="importlogs.list"
 	showUpdateLink = "true"
 	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			

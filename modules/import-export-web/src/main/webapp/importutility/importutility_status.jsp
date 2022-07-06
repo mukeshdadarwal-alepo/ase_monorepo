@@ -12,7 +12,7 @@
    
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/importutility/importutility_action"; 
-   actionURL.setParameter("struts_action",strutsPath);
+   //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "getImportStatus");   
    
    String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
@@ -103,20 +103,20 @@
    
 <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
    datatableColumns="
-   table.BatchImportedRecords.RecordIndex,
-   table.BatchImportedRecords.ErrorCode,
-   table.BatchImportedRecords.ErrorMessage,	
-   table.BatchImportedRecords.RecordData"	
+	   table.BatchImportedRecords.RecordIndex,
+	   table.BatchImportedRecords.ErrorCode,
+	   table.BatchImportedRecords.ErrorMessage,	
+	   table.BatchImportedRecords.RecordData"	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
    aaSorting="[[ 0, 'desc' ]]"	
    addVisible="false"
    pushVariables="<%=pushVariables %>"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
-   queryId="importlogs.recordslist"	
-   >
+   processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+   queryId="importlogs.recordslist">
    <fnrender columnIndex="1">
-      return oObj.aData[1];
+      return row['ErrorCode'];
    </fnrender>
 </alepo-datatable:datatable>
 <script>

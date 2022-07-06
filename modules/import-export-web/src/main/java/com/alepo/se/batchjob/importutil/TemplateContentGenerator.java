@@ -63,7 +63,7 @@ public class TemplateContentGenerator
         try
         {
             List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%ase.model%"))
+                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
                     .setProjection(ProjectionFactoryUtil.property("value")));
             for (Object entity : entityList)
             {
@@ -71,7 +71,7 @@ public class TemplateContentGenerator
                 {
                     String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1,
                             entity.toString().length());
-                    Class<?> entityClass = Class.forName("com.alepo.product.ase.model.impl." + entitySimpleName
+                    Class<?> entityClass = Class.forName("com.alepo.aaa.ems.server.model.impl." + entitySimpleName
                             + "ModelImpl");
                     Field tableColumnField = entityClass.getDeclaredField("TABLE_NAME");
                     tableColumnField.setAccessible(true);
@@ -100,7 +100,7 @@ public class TemplateContentGenerator
         try
         {
             List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%ase.model%"))
+                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
                     .setProjection(ProjectionFactoryUtil.property("value")));
             for (Object entity : entityList)
             {
@@ -200,7 +200,7 @@ public class TemplateContentGenerator
     public static Map<String, String> columnNameList(String tableName) throws Exception
     {
         Map<String, String> columnMap = new HashMap<String, String>();
-        Class<?> entity = Class.forName("com.alepo.product.ase.model.impl." + entityClassMap_.get(tableName)
+        Class<?> entity = Class.forName("com.alepo.aaa.ems.server.model.impl." + entityClassMap_.get(tableName)
                 + "ModelImpl");
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
         tableColumnField.setAccessible(true);

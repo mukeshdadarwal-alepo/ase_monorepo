@@ -48,6 +48,6 @@
 			<span class="response portlet-msg-error"> <liferay-ui:message key="BATCHIMPORT_TEMPLATENOTDEFINED"/> </span>
 		<% } %>	
 	</div>
-	
+	<br>
 
 	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />

@@ -169,35 +169,35 @@ public class PurgeDataAction extends GenericCRUDPortlet
     }
 
 
-    private void addActionLog(ActionRequest req, String tableNamePurge, String purgeToDate)
-    {
-        ActionLog actionLog = new ActionLogImpl();
-        long primaryKey = 0;
-        try
-        {
-            primaryKey = CounterLocalServiceUtil.increment(ActionLog.class.getName());
-        }
-        catch (SystemException e1)
-        {
-            e1.printStackTrace();
-        }
-        actionLog.setPrimaryKey(primaryKey);
-        actionLog.setActionTime(new Date());
-        actionLog.setOperation(AuditTrailHelper.DELETE);
-        String LOGGEDINUSER = PortalUtil.getHttpServletRequest(req).getSession().getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)
-                + StringPool.BLANK;
-        actionLog.setUserId(LOGGEDINUSER);
-        actionLog.setTableName(tableNamePurge + "(Clean)");
-        actionLog.setRecordId(purgeToDate);
-        try
-        {
-            ActionLogLocalServiceUtil.addActionLog(actionLog);
-            logger.error("Deleted data added in actionlog table..");
-        }
-        catch (SystemException e)
-        {
-            logger.error("Unable to insert deleted data in actionlog table..");
-            e.printStackTrace();
-        }
-    }
+//    private void addActionLog(ActionRequest req, String tableNamePurge, String purgeToDate)
+//    {
+//        ActionLog actionLog = new ActionLogImpl();
+//        long primaryKey = 0;
+//        try
+//        {
+//            primaryKey = CounterLocalServiceUtil.increment(ActionLog.class.getName());
+//        }
+//        catch (SystemException e1)
+//        {
+//            e1.printStackTrace();
+//        }
+//        actionLog.setPrimaryKey(primaryKey);
+//        actionLog.setActionTime(new Date());
+//        actionLog.setOperation(AuditTrailHelper.DELETE);
+//        String LOGGEDINUSER = PortalUtil.getHttpServletRequest(req).getSession().getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)
+//                + StringPool.BLANK;
+//        actionLog.setUserId(LOGGEDINUSER);
+//        actionLog.setTableName(tableNamePurge + "(Clean)");
+//        actionLog.setRecordId(purgeToDate);
+//        try
+//        {
+//            ActionLogLocalServiceUtil.addActionLog(actionLog);
+//            logger.error("Deleted data added in actionlog table..");
+//        }
+//        catch (SystemException e)
+//        {
+//            logger.error("Unable to insert deleted data in actionlog table..");
+//            e.printStackTrace();
+//        }
+//    }
 }
