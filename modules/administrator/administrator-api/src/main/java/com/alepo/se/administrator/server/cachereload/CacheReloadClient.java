@@ -114,8 +114,8 @@ public final class CacheReloadClient
             SocketAddress sockaddr = new InetSocketAddress(serverIP, serverPort);
             socket = new Socket();
             socket.connect(sockaddr,
-                    GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("[Timeouts]", "SocketConnectTimeout", "admin.conf"), 10000));
-            socket.setSoTimeout(GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("[Timeouts]", "SocketReadTimeout", "admin.conf"), 10000));
+                    GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Timeouts", "SocketConnectTimeout", "admin.conf"), 10000));
+            socket.setSoTimeout(GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Timeouts", "SocketReadTimeout", "admin.conf"), 10000));
             logger.info("Socket connection has been made with Server: " + serverIP);
         }
         catch (Exception e)
