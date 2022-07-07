@@ -84,9 +84,10 @@ function renderURL(userId, recId){
 	addVisible="true"
 	addMvcPath="/applicationrole/applicationrole_form.jsp"
 	updateMvcPath="/applicationrole/applicationrole_form.jsp"
-	aaSorting="[[ 0, 'asc' ]]"
+	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true"
-	deleteCMD ="deleteRole" >
+	deleteCMD ="deleteRole" 
+	popupWidthHeight = "700,400">
 	<fnrender columnIndex="1">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
