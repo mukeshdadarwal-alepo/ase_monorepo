@@ -3,7 +3,11 @@ Liferay = { ...Liferay,
 	    Popup : {
 	        close(){
 	            console.log('popup closing');
-	            closePopup();
+	            try {
+	            	closePopup();	
+				} catch (e) {
+					// TODO: handle exception
+				}
 	        }
 	    },
 	    Portal : {
@@ -20,7 +24,6 @@ var customFieldPid;
 var globalDateFormat = "dd-MMM-yyyy";
 var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
-var swfPath = "/o/wintersky-theme/src/main/webapp/js/ase/media/swf/ZeroClipboard.swf";
 function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
