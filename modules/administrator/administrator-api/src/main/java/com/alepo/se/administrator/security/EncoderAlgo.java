@@ -40,10 +40,10 @@ public abstract class EncoderAlgo implements EncoderAlgoIntf {
 	 * @return the user defined key
 	 */
 	public String getUserDefinedKey(String objectType) {
-		String userDefinedKey = ConfUtil.getInstance().getKeyValue("[PasswordSecurity]", "PasswordKey" + objectType,
+		String userDefinedKey = ConfUtil.getInstance().getKeyValue("PasswordSecurity", "PasswordKey" + objectType,
 				"rbs.conf");
 		if (StringUtils.isEmpty(userDefinedKey)) {
-			userDefinedKey = ConfUtil.getInstance().getKeyValue("[PasswordSecurity]", "PasswordKey", "rbs.conf");
+			userDefinedKey = ConfUtil.getInstance().getKeyValue("PasswordSecurity", "PasswordKey", "rbs.conf");
 			if (userDefinedKey == null) {
 				return "24";
 			}

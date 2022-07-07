@@ -433,7 +433,7 @@ public final class CommonUtils
     @SuppressWarnings("unused")
     public String getPasswordPattern(String parameter)
     {
-        String pattern = ConfUtil.getInstance().getKeyValue("[CustomConfiguration]", parameter, "Message.properties");
+        String pattern = ConfUtil.getInstance().getKeyValue("CustomConfiguration", parameter, "Message.properties");
         logger.info("pattern : " + pattern);
         return pattern;
     }
