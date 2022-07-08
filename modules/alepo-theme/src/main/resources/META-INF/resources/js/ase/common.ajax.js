@@ -3,11 +3,7 @@ Liferay = { ...Liferay,
 	    Popup : {
 	        close(){
 	            console.log('popup closing');
-	            try {
-	            	closePopup();	
-				} catch (e) {
-					// TODO: handle exception
-				}
+	            closePopup();	
 	        }
 	    },
 	    Portal : {
@@ -186,7 +182,21 @@ function closePopup(dialogId) {
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
 	console.log('DialogId :',dialogId);
-	Liferay.Util.getWindow(dialogId).destroy();
+	try {
+		console.log('try added   :');
+		Liferay.Util.getWindow(dialogId).destroy();	
+	} catch (e) {
+		console.log('close catched  :');
+		//In expression builder the popup is not closing thats why added this code snippet to close popup on click of the iframe close button
+		try {
+			parent.$("button").closest(".close").click();
+			parent.$("button").closest(".close").click();
+		} catch (e) {
+			// TODO: handle exception
+		}
+		
+	}
+	
 }
 
 function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
