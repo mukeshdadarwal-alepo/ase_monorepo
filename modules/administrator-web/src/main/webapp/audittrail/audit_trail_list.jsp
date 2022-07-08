@@ -70,10 +70,11 @@ jQuery(document).ready(function() {
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
 		defaultDate="1"
-		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime">
+		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime"
+		dateRangeRestriction="table.actionLog.actionTime:10">
 		
 		<searchColumnValues columnName="table.actionLog.operation">      
-			[multiselect]=All,1=Add,2=Update,3=Delete,4=Transfer
+			1=Add,2=Update,3=Delete,4=Transfer
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1">
