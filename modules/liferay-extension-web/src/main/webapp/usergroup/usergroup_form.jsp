@@ -1,12 +1,5 @@
-
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.model.*"%>
-<%@page import="com.liferay.portal.service.*"%>
 <%@ include file="../init.jsp"%>
-
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js?t=<%=request.getSession().getCreationTime()%>"></script>
-
-
+<%@page import="com.liferay.portal.kernel.model.UserGroup"%>
 <%
 actionURL.setParameter("ENTITY", UserGroupExtended.class.getName());
 actionURL.setParameter("struts_action", "/ase/usergroup_action");
@@ -14,11 +7,11 @@ actionURL.setParameter("struts_action", "/ase/usergroup_action");
 long recId = ParamUtil.getLong(request,"recId",0);	
 
 PortletURL cancelURL = renderResponse.createRenderURL();
-cancelURL.setParameter("struts_action", "/ase/usergroup_action");
+cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
 cancelURL.setParameter("CMD", "view");
 
 PortletURL editURL = renderResponse.createRenderURL();
-editURL.setParameter("struts_action", "/ase/usergroup_action");
+editURL.setParameter("mvcPath", "/usergroup/usergroup_form.jsp");
 editURL.setParameter("CMD", "form");
 editURL.setParameter("recId", "recId_value");
 boolean groupDeleted = false;

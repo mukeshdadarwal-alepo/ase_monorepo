@@ -233,7 +233,7 @@
 	<portlet>
 		<portlet-name>usergroup</portlet-name>
 		<display-name>usergroup</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.product.ase.extensions.action.UserGroupAction</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>

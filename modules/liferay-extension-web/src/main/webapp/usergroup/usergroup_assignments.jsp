@@ -15,7 +15,7 @@
 <br />
 <script>
 	function onSuccessExecute(){
-		oTableUserGroupAssign.fnDraw(true);
-		oTableUserGroupAssigned.fnDraw(true);
+		oTableUserGroupAssign.draw(true);
+		oTableUserGroupAssigned.draw(true);
 	}
 </script>

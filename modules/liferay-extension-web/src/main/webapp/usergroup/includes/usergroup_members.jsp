@@ -1,11 +1,4 @@
 <%@include file="../../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.Role"%>
-<%@page import="com.liferay.portal.service.RoleLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%
 	String strutsPath = "/ase/usergroup_action";
 	actionURL.setParameter("struts_action", strutsPath);
@@ -125,3 +118,32 @@ jQuery(document).ready(function() {
 	</table>
 </form>
 </fieldset>
+
+<alepo-datatable:datatable tableIdentifier="oTableUserGroupAssigned"	
+	datatableColumns="
+		table.user_.userId,
+		table.user_.screenName,
+		table.user_.firstName,
+		table.user_.lastName,
+		checkBox"
+	searchColumns="
+		table.user_.screenName,
+		table.user_.firstName,
+		table.user_.lastName"
+	queryId="liferayextension.usergroup_members" 	
+	sAjaxSource="<%=assignMembersResourceURL.toString() %>"
+	languageKeyPrefix= "USERGROUPMEMBERS"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	entityClass="<%=UserGroup.class.getName()%>"
+	hidddenColumnsIndex="0"
+	sortedColumnIndex="1"
+	addVisible="false"
+	aaSorting="[[ 1, 'asc' ]]"
+	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
+	<fnrender columnIndex="4">
+	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['userId'] + '"' + ' onClick="checkAllRev(this);" />';
+	</fnrender>
+</alepo-datatable:datatable>	
+
+
+
