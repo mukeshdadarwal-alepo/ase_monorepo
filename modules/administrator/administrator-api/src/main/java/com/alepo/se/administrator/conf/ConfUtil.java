@@ -168,6 +168,7 @@ public class ConfUtil
     {
         try
         {
+            section = section.replace("[", "").replace("]", "");
             return SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", section, key);
         }
         catch (SystemException ex)
