@@ -609,6 +609,9 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             if (mth[i].getName().startsWith(StringPoolExt.GET) && !mth[i].getName().equalsIgnoreCase("getExpandoBridge")
+                    && !mth[i].getName().startsWith("getAttribute") && !mth[i].getName().startsWith("getColumn")
+                    && !mth[i].getName().equalsIgnoreCase("getModelAttributes") && !mth[i].getName().equalsIgnoreCase("getPrimaryKeyObj")
+                    && !mth[i].getName().equalsIgnoreCase("getClass") && !mth[i].getName().equalsIgnoreCase("getModelClass")
                     && !mth[i].getName().equalsIgnoreCase("getEnc"))
             {
                 String columnName = mth[i].getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
@@ -1004,7 +1007,8 @@ public final class UIHelper
     {
         return string == null ? StringPool.BLANK : GetterUtil.getString(String.valueOf(string));
     }
-    
+
+
     /**
      * 
      * @param name
