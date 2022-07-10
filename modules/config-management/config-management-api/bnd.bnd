@@ -20,3 +20,9 @@ Import-Package:\
 	!java.awt.peer,\
 	!org.antlr.stringtemplate,\
 	*
+DynamicImport-Package: \
+	javax.management.remote.rmi,\
+	com.alepo.jmx.api,\
+	com.alepo.jmx.beans,\
+	com.alepo.jmx.main,\
+	com.alepo.jmx.process
