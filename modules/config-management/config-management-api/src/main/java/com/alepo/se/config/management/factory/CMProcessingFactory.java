@@ -129,7 +129,12 @@ public final class CMProcessingFactory
             Map<String, String> arg = new HashMap<String, String>();
             String timeout = "100";
             arg.put("jmx.remote.x.request.waiting.timeout", timeout);
-            JMXConnector jmxc = JMXConnectorFactory.connect(url);
+            Map<String, Object> environment = new HashMap<String, Object>();
+            environment.put(JMXConnectorFactory.PROTOCOL_PROVIDER_CLASS_LOADER,
+                    Thread.currentThread().getContextClassLoader().getParent().getParent().getParent().getParent());
+            // environment.put(JMXConnectorFactory.PROTOCOL_PROVIDER_PACKAGES,
+            // "com.alepo.jmx.beans");
+            JMXConnector jmxc = JMXConnectorFactory.connect(url, environment);
             MBeanServerConnection mbsc = jmxc.getMBeanServerConnection();
             connectionMap.put(connectUrl, mbsc);
         }
