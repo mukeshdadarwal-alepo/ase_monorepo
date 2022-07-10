@@ -3,7 +3,7 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/nodetypes_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfNodeType.class.getName());	
 		
@@ -11,7 +11,7 @@
 	if(request.getParameter("recId")!=null){
 		long recId = GetterUtil.getLong(request.getParameter("recId"));
 		record = ConfNodeTypeLocalServiceUtil.getConfNodeType(recId);
-		actionURL.setParameter("CMD", "edit");	
+		actionURL.setParameter("CMD", "editnode");	
 	
 	
 %>	
@@ -21,6 +21,9 @@
 	jQuery(document).ready(function() {		
 		makeAjaxSubmit('node-fm',false,true);		
 	});	
+	 function onSuccessExecute(data){
+		 oTableNodeTypes.draw(true);
+	 }
 	
 </script> 
 	
@@ -31,7 +34,7 @@
 			<td><input type="text" name="<portlet:namespace/>typeName" value ="<%=record.getTypeName() %>" size="40" class="required"></td>
 		</tr>	
 		<tr>
-			<td><liferay-ui:message key="NODETYPES_INSTALLATION_PATH" /></label> <font color="red">*</font><label></td>
+			<td><liferay-ui:message key="INSTALLATION_PATH" /></label> <font color="red">*</font><label></td>
 			<td><input type="text" name="<portlet:namespace/>installationPath" size="40"  value ="<%=record.getInstallationPath() %>" class="required"></td>
 		</tr>	
 		<tr>
