@@ -129,12 +129,7 @@ public final class CMProcessingFactory
             Map<String, String> arg = new HashMap<String, String>();
             String timeout = "100";
             arg.put("jmx.remote.x.request.waiting.timeout", timeout);
-            Map<String, Object> environment = new HashMap<String, Object>();
-            environment.put(JMXConnectorFactory.PROTOCOL_PROVIDER_CLASS_LOADER,
-                    Thread.currentThread().getContextClassLoader().getParent().getParent().getParent().getParent());
-            // environment.put(JMXConnectorFactory.PROTOCOL_PROVIDER_PACKAGES,
-            // "com.alepo.jmx.beans");
-            JMXConnector jmxc = JMXConnectorFactory.connect(url, environment);
+            JMXConnector jmxc = JMXConnectorFactory.connect(url, null);
             MBeanServerConnection mbsc = jmxc.getMBeanServerConnection();
             connectionMap.put(connectUrl, mbsc);
         }
@@ -944,18 +939,18 @@ public final class CMProcessingFactory
      * @return the integer[]
      * @throws Exception the exception
      */
-    public Integer[] convertOperationArray(String[] sarray) throws Exception
+    public Long[] convertOperationArray(String[] sarray) throws Exception
     {
         if (sarray != null)
         {
-            Integer intarray[] = new Integer[sarray.length];
+            Long intarray[] = new Long[sarray.length];
             for (int i = 0; i < sarray.length; i++)
             {
-                intarray[i] = Integer.parseInt(sarray[i]);
+                intarray[i] = Long.parseLong(sarray[i]);
             }
             return intarray;
         }
-        return new Integer[0];
+        return new Long[0];
     }
 
 
