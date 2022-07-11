@@ -9,15 +9,19 @@
    boolean fromimport = ParamUtil.getBoolean(request,"fromimport");
    boolean fromDeleteSubscriber = GetterUtil.getBoolean(request.getParameter("fromDeleteSubscriber"),false);
    String tableIdentifier = "otable"+logindex;
-   
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/importutility/importutility_action"; 
    //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "getImportStatus");   
    
-   String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
+   //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
 	 
 %>
+<script type="text/javascript">
+function pushfunction(formId, data){
+      { data['appFilter']="table.BatchImportedRecords.BatchImportLogIndex:"+<%=+batchImportStatusObj.getBatchImportLogIndex()%>}
+}
+</script>
 
 <fieldset style="width:45%;float:left;min-height:205px;" class="fl crudform" id="statusFieldset_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
             <legend>
@@ -111,7 +115,7 @@
    addUpdateWithPopup="false"
    aaSorting="[[ 0, 'desc' ]]"	
    addVisible="false"
-   pushVariables="<%=pushVariables %>"
+   beforecallbackfunction="pushfunction"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
    queryId="importlogs.recordslist">

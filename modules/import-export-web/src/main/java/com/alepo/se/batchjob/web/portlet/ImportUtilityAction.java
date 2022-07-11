@@ -235,7 +235,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
      */
     public ActionResponseClass processDelete(ActionRequest req) throws Exception
     {
-        String[] primaryKeys = req.getParameterValues("deleteItem");
+        String[] primaryKeys = req.getParameterValues("deleteItem[]");
         if (primaryKeys != null && primaryKeys.length != 0)
         {
             for (int index = 0; index < primaryKeys.length; index++)
