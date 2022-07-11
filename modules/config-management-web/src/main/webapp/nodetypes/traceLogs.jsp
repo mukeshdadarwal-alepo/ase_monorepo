@@ -3,11 +3,13 @@
 <%
 PortletURL addtrace = renderResponse.createRenderURL();
 addtrace.setWindowState(LiferayWindowState.POP_UP);
+addtrace.setParameter("mvcPath", "/nodetypes/addtrace.jsp");
 addtrace.setParameter("CMD", "addtrace");
 addtrace.setParameter("ENTITY", TraceConfigurations.class.getName());
 addtrace.setParameter("nodeType", request.getParameter("nodeType"));
 
 PortletURL showlogs =renderResponse.createRenderURL();
+showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("CMD", "showlog");
 showlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
@@ -15,6 +17,8 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 
 
 PortletURL showTracelogs =renderResponse.createRenderURL();
+showTracelogs.setWindowState(LiferayWindowState.POP_UP);
+showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("CMD", "showTracelogs");
 showTracelogs.setParameter("nodeId",request.getParameter("nodeType"));
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
@@ -38,12 +42,14 @@ DisableTrace.setParameter("global", request.getParameter("global"));
 
 
  PortletURL traceLogs = renderResponse.createRenderURL();
- traceLogs.setWindowState(LiferayWindowState.EXCLUSIVE);
+ traceLogs.setWindowState(LiferayWindowState.POP_UP);
+ traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
  traceLogs.setParameter("CMD", "traceLogs");
  traceLogs.setParameter("nodeType", request.getParameter("nodeType"));
  traceLogs.setParameter("global", "1");
 
 PortletURL showClusterlogs =renderResponse.createRenderURL();
+showClusterlogs.setParameter("CMD", "/nodetypes/confnodes_list.jsp");
 showClusterlogs.setParameter("CMD", "showClusterlogs");
 showClusterlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showClusterlogs.setParameter("nodeType",request.getParameter("nodeType"));
