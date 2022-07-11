@@ -303,7 +303,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         String recId = req.getParameter("recId");
         StringBuffer statusMsg;
         TraceConfigurations operation_ = null;
-        long operationIndex = GetterUtil.getInteger(recId);
+        long operationIndex = GetterUtil.getLong(recId);
         operation_ = TraceConfigurationsLocalServiceUtil.getTraceConfigurations(operationIndex);
         operation_.setTraceFlag(enable);
         TraceConfigurationsLocalServiceUtil.updateTraceConfigurations(operation_);
@@ -413,8 +413,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         .add(PropertyFactoryUtil.forName("attributeValue").eq(attributeValue));
                 if (recId != null && !recId.equals("0"))
                 {
-                    int operationIndex = GetterUtil.getInteger(recId);
-                    query1.add(PropertyFactoryUtil.forName("recId").ne(Long.valueOf(operationIndex)));
+                    long operationIndex = GetterUtil.getLong(recId);
+                    query1.add(PropertyFactoryUtil.forName("recId").ne(operationIndex));
                 }
                 query1.add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(nodeType)));
                 query1.add(PropertyFactoryUtil.forName("isGlobal").eq(GetterUtil.getInteger(global)));
@@ -426,11 +426,11 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     if (recId == null || recId.equals("0"))
                     {
                         long operationIndex = CounterLocalServiceUtil.increment(TraceConfigurations.class.getName());
-                        operation_ = TraceConfigurationsLocalServiceUtil.createTraceConfigurations((int) operationIndex);
+                        operation_ = TraceConfigurationsLocalServiceUtil.createTraceConfigurations(operationIndex);
                     }
                     else
                     {
-                        long operationIndex = GetterUtil.getInteger(recId);
+                        long operationIndex = GetterUtil.getLong(recId);
                         operation_ = TraceConfigurationsLocalServiceUtil.getTraceConfigurations(operationIndex);
                         operation_.setTraceFlag(false);
                         String parameter = null;
@@ -561,8 +561,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     private JSONObject getSVNFile(ActionRequest req) throws Exception
     {
         JSONObject obj = JSONFactoryUtil.createJSONObject();
-        int recId = Integer.parseInt(req.getParameter("filePathId"));
-        long revision = GetterUtil.getLong(req.getParameter("revision"));
+        long recId = ParamUtil.getLong(req, "filePathId");
+        long revision = ParamUtil.getLong(req, "revision");
         ConfFilePath record = ConfFilePathLocalServiceUtil.getConfFilePath(recId);
         obj.put("contents", SVNHelper.getInstance().readFile(record, revision));
         return obj;
@@ -779,7 +779,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         ConfOperations ops = (ConfOperations) o;
                         ConfOperations operations = (ConfOperations) ops.clone();
                         operations.setNodeType(node.getRecId());
-                        operations.setRecId((int) recId);
+                        operations.setRecId(recId);
                         ConfOperationsLocalServiceUtil.addConfOperations(operations);
                     }
                     DynamicQuery lquery = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(0))
@@ -817,6 +817,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         }
         return obj;
     }
+
 
     /**
      * Processes the log.
@@ -881,6 +882,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         }
         return obj;
     }
+
+
     /**
      * Processes the log.
      * 
@@ -944,7 +947,6 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         }
         return obj;
     }
-
 
 
     /*
@@ -1334,7 +1336,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             DynamicQuery query1 = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("operationName").eq(operationName));
             if (recId != null && !recId.equals("0"))
             {
-                int operationIndex = GetterUtil.getInteger(recId);
+                long operationIndex = GetterUtil.getLong(recId);
                 query1.add(PropertyFactoryUtil.forName("recId").ne(operationIndex));
             }
             query1.add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(nodeType)));

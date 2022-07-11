@@ -10,7 +10,7 @@ addOps.setParameter("nodeType", request.getParameter("nodeType"));
 String globalValue = GetterUtil.getString(request.getParameter("global"));
 addOps.setParameter("global",globalValue);
 
-
+String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getParameter("nodeType")+",table.ConfOperations.isGlobal:"+request.getParameter("global");
 %>
 <script type="text/javascript">
 
@@ -18,13 +18,14 @@ addOps.setParameter("global",globalValue);
 			 oTableNodeList.draw(true);
 		}
 		
-		function pushfunction(formId, data){
-				//data['appFilter']="table.ConfOperations.nodeType:"+ <%=request.getParameter("nodeType")%>,isGlobal:<%=request.getParameter("global")%>
+		function confOperationsPushfunction(formId, data){
+				data['appFilter']='table.ConfOperations.nodeType:<%=request.getParameter("nodeType")%>,table.ConfOperations.isGlobal:<%=request.getParameter("global")%>';
 		}
 		function editURL(row){
-			var popupURL = '<%=addOps%>''
-				popupURL = +'&recId='+row['recId'];
-			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 500 , 250)">'+row['operationName']+' </a>';
+			var popupURL = '<%=addOps%>';
+				popupURL = popupURL+'&recId='+row['recId'];
+				console.log('popupURL:',popupURL);
+			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 450)">'+row['operationName']+' </a>';
 		}
 </script>
 Test Operations
@@ -41,11 +42,12 @@ Test Operations
 	addVisible="true"
 	addMvcPath="/nodetypes/addoperation.jsp"
 	updateMvcPath="/nodetypes/addoperation.jsp"
+	pushVariables=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
 	addUpdateWithPopup="true"
 	deleteCMD="opsdelete"
-	beforecallbackfunction="pushfunction"
+	beforecallbackfunction="confOperationsPushfunction"
 	popupWidthHeight="600,550">
 	<fnrender columnIndex="1">
 		return editURL(row);                  						
