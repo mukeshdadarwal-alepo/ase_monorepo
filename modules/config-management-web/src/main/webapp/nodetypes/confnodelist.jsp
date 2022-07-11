@@ -1,24 +1,23 @@
 <%@ include file="../init.jsp"%>
 <%
  	String struts_path = "/ase/nodetypes_action";
-    actionURL.setParameter("struts_action", struts_path);
+    actionURL.setParameter("mvcPath", "/nodetypes/confnodelist.jsp");
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY", ConfNode.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
-	ResourceURL resourceURL = renderResponse.createResourceURL();
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("queryId", "CONFNODES.LIST");
 	String allowedExtensions=".lic";
 	ResourceURL downloadURL = renderResponse.createResourceURL();
 	downloadURL.setParameter("downloadRequest", "downloadRequest");
-	downloadURL.setParameter("struts_action", "/ase/nodetypes_action");
+	downloadURL.setParameter("mvcPath", "/nodetypes/logslistview.jsp");
 	downloadURL.setParameter("dir", "logs");
 	downloadURL.setParameter("fileName", "LicenseStatus.txt");
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL2.setParameter("struts_action", strutsActionPath);
+	actionURL2.setParameter("mvcPath","/nodetypes/readlogs.jsp");
 	actionURL2.setParameter("CMD", "savelic");
 %>
 
@@ -161,57 +160,36 @@ jQuery(document).ready(function() {
 	}
 
 	function onSuccessExecute(data){
-		oTableConfnodes.fnDraw(true);
+		oTableConfnodes.draw(true);
 	}
 
-	var oTableConfnodes;
-	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bCopy = false;
-  		TableToolsInit.oFeatures.bXls =  false;
-		TableToolsInit.oFeatures.bPrint = false;
-		oTableConfnodes = jQuery('#alepo-nodes-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": '<%=resourceURL%>', 
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				var ssearch = getSearchCriteria('searchconfnodetypes');
-				$("#delete-button").css('display', 'none');
-				$(".response").hide();
-				$(".action").hide();
-				aoData.push( 
-						{ "name": "searchColumns", 		"value": ssearch['SEARCH_COLUMNS']},
-						{ "name": "searchValues", 		"value": ssearch['SEARCH_VALUES']},
-						{ "name": "searchConditions", 	"value": ssearch['SEARCH_CONDITIONS']}
-					);
-					jQuery.getJSON( sSource, aoData, function (json) {
-						fnCallback(json);
-					} );
-				}
-			,
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"aoColumnDefs": [	
-			             	
-			                 	{"sName" : "table.confnodetypes.TYPENAME", "bVisible": true, "bSortable": true , "aTargets": [0]},
-								{"sName" : "table.confnodes.RECID", "bVisible": true, "bSortable": true , "aTargets": [1]},
-								{"sName" : "table.confnodes.HOST", "bVisible": true, "bSortable": true , "aTargets": [2]},
-								{"sName" : "table.confnodes.HOSTADDRESS", "bVisible": false, "bSortable": true , "aTargets": [3]},
-								{"sName" : "table.confnodes.JMXURI", "bVisible": true, "bSortable": true , "aTargets": [4]},
-								{"sName" : "checkBox" , "bSortable": false, "aTargets": [5],
-                                    "fnRender": function ( oObj ) {									
-				                			return '<input type="checkbox" name="deleteItem" value="'+ oObj.aData[1] + '" onClick="checkAllRev(this);" />';		
-									}
-								}
-				     		]
-		}).rowGrouping({
-			iGroupingColumnIndex: 0,
-			bExpandableGrouping:true			
-		});;
-	});
-</script>
+	</script>
+	
+	<alepo-datatable:datatable tableIdentifier="oTableConfnodes"
+		datatableColumns="table.confnodetypes.TYPENAME,
+			table.confnodes.RECID,
+			table.confnodes.HOST,
+			table.confnodes.HOSTADDRESS,
+			table.confnodes.JMXURI,
+			checkBox"
+		sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
+		sAjaxSource="<%=resourceURL.toString() %>"
+		queryId="ConfNodes.list"
+		languageKeyPrefix="NODETYPES_NODELIST"
+		entityClass="<%=ConfNode.class.getName() %>"
+		addVisible="true"
+		addMvcPath="/nodetypes/addnode.jsp"
+		updateMvcPath="/nodetypes/addnode.jsp"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		deleteVisible="true" 
+		showUpdateLink="true" 
+		addUpdateWithPopup="true"
+		linkColumnIndex="1">
+	</alepo-datatable:datatable>
+	
+	
+	
+	
 <div id="statusdiv" style="display:none"></div>
 <div id="downloadFile" style="display:none"></div>
 <form id="alepo-confnodes-fm" name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="post">
@@ -237,25 +215,7 @@ jQuery(document).ready(function() {
 		</table>
 		<hr/>
 	</div>
-	<table id="alepo-nodes-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th><liferay-ui:message key="NODETYPES_CLUSTERNAME" /></th>
-				<th><liferay-ui:message key="NODETYPES_RECORDID" /></th>
-				<th><liferay-ui:message key="NODETYPES_HOST" /></th>
-				<th><liferay-ui:message key="NODETYPES_HOST_ADDRESS" /></th>
-				<th><liferay-ui:message key="NODETYPES_JMX_URL" /></th>
-				<th><liferay-ui:message key="SELECT_ALL" /><br/><%=checkBox1%></th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="3" class="dataTables_empty">
-					Loading data from server
-				</td>
-			</tr>
-		</tbody>
-	</table>
+	
 </form>
 </fieldset>
 <br /><br />

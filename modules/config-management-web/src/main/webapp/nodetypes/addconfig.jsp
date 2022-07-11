@@ -1,4 +1,7 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil" %>
+<%@page import="com.alepo.se.config.management.model.*" %>
+<%@page import="com.alepo.se.config.management.service.*" %>
 <%
 	
 String allowedExtensions = ConfUtil.getInstance().getKeyValue("ConfigurationManagement", "allowedExtensions",
@@ -9,19 +12,18 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 
 	//added ajax specific code
 	String strutsActionPath = "/ase/nodetypes_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfFilePath.class.getName());	
-	actionURL.setParameter("CMD", "edit");	
+	actionURL.setParameter("CMD", "editfile");	
 	actionURL.setParameter("generatePrimaryKey", "true");	
 	
 	ConfFilePath record = ConfFilePathLocalServiceUtil.createConfFilePath(0);
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfFilePathLocalServiceUtil.getConfFilePath(recId);
-		actionURL.setParameter("CMD", "edit");	
+		actionURL.setParameter("CMD", "editfile");	
 	}else{
-		actionURL.setParameter("CMD", "process");	
+		actionURL.setParameter("CMD", "processfile");	
 	}
 	
 %>	
@@ -40,7 +42,11 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 		});
 
 		makeAjaxSubmit('node-fm',false,true);		
-	});	
+	});
+	function onSuccessExecute(data){
+		oTableConfFilePathsList.draw(true);
+	}
+	
 	function updateOperations(){
 		var opsString ="";
 		$("#select2 option").each(function(){

@@ -1,6 +1,7 @@
 <%@ include file="../init.jsp"%>
 <%
-    PortletURL treePaneUrl = renderResponse.createRenderURL();
+PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 	treePaneUrl.setWindowState(LiferayWindowState.POP_UP);
 	treePaneUrl.setParameter("CMD", "treeview");
 	treePaneUrl.setParameter("mvcPath", "/nodetypes/treepane.jsp");
@@ -27,10 +28,10 @@
 <script>
 	jQuery(function($) {
 		console.log('portlet-body width:',$('.portlet-body').width());
-		$('#MySplitter').width(800).height(700).split({
+		$('#MySplitter').width(1200).height(950).split({
 			orientation : 'vertical',
 			limit : 100,
-			position : '25%',
+			position : '15%',
 			percent : true
 		});
 		//createAccordian();
@@ -82,7 +83,7 @@
 .scroll-pane1
 {
 	width: 100%;
-	height: 600px;
-	overflow: hidden;
+	height: 100%;
+	overflow: visible;
 }	
 </style>

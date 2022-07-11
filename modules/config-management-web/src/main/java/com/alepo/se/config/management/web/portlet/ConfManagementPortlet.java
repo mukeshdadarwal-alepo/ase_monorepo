@@ -128,7 +128,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             {
                 obj = saveConfigurationFile(req);
             }
-            else if (cmd.equalsIgnoreCase("opsdelete"))
+            else if (cmd.equalsIgnoreCase("opsdelete") || cmd.equalsIgnoreCase("delete") || StringPoolExt.DELETE.equals(cmd))
             {
                 obj = deleteOperations(req);
             }
@@ -147,6 +147,14 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             else if (cmd.equalsIgnoreCase("editnode") || cmd.equalsIgnoreCase("processnode") || cmd.equalsIgnoreCase("cloneNode"))
             {
                 obj = processNode(req);
+            }
+            else if (cmd.equalsIgnoreCase("editlog") || cmd.equalsIgnoreCase("processlog"))
+            {
+                obj = processLog(req);
+            }
+            else if (cmd.equalsIgnoreCase("editfile") || cmd.equalsIgnoreCase("processfile"))
+            {
+                obj = processfile(req);
             }
             else if (cmd.equalsIgnoreCase("createtraceentity"))
             {
@@ -295,7 +303,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         String recId = req.getParameter("recId");
         StringBuffer statusMsg;
         TraceConfigurations operation_ = null;
-        long operationIndex = GetterUtil.getInteger(recId);
+        long operationIndex = GetterUtil.getLong(recId);
         operation_ = TraceConfigurationsLocalServiceUtil.getTraceConfigurations(operationIndex);
         operation_.setTraceFlag(enable);
         TraceConfigurationsLocalServiceUtil.updateTraceConfigurations(operation_);
@@ -405,8 +413,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         .add(PropertyFactoryUtil.forName("attributeValue").eq(attributeValue));
                 if (recId != null && !recId.equals("0"))
                 {
-                    int operationIndex = GetterUtil.getInteger(recId);
-                    query1.add(PropertyFactoryUtil.forName("recId").ne(Long.valueOf(operationIndex)));
+                    long operationIndex = GetterUtil.getLong(recId);
+                    query1.add(PropertyFactoryUtil.forName("recId").ne(operationIndex));
                 }
                 query1.add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(nodeType)));
                 query1.add(PropertyFactoryUtil.forName("isGlobal").eq(GetterUtil.getInteger(global)));
@@ -418,11 +426,11 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                     if (recId == null || recId.equals("0"))
                     {
                         long operationIndex = CounterLocalServiceUtil.increment(TraceConfigurations.class.getName());
-                        operation_ = TraceConfigurationsLocalServiceUtil.createTraceConfigurations((int) operationIndex);
+                        operation_ = TraceConfigurationsLocalServiceUtil.createTraceConfigurations(operationIndex);
                     }
                     else
                     {
-                        long operationIndex = GetterUtil.getInteger(recId);
+                        long operationIndex = GetterUtil.getLong(recId);
                         operation_ = TraceConfigurationsLocalServiceUtil.getTraceConfigurations(operationIndex);
                         operation_.setTraceFlag(false);
                         String parameter = null;
@@ -553,8 +561,8 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
     private JSONObject getSVNFile(ActionRequest req) throws Exception
     {
         JSONObject obj = JSONFactoryUtil.createJSONObject();
-        int recId = Integer.parseInt(req.getParameter("filePathId"));
-        long revision = GetterUtil.getLong(req.getParameter("revision"));
+        long recId = ParamUtil.getLong(req, "filePathId");
+        long revision = ParamUtil.getLong(req, "revision");
         ConfFilePath record = ConfFilePathLocalServiceUtil.getConfFilePath(recId);
         obj.put("contents", SVNHelper.getInstance().readFile(record, revision));
         return obj;
@@ -574,7 +582,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         JSONObject obj = JSONFactoryUtil.createJSONObject();
         String entityString = req.getParameter("ENTITY");
         Class<?> entity = Class.forName(entityString);
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = ParamUtil.getParameterValues(req, StringPoolExt.DELETEITEM);
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
         int deleted = 0;
@@ -771,7 +779,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                         ConfOperations ops = (ConfOperations) o;
                         ConfOperations operations = (ConfOperations) ops.clone();
                         operations.setNodeType(node.getRecId());
-                        operations.setRecId((int) recId);
+                        operations.setRecId(recId);
                         ConfOperationsLocalServiceUtil.addConfOperations(operations);
                     }
                     DynamicQuery lquery = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(0))
@@ -794,6 +802,136 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             }
         }
         else if (cmd.equalsIgnoreCase("editnode"))
+        {
+            actionResponseClass = processUpdate(req, entityClass);
+        }
+        if (null != actionResponseClass)
+        {
+            obj.put("statusCode", actionResponseClass.getStatusCode());
+            obj.put("statusText", actionResponseClass.getStatusText());
+        }
+        else
+        {
+            obj.put("statusCode", 9999999);
+            obj.put("statusText", "unkonwm error");
+        }
+        return obj;
+    }
+
+
+    /**
+     * Processes the log.
+     * 
+     * @param req the req
+     * @param res the res
+     * @return the JSON object
+     * @throws Exception the exception
+     */
+    @SuppressWarnings("rawtypes")
+    private JSONObject processLog(ActionRequest req) throws Exception
+    {
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
+        String entity = req.getParameter("ENTITY");
+        Class<?> entityClass = Class.forName(entity);
+        ActionResponseClass actionResponseClass = null;
+        String cmd = GetterUtil.getString(req.getParameter("CMD"));
+        if (cmd.equalsIgnoreCase("processlog"))
+        {
+            actionResponseClass = processCreate(req, entityClass);
+            // copy configurations to node..., copy operation files...,
+            // from cluster...
+            LogPath node = (LogPath) actionResponseClass.getEntity();
+            logger.info("primary key of node added is " + node.getRecId());
+            if (actionResponseClass.getStatusCode() == 0)
+            {
+                // cluster operations...
+                // operations...
+                DynamicQuery query = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
+                        .add(PropertyFactoryUtil.forName("nodeTypeId").eq(node.getNodeType()))
+                        .addOrder(PropertyFactoryUtil.forName("configId").asc());
+                List configs = ConfigurationsLocalServiceUtil.dynamicQuery(query);
+                for (Object c : configs)
+                {
+                    Configurations config = (Configurations) c;
+                    long recId = CounterLocalServiceUtil.increment(ConfigurationNodes.class.getName());
+                    ConfigurationNodes confNode = ConfigurationNodesLocalServiceUtil.createConfigurationNodes(recId);
+                    confNode.setNodeId(node.getRecId());
+                    confNode.setConfigId(config.getConfigId());
+                    confNode.setIsProcessed(0);
+                    confNode.setUpdatedDate(new Date());
+                    ConfigurationNodesLocalServiceUtil.addConfigurationNodes(confNode);
+                    // CMProcessingFactory.getInstance().applyConfiguration(node,
+                    // config);
+                }
+                // create configuration file configuration for this node...
+            }
+        }
+        else if (cmd.equalsIgnoreCase("editlog"))
+        {
+            actionResponseClass = processUpdate(req, entityClass);
+        }
+        if (null != actionResponseClass)
+        {
+            obj.put("statusCode", actionResponseClass.getStatusCode());
+            obj.put("statusText", actionResponseClass.getStatusText());
+        }
+        else
+        {
+            obj.put("statusCode", 9999999);
+            obj.put("statusText", "unkonwm error");
+        }
+        return obj;
+    }
+
+
+    /**
+     * Processes the log.
+     * 
+     * @param req the req
+     * @param res the res
+     * @return the JSON object
+     * @throws Exception the exception
+     */
+    @SuppressWarnings("rawtypes")
+    private JSONObject processfile(ActionRequest req) throws Exception
+    {
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
+        String entity = req.getParameter("ENTITY");
+        Class<?> entityClass = Class.forName(entity);
+        ActionResponseClass actionResponseClass = null;
+        String cmd = GetterUtil.getString(req.getParameter("CMD"));
+        if (cmd.equalsIgnoreCase("processfile"))
+        {
+            actionResponseClass = processCreate(req, entityClass);
+            // copy configurations to node..., copy operation files...,
+            // from cluster...
+            ConfFilePath node = (ConfFilePath) actionResponseClass.getEntity();
+            logger.info("primary key of node added is " + node.getRecId());
+            if (actionResponseClass.getStatusCode() == 0)
+            {
+                // cluster operations...
+                // operations...
+                DynamicQuery query = ConfigurationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("clusterOperation").eq(1))
+                        .add(PropertyFactoryUtil.forName("nodeTypeId").eq(node.getNodeType()))
+                        .addOrder(PropertyFactoryUtil.forName("configId").asc());
+                List configs = ConfigurationsLocalServiceUtil.dynamicQuery(query);
+                for (Object c : configs)
+                {
+                    Configurations config = (Configurations) c;
+                    long recId = CounterLocalServiceUtil.increment(ConfigurationNodes.class.getName());
+                    ConfigurationNodes confNode = ConfigurationNodesLocalServiceUtil.createConfigurationNodes(recId);
+                    confNode.setNodeId(node.getRecId());
+                    confNode.setConfigId(config.getConfigId());
+                    confNode.setIsProcessed(0);
+                    confNode.setUpdatedDate(new Date());
+                    ConfigurationNodesLocalServiceUtil.addConfigurationNodes(confNode);
+                    // CMProcessingFactory.getInstance().applyConfiguration(node,
+                    // config);
+                }
+                // create configuration file configuration for this node...
+            }
+        }
+        else if (cmd.equalsIgnoreCase("editfile"))
         {
             actionResponseClass = processUpdate(req, entityClass);
         }
@@ -1198,7 +1336,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             DynamicQuery query1 = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("operationName").eq(operationName));
             if (recId != null && !recId.equals("0"))
             {
-                int operationIndex = GetterUtil.getInteger(recId);
+                long operationIndex = GetterUtil.getLong(recId);
                 query1.add(PropertyFactoryUtil.forName("recId").ne(operationIndex));
             }
             query1.add(PropertyFactoryUtil.forName("nodeType").eq(GetterUtil.getLong(nodeType)));

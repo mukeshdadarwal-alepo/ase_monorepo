@@ -1,27 +1,35 @@
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
-actionURL.setParameter("struts_action", strutsPath); 
+actionURL.setParameter("mvcPath", "/nodetypes/nodelistview.jsp"); 
 actionURL.setParameter("CMD", "deletedependentcheck"); 
 actionURL.setParameter("ENTITY", ConfNode.class.getName()); 
 actionURL.setParameter("DEPENDENTDELETEENTITIES",ConfigurationNodes.class.getName()+",nodeId");
 String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
 
-PortletURL addNode = renderResponse.createRenderURL();
+PortletURL addNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 addNode.setWindowState(LiferayWindowState.POP_UP);
 addNode.setParameter("CMD", "addnode");
 addNode.setParameter("nodeType", request.getParameter("nodeType"));
-addNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
+addNode.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 
-PortletURL cloneNode = renderResponse.createRenderURL();
+PortletURL cloneNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 cloneNode.setWindowState(LiferayWindowState.POP_UP);
 cloneNode.setParameter("CMD", "addnode");
 cloneNode.setParameter("nodeType", request.getParameter("nodeType"));
 cloneNode.setParameter("clone", "1");
-cloneNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
+cloneNode.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 
 %>
+<script type="text/javascript">
+
+function onSuccessExecute(data){
+	oTableNodeList.draw(true);
+}
+</script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfNodes.recId,
 		table.ConfNodes.host,
@@ -33,12 +41,12 @@ cloneNode.setParameter("mvcPath", "/nodetypes/addnodetype.jsp");
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
 	addVisible="true"
-	addMvcPath="/nodetypes/addnodetype.jsp"
-	updateMvcPath="/nodetypes/addnodetype.jsp"
+	addMvcPath="/nodetypes/addnode.jsp"
+	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true"
 	addUpdateWithPopup="true"
-	linkColumnIndex="1">
-</alepo-datatable:datatable>
+	linkColumnIndex="1"
+	popupWidthHeight="550,450">
+	</alepo-datatable:datatable>

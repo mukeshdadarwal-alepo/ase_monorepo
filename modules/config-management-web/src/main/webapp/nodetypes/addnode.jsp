@@ -3,7 +3,7 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfNode.class.getName());
 	actionURL.setParameter("generatePrimaryKey", "true");	
@@ -35,8 +35,11 @@
 	// Ajax function for duplicacy check
 	
 	jQuery(document).ready(function() {		
-		makeAjaxSubmit('node-fm',false,true);		
+		makeAjaxSubmit('node-fm',true,true);		
 	});	
+	function onSuccessExecute(data){
+		oTableNodeList.draw(true);
+	 }
 	
 </script> 
 
