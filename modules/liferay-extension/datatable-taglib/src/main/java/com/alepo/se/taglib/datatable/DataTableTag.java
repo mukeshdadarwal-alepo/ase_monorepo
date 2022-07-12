@@ -17,17 +17,15 @@ import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Portlet;
-import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.portlet.LiferayWindowState;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.portlet.PortletURLFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.ArrayUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
-import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.model.impl.PortletImpl;
-import com.liferay.portlet.internal.PortletURLImpl;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,14 +36,10 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import javax.portlet.MimeResponse;
 import javax.portlet.PortletRequest;
 import javax.portlet.PortletURL;
-import javax.portlet.RenderRequest;
-import javax.portlet.RenderResponse;
 import javax.portlet.ResourceURL;
 import javax.portlet.WindowStateException;
-import javax.servlet.http.HttpServletRequest;
 import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.JspWriter;
 import javax.servlet.jsp.tagext.BodyContent;
@@ -98,11 +92,13 @@ public class DataTableTag extends DataTableTagAttributes
     {
         try
         {
-            renderResponse = (RenderResponse) pageContext.getAttribute("renderResponse");
-            renderRequest = (RenderRequest) pageContext.getAttribute("renderRequest");
+            serviceContext = ServiceContextThreadLocal.getServiceContext();
+            user = UserLocalServiceUtil.getUser(serviceContext.getUserId());
             if (sAjaxSource == null)
             {
-                ResourceURL resourceURL = renderResponse.createResourceURL();
+                ResourceURL resourceURL = PortletURLFactoryUtil.create(serviceContext.getRequest(),
+                        serviceContext.getThemeDisplay().getPortletDisplay().getId(), serviceContext.getThemeDisplay().getPlid(),
+                        PortletRequest.RESOURCE_PHASE);
                 // resourceURL.setParameter("struts_action", getStrutsPath());
                 // resourceURL.setParameter("BLOCK_MODE", "true");
                 sAjaxSourceInternal = resourceURL.toString();
@@ -236,7 +232,7 @@ public class DataTableTag extends DataTableTagAttributes
         {
             key = key.replace(cfConstant, StringPool.BLANK);
         }
-        return LanguageUtil.get(renderRequest.getLocale(), key);
+        return LanguageUtil.get(serviceContext.getLocale(), key);
     }
 
 
@@ -561,9 +557,7 @@ public class DataTableTag extends DataTableTagAttributes
     {
         try
         {
-            User user = PortalUtil.getUser(renderRequest);
-            ThemeDisplay themeDisplayObj = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
-            long plid = themeDisplayObj.getPlid();
+            long plid = serviceContext.getPlid();
             String tableId = tableIdentifier + "-table";
             DataTableViewPreferences viewPref = DataTableViewPreferencesLocalServiceUtil
                     .getDataTableViewPreferences(new DataTableViewPreferencesPK(plid, user.getUserId(), tableId));
@@ -679,9 +673,10 @@ public class DataTableTag extends DataTableTagAttributes
      * @return the search table java script
      * @throws AlepoCustomException
      */
+    @SuppressWarnings("deprecation")
     private void getSearchTableJavaScript(StringBuilder out)
     {
-        String nameSpace = renderResponse.getNamespace();
+        String nameSpace = serviceContext.getThemeDisplay().getPortletDisplay().getNamespace();
         String portletId = nameSpace.substring(1, nameSpace.length() - 1);
         String tableId = tableIdentifier + "-table";
         String listFormId = tableIdentifier + "-list";
@@ -768,11 +763,17 @@ public class DataTableTag extends DataTableTagAttributes
         }
         out.append("}); ");
         out.append("}); ");
-        PortletURL createFormURL = renderResponse.createRenderURL();
+        //
+        PortletURL createFormURL = PortletURLFactoryUtil.create(serviceContext.getRequest(),
+                serviceContext.getThemeDisplay().getPortletDisplay().getId(), serviceContext.getThemeDisplay().getPlid(),
+                PortletRequest.RENDER_PHASE);
         createFormURL.setParameter("mvcPath", addMvcPath);
         createFormURL.setParameter("CMD", addCMD);
         createFormURL.setParameter("ENTITY", entityClass);
-        PortletURL updateFormURL = renderResponse.createRenderURL();
+        //
+        PortletURL updateFormURL = PortletURLFactoryUtil.create(serviceContext.getRequest(),
+                serviceContext.getThemeDisplay().getPortletDisplay().getId(), serviceContext.getThemeDisplay().getPlid(),
+                PortletRequest.RENDER_PHASE);
         updateFormURL.setParameter("mvcPath", updateMvcPath);
         updateFormURL.setParameter("CMD", updateCMD);
         updateFormURL.setParameter("ENTITY", entityClass);
@@ -818,7 +819,7 @@ public class DataTableTag extends DataTableTagAttributes
      */
     private String getColumns()
     {
-        String portletId = derivePortletId();
+        String portletId = serviceContext.getThemeDisplay().getPortletDisplay().getId();
         StringBuilder outText = new StringBuilder();
         Integer linkColumnIndex = GetterUtil.getInteger(getLinkColumnIndex(), 1);
         int i = 0, totalColumns = columnDataMap.size() - 1;
@@ -880,17 +881,6 @@ public class DataTableTag extends DataTableTagAttributes
     }
 
 
-    private String derivePortletId()
-    {
-        if (renderResponse != null && renderResponse.getNamespace().length() > 0)
-        {
-            String nameSpace = renderResponse.getNamespace();
-            return nameSpace.substring(1, nameSpace.length() - 1);
-        }
-        return StringPool.BLANK;
-    }
-
-
     private String getColumnLangKey(String columnNameKey)
     {
         try
@@ -920,9 +910,13 @@ public class DataTableTag extends DataTableTagAttributes
     {
         StringBuilder outText = new StringBuilder();
         int i = 0, totalColumns = columnDataMap.size() - 1;
+        /**
+         * Iterated over to get the column name
+         */
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
             String columnNameKey = entry.getKey();
+            logger.debug("columnNameKey  : " + columnNameKey);
             String bVisible = String.valueOf(!hiddenColumns.contains(String.valueOf(i)));
             String bSortable = String.valueOf(sortedColumns.contains(String.valueOf(i)));
             // Derived columns
@@ -956,18 +950,11 @@ public class DataTableTag extends DataTableTagAttributes
     public String getDisplay(String fldName)
     {
         fldName += "display";
-        String plns1 = StringPool.BLANK;
-        if (renderRequest != null)
-        {
-            plns1 = renderResponse.getNamespace();
-        }
+        String plns1 = serviceContext.getThemeDisplay().getPortletDisplay().getNamespace();
         PortletMapClass portletMapClass = null;
-        HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-        User user;
         try
         {
-            user = PortalUtil.getUser(request);
-            portletMapClass = FetchRoles.getPortletMapClass(plns1, request, user);
+            portletMapClass = FetchRoles.getPortletMapClass(plns1, serviceContext.getRequest(), user);
             Map<String, String> portletFieldAttrMap = portletMapClass.getPortletFieldAttrMap();
             if (portletFieldAttrMap.get(fldName) != null && !portletFieldAttrMap.get(fldName).equals(StringPool.BLANK))
                 return portletFieldAttrMap.get(fldName);
@@ -990,18 +977,15 @@ public class DataTableTag extends DataTableTagAttributes
     }
 
 
+    @SuppressWarnings("deprecation")
     private PortletURL getImportURL()
     {
-        // TODO: Resolve language i18n usage
-        ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
         PortletURL importUrl = null;
         try
         {
-            String plid = "importexport_WAR_liferayextension";
-            Portlet portlet = new PortletImpl(themeDisplay.getCompanyId(), plid);
-            HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-            importUrl = new PortletURLImpl(request, portlet, themeDisplay.getLayout(), PortletRequest.RESOURCE_PHASE, MimeResponse.Copy.NONE);
-            // (request, pName1, plidval, PortletRequest.RENDER_PHASE);
+            String portletId = "importexport_WAR_liferayextension";
+            Portlet portlet = new PortletImpl(serviceContext.getCompanyId(), portletId);
+            importUrl = PortletURLFactoryUtil.create(serviceContext.getRequest(), portletId, portlet.getId(), PortletRequest.RESOURCE_PHASE);
             importUrl.setParameter("ENTITY", entityClass);
             importUrl.setParameter("struts_action", "/ase/importexport_action");
             importUrl.setParameter("CMD", "upload");
@@ -1020,17 +1004,15 @@ public class DataTableTag extends DataTableTagAttributes
     }
 
 
+    @SuppressWarnings("deprecation")
     private PortletURL getExportURL()
     {
-        // TODO: Resolve URL
         PortletURL exportURL = null;
-        ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
         try
         {
-            String plid = "importexport_WAR_liferayextension";
-            Portlet portlet = new PortletImpl(themeDisplay.getCompanyId(), plid);
-            HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-            exportURL = new PortletURLImpl(request, portlet, themeDisplay.getLayout(), PortletRequest.RESOURCE_PHASE, MimeResponse.Copy.NONE);
+            String portletId = "importexport_WAR_liferayextension";
+            Portlet portlet = new PortletImpl(serviceContext.getCompanyId(), portletId);
+            exportURL = PortletURLFactoryUtil.create(serviceContext.getRequest(), portletId, portlet.getId(), PortletRequest.RESOURCE_PHASE);
             exportURL.setParameter("ENTITY", entityClass);
             exportURL.setParameter("struts_action", "/ase/importexport_action");
             exportURL.setParameter("CMD", "export");
@@ -1051,12 +1033,14 @@ public class DataTableTag extends DataTableTagAttributes
      * @param out the out
      * @return the search table html
      */
+    @SuppressWarnings("deprecation")
     private String getSearchTableHTML(StringBuilder out)
     {
         // delete url
-        PortletURL createFormURL = renderResponse.createActionURL();
-        createFormURL.setParameter("CMD", deleteCMD);
-        createFormURL.setParameter("ENTITY", entityClass);
+        PortletURL deleteURL = PortletURLFactoryUtil.create(serviceContext.getRequest(), serviceContext.getThemeDisplay().getPortletDisplay().getId(),
+                serviceContext.getThemeDisplay().getPlid(), PortletRequest.ACTION_PHASE);
+        deleteURL.setParameter("CMD", deleteCMD);
+        deleteURL.setParameter("ENTITY", entityClass);
         if (!StringUtils.isEmpty(getDeleteParameters()))
         {
             String[] splitArr = StringUtils.split(getDeleteParameters(), ";");
@@ -1068,17 +1052,15 @@ public class DataTableTag extends DataTableTagAttributes
                     String[] params = StringUtils.split(param, "=");
                     if (params.length > 1)
                     {
-                        createFormURL.setParameter(params[0], params[1]);
+                        deleteURL.setParameter(params[0], params[1]);
                     }
                 }
             }
         }
-        String nameSpace = renderResponse.getNamespace();
-        String portletId = nameSpace.substring(1, nameSpace.length() - 1);
         // form param
         String formId = tableIdentifier + "-list";
-        out.append(String.format("<form id=\"%s\" name=\"" + renderResponse.getNamespace() + "fm\" action=\"%s\" method=\"post\">", formId,
-                createFormURL));
+        out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
+                + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
         String searchButtonHTML = StringPool.BLANK;
@@ -1087,8 +1069,8 @@ public class DataTableTag extends DataTableTagAttributes
         if (Boolean.valueOf(addVisible))
         {
             addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button " + formId
-                    + "_addbutton\" onclick=\"" + portletId + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD")
-                    + "\" /></span>";
+                    + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
+                    + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
         {
@@ -1102,8 +1084,8 @@ public class DataTableTag extends DataTableTagAttributes
         if (Boolean.valueOf(deleteVisible))
         {
             deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button\" type=\"button\" value=\""
-                    + getLanguageValue("DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + createFormURL + "',"
-                    + tableIdentifier + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
+                    + getLanguageValue("DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "'," + tableIdentifier
+                    + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
         }
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         {
