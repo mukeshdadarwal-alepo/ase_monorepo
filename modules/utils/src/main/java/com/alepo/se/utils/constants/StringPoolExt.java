@@ -3,11 +3,14 @@
  */
 package com.alepo.se.utils.constants;
 
+import com.liferay.petra.string.StringPool;
+
+
 // TODO: Auto-generated Javadoc
 /**
  * The class StringPoolExt will create a string pool object from a stream.
  */
-public interface StringPoolExt
+public class StringPoolExt extends StringPool
 {
 
     /** The Constant CMD. */
@@ -53,7 +56,7 @@ public interface StringPoolExt
     /** The Constant DELETEDEPENDENTCHECK. */
     public static final String DELETEDEPENDENTCHECK = "deletedependentcheck";
     /** The Constant DELETEITEM. */
-    public static final String DELETEITEM = "deleteItem";
+    public static final String DELETEITEM = "deleteItem[]";
     /** The Constant IMPORTSEPARATOR. */
     public static final String IMPORTSEPARATOR = "@|@";
     /** The Constant OPERATION. */
