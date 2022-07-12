@@ -203,6 +203,17 @@ public class RestResponse
         {
             return httpResponse(500, withErrorCode);
         }
+        else if (getErrorCode()
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE)))
+                || getErrorCode().equals("authenticationFailed"))
+        {
+            return httpResponseWithMessage(401);
+        }
+        else if (getErrorCode().equals(String
+                .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE))))
+        {
+            return httpResponseWithMessage(403);
+        }
         else if (getErrorCode().equals(String
                 .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_USER_NOT_ALLOWED_TO_PERFORM_OPERATION))))
         {
