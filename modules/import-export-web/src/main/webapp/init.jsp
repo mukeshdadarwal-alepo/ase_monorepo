@@ -20,6 +20,7 @@
 <%@page import="com.liferay.portal.kernel.service.*"%>
 <%@page import="com.liferay.portal.service.*"%>
 <%@page import="com.liferay.portlet.*"%>
+<%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
@@ -48,6 +49,9 @@
 
 	PortletURL actionURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL2.setWindowState(WindowState.NORMAL);
+	
+	PortletRequest portletRequest=  (PortletRequest) request.getAttribute("javax.portlet.request");
+	PortletURL cleanResourceURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
 	
 	String plns = "";
 	if (renderRequest != null) {

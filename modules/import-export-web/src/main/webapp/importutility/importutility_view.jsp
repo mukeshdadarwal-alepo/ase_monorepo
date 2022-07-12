@@ -35,11 +35,11 @@ $ = jQuery = oldJQuery;
 	String strutsPath = "/importutility/importutility_action"; 
     actionURL.setParameter("mvcPath","/importutility/importutility_status.jsp");
     actionURL.setParameter("CMD", "getImportStatus");   
-    actionURL2.setParameter("mvcPath",strutsPath);
+    //actionURL2.setParameter("mvcPath",strutsPath);
     actionURL2.setParameter("CMD", "cancelImport");  
     
     ResourceURL actionURL3 = renderResponse.createResourceURL();
-  //  actionURL3.setParameter("mvcPath",strutsPath);
+  //actionURL3.setParameter("mvcPath",strutsPath);
     actionURL3.setParameter("CMD", "downloadImportFile"); 
     
 	   
@@ -142,10 +142,12 @@ $ = jQuery = oldJQuery;
 	aaSorting="[[ 3, 'desc' ]]"	
 	entityClass="<%=BatchImportLogs.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addMvcPath="/importutility/importutility_form.jsp"
 	updateMvcPath="/importutility/importutility_status.jsp"
 	queryId="importlogs.list"
 	deleteCMD="delete"
+	addVisible="true"
 	deleteVisible="true"
 	showUpdateLink = "true"
 	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			

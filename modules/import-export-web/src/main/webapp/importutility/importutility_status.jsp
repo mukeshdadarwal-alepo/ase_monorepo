@@ -17,12 +17,6 @@
    //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
 	 
 %>
-<script type="text/javascript">
-function pushfunction(formId, data){
-      { data['appFilter']="table.BatchImportedRecords.BatchImportLogIndex:"+<%=+batchImportStatusObj.getBatchImportLogIndex()%>}
-}
-</script>
-
 <fieldset style="width:45%;float:left;min-height:205px;" class="fl crudform" id="statusFieldset_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
             <legend>
                 <label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label>
@@ -104,7 +98,11 @@ function pushfunction(formId, data){
             </span>
          </fieldset>
      <div style="clear:both"></div>
-   
+<script type="text/javascript">
+function pushfunction(form, data){
+       data['appFilter'] = "table.BatchImportedRecords.BatchImportLogIndex:"+ <%=batchImportStatusObj.getBatchImportLogIndex()%>
+}
+</script>
 <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
    datatableColumns="
 	   table.BatchImportedRecords.RecordIndex,
@@ -117,6 +115,7 @@ function pushfunction(formId, data){
    addVisible="false"
    beforecallbackfunction="pushfunction"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
+   sAjaxSource="<%=cleanResourceURL.toString() %>"
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
    queryId="importlogs.recordslist">
    <fnrender columnIndex="1">
@@ -166,7 +165,7 @@ function pushfunction(formId, data){
 	          if(entity.Status == 1){            
 	            setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 1000);
 	          }  
-	          window['otable'+ entity.BatchImportLogIndex].fnDraw(true);    
+	          window['otable'+ entity.BatchImportLogIndex].draw(true);    
 	        },
 	        error: function(error, data){
 	        }

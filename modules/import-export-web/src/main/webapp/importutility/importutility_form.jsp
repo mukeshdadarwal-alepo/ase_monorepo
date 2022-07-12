@@ -4,16 +4,17 @@
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
    String strutsPath = "/importutility/importutility_action"; 
-   actionURL.setParameter("struts_action",strutsPath);
+   //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "import");
    
-   renderURL2.setWindowState(LiferayWindowState.POP_UP);
+	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("mvcPath","/importutility/importutility_template.jsp");
-   renderURL2.setParameter("CMD", "viewtemplate");
-   Map<String,String> importOperations = ConfUtil.getInstance().getKeyValues("ImportOperations","");
+	renderURL2.setParameter("CMD", "viewtemplate");
+	Map<String,String> importOperations = ConfUtil.getInstance().getKeyValues("ImportOperations","");
    
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
   	renderURL3.setWindowState(LiferayWindowState.POP_UP);
+  	renderURL3.setParameter("mvcPath","/importutility/importutility_status.jsp");
    	renderURL3.setParameter("CMD", "edit"); 	  
  %>
 <script type="text/javascript">
