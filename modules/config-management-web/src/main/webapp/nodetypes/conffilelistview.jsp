@@ -4,6 +4,9 @@
 		function onSuccessExecute(data){
 			oTableConfFilePathsList.draw(true);
 		}
+		function confFileListPushfunction(formId, data){
+			data['appFilter']='table.ConfFilePaths.nodeType:<%=request.getParameter("nodeType")%>,table.ConfFilePaths.isGlobal:<%=request.getParameter("global")%>';
+	}
 
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableConfFilePathsList"	
@@ -23,6 +26,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
+	beforecallbackfunction="confFileListPushfunction"
 	linkColumnIndex="1"
 	popupWidthHeight="880,750">
 	

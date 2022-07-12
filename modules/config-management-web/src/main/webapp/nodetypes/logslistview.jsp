@@ -15,6 +15,9 @@ function addPopup(){
 function onSuccessExecute(data){
 	oTableLogsList.draw(true);
 }
+function loglistpushfunction(formId, data){
+	data['appFilter']='table.LogPaths.nodeType:"+ <%=request.getParameter("nodeType")%>';
+}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableLogsList"	
 	datatableColumns="table.LogPaths.recId,
@@ -32,6 +35,7 @@ function onSuccessExecute(data){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
+	beforecallbackfunction="loglistpushfunction"
 	linkColumnIndex="1"
 	popupWidthHeight="500,400">
 </alepo-datatable:datatable>

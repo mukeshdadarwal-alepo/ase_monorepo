@@ -86,6 +86,7 @@ if (listLogPath != null && listLogPath.size() > 0)
 String globalValue = GetterUtil.getString(request.getParameter("global"));
 addtrace.setParameter("global",globalValue);
 
+String pushVariables = "appFilter=table.TraceConfigurations.nodeType:"+request.getParameter("nodeType")+",table.TraceConfigurations.isGlobal:"+request.getParameter("global");
 
 %>
 
@@ -93,6 +94,10 @@ addtrace.setParameter("global",globalValue);
 
 function onSuccessExecute(data){
 	oTableTraceConfigurationsList.draw(true);
+}
+
+function traceConfigurationsPushfunction(formId, data){
+	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 
 function showEditPopup(id){
@@ -362,6 +367,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
+	beforecallbackfunction="traceConfigurationsPushfunction"
 	linkColumnIndex="1">
 	<fnrender columnIndex="1">
 		var checkboxHtml =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['attributeName']+' </a>';
