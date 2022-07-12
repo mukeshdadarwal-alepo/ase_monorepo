@@ -5,6 +5,8 @@ package com.alepo.se.taglib.datatable;
 
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
@@ -13,8 +15,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 
-import javax.portlet.RenderRequest;
-import javax.portlet.RenderResponse;
 import javax.servlet.jsp.tagext.BodyTagSupport;
 
 import org.apache.commons.lang.StringUtils;
@@ -32,10 +32,8 @@ public class DataTableTagAttributes extends BodyTagSupport
     private static final long serialVersionUID = 1L;
     /** The column data map. */
     protected Map<String, String> columnDataMap = new LinkedHashMap<String, String>();
-    /** The render response. */
-    protected transient RenderResponse renderResponse;
-    /** The render request. */
-    protected transient RenderRequest renderRequest;
+    /** The service context. */
+    protected transient ServiceContext serviceContext;
     /** The hidden columns. */
     protected Set<String> hiddenColumns = new HashSet<String>();
     /** The sorted columns. */
@@ -126,6 +124,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected boolean showUpdateLink = false;
     /** The auto align dates. */
     protected boolean autoAlignDates = true;
+    protected User user;
     /**
      * Enable export import and takes the tpl file name to import
      */
