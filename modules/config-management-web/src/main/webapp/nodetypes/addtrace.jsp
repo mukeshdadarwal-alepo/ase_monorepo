@@ -41,11 +41,9 @@
 	
 	
 	jQuery(document).ready(function() {
-		makeAjaxSubmit('command_fm',true,true);
+		makeAjaxSubmit('command_fm',false,true);
 	});	
-	function onSuccessExecute(data){
-		oTableTraceConfigurationsList.draw(true);
-	 }
+	
 	
 	
 	function checkExtension(){
