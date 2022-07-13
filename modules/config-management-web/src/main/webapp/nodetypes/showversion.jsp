@@ -1,6 +1,8 @@
 <%@page import="com.alepo.se.config.management.factory.CMProcessingFactory"%>
 <%@page import="java.util.regex.Pattern"%>
 <%@page import="java.util.regex.Matcher"%>
+<%@page import="com.alepo.jmx.beans.AlepoConfiguration"%>
+
 <%@ include file="../init.jsp"%>
 <%
    	PortletURL nodeUrl = renderResponse.createRenderURL();

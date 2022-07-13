@@ -1,4 +1,6 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.config.management.factory.CMProcessingFactory"%>
+
 
 <%
 PortletURL nodeUrl = renderResponse.createRenderURL();

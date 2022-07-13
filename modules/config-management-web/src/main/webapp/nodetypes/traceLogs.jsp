@@ -367,7 +367,6 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
-	beforecallbackfunction="traceConfigurationsPushfunction"
 	linkColumnIndex="1">
 	<fnrender columnIndex="1">
 		var checkboxHtml =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['attributeName']+' </a>';
