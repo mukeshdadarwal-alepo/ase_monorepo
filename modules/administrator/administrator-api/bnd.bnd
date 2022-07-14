@@ -24,6 +24,7 @@ Export-Package: \
 	com.alepo.se.administrator.util.*,\
 	com.alepo.se.administrator.datatable.list,\
 	com.alepo.se.administrator.rba.config,\
+	com.alepo.se.administrator.server.cachereload.*,\
 	com.alepo.se.workflow.*
 Import-Package: \
 	!com.thoughtworks.xstream.*,\
