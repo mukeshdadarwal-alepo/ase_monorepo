@@ -35,7 +35,7 @@ task copyLanguageAndErrorCodeFile(type: Copy) {
 	into "${tomcatPath}/webapps/ROOT/WEB-INF/classes"
 }
 
-copyPipelineFile.dependsOn(copyLanguageAndErrorCodeFile)
+distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile)
 
 task hello {
 	doLast {
