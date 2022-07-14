@@ -32,17 +32,16 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class BatchImportHelper is used to generate and compile the batch import data while performing the batch import operation.
+ * The class BatchImportHelper is used to generate and compile the batch import data while
+ * performing the batch import operation.
  */
 public final class BatchImportHelper
 {
 
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BatchImportHelper.class);
-    
     /** The instance. */
     private static BatchImportHelper instance = new BatchImportHelper();
-    
     /** The network identifier. */
     private String networkIdentifier;
 
@@ -178,7 +177,7 @@ public final class BatchImportHelper
     {
         BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(importIndex);
         BatchImportFiles file = BatchImportFilesLocalServiceUtil.getBatchImportFiles(importIndex);
-        String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;      
+        String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;
         File tempFile = new File(fileLocation, batchImportStatusObj.getImportFileName());
         FileUtils.writeByteArrayToFile(tempFile, CompressionUtils.decompress(toByteArray(file.getImportFileContents())));
         return tempFile;
@@ -209,7 +208,7 @@ public final class BatchImportHelper
             if (!FileImporter.getRunningJobs().isEmpty())
             {
                 Set<Long> keySet = FileImporter.getRunningJobs().keySet();
-                String[] runningArray = keySet.toArray(new String[keySet.size()]);
+                String[] runningArray = keySet.stream().map(String::valueOf).toArray(size -> new String[size]);
                 String inString = StringUtils.join(runningArray, ",");
                 String inStringJoin = " and BatchImportLogIndex not in (" + inString + ") ";
                 query.append(inStringJoin);

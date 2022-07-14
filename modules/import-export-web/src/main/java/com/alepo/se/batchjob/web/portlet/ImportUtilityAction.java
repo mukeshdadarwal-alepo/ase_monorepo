@@ -3,20 +3,6 @@
  */
 package com.alepo.se.batchjob.web.portlet;
 
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.io.FileInputStream;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.PortletException;
-import javax.portlet.PortletURL;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -24,6 +10,7 @@ import com.alepo.se.batchjob.importutil.helper.BatchImportHelper;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
@@ -35,6 +22,17 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletException;
+import javax.portlet.PortletURL;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
 
 
 // TODO: Auto-generated Javadoc
@@ -57,7 +55,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
-        String cmd = GetterUtil.getString(req.getParameter("CMD"));
+        String cmd = ParamUtil.getString(req, StringPoolExt.CMD);
         if ("import".equalsIgnoreCase(cmd))
         {
             return processImport(req, url, entity);
@@ -86,10 +84,9 @@ public class ImportUtilityAction extends GenericCRUDPortlet
 
 
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws IOException, PortletException
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
-        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+        String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
         if ("downloadImportFile".equalsIgnoreCase(cmd))
         {
             File file = null;
@@ -117,9 +114,10 @@ public class ImportUtilityAction extends GenericCRUDPortlet
         }
         else
         {
-            super.serveResource( actionRequest, actionResponse);
+            super.serveResource(actionRequest, actionResponse);
         }
     }
+
 
     /**
      * Downloads the import file.
@@ -235,7 +233,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
      */
     public ActionResponseClass processDelete(ActionRequest req) throws Exception
     {
-        String[] primaryKeys = req.getParameterValues("deleteItem[]");
+        String[] primaryKeys = ParamUtil.getParameterValues(req, StringPoolExt.DELETEITEM);
         if (primaryKeys != null && primaryKeys.length != 0)
         {
             for (int index = 0; index < primaryKeys.length; index++)
