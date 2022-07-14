@@ -49,7 +49,7 @@ function getEditUrl(pKey)
 	deleteCMD="deleteUserGroups"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="1">
-	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") >'+oObj.aData[1]+'</a>';
+	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") >'+row['name']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="3">
 	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['userGroupId'] + '"' + ' onClick="checkAllRev();" />';

@@ -1,16 +1,19 @@
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.model.UserGroup"%>
+
 <%
 actionURL.setParameter("ENTITY", UserGroupExtended.class.getName());
-actionURL.setParameter("struts_action", "/ase/usergroup_action");
+//actionURL.setParameter("mvcPath", "/usergroup/usergroup_form.jsp");
 
 long recId = ParamUtil.getLong(request,"recId",0);	
 
-PortletURL cancelURL = renderResponse.createRenderURL();
+PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
 cancelURL.setParameter("CMD", "view");
 
-PortletURL editURL = renderResponse.createRenderURL();
+PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 editURL.setParameter("mvcPath", "/usergroup/usergroup_form.jsp");
 editURL.setParameter("CMD", "form");
 editURL.setParameter("recId", "recId_value");
@@ -40,9 +43,10 @@ if(recId == 0){
 	
 }
 
-String strutsPath = "/ase/usergroup_action";
-PortletURL deleteUrl = renderResponse.createActionURL();
-deleteUrl.setParameter("struts_action", strutsPath);
+//String strutsPath = "/ase/usergroup_action";
+PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+//deleteUrl.setParameter("mvcPath","/usergroup/usergroup_form.jsp");
 deleteUrl.setParameter("CMD", "deleteUserGroups");
 deleteUrl.setParameter("ENTITY", UserGroup.class.getName());
 deleteUrl.setParameter("deleteItem", new String[]{group.getUserGroupId()+""} );
