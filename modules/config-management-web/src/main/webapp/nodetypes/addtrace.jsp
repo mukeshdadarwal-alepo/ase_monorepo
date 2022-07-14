@@ -87,6 +87,9 @@
 		} 
 		return true;
 	}
+	function onSuccessExecute(data){
+		oTableTraceConfigurationsList.draw(true);
+	 }
 	
 </script> 
 

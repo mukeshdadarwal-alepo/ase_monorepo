@@ -341,7 +341,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         JSONObject obj = JSONFactoryUtil.createJSONObject();
         String entityString = req.getParameter("ENTITY");
         Class<?> entity = Class.forName(entityString);
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = ParamUtil.getParameterValues(req, StringPoolExt.DELETEITEM);
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
         int deleted = 0;

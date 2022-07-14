@@ -38,6 +38,11 @@ function confNodepushfunction(formId, data){
 function openAddButton(){
     modalPopup('Add Node', '<%=addNode.toString()%>',550,450);
 }
+function cloneNodeData(id){
+	var url = '<%=cloneNode%>';	
+	addContentsPopup('Clone Node', url + "&recId=" + id, 550,450);
+	return false;
+}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfNodes.recId,
@@ -59,6 +64,12 @@ function openAddButton(){
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
 	popupWidthHeight="550,450">
+	<fnrender columnIndex="3">
+		var b =  '<input type="button" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
+	    return b;
+		
+	</fnrender>
+	
      <actionHTML>
         <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Node" onClick="openAddButton();"/>
     </actionHTML>
