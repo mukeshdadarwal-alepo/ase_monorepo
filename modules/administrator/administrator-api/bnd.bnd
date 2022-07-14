@@ -40,5 +40,3 @@ Import-Package: \
 DynamicImport-Package: *
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
--liferay-aggregate-resource-bundles: \
-	com.liferay.blade.resource.bundle

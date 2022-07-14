@@ -53,3 +53,18 @@ jar {
             configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
         }
 }
+task copyPipelineFileAdmin(type: Copy) {
+     from ('src/main/resources') {
+        include '*export*.txt'
+     }
+     into "${project.bundlePath}/conf/ase/pipeline/mysql"
+}
+task copyLanguageAndErrorCodeFileAdmin(type: Copy) {
+	from ('src/main/resources') {
+	exclude 'com'
+	include '**/*.properties'
+	}
+	into "${project.bundlePath}/webapps/ROOT/WEB-INF/classes"
+}
+
+deploy.dependsOn(clean).dependsOn(copyPipelineFileAdmin).dependsOn(copyLanguageAndErrorCodeFileAdmin)
