@@ -10,7 +10,9 @@ buildscript {
     classpath 'com.palominolabs.gradle.task:gradle-git-clone-task:0.0.2'
   }
 }
-def tomcatPath = "configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'common'}/${project.property('liferay.workspace.product.tomcat')}"
+project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'common'}/${project.property('liferay.workspace.product.tomcat')}")
+project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'common'}/${project.property('liferay.workspace.product.tomcat')}")
+
 task cloneSomeRepo(type: com.palominolabs.gradle.task.git.clone.GitCloneTask) {
   dir = file("$buildDir/some-repo")
   uri = 'git@github.com:palominolabs/gradle-git-clone-task-demo-repo.git'
@@ -24,7 +26,7 @@ task copyPipelineFile(type: Copy) {
 	 from ('modules/administrator/administrator-api/src/main/resources') {
         include '*export*.txt'
      }
-     into "${tomcatPath}/conf/ase/pipeline/mysql"
+     into "${project.tomcatPath}/conf/ase/pipeline/mysql"
 }
 
 task copyLanguageAndErrorCodeFile(type: Copy) {
@@ -32,14 +34,7 @@ task copyLanguageAndErrorCodeFile(type: Copy) {
 	exclude 'com'
 	include '**/*.properties'
 	}
-	into "${tomcatPath}/webapps/ROOT/WEB-INF/classes"
+	into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
 }
 
 distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile)
-
-task hello {
-	doLast {
-		println "liferay.workspace.product.tomcat -> ${project.property('liferay.workspace.product.tomcat')}"
-		println "tomcatPath -> ${tomcatPath}"
-	}
-}
