@@ -424,12 +424,10 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	var formFieldParesDate=Date.parse(fromFieldDate);
 	console.log('fromFieldDate :',fromFieldDate ,'toFiledDate:',toFiledDate);
 	var diffDays=Math.floor(((toFiledParseDate-formFieldParesDate)/86400000)+1);
-	console.log("diffDays : "+diffDays);
 	 //skip the year diff 
 	 if(diffDays>=335)
       {
         	diffDays=diffDays-335;
-        	console.log("diffDays inside if of year : "+diffDays);
       }
 	if(diffDays>days){
 		alert('Date range for search should not exceed '+days + ' days');
