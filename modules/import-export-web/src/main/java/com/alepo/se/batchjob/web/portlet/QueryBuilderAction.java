@@ -1,6 +1,7 @@
-package com.alepo.action;
+package com.alepo.se.batchjob.web.portlet;
 
 import java.io.File;
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
@@ -11,37 +12,37 @@ import java.util.Map;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletConfig;
+import javax.portlet.PortletException;
 import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.importutil.TemplateContentGenerator;
-import com.alepo.product.importutil.TemplateHelper;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.batchjob.importutil.TemplateContentGenerator;
+import com.alepo.se.batchjob.importutil.TemplateHelper;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.struts.ActionConstants;
-import com.liferay.portal.util.PortalUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 
-public class QueryBuilderAction extends GenericCRUDAction
+public class QueryBuilderAction extends GenericCRUDPortlet
 {
 
     private static Log logger = LogFactoryUtil.getLog(QueryBuilderAction.class);
 
 
-    public ActionForward render(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest req, RenderResponse res) throws Exception
+    @Override
+    public void renderSpecific(RenderRequest req, RenderResponse res) throws IOException, PortletException
     {
         String cmd = req.getParameter("CMD");
         logger.debug("CMD in Render : " + cmd);
@@ -55,7 +56,16 @@ public class QueryBuilderAction extends GenericCRUDAction
             String[] splitTableNames = tableName.split("\\,", -1);
             for (int i = 0; i < splitTableNames.length; i++)
             {
-                Map<String, String> columnMap = TemplateContentGenerator.columnNameList(splitTableNames[i]);
+                Map<String, String> columnMap = null;
+                try
+                {
+                    columnMap = TemplateContentGenerator.columnNameList(splitTableNames[i]);
+                }
+                catch (Exception e)
+                {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
                 for (Iterator iterator = columnMap.keySet().iterator(); iterator.hasNext();)
                 {
                     String key = (String) iterator.next();
@@ -69,13 +79,12 @@ public class QueryBuilderAction extends GenericCRUDAction
             PrintWriter pw = PortalUtil.getHttpServletResponse(res).getWriter();
             pw.write(jsonObject.toString());
             pw.close();
-            setForward(req, ActionConstants.COMMON_NULL);
         }
-        return super.render(mapping, form, config, req, res);
+        super.renderSpecific(req, res);
     }
 
 
-    public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
+    public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws SystemException, Exception
     {
         String cmd = req.getParameter("CMD");
         logger.debug("CMD in Process Specific : " + cmd);
@@ -92,11 +101,19 @@ public class QueryBuilderAction extends GenericCRUDAction
             }
             else
             {
-                return super.processSpecific(req, url, entity);
+                try
+                {
+                    return super.processSpecific(req, url, entity);
+                }
+                catch (Exception e)
+                {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
             }
         }
         String tableNames = StringUtils.join(parameterMap.get("tplTables"), ',');
-        String fileName =  StringUtils.join(parameterMap.get("templateName"), ',');
+        String fileName = StringUtils.join(parameterMap.get("templateName"), ',');
         String columnList = StringUtils.join(parameterMap.get("selectedFields"), ',');
         String whereClause = StringUtils.join(parameterMap.get("whereClause"), ',');
         // String fileLocation = ConfUtil.get("tpl.file.location");
@@ -106,12 +123,20 @@ public class QueryBuilderAction extends GenericCRUDAction
          * File fParent = new File(ASE_HOME); boolean flag = fParent.mkdirs();
          */
         SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
-        File f = new File(ASE_HOME + File.separator + "Exportdata" + File.separator + fileName.replaceAll(",", "_") + "_"
-                + format.format(new Date()) + ".csv");
+        File f = new File(
+                ASE_HOME + File.separator + "Exportdata" + File.separator + fileName.replaceAll(",", "_") + "_" + format.format(new Date()) + ".csv");
         boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
         if (!skipWrittingHeaders)
         {
-            FileUtils.writeContents(f, TemplateHelper.parseDataContent(Arrays.asList(columnList), true, 1, "\n"), false);
+            try
+            {
+                FileUtils.writeContents(f, TemplateHelper.parseDataContent(Arrays.asList(columnList), true, 1, "\n"), false);
+            }
+            catch (IOException e)
+            {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+            }
         }
         int count = 0;
         List<String> resultValues = null;

@@ -18,4 +18,16 @@ dependencies {
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:config-management:config-management-api")
+	compileOnly project(":modules:import-export:import-export-api")
+	compileOnly project(":modules:aaa-services:aaa-services-api")
+	compileOnly project(":modules:aaa-server:aaa-server-api")
+	compileOnly project(":modules:administrator-web")
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'commons-io:commons-io:2.8.0'
+    compile 'jakarta.activation:jakarta.activation-api:2.0.1'
+    compile 'jakarta.xml.bind:jakarta.xml.bind-api:3.0.1'
 }
+

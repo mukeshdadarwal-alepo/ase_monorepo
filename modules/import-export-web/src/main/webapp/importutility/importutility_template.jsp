@@ -1,9 +1,8 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/codemirror.js"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/formatting.js"></script>
-<link href="<%=ctxPath%>/html/css/codemirror.css?21221222" rel="stylesheet">
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/formatting.js"></script>
+<link href="<%=ctxPath%>/css/codemirror.css?21221222" rel="stylesheet">
 <%
 	Map<String,String> importTemplates = ConfUtil.getInstance().getKeyValues("ImportTemplates","");
 	String operationName = ParamUtil.getString(request,"templateName",StringUtils.EMPTY);
@@ -49,6 +48,6 @@
 			<span class="response portlet-msg-error"> <liferay-ui:message key="BATCHIMPORT_TEMPLATENOTDEFINED"/> </span>
 		<% } %>	
 	</div>
-	
+	<br>
 
 	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />

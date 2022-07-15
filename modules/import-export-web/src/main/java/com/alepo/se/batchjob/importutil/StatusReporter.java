@@ -1,21 +1,22 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
+
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.model.BatchImportedRecords;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.batchjob.service.BatchImportedRecordsLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 
 import java.util.Date;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
 
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.model.BatchImportedRecords;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.ase.service.BatchImportedRecordsLocalServiceUtil;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+
 
 
 // TODO: Auto-generated Javadoc
@@ -26,14 +27,6 @@ import com.liferay.counter.service.CounterLocalServiceUtil;
 public class StatusReporter implements Runnable
 {
 
-    /** The successlogger_. */
-    private final Logger successlogger_ = Logger.getLogger("SUCCESS_LOGGER");
-    
-    /** The failure logger_. */
-    private final Logger failureLogger_ = Logger.getLogger("FAILURE_LOGGER");
-    
-    /** The logger. */
-    private final Logger logger = Logger.getLogger(StatusReporter.class);
     
     /** The record count_. */
     private final AtomicInteger recordCount_ = new AtomicInteger(0);
@@ -112,7 +105,6 @@ public class StatusReporter implements Runnable
             builder.append("\nCurrent TPS        : ").append(currentTPS);
             builder.append("\nProcessing Time    : ").append(getDurationBreakdown(current.getTime() - startTime_.getTime()));
             builder.append("\n-------------------------------------------------------------------");
-            logger.fatal(builder.toString());
             StringBuilder dbUpdateBuf = new StringBuilder(740);
             dbUpdateBuf.append("<table class='statusTable taglib-search-iterator'>");
             dbUpdateBuf.append("<tr><td  class='statusLabel'>Command        </td><td class='statusval'> ");
@@ -133,7 +125,7 @@ public class StatusReporter implements Runnable
         }
         catch (Exception e)
         {
-            logger.error(e);
+            //logger.error(e);
         }
     }
 
@@ -155,7 +147,7 @@ public class StatusReporter implements Runnable
     public void logSuccess(String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        successlogger_.debug(recordData);
+        //successlogger_.debug(recordData);
         successCount_.incrementAndGet();
         logRecord(0, "Imported successfully", recordData);
     }
@@ -163,7 +155,7 @@ public class StatusReporter implements Runnable
     public void logSuccess(long errorCode, String errorMsg,String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        successlogger_.debug(recordData);
+        //successlogger_.debug(recordData);
         successCount_.incrementAndGet();
         logRecord(errorCode, errorMsg, recordData);
     }
@@ -178,7 +170,7 @@ public class StatusReporter implements Runnable
     public void logFailure(long errorCode, String errorMsg, String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        failureLogger_.fatal(recordData);
+        //failureLogger_.fatal(recordData);
         failedCount_.incrementAndGet();
         logRecord(errorCode, errorMsg, recordData);
     }
@@ -205,7 +197,7 @@ public class StatusReporter implements Runnable
         }
         catch (Exception ex)
         {
-            logger.error(ex);
+            //logger.error(ex);
         }
     }
 

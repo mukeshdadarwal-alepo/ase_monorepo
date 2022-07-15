@@ -1,14 +1,15 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+
 
 
 // TODO: Auto-generated Javadoc

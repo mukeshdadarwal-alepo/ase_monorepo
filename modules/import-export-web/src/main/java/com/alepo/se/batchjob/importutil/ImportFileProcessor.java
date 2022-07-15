@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -17,11 +17,12 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
 
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 // TODO: Auto-generated Javadoc
@@ -33,7 +34,7 @@ public class ImportFileProcessor implements Runnable
 {
 
     /** The logger_. */
-    private Logger logger_ = Logger.getLogger(ImportFileProcessor.class);
+    private static Log logger_ = LogFactoryUtil.getLog(ImportFileProcessor.class);
     /** The template data list_. */
     private List<String> templateDataList_ = new ArrayList<String>();
     /** The status reporter_. */

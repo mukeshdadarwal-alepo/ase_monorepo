@@ -1,4 +1,4 @@
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -8,21 +8,20 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
-
-
-import com.alepo.ase.utils.CommonUtils;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.security.EncoderAlgo;
-import com.alepo.security.EncoderFactory;
-import com.alepo.utils.AjaxHelper;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.model.ClassName;
-import com.liferay.portal.service.ClassNameLocalServiceUtil;
+import com.liferay.portal.kernel.model.ClassName;
+import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
+
 
 
 public class TemplateContentGenerator
@@ -64,7 +63,7 @@ public class TemplateContentGenerator
         try
         {
             List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%ase.model%"))
+                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
                     .setProjection(ProjectionFactoryUtil.property("value")));
             for (Object entity : entityList)
             {
@@ -72,7 +71,7 @@ public class TemplateContentGenerator
                 {
                     String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1,
                             entity.toString().length());
-                    Class<?> entityClass = Class.forName("com.alepo.product.ase.model.impl." + entitySimpleName
+                    Class<?> entityClass = Class.forName("com.alepo.aaa.ems.server.model.impl." + entitySimpleName
                             + "ModelImpl");
                     Field tableColumnField = entityClass.getDeclaredField("TABLE_NAME");
                     tableColumnField.setAccessible(true);
@@ -101,7 +100,7 @@ public class TemplateContentGenerator
         try
         {
             List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%ase.model%"))
+                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
                     .setProjection(ProjectionFactoryUtil.property("value")));
             for (Object entity : entityList)
             {
@@ -201,7 +200,7 @@ public class TemplateContentGenerator
     public static Map<String, String> columnNameList(String tableName) throws Exception
     {
         Map<String, String> columnMap = new HashMap<String, String>();
-        Class<?> entity = Class.forName("com.alepo.product.ase.model.impl." + entityClassMap_.get(tableName)
+        Class<?> entity = Class.forName("com.alepo.aaa.ems.server.model.impl." + entityClassMap_.get(tableName)
                 + "ModelImpl");
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
         tableColumnField.setAccessible(true);

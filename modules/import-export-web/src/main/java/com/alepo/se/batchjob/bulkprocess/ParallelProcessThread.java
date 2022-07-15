@@ -1,17 +1,15 @@
-package com.alepo.product.bulkprocess;
+package com.alepo.se.batchjob.bulkprocess;
 
-import javax.portlet.ActionRequest;
-
-import org.apache.ecs.wml.P;
-
-import com.alepo.action.GenericAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.bulkprocess.util.ConcurrentProcessorUtil;
-import com.alepo.product.bulkprocess.vo.ParallelProcessData;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil;
+import com.alepo.se.batchjob.bulkprocess.vo.ParallelProcessData;
+import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
+
+import javax.portlet.ActionRequest;
 
 
 public class ParallelProcessThread extends Thread
@@ -33,9 +31,9 @@ public class ParallelProcessThread extends Thread
     }
 
 
-    public void setGenericAction(GenericAction genericAction)
+    public void setGenericAction(GenericPortlet genericPortlet)
     {
-        this.genericAction = genericAction;
+        this.genericPortlet = genericPortlet;
     }
 
 
@@ -46,7 +44,7 @@ public class ParallelProcessThread extends Thread
 
     private ActionRequest actionRequest;
     private String[] pKeys;
-    private GenericAction genericAction;
+    private GenericPortlet genericPortlet;
     private ConcurrentProcessorUtil concurrentProcessorUtil;
     protected final static Log logger = LogFactoryUtil.getLog(ParallelProcessThread.class);
 
@@ -62,7 +60,7 @@ public class ParallelProcessThread extends Thread
         this.maxIndex = maxIndex;
         this.actionRequest = parallelProcessData.getActionRequest();
         this.pKeys = parallelProcessData.getpKeys();
-        this.genericAction = parallelProcessData.getGenericAction();
+        this.genericPortlet = parallelProcessData.getGenericAction();
         this.concurrentProcessorUtil = parallelProcessData.getConcurrentProcessorUtil();
     }
 
@@ -79,10 +77,10 @@ public class ParallelProcessThread extends Thread
             {
                 logger.info("logging report");
                 concurrentProcessorUtil.logRecord();
-                DelegateContext ctx = genericAction.createContext(this.actionRequest);
+                DelegateContext ctx = genericPortlet.createContext(this.actionRequest);
                 ctx.getKeyparamMap().remove(multipleParamName);
-                genericAction.overrideDeleteContext(ctx, pKeys[index]);
-                actionResponseClass = genericAction.processOperation(ctx);
+                genericPortlet.overrideDeleteContext(ctx, pKeys[index]);
+                actionResponseClass = genericPortlet.processOperation(ctx);
                 if (actionResponseClass.getStatusCode() == 0)
                 {
                     concurrentProcessorUtil.logSuccess(new String[]{pKeys[index]});

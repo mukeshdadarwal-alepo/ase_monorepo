@@ -1,4 +1,4 @@
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.io.File;
 import java.io.IOException;
@@ -8,11 +8,13 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
 import org.apache.commons.lang.StringUtils;
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.liferay.portal.SystemException;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -106,8 +108,8 @@ public class TemplateHelper
         return false;
     }
 
-
-    public static Map<String, String[]> importData(String tableName, String columnList, List<String> valueList) throws Exception
+// TODO @Jitendra Jaware Please check
+ /*   public static Map<String, String[]> importData(String tableName, String columnList, List<String> valueList) throws Exception
     {
         String[] invalidDatavalues = null;
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
@@ -147,7 +149,7 @@ public class TemplateHelper
         }
         return resultMap;
     }
-
+*/
 
     public static List<String> parseDataContent(List dataContent, boolean flag, int columnNumbers, String parsingChar)
     {

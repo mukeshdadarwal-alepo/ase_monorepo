@@ -1,10 +1,8 @@
 
-<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
+<%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
 <%@page import="java.util.Date"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/multiselect.jsp" %>
 
@@ -12,46 +10,46 @@
 	//String mode=request.getParameter("CMD");
 	String strutsPath = "/querybuilder/querybuilder_action"; 
 	List<String> tableName = TemplateContentGenerator.fetchTables();
-	actionURL.setParameter("struts_action", strutsPath);
+	//actionURL.setParameter("struts_action", strutsPath);
 	actionURL.setParameter("CMD", "export");
 	//actionURL.setParameter("forward", mode);
 	
-	PortletURL ajaxRenderURL = renderResponse.createRenderURL();
-	ajaxRenderURL.setParameter("struts_action",strutsPath);
+	PortletURL ajaxRenderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	ajaxRenderURL.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
 	ajaxRenderURL.setParameter("CMD", "processAjax");
-	ajaxRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	ajaxRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL addUrl = renderResponse.createActionURL();
-	addUrl.setParameter("struts_action",strutsPath);
+	//addUrl.setParameter("struts_action",strutsPath);
 	addUrl.setParameter("CMD", "process");
-	addUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	addUrl.setWindowState(LiferayWindowState.POP_UP);
 	addUrl.setParameter("ENTITY",ExportTemplate.class.getName());
 	addUrl.setParameter("generatePrimaryKey", "true");
 	
 	PortletURL editUrl = renderResponse.createActionURL();
-	editUrl.setParameter("struts_action",strutsPath);
+	//editUrl.setParameter("struts_action",strutsPath);
 	editUrl.setParameter("CMD", "edit");
-	editUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	editUrl.setWindowState(LiferayWindowState.POP_UP);
 	editUrl.setParameter("ENTITY",ExportTemplate.class.getName());
 	
-	PortletURL templateListUrl = renderResponse.createRenderURL();
+	PortletURL templateListUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	templateListUrl.setParameter("struts_action",strutsPath);
 	templateListUrl.setParameter("CMD", "templateList");
-	templateListUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	templateListUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	
-	PortletURL showUrl = renderResponse.createRenderURL();
-	showUrl.setParameter("struts_action",strutsPath);
+	PortletURL showUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	showUrl.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
 	showUrl.setParameter("CMD", "show");
-	showUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+	showUrl.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL cancelUrl = renderResponse.createRenderURL();
-	cancelUrl.setParameter("struts_action",strutsPath);
+	PortletURL cancelUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cancelUrl.setParameter("mvcPath","/querybuilder/querybuilder_view.jsp");
 	cancelUrl.setParameter("CMD", "view");
 	
 %>
 
-<%@page import="com.alepo.product.importutil.TemplateContentGenerator"%>
+<%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
 
 <script type="text/javascript">
 var processAjax = "<%=ajaxRenderURL%>";
@@ -76,7 +74,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-managetemplates-form').valid()){
-				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
 				return true;
 			}
 			return false;
@@ -407,17 +405,17 @@ jQuery(document).ready(function() {
 				<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 209px;" multiple="multiple">
 				 </select>
 			</td>
-			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td>
+			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" class="btn btn-outline-secondary" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" class="btn btn-outline-secondary" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td>
 			<td width="10%"><b><liferay-ui:message key="SELECTED_FIELDS"/></b>
 			<br>
 				<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 209px;" multiple="multiple">
 				</select>
 			</td>
 			<td width="40%">
-				<img src="/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
+				<img src="/o/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
 				<br/>
 				<br/>
-				<img src="/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
+				<img src="/o/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
 			</td>
 		</tr>
 		<tr>
@@ -429,11 +427,11 @@ jQuery(document).ready(function() {
 		<tr>
 			<td width="10%"> </td>
 			<td colspan="6">
-				<input type="button" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
-				<input type="button" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
-				<input type="button" id="openbrace" value="(" name="openbrace"/>
-				<input type="button" id="closebrace" value=")" name="closebrace"/>
-				<input type="button" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
+				<input type="button" class="btn btn-outline-secondary" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
+				<input type="button" class="btn btn-outline-secondary" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
+				<input type="button" class="btn btn-outline-secondary" id="openbrace" value="(" name="openbrace"/>
+				<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
+				<input type="button" class="btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
 			</td>
 		</tr>
 		<tr id="showColumns" style="display: none;">
@@ -477,7 +475,7 @@ jQuery(document).ready(function() {
 				<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
 					<option></option>
 				</select>
-				<input type="button" id="addColumnsToClause" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+				<input type="button" class="btn btn-outline-secondary" id="addColumnsToClause" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
 			</td>
 		</tr>
 		<tr>
@@ -519,14 +517,14 @@ jQuery(document).ready(function() {
 					</option>
 				</select>
 				<input type="text" id="value" style="width: 168px;" name="<portlet:namespace/>value" disabled="disabled"/>
-				<input type="button" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+				<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
 			</td>
 		</tr>
 	</table>
 	
 	<br/>
 	<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
-	<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
+	<input type="submit" class="save-button" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
 	<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onclick="cancelPage();" />
 </form>
 </fieldset>

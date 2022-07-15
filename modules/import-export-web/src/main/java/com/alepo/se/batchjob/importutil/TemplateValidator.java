@@ -1,4 +1,4 @@
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.util.Iterator;
 import java.util.List;

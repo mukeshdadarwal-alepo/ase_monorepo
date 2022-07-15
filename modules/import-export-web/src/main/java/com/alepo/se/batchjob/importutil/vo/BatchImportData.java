@@ -1,14 +1,19 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.vo;
+package com.alepo.se.batchjob.importutil.vo;
+
+
+
+import com.alepo.se.batchjob.model.BatchImportLogs;
 
 import java.io.File;
 import java.io.Serializable;
 
 import org.apache.commons.lang.builder.ToStringBuilder;
 
-import com.alepo.product.ase.model.BatchImportLogs;
+
+
 
 
 // TODO: Auto-generated Javadoc
