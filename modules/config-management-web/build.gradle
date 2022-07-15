@@ -10,7 +10,15 @@ buildscript {
 		}
 	}
 }
-
+plugins {
+    id 'pmd'
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.21.0"
+    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+	ignoreFailures = true
+}
 apply plugin: "com.liferay.css.builder"
 configurations {
     // configuration that holds jars to include in the jar
