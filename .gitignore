@@ -28,3 +28,4 @@ test-results
 /ext
 configs/common/*/webapps/ROOT/WEB-INF/classes
 configs/common/*/conf/ase/pipeline
+configs/common/*/conf/ase/database
