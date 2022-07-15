@@ -26,6 +26,7 @@ import java.util.ResourceBundle;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -35,14 +36,32 @@ import org.osgi.service.component.annotations.Component;
 public class CustomResourceBundle extends ResourceBundle
 {
 
+    private File file = new File(System.getProperties().getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
+            + File.separator + "WEB-INF" + File.separator + "classes");
+    private StatusCodeResourceBundleService statusCodeResourceBundle;
+
+
+    @Reference(unbind = "-")
+    protected void setCustomErrorResourceBundle(StatusCodeResourceBundleService statusCodeResourceBundle)
+    {
+        this.statusCodeResourceBundle = statusCodeResourceBundle;
+    }
+
+
     @Activate
     public void activate()
     {
-        if (_log.isInfoEnabled())
-        {
-            _log.info("Blade Resource Bundle Deployed!");
-        }
+        _log.info("CustomResourceBundle Bundle Deployed! - filePath:" + file);
+        registerWatcherServiceOnContentPath();
         reloadResource();
+    }
+
+
+    private void registerWatcherServiceOnContentPath()
+    {
+        ResourceReloadThread watcher = new ResourceReloadThread(this, statusCodeResourceBundle, file);
+        Thread watcherThread = new Thread(watcher);
+        watcherThread.start();
     }
 
 
@@ -50,8 +69,6 @@ public class CustomResourceBundle extends ResourceBundle
     {
         try
         {
-            File file = new File(System.getProperties().getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
-                    + File.separator + "WEB-INF" + File.separator + "classes");
             URL[] urls = {file.toURI().toURL()};
             ClassLoader loader = new URLClassLoader(urls);
             this._resourceBundle = ResourceBundle.getBundle("content.Language", Locale.getDefault(), loader, UTF8Control.INSTANCE);
