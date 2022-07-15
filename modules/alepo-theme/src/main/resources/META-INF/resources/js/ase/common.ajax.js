@@ -423,7 +423,7 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 	var formFieldParesDate=Date.parse(fromFieldDate);
 	console.log('fromFieldDate :',fromFieldDate ,'toFiledDate:',toFiledDate);
-	var diffDays=Math.floor((toFiledParseDate-formFieldParesDate)/86400000);
+	var diffDays=Math.floor(((toFiledParseDate-formFieldParesDate)/86400000)+1);
 	 //skip the year diff 
 	 if(diffDays>=335)
       {
