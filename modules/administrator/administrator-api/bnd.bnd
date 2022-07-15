@@ -20,7 +20,6 @@ Export-Package: \
 	com.alepo.se.administrator.processor.list,\
 	com.alepo.se.administrator.portlet,\
 	net.padlocksoftware.padlock.license,\
-	com.alepo.se.administrator.conf.*,\
 	com.alepo.se.administrator.util.*,\
 	com.alepo.se.administrator.datatable.list,\
 	com.alepo.se.administrator.rba.config,\
@@ -40,5 +39,3 @@ Import-Package: \
 DynamicImport-Package: *
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
--liferay-aggregate-resource-bundles: \
-	com.liferay.blade.resource.bundle

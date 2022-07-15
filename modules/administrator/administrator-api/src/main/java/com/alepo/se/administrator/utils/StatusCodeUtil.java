@@ -1,10 +1,6 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.utils;
 
 import com.liferay.portal.kernel.language.LanguageUtil;
-import com.liferay.portal.kernel.language.UTF8Control;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
@@ -14,41 +10,46 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.NoSuchElementException;
-import java.util.ResourceBundle;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
-/**
- * The class StatusCodeUtil represents the status of a request.
- */
-public final class StatusCodeUtil
+@Component(immediate = true, property = {"service.ranking:Integer=1"}, service = StatusCodeService.class)
+public class StatusCodeUtil implements StatusCodeService
 {
 
     /** The Constant SEPARATOR. */
     private static final String SEPARATOR = "";
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(StatusCodeUtil.class);
-    private ResourceBundle resourceBundle;
+    private StatusCodeResourceBundleService resourceBundle;
+    private static StatusCodeUtil INSTANCE;
+
+
+    @Reference(unbind = "-")
+    protected void setCustomErrorResourceBundle(StatusCodeResourceBundleService resourceBundle)
+    {
+        this.resourceBundle = resourceBundle;
+    }
+
+
+    @Activate
+    public void activate()
+    {
+        logger.info("StatusCodeUtil Error Resource Bundle Deployed !");
+        INSTANCE = this;
+    }
 
 
     /**
      * Instantiates a new status code util.
      */
-    private StatusCodeUtil()
+    public StatusCodeUtil()
     {
-        setResourceBundle(ResourceBundle.getBundle("content.Error_Messages", UTF8Control.INSTANCE));
-    }
-
-    /**
-     * The Class StatusCodeUtilSingletonHelper.
-     */
-    public static class StatusCodeUtilSingletonHelper
-    {
-
-        /** The Constant INSTANCE. */
-        private static final StatusCodeUtil INSTANCE = new StatusCodeUtil();
+        logger.info("StatusCodeUtil is reading the ResourceBundle" + INSTANCE);
     }
 
 
@@ -59,7 +60,7 @@ public final class StatusCodeUtil
      */
     public static StatusCodeUtil getInstance()
     {
-        return StatusCodeUtilSingletonHelper.INSTANCE;
+        return INSTANCE;
     }
 
 
@@ -125,12 +126,12 @@ public final class StatusCodeUtil
     }
 
 
-    private Long getValue(String errorKey)
+    public Long getValue(String errorKey)
     {
         Long value = 0L;
         try
         {
-            value = Long.valueOf(this.getResourceBundle().getString(errorKey));
+            value = Long.valueOf(this.getResourceBundle().getErrorKey(errorKey));
         }
         catch (MissingResourceException e)
         {
@@ -148,7 +149,7 @@ public final class StatusCodeUtil
      * @param args the args
      * @return the string
      */
-    private String createStatusMessage(String operation, String statusKey, String... args)
+    public String createStatusMessage(String operation, String statusKey, String... args)
     {
         String statusMessage = "";
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
@@ -173,7 +174,7 @@ public final class StatusCodeUtil
      * @param operationStatusKey the operation status key
      * @return the operation message
      */
-    private String getOperationMessage(Locale locale, String languageKey, String statusKey, String operationStatusKey)
+    public String getOperationMessage(Locale locale, String languageKey, String statusKey, String operationStatusKey)
     {
         String statusMessage = LanguageUtil.get(locale, languageKey);
         if (statusMessage.equalsIgnoreCase(operationStatusKey))
@@ -200,7 +201,7 @@ public final class StatusCodeUtil
      * @param operationStatusKey the operation status key
      * @return the operation language key
      */
-    private String getOperationLanguageKey(String operation, String statusKey, String operationStatusKey)
+    public String getOperationLanguageKey(String operation, String statusKey, String operationStatusKey)
     {
         if (StringUtils.isBlank(operation))
         {
@@ -220,7 +221,7 @@ public final class StatusCodeUtil
      * @param statusKey the status key
      * @return the operation status key
      */
-    private String getOperationStatusKey(String operation, String statusKey)
+    public String getOperationStatusKey(String operation, String statusKey)
     {
         if (StringUtils.isBlank(operation))
         {
@@ -240,7 +241,7 @@ public final class StatusCodeUtil
      * @param args the args
      * @return the string
      */
-    private String replaceArguments(String statusMessage, String[] args)
+    public String replaceArguments(String statusMessage, String[] args)
     {
         String messageToReplace = statusMessage;
         for (int argIndex = 0; argIndex < args.length; argIndex++)
@@ -261,7 +262,7 @@ public final class StatusCodeUtil
      * @param argIndex the arg index
      * @return the string
      */
-    private String replaceArgeument(String messageToReplace, String arg, int argIndex)
+    public String replaceArgeument(String messageToReplace, String arg, int argIndex)
     {
         if (StringUtils.isEmpty(arg))
         {
@@ -274,14 +275,8 @@ public final class StatusCodeUtil
     }
 
 
-    public ResourceBundle getResourceBundle()
+    public StatusCodeResourceBundleService getResourceBundle()
     {
         return resourceBundle;
-    }
-
-
-    public void setResourceBundle(ResourceBundle resourceBundle)
-    {
-        this.resourceBundle = resourceBundle;
     }
 }

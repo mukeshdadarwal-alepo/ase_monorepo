@@ -15,4 +15,4 @@ Import-Package:\
 	*
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \
-	com.liferay.blade.resource.bundle
+	com.alepo.se.administrator.api

@@ -38,6 +38,7 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import org.hibernate.exception.ConstraintViolationException;
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
@@ -55,6 +56,13 @@ public class DelegateHandler implements DelegateHandlerService
     private List<DelegatePreOperationListener> delegatePreOperationListeners = new ArrayList<DelegatePreOperationListener>();
     /** The delegate post operation listeners. */
     private List<DelegatePostOperationListener> delegatePostOperationListeners = new ArrayList<DelegatePostOperationListener>();
+
+
+    @Activate
+    public void activate()
+    {
+        _logger.info("DelegateHandler initialized!");
+    }
 
 
     //
