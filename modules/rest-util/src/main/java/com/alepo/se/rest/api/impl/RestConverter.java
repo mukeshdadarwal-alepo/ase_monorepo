@@ -30,6 +30,8 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
+import org.apache.commons.lang.StringUtils;
+
 
 public class RestConverter
 {
@@ -218,6 +220,14 @@ public class RestConverter
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
             context.setValue("performBy", user.getUserId());
+            if (StringUtils.isEmpty(user.getFullName()))
+            {
+                context.setSource(user.getScreenName().toLowerCase());
+            }
+            else
+            {
+                context.setSource(user.getFullName());
+            }
         }
         catch (PortalException e)
         {
