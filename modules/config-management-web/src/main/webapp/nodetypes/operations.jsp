@@ -25,10 +25,9 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 			var popupURL = '<%=addOps%>';
 				popupURL = popupURL+'&recId='+row['recId'];
 				console.log('popupURL:',popupURL);
-			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 450)">'+row['operationName']+' </a>';
+			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 470)">'+row['operationName']+' </a>';
 		}
 </script>
-Test Operations
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfOperations.recId,
 		table.ConfOperations.operationName,
