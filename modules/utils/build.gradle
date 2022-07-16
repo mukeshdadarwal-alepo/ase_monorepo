@@ -4,7 +4,8 @@ plugins {
 pmd {
     consoleOutput = false
     toolVersion = "6.21.0"
-    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+	ruleSetFiles = files("${rootDir}/codequality/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
 	ignoreFailures = true
 }
 dependencies {
