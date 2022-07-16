@@ -1,12 +1,31 @@
 plugins {
     id 'pmd'
+	id 'checkstyle'
 }
 pmd {
     consoleOutput = false
     toolVersion = "6.47.0"
-	ruleSetFiles = files("${rootDir}/codequality/AlepoCodeConventions_pmd.xml")
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
     ruleSets = []
 	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
 }
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
