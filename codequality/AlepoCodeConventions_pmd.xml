@@ -16,6 +16,7 @@
         <exclude name="OnlyOneReturn" />
         <!-- Requiring a constructor clutters up the code and doesn't add a lot of value. -->
         <exclude name="AtLeastOneConstructor" />
+        <exclude name="LocalVariableCouldBeFinal" />
     </rule>
     <rule ref="category/java/codestyle.xml/ClassNamingConventions">
         <properties>
@@ -99,4 +100,6 @@
             <property name="violationSuppressRegex" value="^Found 'UR'-anomaly.*"/>
         </properties>
     </rule>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/utils/.*</exclude-pattern>
+    <include-pattern>.*src/main/java/com/alepo/se/utils/ExtMysqlDialect.java</include-pattern>
 </ruleset>
