@@ -93,13 +93,11 @@
         <!-- are not beans. As it adds too much noise, I'm excluding it. -->
         <exclude name="BeanMembersShouldSerialize"/>
     </rule>
-    <rule ref="category/java/errorprone.xml/DataflowAnomalyAnalysis">
-        <properties>
-            <!-- There is a bug in PMD and it will trigger this rule in for (x : any-sort-of-collection) {} loops. -->
-            <!-- Turning off as the compiler would flag these anyway. -->
-            <property name="violationSuppressRegex" value="^Found 'UR'-anomaly.*"/>
-        </properties>
-    </rule>
-    <exclude-pattern>.*/src/main/java/com/alepo/se/utils/.*</exclude-pattern>
+    
+    <exclude-pattern>.*/modules/utils/.*</exclude-pattern>
     <include-pattern>.*src/main/java/com/alepo/se/utils/ExtMysqlDialect.java</include-pattern>
+
+    <exclude-pattern>.*/src/main/java/com/alepo/se/administrator/service/impl/.*</exclude-pattern>
+    <include-pattern>.*src/main/java/com/alepo/se/administrator/service/impl/SqlQueryLocalServiceImpl.java</include-pattern>
+
 </ruleset>
