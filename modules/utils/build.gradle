@@ -3,7 +3,7 @@ plugins {
 }
 pmd {
     consoleOutput = false
-    toolVersion = "6.21.0"
+    toolVersion = "6.47.0"
 	ruleSetFiles = files("${rootDir}/codequality/AlepoCodeConventions_pmd.xml")
     ruleSets = []
 	ignoreFailures = true
