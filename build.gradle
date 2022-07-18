@@ -10,8 +10,8 @@ buildscript {
     classpath 'com.palominolabs.gradle.task:gradle-git-clone-task:0.0.2'
   }
 }
-project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'common'}/${project.property('liferay.workspace.product.tomcat')}")
-project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'common'}/${project.property('liferay.workspace.product.tomcat')}")
+project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
+project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
 
 task cloneSomeRepo(type: com.palominolabs.gradle.task.git.clone.GitCloneTask) {
