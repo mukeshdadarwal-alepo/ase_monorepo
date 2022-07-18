@@ -8,5 +8,6 @@
 		<portlet id="managepipelinepermission" />
 		<portlet id="imposerestriction" />
 		<portlet id="rolelimits" />
+		<portlet id="applicationrole" />
 	</category>
 </display>
