@@ -90,8 +90,7 @@ public final class CMProcessingFactory
     /** The connection map. */
     private Map<String, MBeanServerConnection> connectionMap = new HashMap<String, MBeanServerConnection>();
     /** The file paths. */
-    private static String filePaths = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "configmanagement-5.2.3.1"
-            + File.separator + "WEB-INF" + File.separator;
+    private static String filePaths = System.getProperty("catalina.base") + File.separator + "temp" + File.separator + "configmanagement";
 
 
     /**
