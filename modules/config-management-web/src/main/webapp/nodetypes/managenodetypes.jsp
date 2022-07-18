@@ -27,5 +27,5 @@ resourceURL.setParameter("CMD", "managenodetype");
 	deleteVisible="false" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
-	popupWidthHeight="550,450">
+	popupWidthHeight="600,500">
 </alepo-datatable:datatable>

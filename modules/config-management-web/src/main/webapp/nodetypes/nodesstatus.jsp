@@ -175,8 +175,6 @@ function pushfunction(formId, data){
 	entityClass="<%=ConfNode.class.getName() %>"
 	hidddenColumnsIndex="0"
 	addVisible="false"
-	addMvcPath="/nodetypes/addnodetype.jsp"
-	updateMvcPath="/nodetypes/addnodetype.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="false" 
 	addUpdateWithPopup="true"

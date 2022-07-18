@@ -23,11 +23,25 @@ cloneNode.setParameter("nodeType", request.getParameter("nodeType"));
 cloneNode.setParameter("clone", "1");
 cloneNode.setParameter("mvcPath", "/nodetypes/addnode.jsp");
 
+String pushVariables = "appFilter=table.ConfNodes.nodeType:"+request.getParameter("nodeType");
+
+
 %>
 <script type="text/javascript">
 
 function onSuccessExecute(data){
 	oTableNodeList.draw(true);
+}
+function confNodepushfunction(formId, data){
+		data['appFilter']='table.ConfNodes.nodeType:<%=request.getParameter("nodeType")%>';
+}
+function openAddButton(){
+    modalPopup('Add Node', '<%=addNode.toString()%>',550,450);
+}
+function cloneNodeData(id){
+	var url = '<%=cloneNode%>';	
+	addContentsPopup('Clone Node', url + "&recId=" + id, 550,450);
+	return false;
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
@@ -41,12 +55,22 @@ function onSuccessExecute(data){
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"
 	entityClass="<%=ConfNode.class.getName() %>"
-	addVisible="true"
+	addVisible="false"
 	addMvcPath="/nodetypes/addnode.jsp"
 	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true"
+	beforecallbackfunction="confNodepushfunction"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
 	popupWidthHeight="550,450">
+	<fnrender columnIndex="3">
+		var b =  '<input type="button" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
+	    return b;
+		
+	</fnrender>
+	
+     <actionHTML>
+        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Node" onClick="openAddButton();"/>
+    </actionHTML>
 	</alepo-datatable:datatable>

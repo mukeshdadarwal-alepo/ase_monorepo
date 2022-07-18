@@ -45,6 +45,7 @@
 	});	
 	
 	
+	
 	function checkExtension(){
 		return true;
 	}	
@@ -86,6 +87,9 @@
 		} 
 		return true;
 	}
+	function onSuccessExecute(data){
+		oTableTraceConfigurationsList.draw(true);
+	 }
 	
 </script> 
 
