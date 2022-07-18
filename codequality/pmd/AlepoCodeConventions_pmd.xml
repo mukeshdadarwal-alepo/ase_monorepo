@@ -98,6 +98,7 @@
     <include-pattern>.*src/main/java/com/alepo/se/utils/ExtMysqlDialect.java</include-pattern>
 
     <exclude-pattern>.*/src/main/java/com/alepo/se/administrator/service/impl/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/administrator/*/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/workflow/*/.*</exclude-pattern>
     <include-pattern>.*src/main/java/com/alepo/se/administrator/service/impl/SqlQueryLocalServiceImpl.java</include-pattern>
-
 </ruleset>
