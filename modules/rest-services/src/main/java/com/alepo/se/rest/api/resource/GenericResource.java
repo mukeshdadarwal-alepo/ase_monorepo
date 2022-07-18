@@ -146,18 +146,6 @@ public class GenericResource extends RestResource
             MultivaluedMap<String, String> formParams, @Context HttpServletRequest httpServletRequest)
     {
         formParams.add("operation", operationName);
-        /*
-         * ConfNodeType confNodeType =
-         * ConfNodeTypeLocalServiceUtil.createConfNodeType(CounterLocalServiceUtil.
-         * increment(ConfNodeType.class.getName())); confNodeType.setTypeName("typeName");
-         * confNodeType.setDescription("description");
-         * ConfNodeTypeLocalServiceUtil.addConfNodeType(confNodeType); // ConfNode
-         * confNode =
-         * ConfNodeLocalServiceUtil.createConfNode(CounterLocalServiceUtil.increment(
-         * ConfNode.class.getName())); confNode.setPort(8888);
-         * ConfNodeLocalServiceUtil.addConfNode(confNode);
-         */
-        //
         RestResponse restResponse = this.getRestLocalService().initializePipeline();
         return restResponse.createResponse(true);
     }
