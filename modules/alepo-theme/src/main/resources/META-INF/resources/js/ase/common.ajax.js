@@ -208,7 +208,7 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 		beforeSubmit : function() {
 			clearAlert();
 			if ($('#' + formId).valid()) {
-				actionHTML = $('#' + formId).find('.actions').html();
+				//actionHTML = $('#' + formId).find('.actions').html();
 				showProgressAlert($('#' + formId), "Processing request!");
 				return true;
 			}
@@ -235,7 +235,8 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 				showErrorAlert($('#' + formId), data.statusText);
 			}
 			
-			$('#' + formId).find('.actions').html(actionHTML);
+			//$('#' + formId).find('.actions').html(actionHTML);
+			resetProgressAlert($('#' + formId));
 			/**
 			 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
 			 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
@@ -321,13 +322,16 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
  */
 function showProgressAlert(formId, statusText) {
 	console.log('formId, statusText',formId, statusText)
-	$(formId)
-			.before(
-					'<div class="alert alert-dismissible alert-info processing" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Info:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$(formId).find('.actions').html(
-			'<span class="processing">&nbsp;</span>');
+	$(formId).find('.actions').find('input').each(function() {
+	  Liferay.Util.toggleDisabled(this,true);
+	});
+	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+}
+function resetProgressAlert(formId){
+	$(formId).find('.actions').find('input').each(function() {
+		  Liferay.Util.toggleDisabled(this,false);
+	});
+	$('.'+$(formId).attr('id')+'_processing_img').hide();
 }
 /**
  * 
@@ -343,6 +347,15 @@ function showSuccessAlert(formId, statusText) {
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
 	$('.alert').fadeOut(10000);
+	Liferay.Util.openToast({
+		title: 'Success:',
+		message: statusText,
+		toastProps: {
+			autoClose: 10000,
+		},
+		type: 'success',
+	});
+	
 }
 /**
  * 
@@ -357,6 +370,14 @@ function showErrorAlert(formId, statusText) {
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
 	$('.alert').fadeOut(10000);
+	Liferay.Util.openToast({
+		title: 'Error:',
+		message: statusText,
+		toastProps: {
+			autoClose: 10000,
+		},
+		type: 'danger',
+	});
 }
 function clearAlert() {
 	$('.alert').remove();
