@@ -9,76 +9,114 @@ import java.util.Locale;
 
 import javax.portlet.ActionRequest;
 
-public class UserThreadObject {
 
-	private User user_;
-	private String remoteIp_;
-	private String selfcareUserIp_;
-	private Locale userLocale;
-	private ActionRequest actionRequest;
+public class UserThreadObject
+{
 
-	public UserThreadObject(User user) {
-		this.user_ = user;
-	}
+    private User user;
+    private String remoteIp;
+    private String selfcareUserIp;
+    private Locale userLocale;
+    private ActionRequest actionRequest;
 
-	public UserThreadObject(User user, String remoteIp) {
-		this.user_ = user;
-		this.remoteIp_ = remoteIp;
-	}
 
-	public UserThreadObject(User user, String remoteIp, String selfcareUserIp) {
-		this.user_ = user;
-		this.remoteIp_ = remoteIp;
-		this.setSelfcareUserIp_(selfcareUserIp);
-	}
+    public UserThreadObject(User user)
+    {
+        this.user = user;
+    }
 
-	public void setUser(User user) {
-		this.user_ = user;
-	}
 
-	public void setRemoteIp(String remoteIp) {
-		this.remoteIp_ = remoteIp;
-	}
+    public UserThreadObject(User user, String remoteIp)
+    {
+        this.user = user;
+        this.remoteIp = remoteIp;
+    }
 
-	public String getRemoteIp() {
-		return remoteIp_;
-	}
 
-	public ActionRequest getActionRequest() {
-		return actionRequest;
-	}
+    public UserThreadObject(User user, String remoteIp, String selfcareUserIp)
+    {
+        this.user = user;
+        this.remoteIp = remoteIp;
+        this.setselfcareUserIp(selfcareUserIp);
+    }
 
-	public void setActionRequest(ActionRequest actionRequest) {
-		this.actionRequest = actionRequest;
-	}
 
-	public User getUser() {
-		if (user_ == null) {
-			LogFactoryUtil.getLog(this.getClass()).fatal("Not sure how User Object is Null."
-					+ " This should ideally never occur, " + "just in case returning Default User");
-			try {
+    public void setUser(User user)
+    {
+        this.user = user;
+    }
 
-				return UserLocalServiceUtil.getUser(ServiceContextThreadLocal.getServiceContext().getGuestOrUserId());
 
-			} catch (Exception e) {
-			}
-		}
-		return user_;
-	}
+    public void setRemoteIp(String remoteIp)
+    {
+        this.remoteIp = remoteIp;
+    }
 
-	public String getSelfcareUserIp_() {
-		return selfcareUserIp_;
-	}
 
-	public void setSelfcareUserIp_(String selfcareUserIp_) {
-		this.selfcareUserIp_ = selfcareUserIp_;
-	}
+    public String getRemoteIp()
+    {
+        return remoteIp;
+    }
 
-	public Locale getUserLocale() {
-		return userLocale;
-	}
 
-	public void setUserLocale(Locale userLocale) {
-		this.userLocale = userLocale;
-	}
+    public ActionRequest getActionRequest()
+    {
+        return actionRequest;
+    }
+
+
+    public void setActionRequest(ActionRequest actionRequest)
+    {
+        this.actionRequest = actionRequest;
+    }
+
+
+    public User getUser()
+    {
+        if (user == null)
+        {
+            LogFactoryUtil.getLog(this.getClass())
+                    .fatal("Not sure how User Object is Null." + " This should ideally never occur, " + "just in case returning Default User");
+            try
+            {
+                return UserLocalServiceUtil.getUser(ServiceContextThreadLocal.getServiceContext().getGuestOrUserId());
+            }
+            catch (Exception e)
+            {
+            }
+        }
+        return user;
+    }
+
+
+    public String getselfcareUserIp()
+    {
+        return selfcareUserIp;
+    }
+
+
+    public void setselfcareUserIp(String selfcareUserIp)
+    {
+        this.selfcareUserIp = selfcareUserIp;
+    }
+
+
+    public Locale getUserLocale()
+    {
+        return userLocale;
+    }
+
+
+    public void setUserLocale(Locale userLocale)
+    {
+        this.userLocale = userLocale;
+    }
+
+
+    @Override
+    public String toString()
+    {
+        return "{user:" + user + ", remoteIp: " + remoteIp + ", selfcareUserIp:" + selfcareUserIp + ", userLocale:" + userLocale
+                + ", actionRequest:" + actionRequest + "}";
+    }
 }
