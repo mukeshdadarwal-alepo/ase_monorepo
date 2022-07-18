@@ -208,3 +208,12 @@ SUCCESS: The successful result is a list of all the artifacts needed to run
 without any resolution errors.
 FAILURE: A failure will indicate missing a requirement. Correct the missing
 requirement and rerun the task.
+
+
+
+
+### Custom gradle tasks for EMS
+distBundle task depends on copyPipelineFile, copyLanguageAndErrorCodeFile, copyDatabase
+
+gradlew sonarqube -Dsonar.login=c2945eb279c3d68e8c2c5bc92cf22cb3913d6512
+gradlew :modules:utils:sonarqube -Dsonar.login=c2945eb279c3d68e8c2c5bc92cf22cb3913d6512
