@@ -1,14 +1,19 @@
 <%@ include file="../init.jsp"%>
 
 <%
-PortletURL addtrace = renderResponse.createRenderURL();
+//PortletURL addtrace = renderResponse.createRenderURL();
+PortletURL addtrace = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
 addtrace.setWindowState(LiferayWindowState.POP_UP);
 addtrace.setParameter("mvcPath", "/nodetypes/addtrace.jsp");
 addtrace.setParameter("CMD", "addtrace");
 addtrace.setParameter("ENTITY", TraceConfigurations.class.getName());
 addtrace.setParameter("nodeType", request.getParameter("nodeType"));
+addtrace.setParameter("global", request.getParameter("global"));
 
-PortletURL showlogs =renderResponse.createRenderURL();
+
+//PortletURL showlogs =renderResponse.createRenderURL();
+PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("CMD", "showlog");
 showlogs.setParameter("nodeId",request.getParameter("nodeType"));
@@ -16,7 +21,8 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 
 
 
-PortletURL showTracelogs =renderResponse.createRenderURL();
+//PortletURL showTracelogs =renderResponse.createRenderURL();
+PortletURL showTracelogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showTracelogs.setWindowState(LiferayWindowState.POP_UP);
 showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("CMD", "showTracelogs");
@@ -41,15 +47,17 @@ DisableTrace.setParameter("commandName", "DisableTrace");
 DisableTrace.setParameter("global", request.getParameter("global"));
 
 
- PortletURL traceLogs = renderResponse.createRenderURL();
+ //PortletURL traceLogs = renderResponse.createRenderURL();
+ PortletURL traceLogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
  traceLogs.setWindowState(LiferayWindowState.POP_UP);
  traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
  traceLogs.setParameter("CMD", "traceLogs");
  traceLogs.setParameter("nodeType", request.getParameter("nodeType"));
  traceLogs.setParameter("global", "1");
 
-PortletURL showClusterlogs =renderResponse.createRenderURL();
-showClusterlogs.setParameter("CMD", "/nodetypes/confnodes_list.jsp");
+//PortletURL showClusterlogs =renderResponse.createRenderURL();
+PortletURL showClusterlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+showClusterlogs.setParameter("CMD", "/nodetypes/confnodelist.jsp");
 showClusterlogs.setParameter("CMD", "showClusterlogs");
 showClusterlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showClusterlogs.setParameter("nodeType",request.getParameter("nodeType"));
@@ -64,7 +72,7 @@ OCS_HOME=OCS_HOME+"/Logs/Trace";
 
 LogPath logpath=null;
 
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(
                             PropertyFactoryUtil.forName("path").eq(OCS_HOME));
 
                          
@@ -86,6 +94,7 @@ if (listLogPath != null && listLogPath.size() > 0)
 String globalValue = GetterUtil.getString(request.getParameter("global"));
 addtrace.setParameter("global",globalValue);
 
+String pushVariables = "appFilter=table.TraceConfigurations.nodeType:"+request.getParameter("nodeType")+",table.TraceConfigurations.isGlobal:"+request.getParameter("global");
 
 %>
 
@@ -93,6 +102,10 @@ addtrace.setParameter("global",globalValue);
 
 function onSuccessExecute(data){
 	oTableTraceConfigurationsList.draw(true);
+}
+
+function traceConfigurationsPushfunction(formId, data){
+	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 
 function showEditPopup(id){
@@ -116,12 +129,12 @@ function Trace(data){
 	if(recid[3] === "false"){
 		var url='<%=EnableTrace.toString()%>';
 		url = url + "&recId=" + recid[0];
-		javascript: Enabletrace('EnableTrace',data, url,oTableevent,'#alepo-nodes-list','','json');loadTreeView();
+		javascript: Enabletrace('EnableTrace',data, url,oTableTraceConfigurationsList,'#alepo-nodes-list','','json');loadTreeView();
 	}
 	else{
 		var url='<%=DisableTrace.toString()%>';
 		url = url + "&recId=" + recid[0];		
-		javascript: Disabletrace('DisableTrace',data, url,oTableevent,'#alepo-nodes-list','','json');loadTreeView();
+		javascript: Disabletrace('DisableTrace',data, url,oTableTraceConfigurationsList,'#alepo-nodes-list','','json');loadTreeView();
 	}
 }
 
@@ -133,13 +146,17 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 	if(param == "EnableTrace") {
 			if (typeof message != "undefined" && message.length > 0){
 				msg = message;
+				console.log("EnableTrace msg: "+msg);
+
 			}
 			else{
 				msg = "Are you sure you want to EnableTrace?";
+				
 			}
 			var postData=data;
 			
 			url = url + "&Tracecmd=" + data;
+			console.log("Tracecmd url: "+url);
 					
 			if(confirm(msg)) {		
 				if (responseType=='json'){
@@ -161,7 +178,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 							if(data.statusCode == 0)
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-								oTable.fnDraw(true);
+								oTable.draw(true);
 								try
 					    		{
 					    			onSuccessExecute(data);
@@ -206,7 +223,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {
@@ -219,7 +236,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 							}catch(err){
 								// do nothing
 							}
-							oTable.fnDraw(false);
+							oTable.draw(false);
 							$.unblockUI();
 						},error:function(){
 							if(typeof(onfailureExecute) == "function"){
@@ -268,7 +285,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 							if(data.statusCode == 0)
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-								oTable.fnDraw(true);
+								oTable.draw(true);
 								try
 					    		{
 					    			onSuccessExecute(data);
@@ -313,7 +330,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
 							return true;
 						},
 						success: function(result) {
@@ -326,7 +343,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 							}catch(err){
 								// do nothing
 							}
-							oTable.fnDraw(false);
+							oTable.draw(false);
 							$.unblockUI();
 						},error:function(){
 							if(typeof(onfailureExecute) == "function"){
@@ -338,7 +355,15 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 			}
 		} 
 }
-
+function traceLogPushfunction(formId, data){
+	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
+}
+function editURL(row){
+	var popupURL = '<%=addtrace%>';
+		popupURL = popupURL+'&recId='+row['recId'];
+		console.log('popupURL:',popupURL);
+	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 650 , 580)">'+row['attributeName']+' </a>';
+}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"
 	datatableColumns="table.TraceConfigurations.recId,
@@ -360,12 +385,12 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="false" 
+	deleteCMD="deletetrace"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
 	<fnrender columnIndex="1">
-		var checkboxHtml =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['attributeName']+' </a>';
-	     return checkboxHtml;
+		return editURL(row);                  						
 	</fnrender>
 	
 	<fnrender columnIndex="3">
@@ -377,6 +402,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 		return checkboxHtml;
 	</fnrender>
 	<fnrender columnIndex="5">
+	
 		if(row['TraceFlag']=="false"){
 			var checkboxHtml =  '<input type="button" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
 		}
@@ -387,8 +413,5 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 										
 	</fnrender>	
 	
-	   <fnrender columnIndex="8">
-	  	var checkboxHtml =  '<input type="checkbox" name="deleteItem"' +  'value="'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+'"' + ' onclick="checkAllRev(this);" />';
-		return checkboxHtml;
-	   </fnrender>
+	  
 </alepo-datatable:datatable>
