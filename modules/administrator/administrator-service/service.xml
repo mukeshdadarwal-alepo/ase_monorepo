@@ -255,4 +255,14 @@
 			<finder-column name="clientIp" />
 		</finder>
 	</entity>
+	
+	<!-- SubSystems entiry added from EMS  -->
+	<entity name="SubSystems" table="subsystems"
+		local-service="true" cache-enabled="false" remote-service="false">
+		<column name="subSystemIndex" type="long" primary="true"
+			db-name="SubSystemIndex"></column>
+		<column name="subSystemId" type="String" db-name="SubSystemId"></column>
+		<column name="subSystemType" type="String"
+			db-name="SubSystemType"></column>
+	</entity>
 </service-builder>

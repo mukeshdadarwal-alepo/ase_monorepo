@@ -33,6 +33,7 @@ import com.alepo.se.administrator.service.persistence.PipelineOperationsPersiste
 import com.alepo.se.administrator.service.persistence.PipelineProcessorsPersistence;
 import com.alepo.se.administrator.service.persistence.ServerNodePersistence;
 import com.alepo.se.administrator.service.persistence.SqlQueryPersistence;
+import com.alepo.se.administrator.service.persistence.SubSystemsPersistence;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPersistence;
 import com.alepo.se.administrator.service.persistence.TransactionHandlerPersistence;
@@ -550,6 +551,9 @@ public abstract class SystemConfigurationsLocalServiceBaseImpl
 
 	@Reference
 	protected SqlQueryPersistence sqlQueryPersistence;
+
+	@Reference
+	protected SubSystemsPersistence subSystemsPersistence;
 
 	protected SystemConfigurationsLocalService systemConfigurationsLocalService;
 
