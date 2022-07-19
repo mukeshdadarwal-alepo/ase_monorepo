@@ -50,3 +50,8 @@ task hello {
 }
 
 distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile).dependsOn(copyDatabase)
+
+if (project.hasProperty("skipCheck")) {
+  gradle.startParameter.excludedTaskNames += "check"
+  gradle.startParameter.excludedTaskNames += "sonarqube"
+}
