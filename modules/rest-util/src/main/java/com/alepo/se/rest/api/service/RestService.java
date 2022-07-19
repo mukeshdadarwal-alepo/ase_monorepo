@@ -17,6 +17,7 @@ import com.alepo.se.rest.api.pojo.RestResponse;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
+import javax.ws.rs.core.Response;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -47,4 +48,7 @@ public interface RestService
 
 
     public RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest);
+
+
+    public RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams);
 }

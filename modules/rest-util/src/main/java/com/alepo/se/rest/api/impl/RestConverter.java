@@ -209,6 +209,11 @@ public class RestConverter
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "User not found!");
             }
+            else if (!user.isActive())
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
+                        "System user account is not Active");
+            }
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
             serviceContext.setUserId(user.getUserId());
             if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
