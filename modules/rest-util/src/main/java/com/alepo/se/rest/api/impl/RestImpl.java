@@ -158,24 +158,4 @@ public class RestImpl implements RestService
         SqlQueriesUtil.getInstance().clearAllQueries();
         return RestConverter.createRestResponse(delegateResponse);
     }
-
-
-    @Override
-    public RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
-    {
-        DelegateResponse delegateResponse = DelegateResponse.createResponse();
-        delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
-                BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND);
-        return RestConverter.createRestResponse(delegateResponse);
-    }
-
-
-    @Override
-    public RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams)
-    {
-        DelegateResponse delegateResponse = DelegateResponse.createResponse();
-        String operationName = GetterUtil.getString(queryParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK);
-        delegateResponse.setStatusKey(operationName, "INVALID_PARAMETER_NAME", queryParams.entrySet().stream().findFirst().get().getKey());
-        return RestConverter.createRestResponse(delegateResponse);
-    }
 }
