@@ -36,8 +36,18 @@
 				mapStringBuilder.append("=");
 				mapStringBuilder.append(((Object[])obj)[0]);
 			}
+			
+			List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+			
+			
 %>
 <script type="text/javascript">
+
+	var subSystemsMap = new Map();
+	<%	for(SubSystems system:subSystemsList){%>
+		subSystemsMap.set("<%=system.getSubSystemIndex()%>","<%=system.getSubSystemId()%>");
+	<%}	%>
+
 	var aoData = {};
 	function returnRenderURL(dataValue, displayValue)
 	{
@@ -161,23 +171,14 @@
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
-          =All,1=Admin,2=WSRC,3=Dunning,4=Billing
+          <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>
 	 <searchColumnValues columnName="table.b.configGroup">
           =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
 	<fnrender columnIndex="1">
-		console.log('data:',data," configGroup:",row['configGroup']);
-		if(data==1){   
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'admin');
-		}else if (data==2){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'wsrc');
-		}else if(data==3){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'dunning');
-		}else if(data==4){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'billing');
-		}
-		return data;
+		console.log('data:',data," configGroup:",row['configGroup'],subSystemsMap.get(data));
+		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
 	</fnrender>
 	<fnrender columnIndex="4">
 		return wrapAndShrinkWord(data);
