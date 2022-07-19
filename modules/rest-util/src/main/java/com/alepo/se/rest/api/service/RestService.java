@@ -45,10 +45,4 @@ public interface RestService
 
 
     public RestResponse clearQueries();
-
-
-    public RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest);
-
-
-    public RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams);
 }
