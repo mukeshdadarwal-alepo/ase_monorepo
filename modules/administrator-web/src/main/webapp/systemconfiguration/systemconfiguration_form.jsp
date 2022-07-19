@@ -71,25 +71,27 @@
 							<td>	
 
 							<%
-							if (mode.equals("form") || mode.equals("clone") || mode.equals("edit")){
+							List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+							if (mode.equals("form") || mode.equals("clone")){
 							
 							 %>
 
 								<select name="<portlet:namespace/>subSystemIndex" class="required" >
 									<option value="">------  Select  ------</option>
-									
-                					<option value="1" <%=subSystemIndex == 1?"selected":""%>>Admin</option>
-                					<option value="2" <%=subSystemIndex == 2?"selected":""%>>WSRC</option>
-                					<option value="3" <%=subSystemIndex == 3?"selected":""%>>Dunning</option>
-				                 	<option value="4" <%=subSystemIndex == 4?"selected":""%>>Billing</option>
-	
+									<%
+                					for(SubSystems subSystems:subSystemsList){%>
+                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+									<%}%>
 								</select>
 								<%}else{ %>
 								<select name="<portlet:namespace/>subSystemIndextemp" disabled="disabled">
 									<option value="">------  Select  ------</option>
-                					<option value=""></option>
+                					<%
+                					for(SubSystems subSystems:subSystemsList){%>
+                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+									<%}%>
 								</select>
-								<input type="hidden" name="<portlet:namespace/>subSystemIndex" value=""/>
+								<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="<%=subSystemIndex %>"/>
 								<%}%>
 							</td>
 						</tr>
