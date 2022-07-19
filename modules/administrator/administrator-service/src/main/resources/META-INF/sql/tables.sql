@@ -147,6 +147,12 @@ create table sqlquery (
 	description VARCHAR(75) null
 );
 
+create table subsystems (
+	SubSystemIndex LONG not null primary key,
+	SubSystemId VARCHAR(75) null,
+	SubSystemType VARCHAR(75) null
+);
+
 create table systemconfigurations (
 	SubSystemIndex LONG not null,
 	ConfigGroup VARCHAR(75) not null,

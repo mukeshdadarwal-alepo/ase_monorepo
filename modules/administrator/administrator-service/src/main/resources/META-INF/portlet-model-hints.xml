@@ -128,6 +128,11 @@
 		<field name="databasetype" type="String" />
 		<field name="description" type="String" />
 	</model>
+	<model name="com.alepo.se.administrator.model.SubSystems">
+		<field name="subSystemIndex" type="long" />
+		<field name="subSystemId" type="String" />
+		<field name="subSystemType" type="String" />
+	</model>
 	<model name="com.alepo.se.administrator.model.SystemConfigurations">
 		<field name="subSystemIndex" type="long" />
 		<field name="configGroup" type="String" />
