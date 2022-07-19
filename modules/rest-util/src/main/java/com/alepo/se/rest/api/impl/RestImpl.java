@@ -96,7 +96,6 @@ public class RestImpl implements RestService
         {
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
-            // delegateResponse.getKeyparamMap().putAll(context.getKeyparamMap());
         }
         catch (AlepoCustomException ae)
         {
@@ -167,6 +166,16 @@ public class RestImpl implements RestService
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
                 BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND);
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    @Override
+    public RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams)
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        String operationName = GetterUtil.getString(queryParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK);
+        delegateResponse.setStatusKey(operationName, "INVALID_PARAMETER_NAME", queryParams.entrySet().stream().findFirst().get().getKey());
         return RestConverter.createRestResponse(delegateResponse);
     }
 }
