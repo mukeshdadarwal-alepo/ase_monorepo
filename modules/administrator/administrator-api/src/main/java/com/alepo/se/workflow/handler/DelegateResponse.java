@@ -13,8 +13,11 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentSkipListMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -27,6 +30,7 @@ import org.apache.commons.lang.StringUtils;
 public class DelegateResponse implements DelegateResponseIntf
 {
 
+    private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
     /** The keyparam map. */
     private Map<String, Object> keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
     /** The status code. */
@@ -253,5 +257,17 @@ public class DelegateResponse implements DelegateResponseIntf
     public static DelegateResponse createResponse()
     {
         return new DelegateResponse();
+    }
+
+
+    public Set<Long> getSuccessStatusCodes()
+    {
+        return successStatusCodes;
+    }
+
+
+    public void setSuccessStatusCodes(Set<Long> successStatusCodes)
+    {
+        this.successStatusCodes = successStatusCodes;
     }
 }

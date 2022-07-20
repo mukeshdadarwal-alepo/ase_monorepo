@@ -80,7 +80,7 @@ public class DelegateFactory
         }
         if (_processorMap.containsKey(className))
         {
-            _logger.info("Delegate already present in factory appending instance of new characteristcs : config: "
+            _logger.debug("Delegate already present in factory appending instance of new characteristcs : config: "
                     + constParam + ", delegate: " + className);
             Map<String, RequestProcessorAbstract> map = _processorMap.get(className);
             map.put(constParam, requestProcessorAbstract);
