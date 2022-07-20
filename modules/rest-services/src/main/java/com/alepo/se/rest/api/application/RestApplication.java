@@ -34,7 +34,7 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 public class RestApplication extends Application
 {
 
-    @Reference
+    @Reference(target = "(component.name=com.alepo.se.rest.api.application.RestImpl)")
     public void setRestLocalService(RestService restService)
     {
         this._restLocalService = restService;
