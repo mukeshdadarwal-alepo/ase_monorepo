@@ -7,4 +7,7 @@ public interface DelegateResponseIntf
 
 
     String getStatusMessage();
+
+
+    String getStatusKey();
 }
