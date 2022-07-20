@@ -31,7 +31,11 @@ task copyPipelineFile(type: Copy) {
 }
 
 task copyLanguageAndErrorCodeFile(type: Copy) {
-	from ('modules/administrator/administrator-api/src/main/resources') {
+	from ('modules/aaa-server/aaa-server-api/src/main/resources') {
+	exclude 'com'
+	include '**/*.properties'
+	}
+  from ('modules/administrator/administrator-api/src/main/resources') {
 	exclude 'com'
 	include '**/*.properties'
 	}
