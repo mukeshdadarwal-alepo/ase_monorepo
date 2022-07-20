@@ -13,7 +13,20 @@
  */
 package com.alepo.se.rest.api.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
+import com.alepo.se.rest.api.util.RestConverter;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.PipelineImportHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
@@ -25,29 +38,133 @@ import org.osgi.annotation.versioning.ProviderType;
 public interface RestService
 {
 
-    public RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
+    Log _logger = LogFactoryUtil.getLog(RestService.class);
 
 
-    public RestResponse post(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
+    public DelegateHandlerService getDelegateHandlerService();
 
 
-    public RestResponse put(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
+    public default RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse delete(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest);
+    public default RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest);
+    public default RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams);
+    public default RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        try
+        {
+            DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
+            delegateResponse = this.getDelegateHandlerService().process(context);
+        }
+        catch (AlepoCustomException ae)
+        {
+            delegateResponse.setStatus(ae);
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse initializePipeline();
+    public default RestResponse importPipeline()
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.importPipeline();
+        }
+        catch (RuntimeException e)
+        {
+            _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse importPipeline();
+    public default RestResponse initializePipeline()
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("initializePipeline", BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
+            PipelineImportHelper helper = new PipelineImportHelper();
+            helper.initializePipeline();
+        }
+        catch (RuntimeException e)
+        {
+            _logger.debug("RuntimeException ..." + e.getLocalizedMessage());
+        }
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 
 
-    public RestResponse clearQueries();
+    public default RestResponse clearQueries()
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey("clearQueries", BasicErrorCodes.KEY_SUCCESS);
+        SqlQueriesUtil.getInstance().clearAllQueries();
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse notFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
+                BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND);
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
+    public default RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams)
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        String operationName = GetterUtil.getString(queryParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK);
+        delegateResponse.setStatusKey(operationName, "INVALID_PARAMETER_NAME", queryParams.entrySet().stream().findFirst().get().getKey());
+        return RestConverter.createRestResponse(delegateResponse);
+    }
 }
