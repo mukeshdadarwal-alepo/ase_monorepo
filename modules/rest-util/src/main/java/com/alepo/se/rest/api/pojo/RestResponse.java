@@ -171,7 +171,6 @@ public class RestResponse
         }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            // repObjKeyParam.put("response", getKeyParam());
             Iterator<String> iterator = getKeyParam().keySet().iterator();
             while (iterator.hasNext())
             {
@@ -228,16 +227,27 @@ public class RestResponse
 
     private String toStringWithoutErrorCode()
     {
-        String message = "";
+        JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+        String arrayResponseKey = "response";
+        if (getKeyParam() != null && getKeyParam().keySet().contains("listName"))
+        {
+            arrayResponseKey = String.valueOf(getKeyParam().get("listName"));
+            getKeyParam().remove("listName");
+        }
         if (getKeyParam() != null && getKeyParam().length() > 0)
         {
-            message = getKeyParam().toString();
+            Iterator<String> iterator = getKeyParam().keySet().iterator();
+            while (iterator.hasNext())
+            {
+                String key = (String) iterator.next();
+                repObjKeyParam.put(key, getKeyParam().get(key));
+            }
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
         {
-            message = getKeyParamArray().toString();
+            repObjKeyParam.put(arrayResponseKey, getKeyParamArray());
         }
-        return message;
+        return repObjKeyParam.toString();
     }
 
 
