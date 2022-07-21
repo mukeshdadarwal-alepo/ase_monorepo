@@ -1,3 +1,73 @@
 <%@ include file="../init.jsp"%>
+<%
+String strutsPath = "/ase/confmanage_action";
+String FileName= request.getParameter("filePath");
 
-confnodelist.jsp
+
+//PortletURL showlogs =renderResponse.createRenderURL();
+PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+//showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
+showlogs.setParameter("CMD", "showlog");
+showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
+
+//Added for new requ on 25-11-14
+//PortletURL showTracelogs =renderResponse.createRenderURL();
+PortletURL showTracelogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
+showTracelogs.setParameter("CMD", "showTracelogs");
+showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
+
+/// Dynamic Query to get log's folder recid.
+String OCS_HOME = "";
+OCS_HOME=System.getenv("OCS_HOME");
+OCS_HOME=OCS_HOME+"/Logs/Trace";
+LogPath logpath=null;
+
+DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
+                            PropertyFactoryUtil.forName("path").eq(OCS_HOME));
+
+                         
+                            
+List<LogPath> listLogPath = (List) LogPathLocalServiceUtil.dynamicQuery(query);
+
+if (listLogPath != null && listLogPath.size() > 0)
+ {
+   logpath = listLogPath.get(0);
+   showlogs.setParameter("recId",Long.toString(logpath.getRecId()));
+   showTracelogs.setParameter("recId",Long.toString(logpath.getRecId()));
+}                            
+
+%>
+	   
+<script>
+
+
+function loadLogs(id){
+	
+	loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace=<%=FileName%>&nodeId='+id);	
+}
+
+</script>
+<alepo-datatable:datatable tableIdentifier="oTableConfnodes"
+	datatableColumns="table.confnodes.RECID,
+	table.confnodes.HOST,
+	view"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
+	sAjaxSource="<%=resourceURL.toString() %>"
+	queryId="ConfNodes.list"
+	languageKeyPrefix="NODETYPES_FOLDERPATH"
+	entityClass="<%=ConfNode.class.getName() %>"
+	hidddenColumnsIndex="0"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addVisible="false"
+	deleteVisible="false" showUpdateLink="false" 
+	addUpdateWithPopup="false"
+	linkColumnIndex="1"
+	popupWidthHeight="600,550">
+	
+	<fnrender columnIndex="2">
+		var checkboxHtml =  '<input type="button" value="View Logs" id="confnodelist" onClick=\'loadLogs('+row['RECID']+');Liferay.Popup.close(this);\'>';	
+	    return checkboxHtml;
+	</fnrender>
+	
+	</alepo-datatable:datatable>

@@ -1,2 +1,66 @@
 <%@ include file="../init.jsp"%>
-showtracelosgs
+<%
+ 	int recId = Integer.parseInt(request.getParameter("recId"));
+	LogPath record = LogPathLocalServiceUtil.getLogPath(recId);	
+/* 	int nodeId = Integer.parseInt(request.getParameter("nodeId"));
+	ConfNode node = ConfNodeLocalServiceUtil.getConfNode(nodeId);	
+ */
+ 
+	//added ajax specific code
+	String strutsActionPath = "/ase/confmanage_action";
+	//actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/showlog.jsp");
+	//actionURL.setParameter("CMD", "process");
+	actionURL.setParameter("CMD", "showlogs");
+	actionURL.setParameter("recId",request.getParameter("recId"));
+	actionURL.setParameter("nodeId",request.getParameter("nodeId"));
+	
+	ResourceURL serverProcessingPath = renderResponse.createResourceURL();
+	//serverProcessingPath.setParameter("struts_action", strutsActionPath);
+	serverProcessingPath.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
+	serverProcessingPath.setParameter("CMD", "showTracelogs");	
+	serverProcessingPath.setParameter("recId",request.getParameter("recId"));
+	serverProcessingPath.setParameter("nodeId",request.getParameter("nodeId"));
+	serverProcessingPath.setParameter("traceInstace",request.getParameter("traceInstace"));
+	
+	String traceInstance = request.getParameter("traceInstace").toString()+"/";
+	
+	PortletURL showlogs =renderResponse.createRenderURL();
+	showlogs.setParameter("CMD", "showlog");
+	showlogs.setParameter("recId",request.getParameter("recId"));
+	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
+	showlogs.setParameter("global", request.getParameter("global"));
+	
+	String dirname=request.getParameter("traceInstace");
+	
+ %>	
+
+<script>
+function loadShowTraceLogs(path){
+	return loadContents('<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path);
+}
+</script>
+<alepo-datatable:datatable tableIdentifier="oTableConfFilePathsList"
+	datatableColumns="filename,
+	length,
+	path,
+	view"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
+	sAjaxSource="<%=resourceURL.toString() %>"
+	queryId="ConfFilePaths.list"
+	languageKeyPrefix="NODETYPES_PATH_IDENTIFIER"
+	entityClass="<%=ConfFilePath.class.getName() %>"
+	hidddenColumnsIndex="0"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addVisible="false"
+	deleteVisible="false" showUpdateLink="false" 
+	addUpdateWithPopup="false"
+	linkColumnIndex="1"
+	popupWidthHeight="600,550">
+	
+	<fnrender columnIndex="3">
+		var checkboxHtml =  '<input type="button" value="View File" id="showtrace" onClick=\'return loadShowTraceLogs("'+row['filename']+'")\'>';
+	    return checkboxHtml;
+	</fnrender>
+	
+	</alepo-datatable:datatable>

@@ -184,7 +184,8 @@ jQuery(document).ready(function() {
 		deleteVisible="true" 
 		showUpdateLink="true" 
 		addUpdateWithPopup="true"
-		linkColumnIndex="1">
+		linkColumnIndex="1"
+		popupWidthHeight="550,450">
 	</alepo-datatable:datatable>
 	
 	

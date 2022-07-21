@@ -57,7 +57,7 @@ DisableTrace.setParameter("global", request.getParameter("global"));
 
 //PortletURL showClusterlogs =renderResponse.createRenderURL();
 PortletURL showClusterlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-showClusterlogs.setParameter("CMD", "/nodetypes/confnodelist.jsp");
+showClusterlogs.setParameter("mvcPath", "/nodetypes/confnodes_list.jsp");
 showClusterlogs.setParameter("CMD", "showClusterlogs");
 showClusterlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showClusterlogs.setParameter("nodeType",request.getParameter("nodeType"));
@@ -119,7 +119,7 @@ function loadLogs(path){
 }
 
 function loadClusterLogs(path){	
-	addContentsPopup('View Log','<%=showClusterlogs%>&IsTraceLog=1&filePath='+path,500,250);
+	modalPopup('View Logs','<%=showClusterlogs%>&IsTraceLog=1&filePath='+path,700,600);
 }
 
 
