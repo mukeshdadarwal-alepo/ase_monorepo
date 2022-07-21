@@ -39,6 +39,7 @@ public class AlepoRollBackException extends RuntimeException implements AlepoExc
     {
         this.errorCode = oldResponse.getStatusCode();
         this.errorMessage = oldResponse.getStatusMessage();
+        this.errorKey = oldResponse.getStatusKey();
     }
 
 
