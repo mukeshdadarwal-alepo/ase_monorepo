@@ -1,4 +1,4 @@
-package com.alepo.se.rest.api.impl;
+package com.alepo.se.rest.api.util;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
@@ -47,7 +47,7 @@ public class RestConverter
         Response webserviceResponse = new Response();
         webserviceResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
         webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
-        if (delegateResponse.getStatusCode() == 0 || delegateResponse.getStatusCode() == 1016001 || delegateResponse.getStatusCode() == 1018001)
+        if (delegateResponse.getSuccessStatusCodes().contains(delegateResponse.getStatusCode()))
         {
             List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
             List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
@@ -70,22 +70,6 @@ public class RestConverter
             }
             webserviceResponse = setKeyParamsInResponse(webserviceResponse, listKeyParam, listKeyParamArray, keyParamArrays);
         }
-        /**
-         * The following code is added for AAA EMS Specific changes , to meet the
-         * compatibility of errorCode and errorMessage responses.
-         */
-        if (delegateResponse.getKeyparamMap().containsKey("errorMsg"))
-        {
-            webserviceResponse.setErrorCode(delegateResponse.getStatusMessage());
-            webserviceResponse.setErrorMessage(GetterUtil.getString(delegateResponse.getKeyparamMap().get("errorMsg"), StringPool.BLANK));
-        }
-        // TODO : The following code is specifically added to pass the ems ATDD test
-        // cases, to correct it later with some better way
-        if (delegateResponse.getStatusKey().equalsIgnoreCase(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE))
-        {
-            webserviceResponse.setErrorCode(delegateResponse.getStatusMessage());
-            webserviceResponse.setErrorMessage("Incorrect User Name / Password for API authentication");
-        }
         return webserviceResponse;
     }
 
@@ -99,7 +83,7 @@ public class RestConverter
      * @param keyParamArrays the key param arrays
      * @return the response
      */
-    private static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
+    protected static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
             KeyParamArray[] keyParamArrays)
     {
         KeyParam[] keyParams = new KeyParam[listKeyParam.size()];
@@ -125,7 +109,7 @@ public class RestConverter
      * @return the key params
      */
     @SuppressWarnings("unchecked")
-    private static KeyParamArray[] getKeyParams(Entry<String, Object> entry)
+    protected static KeyParamArray[] getKeyParams(Entry<String, Object> entry)
     {
         KeyParamArray[] keyParamArrays;
         Map<String, String>[] maps = (Map[]) entry.getValue();
