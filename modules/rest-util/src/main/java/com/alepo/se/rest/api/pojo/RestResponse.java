@@ -161,6 +161,12 @@ public class RestResponse
     private String toStringWithErrorCode()
     {
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
+        /**
+         * TODO: This is the correct place for errorCode to errorKey mapping which is
+         * currently done in EMSRestConverter.createResponseObject using
+         * EMSRestConverter.mapErrorKeyToErrorCode -- once this change is done there is no
+         * need of customized EMSRestConvertor
+         */
         repObjKeyParam.put("errorCode", getErrorCode());
         repObjKeyParam.put("errorMessage", getErrorMessage());
         String arrayResponseKey = "response";
@@ -186,8 +192,31 @@ public class RestResponse
     }
 
 
+    /**
+     * This method needs to be changed to return the http status code depending on the
+     * delegate.statusCode and the Error_Messages.properties needs to be changed to
+     * categorize all the status code as per status code Example : from
+     * RECORD_NOT_FOUND=100000103 should be changed ......................................
+     * to RECORD_NOT_FOUND=204000001 (204-000-001) .......................................
+     * Explanation : ([http_status_code]-[module_id]-[error_id])..........................
+     * OR for specific error code to SUBSCRIBER_RECORD_NOT_FOUND=204000001 (204-100-001)
+     * For mandatory message which is client side error of status 400 Http Status Code :
+     * The 422 (Unprocessable Entity) For subscriber Id missing , it should be
+     * MESSAGE_MANDATORY_PARAMETER_MISSING=422100001 -
+     * ([http_status_Unprocessable_entiry]-[subscriber_module_id]-[subscriber_error_id])
+     * For inventory missing while adding subscriber, it should be
+     * MESSAGE_MANDATORY_PARAMETER_MISSING=422100002 -
+     * ([http_status_Unprocessable_entiry]-[subscriber_module_id]-[subscriber_error_id])
+     * 
+     * @param withErrorCode
+     * @return
+     */
     public Response createResponse(boolean withErrorCode)
     {
+        /**
+         * what data is returned should not depend on the erroCode , it should return all
+         * data received from delegateResponse
+         */
         if (getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_SUCCESS))))
         {
             return httpResponse(200, withErrorCode);
