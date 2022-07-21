@@ -226,7 +226,6 @@
 		processorImplClasses <%=processorImplClasses %>
 			<%
 				for (String processor : processorImplClasses) {
-					System.out.println("processor"+processor);
 			%>
 			<option value="<%=processor%>" title="<%=processor%>"><%=processor.substring(processor.lastIndexOf(".") + 1)%></option>
 			<%
