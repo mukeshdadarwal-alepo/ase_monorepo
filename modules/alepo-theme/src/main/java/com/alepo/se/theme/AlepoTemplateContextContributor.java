@@ -1,19 +1,19 @@
 package com.alepo.se.theme;
 
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
 
 import java.text.SimpleDateFormat;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 import javax.servlet.http.HttpServletRequest;
@@ -97,11 +97,13 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     {
         try
         {
-            User user = PortalUtil.getUser(httpServletRequest);
-            String[] names = GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(",");
-            return RoleLocalServiceUtil.hasUserRoles(user.getUserId(), PortalUtil.getDefaultCompanyId(), names, false);
+            List<String> controlMenuRoleList = Arrays
+                    .asList(GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
+            ThemeDisplay themeDisplay = (ThemeDisplay) httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY);
+            long count = themeDisplay.getUser().getRoles().stream().filter(role -> controlMenuRoleList.contains(role.getName())).count();
+            return count > 0;
         }
-        catch (PortalException | NullPointerException e)
+        catch (Exception e)
         {
             return false;
         }
