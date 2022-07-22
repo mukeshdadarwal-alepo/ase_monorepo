@@ -3,7 +3,7 @@
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
 	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
 	PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-	String portletId = portletDislay.getId();
+	//String portletId = portletDislay.getId();
 
 	long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
  	long recId = GetterUtil.getLong(request.getParameter("recId"));

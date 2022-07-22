@@ -33,24 +33,29 @@
 	
 	String dirname=request.getParameter("traceInstace");
 	
- %>	
+ %>
+ <div>
+	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /></label><%= record.getPathName()%></span>
+	<p style="padding-top: 10px"><label><liferay-ui:message key="NODETYPES_FOLDERPATH" /></label><%= record.getPath()%>/<%=traceInstance%></p>
+</div>	
 
 <script>
 function loadShowTraceLogs(path){
-	return loadContents('<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path);
+<%-- 	return loadContents('<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path); --%>
+	modalPopup('View Logs','<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path,700,600);
+
 }
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableConfFilePathsList"
+<alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"
 	datatableColumns="filename,
 	length,
 	path,
 	view"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
-	queryId="ConfFilePaths.list"
+	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_PATH_IDENTIFIER"
-	entityClass="<%=ConfFilePath.class.getName() %>"
-	hidddenColumnsIndex="0"
+	entityClass="<%=TraceConfigurations.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false"
 	deleteVisible="false" showUpdateLink="false" 

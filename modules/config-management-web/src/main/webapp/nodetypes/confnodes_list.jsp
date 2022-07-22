@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.config.management.model.LogPath" %>
 <%
 String strutsPath = "/ase/confmanage_action";
 String FileName= request.getParameter("filePath");
@@ -6,7 +7,7 @@ String FileName= request.getParameter("filePath");
 
 //PortletURL showlogs =renderResponse.createRenderURL();
 PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-//showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
+showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("CMD", "showlog");
 showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
@@ -23,8 +24,7 @@ OCS_HOME=System.getenv("OCS_HOME");
 OCS_HOME=OCS_HOME+"/Logs/Trace";
 LogPath logpath=null;
 
-DynamicQuery query = DynamicQueryFactoryUtil.forClass(LogPath.class).add(
-                            PropertyFactoryUtil.forName("path").eq(OCS_HOME));
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("path").eq(OCS_HOME));
 
                          
                             
@@ -66,7 +66,7 @@ function loadLogs(id){
 	popupWidthHeight="600,550">
 	
 	<fnrender columnIndex="2">
-		var checkboxHtml =  '<input type="button" value="View Logs" id="confnodelist" onClick=\'loadLogs('+row['RECID']+');Liferay.Popup.close(this);\'>';	
+		var checkboxHtml =  '<input type="button" value="View Log" id="confnodelist" onClick=\'loadLogs('+row['RECID']+');Liferay.Popup.close(this);\'>';	
 	    return checkboxHtml;
 	</fnrender>
 	

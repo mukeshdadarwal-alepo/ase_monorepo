@@ -108,10 +108,6 @@ function traceConfigurationsPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 
-function showEditPopup(id){
-	var url = '<%=addtrace%>';
-	addContentsPopup('Update Operation',url+"&recId="+id,500,250);
-}
 
 function loadLogs(path){
 	return loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace='+path);
