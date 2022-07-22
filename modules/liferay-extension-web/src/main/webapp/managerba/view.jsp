@@ -9,7 +9,13 @@ var oTableImportTemplates;
 			"sDom" : '<\"alptabletop\"lB>r<\"alptablewrapper\"t>ip<\"alptablebottom\">',
 			"pagingType" : "full_numbers",
 			"serverSide": false,
-			"buttons": []
+			"buttons": [],
+			scrollY : "300px",
+			scrollX : true,
+			scrollCollapse : true,
+			fixedColumns : {
+				left : 1,
+			}
 		});
 		makeAjaxSubmit('fieldPermission-fm', false, false);
 	});
@@ -180,7 +186,9 @@ var oTableImportTemplates;
 
 
 				<tr class="portlet-section-header results-header">
-					<th><liferay-ui:message key="ROLES" /></th>
+					<th>
+					<div class="rbacontrols"><liferay-ui:message key="ROLES" /></div>
+					</th>
 					<%
 					    for (Map.Entry<Long, String> entry1 : roleMap.entrySet())
 					    {
@@ -206,11 +214,11 @@ var oTableImportTemplates;
 				        boolean systemmandatory = (pdf.getSystemMandatory()) ? pdf.isSystemMandatory() : false;
 				%>
 				<tr>
-					<td><input type="hidden" name="fieldIds" value="<%=id%>" /> <input
+					<td>
+					<div class="rbacontrols">
+					<input type="hidden" name="fieldIds" value="<%=id%>" /> <input
 						type="hidden" name="fieldNames" value="<%=pdf.getControllName()%>" />
-						<table>
-							<tr>
-								<td>
+						
 									<%
 									    if (systemmandatory)
 									        {
@@ -225,8 +233,6 @@ var oTableImportTemplates;
 									value="<%=id%>" <%=(mandatory) ? "checked" : ""%> /> <%
      }
  %>
-								</td>
-								<td>
 									<%
 									    if (pdf.getControllType().equals("button"))
 									        {
@@ -278,11 +284,10 @@ var oTableImportTemplates;
 									    }
 									%>
 
-								</td>
-								<td nowrap="nowrap"><liferay-ui:message
-										key="<%=pdf.getControllKey()%>" /></td>
-							</tr>
-						</table></td>
+								<liferay-ui:message
+										key="<%=pdf.getControllKey()%>" />
+					</div>
+					</td>
 					<%
 					    for (Map.Entry<Long, String> entry3 : roleMap.entrySet())
 					        {
@@ -324,19 +329,29 @@ var oTableImportTemplates;
 				%>
 			
 		</table>
-		<br /> <br />
 		<div class="actions">
-			<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE" />" class="btn btn-outline-primary"
+			<input type="submit" class="save-button btn btn-outline-primary" value="<liferay-ui:message key="UPDATE" />" class="btn btn-outline-primary"
 				onclick="return checkmandatoryfields();">
 				<%if("ajax".equalsIgnoreCase(renderType)){%>
-					<input type="button" class="cancel-button" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onClick="location.href='<%=returnURL.toString()%>'"/>			    
+					<input type="button" class="cancel-button btn btn-outline-danger" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onClick="location.href='<%=returnURL.toString()%>'"/>			    
 				<%}else{%>
-				    <input type="button" class="cancel-button" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onclick="closePopup();"/>
+				    <input type="button" class="cancel-button btn btn-outline-danger" value="<liferay-ui:message key="CLOSE" />" class="btn btn-outline-secondary" onclick="closePopup();"/>
 				<%} %>
 		</div>
 	</form>
 <style>
 .portal-popup:not(.article-preview) #main-content{
 	top: 50px;
+}
+#fieldPermission-fm{	
+	font-size: 0.7em;
+ 	font-weight: 600;
+}
+.rbacontrols{
+	width: 150px !important;
+	max-width: 150px !important;
+}
+.managerba .portlet-body {
+    overflow: hidden;
 }
 </style>
