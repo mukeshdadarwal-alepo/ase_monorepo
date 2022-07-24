@@ -3,19 +3,20 @@
  */
 package com.alepo.se.taglib.util;
 
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
@@ -24,6 +25,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 
 // TODO: Auto-generated Javadoc
@@ -72,6 +74,7 @@ public final class RoleBasedAccessUtility
      * @return the role map
      * @throws Exception the exception
      */
+     @Deprecated
     public Map<Long, String> getRoleMap(Map<Long, String> roleMap, String portletNameVar) throws Exception
     {
         Map<String, String> liferayRoleNameMap = getLiferayRolesMap();
@@ -112,19 +115,9 @@ public final class RoleBasedAccessUtility
      * @return the role map
      * @throws Exception the exception
      */
-    public Map<Long, String> getRoleMap() throws Exception
+    public Map<Long, String> getRoleMap()
     {
-        List<Long> longList = getLiferayRoles();
-        Map<Long, String> applicationRoleMap = new HashMap<Long, String>();
-        DynamicQuery dqRole1 = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("roleId").in(longList))
-                .setProjection(PropertyFactoryUtil.forName("roleId"));
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("roleId").notIn(dqRole1));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        for (Role role : applicationRoles)
-        {
-            applicationRoleMap.put(role.getRoleId(), role.getName());
-        }
-        return applicationRoleMap;
+        return getRoleList().stream().collect(Collectors.toMap(Role::getRoleId, Role::getName));
     }
 
 
@@ -136,14 +129,8 @@ public final class RoleBasedAccessUtility
      */
     public Map<Long, String> getSystemAdminRoleMap() throws Exception
     {
-        Map<Long, String> SystemAdminRoleMap = new HashMap<Long, String>();
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("subtype").eq("System Admin"));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        for (Role role : applicationRoles)
-        {
-            SystemAdminRoleMap.put(role.getRoleId(), role.getName());
-        }
-        return SystemAdminRoleMap;
+        return getRoleList().stream().filter(role -> role.getSubtype().equalsIgnoreCase("System Admin"))
+                .collect(Collectors.toMap(Role::getRoleId, Role::getName));
     }
 
 
@@ -155,27 +142,15 @@ public final class RoleBasedAccessUtility
      */
     public Map<Long, String> getAffiliateAdminRoleMap() throws Exception
     {
-        Map<Long, String> SystemAdminRoleMap = new HashMap<Long, String>();
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("subtype").eq("Affiliate Admin"));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        for (Role role : applicationRoles)
-        {
-            SystemAdminRoleMap.put(role.getRoleId(), role.getName());
-        }
-        return SystemAdminRoleMap;
+        return getRoleList().stream().filter(role -> role.getSubtype().equalsIgnoreCase("Affiliate Admin"))
+                .collect(Collectors.toMap(Role::getRoleId, Role::getName));
     }
 
 
     public Map<String, Long> getAffiliateAdminRoleIdNameMap() throws Exception
     {
-        Map<String, Long> SystemAdminRoleMap = new HashMap<String, Long>();
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("subtype").eq("Affiliate Admin"));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        for (Role role : applicationRoles)
-        {
-            SystemAdminRoleMap.put(role.getName(), role.getRoleId());
-        }
-        return SystemAdminRoleMap;
+        return getRoleList().stream().filter(role -> role.getSubtype().equalsIgnoreCase("Affiliate Admin"))
+                .collect(Collectors.toMap(Role::getName, Role::getRoleId));
     }
 
 
@@ -185,14 +160,20 @@ public final class RoleBasedAccessUtility
      * @return the role list
      * @throws Exception the exception
      */
-    public List<Role> getRoleList() throws Exception
+    public List<Role> getRoleList()
     {
-        List<Long> longList = getLiferayRoles();
-        DynamicQuery dqRole1 = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("roleId").in(longList))
-                .setProjection(PropertyFactoryUtil.forName("roleId"));
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("roleId").notIn(dqRole1));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        return applicationRoles;
+        List<Role> groupRelatedRoles = new ArrayList<Role>();
+        try
+        {
+            Group group = GroupLocalServiceUtil.getGroup(CompanyThreadLocal.getCompanyId(), "admin");
+            groupRelatedRoles = RoleLocalServiceUtil.getGroupRelatedRoles(group.getGroupId()).stream().filter(item -> item.getType() == 1)
+                    .collect(Collectors.toList());
+        }
+        catch (PortalException e)
+        {
+            e.printStackTrace();
+        }
+        return groupRelatedRoles;
     }
 
 
@@ -202,6 +183,7 @@ public final class RoleBasedAccessUtility
      * @return the liferay roles
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
+    @Deprecated
     public List<Long> getLiferayRoles()
     {
         Map<String, String> liferayRoleNameMap = getLiferayRolesMap();
@@ -231,6 +213,7 @@ public final class RoleBasedAccessUtility
      *
      * @return the liferay roles map
      */
+     @Deprecated
     public Map<String, String> getLiferayRolesMap()
     {
         Map<String, String> liferayRoleNameMap = new HashMap<String, String>();
@@ -250,12 +233,14 @@ public final class RoleBasedAccessUtility
     }
 
 
+
     /**
      * Returns the end customer role.
      *
      * @return the end customer role
      * @throws Exception the exception
      */
+    @Deprecated
     public String getEndCustomerRole() throws Exception
     {
         String subtype = "End Customer";
@@ -280,6 +265,7 @@ public final class RoleBasedAccessUtility
      * @return the end customer user id
      * @throws Exception the exception
      */
+    @Deprecated
     public String getEndCustomerUserId() throws Exception
     {
         return "0";
@@ -296,22 +282,14 @@ public final class RoleBasedAccessUtility
     public long getRoleIdByName(String roleName)
     {
         long roleId = 0;
-        DynamicQuery queryEndCustomer = RoleLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(roleName));
-        List<Role> listEndCustomerRole = null;
         try
         {
-            listEndCustomerRole = (List) RoleLocalServiceUtil.dynamicQuery(queryEndCustomer);
+            Role fetchRole = RoleLocalServiceUtil.fetchRole(CompanyThreadLocal.getCompanyId(), roleName);
+            roleId = fetchRole.getRoleId();
         }
         catch (SystemException e)
         {
             logger.error(e);
-        }
-        if (null != listEndCustomerRole && 0 < listEndCustomerRole.size())
-        {
-            for (Role role : listEndCustomerRole)
-            {
-                roleId = role.getRoleId();
-            }
         }
         return roleId;
     }
@@ -325,15 +303,9 @@ public final class RoleBasedAccessUtility
      */
     public Map<String, Long> getSystemRoles()
     {
-        Map<String, Long> systemAdminRoleMap = new TreeMap<String, Long>();
-        DynamicQuery dqRole = RoleLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil
-                .or(PropertyFactoryUtil.forName("subtype").eq("System Admin"), PropertyFactoryUtil.forName("subtype").eq("Affiliate Admin")));
-        List<Role> applicationRoles = (List) RoleLocalServiceUtil.dynamicQuery(dqRole);
-        for (Role role : applicationRoles)
-        {
-            systemAdminRoleMap.put(role.getName(), role.getRoleId());
-        }
-        return systemAdminRoleMap;
+        return getRoleList().stream()
+                .filter(role -> role.getSubtype().equalsIgnoreCase("System Admin") || role.getSubtype().equalsIgnoreCase("Affiliate Admin"))
+                .collect(Collectors.toMap(Role::getName, Role::getRoleId));
     }
 
 
@@ -400,6 +372,7 @@ public final class RoleBasedAccessUtility
      * @throws PortalException
      * @throws Exception the exception
      */
+    @Deprecated
     public Map<String, Long> getApplicationRoleMap(long liferayUserId) throws PortalException
     {
         if (hasRole("Administrator", liferayUserId))

@@ -5,6 +5,10 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.PrincipalThreadLocal;
+import com.liferay.portal.kernel.service.ServiceContextUtil;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.WebKeys;
 
 import java.util.Map.Entry;
 import java.util.Set;
@@ -41,6 +45,8 @@ public class AuditTrailPreAction implements LifecycleAction
         {
             _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
         }
+        ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
+        _log.info("themeDisplay.isSignedIn" + themeDisplay.isSignedIn());
     }
 
     /** */
