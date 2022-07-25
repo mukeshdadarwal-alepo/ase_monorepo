@@ -6,8 +6,9 @@
 <%
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL3.setWindowState(LiferayWindowState.POP_UP);
-	renderURL3.setParameter("CMD", "edit"); 	  
-
+	renderURL3.setParameter("CMD", "edit");
+	renderURL3.setParameter("mvcPath", "/importutility/importutility_status.jsp");
+	
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
    if(!runningJobs.isEmpty()){
    %>
