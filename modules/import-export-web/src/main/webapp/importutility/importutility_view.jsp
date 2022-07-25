@@ -8,6 +8,7 @@
 	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
 
 %>
+<!-- //TODO: Multiple jQuery references to be removed -->
 <script>
 
 var oldJQuery = jQuery.noConflict();
