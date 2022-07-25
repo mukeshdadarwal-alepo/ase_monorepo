@@ -47,12 +47,6 @@ task copyDatabase(type: Copy) {
 	into "${project.tomcatPath}/conf/ase/database"
 }
 
-task hello {
-	doLast {
-		println "dbvendor -> ${project.dbvendor}"
-	}
-}
-
 distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile).dependsOn(copyDatabase)
 
 if (project.hasProperty("skipCheck")) {
