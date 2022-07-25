@@ -354,6 +354,9 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 function traceLogPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
+function openAddButton(){
+    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,450);
+}
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
@@ -377,11 +380,12 @@ function editURL(row){
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
 	hidddenColumnsIndex="4,6,7"
-	addVisible="true"
+	addVisible="false"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
+	beforecallbackfunction="traceLogPushfunction"
 	deleteCMD="deletetrace"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
@@ -408,6 +412,9 @@ function editURL(row){
 	    return checkboxHtml;
 										
 	</fnrender>	
+	<actionHTML>
+        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Trace" onClick="openAddButton();"/>
+    </actionHTML>
 	
 	  
 </alepo-datatable:datatable>

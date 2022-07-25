@@ -9,7 +9,7 @@
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
 	//actionURL.setParameter("struts_action", strutsActionPath);
-	actionURL.setParameter("mvcPath", "/nodetypes/showlog.jsp");
+	//actionURL.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("CMD", "showlogs");
 	actionURL.setParameter("recId",request.getParameter("recId"));
@@ -25,13 +25,15 @@
 	
 	String traceInstance = request.getParameter("traceInstace").toString()+"/";
 	
-	PortletURL showlogs =renderResponse.createRenderURL();
+	//PortletURL showlogs =renderResponse.createRenderURL();
+	PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showlogs.setParameter("CMD", "showlog");
 	showlogs.setParameter("recId",request.getParameter("recId"));
 	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
 	showlogs.setParameter("global", request.getParameter("global"));
 	
 	String dirname=request.getParameter("traceInstace");
+	
 	
  %>
  <div>
@@ -41,9 +43,7 @@
 
 <script>
 function loadShowTraceLogs(path){
-<%-- 	return loadContents('<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path); --%>
-	modalPopup('View Logs','<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path,700,600);
-
+ 	return parent.loadContents('<%=showlogs%>&IsTraceLog=1&directoryname=<%=dirname%>&filePath='+"<%=traceInstance%>"+path); 
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"

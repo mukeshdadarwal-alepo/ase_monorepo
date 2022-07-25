@@ -9,6 +9,7 @@ String FileName= request.getParameter("filePath");
 PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("CMD", "showlog");
+showlogs.setParameter("nodeType", request.getParameter("nodeType"));
 showlogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 //Added for new requ on 25-11-14
@@ -16,6 +17,7 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 PortletURL showTracelogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("CMD", "showTracelogs");
+showlogs.setParameter("nodeType", request.getParameter("nodeType"));
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 /// Dynamic Query to get log's folder recid.
@@ -44,7 +46,10 @@ if (listLogPath != null && listLogPath.size() > 0)
 
 function loadLogs(id){
 	
-	loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace=<%=FileName%>&nodeId='+id);	
+	parent.loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace=<%=FileName%>&nodeId='+id);	
+}
+function confNodesListPushfunction(formId, data){
+	data['appFilter']='table.confnodes.nodeType:<%=request.getParameter("nodeType")%>,table.confnodes.isGlobal:<%=request.getParameter("global")%>';
 }
 
 </script>
