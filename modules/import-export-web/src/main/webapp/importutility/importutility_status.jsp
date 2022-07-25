@@ -75,7 +75,7 @@
        		   		 
        		  <div class="actions">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
-       		  	 	<input type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
+       		  	 	<input type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
        		  	 <% } %>       		  	 
        		  	<% if(!fromimport){ %>
        		  	 	<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
@@ -108,7 +108,8 @@ function pushfunction(form, data){
 	   table.BatchImportedRecords.RecordIndex,
 	   table.BatchImportedRecords.ErrorCode,
 	   table.BatchImportedRecords.ErrorMessage,	
-	   table.BatchImportedRecords.RecordData"	
+	   table.BatchImportedRecords.RecordData"
+   sDom = '<\"alptabletop\"l>r<\"alptablewrapper\"t>ip<\"alptablebottom\">'	   	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
    aaSorting="[[ 0, 'desc' ]]"	
