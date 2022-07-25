@@ -13,24 +13,25 @@
  * details.
  */
 --%>
-<%@ page import="com.liferay.portal.kernel.model.*" %>
-<%@ page import="com.liferay.portal.kernel.service.*" %>
+
+														
 <div class="entries">
+
 	<%
 	int flag = announcementsDisplayContext.isShowReadEntries() ? AnnouncementsFlagConstants.HIDDEN : AnnouncementsFlagConstants.NOT_HIDDEN;
 
 	SearchContainer<AnnouncementsEntry> searchContainer = new SearchContainer(renderRequest, null, null, "cur1", announcementsDisplayContext.getPageDelta(), portletURL, null, "no-entries-were-found");
 
 	LinkedHashMap<Long, long[]> scopes = announcementsDisplayContext.getAnnouncementScopes();
-	
-	try {
-	    long[] roleIds =  UserLocalServiceUtil.getUser(ServiceContextThreadLocal.getServiceContext().getGuestOrUserId()).getRoleIds();
-	    ClassName clazzName = ClassNameLocalServiceUtil.getClassName("com.liferay.portal.kernel.model.Role");
-		scopes.put(clazzName.getClassNameId(), roleIds);
-	} catch (Exception e) {
-	    
-	}
-	
+
+	  
+																																											  
+																																			 
+												  
+						
+	 
+  
+ 
 	int entriesCount = AnnouncementsEntryLocalServiceUtil.getEntriesCount(user.getUserId(), scopes, portletName.equals(AnnouncementsPortletKeys.ALERTS), flag);
 
 	searchContainer.setTotal(entriesCount);
@@ -43,6 +44,7 @@
 		request.setAttribute(AnnouncementsWebKeys.ANNOUNCEMENTS_ENTRY, entry);
 		request.setAttribute(AnnouncementsWebKeys.VIEW_ENTRY_FLAG_VALUE, flag);
 	%>
+
 		<liferay-util:include page="/announcements/view_entry.jsp" servletContext="<%= application %>" />
 
 	<%
