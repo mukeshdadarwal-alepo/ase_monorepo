@@ -19,7 +19,8 @@ updateURL.setParameter("ENTITY", ExportTemplate.class.getName());
 updateURL.setParameter("CMD", "edit");
 updateURL.setParameter("struts_action", "/querybuilder/querybuilder_action");
 
-ResourceURL downloadURL = renderResponse.createResourceURL();
+//ResourceURL downloadURL = renderResponse.createResourceURL();
+ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 String strutsPath="/querybuilder/querybuilder_action";
 downloadURL.setParameter("struts_action", strutsPath);
 downloadURL.setParameter("dir", "Exportdata");
@@ -64,7 +65,7 @@ function changeUrlToExport(){
 	function onSuccessExecute(data){
 		$("#alepo-eportTemplate-updatefm").attr("action","<%=updateURL%>");
 		$("#fileToDownload").attr("href",'<%=downloadURL%>&fileName='+data.additional.fileName);
-		oTable.fnDraw(true);
+		oTable.draw(true);
 		
 	}
  		
@@ -115,7 +116,7 @@ function changeUrlToExport(){
 		</tr>
 		<tr <%=getDisplay("selectedFields")%>>
 				<td ><label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label></td>
-				<td><textarea name="<portlet:namespace/>selectedFields"  id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
+				<td><textarea name="<portlet:namespace/>selectedFields" style="width: 75%;height:75px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
 			</tr>
 		<tr<%=getDisplay("tplTables")%> >
 			<td ><label><liferay-ui:message key="TPL_TABLES" /></label></td>

@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp" %>
 <div id="main-content">
 	<fieldset>
-		<legend><liferay-ui:message key="QUERY_BUILDER_LIST"/></legend>
 		<div id="front" class="flipBox">
 			<jsp:include page="querybuilder_list.jsp"/>
 		</div>
