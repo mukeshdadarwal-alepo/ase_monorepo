@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -61,9 +62,8 @@ public class AuditTrailPortlet extends GenericPortlet
             if ("compareRevision".equals(cmd))
             {
                 logger.info("In compareRevision Method=====");
-                Map<String, String[]> parameterMap1 = actionRequest.getParameterMap();
                 List<AuditTrailCompareVO> columnHeaderlist = new ArrayList<AuditTrailCompareVO>();
-                String[] pKeys = parameterMap1.get("deleteItem[]");
+                String[] pKeys = ParamUtil.getStringValues(actionRequest, StringPoolExt.DELETEITEM);
                 List<List<AuditTrailDetailVO>> compareList = new ArrayList<>();
                 for (int i = 0; i < pKeys.length; i++)
                 {

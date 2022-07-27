@@ -54,7 +54,7 @@ jQuery(document).ready(function() {
 			table.actionLog.tableName,
 			table.actionLog.recordId,
 			[ip]table.actionLog.IPAddress,
-			details,
+			detailActionLog,
 			history"
 		searchColumns="
 			table.actionLog.operation,
