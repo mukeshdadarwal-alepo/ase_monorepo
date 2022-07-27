@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 
 			<%
-				System.out.println("I am in Audit Trail Form Page");
 				actionURL.setParameter("struts_action", "/ase/auditTrail_action");
 				actionURL.setParameter("CMD", "process");
 			%>
