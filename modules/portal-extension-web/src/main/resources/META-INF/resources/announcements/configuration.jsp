@@ -14,6 +14,9 @@
  */
 --%>
 
+<%@page import="java.util.Arrays"%>
+<%@page import="java.util.stream.Collectors"%>
+<%@page import="java.util.List"%>
 <%@ include file="/announcements/init.jsp" %>
 
 <%
@@ -39,6 +42,8 @@ if (!roles.isEmpty()) {
 }
 
 announcementsPortletInstanceConfiguration = ParameterMapUtil.setParameterMap(AnnouncementsPortletInstanceConfiguration.class, announcementsPortletInstanceConfiguration, request.getParameterMap(), "preferences--", "--");
+
+String sitesString = "", rolesString = "";
 %>
 
 <liferay-portlet:actionURL portletConfiguration="<%= true %>" var="configurationActionURL" />
@@ -89,7 +94,6 @@ announcementsPortletInstanceConfiguration = ParameterMapUtil.setParameterMap(Ann
 					<div class="alert alert-info">
 						<liferay-ui:message key="general-annnouncements-will-always-be-shown-select-any-other-distribution-scopes-you-would-like-to-display" />
 					</div>
-					tabs1Names <%= tabs1Names %>
 					<liferay-ui:tabs
 						names="<%= tabs1Names %>"
 						param="tabs1"
@@ -116,9 +120,29 @@ announcementsPortletInstanceConfiguration = ParameterMapUtil.setParameterMap(Ann
 										rightList.add(tempKeyValuePair);
 									}
 								}
+								// Custom Code 
+						        try
+						        {
+						            List<String> list = leftList.stream().map(item -> item.getKey()).collect(Collectors.toList());
+						            sitesString = String.join(",", list);
+						        }
+						        catch (Exception e)
+						        {
+						            sitesString = String.valueOf(themeDisplay.getSiteGroupId());
+						        }
+						        try
+						        {
+						            List<Role> allRolesList = RoleLocalServiceUtil.getTypeRoles(1);
+						            List<String> roleIdList = allRolesList.stream().map(role -> String.valueOf(role.getRoleId()))
+						                    .collect(Collectors.toList());
+						            rolesString = String.join(",", roleIdList);
+						        }
+						        catch (Exception e)
+						        {
+						        }
 								%>
 
-								<aui:input name="preferences--selectedScopeGroupIds--" type="hidden" />
+								<aui:input name="preferences--selectedScopeGroupIds--" type="hidden" value="<%=sitesString %>" />
 
 								<div id="<portlet:namespace />scopeGroupIdsBoxes">
 									<liferay-ui:input-move-boxes
@@ -235,7 +259,7 @@ announcementsPortletInstanceConfiguration = ParameterMapUtil.setParameterMap(Ann
 								}
 								%>
 
-								<aui:input name="preferences--selectedScopeRoleIds--" type="hidden" />
+								<aui:input name="preferences--selectedScopeRoleIds--" type="hidden" value="<%=rolesString %>" />
 
 								<div id="<portlet:namespace />scopeRoleIdsBoxes">
 									<liferay-ui:input-move-boxes
@@ -419,3 +443,10 @@ announcementsPortletInstanceConfiguration = ParameterMapUtil.setParameterMap(Ann
 		}
 	}
 </aui:script>
+<script type="text/javascript">
+jQuery(document).ready(function() {
+	try{
+		document.getElementsByClassName("input-container")[0].removeAttribute('disabled')
+	}catch(e){}
+});
+</script>
