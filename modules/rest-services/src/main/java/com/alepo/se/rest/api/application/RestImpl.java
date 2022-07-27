@@ -27,7 +27,6 @@ public class RestImpl implements RestService
         {
             DelegateContext context = RestConverter.convertRequestToDelegateContext(queryParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
-            delegateResponse.setValue("errorMsg", context.getValue("errorMsg"));
         }
         catch (AlepoCustomException ae)
         {
@@ -49,7 +48,6 @@ public class RestImpl implements RestService
         {
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
-            delegateResponse.setValue("errorMsg", context.getValue("errorMsg"));
         }
         catch (AlepoCustomException ae)
         {
@@ -67,7 +65,6 @@ public class RestImpl implements RestService
         {
             DelegateContext context = RestConverter.convertRequestToDelegateContext(formParams, httpServletRequest);
             delegateResponse = _delegateHandlerService.process(context);
-            delegateResponse.setValue("errorMsg", context.getValue("errorMsg"));
         }
         catch (AlepoCustomException ae)
         {
