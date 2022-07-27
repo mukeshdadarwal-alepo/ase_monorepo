@@ -74,7 +74,7 @@ jQuery(document).ready(function() {
 		dateRangeRestriction="table.actionLog.actionTime:10">
 		
 		<searchColumnValues columnName="table.actionLog.operation">      
-			1=Add,2=Update,3=Delete,4=Transfer
+			[multiselect]=All,1=Add,2=Update,3=Delete,4=Transfer
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1">
