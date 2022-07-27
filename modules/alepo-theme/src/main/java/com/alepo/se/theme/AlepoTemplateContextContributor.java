@@ -93,6 +93,12 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     }
 
 
+    /**
+     * The data read from portal-ext.properties should be read from Theme configuration
+     * 
+     * @param httpServletRequest
+     * @return
+     */
     private boolean canShowControl(HttpServletRequest httpServletRequest)
     {
         try
