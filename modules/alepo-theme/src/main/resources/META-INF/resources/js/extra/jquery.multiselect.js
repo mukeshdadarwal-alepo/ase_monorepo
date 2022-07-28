@@ -24,9 +24,9 @@ if(jQuery) (function($){
 			searchConditionAttr = $(this).attr("searchCondition");
 		}
 		$(this).removeAttr("disabled");
-        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
+        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('id')+'_display" value="" style="cursor: default;" />';
         html += '<div class="multiSelectOptions" style="position: absolute; z-index: 99999; display: none;">';
-		html += '<div style="background:#ddd;padding:4px;"><input type="text" style="width:94%;font-size:10px;height:11px" class="searchcontainer" /> </div>';
+		html += '<div style="background:#ddd;padding:2px;"><input type="text" class="searchcontainer" style="height:2rem;width: 190px !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
         var selectedValues = "";
         $(select).find('OPTION').each( function() {

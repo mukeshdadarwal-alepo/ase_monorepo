@@ -33,6 +33,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("globalDateFormat", globalDateFormat());
         contextObjects.put("globalTimeFormat", globalTimeFormat());
         contextObjects.put("globalServerDateTime", globalServerDateTime());
+        contextObjects.put("calendarDateFormat", calendarDateFormat());
+        
     }
 
 
@@ -80,6 +82,25 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         try
         {
             dateFormat = AjaxHelper.getAlepoDateFormat();
+        }
+        catch (SystemException e)
+        {
+            LOGGER.error("Administrator module not initialized ! SystemException:" + e.getMessage());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+        }
+        return dateFormat;
+    }
+    
+
+    private String calendarDateFormat()
+    {
+        String dateFormat = "dd-M-yy";
+        try
+        {
+            dateFormat = AjaxHelper.getAlepoJavaScriptDateFormat();
         }
         catch (SystemException e)
         {
