@@ -186,8 +186,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      */
     private boolean canSkipToAuditLog(String tableName)
     {
-        return getDefaultSkipOperationName().contains(operation) || getDefaultSkipTableNames().contains(tableName)
-                || getSkipTableList().contains(tableName);
+        return getDefaultSkipOperationName().contains(operation) || getDefaultSkipTableNames().contains(tableName.toUpperCase())
+                || getSkipTableList().contains(tableName.toUpperCase()) || getSkipTableList().contains(tableName.toLowerCase());
     }
 
 
