@@ -335,6 +335,7 @@ public class DataTableTag extends DataTableTagAttributes
                                 searchValue = searchValue.replace("[multiselect]", StringPool.BLANK);
                                 searchClass += " searchMultiSelect ";
                                 multipleText = "multiple=\"multiple\"";
+                                multipleText += "id=\"" + searchColumnId + "\"";
                                 selectTextBuilder.setLength(0);
                                 selectTextBuilder.append("<option value=\"in\">IN</option>");
                                 isHiddenCriteria = true;
