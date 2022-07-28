@@ -84,7 +84,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
             String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
             if (!canSkipToAuditLog(tableName))
             {
-                logger.trace("Audit Information :" + operation + " and Object : " + stringObject);
+                logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.trace("Audit Information = operation: :" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
                 //
                 stringObject = getActionLogDataAsJSONString(auditedObject);
                 //
