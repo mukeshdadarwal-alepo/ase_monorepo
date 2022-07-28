@@ -26,7 +26,7 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
  * @author jitendra.jaware
  */
 @Component(
-        property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices.Rest",
+        property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
                 JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
                         + MediaType.MULTIPART_FORM_DATA},
         configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
@@ -34,7 +34,7 @@ import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
 public class RestApplication extends Application
 {
 
-    @Reference
+    @Reference(target = "(component.name=com.alepo.se.rest.api.application.RestImpl)")
     public void setRestLocalService(RestService restService)
     {
         this._restLocalService = restService;
