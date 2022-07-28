@@ -357,7 +357,7 @@
 		</init-param>
 		<init-param>
 			<name>view-template</name>
-			<value>/audittrail/audit_trail_view.jsp</value>
+			<value>/audittrail/audit_trail_list.jsp</value>
 		</init-param>
 		<expiration-cache>0</expiration-cache>
 		<supports>

@@ -41,13 +41,13 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 	});
 	function checkCheckbox()
 	{
-		if($("[name=deleteItem]:checked").length <= 2)
+		if($("[name=deleteItem]:checked").length == 2)
 		{
 			return true;
 		}
 		else
 		{
-			alert("Only two entries can be compared at a time!");
+			alert("Please select two entries to compare");
 			return false;
 		}
 	}
@@ -89,7 +89,7 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 				for(Iterator itr = items.iterator(); itr.hasNext();)
 				{
 					AuditTrailHistoryVO auditTrailHistoryVO = (AuditTrailHistoryVO) itr.next();
-					String checkBox2 = "<input type='checkbox' name='deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='return checkCheckbox();' />";
+					String checkBox2 = "<input type='checkbox' name='deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='checkAllRev(this);' />";
 					auditIndex = auditTrailHistoryVO.getAuditLogIndex();
 			 %>
 			<tr>
@@ -104,6 +104,7 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 			 %>
 		</tbody>
 	</table>
+	
 </fieldset>
 </form>
 </div>

@@ -54,7 +54,7 @@ jQuery(document).ready(function() {
 			table.actionLog.tableName,
 			table.actionLog.recordId,
 			[ip]table.actionLog.IPAddress,
-			details,
+			detailActionLog,
 			history"
 		searchColumns="
 			table.actionLog.operation,
@@ -74,7 +74,7 @@ jQuery(document).ready(function() {
 		dateRangeRestriction="table.actionLog.actionTime:10">
 		
 		<searchColumnValues columnName="table.actionLog.operation">      
-			1=Add,2=Update,3=Delete,4=Transfer
+			[multiselect]=All,1=Add,2=Update,3=Delete,4=Transfer
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1">

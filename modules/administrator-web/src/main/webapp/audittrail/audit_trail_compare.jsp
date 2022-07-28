@@ -51,12 +51,21 @@ renderURL2.setParameter("actionLogIndex", String.valueOf(actionLogIndex) );
 renderURL2.setParameter("recordId", recordId);
 
 %>
-<div class="container-fluid container-fluid-max-xl">
+<script type="text/javascript">
+	jQuery(document).ready(function() {
+		oTableAuditTrail = jQuery('#audit_trail_compare').DataTable({
+			"sPaginationType": "full_numbers",
+			"sDom": '<"alptabletop"><"alptablebottom">',
+			"autoWidth": false,
+			"order": [[ 1, "asc" ]]
+		});
+	});
+</script>
 <fieldset>
 	<legend><big><liferay-ui:message key="AUDIT_TRAIL_COMPARE"/> </big></legend>
 	
 
-	<table class="taglib-search-iterator" width="90%" border="1">
+	<table class="taglib-search-iterator" id="audit_trail_compare" width="90%" border="1">
 		<tr class="portlet-section-header results-header">
 			<th ><liferay-ui:message key="FIELD_NAME"/></th>
 			<th>
@@ -97,4 +106,3 @@ renderURL2.setParameter("recordId", recordId);
 	<br/>
 	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderURL2.toString()%>'" ></td>
 </fieldset>
-<div class="container-fluid container-fluid-max-xl">

@@ -9,10 +9,19 @@
 
 	PortletURL renderBackURL = renderResponse.createRenderURL();
 %>
-<div class="container-fluid container-fluid-max-xl">
+<script type="text/javascript">
+	jQuery(document).ready(function() {
+		oTableAuditTrail = jQuery('#audit_trail_detail').DataTable({
+			"sPaginationType": "full_numbers",
+			"sDom": '<"alptabletop"><"alptablebottom">',
+			"autoWidth": false,
+			"order": [[ 1, "asc" ]]
+		});
+	});
+</script>
 	<fieldset>
 		<legend><big><liferay-ui:message key="AUDIT_TRAIL_DETAIL"/> </big></legend>
-		<table class="taglib-search-iterator" width="90%" border="1">
+		<table class="taglib-search-iterator" id="audit_trail_detail" width="90%" border="1">
 			<tr class="portlet-section-header results-header">
 				<TH style="height: 25px;"><FONT FACE="Verdana,Arial,Serif,Tahoma" SIZE="1" CLASS="small"><B>Column Name</B></FONT></TH>
 				<TH style="height: 25px;"><FONT FACE="Verdana,Arial,Serif,Tahoma" SIZE="1" CLASS="small"><B>Column Value</B></FONT></TH>
@@ -38,4 +47,3 @@
 		<br/>
 		<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderBackURL.toString()%>'" >
 	</fieldset>
-</div>
