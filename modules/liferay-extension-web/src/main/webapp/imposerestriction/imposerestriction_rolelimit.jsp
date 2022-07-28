@@ -44,7 +44,7 @@
 	}
 	
 	function addOperationLimit() {
-		modalPopup('<liferay-ui:message key="ADD_OPERATION_LIMIT" />','${addURL}',null,600,700);
+		modalPopup('<liferay-ui:message key="ADD_OPERATION_LIMIT" />','${addURL}',600,700);
 	}
 	
 	function parseLimitData(data, property)
