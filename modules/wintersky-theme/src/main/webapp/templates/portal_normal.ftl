@@ -19,13 +19,19 @@
 <@liferay_util["include"] page=body_top_include />
 
 <script type="text/javascript">
-	globalDateFormat = '${globalDateFormat}';
-	globalTimeFormat = '${globalTimeFormat}';
-	globalServerDateTime = '${globalServerDateTime}';
-	calendarDateFormat = '${calendarDateFormat}';
+	globalDateFormat = "dd-MMM-yyyy";
+	globalTimeFormat = "HH:mm:ss";
+	globalServerDateTime = null;
+	calendarDateFormat = "dd-M-yy";
+	<#if globalDateFormat??>
+		globalDateFormat = '${globalDateFormat}';
+		globalTimeFormat = '${globalTimeFormat}';
+		globalServerDateTime = '${globalServerDateTime}';
+		calendarDateFormat = '${calendarDateFormat}';
+	</#if>
 </script>
 <div class="d-flex flex-column min-vh-100">
-	<#if show_control_menu>
+	<#if show_control_menu??>
         <@liferay.control_menu />
     </#if>
 
