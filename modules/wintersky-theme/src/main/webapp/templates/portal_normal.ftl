@@ -22,7 +22,7 @@
 	globalDateFormat = '${globalDateFormat}';
 	globalTimeFormat = '${globalTimeFormat}';
 	globalServerDateTime = '${globalServerDateTime}';
-	console.log('globalServerDateTime :',globalServerDateTime );
+	calendarDateFormat = '${calendarDateFormat}';
 </script>
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu>
