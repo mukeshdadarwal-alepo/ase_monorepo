@@ -17,21 +17,23 @@ logger.info("ExportTemplate======"+exportTemplate);
 PortletURL updateURL = renderResponse.createActionURL();
 updateURL.setParameter("ENTITY", ExportTemplate.class.getName());
 updateURL.setParameter("CMD", "edit");
-updateURL.setParameter("struts_action", "/querybuilder/querybuilder_action");
+updateURL.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 
 //ResourceURL downloadURL = renderResponse.createResourceURL();
 ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 String strutsPath="/querybuilder/querybuilder_action";
-downloadURL.setParameter("struts_action", strutsPath);
+//downloadURL.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 downloadURL.setParameter("dir", "Exportdata");
 downloadURL.setParameter("downloadRequest", "downloadRequest");
+downloadURL.setParameter("CMD", "editform");
+downloadURL.setParameter("recId", request.getParameter("recId"));
 
 
 
 PortletURL exportUrl = renderResponse.createActionURL();
 exportUrl.setParameter("ENTITY", ExportTemplate.class.getName());
 exportUrl.setParameter("CMD", "export");
-exportUrl.setParameter("struts_action", "/querybuilder/querybuilder_action");
+exportUrl.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 
 %>
 <%!

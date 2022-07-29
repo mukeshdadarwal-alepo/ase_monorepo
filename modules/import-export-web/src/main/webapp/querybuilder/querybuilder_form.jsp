@@ -44,7 +44,7 @@
 	//PortletURL showUrl = renderResponse.createRenderURL();
 	PortletURL showUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showUrl.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
-	showUrl.setParameter("struts_action",strutsPath);
+	//showUrl.setParameter("struts_action",strutsPath);
 	showUrl.setParameter("CMD", "show");
 	showUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	

@@ -22,7 +22,8 @@
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", "recIdValue");
 	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	//ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("queryId", "exportTemplate.list");
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	
