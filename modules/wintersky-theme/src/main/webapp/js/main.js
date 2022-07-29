@@ -113,7 +113,7 @@ Liferay.on('allPortletsReady', function() {
 		showButtonPanel: true,
 		showOn: "both",
 		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
-		dateFormat: "MM dd, yy",
+		dateFormat: calendarDateFormat,
 		buttonImageOnly: true,
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
@@ -121,13 +121,14 @@ Liferay.on('allPortletsReady', function() {
 				var minuts = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-minuts')).val();
 				var second = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-second')).val();
 				var time = hour + ":" + minuts + ":" + second;
-				jQuery(this).val(getSearchDateFormat().format(new Date(selectedDate + " " + time)));
+				jQuery(this).val(selectedDate + " " + time);
 			} else {
 				jQuery(this).val("");
 			}
 			jQuery(this).focus();
 		}
 	});
+	//TODO : Today Functionality does not worked.
 	
 	var formid = "#" + jQuery('form').attr('id');
 	
