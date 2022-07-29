@@ -693,6 +693,7 @@ public class DataTableTag extends DataTableTagAttributes
         out.append(String.format("'processing': %s , ", bProcessing));
         out.append(String.format("'serverSide': %s ,", bServerSide));
         out.append("'lengthMenu': [[10, 50, 100, 1000, 5000], [10, 50, 100, 1000, 5000]],");
+        out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // out.append("'dom': '<\"alptabletop\"lB>rtip<\"alptablebottom\">',");
         out.append("'buttons': ['copy', 'excel', 'pdf', 'colvis'],");
         out.append("'colReorder': true,");
