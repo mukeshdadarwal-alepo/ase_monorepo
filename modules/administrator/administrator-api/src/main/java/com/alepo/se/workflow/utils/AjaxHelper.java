@@ -697,6 +697,17 @@ public class AjaxHelper
     {
         return GetterUtil.getString(ConfUtil.get("admin.date.format")).trim();
     }
+    
+    
+    /**
+     * Returns the Alepo date format.
+     *
+     * @return the alepo date format
+     */
+    public static String getAlepoJavaScriptDateFormat()
+    {
+        return GetterUtil.getString(ConfUtil.get("admin.javascript.dateformat")).trim();
+    }
 
 
     /**
