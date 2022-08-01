@@ -95,6 +95,22 @@ public class ContextHelperUtil {
 			}
 		}
 	}
+	
+
+    public static void checkInvalidValue(DelegateContext ctx, String mandatoryParam) throws AlepoCustomException
+    {
+        String[] mandatoryParams = mandatoryParam.split(",");
+        for (String param : mandatoryParams)
+        {
+            String validateParamName = param.split(StringPool.COLON)[0];
+            String notAllowedChar = param.split(StringPool.COLON)[1];
+            if (ctx.getStringValue(validateParamName).contains(notAllowedChar))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE, validateParamName,
+                        notAllowedChar);
+            }
+        }
+    }
 
 	/**
 	 * Returns the string.

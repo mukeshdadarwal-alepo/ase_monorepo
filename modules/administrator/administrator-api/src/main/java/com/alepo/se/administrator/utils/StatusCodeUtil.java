@@ -180,6 +180,7 @@ public class StatusCodeUtil implements StatusCodeService
         if (statusMessage.equalsIgnoreCase(operationStatusKey))
         {
             statusMessage = LanguageUtil.get(locale, statusKey);
+            logger.debug("Actual error key" + operationStatusKey);
         }
         if (statusMessage.equalsIgnoreCase(statusKey))
         {
@@ -188,6 +189,7 @@ public class StatusCodeUtil implements StatusCodeService
             buffer.append("\n Language entry for '" + languageKey + "' and '" + statusKey + "' key is missing, please add for either.");
             buffer.append(SEPARATOR);
             logger.trace(buffer.toString());
+            logger.debug("Actual error key" + statusKey);
         }
         return statusMessage;
     }
