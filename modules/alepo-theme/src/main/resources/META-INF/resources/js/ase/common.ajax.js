@@ -1,28 +1,170 @@
 console.log('Hello i common ajax js');
-function modalPopup(_title, _url, dialogId, _width=450, _height=600) {
+Liferay = { ...Liferay,
+	    Popup : {
+	        close(){
+	            console.log('popup closing');
+	            closePopup();	
+	        }
+	    },
+	    Portal : {
+	    	ToolTip: {
+	    		show(){
+	    			console.log('ToolTip show');
+	    		}
+	    	}
+	    }
+	}
+
+var customFieldPid;
+//
+var globalDateFormat = "dd-MMM-yyyy";
+var globalTimeFormat = "HH:mm:ss";
+var globalServerDateTime;
+var calendarDateFormat = "dd-M-yy";
+function getSearchDateFormat(){
+	var searchDateFormat ;
+	try {
+		searchDateFormat = new SimpleDateFormat(globalDateFormat + ' ' + globalTimeFormat);
+		console.log('searchDateFormat :',searchDateFormat);
+	} catch (e) {
+		// TODO: handle exception
+		console.error(e);
+	}
+	return searchDateFormat; 
+}
+function getDisplayDateFormat(){
+	try {
+		displayDateFormat = new SimpleDateFormat(dateFormat);
+		console.log('displayDateFormat :',displayDateFormat );
+	} catch (e) {
+		// TODO: handle exception
+		console.error(e);
+	}
+	return displayDateFormat ;
+}
+function getServerDateTime(){
+	console.log('globalServerDateTime :',globalServerDateTime );
+	return globalServerDateTime ? globalServerDateTime : '' ;
+}
+var Request = {	
+	 	parameter: function(name) {
+	 		return this.parameters()[name];
+	 	},
+	 	
+	 	parameters: function() {
+	 		var result = {};
+	 		var url = window.location.href;
+	 		var parameters = url.slice(url.indexOf('?') + 1).split('&');
+	 		
+	 		for(var i = 0;  i < parameters.length; i++) {
+	 			var parameter = parameters[i].split('=');
+	 			result[parameter[0]] = parameter[1];
+	 		}
+	 		return result;
+	 	}
+	 }
+
+function renewSession(){
+
+	try{
+        var jqryWarn = new jQuery;
+        var warnElm = jqryWarn.find('.popup-alert-notice');
+        if (warnElm.length > 0) {
+            if (Liferay.Language.get('warning-your-session-will-expire').indexOf(warnElm[0].firstChild.nodeValue) == 0) {
+                warnElm.find('.popup-alert-close').click();
+                return true;
+            }
+        }
+        if (Liferay.Session._stateCheck) {
+            window.clearTimeout(Liferay.Session._stateCheck);
+            Liferay.Session._stateCheck = null;
+        }
+        Liferay.Session.extend();
+    }
+    catch(err){
+    }
+
+}
+
+function verifyAndSearch(oTable,formId){
+	$.each(Request.parameters(), function(key, value) {
+		$('[searchCondition=' + key + ']', '#' + formId).val(unescape(value));
+	});
+ 
+	if($('#' + formId).valid()){
+		oTable.draw(true);
+	}
+	return false;
+} 
+
+function popup(title, url){
+	modalPopup(title, url);
+}	
+function popupWithData(title, url,urlData){
+	var currectDate1 = new Date();
+	var currentTime1 = currectDate1.getTime();
+	var popup = new Liferay.Popup( 
+	{ 
+		stack: true,
+		draggable: true,
+		title: title, 
+		position:[300,300],
+		modal: true, 
+		width: 'auto',
+		height: 'auto',
+		resizable: false,
+		url: url,
+		urlData: urlData,
+		open: function(event, ui) {			
+			$(document).ajaxStop(
+				function(){
+					setTimeout(function(){
+						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
+					},100);				
+					$(document).unbind('ajaxStop');
+				}
+			);			
+		}
+	});
+}
+function validateAndPopup(formId,title, url){
+	if($('#'+formId).valid()){
+		modalPopup(title, url);
+	}
+}
+function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
+	//console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
-	Liferay.Util.openWindow({
-		cssClass : 'alp-modal-sm-vertical',
-		align : Liferay.Util.Window.ALIGN_CENTER,
-		toolbars : false,
-		resizable : false,
-		modal : true,
-		height : _height,
-		width : _width,
-		id : dialogId,
-		title : Liferay.Language.get(_title),
-		destroyOnHide : true,
-		uri : _url
-	});
-	jQuery('.modal-open .modal').addClass(getModalClassByWidth(_width));
-	jQuery('.alp-modal-sm-vertical').addClass('container-fluid container-fluid-max-sm');
-	jQuery('.alp-modal-md-vertical').addClass('container-fluid container-fluid-max-md');
-	jQuery('.alp-modal-lg-vertical').addClass('container-fluid container-fluid-max-lg');
-	jQuery('.alp-modal-xl-vertical').addClass('container-fluid container-fluid-max-xl');
+	//console.log('DialogId :',dialogId);
+	Liferay.Util.openWindow(
+		{
+			dialog: {
+				cssClass: 'container-fluid-max-sm',
+				destroyOnHide: true,
+				centered: true,
+				//toolbars : false,
+				resizable : false,
+				modal : true,
+				height: _height,
+				width: _width
+			},
+			dialogIframe: {
+				bodyCssClass: 'custom-css-class'
+			},
+			id : dialogId,
+			title: Liferay.Language.get(""+_title),
+			uri: _url
+		}
+	);
 }
-
+/**
+ * Following function is not required 
+ * @param dialogId
+ * @returns
+ */
+/*
 function getModalClassByWidth(width) {
 	let cssClass = '' 
 	let _width = parseInt(width);
@@ -35,15 +177,30 @@ function getModalClassByWidth(width) {
 	else if(  _width > 1000)
 		cssClass = 'alp-modal-xl-vertical';
 	return cssClass;
-}
+}*/
 function closePopup(dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
-	Liferay.Util.getWindow(dialogId).destroy();
+	console.log('DialogId :',dialogId);
+	try {
+		console.log('try added   :');
+		Liferay.Util.getWindow(dialogId).destroy();	
+	} catch (e) {
+		console.log('close catched  :');
+		//In expression builder the popup is not closing thats why added this code snippet to close popup on click of the iframe close button
+		try {
+			parent.$("button").closest(".close").click();
+			parent.$("button").closest(".close").click();
+		} catch (e) {
+			// TODO: handle exception
+		}
+		
+	}
+	
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -52,52 +209,1028 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction) {
 		beforeSubmit : function() {
 			clearAlert();
 			if ($('#' + formId).valid()) {
-				actionHTML = $('#' + formId).find('.actions').html();
-				showProgressAlert(formId, "Processing request!");
+				//actionHTML = $('#' + formId).find('.actions').html();
+				showProgressAlert($('#' + formId), "Processing request!");
 				return true;
 			}
 			return false;
 		},
 		success : function(data) {
+			console.log('Success data:',data);
 			clearAlert();
-			if (data.statusCode == 0) {
-				showSuccessAlert(formId, data.statusText);
+			/**
+			 * If extendSuccessAction is true do not show show 	
+			 */
+			if (data.statusCode == 0 ) {
+				showSuccessAlert($('#' + formId), data.statusText);
+				if(extendSuccessAction){
+					
+					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
+				}
+				
+				//Form should be reset in case of success
+				if (doFormReset){
+	    			resetForm(formId);
+	    		}
 			} else {
-				showErrorAlert(formId, data.statusText);
+				showErrorAlert($('#' + formId), data.statusText);
 			}
-			$('#' + formId).find('.actions').html(actionHTML);
+			
+			//$('#' + formId).find('.actions').html(actionHTML);
+			resetProgressAlert($('#' + formId));
+			/**
+			 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
+			 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
+			 * redundant is not supported henceforth 
+			 */
+			/*var onsuccess = $('#' + formId).attr("onsuccess");
+			try{
+    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+    				parent[onsuccess](data);
+    			}
+    			
+    		}catch(err){
+    			console.log('err',err);
+    			try{
+    				window[onsuccess](data);
+    			}catch(e){}
+    		}*/
+    		
 		},
 		error : function(error) {
+			console.log('Failure error:',error);
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try
+    		{
+    			if(onErrorCallBack){
+    				onErrorCallBack(error);
+    			}
+    		}
+    		catch(err){
+    			
+    		}
 		}
 	});
 	$('#' + formId).validate();
 }
-function showProgressAlert(formId, statusText) {
-	$('#' + formId)
-			.before(
-					'<div class="alert alert-dismissible alert-info processing" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Info:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('#' + formId).find('.actions').html(
-			'<span class="processing">&nbsp;</span>');
+function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
+	try
+	{
+		try{
+			if(data.entity != null){
+				data.entity = $.parseJSON(data.entity);
+			}
+		}
+		catch(err){	    	    			
+		}
+		
+		if(extendSuccessAction){
+			var successActionExecuted1 = false;
+			try{
+				if(onSuccessExecute){
+					onSuccessExecute(data);
+					successActionExecuted1 = true;
+				}
+			}catch(e){
+				console.error('Error while executing onSuccessExecute',e);
+			}
+			try{
+				if(parent.onSuccessExecute && !successActionExecuted1){
+					parent.onSuccessExecute(data);	
+				}
+			}catch(e){
+				console.error('Error while executing parent.onSuccessExecute',e);
+			}
+		}
+		if(onSuccessCallBack){
+			onSuccessCallBack(data);
+		}
+		
+	}
+	catch(err){
+		console.error('Error executing the extendSuccessActionCall',err);	
+	}
 }
+
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
+function showProgressAlert(formId, statusText) {
+	console.log('formId, statusText',formId, statusText)
+	$(formId).find('.actions').find('input').each(function() {
+	  Liferay.Util.toggleDisabled(this,true);
+	});
+	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+}
+function resetProgressAlert(formId){
+	$(formId).find('.actions').find('input').each(function() {
+		  Liferay.Util.toggleDisabled(this,false);
+	});
+	$('.'+$(formId).attr('id')+'_processing_img').hide();
+}
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
 function showSuccessAlert(formId, statusText) {
-	$('#' + formId)
+	/*console.log('showSuccessAlert',formId, statusText);
+	$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	$('.alert').fadeOut(10000);*/
+	Liferay.Util.openToast({
+		title: 'Success:',
+		message: statusText,
+		toastProps: {
+			autoClose: 5000,
+		},
+		type: 'success',
+	});
+	
 }
+/**
+ * 
+ * @param formId - it is expected with jquery #  
+ * @param statusText
+ * @returns
+ */
 function showErrorAlert(formId, statusText) {
-	$('#' + formId)
+	/*$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
 							+ statusText
 							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	$('.alert').fadeOut(10000);*/
+	Liferay.Util.openToast({
+		title: 'Error:',
+		message: statusText,
+		toastProps: {
+			autoClose: 5000,
+		},
+		type: 'danger',
+	});
 }
 function clearAlert() {
 	$('.alert').remove();
+}
+function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestrict){
+	setDefaultSearchDate(searchFordId, fromField, toField, 0);
+	var restrictionResult = setRestrictionOnDateSerach(searchFordId, fromField, toField, daysToRestrict);
+	console.log('restrictionResult:',restrictionResult);
+	var columns='';
+	var values='';
+	var conditions='';
+	if($('#' + searchFordId).valid() && restrictionResult)
+	{
+		var ssearch = getSearchCriteria(searchFordId);
+		columns = ssearch['SEARCH_COLUMNS'];
+		values = ssearch['SEARCH_VALUES'];
+		conditions = ssearch['SEARCH_CONDITIONS'];
+	}
+	var output = new Object();
+	var updated_values = '';
+	var formatter = new SimpleDateFormat('dd-MMM-yyyy HH:mm:ss');
+	values.split(',').forEach(function(element) {
+	  if(element.indexOf('[d]') === 0) {
+		  var date = Date.parse(element.substring(3));
+		  if(typeof date == 'number'){
+			  date = new Date( date );
+		  }
+		  element = '[d]' + formatter.format(date);
+	  }
+	  updated_values = updated_values + element + ',';
+	});
+	console.log('updated_values: ' + updated_values);
+	output['SEARCH_COLUMNS'] = columns;
+	output['SEARCH_VALUES'] = updated_values;
+	output['SEARCH_CONDITIONS'] = conditions;
+	return output;
+}
+function setDefaultSearchDate(searchFordId, fromField, toField,days){
+	if(typeof days=='undefined'){
+	     days=0;
+	 }
+	var dates = new Object(); 
+	var toDate = new Date();
+	toDate.setHours(23, 59, 59, 0);
+	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
+	if (toFiledDate.length < 1){
+		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(getSearchDateFormat().format(toDate));
+	}
+	var fromDate = new Date();
+	console.log('fromDate :',fromDate , 'days:',days );
+	fromDate.setDate((fromDate.getDate() - days));
+	fromDate.setHours(0,0,0,0);
+	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
+	if (toFiledDate.length < 1){
+		$('[searchCondition=' + fromField + ']', '#' + searchFordId).val(getSearchDateFormat().format(fromDate));
+	}
+}
+function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
+	if(typeof days=='undefined'){
+	     days=10;
+	 }
+	var toFiledDate = $('[searchCondition=' + toField + ']', '#' + searchFordId).val();
+	var toFiledParseDate = Date.parse(toFiledDate);
+	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
+	var formFieldParesDate=Date.parse(fromFieldDate);
+	console.log('fromFieldDate :',fromFieldDate ,'toFiledDate:',toFiledDate);
+	var diffDays=Math.floor(((toFiledParseDate-formFieldParesDate)/86400000)+1);
+	 //skip the year diff 
+	 if(diffDays>=335)
+      {
+        	diffDays=diffDays-335;
+      }
+	if(diffDays>days){
+		alert('Date range for search should not exceed '+days + ' days');
+		return false;
+	}else{
+	  return true;
+	}
+
+}
+function removeLastZeroOfDate(date){
+	try
+	{
+		if (date == 0 || date == ""){
+			return "--";
+		}
+		date = Date.parse(date);
+		return toDateTimeFormat(date); 
+	}
+	catch(err){
+		return "--";
+	}
+
+}
+function toOnlyDateFormat(date){
+	try
+	{
+		if (date == 0 || date == ""){
+			return "--";
+		}
+		var d1=new Date(date);
+		var dateConverted=getDisplayDateFormat().format(d1);
+		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
+	}
+	catch(err){
+		return "--";
+	}
+}
+function toDateFormat(date){
+	return toDateTimeFormat(date); 
+}
+function toDateTimeFormat(date){
+	try
+	{
+		if (date == 0 || date == "" || date=='undefined' || date.length == 0){
+			return "--";
+		}
+		var d1=new Date(date);
+		var dateConverted=getSearchDateFormat().format(d1);
+		return '<span style="white-space: nowrap;">' + dateConverted + '<span>';
+	}
+	catch(err){
+		return "--";
+	}
+}
+function call_ajax_search(oTableLocal){
+	var oSettings = oTableLocal.settings().init();
+	for ( iColumn = 0; iColumn < oSettings.aoColumns.length; iColumn ++){
+		{
+			var ooColumn = oSettings.aoColumns[iColumn];
+			var search = jQuery("#"+ooColumn.sName).val();
+			var reverse = jQuery("#"+ooColumn.sName+"Check").val();
+			if (typeof search == 'undefined'){
+				search = "";
+			}
+			if (reverse == "like"){
+				search = "~=" + search;
+			} else if(reverse == "equals"){
+				search = "==" + search;
+			} else if(reverse == "notequals"){
+				search = "!=" + search;
+			} else if(reverse == "lessthan"){
+				search = "<<" + search;
+			} else if(reverse == "lessthanequal"){
+				search = "<=" + search;
+			} else if(reverse == "greaterthan"){
+				search = ">>" + search;
+			} else if(reverse == "greaterthanequal"){
+				search = ">=" + search;
+			} else if(reverse == "isnull"){
+				search = "<>" + search;
+			} else if(reverse == "isnotnull"){
+				search = "><" + search;
+			} else {
+				search = "";
+			}
+			oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
+			oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
+			oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
+		}
+	}
+	oTableLocal.draw(true);
+}
+
+/* Get the rows which are currently selected */
+function fnGetSelected(oTableLocal) {
+	var aReturn = new Array();
+	var aTrs = oTableLocal.fnGetNodes();
+
+	for ( var i = 0; i < aTrs.length; i++) {
+		if ($(aTrs[i]).hasClass('row_selected')) {
+			aReturn.push(aTrs[i]);
+		}
+	}
+	return aReturn;
+}
+
+/* Add a click handler for the delete row */
+function deleteSelectedRecords(oTableLocal){
+	var anSelected = fnGetSelected(oTableLocal);
+ 	if (anSelected.length > 0){
+		if (oTableLocal.fnGetNodes().length < 2){
+			alert ("cannot be deleted");
+		}
+		else if (confirm("Delete Selected record ?")){
+			oTableLocal.fnDeleteRow(anSelected[0]);
+		}
+		else{
+			$(anSelected[0]).removeClass('row_selected');
+		}
+	}
+	else{
+		alert ("No records to be deteleted");
+	}
+}
+
+function confirmAction(message, url){
+	if (confirm(message))
+	{
+		submitForm(document.hrefFm, url);
+		return true;
+	}
+	return false;
+}
+function checkAll(obj,elementName, buttonIdToHideShow) {
+    
+    var x=obj.form.getElementsByTagName('input');
+    var len= x.length;
+    for(var i=0; i<len; i++ )
+    {
+    	if(x[i].type == "checkbox")
+    	{
+    		if(x[i].name != "check")
+    		{
+    			elementName=x[i].name;
+           }
+                	
+    	}
+    }           	
+    var items = document.getElementsByName(elementName);
+    if(obj){
+		var tableId = $(obj).closest('table')[0].id;
+		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
+	}
+	console.log('in checkAll items:',items);
+    for (var i=0; i<items.length && !items[i].disabled; i++) 
+    {
+    	items[i].checked = obj.checked;
+    }
+    checkDeleteAll(elementName,buttonIdToHideShow,obj);
+}
+
+function confirmDel(param,url,elementName) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	msg = "Are you sure you want to delete record(s)?";
+	if(param == "delmultiple") {
+		if(getCheckedCount(elementName)==0){
+			alert("No Items are selected !");
+		} else {
+			msg = "Are you sure you want to delete record(s)?";
+			if(confirm(msg)) {
+				document.fm.submit();
+			}
+		}
+	} else if (param == "del") {
+		if(confirm(msg)) {
+			document.fm.submit();
+		}
+	} else {
+		if(confirm(msg)) {
+			document.fm.action = document.fm.action + "&"+elementName+"=" + param;
+			document.fm.submit();
+		}
+	}
+}
+
+function confirmAndDeleteMultiple(url, oTable) {
+	console.log('confirmAndDeleteMultiple 531');
+	confirmDelRecords("delmultiple", url, oTable, '', '', 'json');
+}
+
+
+function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
+	console.log('confirmDelRecords 536');
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	if (typeof(checkBoxName) == "undefined"){
+		checkBoxName = "check";
+	}
+	//alert("elementName: "+elementName+", checkBoxName: "+checkBoxName)
+	if (typeof message != "undefined" && message.length > 0){
+		msg = message;
+	}
+	else{
+		msg = "Are you sure you want to delete records?";
+	}
+	var responseType = 'html'
+	if (typeof type != "undefined" && type.length > 0){
+		responseType = type;
+	}
+	if(param == "delmultiple") {
+		var checkCount=getCheckedCount(elementName);
+		if(checkCount==0){
+			alert("No Items are selected !");
+		} 
+		else 
+		{
+			if (typeof message != "undefined" && message.length > 0){
+				msg = message;
+			}
+			else{
+				msg = checkCount + " Record(s) selected. Are you sure to delete?";
+			}
+			if(confirm(msg)) {
+				document.getElementsByName(checkBoxName)[0].checked = false;
+				//alert(elementName);
+				var postData ={};
+				postData.operationIdentifer = 'processMultiple';
+				postData.processParamName = elementName;
+				postData[elementName] = [];
+				var items = document.getElementsByName(elementName);
+				for (i=0; i< items.length;i++)
+				{
+			        if(items[i].checked)
+			        {
+			        	//url = url + "&deleteItem=" + items[i].value;
+						postData[elementName].push(items[i].value);	
+			        }
+				}
+				if (responseType=='json'){
+					var actionHTML;
+					var boundary = resultId;
+					$.ajax({
+						url:  url,
+						type: 'POST',
+						dataType: 'json',
+						data:postData,
+						beforeSend: function(){
+							clearAlert();
+							actionHTML = $(boundary).find('.actions').html();
+							showProgressAlert(boundary, "Processing request!");
+							return true;
+						},
+						success:    function(data) {
+							clearAlert();
+							if (data.statusCode == 0) {
+								showSuccessAlert(boundary, data.statusText);
+							} else {
+								showErrorAlert(boundary, data.statusText);
+							}
+							oTable.draw(true);
+							try
+				    		{
+				    			onSuccessExecute(data);
+				    		}
+				    		catch(err){
+				    		}
+                            
+							$(boundary).find('.actions').html(actionHTML);
+							$('#delete-button').css('display', 'none');
+				   	   		$('.delete-button').css('display', 'none');
+						},
+						error: function(data)
+						{
+							console.log('error 635',data);
+							showErrorAlert(boundary, data.statusText);
+							$(boundary).find('.actions').html(actionHTML);
+							if(typeof(onfailureExecute) == "function"){
+								onfailureExecute();
+							}
+						}
+						
+					});
+				}
+				else{
+					$.ajax({
+						url:  url,
+						type: 'POST',
+						dataType: 'html',
+						data:postData,
+						beforeSend: function(){
+							$('.response').remove();
+							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							return true;
+						},
+						success: function(result){
+							$(resultId).before(result);
+							try{
+								var onsuccess =  $(resultId).attr("onsuccess");
+								if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+				    			  parent[onsuccess](result);
+				    			
+				    			}
+							}catch(err){
+								// do nothing
+							}
+							oTable.draw(false);
+							$.unblockUI();
+						},error:function(){
+							if(typeof(onfailureExecute) == "function"){
+								onfailureExecute();
+							}
+						}
+					});
+				}
+			}
+		}
+	} else if (param == "del") {
+		if(confirm(msg)) {
+			submitForm(document.hrefFm, url);
+		}
+	} else {
+		if(confirm(msg)) {
+			url = url + "&"+elementName+"=" + param;
+			submitForm(document.hrefFm, url);
+		}
+	}
+}
+function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
+	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
+		elementName = "deleteItem";
+		}
+	if(typeof(checkBoxName) == "undefined"){
+			checkBoxName = "check";
+	}
+	
+	var items = document.getElementsByName(elementName);
+	size = items.length;
+	
+	if(size == getCheckedCount(elementName)) 
+	{
+		for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
+		{
+			document.getElementsByName(checkBoxName)[i].checked = true;
+		}	
+	} 
+	else 
+	{     for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
+		{
+			document.getElementsByName(checkBoxName)[i].checked = false;
+		}	
+	}
+	
+	checkDeleteAll(elementName,buttonIdToHideShow);
+}
+function getCheckedCount(elementName) {
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	var items = document.getElementsByName(elementName);
+	checkedCount=0;
+	for (i=0; i< items.length; i++)
+	{
+        if(items[i].checked)
+        {
+        	checkedCount += 1;
+        }
+	}
+	return checkedCount;
+}
+
+function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
+	console.log('checkDeleteAll' , obj);
+	console.log('checkDeleteAll jqurey' , obj);
+	if (typeof(elementName) == "undefined"){
+		elementName = "deleteItem";
+	}
+	var items = document.getElementsByName(elementName);
+	if(obj){
+		var tableId = $(obj).closest('table')[0].id;
+		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
+	}
+	
+	console.log('items:',items);
+	checkedCount=0;
+	for (i=0; i< items.length; i++)
+	{
+        if(items[i].checked)
+        {
+            checkedCount += 1;
+        }
+	}
+   	if(checkedCount >= 1){
+   		if(typeof(buttonIdToHideShow) == "undefined"){
+   			$('#delete-button').css('display', '');
+   	   		$('.delete-button').css('display', '');
+   	   		if($(".import-button").length!=0){
+   	   			$(".export-button").show();
+   	   			$(".import-button").hide();
+   	   		}
+   			
+   		}else{
+   			$("#"+buttonIdToHideShow).show();
+   			if($(".import-button").length!=0){
+   				$(".import-button").show();
+	   			$(".export-button").hide();
+   			}
+   		}
+   		
+   	}else{
+   		if(typeof(buttonIdToHideShow) == "undefined"){
+   			$('#delete-button').css('display', 'none');
+   	   		$('.delete-button').css('display', 'none');
+   	   		
+   		}else{
+   			$("#"+buttonIdToHideShow).hide();
+   		}
+   		$(".export-button").hide();
+   		$(".import-button").show();
+   	}
+	
+	return false;
+}
+
+
+function submitAjaxAction(actionURL, formId,extendSuccessAction){
+	var actionHTML;
+	$.ajax( {
+		"dataType": 'json',
+		"type": "POST",
+		"url": actionURL,
+		"data": {},
+		beforeSubmit: function(){
+			if($('#' + formId).valid()){
+				clearAlert();
+				actionHTML = $(boundary).find('.actions').html();
+				showProgressAlert(boundary, "Processing request!");
+				return true;;
+			}
+			return false;
+		},
+	    success:    function(data) {clearAlert();
+				if (data.statusCode == 0) {
+					showSuccessAlert($('#' + formId), data.statusText);
+				} else {
+					showErrorAlert($('#' + formId), data.statusText);
+				}
+				$('#' + formId).find('.actions').html(actionHTML);
+				
+				try{
+					var onsuccess = $('#' + formId).attr("onsuccess");
+					if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+						parent[onsuccess](data);
+					}
+					
+				}catch(err){
+					console.log('err :',err)
+				}
+
+				try
+				{
+					try{
+						if(data.entity != null){
+							data.entity = $.parseJSON(data.entity);
+						}
+					}
+					catch(err){
+						console.log('err :',err)
+		    		}
+					
+					if(extendSuccessAction){
+						var successActionExecuted = false;
+						try{
+							if(onSuccessExecute){
+								onSuccessExecute(data);
+								successActionExecuted = true;
+							}
+						}catch(err){
+							console.log('err :',err)
+						}
+						console.log('successActionExecuted',successActionExecuted);
+						try{
+							if(parent.onSuccessExecute && !successActionExecuted){
+								parent.onSuccessExecute(data);	
+							}
+						}catch(err){
+							console.log('err :',err)
+						}
+					}
+					if(onSuccessCallBack){
+						onSuccessCallBack(data);
+					}
+					
+				}
+				catch(err){
+					console.log('err :',err)
+				}
+		    	//TODO: Fix this code if required
+				/*if($('#' + formId).parents('.ui-dialog-container').length == 0){
+		    		var top = $('.response').position().top;
+		    		$(window).scrollTop( top -50);
+		    	}*/
+		},
+		error: function(data)
+		{
+			clearAlert();
+			showErrorAlert($('#' + formId), data.statusText);
+			$('#' + formId).find('.actions').html(actionHTML);
+			
+			try
+    		{
+    			if(onErrorCallBack){
+    				onErrorCallBack(error);
+    			}
+    		}
+    		catch(err){
+    			
+    		}
+		}
+	});
+}
+
+function makeMonthYearPicker(className,fieldId){
+	$( "."+className ).datepicker({
+		changeMonth: true,
+		changeYear: true,
+		showButtonPanel: true,
+		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		showOn: "both",
+		dateFormat: 'mm/yy',
+		onClose: function() {
+			var month = $("#ui-datepicker-div .ui-datepicker-month :selected").val();
+			var year = $("#ui-datepicker-div .ui-datepicker-year :selected").val();						
+			var monthval = (parseInt(month)<9)?"0"+(parseInt(month)+1):""+(parseInt(month)+1);				
+			if(fieldId!=null && fieldId!=""){
+				$("#"+fieldId).val(year+""+monthval);
+			}
+			$(this).val($.datepicker.formatDate('mm/yy', new Date(year, month, 1)));		
+			$(".ui-datepicker-calendar").show();
+			$(".ui-datepicker-current").show();
+		},
+	
+		beforeShow: function() {
+			if ((selDate = $(this).val()).length > 0) 
+			{			 
+				iYear = parseInt(selDate.substring(selDate.length - 4, selDate.length));				
+				iMonth = parseInt(selDate.substring(0, 2))-1;
+				var date = new Date();		  
+				date.setFullYear(parseInt(iYear), iMonth, 1);		 
+				$(this).datepicker('option', 'defaultDate', date);
+				$(this).datepicker('setDate', date);
+			}
+		}
+	});
+
+	$("."+className).focus(function () {
+		$(".ui-datepicker-calendar").hide();	
+		$(".ui-datepicker-buttonpane").css("clear","both");	
+		$(".ui-datepicker-current").hide();	
+	});
+}
+
+jQuery.fn.sort = function()
+{
+    return this.pushStack([].sort.apply(this, arguments), []);
+};
+jQuery.fn.sortOptions = function(sortCallback)
+{
+    jQuery('option', this)
+        .sort(sortCallback)
+        .appendTo(this);
+    return this;
+};
+jQuery.fn.sortOptionsBy = function(getValueCallback)
+{
+    var sortCallback = function(x, y)
+    {
+    	var xValue = getValueCallback(x);
+    	var yValue = getValueCallback(y);
+    	return (xValue < yValue) ? -1 : (xValue > yValue) ? 1 : 0;
+    };
+};
+jQuery.fn.sortOptionsByText = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return jQuery(opt).text().toUpperCase();
+    });
+};
+jQuery.fn.sortOptionsByValue = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return jQuery(opt).val();
+    });
+};
+jQuery.fn.sortOptionsByParsedValue = function()
+{
+    return this.sortOptionsBy(function(opt)
+    {
+        return parseFloat(jQuery(opt).val());
+    });
+};
+
+function loadCustomFileds(entityName, recordId, divIdToPopulate){
+	var customFieldsURL = Liferay.PortletURL.createRenderURL();
+	customFieldsURL.setParameter("struts_action","/ase/customfields_action");
+	customFieldsURL.setParameter("CMD","helper");
+	customFieldsURL.setParameter("entity",entityName);
+	customFieldsURL.setParameter("recId",recordId);
+	customFieldsURL.setWindowState("exclusive");
+	customFieldsURL.setPlid(customFieldPid);
+	customFieldsURL.setPortletId("customfields_WAR_alepoutils5231");
+	$.ajaxq('ajaxQueue', {
+		mode:'queue',
+		type: "get",
+		url: customFieldsURL,
+		success: function(data)
+		{
+			$('#' + divIdToPopulate).html(data);
+		}
+	});
+}
+
+function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
+	if ( typeof(divToReplace) !="undefined"){
+		divToReplace = "#" + divToReplace;
+	}
+	else{
+		divToReplace = '#content-panel';
+	}
+	if ( typeof(actionDiv) !="undefined"){
+		actionDiv = "#"+ actionDiv;
+	}else{
+		actionDiv = divToReplace;
+	}
+	var actionHTML;
+	$.ajax({
+		type: "get",
+		url: url,
+		beforeSend: function()
+		{
+			actionHTML = $(actionDiv).find('.actions').html();
+			$(actionDiv).find('.actions').html('<span class="processing">&nbsp;</span>');
+			$('.response').remove();
+			return true;
+		},
+		success: function(data)
+		{
+			$(actionDiv).find('.actions').html(actionHTML);
+			var currectDate1 = new Date();
+			var currentTime1 = currectDate1.getTime();
+			$(divToReplace).html(data);
+			$(document).ajaxStop(
+					function(){
+						setTimeout(function(){
+							$(divToReplace).append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
+						},10);				
+						$(document).unbind('ajaxStop');
+					}
+				);
+			if (typeof(extendSuccessAction)!="undefined"){
+				parent[extendSuccessAction](data);
+			}
+		},
+		error: function(data)
+		{
+			$(actionDiv).find('.actions').html(actionHTML);
+			$(actionDiv).before('<span class="response portlet-msg-error"> Error while loading page. Please contact System Admistrator </span>');
+		}
+});
+}
+jQuery.ajaxq = function (queue, options)
+{
+	// Initialize storage for request queues if it's not initialized yet
+	if (typeof document.ajaxq == "undefined") document.ajaxq = {q:{}, r:null};
+
+	// Initialize current queue if it's not initialized yet
+	if (typeof document.ajaxq.q[queue] == "undefined") document.ajaxq.q[queue] = [];
+	
+	if (typeof options != "undefined") // Request settings are given, enqueue the new request
+	{
+		// Copy the original options, because options.complete is going to be overridden
+
+		var optionsCopy = {};
+		for (var o in options) optionsCopy[o] = options[o];
+		options = optionsCopy;
+		
+		// Override the original callback
+
+		var originalCompleteCallback = options.complete;
+
+		options.complete = function (request, status)
+		{
+			// Dequeue the current request
+			document.ajaxq.q[queue].shift ();
+			document.ajaxq.r = null;
+			
+			// Run the original callback
+			if (originalCompleteCallback) originalCompleteCallback (request, status);
+
+			// Run the next request from the queue
+			if (document.ajaxq.q[queue].length > 0) document.ajaxq.r = jQuery.ajax (document.ajaxq.q[queue][0]);
+		};
+
+		// Enqueue the request
+		document.ajaxq.q[queue].push (options);
+
+		// Also, if no request is currently running, start it
+		if (document.ajaxq.q[queue].length == 1) document.ajaxq.r = jQuery.ajax (options);
+	}
+	else // No request settings are given, stop current request and clear the queue
+	{
+		if (document.ajaxq.r)
+		{
+			document.ajaxq.r.abort ();
+			document.ajaxq.r = null;
+		}
+
+		document.ajaxq.q[queue] = [];
+	}
+}
+
+function getResponseMessageWithCovertedCode(response){
+	var statusCode=padZeros(response.statusCode);
+    var _statusCode = ("" + statusCode).replace(/(\d)(?=(\d\d\d)+(?!\d))/g, "$1-");
+    return response.statusText + " [Error code " + _statusCode + "]";
+}
+function padZeros(num) {
+    var s = "000000000" + num;
+	return s.substr(s.length-9);
+}
+
+
+function processAjaxPostRequest(restAPIURL,postData, callBackFunction)
+{
+	
+	$.ajax({
+		"dataType": 'json',
+		"type" : 'post',
+		"url" : restAPIURL,
+		'data' : postData,
+		success: function(data)
+		{
+		   callBackFunction(null,data);	
+		},
+		error: function(erordata)
+		{
+			callBackFunction(erordata);
+		}
+	});
+		
+}
+
+/*
+* Functions to import 
+*/
+
+function openPopUpForImport(tplFileName,url,tableIdentifier){
+	modalPopup('Import',url);
+}
+
+function confirmExport(deleteMultiple,url,tableIdentifier,formId){
+	 var isInitial =true;
+	 var indices = "";
+     $("[name='deleteItem']:checked").each(function() {
+         if(isInitial){
+        	 indices = this.value;
+        	 isInitial = false;
+         }else{
+        	 indices = indices+","+this.value;
+         }
+     });
+	url = url.replace("INDEX_HOLDER",indices);
+	window.location =url;
+	
+}
+
+function currencyFormater(amount,decimalPlaces){
+	var decimals=decimalPlaces.split(".")[1].length;
+	return parseFloat(amount).toFixed(decimals);			 
 }
