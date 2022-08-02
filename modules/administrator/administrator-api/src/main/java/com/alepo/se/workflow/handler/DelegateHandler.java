@@ -286,7 +286,7 @@ public class DelegateHandler implements DelegateHandlerService
             _logger.trace("DelegateHandler thread is in its original state [" + DelegateHandlerThreadLocal.getThreadObect().getRecurrence() + "]");
             long processTime = System.currentTimeMillis() - startTime;
             PerformanceLogger.logPerformance(this.getClass(), ctx.getOperationCode(), ctx.getValue("subscriberIndex"), processTime,
-                    response.getStatusCode(), response.getStatusMessage());
+                    response.getStatusCode(), response.getStatusMessage(), response.getStatusKey());
             DelegateHandlerThreadLocal.getThreadObect().reset();
             DelegateHandlerThreadLocal.setObject(null);
         }
