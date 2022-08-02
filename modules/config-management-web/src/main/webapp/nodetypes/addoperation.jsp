@@ -1,11 +1,9 @@
-<%@page import="com.alepo.product.ase.service.ConfOperationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
 <%@ include file="../init.jsp"%>
 <%
 	
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/nodetypes/addoperation.jsp");
 	actionURL.setParameter("CMD", "createoperation");
 	actionURL.setParameter("nodeType", request.getParameter("nodeType"));
 	actionURL.setParameter("ENTITY", ConfOperations.class.getName());	
@@ -16,7 +14,9 @@
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfOperationsLocalServiceUtil.getConfOperations(recId);
-		operation = "edit";
+		operation = "editnode";
+		//actionURL.setParameter("CMD", "editnode");	
+		
 	}
 %>	
 
@@ -27,7 +27,7 @@
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('command_fm',false,true);
 	});	
-	
+		
 	
 	function checkExtension(){
 		var val = jQuery("input[name=<portlet:namespace/>dataFile]").val();
@@ -51,6 +51,10 @@
 	{
 	  return s.match("^[a-zA-Z\(\)]+$");    
 	}
+	 function onSuccessExecute(data){
+		 oTableNodeList.draw(true);
+	 }
+	
 	
 </script> 
 

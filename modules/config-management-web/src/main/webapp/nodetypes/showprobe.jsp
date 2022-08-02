@@ -1,10 +1,5 @@
-<%@page import="java.util.regex.Matcher"%>
 <%@page import="java.util.regex.Pattern"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
+<%@page import="java.util.regex.Matcher"%>
 <%@ include file="../init.jsp"%>
 <%
     ConfNode node = ConfNodeLocalServiceUtil.getConfNode(Integer.parseInt(request.getParameter("nodeId")));

@@ -1,13 +1,11 @@
-<%@page import="com.alepo.product.ase.service.TraceConfigurationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.TraceConfigurations"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil" %>
+<%@page import="com.alepo.se.config.management.model.*" %>
+<%@page import="com.alepo.se.config.management.service.*" %>
+
 <%
 	//added ajax specific code
 	String strutsActionPath = "/ase/confmanage_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("CMD", "createtraceentity");
 	actionURL.setParameter("nodeType", request.getParameter("nodeType"));
 	actionURL.setParameter("ENTITY", TraceConfigurations.class.getName());	
@@ -22,7 +20,8 @@
 	}
 %>	
 <%	
-	Map<String, String> _configProperties = ConfUtil.getConfiguration("admin", "", "Tracelogs");
+	Map<String, String> _configProperties = (Map<String, String>) ConfUtil.getConfiguration("admin", "", "Tracelogs");
+
 	String[] colNames1 = StringUtils.split(_configProperties.get("TraceLogAttributes"), ",");
 	Map<String, String> dataArr1 = new HashMap<String, String>();
 	Map<String,String> requestfieldMap = new HashMap<String, String>();
@@ -44,6 +43,7 @@
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('command_fm',false,true);
 	});	
+	
 	
 	
 	function checkExtension(){
@@ -87,6 +87,9 @@
 		} 
 		return true;
 	}
+	function onSuccessExecute(data){
+		oTableTraceConfigurationsList.draw(true);
+	 }
 	
 </script> 
 

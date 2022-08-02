@@ -1,19 +1,10 @@
-<%@page import="java.util.regex.Matcher"%>
-<%@page import="java.util.regex.Pattern"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.jmx.beans.AlepoConfiguration"%>
-<%@page import="com.alepo.product.factory.CMProcessingFactory"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp"%>
 
 <%
 PortletURL nodeUrl = renderResponse.createRenderURL();
-nodeUrl.setParameter("p_p_state","exclusive");
+nodeUrl.setParameter("p_p_state","pop_up");
 nodeUrl.setParameter("CMD", "nodeview");
+nodeUrl.setParameter("mvcPath", "/nodetypes/nodeview.jsp");
 nodeUrl.setParameter("nodeId",""+request.getParameter("nodeType"));
 
 String strutsPath = "/ase/confmanage_action"; 
@@ -25,8 +16,9 @@ actionURL.setParameter("nodeType", request.getParameter("nodeType"));
 String licenceInfo = CMProcessingFactory.getInstance().getLincenceInfo(GetterUtil.getLong(request.getParameter("nodeType")));
 
 PortletURL licenceUrl = renderResponse.createRenderURL();
-licenceUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
+licenceUrl.setWindowState(LiferayWindowState.POP_UP);
 licenceUrl.setParameter("CMD", "showlicence");
+licenceUrl.setParameter("mvcPath", "/nodetypes/showlicence.jsp");
 licenceUrl.setParameter("nodeType", request.getParameter("nodeType"));
 
 %>
@@ -36,7 +28,7 @@ licenceUrl.setParameter("nodeType", request.getParameter("nodeType"));
 		dataType:'json',
 			beforeSubmit: function(){
 				if($('#importlicence_fm').valid()){
-					$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/wait30trans.gif" /> Processing...</h3>' }); 
+					$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/wait30trans.gif" /> Processing...</h3>' }); 
 					return true;
 				}
 				return false;

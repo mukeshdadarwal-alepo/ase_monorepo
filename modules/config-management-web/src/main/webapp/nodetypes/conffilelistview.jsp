@@ -1,154 +1,62 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
 <%@ include file="../init.jsp"%>
-<%
-String strutsPath = "/ase/nodetypes_action"; 
-actionURL.setParameter("struts_action", strutsPath); 
-actionURL.setParameter("CMD", "deletedependentcheck"); 
-actionURL.setParameter("ENTITY", ConfFilePath.class.getName()); 
-actionURL.setParameter("DEPENDENTDELETEENTITIES",Configurations.class.getName()+","+"confPathId");
-String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
-PortletURL addConfig = renderResponse.createRenderURL();
+<%
+PortletURL addConfig = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 addConfig.setWindowState(LiferayWindowState.POP_UP);
 addConfig.setParameter("CMD", "addconfig");
 addConfig.setParameter("nodeType", request.getParameter("nodeType"));
 addConfig.setParameter("global", request.getParameter("global"));
+addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 %>
 
-<div class="accordion">
-<h5 class="portlet-msg-accordian">
-	<a href="#"><liferay-ui:message key="NODETYPES_CONFIGURATION_FILELIST" /></a>
-</h5>
-<div class="ui-accordion ui-accordion-content ui-widget-content">
-	<div class="contents contact-form">
-		<form id="alepo-nodes-list" name="<portlet:namespace/>fm" action="<%=actionURL%>"
-			method="post">
-			<div class="colapse-section">	
-			
-				<input type="button" onClick="return addContentsPopup('Add Configuration File','<%=addConfig%>',500,250)" value="Add Config File" />
-				
-				<input type="button" id="delete-button" style="display:none" value='Delete' onclick="javascript: confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableevent,'#alepo-nodes-list','','json');loadTreeView();">
-		    	<br/>
-		    	<br/>
-			
-			<table id="alepo-nodes-table" class="display">
-				<thead>
-					<tr class="portlet-section-header results-header">
-						<th>
-							<liferay-ui:message key="NODETYPES_RECORDID" />
-						</th>
-						<th>
-							<liferay-ui:message key="NODETYPES_PATHNAME" />
-						</th>
-						<th>
-							<liferay-ui:message key="NODETYPES_FULLPATH" />
-						</th>	
-						<th>
-							<liferay-ui:message key="NODETYPES_ISHIDDEN" />
-						</th>
-											
-						<th>
-							<center><%=checkBox2%></center>
-						</th>	
-						<th>
-							<liferay-ui:message key="NODETYPES_ISSPECIAL" />
-						</th>							
-					</tr>
-				</thead>
-				<tbody>
-					<tr>
-						<td colspan="2" class="dataTables_empty">
-							Loading data from server
-						</td>
-					</tr>
-				</tbody>
-			</table>
-			</div>
-		</form>	
-	</div>
-	<div style="clear:both"></div>
-	<br />
-</div>	
-</div>
-
 <script type="text/javascript">
-var searchColumns='';
-var searchValues='';
-var searchConditions='';
-	var oTableevent	;
-	jQuery(document).ready(function() {			
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableevent = jQuery('#alepo-nodes-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				jQuery("#delete-button").css('display', 'none');
-				aoData.push( 
-						{ 
-							"name": "modelClass", "value": '<%=ConfFilePath.class.getName()%>'						
-						});
-				aoData.push( 
-						{ 
-							"name": "appFilter", "value" : 'nodeType:<%=request.getParameter("nodeType")%>,isGlobal:<%=request.getParameter("global")%>' 						
-						});
-			
-				jQuery.getJSON( sSource, aoData, function (json) { 				
-					fnCallback(json);
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'flCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 1, "asc" ]],
-			"aoColumnDefs": [
-								{"sName" : "recId"  , "aTargets": [0],"bVisible": true},
-								{"sName" : "pathName"  , "aTargets": [1],
-									"fnRender": function ( oObj ) {
-										var checkboxHtml =  '<a href="#" onclick="return showEditPopup('+oObj.aData[0]+')">'+oObj.aData[1]+' </a>';
-	              						return checkboxHtml;
-										}
-								},								
-								{"sName" : "path"  , "aTargets": [2]},		
-								{"sName" : "isHidden" , "bSortable": false, "aTargets": [3],
-									"fnRender": function ( oObj ) {
-										var checkboxHtml =  'No';
-										if(oObj.aData[3]=="1")checkboxHtml="Yes";
-                  						return checkboxHtml;
-									}
-								},	
-																
-								{"sName" : "checkBox" , "bSortable": false, "aTargets": [4],
-									"fnRender": function ( oObj ) {
-										var checkboxHtml = ''; 
-										if(oObj.aData[5]=="0")
-											checkboxHtml = '<input type="checkbox" onclick="checkAllRev(this);"  value="'+oObj.aData[0]+'" name="deleteItem">';
-                  						return checkboxHtml;
-									}
-								},
-								{"sName" : "isSpecial"  ,"bSortable": false, "bVisible": false,"aTargets": [5],
-									"fnRender": function ( oObj ) {
-										var checkboxHtml =  'No';
-										if(oObj.aData[5]=="1")checkboxHtml="Yes";
-                  						return checkboxHtml;
-									}
-								}
-				     		]
-		});
-	});	
-	
+		function updateURL(recordId){
+			var url = '<%=addConfig%>' + '&' + '<%=plns%>' + 'recId='+ recordId;
+			modalPopup('Details', url,880,750,null);
+
+		}
+		function onSuccessExecute(data){
+			oTableConfFilePathsList.draw(true);
+		}
+		function confFileListPushfunction(formId, data){
+			data['appFilter']='table.ConfFilePaths.nodeType:<%=request.getParameter("nodeType")%>,table.ConfFilePaths.isGlobal:<%=request.getParameter("global")%>';
+		}
+		function openAddButton(){
+		    modalPopup('Add Configuration File', '<%=addConfig.toString()%>',880,750);
+		}
 </script>
-<script>
-jQuery(document).ready(function(){
-	createAccordian();
-});
-function showEditPopup(id){
-	var url = '<%=addConfig%>';
-	addContentsPopup('Update Config File Info',url+"&recId="+id,500,250);
-}
-</script>
+
+<alepo-datatable:datatable tableIdentifier="oTableConfFilePathsList"	
+	datatableColumns="table.ConfFilePaths.recId,
+		table.ConfFilePaths.pathName,
+		table.ConfFilePaths.path_,
+		table.ConfFilePaths.isHidden,
+		checkBox"
+	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
+	sAjaxSource="<%=resourceURL.toString() %>"
+	queryId="ConfFilePaths.list"
+	languageKeyPrefix="NODETYPES_CONFIGURATION_FILELIST"
+	entityClass="<%=ConfFilePath.class.getName() %>"
+	addVisible="false"
+	addMvcPath="/nodetypes/addconfig.jsp"
+	updateMvcPath="/nodetypes/addconfig.jsp"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	deleteVisible="true" showUpdateLink="true" 
+	addUpdateWithPopup="false"
+	beforecallbackfunction="confFileListPushfunction"
+	linkColumnIndex="1"
+	popupWidthHeight="880,750">
+	<fnrender columnIndex="1">
+			return '<a href="javascript: ;;" onclick="updateURL(' + row['recId'] + ');">' + row['pathName'] + '</a>';
+	</fnrender>
+	<fnrender columnIndex="3"> 
+		if (row['isHidden'] == '1' || row['isHidden'] == 'true')
+		{ 
+			return "Yes"; 
+		} 
+		return "No"; 
+	</fnrender>
+	<actionHTML>
+        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Configuration File" onClick="openAddButton();"/>
+    </actionHTML>
+</alepo-datatable:datatable>

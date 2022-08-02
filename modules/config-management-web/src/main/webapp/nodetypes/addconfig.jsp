@@ -1,21 +1,7 @@
-<%@page import="com.alepo.product.ase.service.ConfFilePathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalService"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfOperations"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.Junction"%>
-<%@page import="com.alepo.product.ase.service.ConfOperationsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil" %>
+<%@page import="com.alepo.se.config.management.model.*" %>
+<%@page import="com.alepo.se.config.management.service.*" %>
 <%
 	
 String allowedExtensions = ConfUtil.getInstance().getKeyValue("ConfigurationManagement", "allowedExtensions",
@@ -26,19 +12,18 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 
 	//added ajax specific code
 	String strutsActionPath = "/ase/nodetypes_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", ConfFilePath.class.getName());	
-	actionURL.setParameter("CMD", "edit");	
+	actionURL.setParameter("CMD", "editfile");	
 	actionURL.setParameter("generatePrimaryKey", "true");	
 	
 	ConfFilePath record = ConfFilePathLocalServiceUtil.createConfFilePath(0);
 	if(request.getParameter("recId")!=null){
 		int recId = Integer.parseInt(request.getParameter("recId"));
 		record = ConfFilePathLocalServiceUtil.getConfFilePath(recId);
-		actionURL.setParameter("CMD", "edit");	
+		actionURL.setParameter("CMD", "editfile");	
 	}else{
-		actionURL.setParameter("CMD", "process");	
+		actionURL.setParameter("CMD", "processfile");	
 	}
 	
 %>	
@@ -57,7 +42,11 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 		});
 
 		makeAjaxSubmit('node-fm',false,true);		
-	});	
+	});
+	function onSuccessExecute(data){
+		oTableConfFilePathsList.draw(true);
+	}
+	
 	function updateOperations(){
 		var opsString ="";
 		$("#select2 option").each(function(){
@@ -73,14 +62,14 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 	if(isGlobal.equals("1")){
 	 	// get cluster specific operations...
 	 	long nodeTypeId = GetterUtil.getLong(request.getParameter("nodeType"));
-	 	DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class).add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
+	 	DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodeTypeId)).add(PropertyFactoryUtil.forName("isGlobal").eq(1));
 		commands = ConfNodeLocalServiceUtil.dynamicQuery(query);		
 	 	
 	}else{
 	    // get cluster specific operations... and node specific operations...
 	    ConfNode node = ConfNodeLocalServiceUtil.getConfNode(GetterUtil.getLong(request.getParameter("nodeType")));
 	    
-	    DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfOperations.class)
+	    DynamicQuery query = ConfOperationsLocalServiceUtil.dynamicQuery()
 	    .add(RestrictionsFactoryUtil.or(
 	            RestrictionsFactoryUtil.and(PropertyFactoryUtil.forName("nodeType").eq(node.getNodeType()),PropertyFactoryUtil.forName("isGlobal").eq(1))
 	            ,

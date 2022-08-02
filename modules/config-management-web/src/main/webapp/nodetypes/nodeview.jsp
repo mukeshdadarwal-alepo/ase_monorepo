@@ -1,74 +1,54 @@
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
-<%@page import="java.util.regex.Matcher"%>
-<%@page import="java.util.regex.Pattern"%>
 <%@ include file="../init.jsp"%>
 <%
-
-ConfNode node = ConfNodeLocalServiceUtil
-			.getConfNode(Integer.parseInt(request
-					.getParameter("nodeId")));	
-
+ConfNode node = ConfNodeLocalServiceUtil.getConfNode(Integer.parseInt(request.getParameter("nodeId")));	
 ConfNodeType nodeType = ConfNodeTypeLocalServiceUtil.getConfNodeType(node.getNodeType()); 
 
-
-
-HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-String portletId = portletDislay.getId();
-long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-
-
-PortletURL viewConfig = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewConfig.setParameter("p_p_state","exclusive");
+PortletURL viewConfig = renderResponse.createRenderURL();
+viewConfig.setWindowState(LiferayWindowState.POP_UP);
 viewConfig.setParameter("CMD", "conffilelistview");
 viewConfig.setParameter("nodeType", ""+node.getRecId());
 viewConfig.setParameter("global", "0");
+viewConfig.setParameter("mvcPath", "/nodetypes/conffilelistview.jsp");
 
-PortletURL viewOperation = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewOperation.setParameter("p_p_state","exclusive");
+PortletURL viewOperation = renderResponse.createRenderURL();
+viewOperation.setWindowState(LiferayWindowState.POP_UP);
 viewOperation.setParameter("CMD", "manageops");
 viewOperation.setParameter("nodeType", ""+node.getRecId());
 viewOperation.setParameter("global", "0");
+viewOperation.setParameter("mvcPath", "/nodetypes/operations.jsp");
 
-PortletURL probeUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-probeUrl.setParameter("p_p_state","exclusive");
+PortletURL probeUrl = renderResponse.createRenderURL();
+probeUrl.setWindowState(LiferayWindowState.POP_UP);
 probeUrl.setParameter("CMD", "showprobe");
 probeUrl.setParameter("nodeId", ""+node.getRecId());
+probeUrl.setParameter("mvcPath", "/nodetypes/showprobe.jsp");
 
-PortletURL versionUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-versionUrl.setParameter("p_p_state","exclusive");
+PortletURL versionUrl = renderResponse.createRenderURL();
+versionUrl.setWindowState(LiferayWindowState.POP_UP);
 versionUrl.setParameter("CMD", "showversion");
 versionUrl.setParameter("nodeId", ""+node.getRecId());
-viewOperation.setParameter("global", "0");
+versionUrl.setParameter("mvcPath", "/nodetypes/showversion.jsp");
 
-PortletURL viewNodeStatus = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewNodeStatus.setParameter("p_p_state","exclusive");
+PortletURL viewNodeStatus = renderResponse.createRenderURL();
+viewNodeStatus.setWindowState(LiferayWindowState.POP_UP);
 viewNodeStatus.setParameter("CMD", "nodesstatus");
 viewNodeStatus.setParameter("nodeType", ""+node.getRecId());
 viewNodeStatus.setParameter("global", "0");
+viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 
-PortletURL licenceUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-licenceUrl.setParameter("p_p_state","exclusive");
+PortletURL licenceUrl = renderResponse.createRenderURL();
+licenceUrl.setWindowState(LiferayWindowState.POP_UP);
 licenceUrl.setParameter("CMD", "showlicence");
 licenceUrl.setParameter("nodeType", ""+node.getRecId());
 licenceUrl.setParameter("global", "0");
+licenceUrl.setParameter("mvcPath", "/nodetypes/showlicence.jsp");
 
-PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
- viewtraceLogs.setParameter("p_p_state","exclusive");
+PortletURL viewtraceLogs = renderResponse.createRenderURL();
+ viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
  viewtraceLogs.setParameter("CMD", "traceLogs");
  viewtraceLogs.setParameter("nodeType", ""+node.getRecId());
  viewtraceLogs.setParameter("global", "0");
-
+ viewtraceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
 %>
 <div>
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_NODE_HOST" /></label><%=node.getHost()%></span>
@@ -76,15 +56,13 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 </div>
 <br />
 <div id="customstatusdiv" style="display:none"></div>
-<div class="accordion">
 	<h5 class="portlet-msg-accordian">
 		<a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a>
 	</h5>
-	<div class="ui-accordion ui-accordion-content ui-widget-content">
 		<% if(nodeType.getParams().contains("NODESERVER")){ %>
 		<div class="conficon" <%=getDisplay("versioninfo") %>>
 			<a href="#" onClick="return loadContents('<%=versionUrl%>')">
-				<img src="<%=ctxPath %>/html/images/versionicon.png" />
+				<img src="<%=ctxPath %>/images/versionicon.png" />
 					<liferay-ui:message key="NODETYPES_VERSION_INFO" />
 			</a>
 		</div>			
@@ -92,7 +70,7 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 		<% if(nodeType.getParams().contains("LICENCE")){ %>
 		<div class="conficon" <%=getDisplay("showlicense") %>>
 			<a href="#" onClick="return loadContents('<%=licenceUrl%>')">
-				<img src="<%=ctxPath %>/html/images/licenceicon.png" />
+				<img src="<%=ctxPath %>/images/licenceicon.png" />
 					<liferay-ui:message key="NODETYPES_LICENSE_INFO" />
 			</a>
 		</div>			
@@ -100,43 +78,41 @@ PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, 
 		<% if(nodeType.getParams().contains("PROBE")){ %>
 		<div class="conficon" <%=getDisplay("systeminfo") %>>
 			<a href="#" onClick="openDialog('<%=probeUrl%>','System Information')">
-				<img src="<%=ctxPath %>/html/images/systeminfo.png" />
+				<img src="<%=ctxPath %>/images/systeminfo.png" />
 					<liferay-ui:message key="NODETYPES_SYSTEM_INFO" />
 			</a>
 		</div>			
 		<% } %>
 		<div class="conficon" <%=getDisplay("configmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewConfig%>')">
-				<img src="<%=ctxPath %>/html/images/configfileicon.png" />
+				<img src="<%=ctxPath %>/images/configfileicon.png" />
 					<liferay-ui:message key="NODETYPES_MANAGE_CONFIG_FILES" />
 			</a>
 		</div>	
 			<div class="conficon" <%=getDisplay("nodestatus") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodeStatus%>')">
-				<img src="<%=ctxPath %>/html/images/nodestatusicon.png" />
+				<img src="<%=ctxPath %>/images/nodestatusicon.png" />
 					<liferay-ui:message key="NODETYPES_NODE_STATUS" />
 			</a>
 		</div>			
 		<div class="conficon" <%=getDisplay("operationmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewOperation%>')">
-				<img src="<%=ctxPath %>/html/images/operationicon.png" />
+				<img src="<%=ctxPath %>/images/operationicon.png" />
 					<liferay-ui:message key="NODETYPES_MANAGE_OPERATIONS" />
 			</a>
 		</div>
 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 		<div class="conficon" <%=getDisplay("tracelog") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewtraceLogs%>')">
-				<img src="<%=ctxPath %>/html/images/operationicon1.png" />
+				<img src="<%=ctxPath %>/images/operationicon1.png" />
 				<liferay-ui:message key="NODETYPES_TRACE_LOGS" />
 			</a>
 		</div>
 		<%}%>
 	   <div style="clear:both"></div>
-	</div>
-</div>
 <script>
 jQuery(document).ready(function(){
-createAccordian();
+//createAccordian();
 });
 
 function openDialog(url,title){

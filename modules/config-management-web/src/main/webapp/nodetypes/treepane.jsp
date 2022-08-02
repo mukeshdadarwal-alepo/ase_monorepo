@@ -1,59 +1,36 @@
-<%@page import="com.alepo.product.ase.service.ConfFilePathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfFilePath"%>
-<%@page import="com.alepo.product.ase.service.LogPathLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.LogPath"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
 <%
-	//added ajax specific code
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-	PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-	String portletId = portletDislay.getId();
-	
-	long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-	PortletURL pageUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	pageUrl.setParameter("p_p_state","exclusive");
+	PortletURL pageUrl = renderResponse.createRenderURL();
+	pageUrl.setWindowState(LiferayWindowState.POP_UP);
 	pageUrl.setParameter("CMD", "nodetypeview");
+	pageUrl.setParameter("mvcPath", "/nodetypes/nodetypeview.jsp");
 	
-	
-	
-	PortletURL nodeUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	nodeUrl.setParameter("p_p_state","exclusive");
+	PortletURL nodeUrl = renderResponse.createRenderURL();
+	nodeUrl.setWindowState(LiferayWindowState.POP_UP);
 	nodeUrl.setParameter("CMD", "nodeview");
+	nodeUrl.setParameter("mvcPath", "/nodetypes/nodeview.jsp");
 	
-	PortletURL cmlogUrl = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	cmlogUrl.setParameter("p_p_state","exclusive");
+	PortletURL cmlogUrl = renderResponse.createRenderURL();
+	cmlogUrl.setWindowState(LiferayWindowState.POP_UP);
 	cmlogUrl.setParameter("CMD", "showcmlog");
+	cmlogUrl.setParameter("mvcPath", "/nodetypes/cmlogs.jsp");
 	
-	PortletURL showlogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	showlogs.setParameter("p_p_state","exclusive");
+	PortletURL showlogs = renderResponse.createRenderURL();
+	showlogs.setWindowState(LiferayWindowState.POP_UP);
 	showlogs.setParameter("CMD", "showlogfolder");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlogfolder.jsp");
 	
-	PortletURL showconfig = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	showconfig.setParameter("p_p_state","exclusive");
+	PortletURL showconfig = renderResponse.createRenderURL();
+	showconfig.setWindowState(LiferayWindowState.POP_UP);
 	showconfig.setParameter("CMD", "showconfig");
+	showconfig.setParameter("mvcPath", "/nodetypes/showconfig.jsp");
 
-	PortletURL cmHome = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-	cmHome.setParameter("p_p_state","exclusive");
+	PortletURL cmHome = renderResponse.createRenderURL();
+	cmHome.setWindowState(LiferayWindowState.POP_UP);
 	cmHome.setParameter("CMD", "homepanel");
-	
-	
+	cmHome.setParameter("mvcPath", "/nodetypes/homerightpanel.jsp");
 	
 	List<ConfNodeType> types = ConfNodeTypeLocalServiceUtil.getConfNodeTypes(0,ConfNodeTypeLocalServiceUtil.getConfNodeTypesCount());
-	
 %>
 <div class="scroll-pane">
 <div id="sidetreecontrol"> <a href="?#">Collapse All</a> | <a href="?#">Expand All</a> </div>
@@ -65,16 +42,16 @@
 		showconfig.setParameter("nodeType",""+type.getRecId());
 				
 		// get Nodes
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+		DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
 		List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query.addOrder(OrderFactoryUtil.asc("host")));
 		
 		// get logs
-		DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(LogPath.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
+		DynamicQuery query1 = LogPathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId()));
 		List logfiles = LogPathLocalServiceUtil.dynamicQuery(query1.addOrder(OrderFactoryUtil.asc("pathName")));
 		
 		
 		// get logs
-		DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class).add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(1)).add(PropertyFactoryUtil.forName("isHidden").eq(0));
+		DynamicQuery query2 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(type.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(1)).add(PropertyFactoryUtil.forName("isHidden").eq(0));
 		List configfiles = ConfFilePathLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("pathName")));
 		
 	%>
@@ -93,7 +70,7 @@
 							
 							
 							// get logs
-							DynamicQuery query3 = DynamicQueryFactoryUtil.forClass(ConfFilePath.class).add(PropertyFactoryUtil.forName("nodeType").eq(node.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
+							DynamicQuery query3 = ConfFilePathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(node.getRecId())).add(PropertyFactoryUtil.forName("isGlobal").eq(0));
 							List configfilesnode = ConfFilePathLocalServiceUtil.dynamicQuery(query3.addOrder(OrderFactoryUtil.asc("pathName")));
 							
 					%>		

@@ -1,12 +1,14 @@
 <%@ include file="../init.jsp"%>
 <%
 	PortletURL manageNode = renderResponse.createRenderURL();
-	manageNode.setWindowState(LiferayWindowState.EXCLUSIVE);
+	manageNode.setWindowState(LiferayWindowState.POP_UP);
 	manageNode.setParameter("CMD", "managenodetype");
+	manageNode.setParameter("mvcPath", "/nodetypes/managenodetypes.jsp");
 	
 	PortletURL manageLicense= renderResponse.createRenderURL();
-	manageLicense.setWindowState(LiferayWindowState.EXCLUSIVE);
+	manageLicense.setWindowState(LiferayWindowState.POP_UP);
 	manageLicense.setParameter("CMD", "manageLicense");
+	manageLicense.setParameter("mvcPath", "/nodetypes/managelicense.jsp");
 	
 	actionURL2.setParameter("struts_action", "/ase/confmanage_action"); 
 	actionURL2.setParameter("CMD", "executeOperation"); 
@@ -21,6 +23,7 @@
 	}
 %>
 <div style="padding: 0px 10px">
+
 	<div id="treecontents" >					
 					<div style="min-height: 550px;">	
 						<h2 style="font-size:16px;margin:10px 0;float:left;">
@@ -40,15 +43,16 @@
 						
 						<br />
 						<div>
+							<div class="statuspane">
+									<div class="accordion1">
 							<%
 								for(ConfNodeType nodetype : nodetypes){
 								    
 								 // get Nodes
-									DynamicQuery query = DynamicQueryFactoryUtil.forClass(ConfNode.class).add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
+									DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
 									List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);										
 							%>	
-								<div class="statuspane">
-									<div class="accordion1">
+								
 										<h5 class="portlet-msg-accordian">
 											<a href="#"><%=nodetype.getTypeName() %></a>
 										</h5>
@@ -77,9 +81,10 @@
 											<% } %>
 											<div style="clear:both"></div>
 									</div>
-								</div>		
-								</div>					
+													
 							<% } %>
+							</div>		
+								</div>
 							<div style="clear:both"></div>
 						</div>
 					</div>
@@ -92,6 +97,7 @@
 	var timerArray = new Array();
 	var timerArrayIndex = 0;
 	jQuery(document).ready(function() {
+		$( "#accordion" ).accordion();
 		jQuery(".accordion1").accordion( {
 			header : 'h5',
 			autoHeight : false,			 
@@ -128,14 +134,14 @@
 		padding:2px;
 	}
 	.statusicon{
-		background:url(<%=ctxPath %>/html/images/nodestatus.png) no-repeat;
+		background:url(<%=ctxPath %>/images/nodestatus.png) no-repeat;
 		width:30px;
 		height:30px;
 		float:left;
 		padding-right:5px;
 	}
 	.nodestatus{
-		width:180px;
+		width:280px;
 		float:left;
 		border:#DDD 1px solid;
 		margin:5px;
@@ -143,9 +149,12 @@
 	}
 	
 	div .addButton {
-    padding-top: 50px;
-    padding-right: 20px;
-    padding-bottom: 5px;
-    padding-left: 0px;
-}
+	    padding-top: 50px;
+	    padding-right: 20px;
+	    padding-bottom: 5px;
+	    padding-left: 0px;
+	}
+	.ui-accordion-content{
+		height: 85px;
+	}
 </style>

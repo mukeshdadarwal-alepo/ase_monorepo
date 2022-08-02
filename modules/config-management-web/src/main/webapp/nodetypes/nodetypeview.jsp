@@ -1,67 +1,47 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.ConfNode"%>
-<%@page
-	import="com.alepo.product.ase.service.ConfNodeTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ConfNodeType"%>
 <%@ include file="../init.jsp"%>
 <%
+ConfNodeType nodeType = ConfNodeTypeLocalServiceUtil.getConfNodeType(Integer.parseInt(request.getParameter("nodeType")));	
 
-HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-String portletId = portletDislay.getId();
-
-ConfNodeType nodeType = ConfNodeTypeLocalServiceUtil
-			.getConfNodeType(Integer.parseInt(request
-					.getParameter("nodeType")));	
-long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-
-PortletURL viewNodes = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewNodes.setParameter("p_p_state","exclusive");
+PortletURL viewNodes = renderResponse.createRenderURL();
+viewNodes.setWindowState(LiferayWindowState.POP_UP);
 viewNodes.setParameter("CMD", "nodelistview");
 viewNodes.setParameter("nodeType", ""+nodeType.getRecId());
+viewNodes.setParameter("mvcPath", "/nodetypes/nodelistview.jsp");
 
-
-
-PortletURL viewLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewLogs.setParameter("p_p_state","exclusive");
+PortletURL viewLogs = renderResponse.createRenderURL();
+viewLogs.setWindowState(LiferayWindowState.POP_UP);
 viewLogs.setParameter("CMD", "logslistview");
 viewLogs.setParameter("nodeType", ""+nodeType.getRecId());
+viewLogs.setParameter("mvcPath", "/nodetypes/logslistview.jsp");
 
-PortletURL viewConfig = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewConfig.setParameter("p_p_state","exclusive");
+PortletURL viewConfig = renderResponse.createRenderURL();
+viewConfig.setWindowState(LiferayWindowState.POP_UP);
 viewConfig.setParameter("CMD", "conffilelistview");
 viewConfig.setParameter("nodeType", ""+nodeType.getRecId());
 viewConfig.setParameter("global", "1");
+viewConfig.setParameter("mvcPath", "/nodetypes/conffilelistview.jsp");
 
-
-PortletURL viewNodeStatus = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
-viewNodeStatus.setParameter("p_p_state","exclusive");
+PortletURL viewNodeStatus = renderResponse.createRenderURL();
+viewNodeStatus.setWindowState(LiferayWindowState.POP_UP);
 viewNodeStatus.setParameter("CMD", "nodesstatus");
 viewNodeStatus.setParameter("nodeType", ""+nodeType.getRecId());
 viewNodeStatus.setParameter("global", "1");
+viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 
  PortletURL manageOps = renderResponse.createRenderURL();
- manageOps.setWindowState(LiferayWindowState.EXCLUSIVE);
+ manageOps.setWindowState(LiferayWindowState.POP_UP);
  manageOps.setParameter("CMD", "manageops");
  manageOps.setParameter("nodeType", ""+nodeType.getRecId());
  manageOps.setParameter("global", "1");
+ manageOps.setParameter("mvcPath", "/nodetypes/operations.jsp");
+ 
 
  PortletURL traceLogs = renderResponse.createRenderURL();
- traceLogs.setWindowState(LiferayWindowState.EXCLUSIVE);
+ traceLogs.setWindowState(LiferayWindowState.POP_UP);
  traceLogs.setParameter("CMD", "traceLogs");
  traceLogs.setParameter("nodeType", ""+nodeType.getRecId());
  traceLogs.setParameter("global", "1");
-
-/* PortletURL addConfig = renderResponse.createRenderURL();
-addConfig.setWindowState(LiferayWindowState.POP_UP);
-addConfig.setParameter("CMD", "addconfig");
-addConfig.setParameter("nodeType", ""+nodeType.getRecId()); */
+ traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
 
 %>
 <div>
@@ -70,40 +50,36 @@ addConfig.setParameter("nodeType", ""+nodeType.getRecId()); */
 </div>
 <br />
 <div id="customstatusdiv" style="display:none"></div>
-<div class="accordion">
-	<h5 class="portlet-msg-accordian">
-		<a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a>
-	</h5>
-	<div class="ui-accordion ui-accordion-content ui-widget-content">
+		<legend><a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a></legend>
 		<%-- <div class="conficon">
 			<a href="#" onClick="return addContentsPopup('Add Node','<%=addNodes%>',500,250)">
-				<img src="<%=ctxPath %>/html/images/icon.png" />
+				<img src="<%=ctxPath %>/images/icon.png" />
 					Add Node
 			</a>
 		</div> --%>
 		<div class="conficon" <%=getDisplay("managenodes") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodes%>')">
-				<img src="<%=ctxPath %>/html/images/nodeicon.png" />
+				<img src="<%=ctxPath %>/images/nodeicon.png" />
 					Manage Nodes
 			</a>
 		</div>
 		<div class="conficon" <%=getDisplay("managelogs") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewLogs%>')">
-				<img src="<%=ctxPath %>/html/images/logfileicon.png" />
+				<img src="<%=ctxPath %>/images/logfileicon.png" />
 					Manage Log Files
 			</a>
 		</div>			
 		
 		<div class="conficon" <%=getDisplay("configmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewConfig%>')">
-				<img src="<%=ctxPath %>/html/images/configfileicon.png" />
+				<img src="<%=ctxPath %>/images/configfileicon.png" />
 					Manage Config Files
 			</a>
 		</div>	
 		
 		<div class="conficon" <%=getDisplay("nodestatus") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodeStatus%>')">
-				<img src="<%=ctxPath %>/html/images/nodestatusicon.png" />
+				<img src="<%=ctxPath %>/images/nodestatusicon.png" />
 					Nodes Status
 			</a>
 		</div>	
@@ -112,26 +88,20 @@ addConfig.setParameter("nodeType", ""+nodeType.getRecId()); */
 		
 		<div class="conficon" <%=getDisplay("operationmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=manageOps%>')">
-				<img src="<%=ctxPath %>/html/images/operationicon.png" />
+				<img src="<%=ctxPath %>/images/operationicon.png" />
 					Manage Operations
 			</a>
 		</div>
 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 			<div class="conficon" <%=getDisplay("tracelog") %>>
 				<a href="#" onClick="return loadNodeContents('<%=traceLogs%>')">
-					<img src="<%=ctxPath %>/html/images/operationicon1.png" />
+					<img src="<%=ctxPath %>/images/operationicon1.png" />
 						Trace Logs
 				</a>
 			</div>
 		<%}%>
 	   <div style="clear:both"></div>
-	</div>
-</div>
-<script>
-jQuery(document).ready(function(){
-createAccordian();
-});
-</script>
+
 <div id="nodeInnerContents">
 </div>
 
