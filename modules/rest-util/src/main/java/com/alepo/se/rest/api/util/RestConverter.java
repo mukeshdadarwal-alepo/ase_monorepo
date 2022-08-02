@@ -47,7 +47,7 @@ public class RestConverter
         Response webserviceResponse = new Response();
         webserviceResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
         webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
-        if (delegateResponse.getSuccessStatusCodes().contains(delegateResponse.getStatusCode()))
+        if (delegateResponse.isSucceeded())
         {
             List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
             List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
