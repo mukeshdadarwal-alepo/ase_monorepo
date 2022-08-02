@@ -258,6 +258,10 @@ public class RestResponse
     {
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
         String arrayResponseKey = "response";
+        if (getKeyParam() != null && getKeyParam().keySet().contains("JsonResponse"))
+        {
+            return getKeyParam().get("JsonResponse").toString();
+        }
         if (getKeyParam() != null && getKeyParam().keySet().contains("listName"))
         {
             arrayResponseKey = String.valueOf(getKeyParam().get("listName"));
