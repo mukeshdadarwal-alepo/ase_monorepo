@@ -1,4 +1,4 @@
-package com.alepo.se.jmx.helper;
+package com.alepo.jmx.helper;
 
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

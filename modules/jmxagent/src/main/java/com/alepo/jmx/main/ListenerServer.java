@@ -1,9 +1,9 @@
-package com.alepo.se.jmx.main;
+package com.alepo.jmx.main;
 
-import com.alepo.se.jmx.beans.AlepoConfiguration;
-import com.alepo.se.jmx.beans.AlepoConfigurationMBean;
-import com.alepo.se.jmx.helper.ConfigFileHelper;
-import com.alepo.se.jmx.helper.ConfigPollingHelper;
+import com.alepo.jmx.beans.AlepoConfiguration;
+import com.alepo.jmx.beans.AlepoConfigurationMBean;
+import com.alepo.jmx.helper.ConfigFileHelper;
+import com.alepo.jmx.helper.ConfigPollingHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

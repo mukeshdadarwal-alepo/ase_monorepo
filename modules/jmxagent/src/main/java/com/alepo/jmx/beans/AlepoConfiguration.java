@@ -1,8 +1,8 @@
-package com.alepo.se.jmx.beans;
+package com.alepo.jmx.beans;
 
-import com.alepo.se.jmx.helper.CommandHelper;
-import com.alepo.se.jmx.helper.FilePaginator;
-import com.alepo.se.jmx.helper.TailReturn;
+import com.alepo.jmx.helper.CommandHelper;
+import com.alepo.jmx.helper.FilePaginator;
+import com.alepo.jmx.helper.TailReturn;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
