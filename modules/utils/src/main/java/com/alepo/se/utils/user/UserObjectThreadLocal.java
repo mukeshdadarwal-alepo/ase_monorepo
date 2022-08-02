@@ -27,41 +27,51 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
+
 /**
  * <a href="CompanyThreadLocal.java.html"><b><i>View Source</i></b></a>
  * 
  * @author Brian Wing Shun Chan
  * 
  */
-public class UserObjectThreadLocal {
+public class UserObjectThreadLocal
+{
 
-	public static UserThreadObject getObject() {
-		UserThreadObject threadObject = _threadLocal.get();
-		if (_log.isDebugEnabled()) {
-			_log.debug("getObject: " + threadObject);
-		}
-		try {
-			if (threadObject == null) {
-				ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-				User u = UserLocalServiceUtil.getUser(serviceContext.getGuestOrUserId());
-				UserThreadObject thObj = new UserThreadObject(u);
-				thObj.setRemoteIp(serviceContext.getRemoteAddr());
-				setObject(thObj);
-				return thObj;
-			}
-		} catch (Exception e) {
-		}
+    public static UserThreadObject getObject()
+    {
+        UserThreadObject threadObject = _threadLocal.get();
+        if (_log.isDebugEnabled())
+        {
+            _log.debug("getObject: " + threadObject);
+        }
+        try
+        {
+            if (threadObject == null)
+            {
+                ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+                User u = UserLocalServiceUtil.getUser(serviceContext.getGuestOrUserId());
+                UserThreadObject thObj = new UserThreadObject(u);
+                thObj.setRemoteIp(serviceContext.getRemoteAddr());
+                setObject(thObj);
+                return thObj;
+            }
+        }
+        catch (Exception e)
+        {
+        }
+        return threadObject;
+    }
 
-		return threadObject;
-	}
 
-	public static void setObject(UserThreadObject threadObject) {
-		if (_log.isDebugEnabled()) {
-			_log.debug("setObject: " + threadObject);
-		}
-		_threadLocal.set(threadObject);
-	}
+    public static void setObject(UserThreadObject threadObject)
+    {
+        if (_log.isDebugEnabled())
+        {
+            _log.debug("setObject: " + threadObject);
+        }
+        _threadLocal.set(threadObject);
+    }
 
-	private static Log _log = LogFactoryUtil.getLog(UserObjectThreadLocal.class);
-	private static ThreadLocal<UserThreadObject> _threadLocal = new ThreadLocal<UserThreadObject>();
+    private static Log _log = LogFactoryUtil.getLog(UserObjectThreadLocal.class);
+    private static ThreadLocal<UserThreadObject> _threadLocal = new ThreadLocal<UserThreadObject>();
 }
