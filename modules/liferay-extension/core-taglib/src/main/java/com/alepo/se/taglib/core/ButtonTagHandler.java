@@ -38,7 +38,7 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
     
     /** The _logger. */
-    private static Log _logger = LogFactoryUtil.getLog(DivTagHandler.class);
+    private static Log _logger = LogFactoryUtil.getLog(ButtonTagHandler.class);
 
 
     /* (non-Javadoc)
