@@ -1,11 +1,12 @@
-package com.alepo.se.administrator.portlet;
+package com.alepo.se.administrator.web.portlet;
 
 import com.alepo.se.administrator.model.ActionLog;
+import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailCompareVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailDetailVO;
 import com.alepo.se.administrator.portlet.helper.audit.AuditTrailHistoryVO;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
@@ -17,6 +18,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -60,9 +62,8 @@ public class AuditTrailPortlet extends GenericPortlet
             if ("compareRevision".equals(cmd))
             {
                 logger.info("In compareRevision Method=====");
-                Map<String, String[]> parameterMap1 = actionRequest.getParameterMap();
                 List<AuditTrailCompareVO> columnHeaderlist = new ArrayList<AuditTrailCompareVO>();
-                String[] pKeys = parameterMap1.get("deleteItem");
+                String[] pKeys = ParamUtil.getStringValues(actionRequest, StringPoolExt.DELETEITEM);
                 List<List<AuditTrailDetailVO>> compareList = new ArrayList<>();
                 for (int i = 0; i < pKeys.length; i++)
                 {

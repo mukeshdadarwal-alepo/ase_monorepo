@@ -54,7 +54,7 @@ jQuery(document).ready(function() {
 			table.actionLog.tableName,
 			table.actionLog.recordId,
 			[ip]table.actionLog.IPAddress,
-			details,
+			detailActionLog,
 			history"
 		searchColumns="
 			table.actionLog.operation,
@@ -63,14 +63,15 @@ jQuery(document).ready(function() {
 			table.actionLog.tableName,
 			table.actionLog.recordId"
 		queryId="auditTrail.list" 	
-		languageKeyPrefix="AUDITTRAIL_AHDITTRAILLIST"
+		languageKeyPrefix="AUDITTRAIL_AHDITTRAIL"
 		entityClass=""
 		hidddenColumnsIndex="0" 
-		addVisible="true" 
+		addVisible="false" 
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
 		defaultDate="1"
-		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime">
+		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime"
+		dateRangeRestriction="table.actionLog.actionTime:10">
 		
 		<searchColumnValues columnName="table.actionLog.operation">      
 			[multiselect]=All,1=Add,2=Update,3=Delete,4=Transfer

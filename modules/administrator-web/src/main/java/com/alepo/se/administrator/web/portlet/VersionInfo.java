@@ -1,4 +1,4 @@
-package com.alepo.se.administrator.portlet;
+package com.alepo.se.administrator.web.portlet;
 
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;

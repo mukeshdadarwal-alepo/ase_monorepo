@@ -36,14 +36,15 @@
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
+<%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = renderResponse.createRenderURL();
-	renderURL.setWindowState(WindowState.NORMAL);
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL.setWindowState(LiferayWindowState.NORMAL);
 
 	PortletURL actionURL = renderResponse.createActionURL();
 	actionURL.setWindowState(WindowState.NORMAL);

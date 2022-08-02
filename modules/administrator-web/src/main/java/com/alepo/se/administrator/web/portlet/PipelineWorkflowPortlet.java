@@ -1,4 +1,4 @@
-package com.alepo.se.administrator.action;
+package com.alepo.se.administrator.web.portlet;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.PipelineOperations;
@@ -46,7 +46,7 @@ import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-public class PipelineWorkflowAction extends GenericPortlet
+public class PipelineWorkflowPortlet extends GenericPortlet
 {
 
     /** The Constant OPERATIONDOT. */

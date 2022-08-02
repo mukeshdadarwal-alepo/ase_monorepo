@@ -17,32 +17,32 @@
 	boolean disabled=false;
 	if (mode.equals("form"))
     {
-	actionURL.setParameter("CMD","addSystemConfiguration");
-	actionURL.setParameter("generatePrimaryKey","false");
+		actionURL.setParameter("CMD","addSystemConfiguration");
+		actionURL.setParameter("generatePrimaryKey","false");
 	}else if (mode.equals("edit") || mode.equals("clone"))
     {
-    readonly="readonly=\"readonly\"";
-    String recId = (String) request.getParameter("recId");
-    //logger.info("recId=========="+recId);
-    String[] pks=  recId.split(",",-1);
-    subSystemIndex=Long.parseLong(pks[0]);
-    configGroup=pks[1];
-    configKey = pks[2];
-    
-    SystemConfigurationsPK systemConfigurationsPK=new SystemConfigurationsPK(subSystemIndex, configGroup, configKey);
-    systemConfigurations=SystemConfigurationsLocalServiceUtil.getSystemConfigurations(systemConfigurationsPK);
-    configValue=systemConfigurations.getConfigValue();
-     valueType=systemConfigurations.getValueType();
-	 listValue=systemConfigurations.getListValue();
-	 description=systemConfigurations.getDescription();
-	 disabled=systemConfigurations.getDisabled();
-	 if (mode.equals("clone")){
-	 	actionURL.setParameter("CMD","addSystemConfiguration");
-	 }else{
-	 	actionURL.setParameter("CMD","updateSystemConfiguration");
-	 }
-    
-    actionURL.setParameter("recId", recId);
+	    readonly="readonly=\"readonly\"";
+	    String recId = (String) request.getParameter("recId");
+	    //logger.info("recId=========="+recId);
+	    String[] pks=  recId.split(",",-1);
+	    subSystemIndex=Long.parseLong(pks[0]);
+	    configGroup=pks[1];
+	    configKey = pks[2];
+	    
+	    SystemConfigurationsPK systemConfigurationsPK=new SystemConfigurationsPK(subSystemIndex, configGroup, configKey);
+	    systemConfigurations=SystemConfigurationsLocalServiceUtil.getSystemConfigurations(systemConfigurationsPK);
+	    configValue=systemConfigurations.getConfigValue();
+	     valueType=systemConfigurations.getValueType();
+		 listValue=systemConfigurations.getListValue();
+		 description=systemConfigurations.getDescription();
+		 disabled=systemConfigurations.getDisabled();
+		 if (mode.equals("clone")){
+		 	actionURL.setParameter("CMD","addSystemConfiguration");
+		 }else{
+		 	actionURL.setParameter("CMD","updateSystemConfiguration");
+		 }
+	    
+	    actionURL.setParameter("recId", recId);
     }
 	actionURL.setParameter("ENTITY",SystemConfigurations.class.getName());
 	
@@ -52,19 +52,12 @@
  	renderEdit.setWindowState(LiferayWindowState.NORMAL);
 %>
 <script type="text/javascript">
-	console.log('loading something ...1 ');
-	console.log('loading something ...2 ',jQuery);
-</script>
-<script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
 		
 	});
 	function onSuccessExecute(data){
 		console.log('onSuccessExecute form:',onSuccessExecute);
-		<% if(mode.equals("edit")){%>
-		window.location='<%=renderEdit%>';
-		<%}%>
 	}
 </script>
 <form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
@@ -78,25 +71,27 @@
 							<td>	
 
 							<%
-							if (mode.equals("form") || mode.equals("clone") || mode.equals("edit")){
+							List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+							if (mode.equals("form") || mode.equals("clone")){
 							
 							 %>
 
 								<select name="<portlet:namespace/>subSystemIndex" class="required" >
 									<option value="">------  Select  ------</option>
-									
-                					<option value="1" <%=subSystemIndex == 1?"selected":""%>>Admin</option>
-                					<option value="2" <%=subSystemIndex == 2?"selected":""%>>WSRC</option>
-                					<option value="3" <%=subSystemIndex == 3?"selected":""%>>Dunning</option>
-				                 	<option value="4" <%=subSystemIndex == 4?"selected":""%>>Billing</option>
-	
+									<%
+                					for(SubSystems subSystems:subSystemsList){%>
+                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+									<%}%>
 								</select>
 								<%}else{ %>
 								<select name="<portlet:namespace/>subSystemIndextemp" disabled="disabled">
 									<option value="">------  Select  ------</option>
-                					<option value=""></option>
+                					<%
+                					for(SubSystems subSystems:subSystemsList){%>
+                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+									<%}%>
 								</select>
-								<input type="hidden" name="<portlet:namespace/>subSystemIndex" value=""/>
+								<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="<%=subSystemIndex %>"/>
 								<%}%>
 							</td>
 						</tr>

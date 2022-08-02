@@ -36,8 +36,18 @@
 				mapStringBuilder.append("=");
 				mapStringBuilder.append(((Object[])obj)[0]);
 			}
+			
+			List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+			
+			
 %>
 <script type="text/javascript">
+
+	var subSystemsMap = new Map();
+	<%	for(SubSystems system:subSystemsList){%>
+		subSystemsMap.set("<%=system.getSubSystemIndex()%>","<%=system.getSubSystemId()%>");
+	<%}	%>
+
 	var aoData = {};
 	function returnRenderURL(dataValue, displayValue)
 	{
@@ -74,7 +84,20 @@
 			}
 		});
 	});
+	function expandRow(elem){
+		var tr = $(elem).closest('tr');
+		var row = oTableSystemConfiguration.row(tr);
 
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(fnFormatSystemConfigurationDetails(row.data())).show();
+			tr.addClass('shown');
+		}		
+	}
 	function updateGroup(elem){
 		console.log('updateGroup',elem);
 		var configGroup = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" />',"");
@@ -83,26 +106,39 @@
 		return false;
 	}
 
-	function fnFormatSystemConfigurationDetails(d) {
-		console.log('child data',d)
+	function fnFormatSystemConfigurationDetails(row) {
 		// `d` is the original data object for the row
 		return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'
 				+ '<tr>'
-				+ '<td><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label></td>'
-				+ '<td> '+ d['configGroup']+' </td>'
+				+ '<td nowrap><label><liferay-ui:message key="SUBSYSTEM_TYPE" /></label>:</td>'
+				+ '<td> '+ row['configGroup']+' </td>'
 				+ '</tr>'
 				+ '<tr>'
-				+ '<td>List Value:</td>'
-				+ '<td> '+ d['listValue']+' </td>'
+				+ '<td><label><liferay-ui:message key="b_configValue" /></label>:</td>'
+				+ '<td> <div style="max-width:80%; word-wrap: break-word;">' + row['configValue'] + '</div> </td>'
 				+ '</tr>'
 				+ '<tr>'
-				+ '<td>Descripiton:</td>'
-				+ '<td> '+d['description']+'</td>'
+				+ '<td><label><liferay-ui:message key="b_listValue" /></label>:</td>'
+				+ '<td> '+ row['listValue']+' </td>'
+				+ '</tr>'
+				+ '<tr>'
+				+ '<td><label><liferay-ui:message key="b_description" /></label>:</td>'
+				+ '<td> '+row['description']+'</td>'
 				+ '</tr>' + '</table>';
 	}
 	function onSuccessExecute(data){	
-		console.log('onSuccessExecute list:',onSuccessExecute);
+		//In the popup it was not able to redirect complete page.
+		//Manual reload will be needed to get the latest system configuration 
+		//Or ajax should be implemented to get new config group
 		oTableSystemConfiguration.draw(false);
+	}
+	function wrapAndShrinkWord(data){
+		if(data.length>100){
+			var firstPart = data.substring(0, 100);
+			return '<div style="max-width:300px; word-wrap: break-word;" title="'+data+'">' + firstPart + '<a href="#" onclick="expandRow(this);return false">...</a></div>';
+		}else{
+			return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';	
+		}
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
@@ -133,25 +169,19 @@
 	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
-	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true">
+	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
-          =All,1=Admin,2=WSRC,3=Dunning,4=Billing
+          <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>
 	 <searchColumnValues columnName="table.b.configGroup">
           =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
 	<fnrender columnIndex="1">
-		console.log('data:',data," configGroup:",row['configGroup']);
-		if(data==1){   
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'admin');
-		}else if (data==2){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'wsrc');
-		}else if(data==3){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'dunning');
-		}else if(data==4){
-			return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],'billing');
-		}
-		return data;
+		console.log('data:',data," configGroup:",row['configGroup'],subSystemsMap.get(data));
+		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
+	</fnrender>
+	<fnrender columnIndex="4">
+		return wrapAndShrinkWord(data);
 	</fnrender>
 	<fnrender columnIndex="7">
 		return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';
