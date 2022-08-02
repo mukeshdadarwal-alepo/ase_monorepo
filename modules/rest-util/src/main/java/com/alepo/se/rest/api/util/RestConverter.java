@@ -1,4 +1,4 @@
-package com.alepo.se.rest.api.impl;
+package com.alepo.se.rest.api.util;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
@@ -30,6 +30,8 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
+import org.apache.commons.lang.StringUtils;
+
 
 public class RestConverter
 {
@@ -45,7 +47,7 @@ public class RestConverter
         Response webserviceResponse = new Response();
         webserviceResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
         webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
-        if (delegateResponse.getStatusCode() == 0 || delegateResponse.getStatusCode() == 1016001 || delegateResponse.getStatusCode() == 1018001)
+        if (delegateResponse.getSuccessStatusCodes().contains(delegateResponse.getStatusCode()))
         {
             List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
             List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
@@ -81,7 +83,7 @@ public class RestConverter
      * @param keyParamArrays the key param arrays
      * @return the response
      */
-    private static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
+    protected static Response setKeyParamsInResponse(Response webserviceResponse, List<KeyParam> listKeyParam, List<KeyParamArray> listKeyParamArray,
             KeyParamArray[] keyParamArrays)
     {
         KeyParam[] keyParams = new KeyParam[listKeyParam.size()];
@@ -107,7 +109,7 @@ public class RestConverter
      * @return the key params
      */
     @SuppressWarnings("unchecked")
-    private static KeyParamArray[] getKeyParams(Entry<String, Object> entry)
+    protected static KeyParamArray[] getKeyParams(Entry<String, Object> entry)
     {
         KeyParamArray[] keyParamArrays;
         Map<String, String>[] maps = (Map[]) entry.getValue();
@@ -182,13 +184,22 @@ public class RestConverter
             throws AlepoCustomException
     {
         DelegateContext context = new DelegateContext();
-        User user = getUser(httpServletRequest);
-        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        serviceContext.setUserId(user.getUserId());
         Map<String, Object> keyparamMap = formParams.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
         try
         {
+            User user = getUser(httpServletRequest);
+            if (user == null)
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "User not found!");
+            }
+            else if (!user.isActive())
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
+                        "System user account is not Active");
+            }
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            serviceContext.setUserId(user.getUserId());
             if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE,
@@ -198,6 +209,14 @@ public class RestConverter
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
             context.setValue("performBy", user.getUserId());
+            if (StringUtils.isEmpty(user.getFullName()))
+            {
+                context.setSource(user.getScreenName().toLowerCase());
+            }
+            else
+            {
+                context.setSource(user.getFullName());
+            }
         }
         catch (PortalException e)
         {
@@ -217,15 +236,9 @@ public class RestConverter
     }
 
 
-    private static User getUser(HttpServletRequest httpServletRequest)
+    private static User getUser(HttpServletRequest httpServletRequest) throws PortalException
     {
-        try
-        {
-            return PortalUtil.getUser(httpServletRequest);
-        }
-        catch (PortalException e)
-        {
-            return null;
-        }
+        User user = PortalUtil.getUser(httpServletRequest);
+        return user.isDefaultUser() ? null : user;
     }
 }
