@@ -40,6 +40,7 @@ public class ActionLogSoap implements Serializable {
 		soapModel.setTableName(model.getTableName());
 		soapModel.setRecordId(model.getRecordId());
 		soapModel.setIPAddress(model.getIPAddress());
+		soapModel.setComments(model.getComments());
 		soapModel.setActionLogData(model.getActionLogData());
 
 		return soapModel;
@@ -150,6 +151,14 @@ public class ActionLogSoap implements Serializable {
 		_IPAddress = IPAddress;
 	}
 
+	public String getComments() {
+		return _comments;
+	}
+
+	public void setComments(String comments) {
+		_comments = comments;
+	}
+
 	public String getActionLogData() {
 		return _actionLogData;
 	}
@@ -165,6 +174,7 @@ public class ActionLogSoap implements Serializable {
 	private String _tableName;
 	private String _recordId;
 	private long _IPAddress;
+	private String _comments;
 	private String _actionLogData;
 
 }

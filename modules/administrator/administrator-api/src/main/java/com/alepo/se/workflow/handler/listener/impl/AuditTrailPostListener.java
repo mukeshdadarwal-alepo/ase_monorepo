@@ -4,6 +4,8 @@
 package com.alepo.se.workflow.handler.listener.impl;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -19,7 +21,10 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
@@ -29,85 +34,111 @@ import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class OperationRestrictionListener receives operation restriction events.
- * The class that is interested in processing a operation restriction event
- * implements this interface and the object created with that class is
- * registered with a component using the component's
- * <code>addOperationRestrictionListener<code> method. When the operation
+ * The class OperationRestrictionListener receives operation restriction events. The class
+ * that is interested in processing a operation restriction event implements this
+ * interface and the object created with that class is registered with a component using
+ * the component's <code>addOperationRestrictionListener<code> method. When the operation
  * restriction event occurs, that object's appropriate method is invoked.
  *
  * @see OperationRestrictionEvent
  */
 @Component(immediate = true, service = DelegatePostOperationListener.class)
-public class AuditTrailPostListener implements DelegatePostOperationListener {
+public class AuditTrailPostListener implements DelegatePostOperationListener
+{
 
-	private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
+    private static Log _logger = LogFactoryUtil.getLog(AuditTrailPostListener.class);
+    private static List<String> defaultSkipOperationName = new ArrayList<>();
+    private static List<String> defaultSkipTableNames = new ArrayList<>();
+    private static List<String> skipTableList = new ArrayList<>();
 
-	List<String> defaultSkipOperationName = new ArrayList<>();
 
-	List<String> defaultSkipTableNames = new ArrayList<>();
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        _logger.debug("AuditTrailPostListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+            //
+            defaultSkipTableNames = Arrays.asList("ACTIONLOG", "OPERATIONSHISTORY", "OPERATIONSERRORHISTORY", "CONFIGURATIONS",
+                    "BATCHIMPORTEDRECORDS", "BATCHIMPORTFILES", "STOCKTRANSFERNOTES", "STOCKTRANSFERITEMS", "NOTIFICATIONS", "WEBPAYMENTLOGS",
+                    "WEBPAYMENTRETRYRESPONSE", "PACKAGEADVISORLOG", "PACKAGEADVISORACTIVITYLOG", "PROVISIONINGRETRYLOGS", "PROVISIONINGLOGS",
+                    "LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY", "TROUBLETICKETSHISTORY", "ENTITYLOCKS",
+                    "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER", "USERBANKLOG");
+            //
+            skipTableList = Arrays.asList(SystemConfigurationsLocalServiceUtil
+                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(","));
+            //
+            defaultSkipOperationName = Arrays.asList("addSubscriberMigration");
+        }
+        catch (Exception ex)
+        {
+            _logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
 
-	List<String> skipTableList = new ArrayList<>();
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
+    private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
 
-	@Activate
-	protected void activate(BundleContext bundleContext) {
-		_logger.debug("OperationRestrictionListener.activate()");
-		try {
-			_delegateHandlerService.registerPostListener(this);
-			//
-			defaultSkipTableNames = Arrays.asList("ACTIONLOG", "OPERATIONSHISTORY", "OPERATIONSERRORHISTORY",
-					"CONFIGURATIONS", "BATCHIMPORTEDRECORDS", "BATCHIMPORTFILES", "STOCKTRANSFERNOTES",
-					"STOCKTRANSFERITEMS", "NOTIFICATIONS", "WEBPAYMENTLOGS", "WEBPAYMENTRETRYRESPONSE",
-					"PACKAGEADVISORLOG", "PACKAGEADVISORACTIVITYLOG", "PROVISIONINGRETRYLOGS", "PROVISIONINGLOGS",
-					"LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY",
-					"TROUBLETICKETSHISTORY", "ENTITYLOCKS", "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER",
-					"USERBANKLOG");
-			//
-			skipTableList = Arrays.asList(SystemConfigurationsLocalServiceUtil
-					.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(","));
-			//
-			defaultSkipOperationName = Arrays.asList("addSubscriberMigration");
 
-		} catch (Exception ex) {
-			_logger.error("Error in executing post response", ex);
-		}
-	}
+    @Override
+    public void processResponse(DelegateContext ctx, DelegateResponse response)
+    {
+        String operation = ctx.getOperationCode();
+        AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+        if (response.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        {
+            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
+            Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
+                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            executor.execute(thread);
+        }
+        else
+        {
+            _logger.warn("Skipping audit log writing :" + response.getStatusMessage());
+            threadObect.clearList();
+        }
+    }
 
-	@Reference
-	private DelegateHandlerService _delegateHandlerService;
+    private static class AsyncThreadFactory implements ThreadFactory
+    {
 
-	private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
+        /** The integer. */
+        private final AtomicInteger integer = new AtomicInteger(1);
 
-	@Override
-	public void processResponse(DelegateContext ctx, DelegateResponse response) {
 
-		AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
-		if (response.getStatusCode() == 0 && threadObect.getList().size() > 0) {
-			Runnable thread = new AuditTrailAsyncDBWriterThread(AuditTrailThreadLocal.getThreadObect().getList(), ctx,
-					GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK), UserObjectThreadLocal.getObject(),
-					defaultSkipTableNames, skipTableList, defaultSkipOperationName);
-			executor.execute(thread);
-		} else {
-			_logger.warn("Skipping audit log writing :" + response.getStatusMessage());
-			threadObect.clearList();
-		}
+        @Override
+        public Thread newThread(Runnable runnable)
+        {
+            return new Thread(runnable, Thread.currentThread().getName() + "-AuditTrail-Thread-" + integer.getAndIncrement());
+        }
+    }
 
-	}
 
-	private static class AsyncThreadFactory implements ThreadFactory {
-
-		/** The integer. */
-		private final AtomicInteger integer = new AtomicInteger(1);
-
-		@Override
-		public Thread newThread(Runnable runnable) {
-			return new Thread(runnable,
-					Thread.currentThread().getName() + "-AuditTrail-Thread-" + integer.getAndIncrement());
-		}
-	}
-
+    public static void genericActionAudit(String operation, Map<String, String[]> requestKeyparamMap, ActionResponseClass actionResponseClass)
+    {
+        AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+        if (actionResponseClass.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        {
+            Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
+            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
+                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            executor.execute(thread);
+        }
+        else
+        {
+            _logger.warn("Skipping audit log writing :" + actionResponseClass.getStatusText());
+            threadObect.clearList();
+        }
+    }
 }

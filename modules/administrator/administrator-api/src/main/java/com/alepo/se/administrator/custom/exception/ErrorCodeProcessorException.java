@@ -9,6 +9,7 @@ public class ErrorCodeProcessorException extends Exception implements AlepoExcep
     private static final long serialVersionUID = 1L;
     private Long _errorCode;
     private String _errorMessage;
+    private String errorKey;
 
 
     public ErrorCodeProcessorException()
@@ -49,6 +50,13 @@ public class ErrorCodeProcessorException extends Exception implements AlepoExcep
 
     @Override
     public String getErrorKey()
+    {
+        return errorKey;
+    }
+
+
+    @Override
+    public String[] getArgs()
     {
         // TODO Auto-generated method stub
         return null;

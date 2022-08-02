@@ -67,7 +67,8 @@ public class ActionLogModelImpl
 		{"ActionLogIndex", Types.BIGINT}, {"ActionTime", Types.TIMESTAMP},
 		{"userId", Types.VARCHAR}, {"operation", Types.INTEGER},
 		{"tableName", Types.VARCHAR}, {"recordId", Types.VARCHAR},
-		{"IPAddress", Types.BIGINT}, {"actionLogData", Types.VARCHAR}
+		{"IPAddress", Types.BIGINT}, {"comments", Types.VARCHAR},
+		{"actionLogData", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -81,11 +82,12 @@ public class ActionLogModelImpl
 		TABLE_COLUMNS_MAP.put("tableName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("recordId", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("IPAddress", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("comments", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("actionLogData", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table actionlog (ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,actionLogData VARCHAR(75) null)";
+		"create table actionlog (ActionLogIndex LONG not null primary key,ActionTime DATE null,userId VARCHAR(75) null,operation INTEGER,tableName VARCHAR(75) null,recordId VARCHAR(75) null,IPAddress LONG,comments VARCHAR(75) null,actionLogData VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table actionlog";
 
@@ -271,6 +273,9 @@ public class ActionLogModelImpl
 		attributeGetterFunctions.put("IPAddress", ActionLog::getIPAddress);
 		attributeSetterBiConsumers.put(
 			"IPAddress", (BiConsumer<ActionLog, Long>)ActionLog::setIPAddress);
+		attributeGetterFunctions.put("comments", ActionLog::getComments);
+		attributeSetterBiConsumers.put(
+			"comments", (BiConsumer<ActionLog, String>)ActionLog::setComments);
 		attributeGetterFunctions.put(
 			"actionLogData", ActionLog::getActionLogData);
 		attributeSetterBiConsumers.put(
@@ -397,6 +402,25 @@ public class ActionLogModelImpl
 	}
 
 	@Override
+	public String getComments() {
+		if (_comments == null) {
+			return "";
+		}
+		else {
+			return _comments;
+		}
+	}
+
+	@Override
+	public void setComments(String comments) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_comments = comments;
+	}
+
+	@Override
 	public String getActionLogData() {
 		if (_actionLogData == null) {
 			return "";
@@ -476,6 +500,7 @@ public class ActionLogModelImpl
 		actionLogImpl.setTableName(getTableName());
 		actionLogImpl.setRecordId(getRecordId());
 		actionLogImpl.setIPAddress(getIPAddress());
+		actionLogImpl.setComments(getComments());
 		actionLogImpl.setActionLogData(getActionLogData());
 
 		actionLogImpl.resetOriginalValues();
@@ -593,6 +618,14 @@ public class ActionLogModelImpl
 
 		actionLogCacheModel.IPAddress = getIPAddress();
 
+		actionLogCacheModel.comments = getComments();
+
+		String comments = actionLogCacheModel.comments;
+
+		if ((comments != null) && (comments.length() == 0)) {
+			actionLogCacheModel.comments = null;
+		}
+
 		actionLogCacheModel.actionLogData = getActionLogData();
 
 		String actionLogData = actionLogCacheModel.actionLogData;
@@ -681,6 +714,7 @@ public class ActionLogModelImpl
 	private String _tableName;
 	private String _recordId;
 	private long _IPAddress;
+	private String _comments;
 	private String _actionLogData;
 
 	public <T> T getColumnValue(String columnName) {
@@ -719,6 +753,7 @@ public class ActionLogModelImpl
 		_columnOriginalValues.put("tableName", _tableName);
 		_columnOriginalValues.put("recordId", _recordId);
 		_columnOriginalValues.put("IPAddress", _IPAddress);
+		_columnOriginalValues.put("comments", _comments);
 		_columnOriginalValues.put("actionLogData", _actionLogData);
 	}
 
@@ -758,7 +793,9 @@ public class ActionLogModelImpl
 
 		columnBitmasks.put("IPAddress", 64L);
 
-		columnBitmasks.put("actionLogData", 128L);
+		columnBitmasks.put("comments", 128L);
+
+		columnBitmasks.put("actionLogData", 256L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

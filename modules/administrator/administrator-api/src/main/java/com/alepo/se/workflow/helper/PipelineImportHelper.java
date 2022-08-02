@@ -11,7 +11,6 @@ import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.FileUtil;
@@ -23,6 +22,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+
+import org.json.JSONObject;
 
 
 public class PipelineImportHelper
@@ -55,7 +56,7 @@ public class PipelineImportHelper
             boolean isCreated = importedpipelineDir.mkdirs();
             if (!isCreated)
             {
-                _log.error("Failed to create import directory " + importedpipelineDir.getAbsolutePath());
+                _log.warn("Import directory is not present , it will create" + importedpipelineDir.getAbsolutePath());
             }
             _log.info("Searching pipeline files in folder :" + dir.toString());
             File directory = new File(dir);

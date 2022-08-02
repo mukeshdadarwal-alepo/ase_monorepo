@@ -1,7 +1,3 @@
-create index IX_EC4EBE70 on helpdoc (pointer[$COLUMN_LENGTH:75$]);
-
-create index IX_1550EFD3 on helpdocconfiguration (pagename[$COLUMN_LENGTH:75$]);
-
 create index IX_8FE654FD on operationlimits (OperationsEventIndex);
 
 create index IX_D0455912 on operationsevent (CommandName[$COLUMN_LENGTH:75$]);

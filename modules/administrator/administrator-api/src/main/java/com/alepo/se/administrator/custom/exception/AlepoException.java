@@ -10,4 +10,7 @@ public interface AlepoException
 
 
     public String getErrorKey();
+
+
+    public String[] getArgs();
 }

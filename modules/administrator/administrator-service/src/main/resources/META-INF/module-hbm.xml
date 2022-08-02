@@ -6,8 +6,6 @@
 	<import class="com.alepo.se.administrator.model.CustomFieldsEntity" />
 	<import class="com.alepo.se.administrator.model.CustomQuery" />
 	<import class="com.alepo.se.administrator.model.DataTableViewPreferences" />
-	<import class="com.alepo.se.administrator.model.HelpDoc" />
-	<import class="com.alepo.se.administrator.model.HelpDocConfiguration" />
 	<import class="com.alepo.se.administrator.model.LanguageResources" />
 	<import class="com.alepo.se.administrator.model.LogedInTableauClientIp" />
 	<import class="com.alepo.se.administrator.model.OperationLimits" />
@@ -19,6 +17,7 @@
 	<import class="com.alepo.se.administrator.model.PipelineProcessors" />
 	<import class="com.alepo.se.administrator.model.ServerNode" />
 	<import class="com.alepo.se.administrator.model.SqlQuery" />
+	<import class="com.alepo.se.administrator.model.SubSystems" />
 	<import class="com.alepo.se.administrator.model.SystemConfigurations" />
 	<import class="com.alepo.se.administrator.model.TransactionHandler" />
 	<class name="com.alepo.se.administrator.model.impl.ActionLogImpl" table="actionlog">
@@ -31,6 +30,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="tableName" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="recordId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="IPAddress" type="com.liferay.portal.dao.orm.hibernate.LongType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="comments" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="actionLogData" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.administrator.model.impl.CustomFieldsEntityImpl" table="customFieldsEntity">
@@ -63,24 +63,6 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="hiddenColumns" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="searchColumns" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="columnOrder" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-	</class>
-	<class name="com.alepo.se.administrator.model.impl.HelpDocImpl" table="helpdoc">
-		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="helpdocid" name="helpDocId" type="long">
-			<generator class="assigned" />
-		</id>
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="pointer" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="link" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="description" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="helpdocconfigurationid" name="helpDocConfigurationId" type="com.liferay.portal.dao.orm.hibernate.LongType" />
-	</class>
-	<class name="com.alepo.se.administrator.model.impl.HelpDocConfigurationImpl" table="helpdocconfiguration">
-		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="helpdocconfigurationid" name="helpDocConfigurationId" type="long">
-			<generator class="assigned" />
-		</id>
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="pagename" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="url" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="suffix" type="com.liferay.portal.dao.orm.hibernate.StringType" />
-		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="urlparameters" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.administrator.model.impl.LanguageResourcesImpl" table="languageresources">
 		<composite-id class="com.alepo.se.administrator.service.persistence.LanguageResourcesPK" name="primaryKey">
@@ -194,6 +176,13 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="sqlquery" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="databasetype" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="description" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+	</class>
+	<class name="com.alepo.se.administrator.model.impl.SubSystemsImpl" table="subsystems">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SubSystemIndex" name="subSystemIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SubSystemId" name="subSystemId" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SubSystemType" name="subSystemType" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 	</class>
 	<class name="com.alepo.se.administrator.model.impl.SystemConfigurationsImpl" table="systemconfigurations">
 		<composite-id class="com.alepo.se.administrator.service.persistence.SystemConfigurationsPK" name="primaryKey">

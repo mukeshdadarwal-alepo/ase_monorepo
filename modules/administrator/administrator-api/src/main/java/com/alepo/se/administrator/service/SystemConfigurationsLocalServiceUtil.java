@@ -238,10 +238,10 @@ public class SystemConfigurationsLocalServiceUtil {
 	}
 
 	/**
-	 * Returns the system configuration value by key for "Misc" config group. If key
-	 * is null then returns the default value.
+	 * Returns the system configuration value by key for "Misc" config group. If key is
+	 * null then returns the default value.
 	 *
-	 * @param key          the key
+	 * @param key the key
 	 * @param defaultValue the default value
 	 * @return system configuration value
 	 * @throws SystemException the system exception
@@ -344,7 +344,7 @@ public class SystemConfigurationsLocalServiceUtil {
 	 *
 	 * @param subSystemId the sub system id
 	 * @param configGroup the config group
-	 * @param configKey   the config key
+	 * @param configKey the config key
 	 * @return system configuration value
 	 * @throws SystemException the system exception
 	 */

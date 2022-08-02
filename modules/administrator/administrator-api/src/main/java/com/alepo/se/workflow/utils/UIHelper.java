@@ -5,7 +5,7 @@ package com.alepo.se.workflow.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.petra.string.StringPool;
@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -608,6 +609,9 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             if (mth[i].getName().startsWith(StringPoolExt.GET) && !mth[i].getName().equalsIgnoreCase("getExpandoBridge")
+                    && !mth[i].getName().startsWith("getAttribute") && !mth[i].getName().startsWith("getColumn")
+                    && !mth[i].getName().equalsIgnoreCase("getModelAttributes") && !mth[i].getName().equalsIgnoreCase("getPrimaryKeyObj")
+                    && !mth[i].getName().equalsIgnoreCase("getClass") && !mth[i].getName().equalsIgnoreCase("getModelClass")
                     && !mth[i].getName().equalsIgnoreCase("getEnc"))
             {
                 String columnName = mth[i].getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
@@ -948,7 +952,8 @@ public final class UIHelper
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
-        return Arrays.stream(request.getParameterMap().get(param)).map(item -> item == null ? StringPool.BLANK : item).toArray(String[]::new);
+        return Arrays.stream(ParamUtil.getStringValues(request, param + "[]")).map(item -> item == null ? StringPool.BLANK : item)
+                .toArray(String[]::new);
     }
 
 
@@ -1001,5 +1006,26 @@ public final class UIHelper
     public static String getNonNullStringValue(Object string)
     {
         return string == null ? StringPool.BLANK : GetterUtil.getString(String.valueOf(string));
+    }
+
+
+    /**
+     * 
+     * @param name
+     * @param checkList
+     * @return
+     */
+    public static boolean isInList(String name, String[] checkList)
+    {
+        boolean exists = false;
+        for (int i = 0; i < checkList.length; i++)
+        {
+            if (name.equals(checkList[i]))
+            {
+                exists = true;
+                break;
+            }
+        }
+        return exists;
     }
 }

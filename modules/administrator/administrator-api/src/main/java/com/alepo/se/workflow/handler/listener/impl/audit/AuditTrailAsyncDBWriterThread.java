@@ -3,9 +3,8 @@ package com.alepo.se.workflow.handler.listener.impl.audit;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.utils.CommonUtils;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserThreadObject;
-import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -14,6 +13,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -35,7 +35,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private static Log logger = LogFactoryUtil.getLog(AuditTrailAsyncDBWriterThread.class);
     LinkedList<Map<Integer, Object>> actionLogList = new LinkedList<>();
     private UserThreadObject userThreadObject;
-    DelegateContext context = new DelegateContext();
+    String operation = StringPool.BLANK;
     private List<String> defaultSkipTableNames;
     private List<String> skipTableList;
     private List<String> defaultSkipOperationName;
@@ -45,13 +45,13 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
 
 
-    public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, DelegateContext context, String requestId,
+    public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, String operation, String requestId, Map<String, String> contextMap,
             UserThreadObject userThreadObject, List<String> defaultSkipTableNames, List<String> skipTableList, List<String> defaultSkipOperationName)
     {
         this.actionLogList = list;
-        this.context = context;
-        String subscriberIndex = context.getStringValue("subscriberIndex");
-        String subscriberId = context.getStringValue("subscriberId");
+        this.operation = operation;
+        String subscriberIndex = GetterUtil.getString(contextMap.get("subscriberIndex"), StringPool.BLANK);
+        String subscriberId = GetterUtil.getString(contextMap.get("subscriberId"), StringPool.BLANK);
         MDC.put("subscriberIndex", subscriberIndex);
         MDC.put("subscriberId", subscriberId);
         MDC.put("RequestId", requestId);
@@ -82,8 +82,11 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         try
         {
             String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
-            if (canSkipToAuditLog(tableName))
+            if (!canSkipToAuditLog(tableName))
             {
+                logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.trace("Audit Information = operation: :" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                //
                 stringObject = getActionLogDataAsJSONString(auditedObject);
                 //
                 ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
@@ -183,8 +186,8 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
      */
     private boolean canSkipToAuditLog(String tableName)
     {
-        return !(getDefaultSkipOperationName().contains(context.getOperationCode()) || getDefaultSkipTableNames().contains(tableName)
-                || getSkipTableList().contains(tableName));
+        return getDefaultSkipOperationName().contains(operation) || getDefaultSkipTableNames().contains(tableName.toUpperCase())
+                || getSkipTableList().contains(tableName.toUpperCase()) || getSkipTableList().contains(tableName.toLowerCase());
     }
 
 

@@ -22,8 +22,6 @@ import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPersiste
 import com.alepo.se.administrator.service.persistence.CustomQueryFinder;
 import com.alepo.se.administrator.service.persistence.CustomQueryPersistence;
 import com.alepo.se.administrator.service.persistence.DataTableViewPreferencesPersistence;
-import com.alepo.se.administrator.service.persistence.HelpDocConfigurationPersistence;
-import com.alepo.se.administrator.service.persistence.HelpDocPersistence;
 import com.alepo.se.administrator.service.persistence.LanguageResourcesPersistence;
 import com.alepo.se.administrator.service.persistence.LogedInTableauClientIpPersistence;
 import com.alepo.se.administrator.service.persistence.OperationLimitsPersistence;
@@ -35,6 +33,7 @@ import com.alepo.se.administrator.service.persistence.PipelineOperationsPersiste
 import com.alepo.se.administrator.service.persistence.PipelineProcessorsPersistence;
 import com.alepo.se.administrator.service.persistence.ServerNodePersistence;
 import com.alepo.se.administrator.service.persistence.SqlQueryPersistence;
+import com.alepo.se.administrator.service.persistence.SubSystemsPersistence;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPersistence;
 import com.alepo.se.administrator.service.persistence.TransactionHandlerPersistence;
 
@@ -499,12 +498,6 @@ public abstract class TransactionHandlerLocalServiceBaseImpl
 		dataTableViewPreferencesPersistence;
 
 	@Reference
-	protected HelpDocPersistence helpDocPersistence;
-
-	@Reference
-	protected HelpDocConfigurationPersistence helpDocConfigurationPersistence;
-
-	@Reference
 	protected LanguageResourcesPersistence languageResourcesPersistence;
 
 	@Reference
@@ -538,6 +531,9 @@ public abstract class TransactionHandlerLocalServiceBaseImpl
 
 	@Reference
 	protected SqlQueryPersistence sqlQueryPersistence;
+
+	@Reference
+	protected SubSystemsPersistence subSystemsPersistence;
 
 	@Reference
 	protected SystemConfigurationsPersistence systemConfigurationsPersistence;

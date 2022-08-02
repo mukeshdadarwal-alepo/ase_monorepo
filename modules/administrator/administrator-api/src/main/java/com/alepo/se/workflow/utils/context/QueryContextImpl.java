@@ -19,50 +19,41 @@ import java.util.Map;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class QueryContextImpl contains the utility methods for switching between the database i.e from primary to secondary and vice-a-versa. 
+ * The class QueryContextImpl contains the utility methods for switching between the
+ * database i.e from primary to secondary and vice-a-versa.
  */
 public class QueryContextImpl implements QueryContext
 {
 
     /** The custom query. */
     private String customQuery;
-    
     /** The query id. */
     private String queryId;
-    
     /** The filters list. */
     private final List<String> filtersList = new ArrayList<String>();
-    
     /** The entity map. */
     private Map<String, Class<?>> entityMap;
-    
     /** The filter clause. */
     private Map<String, Object> filterClause;
-    
     /** The start count. */
     private int startCount = 0;
-    
     /** The max count. */
     private int maxCount = 100;
-    
     /** The hibernate session id. */
     private String hibernateSessionId;
-    
     /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(QueryContextImpl.class);
-    
     /** The configured query list. */
-    List<String> configuredQueryList = null;
-    
+    List<String> configuredQueryList = new ArrayList<String>();
     /** The props. */
     private static Hashtable<Object, Object> props;
 
 
     /**
      * This constructor can be used when we have the custom query. The purpose of this
-     * constructor is to find out desired Hibernate Session Id configured in the
-     * system configuration. It does not extract the customQuery from any file. Hence when
-     * using this constructor it is must to set customQuery property.
+     * constructor is to find out desired Hibernate Session Id configured in the system
+     * configuration. It does not extract the customQuery from any file. Hence when using
+     * this constructor it is must to set customQuery property.
      *
      * @param queryId the query id
      * @throws QueryNotFoundException the query not found exception
@@ -70,12 +61,15 @@ public class QueryContextImpl implements QueryContext
      */
     public QueryContextImpl(String queryId) throws QueryNotFoundException, SystemException
     {
-        configuredQueryList = Arrays.asList(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
-                "SECONDARY_DATA_SOURCE", " secondaryDataSource").split(","));
-        /*
-         * Arrays.asList(ConfUtil.getInstance() .getKeyValue("[SECONDARY_DATA_SOURCE]",
-         * "secondaryDataSource", "admin.conf").split(","));
-         */
+        try
+        {
+            configuredQueryList = Arrays.asList(SystemConfigurationsLocalServiceUtil
+                    .getSystemConfigurationValue("admin", "SECONDARY_DATA_SOURCE", " secondaryDataSource").split(","));
+        }
+        catch (RuntimeException e)
+        {
+            logger.warn("Secondary database configuration not found!");
+        }
         if (configuredQueryList.contains(queryId))
         {
             this.hibernateSessionId = "secondarySessionFactory";
