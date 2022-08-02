@@ -1,5 +1,9 @@
 package com.alepo.se.rest.api.application;
 
+import com.alepo.se.rest.api.resource.ApplicationResource;
+import com.alepo.se.rest.api.resource.GenericResource;
+import com.alepo.se.rest.api.resource.SubscriberResource;
+import com.alepo.se.rest.api.resource.WhatsAppSubscriberResource;
 import com.alepo.se.rest.api.service.RestService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -13,48 +17,58 @@ import javax.ws.rs.core.MediaType;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.ConfigurationPolicy;
 import org.osgi.service.component.annotations.Reference;
 import org.osgi.service.jaxrs.whiteboard.JaxrsWhiteboardConstants;
+
 
 /**
  * @author jitendra.jaware
  */
-@Component(property = { JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services",
-		JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices.Rest",
-		JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, "
-				+ "application/x-www-form-urlencoded," + MediaType.MULTIPART_FORM_DATA }, service = Application.class)
-public class RestApplication extends Application {
+@Component(
+        property = {JaxrsWhiteboardConstants.JAX_RS_APPLICATION_BASE + "=/rest-services", JaxrsWhiteboardConstants.JAX_RS_NAME + "=RestServices",
+                JaxrsWhiteboardConstants.JAX_RS_MEDIA_TYPE + "=application/xml," + "application/json, " + "application/x-www-form-urlencoded,"
+                        + MediaType.MULTIPART_FORM_DATA},
+        configurationPid = "com.alepo.se.rest.api.config.RESTConfiguration", configurationPolicy = ConfigurationPolicy.OPTIONAL,
+        service = Application.class)
+public class RestApplication extends Application
+{
 
-	@Reference
-	public void setRestLocalService(RestService restService) {
-		this._restLocalService = restService;
-	}
+    @Reference(target = "(component.name=com.alepo.se.rest.api.application.RestImpl)")
+    public void setRestLocalService(RestService restService)
+    {
+        this._restLocalService = restService;
+    }
 
-	private RestService _restLocalService;
+    private RestService _restLocalService;
+    private static final Log _log = LogFactoryUtil.getLog(RestApplication.class);
 
-	private static final Log _log = LogFactoryUtil.getLog(RestApplication.class);
 
-	@Activate
-	public void activate() {
-		if (_log.isInfoEnabled()) {
-			_log.info("Rest service activated");
-		}
-	}
+    @Activate
+    public void activate()
+    {
+        if (_log.isInfoEnabled())
+        {
+            _log.info("Rest service activated");
+        }
+    }
 
-	public Set<Object> getSingletons() {
-		Collections.<Object>singleton(this);
-		Set<Object> singletons = new HashSet<Object>();
 
-		singletons.add(this);
-		singletons.add(new SubscriberResource(this));
-		singletons.add(new GenericResource(this));
-		singletons.add(new ApplicationResource(this));
-		singletons.add(new WhatsAppSubscriberResource(this));
-		return singletons;
-	}
+    public Set<Object> getSingletons()
+    {
+        Collections.<Object> singleton(this);
+        Set<Object> singletons = new HashSet<Object>();
+        singletons.add(this);
+        singletons.add(new SubscriberResource(this._restLocalService));
+        singletons.add(new GenericResource(this._restLocalService));
+        singletons.add(new ApplicationResource(this._restLocalService));
+        singletons.add(new WhatsAppSubscriberResource(this._restLocalService));
+        return singletons;
+    }
 
-	public RestService getRestLocalService() {
-		return _restLocalService;
-	}
 
+    public RestService getRestLocalService()
+    {
+        return _restLocalService;
+    }
 }
