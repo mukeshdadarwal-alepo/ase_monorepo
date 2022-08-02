@@ -11,16 +11,12 @@
 
 @import 'custom_properties';
 
-@import "datatable/datatable.css";
-@import "datatable/datatable_jui.css";
-@import "datatable/ColVis.css";
-@import "datatable/TableTools.css";
-@import "datatable/ColReorder.css";
 
 @import "ase/crudform";
 @import "ase/alp-custom";
 @import "ase/form-validation";
-@import "ase/jquery.multiselect.css";
+@import "color_schemes/dark";
+@import "color_schemes/light";
 
 body {
 	header {
@@ -95,6 +91,15 @@ body {
 			}
 		}
 	}
+	.search-button{
+		background: url(/o/wintersky-theme/images/ase/Find.png) no-repeat scroll 5px 50%;
+		padding-left: 25px !important;
+	}
+	.ui-datepicker-trigger{
+		width: 30px;
+		height: 30px;
+		margin-top: 5px;
+	}
 }
 
 .btn-group + .info-panel {
@@ -112,4 +117,21 @@ body {
 		padding-bottom: 3rem;
 		padding-top: 3rem;
 	}
+}
+
+#alepo-systemconfiguration-form input.form-control {
+    width: 90% !important;
+}
+.yui3-widget-hd.modal-header {
+    color: var(--btn-outline-primary-color);
+    border-color: var(--btn-outline-primary-border-color);
+    background-color: var(--btn-outline-primary-hover-background-color);
+}
+
+
+.loadingdiv {
+    background-image: url(/o/wintersky-theme/images/ase/loading.gif);
+    height: 100px;
+	background-repeat: no-repeat;
+	background-position: center;
 }
