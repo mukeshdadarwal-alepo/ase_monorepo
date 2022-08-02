@@ -1,4 +1,4 @@
-Bundle-Name: notification-service
+Bundle-Name: Notification Service
 Bundle-SymbolicName: com.alepo.se.notification.service
 Bundle-Version: 12.0.0
 Revision: HEAD
@@ -6,3 +6,13 @@ Branch: main
 Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
+Export-Package:\
+	com.alepo.se.notification.model.impl
+Import-Package:\
+	!org.aspectj.runtime.internal,\
+	\
+	!groovyjarjarantlr
+	*
+DynamicImport-Package: *
+-liferay-aggregate-resource-bundles: \
+	com.alepo.se.administrator.api

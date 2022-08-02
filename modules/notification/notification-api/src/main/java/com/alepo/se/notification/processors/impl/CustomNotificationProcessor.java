@@ -11,15 +11,20 @@ import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.notification.processors.pojo.DataItem;
 import com.alepo.se.notification.processors.pojo.Notification;
 import com.alepo.se.notification.processors.pojo.TriggerResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class CustomNotificationProcessor extends notification class to create custom notifications.
+ * The class CustomNotificationProcessor extends notification class to create custom
+ * notifications.
  */
+@Component(service = Notification.class)
 public class CustomNotificationProcessor extends Notification
 {
 
