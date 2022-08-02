@@ -1,12 +1,5 @@
-<%@page import="com.liferay.portal.kernel.util.StringPool"%>
-<%@page import="com.liferay.portal.util.PropsKeys"%>
-<%@page import="com.liferay.portal.util.PrefsPropsUtil"%>
-<%@page import="com.alepo.product.ase.model.EventType"%>
-
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@ include file="../init.jsp" %>
-<alepo-core:help name="emailSettings-guide"/>
 <%
 	//added ajax specific code
 	String strutsActionPath = "/notify/email_action";
@@ -17,11 +10,11 @@
 %>
 <script>
 	$(document).ready(function(){
-		makeAjaxSubmit("variables-fm",false,false);		
+		makeAjaxSubmit("email-fm",false,false);		
 	});
 </script>	
 
-<form id="variables-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<form id="email-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 	<fieldset>
 	<legend><liferay-ui:message key="configure-the-mail-server-settings" /></legend>
 	<table class="taglib-search-iterator" width="99%">

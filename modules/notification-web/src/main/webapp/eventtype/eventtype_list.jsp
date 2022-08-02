@@ -1,15 +1,7 @@
-<%@page import="com.alepo.product.ase.model.EventType"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@include file="../init.jsp"%>
 
 <% 
-    String strutsPath = "/notify/eventtype_action"; 
-    actionURL.setParameter("struts_action", strutsPath); 
-    actionURL.setParameter("CMD", "deleteNotificationEventType"); 
-    actionURL.setParameter("ENTITY", EventType.class.getName()); 
-    String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-      
+     
    
     StringBuilder templatePath = new StringBuilder(); 
     templatePath.append(renderResponse.createResourceURL()+"&");
@@ -20,67 +12,16 @@
     
             
 %>
-
-
 <script type="text/javascript">
-var searchColumns='';
-var searchValues='';
-var searchConditions='';
-	var oTableevent	;
-	jQuery(document).ready(function() {	
-		
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableevent = jQuery('#alepo-event-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				jQuery("#delete-button").css('display', 'none');
-				aoData.push( 
-						{ "name": "modelClass", "value": '<%=EventType.class.getName()%>' }
-						);
-			
-				jQuery.getJSON( sSource, aoData, function (json) { 				
-					fnCallback(json);
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'flCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 1, "asc" ]],
-			"aoColumnDefs": [
-								{"sName" : "eventtypeid"  , "aTargets": [0],"bVisible": false},
-								{"sName" : "typename"  , "aTargets": [1],
-									"fnRender": function ( oObj ) {
-										var link ='<a href=\'#\' onclick=\'return editVariable("'+oObj.aData[0]+'")\' >'+oObj.aData[1]+'</a>';
-										return link;
-									}},
-								{"sName" : "classname"  , "aTargets": [2],"bVisible": true,
-										"fnRender": function ( oObj ) {
-											var link =oObj.aData[2].substring(oObj.aData[2].lastIndexOf(".")+1);
-											return splitCamelCase(link);
-										}		
-								},
-								{"sName" : "checkBox" , "bSortable": false, "aTargets": [3],
-									"fnRender": function ( oObj ) {
-										var checkboxHtml ='<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[0] + '"' + ' onClick="checkAllRev();" />';
-                  						return checkboxHtml;
-									}
-								}
-				     		]
-		});
-	});
-	
-	function editVariable(id){		
+function editVariable(id){		
 		var path = '<%=templatePath%>'+id;
 		jQuery.getJSON( path, null, function (json) {
+			console.log('json',json);
 			jQuery("input[name=<portlet:namespace/>eventtypeid]").val(json.aaData[0][0]);
 			jQuery("input[name=<portlet:namespace/>typename]").val(json.aaData[0][1]);
-		
-			jQuery("[name=<portlet:namespace/>classname]").val(json.aaData[0][2]);			
+			console.log('[name=<portlet:namespace/>classname]',json.aaData[0][2]);
+			//jQuery("[name=<portlet:namespace/>classname]").val(json.aaData[0][2]);
+			jQuery("[name=_eventType_WAR_notification_classname]").val(""+json.aaData[0][2]);
 			if(json.aaData[0][3]==1){
 				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(0)").attr('checked','checked');
 			}else{
@@ -167,27 +108,33 @@ if (!Array.prototype.reduce)
   };
 }
 </script>
-<form id="alepo-event-list" name="<portlet:namespace/>fm" action="<%=actionURL%>"
-	method="post">
-	<div class="actions">
-		<input type="button" style="display: none" class="delete-button" value='<liferay-ui:message key="DELETE" />' onclick="javascript: confirmAndDeleteMultiple('<%=actionURL.toString()%>',oTableevent);">
-	</div>
-	<br/>	
-	<table id="alepo-event-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th><liferay-ui:message key="RECORDID"/></th>
-				<th><liferay-ui:message key="TYPENAME"/></th>
-				<th><liferay-ui:message key="CLASS"/></th>				
-				<th><%=checkBox1%></th>				
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="2" class="dataTables_empty">
-					Loading data from server
-				</td>
-			</tr>
-		</tbody>
-	</table>
-</form>
+	
+
+<alepo-datatable:datatable tableIdentifier="oTableEventType"	
+	datatableColumns="table.eventtype.EVENTTYPEID,
+	table.eventtype.TYPENAME,
+	table.eventtype.CLASSNAME,
+	checkbox"
+	searchColumns="
+		table.eventtype.EVENTTYPEID,
+	table.eventtype.TYPENAME"
+	queryId="EventType.list"
+	languageKeyPrefix="EVENTTYPE"
+	sortedColumnIndex="1"
+	aaSorting="[[ 1, 'asc']]"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	deleteCMD="deleteNotificationEventType"
+	deleteVisible="true"
+	addVisible="false"
+	entityClass="<%=EventType.class.getName()%>"
+	hidddenColumnsIndex="0">
+	
+	<fnrender columnIndex="1">
+		var link ='<a href=\'#\' onclick=\'return editVariable("'+row['EVENTTYPEID']+'")\' >'+row['TYPENAME']+'</a>';
+		return link;
+	</fnrender>
+	<fnrender columnIndex="2">
+		var link =row['CLASSNAME'].substring(row['CLASSNAME'].lastIndexOf(".")+1);
+		return splitCamelCase(link);
+	</fnrender>
+</alepo-datatable:datatable>

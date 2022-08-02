@@ -1,10 +1,3 @@
-<%@page import="com.alepo.notification.processors.vo.Notification"%>
-<%@page import="com.alepo.notification.processors.intf.EventProducerIntf"%>
-<%@page import="com.alepo.notification.util.ClassFinder"%>
-<%@page import="com.alepo.product.ase.model.EventType"%>
-
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
 
 <%
@@ -15,10 +8,9 @@
 	actionURL.setParameter("ENTITY", EventType.class.getName());	
 	
 	
-	Set eventTypeClasses = new ClassFinder().findSubclasses("com.alepo.notification",Notification.class.getName());
+	Set eventTypeClasses = new ClassFinder().findSubclasses("com.alepo.notification",Notification.class);
 
 %>
-	
 <script type="text/javascript">
 	// Ajax function for duplicacy check
 	
@@ -36,7 +28,6 @@
 			}, 
 		    success:    function(data) { 
 		    	
-		    	oTableevent.fnDraw(false);
 		    	$('[type=submit]').removeAttr("disabled");
 		    	if(data.statusCode == 0){
 		    		resetTemplateForm();
@@ -46,6 +37,7 @@
 		    		$('#variables-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
 		    	}
 		    	$('.response').fadeOut(10000);
+		    	oTableEventType.draw(true);
 			},
 			error: function(data)
 			{
@@ -56,9 +48,6 @@
 	});
 	
 </script> 
-	
-
-
 <form id="variables-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		
 	<table class="taglib-search-iterator" style="width: 50%">

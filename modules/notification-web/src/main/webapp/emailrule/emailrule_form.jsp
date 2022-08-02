@@ -10,8 +10,8 @@
 
 <%@page import="com.alepo.product.ase.delegate.constants.IxfBusinessDelegateConstants"%>
 <%@page import="com.alepo.product.ase.delegate.constants.DelegateErrorCode"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.utils.AseInfoLogger"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%@ include file="../init.jsp" %>
 
@@ -165,7 +165,7 @@
 				data : {"ruleName" : ruleName_Value},
 				beforeSend: function(){
 					$(".response").remove();
-					$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing... </h3>' });
+					$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing... </h3>' });
 					return true;
 				},
 				success: function(json) {
@@ -185,7 +185,7 @@
 				data : {"ruleName" : ruleName_Value},
 				beforeSend: function(){
 					$(".response").remove();
-					$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing... </h3>' });
+					$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing... </h3>' });
 					return true;
 				},
 				success: function(json) {

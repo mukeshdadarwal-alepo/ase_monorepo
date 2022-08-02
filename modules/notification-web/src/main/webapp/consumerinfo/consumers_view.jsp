@@ -1,15 +1,9 @@
-
-<%@page import="com.alepo.product.ase.model.Event"%>
-<%@page import="com.alepo.notification.util.PropertiesUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.notification.processors.impl.NotificationMain"%>
 <%@ include file="../init.jsp" %>
-<alepo-core:help name="consumerInformation-guide"/>
+<%@page import="com.alepo.se.notification.utils.PropertiesUtil"%>
 <%	
 	String strutsActionPath = "/notify/consumerinfo_action";
 	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", Event.class.getName());
-	actionURL.setParameter("struts_action", strutsActionPath);
 	
 	
 	String[] queues = GetterUtil.getString(PropertiesUtil.getInstance().getString("notification.eventype.queues.disabled"),"").split(",");
@@ -36,7 +30,7 @@
 	}
 	function onSuccessExecute(data){
 		
-		$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Reloading, Please wait...</h3>' });
+		$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Reloading, Please wait...</h3>' });
 		setTimeout(function(){location.reload()},1000);
 	}
 </script>

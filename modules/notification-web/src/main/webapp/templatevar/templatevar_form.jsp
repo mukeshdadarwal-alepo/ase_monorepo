@@ -1,6 +1,6 @@
 <%@page import="com.alepo.product.ase.model.EventVariables"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
+<%@page import="com.alepo.se.utils.AseInfoLogger"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
 
