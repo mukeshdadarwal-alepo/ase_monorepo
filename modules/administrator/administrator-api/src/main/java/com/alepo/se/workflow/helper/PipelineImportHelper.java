@@ -65,7 +65,7 @@ public class PipelineImportHelper
             for (File srcFile : listFiles)
             {
                 _log.info("Pipeline files to be imported:" + srcFile.getName());
-                if (srcFile.exists() && srcFile.isFile() && srcFile.getName().startsWith("export"))
+                if (srcFile.exists() && srcFile.isFile() && srcFile.getName().contains("operations"))
                 {
                     boolean isFileAlreadyImported = false;
                     for (File alreadyImported : importedpipelineDir.listFiles())
