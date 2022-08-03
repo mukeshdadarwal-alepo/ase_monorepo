@@ -14,13 +14,6 @@
 			<DirectWriteRolloverStrategy />
 		</Appender>
 
-		<Appender filePattern="@liferay.home@/logs/ase.%d{yyyy-MM-dd}.xml" ignoreExceptions="false" name="XML_FILE" type="RollingFile">
-			<Log4j1XmlLayout locationInfo="true" />
-
-			<TimeBasedTriggeringPolicy />
-
-			<DirectWriteRolloverStrategy />
-		</Appender> 
 	</Appenders>
 
 	<Loggers>
