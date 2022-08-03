@@ -22,10 +22,10 @@ task cloneSomeRepo(type: com.palominolabs.gradle.task.git.clone.GitCloneTask) {
 
 task copyPipelineFile(type: Copy) {
      from ('modules/aaa-server/aaa-server-api/src/main/resources') {
-        include '*export*.txt'
+        include '*operations*.txt'
      }
 	 from ('modules/administrator/administrator-api/src/main/resources') {
-        include '*export*.txt'
+        include '*operations*.txt'
      }
      into "${project.tomcatPath}/conf/ase/pipeline/mysql"
 }
