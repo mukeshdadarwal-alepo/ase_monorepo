@@ -427,7 +427,7 @@ public class PipelineWorkflowUtil
         finally
         {
             PerformanceLogger.logPerformance(this.getClass(), ctx.getOperationCode(), ctx.getValue("userIndex"),
-                    (System.currentTimeMillis() - startTime), response.getStatusCode(), response.getStatusMessage());
+                    (System.currentTimeMillis() - startTime), response.getStatusCode(), response.getStatusMessage(), response.getStatusKey());
             DelegateHandlerThreadLocal.getThreadObect().reset();
             DelegateHandlerThreadLocal.setObject(null);
         }
