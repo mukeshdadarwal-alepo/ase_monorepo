@@ -53,7 +53,7 @@ public class AjaxHelper
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     /** The _config date format. */
     /** The dababase date format. */
-    public static final String DABABASE_DATE_FORMAT = "MMMM dd, yyyy HH:mm:ss";
+    public static final String DABABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
