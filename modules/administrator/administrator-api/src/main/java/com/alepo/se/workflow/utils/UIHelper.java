@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
@@ -736,31 +737,15 @@ public final class UIHelper
      */
     public static Map<String, Object> getObjectPropertiesAsMap(Object o) throws Exception
     {
-        Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(o);
-        _log.trace("method Map: " + methodMap);
-        Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        if (o != null)
+        try
         {
-            for (Entry<String, Method> e : methodMap.entrySet())
-            {
-                try
-                {
-                    _log.trace("columnName: " + e.getKey() + " value: " + e.getValue());
-                    String fieldName = UIHelper.firstCharectorToLower(e.getValue().getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK));
-                    Object fieldvalue = e.getValue().invoke(o);
-                    if (fieldvalue == null)
-                    {
-                        fieldvalue = StringPool.BLANK;
-                    }
-                    modelMap.put(fieldName, fieldvalue);
-                }
-                catch (Throwable th)
-                {
-                    _log.error("value fetch failed for: " + e.getKey());
-                }
-            }
+            BaseModel<?> model = (BaseModel<?>) o;
+            return model.getModelAttributes();
         }
-        return modelMap;
+        catch (Exception e)
+        {
+            return null;
+        }
     }
 
 
