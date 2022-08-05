@@ -221,7 +221,7 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			/**
 			 * If extendSuccessAction is true do not show show 	
 			 */
-			if (data.statusCode == 0 ) {
+			if (isSucceeded(data.statusCode) ) {
 				showSuccessAlert($('#' + formId), data.statusText);
 				if(extendSuccessAction){
 					
@@ -707,7 +707,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						},
 						success:    function(data) {
 							clearAlert();
-							if (data.statusCode == 0) {
+							if (isSucceeded(data.statusCode)) {
 								showSuccessAlert(boundary, data.statusText);
 							} else {
 								showErrorAlert(boundary, data.statusText);
@@ -894,7 +894,7 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 			return false;
 		},
 	    success:    function(data) {clearAlert();
-				if (data.statusCode == 0) {
+				if (isSucceeded(data.statusCode)) {
 					showSuccessAlert($('#' + formId), data.statusText);
 				} else {
 					showErrorAlert($('#' + formId), data.statusText);
@@ -1233,4 +1233,8 @@ function confirmExport(deleteMultiple,url,tableIdentifier,formId){
 function currencyFormater(amount,decimalPlaces){
 	var decimals=decimalPlaces.split(".")[1].length;
 	return parseFloat(amount).toFixed(decimals);			 
+}
+
+function isSucceeded(statusCode){
+	return statusCode == 0 || statusCode == 200 
 }
