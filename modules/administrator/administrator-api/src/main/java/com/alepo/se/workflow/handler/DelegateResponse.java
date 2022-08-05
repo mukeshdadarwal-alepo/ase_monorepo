@@ -266,12 +266,6 @@ public class DelegateResponse implements DelegateResponseIntf
     }
 
 
-    public void setSuccessStatusCodes(Set<Long> successStatusCodes)
-    {
-        this.successStatusCodes = successStatusCodes;
-    }
-
-
     public boolean isSucceeded()
     {
         return this.getSuccessStatusCodes().contains(this.getStatusCode());

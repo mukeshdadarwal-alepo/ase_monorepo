@@ -64,8 +64,8 @@ public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
      * Processes the request.
      * 
      * @see
-     * com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor#processRequest(javax.servlet.http
-     * .HttpServletRequest, java.lang.String)
+     * com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor#processRequest(
+     * javax.servlet.http .HttpServletRequest, java.lang.String)
      */
     public JSONObject processRequest(HttpServletRequest request, String operation)
     {
@@ -87,7 +87,7 @@ public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
             context.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(request.getParameterMap()));
             WebServiceProcessor proce = new WebServiceProcessor("config.ExternalSystems.AAAServerEndPoint|" + operation);
             DelegateResponse delegateResponse = proce.process(context);
-            if (delegateResponse.getStatusCode() == 0)
+            if (delegateResponse.isSucceeded())
             {
                 try
                 {
