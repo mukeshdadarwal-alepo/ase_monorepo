@@ -93,7 +93,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     {
         String operation = ctx.getOperationCode();
         AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
-        if (response.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        if (response.isSucceeded() && threadObect.getList().size() > 0)
         {
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
             Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
