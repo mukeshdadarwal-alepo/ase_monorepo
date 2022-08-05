@@ -184,7 +184,9 @@ public class RestConverter
             throws AlepoCustomException
     {
         DelegateContext context = new DelegateContext();
-        Map<String, Object> keyparamMap = formParams.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+        Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
+            return entry.getValue().size() > 0 && (entry.getValue().get(0) != null);
+        }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
         try
         {
