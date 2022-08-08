@@ -159,6 +159,7 @@
 			<td><input type="button" value="Close" id="cancel-button" onClick="Liferay.Popup.close(this);"></td>
 			<td><input type="reset" value="Reset" id="reset-button">
 			<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />
+				<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
 			<input type="hidden" name="<portlet:namespace/>commandName" value="EnableTrace" />	
 			</td>
 		</tr>

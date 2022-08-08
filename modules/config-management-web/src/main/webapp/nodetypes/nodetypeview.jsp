@@ -92,14 +92,14 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 					Manage Operations
 			</a>
 		</div>
-		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
+<%-- 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %> --%>
 			<div class="conficon" <%=getDisplay("tracelog") %>>
 				<a href="#" onClick="return loadNodeContents('<%=traceLogs%>')">
 					<img src="<%=ctxPath %>/images/operationicon1.png" />
 						Trace Logs
 				</a>
 			</div>
-		<%}%>
+<%-- 		<%}%> --%>
 	   <div style="clear:both"></div>
 
 <div id="nodeInnerContents">
