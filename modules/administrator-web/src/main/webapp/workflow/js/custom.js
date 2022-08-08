@@ -758,7 +758,7 @@ function deleteOperation(operationIndex,operationName){
 				data: {"primaryKey" : operationIndex,"operationName":operationName,"CMD":"deletePipelineOperation"},								
 				success: function(data) {
 					console.log('data',data);
-					if(data.statusCode == 0){
+					if(isSucceeded(data.statusCode)){
 						getSuccessMessage(data.statusText);	
 						getOperations($("[name=searchterm]").val(),0,10);
 						$(".operationProcessorClass").each(function(){
