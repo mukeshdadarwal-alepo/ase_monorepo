@@ -47,7 +47,7 @@ public class RestConverter
         Response webserviceResponse = new Response();
         webserviceResponse.setErrorCode(String.valueOf(delegateResponse.getStatusCode()));
         webserviceResponse.setErrorMessage(delegateResponse.getStatusMessage());
-        if (delegateResponse.getSuccessStatusCodes().contains(delegateResponse.getStatusCode()))
+        if (delegateResponse.isSucceeded())
         {
             List<KeyParam> listKeyParam = new ArrayList<KeyParam>();
             List<KeyParamArray> listKeyParamArray = new ArrayList<KeyParamArray>();
@@ -184,7 +184,9 @@ public class RestConverter
             throws AlepoCustomException
     {
         DelegateContext context = new DelegateContext();
-        Map<String, Object> keyparamMap = formParams.entrySet().stream().collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
+        Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
+            return entry.getValue().size() > 0 && (entry.getValue().get(0) != null);
+        }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
         try
         {
