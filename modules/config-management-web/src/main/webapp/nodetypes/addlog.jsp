@@ -42,7 +42,7 @@
 		    		
 		    	$('#node-fm').resetForm();
 		    	$('[type=submit]').removeAttr("disabled");
-		    	if(data.statusCode == 0){	
+		    	if(isSucceeded(data.statusCode)){	
 		    		loadTreeView();
 		    		$("#customstatusdiv").html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>').css('display','block').fadeOut(10000);
 		    		$("#cancel-button").click();		    			    		

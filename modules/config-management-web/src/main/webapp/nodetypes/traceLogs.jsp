@@ -171,7 +171,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 							return true;
 						},
 						success:    function(data) {
-							if(data.statusCode == 0)
+							if(isSucceeded(data.statusCode))
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 								oTable.draw(true);
@@ -278,7 +278,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 							return true;
 						},
 						success:    function(data) {
-							if(data.statusCode == 0)
+							if(isSucceeded(data.statusCode))
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 								oTable.draw(true);

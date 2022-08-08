@@ -129,7 +129,7 @@ jQuery(document).ready(function() {
 				},
 		    success:  function(data) {		    	
 				 $.unblockUI();
-				 if(data.statusCode == 0){	    			
+				 if(isSucceeded(data.statusCode)){	    			
 			    		$("#statusdiv").html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>').css('display','block');
 			    		downloadLicenseStatusFile();
 			    	}
