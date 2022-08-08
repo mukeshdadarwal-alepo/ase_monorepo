@@ -35,6 +35,9 @@ exportUrl.setParameter("ENTITY", ExportTemplate.class.getName());
 exportUrl.setParameter("CMD", "export");
 exportUrl.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 
+cleanResourceURL.setParameter("downloadRequest", "downloadRequest");
+cleanResourceURL.setParameter("fileName", "FILE_NAME");
+
 %>
 <%!
 String getDisplay(String name){
@@ -70,6 +73,19 @@ function changeUrlToExport(){
 		oTable.draw(true);
 		
 	}
+	function onSuccessExecute(data){
+		console.log('data on edit form',data);
+		//oTable.draw(true);
+		var downloadResourceURL =  '<%=cleanResourceURL%>';
+		downloadResourceURL = downloadResourceURL.replace('FILE_NAME',data.additional.fileName);
+		if(isSucceeded(data.statusCode)){
+			$('#downloadcontainer').css('display','');
+			$('#downloadLink').attr('href',downloadResourceURL);
+			$('#fileToDownload').attr('href',downloadResourceURL);
+		}else{
+			$('#downloadcontainer').hide();
+		}
+	}
  		
 </script>
 	<%
@@ -80,12 +96,15 @@ function changeUrlToExport(){
 		}
 	%>
 
-
+<fieldset>
+	<legend><liferay-ui:message key="TEMPLATE"/></legend>
 <form id="alepo-eportTemplate-updatefm" class="crudform" name="<portlet:namespace/>updatefm" action="<%=updateURL%>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>templateIndex" value="<%=exportTemplate.getTemplateIndex() %>" />
 	
-<fieldset>
-	<legend><liferay-ui:message key="TEMPLATE"/></legend>
+
+	<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
+				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
 	<table class="taglib-search-iterator" width="90%">
 		
 		<tr<%=getDisplay("templateName")%>>		
@@ -137,5 +156,7 @@ function changeUrlToExport(){
 			<input id="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
 			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
 		</div>
-</fieldset>
+
 </form>
+
+</fieldset>

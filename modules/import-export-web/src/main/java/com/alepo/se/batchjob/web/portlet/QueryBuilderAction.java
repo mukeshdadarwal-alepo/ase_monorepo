@@ -1,24 +1,5 @@
 package com.alepo.se.batchjob.web.portlet;
 
-import java.io.File;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.PortletException;
-import javax.portlet.PortletURL;
-import javax.portlet.RenderRequest;
-import javax.portlet.RenderResponse;
-
-import org.apache.commons.lang.StringUtils;
-
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -31,8 +12,40 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.portlet.PortletURLFactoryUtil;
+import com.liferay.portal.kernel.servlet.HttpHeaders;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.MimeTypesUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.WebKeys;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.io.PrintWriter;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.MimeResponse.Copy;
+import javax.portlet.PortletException;
+import javax.portlet.PortletRequest;
+import javax.portlet.PortletURL;
+import javax.portlet.RenderRequest;
+import javax.portlet.RenderResponse;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
+
+import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang.StringUtils;
 
 
 public class QueryBuilderAction extends GenericCRUDPortlet
@@ -118,13 +131,13 @@ public class QueryBuilderAction extends GenericCRUDPortlet
         String whereClause = StringUtils.join(parameterMap.get("whereClause"), ',');
         // String fileLocation = ConfUtil.get("tpl.file.location");
         String ASE_HOME = System.getProperty("catalina.base");
-        logger.info("Exported File Location  : " + ASE_HOME);
         /*
          * File fParent = new File(ASE_HOME); boolean flag = fParent.mkdirs();
          */
         SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
         File f = new File(
                 ASE_HOME + File.separator + "Exportdata" + File.separator + fileName.replaceAll(",", "_") + "_" + format.format(new Date()) + ".csv");
+        logger.info("Exported File Location  : " + f.getAbsoluteFile());
         boolean skipWrittingHeaders = GetterUtil.getBoolean(ConfUtil.get("tpl.file.skipheaders"));
         if (!skipWrittingHeaders)
         {
@@ -154,6 +167,43 @@ public class QueryBuilderAction extends GenericCRUDPortlet
         while (resultValues.size() == 1000);
         JSONObject obj = JSONFactoryUtil.createJSONObject();
         obj.put("fileName", f.getName());
-        return new ActionResponseClass(0, count + " Records Exported Successfully <a id='fileToDownload'  >(Download File)</a>", obj);
+        //
+        ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
+        PortletURL downloadResourceURL = PortletURLFactoryUtil.create(req, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
+                PortletRequest.RESOURCE_PHASE, Copy.NONE);
+        downloadResourceURL.setParameter("downloadRequest", "downloadRequest");
+        downloadResourceURL.setParameter("fileName", f.getName());
+        return new ActionResponseClass(0,
+                count + " Records Exported Successfully <a id='fileToDownload' href='" + downloadResourceURL + "' >(Download File)</a>", obj);
+    }
+
+
+    @Override
+    public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException
+    {
+        logger.info("serveResource...: ");
+        if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
+                && StringUtils.isNotBlank(resourceRequest.getParameter("fileName")))
+        {
+            try (OutputStream outputStream = resourceResponse.getPortletOutputStream())
+            {
+                String fileName = ParamUtil.getString(resourceRequest, "fileName");
+                File file = new File(System.getProperty("catalina.base") + File.separator + "Exportdata" + File.separator + fileName);
+                resourceResponse.setContentType(MimeTypesUtil.getContentType(file));
+                resourceResponse.addProperty(HttpHeaders.CACHE_CONTROL, "max-age=3600, must-revalidate");
+                resourceResponse.setProperty("Content-disposition", "attachment; filename=\"" + file.getName() + "\"");
+                InputStream in = new FileInputStream(file);
+                IOUtils.copy(in, outputStream);
+                outputStream.flush();
+            }
+            catch (Exception e)
+            {
+                throw new PortletException(e.getMessage());
+            }
+        }
+        else
+        {
+            super.serveResource(resourceRequest, resourceResponse);
+        }
     }
 }

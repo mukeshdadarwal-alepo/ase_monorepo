@@ -46,6 +46,7 @@
  function onSuccessExecute(data){
 		oTable.draw(true);
 	}
+ 
 </script>
 <alepo-datatable:datatable 
 	tableIdentifier="oTable"

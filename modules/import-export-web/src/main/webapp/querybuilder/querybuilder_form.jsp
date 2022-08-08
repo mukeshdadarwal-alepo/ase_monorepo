@@ -52,7 +52,6 @@
 	PortletURL cancelUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelUrl.setParameter("mvcPath","/querybuilder/querybuilder_view.jsp");
 	cancelUrl.setParameter("CMD", "view");
-	
 %>
 
 <%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
@@ -65,11 +64,7 @@ var showUrl = "<%=showUrl%>";
 var actionUrl = "<%=actionURL%>";
 
 function cancelPage(){
-  
  	window.location = "<%=cancelUrl%>";
- 
- 
-
 }
 
 jQuery(document).ready(function() {
@@ -179,9 +174,23 @@ jQuery(document).ready(function() {
 	});
 });
 jQuery(document).ready(function() {
-
 	makeAjaxSubmit('alepo-managetemplates-form', false, true);
 });
+
+function onSuccessExecute(data){
+	
+	if(isSucceeded(data.statusCode)){
+		$('#alepo-managetemplates-form')
+		.before(
+				'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row">'
+				+'<div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
+						+ data.statusText  
+						+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	}else{
+		console.log('Not succedded');
+	}
+	
+}
 </script>
 <script type="text/javascript">
 
@@ -376,7 +385,11 @@ jQuery(document).ready(function() {
 </script>
 <fieldset>
 		<legend><liferay-ui:message key="QUERY_BUILDER"/></legend>
+		
 <form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
+				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
 	<input type="hidden" name="<portlet:namespace/>tplIndex" value="0"/>
 	<input type="hidden" id="templateIndex" name="templateIndex"/>
 				<select style="display:none;" name="tSelect" id="tSelect" >
