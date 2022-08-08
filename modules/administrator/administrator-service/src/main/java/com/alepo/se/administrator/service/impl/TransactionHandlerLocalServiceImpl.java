@@ -34,10 +34,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import java.util.Arrays;
-import java.util.HashSet;
 import java.util.Map;
-import java.util.Set;
 import java.util.regex.Pattern;
 
 import org.osgi.service.component.annotations.Component;
@@ -124,7 +121,7 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
                 PipelineExecutorIntf procObj = handlerObject.getProcessorIterator().next();
                 if (oldResponse != null)
                 {
-                    if (!oldResponse.getSuccessStatusCodes().contains(oldResponse.getStatusCode()))
+                    if (!oldResponse.isSucceeded())
                     {
                         if (procObj instanceof PipelineErrorCodeExecutor)
                         {
@@ -222,17 +219,15 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
             }
             if (handlerObject.getCurrentProcessor() instanceof PipelineLoopExecutor)
             {
-                if (!oldResponse.getSuccessStatusCodes().contains(oldResponse.getStatusCode())
-                        && ((PipelineLoopExecutor) handlerObject.getCurrentProcessor()).isBreakLoopOnError())
+                if (!oldResponse.isSucceeded() && ((PipelineLoopExecutor) handlerObject.getCurrentProcessor()).isBreakLoopOnError())
                 {
                     throw new ErrorCodeProcessorException(oldResponse.getStatusCode(), oldResponse.getStatusMessage());
                 }
             }
-            else if (!oldResponse.getSuccessStatusCodes().contains(oldResponse.getStatusCode()))
+            else if (!oldResponse.isSucceeded())
             {
                 Map<String, String> notToRollBackCodes = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "notToRollBackCodes");
-                if (!oldResponse.getSuccessStatusCodes().contains(oldResponse.getStatusCode())
-                        && !notToRollBackCodes.containsKey(oldResponse.getStatusCode() + ""))
+                if (!oldResponse.isSucceeded() && !notToRollBackCodes.containsKey(oldResponse.getStatusCode() + ""))
                 {
                     throw new AlepoRollBackException(oldResponse);
                 }

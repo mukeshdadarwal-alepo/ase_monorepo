@@ -76,3 +76,10 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [deleteRoleLimit][This operation is used to Delete Role limit]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.OperationLimits","command":"delete"}
+
+[reloadLicense]
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.workflow.license.LicenseValidator;
+LicenseValidator.getInstance().reload();
+</beanshell>
