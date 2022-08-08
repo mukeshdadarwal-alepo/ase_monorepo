@@ -1,7 +1,8 @@
 
-<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
 <%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="java.util.Date"%>
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/multiselect.jsp" %>
@@ -14,39 +15,43 @@
 	actionURL.setParameter("CMD", "export");
 	//actionURL.setParameter("forward", mode);
 	
+	//PortletURL ajaxRenderURL = renderResponse.createRenderURL();
 	PortletURL ajaxRenderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	ajaxRenderURL.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
 	ajaxRenderURL.setParameter("CMD", "processAjax");
-	ajaxRenderURL.setWindowState(LiferayWindowState.POP_UP);
+	ajaxRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
 	PortletURL addUrl = renderResponse.createActionURL();
-	//addUrl.setParameter("struts_action",strutsPath);
+	addUrl.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
 	addUrl.setParameter("CMD", "process");
-	addUrl.setWindowState(LiferayWindowState.POP_UP);
+	addUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	addUrl.setParameter("ENTITY",ExportTemplate.class.getName());
 	addUrl.setParameter("generatePrimaryKey", "true");
 	
 	PortletURL editUrl = renderResponse.createActionURL();
-	//editUrl.setParameter("struts_action",strutsPath);
+	//editUrl.setParameter("mvcPath","/querybuilder/querybuilder_edit.jsp");
 	editUrl.setParameter("CMD", "edit");
-	editUrl.setWindowState(LiferayWindowState.POP_UP);
+	editUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	editUrl.setParameter("ENTITY",ExportTemplate.class.getName());
 	
+	//PortletURL templateListUrl = renderResponse.createRenderURL();
 	PortletURL templateListUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	templateListUrl.setParameter("struts_action",strutsPath);
+	templateListUrl.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
 	templateListUrl.setParameter("CMD", "templateList");
-	templateListUrl.setWindowState(LiferayWindowState.POP_UP);
+	templateListUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
 	
+	//PortletURL showUrl = renderResponse.createRenderURL();
 	PortletURL showUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showUrl.setParameter("mvcPath","/querybuilder/querybuilder_form.jsp");
+	//showUrl.setParameter("struts_action",strutsPath);
 	showUrl.setParameter("CMD", "show");
-	showUrl.setWindowState(LiferayWindowState.POP_UP);
+	showUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
+	//PortletURL cancelUrl = renderResponse.createRenderURL();
 	PortletURL cancelUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelUrl.setParameter("mvcPath","/querybuilder/querybuilder_view.jsp");
 	cancelUrl.setParameter("CMD", "view");
-	
 %>
 
 <%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
@@ -59,11 +64,7 @@ var showUrl = "<%=showUrl%>";
 var actionUrl = "<%=actionURL%>";
 
 function cancelPage(){
-  
  	window.location = "<%=cancelUrl%>";
- 
- 
-
 }
 
 jQuery(document).ready(function() {
@@ -74,7 +75,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-managetemplates-form').valid()){
-				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
 				return true;
 			}
 			return false;
@@ -93,6 +94,7 @@ jQuery(document).ready(function() {
 			}
 			$.unblockUI();
 		}
+		
 	});
 	$('#tSelect').change(function(){
 		if($(this).val()=="-1"){
@@ -171,6 +173,24 @@ jQuery(document).ready(function() {
 		$("#alepo-managetemplates-form").attr("action",actionUrl);
 	});
 });
+jQuery(document).ready(function() {
+	makeAjaxSubmit('alepo-managetemplates-form', false, true);
+});
+
+function onSuccessExecute(data){
+	
+	if(isSucceeded(data.statusCode)){
+		$('#alepo-managetemplates-form')
+		.before(
+				'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row">'
+				+'<div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
+						+ data.statusText  
+						+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
+	}else{
+		console.log('Not succedded');
+	}
+	
+}
 </script>
 <script type="text/javascript">
 
@@ -365,7 +385,11 @@ jQuery(document).ready(function() {
 </script>
 <fieldset>
 		<legend><liferay-ui:message key="QUERY_BUILDER"/></legend>
+		
 <form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
+				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
 	<input type="hidden" name="<portlet:namespace/>tplIndex" value="0"/>
 	<input type="hidden" id="templateIndex" name="templateIndex"/>
 				<select style="display:none;" name="tSelect" id="tSelect" >
@@ -405,7 +429,8 @@ jQuery(document).ready(function() {
 				<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 209px;" multiple="multiple">
 				 </select>
 			</td>
-			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" class="btn btn-outline-secondary" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" class="btn btn-outline-secondary" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td>
+ 			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td> 
+			
 			<td width="10%"><b><liferay-ui:message key="SELECTED_FIELDS"/></b>
 			<br>
 				<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 209px;" multiple="multiple">
@@ -421,7 +446,7 @@ jQuery(document).ready(function() {
 		<tr>
 			<td width="10%"><label><liferay-ui:message key="WHERE_CLAUSE"/></label></td>
 			<td colspan="6" width="90%">
-				<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 590px; height: 60px;" >1=1</textarea>
+				<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
 			</td>
 		</tr>
 		<tr>
@@ -433,6 +458,7 @@ jQuery(document).ready(function() {
 				<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
 				<input type="button" class="btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
 			</td>
+			
 		</tr>
 		<tr id="showColumns" style="display: none;">
 			<td width="10%"> </td>
@@ -475,7 +501,7 @@ jQuery(document).ready(function() {
 				<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
 					<option></option>
 				</select>
-				<input type="button" class="btn btn-outline-secondary" id="addColumnsToClause" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+				<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
 			</td>
 		</tr>
 		<tr>
@@ -525,6 +551,6 @@ jQuery(document).ready(function() {
 	<br/>
 	<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
 	<input type="submit" class="save-button" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
-	<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onclick="cancelPage();" />
+	<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 
 </form>
 </fieldset>

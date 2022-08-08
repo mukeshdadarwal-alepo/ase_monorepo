@@ -3,7 +3,8 @@
 <%@ include file="../init.jsp" %>
 <%
 	String strutsPath = "/querybuilder/querybuilder_action";
-	PortletURL editURL = renderResponse.createRenderURL();
+	//PortletURL editURL = renderResponse.createRenderURL();
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	editURL.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 	editURL.setParameter("CMD", "editform");
 	editURL.setParameter("recId", "recIdValue");
@@ -15,12 +16,14 @@
 	actionURL.setParameter("ENTITY",ExportTemplate.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	 
-	PortletURL addURL = renderResponse.createRenderURL();
+	//PortletURL addURL = renderResponse.createRenderURL();
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath", "/querybuilder/querybuilder_form.jsp");
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", "recIdValue");
 	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	//ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("queryId", "exportTemplate.list");
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	
@@ -32,7 +35,7 @@
 		var url='<%=editURL%>';
 		url = url.replace("recIdValue",templateIndex);
 		//alert(url);
-		z=modalPopup('Update ExportTemplate',url);
+		z=modalPopup('Update ExportTemplate',url,580,700);
 	    return z;
 	}
 
@@ -40,6 +43,10 @@
  	window.location = "<%=addURL%>";
  
  }
+ function onSuccessExecute(data){
+		oTable.draw(true);
+	}
+ 
 </script>
 <alepo-datatable:datatable 
 	tableIdentifier="oTable"
@@ -47,10 +54,10 @@
 		table.exporttemplate.templateIndex,
 		table.exporttemplate.templateName,
 		table.exporttemplate.templateDescription,
-		table.USER_.userId,
+		table.exporttemplate.createdBy,
 		[d]table.exporttemplate.lastUpdatedOn,
 		checkBox"	
-	languageKeyPrefix="alepo-list"
+	languageKeyPrefix="QUERY_BUILDER"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 3, 'desc' ],[ 4, 'asc' ]]"
 	addVisible="true"

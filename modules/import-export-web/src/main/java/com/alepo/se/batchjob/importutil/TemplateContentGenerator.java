@@ -13,8 +13,10 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -62,9 +64,9 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
-                    .setProjection(ProjectionFactoryUtil.property("value")));
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
+                    .setProjection(ProjectionFactoryUtil.property("value"));
+            List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
             {
                 try
@@ -99,9 +101,9 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            List<Object> entityList = ClassNameLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                    .forClass(ClassName.class).add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
-                    .setProjection(ProjectionFactoryUtil.property("value")));
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
+                    .setProjection(ProjectionFactoryUtil.property("value"));
+            List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
             {
                 String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1,
