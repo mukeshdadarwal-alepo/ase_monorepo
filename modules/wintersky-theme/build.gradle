@@ -9,7 +9,15 @@ buildscript {
 		}
 	}
 }
-
+plugins {
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.inclusions", "**/*main.js"
+    }
+}
 apply plugin: "com.liferay.portal.tools.theme.builder"
 
 dependencies {
