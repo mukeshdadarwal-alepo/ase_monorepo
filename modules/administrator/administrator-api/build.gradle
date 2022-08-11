@@ -75,6 +75,8 @@ dependencies {
 	compileInclude group: 'com.google.code.gson', name: 'gson', version: '2.8.5'
 	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
 	compileOnly 'org.hibernate:hibernate-core:3.6.10.Final'
+	compileInclude group: 'com.google.guava', name: 'guava', version: '31.1-jre'
+	compileInclude 'uk.com.robust-it:cloning:1.9.11'
 	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"

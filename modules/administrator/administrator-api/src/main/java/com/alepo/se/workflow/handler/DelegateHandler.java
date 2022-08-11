@@ -9,7 +9,6 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.logger.PerformanceLogger;
@@ -40,7 +39,6 @@ import java.util.TreeMap;
 import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 
 
 @Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
@@ -56,23 +54,15 @@ public class DelegateHandler implements DelegateHandlerService
     private List<DelegatePreOperationListener> delegatePreOperationListeners = new ArrayList<DelegatePreOperationListener>();
     /** The delegate post operation listeners. */
     private List<DelegatePostOperationListener> delegatePostOperationListeners = new ArrayList<DelegatePostOperationListener>();
+    private static DelegateHandler delegateHandlerSingleTon;
 
 
     @Activate
     public void activate()
     {
         _logger.info("DelegateHandler initialized!");
+        delegateHandlerSingleTon = null;
     }
-
-
-    //
-    @Reference(unbind = "-")
-    protected void setPipelineWorkflowProcessService(TransactionHandlerLocalService transactionHandlerLocalService)
-    {
-        _transactionHandlerLocalService = transactionHandlerLocalService;
-    }
-
-    private TransactionHandlerLocalService _transactionHandlerLocalService;
 
 
     //
@@ -80,6 +70,12 @@ public class DelegateHandler implements DelegateHandlerService
     {
         _logger.info("DelegateHandler constructor");
         initializeProcessors();
+        /**
+         * One instance is created when the component get initialized , following
+         * assignement is assigning that reference to the static instance so that another
+         * instance is not created after call to getInstance method
+         */
+        delegateHandlerSingleTon = this;
     }
 
 
@@ -88,9 +84,19 @@ public class DelegateHandler implements DelegateHandlerService
      * 
      * @return single instance of DelegateHandler
      */
-    public static synchronized DelegateHandler getInstance()
+    public static DelegateHandler getInstance()
     {
-        return new DelegateHandler();
+        if (delegateHandlerSingleTon == null)
+        {
+            synchronized (DelegateHandler.class)
+            {
+                if (delegateHandlerSingleTon == null)
+                {
+                    delegateHandlerSingleTon = new DelegateHandler();
+                }
+            }
+        }
+        return delegateHandlerSingleTon;
     }
 
 
