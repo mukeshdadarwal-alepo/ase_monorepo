@@ -6,7 +6,7 @@
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 		</Appender>
 
-		<Appender filePattern="@liferay.home@/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" name="TEXT_FILE" type="RollingFile">
+		<Appender filePattern="${env:ASE_HOME}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" name="TEXT_FILE" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
@@ -14,7 +14,7 @@
 			<DirectWriteRolloverStrategy />
 		</Appender>
 
-		<Appender filePattern="@liferay.home@/logs/ase.%d{yyyy-MM-dd}.xml" ignoreExceptions="false" name="XML_FILE" type="RollingFile">
+		<Appender filePattern="${env:ASE_HOME}/logs/ase.%d{yyyy-MM-dd}.xml" ignoreExceptions="false" name="XML_FILE" type="RollingFile">
 			<Log4j1XmlLayout locationInfo="true" />
 
 			<TimeBasedTriggeringPolicy />
@@ -559,7 +559,6 @@
 		<Root level="INFO">
 			<AppenderRef ref="CONSOLE" />
 			<AppenderRef ref="TEXT_FILE" />
-			<AppenderRef ref="XML_FILE" />
 		</Root>
 	</Loggers>
 </Configuration>
