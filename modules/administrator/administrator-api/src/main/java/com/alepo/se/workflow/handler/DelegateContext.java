@@ -8,6 +8,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.rits.cloning.Cloner;
 
 import java.util.Date;
 import java.util.Map;
@@ -77,9 +78,9 @@ public class DelegateContext
     {
         source_ = source;
         keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        //TODO: This is to be resolved for CRM 
-        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
-        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        // TODO: This is to be resolved for CRM
+        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
     }
 
 
@@ -395,6 +396,27 @@ public class DelegateContext
     public Map<String, Object> getLastLoggedKeyParamMap()
     {
         return lastLoggedKeyParamMap;
+    }
+
+
+    /**
+     * Sets the last logged key parameter map.
+     */
+    public void setLastLoggedKeyParamMap()
+    {
+        try
+        {
+            Cloner cloner = new Cloner();
+            lastLoggedKeyParamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
+            for (Entry<String, Object> e : getKeyparamMap().entrySet())
+            {
+                lastLoggedKeyParamMap.put(e.getKey(), cloner.deepClone(e.getValue()));
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.error(ex);
+        }
     }
 
 
