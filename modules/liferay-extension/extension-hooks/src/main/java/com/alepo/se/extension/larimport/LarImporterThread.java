@@ -63,11 +63,21 @@ public class LarImporterThread implements Runnable
             try
             {
                 String privateCommunityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
-                _log.info("Lar import will be attempted on the very first successful login attempt !");
-                _log.info("Waiting for 5 seconds before lar import!");
-                Thread.sleep(5000);
-                _log.info("Resuming lar import after waiting for 5 seconds !");
-                importLarFile(group, privateCommunityLar);
+                List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), true);
+                if (layoutList.size() == 0)
+                {
+                    _log.warn(layoutList.size()
+                            + " layout records found , system will attempt to auto import lar, please have patience , the status will be updated on completion!");
+                    _log.info("Waiting for 5 seconds before lar import!");
+                    Thread.sleep(5000);
+                    _log.info("Resuming lar import after waiting for 5 seconds !");
+                    importLarFile(group, privateCommunityLar);
+                }
+                else
+                {
+                    _log.warn(layoutList.size()
+                            + " layout records found , will not attempt to auto import lar, please import lar manually if required !");
+                }
             }
             catch (InterruptedException e)
             {
