@@ -780,7 +780,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 		}
 	}
 }
-function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
+function checkAllRev(elementName, checkBoxName, buttonIdToHideShow,tableId) {
 	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
 		elementName = "deleteItem";
 		}
@@ -793,16 +793,11 @@ function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
 	
 	if(size == getCheckedCount(elementName)) 
 	{
-		for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
-		{
-			document.getElementsByName(checkBoxName)[i].checked = true;
-		}	
+		$('#'+tableId).find('[name="'+checkBoxName+'"]').prop('checked', true);
 	} 
 	else 
-	{     for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
-		{
-			document.getElementsByName(checkBoxName)[i].checked = false;
-		}	
+	{    
+		$('#'+tableId).find('[name="'+checkBoxName+'"]').prop('checked', false);
 	}
 	
 	checkDeleteAll(elementName,buttonIdToHideShow);
@@ -832,6 +827,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 	var items = document.getElementsByName(elementName);
 	if(obj){
 		var tableId = $(obj).closest('table')[0].id;
+		console.log('tableId',tableId);
 		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
 	}
 	
@@ -893,12 +889,14 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 			}
 			return false;
 		},
-	    success:    function(data) {clearAlert();
+	    success:    function(data) {
+	    		clearAlert();
 				if (isSucceeded(data.statusCode)) {
 					showSuccessAlert($('#' + formId), data.statusText);
 				} else {
 					showErrorAlert($('#' + formId), data.statusText);
 				}
+				$('.dataTable').find('input[type="checkbox"]').prop('checked',false);
 				$('#' + formId).find('.actions').html(actionHTML);
 				
 				try{
