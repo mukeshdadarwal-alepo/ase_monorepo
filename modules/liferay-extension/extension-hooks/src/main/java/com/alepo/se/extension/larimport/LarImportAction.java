@@ -11,9 +11,8 @@
  * KIND, either express or implied. See the License for the specific language governing
  * permissions and limitations under the License.
  */
-package com.alepo.se.hooks.startup;
+package com.alepo.se.extension.larimport;
 
-import com.alepo.se.extension.listener.LarImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
