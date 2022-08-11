@@ -10,4 +10,5 @@ Export-Package: com.alepo.se.utils.user,\
     com.alepo.se.utils.constants,\
     com.alepo.se.utils.io,\
     com.alepo.se.utils.exception,\
-    com.alepo.se.utils.logger
+    com.alepo.se.utils.logger,\
+    com.alepo.se.utils.pojo
