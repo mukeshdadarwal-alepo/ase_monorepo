@@ -841,7 +841,8 @@ public class DataTableTag extends DataTableTagAttributes
             {
                 String fnRenderString = ", \"render\": function ( data, type, row ) {"
                         + "return '<input type=\"checkbox\" name=\"deleteItem\" value=\"'+ row['" + deleteItemColumnName
-                        + "'] + '\" onClick=\"checkAllRev(\\'deleteItem\\',\\'check\\',\\'" + tableIdentifier + "_delete-button\\');\" />'; " + "}";
+                        + "'] + '\" onClick=\"checkAllRev(\\'deleteItem\\',\\'check\\',\\'" + tableIdentifier + "_delete-button\\',\\'"
+                        + tableIdentifier + "-table\\');\" />'; " + "}";
                 if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
                 {
                     fnRenderString = ", \"render\": function ( data, type, row ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
