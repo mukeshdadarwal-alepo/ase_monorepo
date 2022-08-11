@@ -17,92 +17,97 @@ import com.liferay.portal.kernel.service.UserLocalService;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * @author jitendra.jaware
  */
 @Component(immediate = true, property = {}, service = ServiceWrapper.class)
-public class UserServiceWrapper extends UserLocalServiceWrapper {
+public class UserServiceWrapper extends UserLocalServiceWrapper
+{
 
-	public UserServiceWrapper() {
-		super(null);
-	}
+    public UserServiceWrapper()
+    {
+        super(null);
+    }
 
-	@Override
-	public User getUser(long userId) throws PortalException {
-		_logger.info("Getting user by id " + userId);
-		return super.getUser(userId);
-	}
 
-	@Override
-	public User addUser(long creatorUserId, long companyId, boolean autoPassword, String password1, String password2,
-			boolean autoScreenName, String screenName, String emailAddress, Locale locale, String firstName,
-			String middleName, String lastName, long prefixId, long suffixId, boolean male, int birthdayMonth,
-			int birthdayDay, int birthdayYear, String jobTitle, long[] groupIds, long[] organizationIds, long[] roleIds,
-			long[] userGroupIds, boolean sendEmail, ServiceContext serviceContext) throws PortalException {
-		_logger.info("UserServiceWrapper.addUser() 1");
-		return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName,
-				emailAddress, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth,
-				birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail,
-				serviceContext);
-	}
+    @Override
+    public User getUser(long userId) throws PortalException
+    {
+        // _logger.info("Getting user by id " + userId);
+        return super.getUser(userId);
+    }
 
-	@SuppressWarnings("deprecation")
-	@Override
-	public User addUser(long creatorUserId, long companyId, boolean autoPassword, String password1, String password2,
-			boolean autoScreenName, String screenName, String emailAddress, long facebookId, String openId,
-			Locale locale, String firstName, String middleName, String lastName, long prefixId, long suffixId,
-			boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String jobTitle, long[] groupIds,
-			long[] organizationIds, long[] roleIds, long[] userGroupIds, boolean sendEmail,
-			ServiceContext serviceContext) throws PortalException {
-		_logger.info("UserServiceWrapper.addUser() 2");
-		return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName,
-				emailAddress, facebookId, openId, locale, firstName, middleName, lastName, prefixId, suffixId, male,
-				birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds,
-				sendEmail, serviceContext);
-	}
 
-	@Override
-	public User updateUser(long userId, String oldPassword, String newPassword1, String newPassword2,
-			boolean passwordReset, String reminderQueryQuestion, String reminderQueryAnswer, String screenName,
-			String emailAddress, boolean hasPortrait, byte[] portraitBytes, String languageId, String timeZoneId,
-			String greeting, String comments, String firstName, String middleName, String lastName, long prefixId,
-			long suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
-			String facebookSn, String jabberSn, String skypeSn, String twitterSn, String jobTitle, long[] groupIds,
-			long[] organizationIds, long[] roleIds, List<UserGroupRole> userGroupRoles, long[] userGroupIds,
-			ServiceContext serviceContext) throws PortalException {
-		_logger.info("UserServiceWrapper.updateUser() 1"
-				+ serviceContext.getExpandoBridgeAttributes().get("AlepoDesignation"));
-		return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion,
-				reminderQueryAnswer, screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId,
-				greeting, comments, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth,
-				birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle, groupIds,
-				organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
-	}
+    @Override
+    public User addUser(long creatorUserId, long companyId, boolean autoPassword, String password1, String password2, boolean autoScreenName,
+            String screenName, String emailAddress, Locale locale, String firstName, String middleName, String lastName, long prefixId, long suffixId,
+            boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String jobTitle, long[] groupIds, long[] organizationIds,
+            long[] roleIds, long[] userGroupIds, boolean sendEmail, ServiceContext serviceContext) throws PortalException
+    {
+        // _logger.info("UserServiceWrapper.addUser() 1");
+        return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
+                firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
+                organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+    }
 
-	@SuppressWarnings("deprecation")
-	@Override
-	public User updateUser(long userId, String oldPassword, String newPassword1, String newPassword2,
-			boolean passwordReset, String reminderQueryQuestion, String reminderQueryAnswer, String screenName,
-			String emailAddress, long facebookId, String openId, boolean hasPortrait, byte[] portraitBytes,
-			String languageId, String timeZoneId, String greeting, String comments, String firstName, String middleName,
-			String lastName, long prefixId, long suffixId, boolean male, int birthdayMonth, int birthdayDay,
-			int birthdayYear, String smsSn, String facebookSn, String jabberSn, String skypeSn, String twitterSn,
-			String jobTitle, long[] groupIds, long[] organizationIds, long[] roleIds,
-			List<UserGroupRole> userGroupRoles, long[] userGroupIds, ServiceContext serviceContext)
-			throws PortalException {
-		_logger.info("UserServiceWrapper.updateUser() 2");
-		return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion,
-				reminderQueryAnswer, screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes,
-				languageId, timeZoneId, greeting, comments, firstName, middleName, lastName, prefixId, suffixId, male,
-				birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
-				groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
-	}
 
-	@Reference(unbind = "-")
-	private void serviceSetter(UserLocalService userLocalService) {
-		setWrappedService(userLocalService);
-	}
+    @SuppressWarnings("deprecation")
+    @Override
+    public User addUser(long creatorUserId, long companyId, boolean autoPassword, String password1, String password2, boolean autoScreenName,
+            String screenName, String emailAddress, long facebookId, String openId, Locale locale, String firstName, String middleName,
+            String lastName, long prefixId, long suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String jobTitle,
+            long[] groupIds, long[] organizationIds, long[] roleIds, long[] userGroupIds, boolean sendEmail, ServiceContext serviceContext)
+            throws PortalException
+    {
+        // _logger.info("UserServiceWrapper.addUser() 2");
+        return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, facebookId,
+                openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
+                groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+    }
 
-	/** The _logger. */
-	public Log _logger = LogFactoryUtil.getLog(this.getClass());
+
+    @Override
+    public User updateUser(long userId, String oldPassword, String newPassword1, String newPassword2, boolean passwordReset,
+            String reminderQueryQuestion, String reminderQueryAnswer, String screenName, String emailAddress, boolean hasPortrait,
+            byte[] portraitBytes, String languageId, String timeZoneId, String greeting, String comments, String firstName, String middleName,
+            String lastName, long prefixId, long suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
+            String facebookSn, String jabberSn, String skypeSn, String twitterSn, String jobTitle, long[] groupIds, long[] organizationIds,
+            long[] roleIds, List<UserGroupRole> userGroupRoles, long[] userGroupIds, ServiceContext serviceContext) throws PortalException
+    {
+        // _logger.info("UserServiceWrapper.updateUser() 1" +
+        // serviceContext.getExpandoBridgeAttributes().get("AlepoDesignation"));
+        return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
+                screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName, middleName, lastName,
+                prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
+                groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
+    }
+
+
+    @SuppressWarnings("deprecation")
+    @Override
+    public User updateUser(long userId, String oldPassword, String newPassword1, String newPassword2, boolean passwordReset,
+            String reminderQueryQuestion, String reminderQueryAnswer, String screenName, String emailAddress, long facebookId, String openId,
+            boolean hasPortrait, byte[] portraitBytes, String languageId, String timeZoneId, String greeting, String comments, String firstName,
+            String middleName, String lastName, long prefixId, long suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear,
+            String smsSn, String facebookSn, String jabberSn, String skypeSn, String twitterSn, String jobTitle, long[] groupIds,
+            long[] organizationIds, long[] roleIds, List<UserGroupRole> userGroupRoles, long[] userGroupIds, ServiceContext serviceContext)
+            throws PortalException
+    {
+        // _logger.info("UserServiceWrapper.updateUser() 2");
+        return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
+                screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
+                middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
+                twitterSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
+    }
+
+
+    @Reference(unbind = "-")
+    private void serviceSetter(UserLocalService userLocalService)
+    {
+        setWrappedService(userLocalService);
+    }
+
+    /** The _logger. */
+    public Log _logger = LogFactoryUtil.getLog(this.getClass());
 }
