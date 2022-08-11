@@ -21,10 +21,10 @@ public class LarImportHelper
             Future<?> future = startImportTask();
             while (!future.isDone())
             {
-                _log.info("Import lar is in progress, please do not stop the server, next update in 10 seconds...");
+                _log.info("Import lar is in progress, please do not stop the server, next update in 5 seconds...");
                 try
                 {
-                    Thread.sleep(10000);
+                    Thread.sleep(5000);
                 }
                 catch (InterruptedException e)
                 {
