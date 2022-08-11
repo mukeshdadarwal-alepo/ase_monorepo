@@ -1,4 +1,4 @@
-package com.alepo.se.extension.listener;
+package com.alepo.se.extension.larimport;
 
 import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactoryUtil;
 import com.liferay.exportimport.kernel.configuration.constants.ExportImportConfigurationConstants;
@@ -12,8 +12,12 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.GroupConstants;
+import com.liferay.portal.kernel.model.Layout;
+import com.liferay.portal.kernel.model.LayoutSet;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
+import com.liferay.portal.kernel.service.LayoutSetLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
@@ -58,15 +62,27 @@ public class LarImporterThread implements Runnable
             Group group = groupList.get(0);
             try
             {
-                _log.info("Waiting for 10 seconds before lar import!");
-                Thread.sleep(10000);
+                String privateCommunityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
+                List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), true);
+                if (layoutList.size() == 0)
+                {
+                    _log.warn(layoutList.size()
+                            + " layout records found , system will attempt to auto import lar, please have patience , the status will be updated on completion!");
+                    _log.info("Waiting for 5 seconds before lar import!");
+                    Thread.sleep(5000);
+                    _log.info("Resuming lar import after waiting for 5 seconds !");
+                    importLarFile(group, privateCommunityLar);
+                }
+                else
+                {
+                    _log.warn(layoutList.size()
+                            + " layout records found , will not attempt to auto import lar, please import lar manually if required !");
+                }
             }
             catch (InterruptedException e)
             {
                 e.printStackTrace();
             }
-            String privateCommunityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
-            importLarFile(group, privateCommunityLar);
         }
     }
 
