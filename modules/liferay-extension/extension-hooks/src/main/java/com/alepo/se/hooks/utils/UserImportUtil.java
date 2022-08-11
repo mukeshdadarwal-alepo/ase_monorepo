@@ -215,6 +215,10 @@ public class UserImportUtil
         User user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
                 Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
                 groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+        boolean userActiveFlag = getBoolean(dataMap, "userActive");
+        int status = userActiveFlag ? 0 : 5;
+        user.setStatus(status);
+        UserLocalServiceUtil.updateUser(user);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[]{user, StringPool.BLANK};
     }
@@ -317,23 +321,6 @@ public class UserImportUtil
 
 
     /**
-     * Returns the map value.
-     * 
-     * @param dataMap the data map
-     * @param param the param
-     * @return the map value
-     */
-    private String getMapValue(Map<String, Object> dataMap, String param)
-    {
-        if (dataMap.containsKey(param))
-        {
-            return String.valueOf(dataMap.get(param));
-        }
-        return "";
-    }
-
-
-    /**
      * Returns the integer.
      * 
      * @param dataMap the data map
@@ -425,5 +412,35 @@ public class UserImportUtil
             }
         }
         return userGroupIds;
+    }
+
+
+    /**
+     * Returns the boolean.
+     * 
+     * @param dataMap the data map
+     * @param param the param
+     * @return the boolean
+     */
+    private boolean getBoolean(Map<String, Object> dataMap, String param)
+    {
+        return GetterUtil.getBoolean(getMapValue(dataMap, param));
+    }
+
+
+    /**
+     * Returns the map value.
+     * 
+     * @param dataMap the data map
+     * @param param the param
+     * @return the map value
+     */
+    private String getMapValue(Map<String, Object> dataMap, String param)
+    {
+        if (dataMap.containsKey(param))
+        {
+            return String.valueOf(dataMap.get(param));
+        }
+        return "";
     }
 }
