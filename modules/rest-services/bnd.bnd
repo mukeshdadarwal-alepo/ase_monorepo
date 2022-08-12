@@ -1,4 +1,4 @@
-Bundle-Name: Rest Services
+Bundle-Name: Alepo Rest Services
 Bundle-SymbolicName: com.alepo.se.rest.api
 Bundle-Version: 12.0.0
 Revision: HEAD
