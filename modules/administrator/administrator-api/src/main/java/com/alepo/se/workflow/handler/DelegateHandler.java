@@ -9,6 +9,7 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.logger.PerformanceLogger;
@@ -39,6 +40,7 @@ import java.util.TreeMap;
 import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 @Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
@@ -48,7 +50,7 @@ public class DelegateHandler implements DelegateHandlerService
     /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
     /** The delegate map_. */
-    private static Map<String, PipelineOperationExecutor> delegateOperationMap = new TreeMap<String, PipelineOperationExecutor>(
+    private Map<String, PipelineOperationExecutor> delegateOperationMap = new TreeMap<String, PipelineOperationExecutor>(
             String.CASE_INSENSITIVE_ORDER);
     /** The delegate pre operation listeners. */
     private List<DelegatePreOperationListener> delegatePreOperationListeners = new ArrayList<DelegatePreOperationListener>();
@@ -57,25 +59,30 @@ public class DelegateHandler implements DelegateHandlerService
     private static DelegateHandler delegateHandlerSingleTon;
 
 
+    // Following import is required for initializing the module
+    @Reference(unbind = "-")
+    protected void setPipelineWorkflowProcessService(TransactionHandlerLocalService transactionHandlerLocalService)
+    {
+        _transactionHandlerLocalService = transactionHandlerLocalService;
+    }
+
+    private TransactionHandlerLocalService _transactionHandlerLocalService;
+
+
     @Activate
     public void activate()
     {
-        _logger.info("DelegateHandler initialized!");
-        delegateHandlerSingleTon = null;
+        _logger.info("DelegateHandler initialized!" + _transactionHandlerLocalService);
+        DelegateHandler.getInstance();
     }
 
 
     //
     public DelegateHandler()
     {
-        _logger.info("DelegateHandler constructor");
-        initializeProcessors();
-        /**
-         * One instance is created when the component get initialized , following
-         * assignement is assigning that reference to the static instance so that another
-         * instance is not created after call to getInstance method
-         */
+        _logger.info("DelegateHandler constructor!");
         delegateHandlerSingleTon = this;
+        delegateHandlerSingleTon.initializePipeline();
     }
 
 
@@ -86,13 +93,13 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public static DelegateHandler getInstance()
     {
-        if (delegateHandlerSingleTon == null)
+        if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
         {
             synchronized (DelegateHandler.class)
             {
-                if (delegateHandlerSingleTon == null)
+                if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
                 {
-                    delegateHandlerSingleTon = new DelegateHandler();
+                    delegateHandlerSingleTon.initializePipeline();
                 }
             }
         }
@@ -182,15 +189,37 @@ public class DelegateHandler implements DelegateHandlerService
      * 
      * @throws Exception the exception
      */
-    private void initializeProcessors()
+    private void initializePipeline()
     {
         Map<String, PipelineOperationVO> allOperations = PipelineWorkflowUtil.getInstance().getAllOperations();
         // Importing file if not already imported
         if (allOperations.size() == 0)
         {
-            PipelineImportHelper helper = new PipelineImportHelper();
-            helper.importPipeline();
+            importPipeline(allOperations);
         }
+        initializeProcessors(allOperations);
+    }
+
+
+    /**
+     * Initializes the processor.
+     * 
+     * @throws Exception the exception
+     */
+    private void importPipeline(Map<String, PipelineOperationVO> allOperations)
+    {
+        PipelineImportHelper helper = new PipelineImportHelper();
+        helper.importPipeline();
+    }
+
+
+    /**
+     * Initializes the processor.
+     * 
+     * @throws Exception the exception
+     */
+    private void initializeProcessors(Map<String, PipelineOperationVO> allOperations)
+    {
         for (Map.Entry<String, PipelineOperationVO> entry : allOperations.entrySet())
         {
             PipelineOperationVO operationVO = entry.getValue();
@@ -535,7 +564,7 @@ public class DelegateHandler implements DelegateHandlerService
      * @param operationCode the operation code
      * @return true, if is operation supported
      */
-    public static boolean isOperationSupported(String operationCode)
+    public boolean isOperationSupported(String operationCode)
     {
         return delegateOperationMap.containsKey(operationCode);
     }
