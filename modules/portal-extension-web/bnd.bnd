@@ -1,4 +1,4 @@
-Bundle-Name: Portal Extension
+Bundle-Name: Alepo Portal Extension
 Bundle-Description: JSP to override the liferay funcitonality
 Bundle-SymbolicName: com.alepo.se.liferay.jsp.override
 Bundle-Version: 1.0.0
