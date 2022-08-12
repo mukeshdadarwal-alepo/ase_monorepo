@@ -1,4 +1,4 @@
-Bundle-Name: JMX Agent
+Bundle-Name: Alepo JMX Agent
 Bundle-SymbolicName: com.alepo.jmx
 Bundle-Version: 1.0.0
 Export-Package: com.alepo.jmx.api,\
