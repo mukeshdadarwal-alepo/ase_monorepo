@@ -1111,6 +1111,12 @@ public class DataTableTag extends DataTableTagAttributes
                 logger.info("checkBox" + checkBox);
                 out.append("<th>" + checkBox + "</th>");
             }
+            else if (entry.getKey().startsWith("[eval]"))
+            {
+                String evalString = entry.getKey().replace("[eval]", StringPool.BLANK);
+                logger.info("evalString :" + evalString);
+                out.append("<th>" + evalString + "</th>");
+            }
             else if (entry.getKey().equalsIgnoreCase("null"))
             {
                 out.append("<th></th>");
