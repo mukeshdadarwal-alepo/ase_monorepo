@@ -1,4 +1,4 @@
-Bundle-Name: Administrator DB Service
+Bundle-Name: Alepo Administrator DB Service
 Bundle-SymbolicName: com.alepo.se.administrator.service
 Bundle-Version: 12.0.0
 Revision: HEAD
