@@ -1,4 +1,4 @@
-Bundle-Name: Liferay Extension API
+Bundle-Name: Alepo Liferay Extension API
 Bundle-SymbolicName: com.alepo.se.extension.api
 Bundle-Version: 12.0.0
 Revision: HEAD

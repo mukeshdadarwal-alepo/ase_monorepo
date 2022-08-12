@@ -1,4 +1,4 @@
-Bundle-Name: Extension Hooks
+Bundle-Name: Alepo Extension Hooks
 Bundle-SymbolicName: com.alepo.se.hooks
 Bundle-Version: 12.0.0
 Revision: HEAD
