@@ -29,7 +29,7 @@
 		    success:    function(data) { 
 		    	
 		    	$('[type=submit]').removeAttr("disabled");
-		    	if(data.statusCode == 0){
+		    	if(isSucceeded(data.statusCode)){
 		    		resetTemplateForm();
 					$("#variables-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 		    	}

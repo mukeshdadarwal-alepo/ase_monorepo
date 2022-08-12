@@ -34,7 +34,7 @@
 		    	resetTemplateForm();
 		    	oTableevent.fnDraw(false);
 		    	$('[type=submit]').removeAttr("disabled");
-		    	if(data.statusCode == 0){
+		    	if(isSucceeded(data.statusCode)){
 					$("#variables-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 		    	}
 		    	else{
