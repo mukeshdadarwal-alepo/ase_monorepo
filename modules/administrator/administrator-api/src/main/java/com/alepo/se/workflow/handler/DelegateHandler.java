@@ -59,7 +59,8 @@ public class DelegateHandler implements DelegateHandlerService
     private static DelegateHandler delegateHandlerSingleTon;
 
 
-    // Following import is required for initializing the module
+    // Following dependancy is required for initializing the module and initializing the
+    // pipeline, if this is removed then pipeline will not initialize automatically
     @Reference(unbind = "-")
     protected void setPipelineWorkflowProcessService(TransactionHandlerLocalService transactionHandlerLocalService)
     {
