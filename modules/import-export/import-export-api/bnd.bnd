@@ -1,4 +1,4 @@
-Bundle-Name: import-export-api
+Bundle-Name: Alepo Import-Export API
 Bundle-SymbolicName: com.alepo.se.batchjob.api
 Bundle-Version: 1.0.0
 Export-Package:\
