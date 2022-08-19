@@ -7,11 +7,9 @@
 	actionURL.setParameter("recId", ParamUtil.getString(request,"recId"));
 	actionURL.setParameter("ENTITY", UserGroup.class.getName());
 	
-    ResourceURL assignMembersResourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-    assignMembersResourceURL.setParameter("BLOCK_MODE", "true");
-    assignMembersResourceURL.setParameter("queryId", "liferayextension.usergroup_assignmembers");
-    assignMembersResourceURL.setParameter("appFilter", "table.usergroup.userGroupId:" + ParamUtil.getString(request,"recId")); 
+    cleanResourceURL.setParameter("BLOCK_MODE", "true");
+    cleanResourceURL.setParameter("queryId", "liferayextension.usergroup_assignmembers");
+    cleanResourceURL.setParameter("appFilter", "table.usergroup.userGroupId:" + ParamUtil.getString(request,"recId"));
 %>
 
 <alepo-datatable:datatable tableIdentifier="oTableUserGroupAssign"	
@@ -27,8 +25,8 @@
 		table.user_.lastName"
 	queryId="liferayextension.usergroup_assignmembers" 	
 	languageKeyPrefix= "USERGROUPASSIGNMEMBERS"
-	sAjaxSource="<%=assignMembersResourceURL.toString()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%=UserGroup.class.getName()%>"
 	hidddenColumnsIndex="0"
 	sortedColumnIndex="1"
@@ -37,8 +35,10 @@
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
-	<actionHTML>
-    	<input id="add-button" type="button" value="<liferay-ui:message key="USERGROUP_ASSING_MEMBERS"/>" onClick="location.href='<%=actionURL.toString()%>'" />
-    </actionHTML>
+	<actionHTML> <input id="add-button" type="button"
+		value="<liferay-ui:message key="USERGROUP_ASSING_MEMBERS"/>"
+		onClick="javascript: confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssign,
+		'#oTableUserGroupAssign-list','Are you sure you want to add selected user(s) to department as department member(s)?','json');" />
+	</actionHTML>
 </alepo-datatable:datatable>	
 

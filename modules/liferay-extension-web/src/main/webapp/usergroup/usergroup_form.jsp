@@ -53,6 +53,7 @@ deleteUrl.setParameter("deleteItem", new String[]{group.getUserGroupId()+""} );
 
 if(groupDeleted){
 %>
+
 <script>
 	window.location = '<%=cancelURL%>';	
 </script>
@@ -138,13 +139,13 @@ if(groupDeleted){
 	<br/>
 	<div class="actions"> 			
 			<input type="submit" id="save-button"  value="<liferay-ui:message key="SAVE"/>" />
-			<input type="button" class="cancel-button" onclick="window.location='<%=cancelURL %>'" value="<liferay-ui:message key="CANCEL"/>" />
+			<input type="button" class="cancel-button" onClick="location.href='<%=renderURL.toString()%>'" value="<liferay-ui:message key="CANCEL"/>" />
 			<% if(recId != 0){%>
-				<input type="button" class="delete-button" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
+				<input type="button" class="delete-button" style="float: right;" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
 	 		<% }%>		
 	</div>
 </form>
-</fieldset>		
+</fieldset>	
 <% if(recId != 0){%>
 	<%@include file="usergroup_assignments.jsp" %>		
 <% }%>

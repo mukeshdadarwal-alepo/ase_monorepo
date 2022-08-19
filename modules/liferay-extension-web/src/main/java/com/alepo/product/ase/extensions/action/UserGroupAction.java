@@ -38,6 +38,7 @@ import com.liferay.portal.kernel.model.UserGroup;
 import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.liferay.portal.kernel.service.ServiceContext;
@@ -124,7 +125,7 @@ public class UserGroupAction extends GenericCRUDPortlet
      */
     private ActionResponseClass assignUserGroupMembers(ActionRequest req) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         if ((pKeys != null) && (pKeys.length != 0))
         {
             long userGroupId = ParamUtil.getLong(req, "recId");
@@ -151,7 +152,7 @@ public class UserGroupAction extends GenericCRUDPortlet
             long userGroupId = ParamUtil.getLong(req, "recId");
             for (int i = 0; i < pKeys.length; i++)
             {
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroupOwner.class);
+                DynamicQuery query = UserGroupOwnerLocalServiceUtil.dynamicQuery();
                 query.add(RestrictionsFactoryUtil.eq("userGroupId", userGroupId));
                 query.add(RestrictionsFactoryUtil.eq("userId", GetterUtil.getLong(pKeys[i])));
                 List<Object> dynamicQuery = UserGroupOwnerLocalServiceUtil.dynamicQuery(query);
@@ -182,7 +183,7 @@ public class UserGroupAction extends GenericCRUDPortlet
      */
     private ActionResponseClass deleteUserGroupMembers(ActionRequest req) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         if ((pKeys != null) && (pKeys.length != 0))
         {
             long userGroupId = ParamUtil.getLong(req, "recId");
@@ -208,7 +209,7 @@ public class UserGroupAction extends GenericCRUDPortlet
             long userGroupId = ParamUtil.getLong(req, "recId");
             for (int i = 0; i < pKeys.length; i++)
             {
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroupOwner.class);
+                DynamicQuery query = UserGroupOwnerLocalServiceUtil.dynamicQuery();
                 query.add(RestrictionsFactoryUtil.eq("userGroupId", userGroupId));
                 query.add(RestrictionsFactoryUtil.eq("userId", GetterUtil.getLong(pKeys[i])));
                 List<Object> OwnerObj = UserGroupOwnerLocalServiceUtil.dynamicQuery(query);
@@ -255,8 +256,7 @@ public class UserGroupAction extends GenericCRUDPortlet
                 // clear owners here
                 try
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroupOwner.class)
-                            .add(RestrictionsFactoryUtil.eq("userGroupId", GetterUtil.getLong(pKeys[i])));
+                    DynamicQuery query = UserGroupOwnerLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("userGroupId", GetterUtil.getLong(pKeys[i])));
                     List<Object> ownerList = UserGroupOwnerLocalServiceUtil.dynamicQuery(query);
                     for (Object ownerObj : ownerList)
                     {
@@ -354,7 +354,7 @@ public class UserGroupAction extends GenericCRUDPortlet
      */
     private List<Object> getUserGroupsWithName(String name) throws Exception
     {
-        DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroup.class).add(RestrictionsFactoryUtil.eq("name", name));
+        DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("name", name));
         return UserGroupLocalServiceUtil.dynamicQuery(query);
     }
 }

@@ -7,7 +7,7 @@
     editURL.setParameter("CMD", "form"); 
     editURL.setParameter("recId", "recId_value");
     
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	
 	if(!RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId())){
