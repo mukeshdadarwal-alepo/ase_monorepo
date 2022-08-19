@@ -92,7 +92,7 @@
 			</td>			
 		</tr>	
 		<tr>
-			<td><label><liferay-ui:message key="FIELDS_CONFIG"/></label></td>
+			<td><label><liferay-ui:message key="FIELDS_CONFIG"/><font color="red">*</font></label></td>
 			<td><textarea name="<portlet:namespace/>fieldconfig" class="description"  class="required"  ></textarea></td>
 		</tr>		
 	</table>

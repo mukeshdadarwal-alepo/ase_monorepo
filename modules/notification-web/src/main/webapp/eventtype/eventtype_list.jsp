@@ -23,9 +23,9 @@ function editVariable(id){
 			//jQuery("[name=<portlet:namespace/>classname]").val(json.aaData[0][2]);
 			jQuery("[name=_eventType_WAR_notification_classname]").val(""+json.aaData[0][2]);
 			if(json.aaData[0][3]==1){
-				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(0)").attr('checked','checked');
+				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(0)").prop('checked','checked');
 			}else{
-				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(1)").attr('checked','checked');
+				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(1)").prop('checked','checked');
 			}
 			jQuery("textarea[name=<portlet:namespace/>fieldconfig]").val(json.aaData[0][4]);
 			jQuery("input[name=<portlet:namespace/>CMD]").val("updateNotificationEventType");
