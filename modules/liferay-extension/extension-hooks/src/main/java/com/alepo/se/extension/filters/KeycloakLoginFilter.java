@@ -3,7 +3,7 @@ package com.alepo.se.extension.filters;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceHandler;
 import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
@@ -29,73 +29,81 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * @author Vitaliy Koshelenko
  */
-@Component(immediate = true, property = { "servlet-context-name=", "servlet-filter-name=Keycloak Login Filter",
-		"url-pattern=/c/portal/login" }, service = Filter.class)
-public class KeycloakLoginFilter implements Filter {
+@Component(
+        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login"},
+        service = Filter.class)
+public class KeycloakLoginFilter implements Filter
+{
 
-	@Activate
-	public void activate(Map<String, Object> properties) {
-		_log.info("activate");
-		openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
-	}
+    @Activate
+    public void activate(Map<String, Object> properties)
+    {
+        _log.info("activate");
+        openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
+    }
 
-	@Override
-	public void init(FilterConfig filterConfig) {
-	}
 
-	@SuppressWarnings("unchecked")
-	@Override
-	public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
-			throws IOException, ServletException {
-		try {
-			if (!openIdConnectConfiguration.enabled()) {
-				filterChain.doFilter(servletRequest, servletResponse);
-				return;
-			}
-			_log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
-			HttpServletRequest request = (HttpServletRequest) servletRequest;
-			HttpServletResponse response = (HttpServletResponse) servletResponse;
+    @Override
+    public void init(FilterConfig filterConfig)
+    {
+    }
 
-			Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
-			for (Entry<String, String[]> entry : entrySet) {
-				_log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
-				request.setAttribute("redirect1", entry.getValue().length > 0 ? entry.getValue()[0] : "xyz");
-			}
-			// Get OpenId Providers
-			Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
-					.getOpenIdConnectProviderNames(PortalUtil.getDefaultCompanyId());
-			if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty()) {
-				filterChain.doFilter(servletRequest, servletResponse);
-				return;
-			}
-			// Get first OpenID Provider
-			String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
 
-			HttpSession session = request.getSession(false);
-			session.setAttribute("redirect_uri", "redirect_urixyz");
-			// Request Provider's authentication
-			openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
+    @SuppressWarnings("unchecked")
+    @Override
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
+    {
+        try
+        {
+            Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
+                    .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
+            // Get OpenId Providers
+            if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            {
+                filterChain.doFilter(servletRequest, servletResponse);
+                return;
+            }
+            _log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
+            HttpServletRequest request = (HttpServletRequest) servletRequest;
+            HttpServletResponse response = (HttpServletResponse) servletResponse;
+            Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
+            for (Entry<String, String[]> entry : entrySet)
+            {
+                _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
+                request.setAttribute("redirect1", entry.getValue().length > 0 ? entry.getValue()[0] : "xyz");
+            }
+            // Get first OpenID Provider
+            String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
+            HttpSession session = request.getSession(false);
+            session.setAttribute("redirect_uri", "redirect_urixyz");
+            // Request Provider's authentication
+            openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
+        }
+        catch (Exception e)
+        {
+            _log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
+        }
+        finally
+        {
+            filterChain.doFilter(servletRequest, servletResponse);
+        }
+    }
 
-		} catch (Exception e) {
-			_log.error("Error in KeycloakLoginFilter: " + e.getMessage(), e);
-		} finally {
-			filterChain.doFilter(servletRequest, servletResponse);
-		}
-	}
 
-	@Override
-	public void destroy() {
-	}
+    @Override
+    public void destroy()
+    {
+    }
 
-	@Reference
-	private OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
-	@Reference
-	private OpenIdConnectServiceHandler openIdConnectServiceHandler;
-
-	private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
-	//
-	private static final Log _log = LogFactoryUtil.getLog(KeycloakLoginFilter.class);
+    @Reference
+    private OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
+    @Reference
+    private OpenIdConnectServiceHandler openIdConnectServiceHandler;
+    private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
+    //
+    private static final Log _log = LogFactoryUtil.getLog(KeycloakLoginFilter.class);
 }
