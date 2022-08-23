@@ -1,0 +1,70 @@
+package com.alepo.se.extension;
+
+import com.alepo.se.extension.keycloak.KeycloakUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.service.RoleLocalService;
+import com.liferay.portal.kernel.service.RoleLocalServiceWrapper;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceWrapper;
+
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
+
+
+@Component(immediate = true, property = {}, service = ServiceWrapper.class)
+public class RoleServiceWrapper extends RoleLocalServiceWrapper
+{
+
+    public RoleServiceWrapper()
+    {
+        super(null);
+    }
+
+
+    @Override
+    public Role addRole(long userId, String className, long classPK, String name, java.util.Map<java.util.Locale, String> titleMap,
+            java.util.Map<java.util.Locale, String> descriptionMap, int type, String subtype, ServiceContext serviceContext)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        Role role;
+        try
+        {
+            role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
+            KeycloakUtil.getInstance().addKeycloakRole(name, descriptionMap.get(serviceContext.getLocale()));
+        }
+        catch (RuntimeException e)
+        {
+            throw e;
+        }
+        return role;
+    }
+
+
+    @Override
+    public Role addRole(Role role)
+    {
+        _logger.info(" add role 2 ");
+        try
+        {
+            role = super.addRole(role);
+            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+        }
+        catch (RuntimeException e)
+        {
+            throw e;
+        }
+        return role;
+    }
+
+
+    @Reference(unbind = "-")
+    private void serviceSetter(RoleLocalService roleLocalService)
+    {
+        setWrappedService(roleLocalService);
+    }
+
+    /** The _logger. */
+    public Log _logger = LogFactoryUtil.getLog(this.getClass());
+}
