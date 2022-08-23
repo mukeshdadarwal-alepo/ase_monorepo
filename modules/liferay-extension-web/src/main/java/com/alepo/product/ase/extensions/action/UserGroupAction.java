@@ -235,7 +235,7 @@ public class UserGroupAction extends GenericCRUDPortlet
      */
     private ActionResponseClass deleteUserGroups(ActionRequest req) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = getKeys(req);
         UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
         if ((pKeys != null) && (pKeys.length != 0))
         {
@@ -272,6 +272,19 @@ public class UserGroupAction extends GenericCRUDPortlet
             }
         }
         return new ActionResponseClass(0, "Record(s) Deleted Successfully");
+    }
+
+
+    private String[] getKeys(ActionRequest req)
+    {
+        String[] pKeys = null;
+        if(req.getParameterMap().containsKey("deleteItem[]")) {
+            pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
+        }
+        else if(req.getParameterMap().containsKey(StringPoolExt.DELETEITEM)) {
+            pKeys = ParamUtil.getStringValues(req, StringPoolExt.DELETEITEM);
+        }
+        return pKeys;
     }
 
 

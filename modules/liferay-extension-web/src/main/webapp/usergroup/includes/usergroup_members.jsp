@@ -7,8 +7,8 @@
 	actionURL.setParameter("CMD", "deleteUserGroupMembers");
 	actionURL.setParameter("recId", ParamUtil.getString(request,"recId"));
 	actionURL.setParameter("ENTITY", UserGroup.class.getName());
-	String rec =ParamUtil.getString(request,"recId");
-    cleanResourceURL.setParameter("BLOCK_MODE", "true");
+    
+	cleanResourceURL.setParameter("BLOCK_MODE", "true");
     cleanResourceURL.setParameter("queryId", "liferayextension.usergroup_members");
     cleanResourceURL.setParameter("appFilter", "table.users_usergroups.userGroupId:" + ParamUtil.getString(request,"recId"));
     
