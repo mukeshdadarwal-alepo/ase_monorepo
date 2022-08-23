@@ -5,6 +5,8 @@ import com.liferay.portal.kernel.service.UserLocalServiceWrapper;
 import java.util.List;
 import java.util.Locale;
 
+import com.alepo.se.extension.keycloak.KeycloakUtil;
+import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -34,7 +36,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     @Override
     public User getUser(long userId) throws PortalException
     {
-        // _logger.info("Getting user by id " + userId);
+        _logger.info("Getting user by id " + userId);
         return super.getUser(userId);
     }
 
@@ -45,10 +47,22 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, String jobTitle, long[] groupIds, long[] organizationIds,
             long[] roleIds, long[] userGroupIds, boolean sendEmail, ServiceContext serviceContext) throws PortalException
     {
-        // _logger.info("UserServiceWrapper.addUser() 1");
-        return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
-                firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
-                organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+        User user;
+        try
+        {
+            _logger.info("UserServiceWrapper.addUser() 1");
+            user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
+                    firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
+                    organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+            // TODO : get extended user
+            SystemUserExtended extendedUser = null;
+            KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            return user;
+        }
+        catch (PortalException e)
+        {
+            throw e;
+        }
     }
 
 
@@ -60,10 +74,41 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             long[] groupIds, long[] organizationIds, long[] roleIds, long[] userGroupIds, boolean sendEmail, ServiceContext serviceContext)
             throws PortalException
     {
-        // _logger.info("UserServiceWrapper.addUser() 2");
-        return super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, facebookId,
-                openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
-                groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+        User user;
+        try
+        {
+            _logger.info("UserServiceWrapper.addUser() 2");
+            user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, facebookId,
+                    openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
+                    groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+            // TODO : get extended user
+            SystemUserExtended extendedUser = null;
+            KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            return user;
+        }
+        catch (PortalException e)
+        {
+            throw e;
+        }
+    }
+
+
+    @Override
+    public User addUser(User user)
+    {
+        try
+        {
+            _logger.info("UserServiceWrapper.addUser() 3");
+            user = super.addUser(user);
+            // TODO : get extended user
+            SystemUserExtended extendedUser = null;
+            KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
+            return user;
+        }
+        catch (RuntimeException e)
+        {
+            throw e;
+        }
     }
 
 
@@ -75,12 +120,21 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             String facebookSn, String jabberSn, String skypeSn, String twitterSn, String jobTitle, long[] groupIds, long[] organizationIds,
             long[] roleIds, List<UserGroupRole> userGroupRoles, long[] userGroupIds, ServiceContext serviceContext) throws PortalException
     {
-        // _logger.info("UserServiceWrapper.updateUser() 1" +
-        // serviceContext.getExpandoBridgeAttributes().get("AlepoDesignation"));
-        return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
-                screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName, middleName, lastName,
-                prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
-                groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
+        User user;
+        try
+        {
+            _logger.info("UserServiceWrapper.updateUser() 1" + serviceContext.getExpandoBridgeAttributes());
+            user = super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
+                    screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName, middleName, lastName,
+                    prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
+                    groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
+            KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            return user;
+        }
+        catch (PortalException e)
+        {
+            throw e;
+        }
     }
 
 
@@ -94,7 +148,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             long[] organizationIds, long[] roleIds, List<UserGroupRole> userGroupRoles, long[] userGroupIds, ServiceContext serviceContext)
             throws PortalException
     {
-        // _logger.info("UserServiceWrapper.updateUser() 2");
+        _logger.info("UserServiceWrapper.updateUser() 2");
         return super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
                 screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                 middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,

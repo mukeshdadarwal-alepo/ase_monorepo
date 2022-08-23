@@ -9,4 +9,5 @@ Import-Package: !org.apache.avalon.*,\
 	!org.keycloak.adapters.spi,\
 	*
 DynamicImport-Package: org.keycloak.admin.client.token
+-sources: true
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning

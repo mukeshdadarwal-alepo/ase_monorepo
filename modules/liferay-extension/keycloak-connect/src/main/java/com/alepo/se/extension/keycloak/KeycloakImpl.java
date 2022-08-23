@@ -190,8 +190,7 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
-                        userObj.getEmailAddress(), 0, 1);
+                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
