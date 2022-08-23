@@ -896,7 +896,6 @@ function cancelCurrentOperation(){
 	$("[name=operationCommand]").val("add");
 	if($(".second").is(":visible")){
 		$(".second").click();
-		$(".second").hide();
 		
 	}
 	$(".operationProcessorClass").each(function(){
