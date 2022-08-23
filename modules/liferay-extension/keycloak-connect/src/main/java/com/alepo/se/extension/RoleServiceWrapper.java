@@ -1,6 +1,7 @@
 package com.alepo.se.extension;
 
 import com.alepo.se.extension.keycloak.KeycloakUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
@@ -25,8 +26,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
 
     @Override
     public Role addRole(long userId, String className, long classPK, String name, java.util.Map<java.util.Locale, String> titleMap,
-            java.util.Map<java.util.Locale, String> descriptionMap, int type, String subtype, ServiceContext serviceContext)
-            throws com.liferay.portal.kernel.exception.PortalException
+            java.util.Map<java.util.Locale, String> descriptionMap, int type, String subtype, ServiceContext serviceContext) throws PortalException
     {
         Role role;
         try
@@ -34,7 +34,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
             role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
             KeycloakUtil.getInstance().addKeycloakRole(name, descriptionMap.get(serviceContext.getLocale()));
         }
-        catch (RuntimeException e)
+        catch (PortalException e)
         {
             throw e;
         }
