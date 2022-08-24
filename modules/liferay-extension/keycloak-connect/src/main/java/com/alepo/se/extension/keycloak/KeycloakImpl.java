@@ -27,10 +27,9 @@ import javax.ws.rs.core.Response;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.KeycloakBuilder;
-import org.keycloak.admin.client.resource.ClientResource;
+import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.admin.client.resource.UserResource;
 import org.keycloak.common.VerificationException;
-import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
@@ -211,25 +210,9 @@ public class KeycloakImpl implements KeycloakService
                     user.setLastName(userObj.getLastName());
                     user.setEmail(userObj.getEmailAddress());
                     UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
-                    ClientRepresentation clientRepresentation = keycloak.realm(getClientRealm()).clients().findByClientId(getClientId()).get(0);
-                    ClientResource clientResource = keycloak.realm(getClientRealm()).clients().get(clientRepresentation.getId());
                     keycloakUserResource.update(user);
-                    List<RoleRepresentation> rolesList = clientResource.roles().list();
-                    List<RoleRepresentation> currentRoles = keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).listAll();
-                    List<Role> roles = userObj.getRoles();
-                    List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
-                    for (RoleRepresentation rep : rolesList)
-                    {
-                        for (Role role : roles)
-                        {
-                            if (rep.getName().equalsIgnoreCase(role.getName()))
-                            {
-                                rolesAssigned.add(rep);
-                            }
-                        }
-                    }
-                    keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).remove(currentRoles);
-                    keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).add(rolesAssigned);
+                    //
+                    updateKeycloakUserRole(userObj, keycloakUserResource);
                 }
                 else
                 {
@@ -269,7 +252,6 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
-    @Override
     public void updateKeycloakUserRoleForOtherClient(User userObj, String ClientName, String roleNames)
     {
         if (isSSOEnabled)
@@ -282,10 +264,9 @@ public class KeycloakImpl implements KeycloakService
                 {
                     UserRepresentation user = userResource.get(0);
                     UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
-                    ClientRepresentation clientRepresentation = keycloak.realm(getClientRealm()).clients().findByClientId(ClientName).get(0);
-                    ClientResource clientResource = keycloak.realm(getClientRealm()).clients().get(clientRepresentation.getId());
-                    List<RoleRepresentation> rolesList = clientResource.roles().list();
-                    List<RoleRepresentation> currentRoles = keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).listAll();
+                    RealmResource realmResource = keycloak.realm(clientRealm);
+                    List<RoleRepresentation> rolesList = realmResource.roles().list();
+                    List<RoleRepresentation> currentRoles = keycloakUserResource.roles().realmLevel().listAll();
                     String[] roles = roleNames.split(",");
                     List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
                     for (RoleRepresentation rep : rolesList)
@@ -298,8 +279,8 @@ public class KeycloakImpl implements KeycloakService
                             }
                         }
                     }
-                    keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).remove(currentRoles);
-                    keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).add(rolesAssigned);
+                    keycloakUserResource.roles().realmLevel().remove(currentRoles);
+                    keycloakUserResource.roles().realmLevel().add(rolesAssigned);
                 }
             }
             catch (Exception ex)
@@ -342,10 +323,9 @@ public class KeycloakImpl implements KeycloakService
                 String userId = locationHeader.replaceAll(".*/(.*)$", "$1");
                 UserResource userResource = keycloak.realm(getClientRealm()).users().get(userId);
                 userResource.resetPassword(credential);
-                ClientRepresentation clientRepresentation = keycloak.realm(getClientRealm()).clients().findByClientId(getClientId()).get(0);
-                ClientResource clientResource = keycloak.realm(getClientRealm()).clients().get(clientRepresentation.getId());
+                RealmResource realmResource = keycloak.realm(clientRealm);
                 List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
-                List<RoleRepresentation> rolesList = clientResource.roles().list();
+                List<RoleRepresentation> rolesList = realmResource.roles().list();
                 List<Role> roles = userObj.getRoles();
                 for (RoleRepresentation rep : rolesList)
                 {
@@ -357,7 +337,62 @@ public class KeycloakImpl implements KeycloakService
                         }
                     }
                 }
-                userResource.roles().clientLevel(clientRepresentation.getId()).add(rolesAssigned);
+                userResource.roles().realmLevel().add(rolesAssigned);
+            }
+            catch (Exception ex)
+            {
+                _log.error(ex);
+            }
+        }
+    }
+
+
+    @Override
+    public void updateKeycloakUserRole(User userObj)
+    {
+        if (isSSOEnabled)
+        {
+            try
+            {
+                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                if (!userResource.isEmpty())
+                {
+                    UserRepresentation user = userResource.get(0);
+                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
+                    updateKeycloakUserRole(userObj, keycloakUserResource);
+                }
+            }
+            catch (Exception ex)
+            {
+                _log.error(ex);
+            }
+        }
+    }
+
+
+    private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
+    {
+        if (isSSOEnabled)
+        {
+            try
+            {
+                RealmResource realmResource = keycloak.realm(clientRealm);
+                List<RoleRepresentation> rolesList = realmResource.roles().list();
+                List<RoleRepresentation> currentRoles = keycloakUserResource.roles().realmLevel().listAll();
+                List<Role> roles = userObj.getRoles();
+                List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
+                for (RoleRepresentation rep : rolesList)
+                {
+                    for (Role role : roles)
+                    {
+                        if (rep.getName().equalsIgnoreCase(role.getName()))
+                        {
+                            rolesAssigned.add(rep);
+                        }
+                    }
+                }
+                keycloakUserResource.roles().realmLevel().remove(currentRoles);
+                keycloakUserResource.roles().realmLevel().add(rolesAssigned);
             }
             catch (Exception ex)
             {
@@ -374,13 +409,12 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                ClientRepresentation clientRepresentation = keycloak.realm(getClientRealm()).clients().findByClientId(getClientId()).get(0);
-                ClientResource clientResource = keycloak.realm(getClientRealm()).clients().get(clientRepresentation.getId());
+                RealmResource realmResource = keycloak.realm(clientRealm);
                 RoleRepresentation roleRepresentation = new RoleRepresentation();
                 roleRepresentation.setClientRole(true);
                 roleRepresentation.setName(roleName);
                 roleRepresentation.setDescription(roleName);
-                clientResource.roles().create(roleRepresentation);
+                realmResource.roles().create(roleRepresentation);
             }
             catch (Exception ex)
             {

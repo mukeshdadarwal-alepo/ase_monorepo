@@ -18,6 +18,16 @@ import org.osgi.service.component.annotations.Reference;
 public class RoleServiceWrapper extends RoleLocalServiceWrapper
 {
 
+    @Reference(unbind = "-")
+    private void serviceSetter(RoleLocalService roleLocalService)
+    {
+        setWrappedService(roleLocalService);
+    }
+
+    /** The _logger. */
+    public Log _logger = LogFactoryUtil.getLog(this.getClass());
+
+
     public RoleServiceWrapper()
     {
         super(null);
@@ -61,12 +71,39 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
     }
 
 
-    @Reference(unbind = "-")
-    private void serviceSetter(RoleLocalService roleLocalService)
+    @Override
+    public Role updateRole(long roleId, String name, java.util.Map<java.util.Locale, String> titleMap,
+            java.util.Map<java.util.Locale, String> descriptionMap, String subtype, ServiceContext serviceContext)
+            throws com.liferay.portal.kernel.exception.PortalException
     {
-        setWrappedService(roleLocalService);
+        Role role;
+        try
+        {
+            role = super.updateRole(roleId, name, titleMap, descriptionMap, subtype, serviceContext);
+            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            _logger.debug("Keycloak call executed successfully - Role updated ");
+        }
+        catch (RuntimeException e)
+        {
+            throw e;
+        }
+        return role;
     }
 
-    /** The _logger. */
-    public Log _logger = LogFactoryUtil.getLog(this.getClass());
+
+    @Override
+    public Role updateRole(Role role)
+    {
+        try
+        {
+            role = super.updateRole(role);
+            KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            _logger.debug("Keycloak call executed successfully - Role updated ");
+        }
+        catch (RuntimeException e)
+        {
+            throw e;
+        }
+        return role;
+    }
 }
