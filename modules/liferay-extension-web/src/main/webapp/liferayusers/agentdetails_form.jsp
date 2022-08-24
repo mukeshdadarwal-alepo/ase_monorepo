@@ -80,10 +80,10 @@
 	    
 	}
 
-	actionURL.setParameter("struts_action", "/ase/agentdetails_action");	
+	actionURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	
-	actionURL2.setParameter("struts_action", "/ase/agentdetails_action");	
+	actionURL2.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");	
 	actionURL2.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
 	
