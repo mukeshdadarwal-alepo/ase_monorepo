@@ -3,6 +3,8 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.model.User;
 
+import org.keycloak.common.VerificationException;
+
 
 public interface KeycloakService
 {
@@ -28,8 +30,14 @@ public interface KeycloakService
     void updateKeycloakUser(User userObj, SystemUserExtended extendedUser);
 
 
-    void changePasswordKeycloakUser(User userObj, String password, boolean passwordReset);
-
-
     void deleteUser(User userObj);
+
+
+    void changePassword(User user, String password1, boolean passwordReset);
+
+
+    void updateUserStatus(User user, boolean status);
+
+
+    String getUserName(String tokenString) throws VerificationException;
 }

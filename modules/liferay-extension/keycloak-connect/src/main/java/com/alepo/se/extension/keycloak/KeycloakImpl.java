@@ -26,6 +26,7 @@ import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.KeycloakBuilder;
 import org.keycloak.admin.client.resource.ClientResource;
 import org.keycloak.admin.client.resource.UserResource;
+import org.keycloak.common.VerificationException;
 import org.keycloak.representations.idm.ClientRepresentation;
 import org.keycloak.representations.idm.CredentialRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
@@ -43,8 +44,8 @@ public class KeycloakImpl implements KeycloakService
 {
 
     private String masterRealm = "master";
-    private String masterClientId = "CRM";
-    private String clientRealm = "alepo";
+    private String masterClientId = "admin-cli";
+    private String clientRealm;
     private String clientId;
     private String serverURL;
     private Keycloak keycloak;
@@ -157,7 +158,7 @@ public class KeycloakImpl implements KeycloakService
 
 
     @Override
-    public void changePasswordKeycloakUser(User userObj, String password, boolean passwordReset)
+    public void changePassword(User userObj, String password, boolean passwordReset)
     {
         if (isSSOEnabled)
         {
@@ -218,6 +219,30 @@ public class KeycloakImpl implements KeycloakService
                     }
                     keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).remove(currentRoles);
                     keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).add(rolesAssigned);
+                }
+            }
+            catch (Exception ex)
+            {
+                _log.error(ex);
+            }
+        }
+    }
+
+
+    @Override
+    public void updateUserStatus(User userObj, boolean status)
+    {
+        if (isSSOEnabled)
+        {
+            try
+            {
+                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                if (!userResource.isEmpty())
+                {
+                    UserRepresentation user = userResource.get(0);
+                    user.setEnabled(status);
+                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
+                    keycloakUserResource.update(user);
                 }
             }
             catch (Exception ex)
@@ -366,6 +391,16 @@ public class KeycloakImpl implements KeycloakService
             _log.error(ex);
         }
         return StringPool.BLANK;
+    }
+
+
+    @Override
+    public String getUserName(String tokenString) throws VerificationException
+    {
+        // AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString,
+        // deployment.getRealmKey(), deployment.getRealmInfoUrl(), false, false);
+        // return tokenParsed.getPreferredUsername();
+        return null;
     }
 
 
