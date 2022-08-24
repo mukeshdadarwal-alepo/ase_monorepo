@@ -220,6 +220,11 @@ public class KeycloakImpl implements KeycloakService
                     keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).remove(currentRoles);
                     keycloakUserResource.roles().clientLevel(clientRepresentation.getId()).add(rolesAssigned);
                 }
+                else
+                {
+                    _log.warn("The user does not exist on the keycloak , adding it!");
+                    addKeycloakUser(userObj, userObj.getPassword(), extendedUser);
+                }
             }
             catch (Exception ex)
             {

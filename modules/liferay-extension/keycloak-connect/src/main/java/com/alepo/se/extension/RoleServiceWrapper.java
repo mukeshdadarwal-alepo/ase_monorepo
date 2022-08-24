@@ -33,6 +33,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
             KeycloakUtil.getInstance().addKeycloakRole(name, descriptionMap.get(serviceContext.getLocale()));
+            _logger.debug("Keycloak call executed successfully - Role Added ");
         }
         catch (PortalException e)
         {
@@ -50,6 +51,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.addRole(role);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
+            _logger.debug("Keycloak call executed successfully - Role Added ");
         }
         catch (RuntimeException e)
         {
