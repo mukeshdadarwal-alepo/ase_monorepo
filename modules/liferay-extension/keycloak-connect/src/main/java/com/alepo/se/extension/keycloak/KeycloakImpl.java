@@ -4,6 +4,9 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
@@ -115,12 +118,20 @@ public class KeycloakImpl implements KeycloakService
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
                         openIdConnectProviderNames.iterator().next());
-                clientRealm = "alepo";
+                JSONObject providerMetadataJSON = JSONFactoryUtil.createJSONObject(findOpenIdConnectProvider.getOIDCProviderMetadata().toString());
+                String issuerURL = providerMetadataJSON.get("issuer").toString();
+                _log.info(" issuerURL " + issuerURL);
                 clientId = findOpenIdConnectProvider.getClientId();
-                serverURL = "http://localhost:9080/auth";
+                clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
+                serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
+                _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL);
             }
         }
         catch (ProviderException e)
+        {
+            _log.error("Keycloak configuration could not be read !");
+        }
+        catch (JSONException e)
         {
             _log.error("Keycloak configuration could not be read !");
         }
