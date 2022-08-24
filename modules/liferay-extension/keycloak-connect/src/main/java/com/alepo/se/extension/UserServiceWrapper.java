@@ -67,6 +67,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             // TODO : get extended user
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            _logger.debug("Keycloak call executed successfully - User Added");
             return user;
         }
         catch (PortalException e)
@@ -93,6 +94,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             // TODO : get extended user
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            _logger.debug("Keycloak call executed successfully - User Added");
             return user;
         }
         catch (PortalException e)
@@ -112,6 +114,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             // TODO : get extended user
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
+            _logger.debug("Keycloak call executed successfully - User Added");
             return user;
         }
         catch (RuntimeException e)
@@ -137,6 +140,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             // TODO : get extended user
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
+            _logger.debug("Keycloak call executed successfully - User Added");
             return user;
         }
         catch (RuntimeException e)
@@ -162,6 +166,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
                     groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
             KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            _logger.debug("Keycloak call executed successfully - User Updated");
             return user;
         }
         catch (PortalException e)
@@ -188,6 +193,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
                     twitterSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
+            _logger.debug("Keycloak call executed successfully - User Updated");
             return user;
         }
         catch (PortalException e)
@@ -206,6 +212,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             _logger.info("UserServiceWrapper.updatePassword ");
             User user = super.updatePassword(userId, password1, password2, passwordReset);
             KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
+            _logger.debug("Keycloak call executed successfully - User Password Updated");
             return user;
         }
         catch (PortalException e)
@@ -223,6 +230,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             _logger.info("UserServiceWrapper.deleteUser ");
             User user = super.deleteUser(userId);
             KeycloakUtil.getInstance().deleteUser(user);
+            _logger.debug("Keycloak call executed successfully - User deleted");
             return user;
         }
         catch (PortalException e)
@@ -240,6 +248,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             _logger.info("UserServiceWrapper.deleteUser ");
             user = super.deleteUser(user);
             KeycloakUtil.getInstance().deleteUser(user);
+            _logger.debug("Keycloak call executed successfully - User deleted");
             return user;
         }
         catch (PortalException e)
@@ -257,6 +266,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.updateStatus(userId, status, serviceContext);
             boolean isActive = status == 0 ? true : false;
             KeycloakUtil.getInstance().updateUserStatus(user, isActive);
+            _logger.debug("Keycloak call executed successfully - User status(isActive) changed  :" + isActive);
             return user;
         }
         catch (PortalException e)
