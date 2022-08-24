@@ -40,4 +40,7 @@ public interface KeycloakService
 
 
     String getUserName(String tokenString) throws VerificationException;
+
+
+    void updateKeycloakUserRole(User userObj);
 }
