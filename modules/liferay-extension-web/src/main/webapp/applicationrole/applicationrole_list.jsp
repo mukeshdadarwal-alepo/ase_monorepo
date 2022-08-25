@@ -19,14 +19,16 @@
 	roles=roles.substring(0, roles.length()-1);
 	roles+=")";
 
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("queryId", "applicationRole.list");
 	
 	String appFilter = "table.a.roleId:"+roles+":in";
 	resourceURL.setParameter("appFilter", appFilter);
 	
-    PortletURL editURL = renderResponse.createRenderURL(); 
+    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     editURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp"); 
     editURL.setParameter("CMD", "edit"); 
     editURL.setParameter("recId", "recId_value");
@@ -53,6 +55,7 @@ function getEditUrl(pKey)
 		table.b.parentrole,
 		checkBox"
 	queryId="applicationRole.list" 	
+	sAjaxSource="<%=resourceURL.toString() %>"
 	languageKeyPrefix= "APPLICATION_ROLE"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=RoleMapping.class.getName()%>"
