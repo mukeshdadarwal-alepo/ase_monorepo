@@ -1,29 +1,32 @@
+<%@page import="com.alepo.se.workflow.utils.UIHelper"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 <%@page import="com.liferay.portal.kernel.service.*"%>
 <%@page import="javax.portlet.*"%>
 <%@page import="com.liferay.portal.kernel.portlet.*"%>
 <%@page import="javax.servlet.http.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
+
+<% 
+	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/assignmembers");
+	PortletURL portletURL1 = PortletURLFactoryUtil.create(httpRequest, "usergroup_WAR_liferayextension", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	portletURL1.setParameter("p_p_state","pop_up");
+	portletURL1.setParameter("recId",request.getParameter("recId"));
+	portletURL1.setParameter("refreshTime",String.valueOf(System.currentTimeMillis()));
+	portletURL1.setParameter("mvcPath","/usergroup/includes/usergroup_assignmembers.jsp");
+	//
+	PortletURL portletURL2 = PortletURLFactoryUtil.create(httpRequest, "usergroup_WAR_liferayextension", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	portletURL2.setParameter("p_p_state","pop_up");
+	portletURL2.setParameter("recId",request.getParameter("recId"));
+	portletURL2.setParameter("refreshTime",String.valueOf(System.currentTimeMillis()));
+	portletURL2.setParameter("mvcPath","/usergroup/includes/usergroup_members.jsp");
+	
+%>
 <div class="customtabs">
 	<div id="tabs">
 		<ul>	        
-			<% 
-            for(int tab =1;tab<=2;tab++){
-			PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-			        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			portletURL.setWindowState(LiferayWindowState.POP_UP);
-			//portletURL.setParameter("recId","recId_value");
-			if(tab==1){
-             portletURL.setParameter("mvcPath","/usergroup/includes/usergroup_assignmembers.jsp"); 
-             portletURL.setParameter("recId", request.getParameter("recId"));%>			
-			<li><a id='tab-1' href="<%=portletURL%>"><liferay-ui:message key="USERGROUPASSIGNMEMBERS"/></a></li>
-			<%} 
-			else if(tab==2){
-			portletURL.setParameter("mvcPath","/usergroup/includes/usergroup_members.jsp"); 
-			portletURL.setParameter("recId", request.getParameter("recId"));%>	
-			<li><a id='tab-2' href="<%=portletURL%>"><liferay-ui:message key="USERGROUPMEMBERS"/></a></li>
-			<%} 
-			}%>
+			<li><a id='tab-1' href="<%=portletURL1%>"><liferay-ui:message key="USERGROUPASSIGNMEMBERS"/></a></li>
+			<li><a id='tab-2' href="<%=portletURL2%>"><liferay-ui:message key="USERGROUPMEMBERS"/></a></li>
 		</ul>
 	</div>
 </div>

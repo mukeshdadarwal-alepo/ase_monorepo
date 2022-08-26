@@ -9,7 +9,7 @@ long recId = ParamUtil.getLong(request,"recId",0);
 
 PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
         themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
+//cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
 cancelURL.setParameter("CMD", "view");
 
 PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
@@ -141,7 +141,7 @@ if(groupDeleted){
 			<input type="submit" id="save-button"  value="<liferay-ui:message key="SAVE"/>" />
 			<input type="button" class="cancel-button" onClick="location.href='<%=renderURL.toString()%>'" value="<liferay-ui:message key="CANCEL"/>" />
 			<% if(recId != 0){%>
-				<input type="button" class="delete-button" style="float: right;" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
+				<input type="button" class="delete-button" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
 	 		<% }%>		
 	</div>
 </form>
