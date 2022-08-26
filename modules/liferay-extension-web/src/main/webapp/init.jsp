@@ -1,5 +1,7 @@
 <%@page import="javax.portlet.WindowState"%>
 <%@page import="javax.portlet.PortletURL"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@page import="javax.portlet.ResourceURL"%>
 <%@ taglib uri="http://java.sun.com/portlet_2_0" prefix="portlet" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
@@ -35,20 +37,24 @@
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL.setWindowState(LiferayWindowState.NORMAL);
 
-	PortletURL actionURL = renderResponse.createActionURL();
+	PortletURL actionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL.setWindowState(WindowState.NORMAL);
-
-	PortletURL actionURL2 = renderResponse.createActionURL();
-	actionURL2.setWindowState(WindowState.NORMAL);
+	
+	PortletRequest portletRequest=  (PortletRequest) request.getAttribute("javax.portlet.request");
+	PortletURL cleanResourceURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
 
 	String plns = "";
 	if (renderRequest != null) {
