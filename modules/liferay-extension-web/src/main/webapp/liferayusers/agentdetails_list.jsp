@@ -133,6 +133,7 @@
 	addMvcPath="/liferayusers/agentdetails_form.jsp"
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
+	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="1">
 	    return editURL(row['userId'], row['screenName']);

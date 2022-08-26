@@ -366,7 +366,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             try
             {
                 Role role = RoleLocalServiceUtil.getRole(roleId);
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(RoleMapping.class);
+                DynamicQuery query = RoleMappingLocalServiceUtil.dynamicQuery();
                 query.add(RestrictionsFactoryUtil.eq("childRole", role.getName()));
                 List<Object> roleMappingList = RoleMappingLocalServiceUtil.dynamicQuery(query);
                 if (roleMappingList.size() > 0)
@@ -730,7 +730,8 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 continue;
             }
-            UserGroupRole userGroupRole = new UserGroupRoleImpl();
+            UserGroupRole userGroupRole = new UserGroupRoleLocal();
+            Role entityImpl = RoleLocalServiceUtil.createRole(0L);
             userGroupRole.setUserId(userId);
             userGroupRole.setGroupId(groupRolesGroupIds[i]);
             userGroupRole.setRoleId(groupRolesRoleIds[i]);
