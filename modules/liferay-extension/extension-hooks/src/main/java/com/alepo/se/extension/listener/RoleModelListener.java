@@ -6,6 +6,10 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModelListener;
 import com.liferay.portal.kernel.model.ModelListener;
 import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.util.PropsUtil;
+
+import java.util.Arrays;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -30,12 +34,17 @@ public class RoleModelListener extends BaseModelListener<Role>
         logger_.debug("onBeforeCreate");
         try
         {
+            List<String> rolesList = Arrays.asList(PropsUtil.getArray("system.roles"));
             if (userRole.getName().equalsIgnoreCase("POS Admin") || userRole.getName().equalsIgnoreCase("POS Agent")
                     || userRole.getName().equalsIgnoreCase("Distributor Admin") || userRole.getName().equalsIgnoreCase("Distributor Agent"))
             {
                 userRole.setSubtype("Affiliate Admin");
-                logger_.debug("Setting subtype of POS Admin User to: Affiliate Admin");
             }
+            else if (rolesList.contains(userRole.getName()) && !"API".equalsIgnoreCase(userRole.getName()))
+            {
+                userRole.setSubtype("System Admin");
+            }
+            logger_.debug("Setting subtype for RoleName :" + userRole.getName() + " Subtype :" + userRole.getSubtype());
         }
         catch (Exception e)
         {

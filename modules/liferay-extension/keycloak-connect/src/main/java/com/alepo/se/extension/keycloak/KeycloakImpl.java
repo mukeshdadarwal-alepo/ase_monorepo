@@ -89,17 +89,21 @@ public class KeycloakImpl implements KeycloakService
 
     private void initializeKeycloakClient()
     {
-        _log.info("getKeycloak configuration!");
-        KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder().resteasyClient(new ResteasyClientBuilder().connectionPoolSize(10).build());
-        keycloak = resteasyClientBuilder //
-                .serverUrl(serverURL) //
-                .realm(masterRealm) //
-                // .grantType(OAuth2Constants.PASSWORD) //
-                .clientId(masterClientId) //
-                // .clientSecret(clientSecret) //
-                .username(ConfUtil.getInstance().getKeyValue("keycloak", "username", "")) //
-                .password(ConfUtil.getInstance().getKeyValue("keycloak", "password", "")) //
-                .build();
+        _log.info("Keycloak configuration status, isSSOEnabled: " + isSSOEnabled);
+        if (isSSOEnabled)
+        {
+            KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder()
+                    .resteasyClient(new ResteasyClientBuilder().connectionPoolSize(10).build());
+            keycloak = resteasyClientBuilder //
+                    .serverUrl(serverURL) //
+                    .realm(masterRealm) //
+                    // .grantType(OAuth2Constants.PASSWORD) //
+                    .clientId(masterClientId) //
+                    // .clientSecret(clientSecret) //
+                    .username(ConfUtil.getInstance().getKeyValue("keycloak", "username", "")) //
+                    .password(ConfUtil.getInstance().getKeyValue("keycloak", "password", "")) //
+                    .build();
+        }
     }
 
 
@@ -158,6 +162,7 @@ public class KeycloakImpl implements KeycloakService
                     UserRepresentation user = userResource.get(0);
                     keycloak.realm(getClientRealm()).users().get(user.getId()).remove();
                 }
+                _log.debug("Keycloak call executed successfully - User deleted");
             }
             catch (Exception ex)
             {
@@ -185,6 +190,7 @@ public class KeycloakImpl implements KeycloakService
                     UserRepresentation user = userResource.get(0);
                     keycloak.realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
                 }
+                _log.debug("Keycloak call executed successfully - User Password Updated");
             }
             catch (Exception ex)
             {
@@ -243,6 +249,7 @@ public class KeycloakImpl implements KeycloakService
                     UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
                     keycloakUserResource.update(user);
                 }
+                _log.debug("Keycloak call executed successfully - User status(isActive) changed,  isActive :" + status);
             }
             catch (Exception ex)
             {
@@ -338,6 +345,7 @@ public class KeycloakImpl implements KeycloakService
                     }
                 }
                 userResource.roles().realmLevel().add(rolesAssigned);
+                _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName());
             }
             catch (Exception ex)
             {
@@ -393,6 +401,8 @@ public class KeycloakImpl implements KeycloakService
                 }
                 keycloakUserResource.roles().realmLevel().remove(currentRoles);
                 keycloakUserResource.roles().realmLevel().add(rolesAssigned);
+                _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName() + " rolesAssigned:"
+                        + rolesAssigned);
             }
             catch (Exception ex)
             {
@@ -415,6 +425,7 @@ public class KeycloakImpl implements KeycloakService
                 roleRepresentation.setName(roleName);
                 roleRepresentation.setDescription(roleName);
                 realmResource.roles().create(roleRepresentation);
+                _log.debug("Keycloak call executed successfully - Role Added ");
             }
             catch (Exception ex)
             {
