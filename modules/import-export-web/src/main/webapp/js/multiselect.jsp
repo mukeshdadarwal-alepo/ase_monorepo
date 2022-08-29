@@ -1,6 +1,6 @@
 <script>
 $(document).ready(function() {
-    $('.btn-add').click(function(){
+    $('#btn-add').click(function(){
         var to = $(this).attr('to');
         var from = $(this).attr('from');
         $('[name=' + from + '] option:selected').each( function() {
@@ -19,7 +19,7 @@ $(document).ready(function() {
         $('#dataTypes option:first').attr('selected', 'selected');
         selectOption(to);
     });
-    $('.btn-remove').click(function(){
+    $('#btn-remove').click(function(){
     	var to = $(this).attr('to');
         var from = $(this).attr('from');
         $('[name=' + to + '] option:selected').each( function() {
@@ -52,7 +52,7 @@ $(document).ready(function() {
     $('.btn-down').bind('click', function() {
     	var to = $(this).attr('to');
         var from = $(this).attr('from');
-        var countOptions = $('[name=' + to + '] option').size();
+        var countOptions = $('[name=' + to + '] option').length;
         $('[name=' + to + '] option:selected').each( function() {
             var newPos = $('[name=' + to + '] option').index(this) + 1;
             if (newPos < countOptions) {
