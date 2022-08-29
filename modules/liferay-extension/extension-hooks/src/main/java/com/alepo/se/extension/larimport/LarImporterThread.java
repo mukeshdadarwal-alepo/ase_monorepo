@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
 import com.liferay.portal.kernel.service.LayoutSetLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
 import com.liferay.portal.kernel.util.PropsUtil;
@@ -132,6 +133,9 @@ public class LarImporterThread implements Runnable
             group.setType(GroupConstants.TYPE_SITE_PRIVATE);
             GroupLocalServiceUtil.updateGroup(group);
             _log.info("Group update successfully!" + group);
+            _log.info("Moving lar file to imported location !");
+            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
+            FileUtil.move(larFile, destination);
         }
         catch (PortalException e)
         {

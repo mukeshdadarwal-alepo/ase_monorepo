@@ -1,14 +1,21 @@
 package com.alepo.se.extension;
 
 import com.alepo.se.extension.keycloak.KeycloakUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalService;
 import com.liferay.portal.kernel.service.RoleLocalServiceWrapper;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
+import java.util.Locale;
+import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -42,14 +49,36 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         try
         {
             role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
-            KeycloakUtil.getInstance().addKeycloakRole(name, descriptionMap.get(serviceContext.getLocale()));
-            _logger.debug("Keycloak call executed successfully - Role Added ");
+            KeycloakUtil.getInstance().addKeycloakRole(name, getDescription(descriptionMap, serviceContext));
+            _logger.debug("Keycloak call in add mode");
         }
         catch (PortalException e)
         {
             throw e;
         }
         return role;
+    }
+
+
+    private String getDescription(Map<Locale, String> descriptionMap, ServiceContext serviceContext)
+    {
+        String description = StringPool.BLANK;
+        try
+        {
+            if (serviceContext != null)
+            {
+                description = descriptionMap.get(serviceContext.getLocale());
+            }
+            else
+            {
+                Company company = CompanyLocalServiceUtil.getCompany(CompanyThreadLocal.getCompanyId());
+                description = descriptionMap.get(company.getLocale());
+            }
+        }
+        catch (Exception e)
+        {
+        }
+        return description;
     }
 
 
@@ -61,7 +90,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.addRole(role);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.debug("Keycloak call executed successfully - Role Added ");
+            _logger.debug("Keycloak call in add mode");
         }
         catch (RuntimeException e)
         {
@@ -81,7 +110,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.updateRole(roleId, name, titleMap, descriptionMap, subtype, serviceContext);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.debug("Keycloak call executed successfully - Role updated ");
+            _logger.debug("Keycloak call in updated mode");
         }
         catch (RuntimeException e)
         {
@@ -98,7 +127,7 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.updateRole(role);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.debug("Keycloak call executed successfully - Role updated ");
+            _logger.debug("Keycloak call in updated mode");
         }
         catch (RuntimeException e)
         {
