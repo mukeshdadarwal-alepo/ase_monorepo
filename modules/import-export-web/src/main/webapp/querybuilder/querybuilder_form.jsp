@@ -429,7 +429,9 @@ function onSuccessExecute(data){
 				<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 209px;" multiple="multiple">
 				 </select>
 			</td>
- 			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td> 
+ 			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
+ 			<input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/>
+ 			<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td> 
 			
 			<td width="10%"><b><liferay-ui:message key="SELECTED_FIELDS"/></b>
 			<br>
