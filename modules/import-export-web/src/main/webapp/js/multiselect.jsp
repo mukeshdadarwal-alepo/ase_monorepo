@@ -53,7 +53,6 @@ $(document).ready(function() {
     	var to = $(this).attr('to');
         var from = $(this).attr('from');
         var countOptions = $('[name=' + to + '] option').length;
-        console.log(countOptions);
         $('[name=' + to + '] option:selected').each( function() {
             var newPos = $('[name=' + to + '] option').index(this) + 1;
             if (newPos < countOptions) {
