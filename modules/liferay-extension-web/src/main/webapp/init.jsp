@@ -1,5 +1,7 @@
 <%@page import="javax.portlet.WindowState"%>
 <%@page import="javax.portlet.PortletURL"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@page import="javax.portlet.ResourceURL"%>
 <%@page import="javax.portlet.PortletRequest"%>
 <%@page import="javax.portlet.MimeResponse.Copy"%>
@@ -37,6 +39,7 @@
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
