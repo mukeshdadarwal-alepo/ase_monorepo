@@ -6,6 +6,7 @@ package com.alepo.se.workflow.utils;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
@@ -419,12 +420,16 @@ public class AjaxHelper
      * @param date the date
      * @return the db date format
      */
-    public static String getDbDateFormat(String date)
+    public static String getDbDateFormat(String date) throws AlepoCustomException
     {
         String ret = date;
         try
         {
             return getDbDateFormat(convertStringToDate(date));
+        }
+        catch (AlepoCustomException e)
+        {
+            throw e;
         }
         catch (Exception e)
         {
@@ -663,19 +668,29 @@ public class AjaxHelper
      *
      * @param dateValue the date value
      * @return the date
+     * @throws AlepoCustomException
      */
-    public static Date convertStringToDate(String dateValue)
+    public static Date convertStringToDate(String dateValue) throws AlepoCustomException
     {
+        Date date = null;
         try
         {
-            return new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT, Locale.getDefault()).parse(dateValue);
+            date = new SimpleDateFormat(AjaxHelper.CONFIG_DATE_FORMAT, Locale.getDefault()).parse(dateValue);
         }
         catch (ParseException e)
         {
-            LOGGER.trace("When parse string to date format for that value : " + dateValue);
-            LOGGER.trace(e.getCause());
-            return new Date(dateValue);
+            try
+            {
+                date = validateAndParseDate(dateValue);
+            }
+            catch (AlepoCustomException e1)
+            {
+                LOGGER.trace("When parse string to date format for that value : " + dateValue);
+                LOGGER.trace(e.getCause());
+                throw e1;
+            }
         }
+        return date;
     }
 
 
@@ -699,8 +714,8 @@ public class AjaxHelper
     {
         return GetterUtil.getString(ConfUtil.get("admin.date.format")).trim();
     }
-    
-    
+
+
     /**
      * Returns the Alepo date format.
      *
@@ -781,8 +796,7 @@ public class AjaxHelper
         }
         catch (ParseException e)
         {
-            throw new AlepoCustomException("",
-                    "Date Incorrect Syntax. Right Syntax is " + apidateFormat + " " + apitimeFormat + " (" + apitimeFormat + " is optional).");
+            throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT);
         }
         return date;
     }
