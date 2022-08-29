@@ -256,7 +256,7 @@ public class SQLTableAjaxProcessor
      * @param criteria the criteria
      * @return the filter criteria
      */
-    protected String getFilterCriteria(HttpServletRequest request, List<String> columns, String criteria)
+    protected String getFilterCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
         String resultCriteria = criteria;
         String appFilter = null;
@@ -363,8 +363,9 @@ public class SQLTableAjaxProcessor
      * @param columns the columns
      * @param criteria the criteria
      * @return the advanced search criteria
+     * @throws AlepoCustomException
      */
-    protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria)
+    protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
         String resultCriteria = criteria;
         String columnFilter = null;
@@ -398,7 +399,15 @@ public class SQLTableAjaxProcessor
                     {
                         searchCondition = searchConditions.get(i);
                     }
-                    String value = valueToSearch(entityAttr, searchValue);
+                    String value;
+                    try
+                    {
+                        value = valueToSearch(entityAttr, searchValue);
+                    }
+                    catch (AlepoCustomException e1)
+                    {
+                        throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1, entityAttr);
+                    }
                     String searchKeys = "";
                     try
                     {
@@ -567,7 +576,7 @@ public class SQLTableAjaxProcessor
      * @param value the value
      * @return the string
      */
-    protected String valueToSearch(String key, String value)
+    protected String valueToSearch(String key, String value) throws AlepoCustomException
     {
         String resultValue = value;
         if (resultValue.trim().startsWith("[d]"))

@@ -57,7 +57,7 @@ public class DelegateContext
     /** The Constant logger. */
     private final static Log logger = LogFactoryUtil.getLog(DelegateContext.class);
     /** The Constant BACKWORD_COMPATIBILITY_KEYMAPPING. */
-    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);;
+    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
 
 
     /**
@@ -325,7 +325,13 @@ public class DelegateContext
     {
         if (keyparamMap.containsKey("process_dateStamp") && !StringUtils.isEmpty(keyparamMap.get("process_dateStamp") + ""))
         {
-            return AjaxHelper.convertStringToDate(keyparamMap.get("process_dateStamp") + "");
+            try
+            {
+                return AjaxHelper.convertStringToDate(keyparamMap.get("process_dateStamp") + "");
+            }
+            catch (Exception e)
+            {
+            }
         }
         return new Date();
     }

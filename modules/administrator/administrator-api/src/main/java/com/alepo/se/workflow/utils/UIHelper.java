@@ -395,7 +395,7 @@ public final class UIHelper
      * @throws NoSuchMethodException the no such method exception
      */
     private static void setBeanProperties(Object destBean, Object sourceBean, String fieldName, boolean blankValueCheck)
-            throws IllegalAccessException, InvocationTargetException, NoSuchMethodException
+            throws IllegalAccessException, InvocationTargetException, NoSuchMethodException, AlepoCustomException
     {
         Class cls = PropertyUtils.getPropertyType(sourceBean, fieldName);
         if (cls.getName().endsWith("Date"))

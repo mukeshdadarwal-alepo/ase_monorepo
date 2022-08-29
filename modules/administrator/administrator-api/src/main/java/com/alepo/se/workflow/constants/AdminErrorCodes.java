@@ -33,4 +33,5 @@ public interface AdminErrorCodes extends BasicErrorCodes
     /** The Constant KEY_ZERO_SIZE_INVOICE_GENERATED. */
     public static final String KEY_ZERO_SIZE_PDF_GENERATED = "ZERO_SIZE_INVOICE_PDF_GENERATED";
     public static final String KEY_NO_SUCH_SERVICE_PARAMETER = "NO_SUCH_SERVICE_PARAMETER_FAILES";
+    String KEY_INVALID_DATE_FORMAT = "INVALID_DATE_FORMAT";
 }
