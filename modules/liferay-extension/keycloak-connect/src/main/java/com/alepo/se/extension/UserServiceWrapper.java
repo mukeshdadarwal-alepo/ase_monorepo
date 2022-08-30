@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.model.UserGroupRole;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 import com.liferay.portal.kernel.service.UserLocalService;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -197,8 +198,9 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         try
         {
             _logger.info("UserServiceWrapper.updatePassword ");
+            User user = UserLocalServiceUtil.getUser(userId);
             KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
-            User user = super.updatePassword(userId, password1, password2, passwordReset);
+            user = super.updatePassword(userId, password1, password2, passwordReset);
             return user;
         }
         catch (PortalException e)
