@@ -191,7 +191,6 @@
 			<role-name>user</role-name>
 		</security-role-ref>
 	</portlet>
-	
 	<portlet>
 		<portlet-name>rolelimits</portlet-name>
 		<display-name>rolelimits</display-name>
@@ -256,6 +255,45 @@
 			<title>Application Role</title>
 			<short-title>Application Role</short-title>
 			<keywords>Application Role</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
+		<portlet-name>usergroup</portlet-name>
+		<display-name>usergroup</display-name>
+		<portlet-class>com.alepo.product.ase.extensions.action.UserGroupAction</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/usergroup/usergroup_list.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>Departments</title>
+			<short-title>Departments</short-title>
+			<keywords>Departments</keywords>
 		</portlet-info>
 		<security-role-ref>
 			<role-name>administrator</role-name>
