@@ -24,18 +24,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
-//import org.apache.struts.Globals;
-//import org.apache.struts.action.ActionForm;
-//import org.apache.struts.action.ActionForward;
-//import org.apache.struts.action.ActionMapping;
-
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
-//import com.alepo.product.ase.common.utils.OTPIPBindingSettingsVO;
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
@@ -45,15 +39,9 @@ import com.liferay.portal.kernel.exception.AddressCityException;
 import com.liferay.portal.kernel.exception.AddressStreetException;
 import com.liferay.portal.kernel.exception.AddressZipException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-//import com.liferay.portal.kernel.exception.ContactFirstNameException;
-//import com.liferay.portal.kernel.exception.ContactLastNameException;
-//import com.liferay.portal.kernel.exception.DuplicateUserEmailAddressException;
-//import com.liferay.portal.kernel.exception.DuplicateUserScreenNameException;
+import com.liferay.portal.kernel.exception.ContactNameException;
 import com.liferay.portal.kernel.exception.PhoneNumberException;
 import com.liferay.portal.kernel.exception.PortalException;
-//import com.liferay.portal.kernel.exception.ReservedUserEmailAddressException;
-//import com.liferay.portal.kernel.exception.ReservedUserIdException;
-//import com.liferay.portal.kernel.exception.ReservedUserScreenNameException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.exception.UserEmailAddressException;
 import com.liferay.portal.kernel.exception.UserIdException;
@@ -83,14 +71,17 @@ import com.liferay.portal.kernel.service.PasswordPolicyLocalServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextFactory;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
-//import com.liferay.portlet.admin.util.AdminUtil;
-//import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
-//import com.liferay.portlet.enterpriseadmin.util.EnterpriseAdminUtil;
-//import com.liferay.util.UniqueList;
+import com.liferay.users.admin.kernel.util.UsersAdminUtil;
+import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
+import com.liferay.portlet.admin.util.AdminUtil;
+import com.liferay.portlet.internal.InvokerPortletImpl;
+
+
 
 // TODO: Auto-generated Javadoc
 /**
@@ -156,12 +147,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 e = ex;
             }
-            if (e instanceof DuplicateUserScreenNameException)
+            if (e instanceof UserScreenNameException.MustNotBeDuplicate)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-screen-name-you-requested-is-already-taken"));
             }
-            else if (e instanceof ReservedUserScreenNameException)
+            else if (e instanceof UserScreenNameException.MustNotBeReserved)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-screen-name-you-requested-is-reserved"));
@@ -171,12 +162,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "Please enter a valid User ID."));
             }
-            else if (e instanceof DuplicateUserEmailAddressException)
+            else if (e instanceof UserEmailAddressException.MustNotBeDuplicate)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-email-address-you-requested-is-already-taken"));
             }
-            else if (e instanceof ReservedUserEmailAddressException)
+            else if (e instanceof UserEmailAddressException.MustNotBeReserved)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-email-address-you-requested-is-reserved"));
@@ -186,12 +177,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "please-enter-a-valid-email-address"));
             }
-            else if (e instanceof ContactFirstNameException)
+            else if (e instanceof ContactNameException.MustHaveFirstName)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "please-enter-a-valid-first-name"));
             }
-            else if (e instanceof ContactLastNameException)
+            else if (e instanceof ContactNameException.MustHaveLastName)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "please-enter-a-valid-last-name"));
@@ -201,7 +192,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-user-id-you-requested-is-already-taken"));
             }
-            else if (e instanceof ReservedUserIdException)
+            else if (e instanceof UserIdException.MustNotBeReserved)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "the-user-id-you-requested-is-reserved"));
@@ -232,14 +223,14 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             else if (e instanceof UserPasswordException)
             {
                 UserPasswordException upe = (UserPasswordException) e;
-                if (upe.getType() == UserPasswordException.PASSWORD_ALREADY_USED)
+                if (upe instanceof UserPasswordException.MustNotBeRecentlyUsed)
                 {
                     long userId = ParamUtil.getLong(req, "p_u_i_d");
                     PasswordPolicy passwordPolicy = PasswordPolicyLocalServiceUtil.getPasswordPolicyByUserId(userId);
                     throw new AlepoCustomException(ADD_AGENT_FAILED, LanguageUtil.format(request.getLocale(),
                             "that-password-has-already-been-used-please-enter-in-a-different-password", passwordPolicy.getHistoryCount()), e);
                 }
-                else if (upe.getType() == UserPasswordException.PASSWORD_CONTAINS_TRIVIAL_WORDS)
+                else if (upe instanceof UserPasswordException.MustNotBeTrivial)
                 {
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                             LanguageUtil.get(
@@ -247,12 +238,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                                             request),
                             "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters"));
                 }
-                if (upe.getType() == UserPasswordException.PASSWORD_INVALID)
+                if upe instanceof UserPasswordException.PASSWORD_INVALID)
                 {
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                             LanguageUtil.get(PortalUtil.getLocale(request), "that-password-is-invalid-please-enter-in-a-different-password"));
                 }
-                else if (upe.getType() == UserPasswordException.PASSWORD_LENGTH)
+                else if (upe instanceof UserPasswordException.MustBeLonger)
                 {
                     PasswordPolicy passwordPolicy = null;
                     user = PortalUtil.getSelectedUser(req, false);
@@ -272,17 +263,17 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e, LanguageUtil.get(PortalUtil.getLocale(request),
                             "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters"));
                 }
-                if (upe.getType() == UserPasswordException.PASSWORD_NOT_CHANGEABLE)
+                if (upe instanceof UserPasswordException.MustNotBeChanged)
                 {
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                             LanguageUtil.get(PortalUtil.getLocale(request), "your-password-cannot-be-changed"));
                 }
-                else if (upe.getType() == UserPasswordException.PASSWORD_SAME_AS_CURRENT)
+                else if (upe instanceof UserPasswordException.MustNotBeEqualToCurrent)
                 {
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e, LanguageUtil.get(PortalUtil.getLocale(request),
                             "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password"));
                 }
-                if (upe.getType() == UserPasswordException.PASSWORD_TOO_YOUNG)
+                if (upe instanceof UserPasswordException.MustNotBeChangedYet)
                 {
                     user = PortalUtil.getSelectedUser(req, false);
                     PasswordPolicy passwordPolicy = user.getPasswordPolicy();
@@ -296,7 +287,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                                     (passwordPolicy.getMinAge() / 60) + " Minutes", false),
                             e);
                 }
-                else if (upe.getType() == UserPasswordException.PASSWORDS_DO_NOT_MATCH)
+                else if (upe instanceof UserPasswordException.MustMatch)
                 {
                     throw new AlepoCustomException("", ADD_AGENT_FAILED, e, LanguageUtil.get(PortalUtil.getLocale(request),
                             "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password"));
@@ -339,7 +330,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         	User user1 = UserLocalServiceUtil.getUser(userId);
         	long authticatedUserId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN, user1.getScreenName(),oldPassword);
         	if(authticatedUserId == 0)
-        		throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_OLD_PASSWORD_DOESNT_MATCH_ERROR);        	
+        		throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_PASSWORDS_DO_NOT_MATCH_ERROR);        	
         }
         User user = UserLocalServiceUtil.updatePassword(userId, password, confirmPassword, passwordReset);
         //KeyCloakUtil.changePassword(user, password, passwordReset);
@@ -451,32 +442,6 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage());
     }
 
-
-    /**
-     * Renders the specific action.
-     *
-     * @param mapping the mapping
-     * @param form the form
-     * @param config the config
-     * @param req the req
-     * @param res the res
-     * @return the action forward
-     */
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.action.GenericAction#renderSpecific(org.apache.struts.action. ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.RenderRequest, javax.portlet.RenderResponse)
-     */
-    @Override
-    public ActionForward renderSpecific(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest req, RenderResponse res)
-    {
-        ThemeDisplay themeDisplayObj = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
-        themeDisplayObj.setIncludeServiceJs(true);
-        return super.renderSpecific(mapping, form, config, req, res);
-    }
-
-
     /**
      * Updates the user.
      * 
@@ -534,10 +499,10 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         List<UserGroupRole> userGroupRoles = getUserGroupRoles(actionRequest);
         long[] userGroupIds = getLongArray(actionRequest, "userGroupsSearchContainerPrimaryKeys");
         boolean sendEmail = true;
-        List<Address> addresses = EnterpriseAdminUtil.getAddresses(actionRequest);
-        List<EmailAddress> emailAddresses = EnterpriseAdminUtil.getEmailAddresses(actionRequest);
-        List<Phone> phones = EnterpriseAdminUtil.getPhones(actionRequest);
-        List<Website> websites = EnterpriseAdminUtil.getWebsites(actionRequest);
+        List<Address> addresses = UsersAdminUtil.getAddresses(actionRequest);
+        List<EmailAddress> emailAddresses = UsersAdminUtil.getEmailAddresses(actionRequest);
+        List<Phone> phones = UsersAdminUtil.getPhones(actionRequest);
+        List<Website> websites = UsersAdminUtil.getWebsites(actionRequest);
         List<AnnouncementsDelivery> announcementsDeliveries = getAnnouncementsDeliveries(actionRequest);
         ServiceContext serviceContext = ServiceContextFactory.getInstance(User.class.getName(), actionRequest);
         User user = null;
@@ -548,7 +513,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         if (cmd.equals("processCreate"))
         {
             // Add user
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, SystemUserExtendedImpl.class);
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3",0));
             User creatorUser = PortalUtil.getUser(actionRequest);
             user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser.getUserId(), themeDisplay.getCompanyId(), false, password1, password2,
@@ -561,7 +526,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         else if (cmd.equals("processAccountUpdate"))
         {// Update user
             user = PortalUtil.getSelectedUser(actionRequest, false);
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, SystemUserExtendedImpl.class);
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
             extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3",0));
             try
@@ -609,7 +574,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         {
             // Update user
             user = PortalUtil.getSelectedUser(actionRequest, false);
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, SystemUserExtendedImpl.class);
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
             extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3",0));
             try
@@ -649,7 +614,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 }
             }
         }
-        boolean userActiveFlag=user.getActive();
+        boolean userActiveFlag=user.isActive();
         boolean userLockoutFlag=user.getLockout();
         if(!StringUtils.isEmpty(actionRequest.getParameter("userActive"))){
         	userActiveFlag = ParamUtil.getBoolean(actionRequest, "userActive");
@@ -711,7 +676,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
      */
     public static List<UserGroupRole> getUserGroupRoles(PortletRequest portletRequest) throws SystemException, PortalException
     {
-        List<UserGroupRole> userGroupRoles = new UniqueList<UserGroupRole>();
+        List<UserGroupRole> userGroupRoles = UserGroupRoleLocalServiceUtil.getUserGroupRoles(0L);
         long[] groupRolesRoleIds = StringUtil.split(ParamUtil.getString(portletRequest, "groupRolesRoleIds"), 0L);
         long[] groupRolesGroupIds = StringUtil.split(ParamUtil.getString(portletRequest, "groupRolesGroupIds"), 0L);
         if (groupRolesGroupIds.length != groupRolesRoleIds.length)
@@ -730,8 +695,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 continue;
             }
-            UserGroupRole userGroupRole = new UserGroupRoleLocal();
-            Role entityImpl = RoleLocalServiceUtil.createRole(0L);
+            UserGroupRole userGroupRole = UserGroupRoleLocalServiceUtil.createUserGroupRole(0L);
             userGroupRole.setUserId(userId);
             userGroupRole.setGroupId(groupRolesGroupIds[i]);
             userGroupRole.setRoleId(groupRolesRoleIds[i]);

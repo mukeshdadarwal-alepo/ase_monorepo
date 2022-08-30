@@ -58,4 +58,5 @@ dependencies {
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:liferay-extension:liferay-extension-api")
     compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
 }
