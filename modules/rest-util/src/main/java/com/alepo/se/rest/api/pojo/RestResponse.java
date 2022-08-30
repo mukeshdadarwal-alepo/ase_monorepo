@@ -7,8 +7,12 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 
 import javax.ws.rs.core.Response;
 
@@ -34,6 +38,8 @@ public class RestResponse
     private static final Object ERRORCODE_EQUAL = "errorCode=";
     /** The Constant ERROR_MESSAGE_EQUAL. */
     private static final Object ERROR_MESSAGE_EQUAL = ", errorMessage=";
+    // The same set is member is of delegateResponse
+    private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
 
 
     /**
@@ -217,7 +223,7 @@ public class RestResponse
          * what data is returned should not depend on the erroCode , it should return all
          * data received from delegateResponse
          */
-        if (getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_SUCCESS))))
+        if (successStatusCodes.contains(GetterUtil.getLong(getErrorCode(), -1)))
         {
             return httpResponse(200, withErrorCode);
         }
