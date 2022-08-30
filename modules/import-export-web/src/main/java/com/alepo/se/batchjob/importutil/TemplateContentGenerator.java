@@ -8,6 +8,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -23,7 +24,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
-
 
 
 public class TemplateContentGenerator
@@ -71,10 +71,8 @@ public class TemplateContentGenerator
             {
                 try
                 {
-                    String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1,
-                            entity.toString().length());
-                    Class<?> entityClass = Class.forName("com.alepo.aaa.ems.server.model.impl." + entitySimpleName
-                            + "ModelImpl");
+                    String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1, entity.toString().length());
+                    Class<?> entityClass = Class.forName("com.alepo.aaa.ems.server.model.impl." + entitySimpleName + "ModelImpl");
                     Field tableColumnField = entityClass.getDeclaredField("TABLE_NAME");
                     tableColumnField.setAccessible(true);
                     String tableName = (String) tableColumnField.get(null);
@@ -106,8 +104,7 @@ public class TemplateContentGenerator
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
             {
-                String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1,
-                        entity.toString().length());
+                String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1, entity.toString().length());
                 tablesList.add(entitySimpleName);
             }
         }
@@ -169,13 +166,13 @@ public class TemplateContentGenerator
     public static String parseDataType(String dataType)
     {
         String parseDataType = "";
-        if (dataType.equals("VARCHAR") || dataType.equals("VARCHAR2") || dataType.equals("CHAR2")
-                || dataType.equals("CHAR") || dataType.equals("LONGNVARCHAR"))
+        if (dataType.equals("VARCHAR") || dataType.equals("VARCHAR2") || dataType.equals("CHAR2") || dataType.equals("CHAR")
+                || dataType.equals("LONGNVARCHAR"))
         {
             parseDataType = "[S]";
         }
-        else if (dataType.equals("INTEGER") || dataType.equals("DOUBLE") || dataType.equals("DECIMAL")
-                || dataType.equals("NUMBER") || dataType.equals("TINYINT UNSIGNED"))
+        else if (dataType.equals("INTEGER") || dataType.equals("DOUBLE") || dataType.equals("DECIMAL") || dataType.equals("NUMBER")
+                || dataType.equals("TINYINT UNSIGNED"))
         {
             parseDataType = "[N]";
         }
@@ -202,8 +199,7 @@ public class TemplateContentGenerator
     public static Map<String, String> columnNameList(String tableName) throws Exception
     {
         Map<String, String> columnMap = new HashMap<String, String>();
-        Class<?> entity = Class.forName("com.alepo.aaa.ems.server.model.impl." + entityClassMap_.get(tableName)
-                + "ModelImpl");
+        Class<?> entity = Class.forName("com.alepo.aaa.ems.server.model.impl." + entityClassMap_.get(tableName) + "ModelImpl");
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
         tableColumnField.setAccessible(true);
         Object[][] rows = (Object[][]) tableColumnField.get(null);
@@ -218,7 +214,8 @@ public class TemplateContentGenerator
         return columnMap;
     }
 
-    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert)
+
+    public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
         String[] dataValues = new String[dataToInsert.size()];
@@ -236,11 +233,11 @@ public class TemplateContentGenerator
                 try
                 {
                     // code to check for valid banks
-                    if (columns[i].contains("Bank") && null!=_columnData[i] && _columnData[i].contains(":"))
+                    if (columns[i].contains("Bank") && null != _columnData[i] && _columnData[i].contains(":"))
                     {
                         String[] bankName = _columnData[i].split(":");
-                        List<Object> bankList = CustomQueryLocalServiceUtil.queryResultSet(
-                                "Select * from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
+                        List<Object> bankList = CustomQueryLocalServiceUtil
+                                .queryResultSet("Select * from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
                         logger.debug("Bank List : " + bankList.toString());
                         if (bankList.size() == 0)
                         {
@@ -252,9 +249,8 @@ public class TemplateContentGenerator
                         }
                         else
                         {
-                            List<Object> bankIndex = CustomQueryLocalServiceUtil.queryResultSet(
-                                    "Select banktypeindex from banktypes where bankname = '" + bankName[0] + "'", null,
-                                    null, null);
+                            List<Object> bankIndex = CustomQueryLocalServiceUtil
+                                    .queryResultSet("Select banktypeindex from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
                             _columnData[i] = _columnData[i].replaceAll(bankName[0], bankIndex.get(0).toString());
                             logger.debug("After replacing bank name with its index [" + _columnData[i] + "]");
                             validBankRecordFlag = true;
@@ -304,18 +300,18 @@ public class TemplateContentGenerator
                         String _dataType = getDataType(columnList.split(",")[i]);
                         if (_dataType.contains("{"))
                         {
-                            String _dateFormat = columnList.substring(columnList.indexOf("{") + 1,
-                                    columnList.indexOf("}"));
+                            String _dateFormat = columnList.substring(columnList.indexOf("{") + 1, columnList.indexOf("}"));
                             if (_dateFormat != null)
-                               //earlier code _columnData[i] = AjaxHelper.getDbDateFormat(_columnData[i], _dateFormat);
+                                // earlier code _columnData[i] =
+                                // AjaxHelper.getDbDateFormat(_columnData[i],
+                                // _dateFormat);
                                 _columnData[i] = AjaxHelper.getDbDateFormat(_columnData[i]);
                         }
                         else
                         {
                             if (!_columnData[i].startsWith("\'") && !_columnData[i].endsWith("\'"))
                             {
-                                _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(
-                                        _columnData[i]));
+                                _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(_columnData[i]));
                             }
                         }
                     }
@@ -323,8 +319,7 @@ public class TemplateContentGenerator
                     {
                         if (!_columnData[i].startsWith("\'") && !_columnData[i].endsWith("\'"))
                         {
-                            _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(
-                                    _columnData[i]));
+                            _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(_columnData[i]));
                         }
                     }
                 }
@@ -358,8 +353,8 @@ public class TemplateContentGenerator
             // logger.debug("Column Name : " + column);
             if (column.replaceAll("@", "").split("=").length != 2)
             {
-                returnString.append(column.replaceAll("@", "").substring(column.replaceAll("@", "").indexOf("]") + 1,
-                        column.replaceAll("@", "").length()));
+                returnString.append(
+                        column.replaceAll("@", "").substring(column.replaceAll("@", "").indexOf("]") + 1, column.replaceAll("@", "").length()));
             }
             else
             {
