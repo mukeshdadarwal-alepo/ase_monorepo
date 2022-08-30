@@ -30,6 +30,7 @@ import org.apache.commons.lang.StringUtils;
 public class DelegateResponse implements DelegateResponseIntf
 {
 
+    // The same set is member is of RestResponse
     private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
     /** The keyparam map. */
     private Map<String, Object> keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
