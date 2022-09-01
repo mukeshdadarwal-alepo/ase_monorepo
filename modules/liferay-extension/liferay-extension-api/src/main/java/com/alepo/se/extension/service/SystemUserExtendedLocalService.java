@@ -23,11 +23,17 @@ import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.model.Address;
+import com.liferay.portal.kernel.model.EmailAddress;
 import com.liferay.portal.kernel.model.PersistedModel;
+import com.liferay.portal.kernel.model.Phone;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.Website;
 import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
 import com.liferay.portal.kernel.service.BaseLocalService;
 import com.liferay.portal.kernel.service.PersistedModelLocalService;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.transaction.Isolation;
 import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
@@ -76,6 +82,42 @@ public interface SystemUserExtendedLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public SystemUserExtended addSystemUserExtended(
 		SystemUserExtended systemUserExtended);
+
+	public User addUser(
+			long creatorId, long companyId, boolean autoPassword,
+			String password1, String password2, boolean autoScreenName,
+			String screenName, String emailAddress, String openId,
+			java.util.Locale locale, String languageId, String timeZoneId,
+			String firstName, String middleName, String lastName, int prefixId,
+			int suffixId, boolean male, int birthdayMonth, int birthdayDay,
+			int birthdayYear, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds, long[] userGroupIds,
+			boolean sendEmail, List<Address> addresses,
+			List<EmailAddress> emailAddresses, List<Phone> phones,
+			List<Website> websites,
+			List<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+				announcementsDelivers,
+			ServiceContext serviceContext, long passwordPolicy,
+			SystemUserExtended systemUserExtended)
+		throws SystemException;
+
+	public User addUser(
+			long creatorId, long companyId, boolean autoPassword,
+			String password1, String password2, boolean autoScreenName,
+			String screenName, String emailAddress, String openId,
+			java.util.Locale locale, String languageId, String timeZoneId,
+			String firstName, String middleName, String lastName, int prefixId,
+			int suffixId, boolean male, int birthdayMonth, int birthdayDay,
+			int birthdayYear, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds, long[] userGroupIds,
+			boolean sendEmail, List<Address> addresses,
+			List<EmailAddress> emailAddresses, List<Phone> phones,
+			List<Website> websites,
+			List<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+				announcementsDelivers,
+			ServiceContext serviceContext, long passwordPolicy,
+			SystemUserExtended systemUserExtended, boolean keycloakRequest)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -127,6 +169,8 @@ public interface SystemUserExtendedLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public SystemUserExtended deleteSystemUserExtended(
 		SystemUserExtended systemUserExtended);
+
+	public void deleteUser(long userId) throws PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -254,6 +298,44 @@ public interface SystemUserExtendedLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getSystemUserExtendedsCount();
 
+	public void updateAddresses(
+			long userId, String className, long classPK,
+			List<Address> addresses, ServiceContext serviceContext)
+		throws PortalException, SystemException;
+
+	public void updateEmailAddresses(
+			long userid, String className, long classPK,
+			List<EmailAddress> emailAddresses, ServiceContext serviceContext)
+		throws PortalException, SystemException;
+
+	public User updateMyAccount(
+			long userId, String oldPassword, String newPassword1,
+			String newPassword2, boolean passwordReset,
+			String reminderQueryQuestion, String reminderQueryAnswer,
+			String screenName, String emailAddress, String openId,
+			String languageId, String timeZoneId, String greeting,
+			String comments, String firstName, String middleName,
+			String lastName, int prefixId, int suffixId, boolean male,
+			int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
+			String aimSn, String facebookSn, String icqSn, String jabberSn,
+			String msnSn, String mySpaceSn, String skypeSn, String twitterSn,
+			String ymSn, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds,
+			List<com.liferay.portal.kernel.model.UserGroupRole> userGroupRoles,
+			long[] userGroupIds, List<Address> addresses,
+			List<EmailAddress> emailAddresses, List<Phone> phones,
+			List<Website> websites,
+			List<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+				announcementsDelivers,
+			ServiceContext serviceContext, long passwordPolicy,
+			SystemUserExtended systemUserExtended)
+		throws SystemException;
+
+	public void updatePhones(
+			long userid, String className, long classPK, List<Phone> phones,
+			ServiceContext serviceContext)
+		throws PortalException, SystemException;
+
 	/**
 	 * Updates the system user extended in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -267,5 +349,33 @@ public interface SystemUserExtendedLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public SystemUserExtended updateSystemUserExtended(
 		SystemUserExtended systemUserExtended);
+
+	public User updateUser(
+			long userId, String oldPassword, String newPassword1,
+			String newPassword2, boolean passwordReset,
+			String reminderQueryQuestion, String reminderQueryAnswer,
+			String screenName, String emailAddress, String openId,
+			String languageId, String timeZoneId, String greeting,
+			String comments, String firstName, String middleName,
+			String lastName, int prefixId, int suffixId, boolean male,
+			int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
+			String aimSn, String facebookSn, String icqSn, String jabberSn,
+			String msnSn, String mySpaceSn, String skypeSn, String twitterSn,
+			String ymSn, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds,
+			List<com.liferay.portal.kernel.model.UserGroupRole> userGroupRoles,
+			long[] userGroupIds, List<Address> addresses,
+			List<EmailAddress> emailAddresses, List<Phone> phones,
+			List<Website> websites,
+			List<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+				announcementsDelivers,
+			ServiceContext serviceContext, long passwordPolicy,
+			SystemUserExtended systemUserExtended)
+		throws SystemException;
+
+	public void updateWebsites(
+			long userId, String className, long classPK, List<Website> websites,
+			ServiceContext serviceContext)
+		throws PortalException, SystemException;
 
 }
