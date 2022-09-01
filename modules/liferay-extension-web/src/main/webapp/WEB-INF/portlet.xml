@@ -53,7 +53,7 @@
 		</init-param>
 		<init-param>
 			<name>view-template</name>
-			<value>/liferayusers/view.jsp</value>
+			<value>/liferayusers/agentdetails_list.jsp</value>
 		</init-param>
 		<init-param>
 			<name>config-template</name>

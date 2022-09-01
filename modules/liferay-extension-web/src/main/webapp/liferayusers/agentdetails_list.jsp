@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp" %>
-
+<%@page import="com.liferay.portal.kernel.model.User"%>
 <%
 	String mode = request.getParameter("CMD");
 	String affiliateIndex = null;
@@ -17,7 +17,7 @@
 	
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");
 	addURL.setParameter("CMD", "form");
 	if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
 	    addURL.setParameter("affiliateIndex", affiliateIndex);
@@ -44,7 +44,7 @@
 	
 	Long roleId = 0L;
 	String roleName = "";
-	 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
+	// boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
      
 %>
 
@@ -110,7 +110,7 @@
 		table.user_.userId,
 		table.user_.screenName,
 		table.user_.active_,
-		table.user_.lastlogindate,
+        table.user_.lastlogindate,
 		phoneNumbers,
 		table.user_.createdate,
 		table.user_.modifiedDate,
@@ -124,7 +124,7 @@
 		table.user_.emailAddress,
 		table.user_.active_"
 	queryId="accessProfileTemplate.list" 	
-	languageKeyPrefix= ""
+	languageKeyPrefix= "SYSTEM_USER"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=User.class.getName()%>"
 	hidddenColumnsIndex="0,3,4,5,6,8"
@@ -141,10 +141,6 @@
 	<fnrender columnIndex="2">
 		if(row['active_']== 0 ) return "Inactive";
 		else return "Active";
-	</fnrender>
-	<fnrender columnIndex="4">
-		if(oObj.oSettings.aoColumns[4].bVisible==true) return updatePhoneNo(row['userId']);
-		else return "";
 	</fnrender>
 	<fnrender columnIndex="7">
 		return row['firstName']  + " " + row['lastName']);
