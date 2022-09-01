@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.model.Role"%>
 <%
-	List<Role> items = RoleBasedAccessUtility.getInstance().getRoleList();
 	String roles="(";
 	List<Role> roles_ = user.getRoles();
     for (Role role : roles_)
@@ -19,34 +18,21 @@
 	}
 	roles=roles.substring(0, roles.length()-1);
 	roles+=")";
-	PortletURL renderURL2 = renderResponse.createRenderURL();
-	renderURL2.setParameter("struts_action", "/ase/applicationrole_view");
-	renderURL2.setParameter("CMD", "detail");
 
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("queryId", "applicationRole.list");
 	
 	String appFilter = "table.a.roleId:"+roles+":in";
 	resourceURL.setParameter("appFilter", appFilter);
 	
-	String strutsPath = "/ase/applicationrole_action";
-	actionURL.setParameter("struts_action", strutsPath);
-	actionURL.setParameter("CMD", "deleteRole");
-	
-    String checkBox1 = "<input type='checkbox' name='" + "check' onClick='"  
-            + "checkAll(this);'/>"; 
-    PortletURL editURL = renderResponse.createRenderURL(); 
+    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+            themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     editURL.setParameter("mvcPath", "/applicationrole/applicationrole_form.jsp"); 
     editURL.setParameter("CMD", "edit"); 
     editURL.setParameter("recId", "recId_value");
     editURL.setWindowState(LiferayWindowState.POP_UP);
-    
-    PortletURL addURL = renderResponse.createRenderURL(); 
-    addURL.setParameter("struts_action", strutsPath); 
-    addURL.setParameter("CMD", "form"); 
-    addURL.setWindowState(LiferayWindowState.POP_UP);
-    int countColumn=0;
     
 %>
 
@@ -60,13 +46,6 @@ function getEditUrl(pKey)
 	return z;
 }
 
-
-function renderURL(userId, recId){
-	
-	var url = '<%=editURL%>';
-	url=url.replace('recId_value',recId);
-	return '<a href="' + url + '">' + userId + '</a>'
-}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableApplicationRole"	
@@ -76,6 +55,7 @@ function renderURL(userId, recId){
 		table.b.parentrole,
 		checkBox"
 	queryId="applicationRole.list" 	
+	sAjaxSource="<%=resourceURL.toString() %>"
 	languageKeyPrefix= "APPLICATION_ROLE"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=RoleMapping.class.getName()%>"
