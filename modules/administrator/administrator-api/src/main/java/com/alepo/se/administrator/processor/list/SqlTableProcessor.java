@@ -306,7 +306,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.trace("{ rowCount: " + items.size() + "}");
             if (items.isEmpty())
             {
-                throw new NoRecordFoundException();
+                throw new NoRecordFoundException(operation);
             }
             int i = 0;
             Map<String, String>[] rowMap = new Map[items.size()];
