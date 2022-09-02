@@ -92,7 +92,7 @@ public class PipelineWorkflowPortlet extends GenericPortlet
     private ActionResponseClass deletePipelineOperation(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         ActionResponseClass response = super.processSpecific(req, url, entity);
-        if (response.getStatusCode() == 0)
+        if (response.isSucceeded())
         {
             DelegateHandler.getInstance().deleteDelegates(ParamUtil.getString(req, "operationName"));
         }
