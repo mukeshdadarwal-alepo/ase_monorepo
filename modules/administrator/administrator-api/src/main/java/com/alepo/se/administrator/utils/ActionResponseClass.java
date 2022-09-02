@@ -5,14 +5,19 @@ package com.alepo.se.administrator.utils;
 
 import com.liferay.portal.kernel.json.JSONObject;
 
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ActionResponse represents the portlet response to an action request. 
+ * The class ActionResponse represents the portlet response to an action request.
  */
 public class ActionResponseClass
 {
 
+    // The same set is member is of RestResponse
+    private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
     /** The status code. */
     private long statusCode;
     /** The status text. */
@@ -195,5 +200,15 @@ public class ActionResponseClass
         Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(_operation, statusKey, args);
         this.statusCode = status.getStatusCode();
         this.statusText = status.getStatusMessage();
+    }
+
+    private Set<Long> getSuccessStatusCodes()
+    {
+        return successStatusCodes;
+    }
+
+    public boolean isSucceeded()
+    {
+        return this.getSuccessStatusCodes().contains(this.getStatusCode());
     }
 }
