@@ -83,3 +83,6 @@ BeanShell@|@BeanShellProcessor
 import com.alepo.se.workflow.license.LicenseValidator;
 LicenseValidator.getInstance().reload();
 </beanshell>
+
+[clearCache]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
