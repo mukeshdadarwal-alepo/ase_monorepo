@@ -103,4 +103,6 @@ public class StringPoolExt extends StringPool
     public static final String ROWMAP = "rowMap";
     /** The Constant String. */
     public static final String LISTNAME = "listName";
+    public static final String GTE = "gte";
+    public static final String LTE = "lte";
 }
