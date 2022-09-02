@@ -14,6 +14,8 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
@@ -185,7 +187,8 @@ public class RestConverter
     {
         DelegateContext context = new DelegateContext();
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
-            return entry.getValue().size() > 0 && (entry.getValue().get(0) != null);
+            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0
+                    && (entry.getValue().get(0) != null && String.valueOf(entry.getValue().get(0)).length() != 0);
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
         try
