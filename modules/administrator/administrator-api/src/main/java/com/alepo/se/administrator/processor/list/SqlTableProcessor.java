@@ -400,7 +400,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String processKey(String key)
     {
-        return key.replace(IPSTRING, "").replace("[d]", "");
+        return key.replace(IPSTRING, "").replace("[d]", "").replace("[b]", "");
     }
 
 
@@ -635,6 +635,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             if (key.contains("[d]"))
             {
                 return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DABABASE_DATE_FORMAT).parse(String.valueOf(value)));
+            }
+            else if (key.contains("[b]"))
+            {
+                return String.valueOf(GetterUtil.getBoolean(value));
             }
             else if (String.valueOf(value).startsWith("$"))
             {
