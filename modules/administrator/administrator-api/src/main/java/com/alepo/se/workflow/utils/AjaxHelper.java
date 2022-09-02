@@ -148,7 +148,7 @@ public class AjaxHelper
         {
             return "<";
         }
-        else if (searchCondition.equalsIgnoreCase(StringPoolExt.LE))
+        else if (searchCondition.equalsIgnoreCase(StringPoolExt.LE) || searchCondition.equalsIgnoreCase(StringPoolExt.LTE))
         {
             return "<=";
         }
@@ -156,7 +156,7 @@ public class AjaxHelper
         {
             return ">";
         }
-        else if (searchCondition.equalsIgnoreCase(StringPoolExt.GE))
+        else if (searchCondition.equalsIgnoreCase(StringPoolExt.GE) || searchCondition.equalsIgnoreCase(StringPoolExt.GTE))
         {
             return ">=";
         }
