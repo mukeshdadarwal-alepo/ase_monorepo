@@ -227,10 +227,17 @@ public class RestResponse
         {
             return httpResponse(200, withErrorCode);
         }
+        // ATDD is check for response body with errorCode 204 , instead of relying on http
+        // error code, so following check is commented
         else if (getErrorCode()
-                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND))))
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND)))
+        // || getErrorCode()
+        // .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK,
+        // BasicErrorCodes.KEY_RECORD_NOT_FOUND)))
+        )
         {
-            return Response.status(204).build();
+            // return Response.status(204).build();
+            return httpResponse(204, withErrorCode);
         }
         else if (getErrorCode()
                 .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_UNKNOWN_ERROR))))
@@ -247,6 +254,12 @@ public class RestResponse
                 .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE))))
         {
             return httpResponseWithMessage(403);
+        }
+        else if (getErrorCode()
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RESOURCE_NOT_FOUND)))
+                || getErrorCode().equals("resourceNotFound"))
+        {
+            return httpResponseWithMessage(404);
         }
         else if (getErrorCode().equals(String
                 .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_USER_NOT_ALLOWED_TO_PERFORM_OPERATION))))

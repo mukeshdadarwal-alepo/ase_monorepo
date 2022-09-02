@@ -38,6 +38,9 @@ import org.apache.commons.lang.StringUtils;
 public class RestConverter
 {
 
+    private static final Log logger_ = LogFactoryUtil.getLog(RestConverter.class);
+
+
     /**
      * Creates the response object.
      *
@@ -187,8 +190,7 @@ public class RestConverter
     {
         DelegateContext context = new DelegateContext();
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
-            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0
-                    && (entry.getValue().get(0) != null && String.valueOf(entry.getValue().get(0)).length() != 0);
+            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
         try
