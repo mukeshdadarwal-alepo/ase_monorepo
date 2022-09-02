@@ -48,6 +48,7 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
         String value = getConfigurationParamName();
         String[] param = value.split(",");
         DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         String inputkey = StringPool.BLANK;
         try
         {
@@ -94,7 +95,6 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      */
     private DelegateResponse checkNumber(String key_, DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
     {
-        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         if (ctx.getValue(key_) != null && ctx.containsKey(key_))
         {
             if (StringUtils.isEmpty(String.valueOf(ctx.getValue(key_))))

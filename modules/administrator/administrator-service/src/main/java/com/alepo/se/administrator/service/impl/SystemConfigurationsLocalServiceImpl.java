@@ -146,11 +146,12 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      */
     public void clearCache()
     {
-        logger.debug("Clearing SystemConfigurations cache...");
+        logger.debug("Before clearing SystemConfigurations cache..." + cacheValues.size());
         synchronized (cacheValues)
         {
             cacheValues.clear();
         }
+        logger.debug("After clearing SystemConfigurations cache..." + cacheValues.size());
     }
 
 
