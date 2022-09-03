@@ -1,25 +1,36 @@
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupDisplayTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupSearch"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearch"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+<%@page import="com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
+<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupDisplayTerms"%>
+<%@page import="com.liferay.portlet.usersadmin.search.GroupSearchTerms"%>
+<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupSearch"%>
+<%@page import="com.liferay.portlet.usersadmin.search.GroupSearch"%>
 <%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
 <%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
 <%@page import="com.liferay.portal.util.PropsValues"%>
 <%@page import="com.liferay.portal.service.*"%>
 <%@page import="com.liferay.portal.model.*"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.alepo.product.ase.model.SystemUserExtended"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
+<%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
+<%@page import="com.alepo.se.extension.model.SystemUserExtended"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.model.Role"%>
+<%@page import="com.liferay.portal.kernel.model.Contact"%>
+<%@page import="com.liferay.portal.kernel.model.Address"%>
+<%@page import="com.liferay.portal.kernel.model.Phone"%>
+<%@page import="com.liferay.portal.kernel.model.Group"%>
+<%@page import="com.liferay.portal.kernel.model.UserGroup"%>
+<%@page import="com.liferay.portal.kernel.model.Address"%>
+<%@page import="com.liferay.portal.kernel.model.PasswordPolicy"%>
+<%@page import="com.liferay.portal.kernel.model.ListType"%>
+<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
 <%@ include file="../init.jsp" %>
 
 <style type="text/css">
@@ -47,7 +58,7 @@
 	String affiliateType = ParamUtil.getString(renderRequest, "affiliateType");
 	String adminRole="";
 	//
-	boolean isAffiliateLoggedIn=LiferayExtensionHelper.getLoggedInAffiliateIndex()>0?true:false;
+	boolean isAffiliateLoggedIn= LiferayExtensionHelper.getLoggedInAffiliateIndex()>0?true:false;
 	boolean isAffiliateAdminLoggedIn=false;
 	RoleBasedAccessUtility rbaInstance = RoleBasedAccessUtility.getInstance();
 	Map<String, Long> applicationRoleMap = rbaInstance.getApplicationRoleMap(user.getUserId());
@@ -88,7 +99,9 @@
 	actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
 	
 	Map<String,Integer> phoneTypeMap = new HashMap<String,Integer>();
-	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
+	//List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
+	//Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direcF value has been used here.
+	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".phone");
 	for(ListType phType : phoneTypes){
 		phoneTypeMap.put(phType.getName(),phType.getListTypeId());
 	}
@@ -300,10 +313,10 @@
                         portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
                         SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
                         
-                        UserGroupSearchTerms displayTerms = (UserGroupSearchTerms)searchContainerGroup.getSearchTerms();
+                        UserGroupDisplayTerms displayTerms = (UserGroupDisplayTerms)searchContainerGroup.getSearchTerms();
                         LinkedHashMap groupParamsGroup = new LinkedHashMap();
                         int maxUserGroupLimit = 999;
-                        List<UserGroup> userGroups  = UserGroupLocalServiceUtil.search(company.getCompanyId(), displayTerms.getName(), displayTerms.getDescription(), groupParamsGroup, searchContainerGroup.getStart(), maxUserGroupLimit, searchContainerGroup.getOrderByComparator());			
+                        List<UserGroup> userGroups  = UserGroupLocalServiceUtil.search(company.getCompanyId(), displayTerms.getName(), displayTerms.getDescription(), groupParamsGroup, false, searchContainerGroup.getStart(), searchContainerGroup.getEnd(), searchContainerGroup.getOrderByComparator());			
                         				
                         %>
                      <alepo-core:td>
@@ -334,7 +347,7 @@
                         
                         LinkedHashMap groupParams = new LinkedHashMap();
                         
-                        List<Group> groups  = GroupLocalServiceUtil.search(company.getCompanyId(), searchTerms.getName(), searchTerms.getDescription(), groupParams, searchContainer.getStart(), searchContainer.getEnd(), searchContainer.getOrderByComparator());			
+                        List<Group> groups  = GroupLocalServiceUtil.search(company.getCompanyId(), searchTerms.getName(), searchTerms.getDescription(), groupParams, false, searchContainer.getStart(), searchContainer.getEnd(), searchContainer.getOrderByComparator());			
                         %>
                      <alepo-core:td>
                         <label>
@@ -696,7 +709,9 @@
                <input type="hidden" value="1,2,3" name="<portlet:namespace/>phonesIndexes">
                <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
                <%
-                  List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
+                  //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
+           	      //Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
+                  List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".address");
                   	for (ListType suffix : addressTypes) {
                   	if(suffix.getName().equalsIgnoreCase("Business")){	
                   %>

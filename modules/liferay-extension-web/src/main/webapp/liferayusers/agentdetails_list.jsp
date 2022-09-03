@@ -1,51 +1,105 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.model.User"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.liferay.portal.kernel.model.Role" %>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal" %>
 <%
-	String mode = request.getParameter("CMD");
-	String affiliateIndex = null;
-	int affiliateType = ParamUtil.getInteger(renderRequest, "affiliateType",0);
-	
-	if (mode != null && mode.equals("ajaxRender")) {
-		mode = request.getParameter("mode");
-	}
-	
-	if(request.getParameter("affiliateIndex") != null){
-		affiliateIndex = request.getParameter("affiliateIndex");
-	}
-	actionURL.setParameter("CMD", "processDelete");
-	actionURL.setParameter("ENTITY", User.class.getName());
-	
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");
-	addURL.setParameter("CMD", "form");
-	if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
-	    addURL.setParameter("affiliateIndex", affiliateIndex);
-	    addURL.setParameter("affiliateType", affiliateType+"");
-	}
-	addURL.setWindowState(LiferayWindowState.NORMAL);
-	
-	String strutsPath1 = "/ase/usersimport_action";
-	PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	importURL.setParameter("mvcPath", "/usersimport/usersimport_view.jsp");
-	importURL.setParameter("CMD", "userimport");
-	importURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	resourceURL.setParameter("BLOCK_MODE", "true");
-	
-    Map<Long,String> affiliateAdminRoleMap = RoleBasedAccessUtility.getInstance().getAffiliateAdminRoleMap();
-	Map<Long,String> systemAdminRoleMap = RoleBasedAccessUtility.getInstance().getSystemAdminRoleMap(); 
-	systemAdminRoleMap.putAll(affiliateAdminRoleMap);
-	Set<Long> keySet = systemAdminRoleMap.keySet();
-	Set<Long> keyAffiliateAdminRoleSet = affiliateAdminRoleMap.keySet();
-	
-	Long roleId = 0L;
-	String roleName = "";
-	// boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
-     
+    // Code Added from agentdetails_search.jsp till try-catch block
+    String affiliateIndex = ParamUtil.getString(request, "affiliateIndex");
+    String affiliateType_ = ParamUtil.getString(renderRequest, "affiliateType");
+    
+    String adminRole = "";
+    RoleBasedAccessUtility rbaInstance = RoleBasedAccessUtility.getInstance();
+    Map<String, Long> applicationRoleMap = rbaInstance.getApplicationRoleMap(user.getUserId());
+    Map<String, Long> affiliateRolesMap = rbaInstance.getAffiliateAdminRoleIdNameMap();
+    
+    for (String roleId : affiliateRolesMap.keySet())
+    {
+        if (applicationRoleMap.containsKey(roleId))
+        {
+            applicationRoleMap.remove(roleId);
+        }
+    }
+    try
+    {
+        if (!StringUtils.isEmpty(affiliateIndex))
+        {
+            applicationRoleMap.clear();
+            adminRole = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PartnerTypeRoleMap", affiliateType_);
+            Role role = RoleLocalServiceUtil.getRole(CompanyThreadLocal.getCompanyId(), adminRole);
+            rbaInstance.getChildRoleByParentRole(role.getName(), applicationRoleMap);
+        }
+    }
+    catch (Exception e)
+    {
+    }
+    
+    String mode = request.getParameter("CMD");
+    int affiliateType = ParamUtil.getInteger(renderRequest, "affiliateType", 0);
+    
+    if (mode != null && mode.equals("ajaxRender"))
+    {
+        mode = request.getParameter("mode");
+    }
+    
+    if (request.getParameter("affiliateIndex") != null)
+    {
+        affiliateIndex = request.getParameter("affiliateIndex");
+    }
+    
+    actionURL.setParameter("CMD", "processDelete");
+    actionURL.setParameter("ENTITY", User.class.getName());
+    
+    PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
+            PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath", "/liferayusers/agentdetails_form.jsp");
+    addURL.setParameter("CMD", "form");
+    
+    if (affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex))
+    {
+        addURL.setParameter("affiliateIndex", affiliateIndex);
+        addURL.setParameter("affiliateType", affiliateType + "");
+    }
+    
+    addURL.setWindowState(LiferayWindowState.NORMAL);
+    String strutsPath1 = "/ase/usersimport_action";
+    PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
+            PortletRequest.RENDER_PHASE);
+    importURL.setParameter("mvcPath", "/usersimport/usersimport_view.jsp");
+    importURL.setParameter("CMD", "userimport");
+    importURL.setWindowState(LiferayWindowState.POP_UP);
+    
+    ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
+            PortletRequest.RESOURCE_PHASE);
+    resourceURL.setParameter("BLOCK_MODE", "true");
+    
+    Map<Long, String> affiliateAdminRoleMap = RoleBasedAccessUtility.getInstance().getAffiliateAdminRoleMap();
+    Map<Long, String> systemAdminRoleMap = RoleBasedAccessUtility.getInstance().getSystemAdminRoleMap();
+    
+    systemAdminRoleMap.putAll(affiliateAdminRoleMap);
+    Set<Long> keySet = systemAdminRoleMap.keySet();
+    Set<Long> keyAffiliateAdminRoleSet = affiliateAdminRoleMap.keySet();
+    Long roleId = 0L;
+    // boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
+    
+    String queryId = null;
+    if (affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex))
+    {
+        queryId = "liferayextension.systemaffiliateusers";
+    }
+    else
+    {
+        queryId = "liferayextension.systemusers";
+    }
+    
+    StringBuilder mapStringBuilder = new StringBuilder(",");
+    for (String roleName : applicationRoleMap.keySet())
+    {
+        mapStringBuilder.append(applicationRoleMap.get(roleName));
+        mapStringBuilder.append("=");
+        mapStringBuilder.append(applicationRoleMap.get(roleName));
+        mapStringBuilder.append(",");
+    }
 %>
 
 <script type="text/javascript">	
@@ -103,6 +157,19 @@
         });
         return data;
 	}
+	
+	function pushfunction(formId, data){
+    	<% if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)){ %>
+		  { 
+			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>}
+		<% }else {%>
+				  { data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ "0"  }
+		<% } %>
+	}
+	
+	function importUser() {
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS" />','<%=importURL.toString()%>');
+	}  
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
@@ -117,15 +184,19 @@
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
+		table.role_.name,
 		checkbox"
 	searchColumns="
 		table.user_.userId,
 		table.user_.firstName,
+		table.role_.name,
 		table.user_.emailAddress,
 		table.user_.active_"
-	queryId="accessProfileTemplate.list" 	
+	queryId="<%=queryId%>" 
+	sAjaxSource="<%=resourceURL.toString()%>"
+	beforecallbackfunction="pushfunction"	 	
 	languageKeyPrefix= "SYSTEM_USER"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	hidddenColumnsIndex="0,3,4,5,6,8"
 	sortedColumnIndex="1,2"
@@ -135,6 +206,12 @@
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+	<searchColumnValues columnName="table.role_.name">
+	=All,<%=mapStringBuilder.toString()%> 
+	</searchColumnValues>
+	<searchColumnValues columnName="table.user_.active_">
+	=Select,1=True,0=False
+	</searchColumnValues>
 	<fnrender columnIndex="1">
 	    return editURL(row['userId'], row['screenName']);
 	</fnrender>
@@ -143,8 +220,10 @@
 		else return "Active";
 	</fnrender>
 	<fnrender columnIndex="7">
-		return row['firstName']  + " " + row['lastName']);
+		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
-	
+	<actionHTML>
+	<alepo-core:button id="importUser" class="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="importUser();"/>
+	</actionHTML>
 	
 </alepo-datatable:datatable>	
