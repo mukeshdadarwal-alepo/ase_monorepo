@@ -4,7 +4,7 @@
 	jQuery(document).ready(function() {
 		$('#update-admin').click(function(){
 			$.ajax({
-						url:  '<%=ctxPath%>/html/agentdetails/setupAdmin.jsp',
+						url:  '<%=ctxPath%>/liferayusers/setupAdmin.jsp',
 						type: 'POST', 
 						dataType: 'json',
 						beforeSend: function(){

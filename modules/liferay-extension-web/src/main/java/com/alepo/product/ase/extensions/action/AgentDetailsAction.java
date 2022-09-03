@@ -428,7 +428,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
      */
     public ActionResponseClass processDeleteUser(ActionRequest req) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         if ((pKeys != null) && (pKeys.length != 0))
         {
             for (int i = 0; i < pKeys.length; i++)

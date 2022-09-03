@@ -103,7 +103,7 @@
 	//Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direcF value has been used here.
 	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".phone");
 	for(ListType phType : phoneTypes){
-		phoneTypeMap.put(phType.getName(),phType.getListTypeId());
+		phoneTypeMap.put(phType.getName(),((Number)phType.getListTypeId()).intValue());
 	}
 	
 	long selectedUserIndex = ParamUtil.getLong(renderRequest,"p_u_i_d");	
@@ -217,9 +217,12 @@
 		ipBindingSettings = "2";
 	}
 	
-	renderURL.setParameter("CMD","changepassword");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
+	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL1.setParameter("CMD","changepassword");
+	renderURL1.setParameter("mvcPath", "/liferayusers/agentdetails_changepassword_form.jsp");
+	renderURL1.setWindowState(LiferayWindowState.POP_UP);
+	renderURL1.setParameter("p_u_i_d",selectedUser.getUserId()+"");
 %>
 
 
@@ -273,7 +276,7 @@
                         <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="popup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="popup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>
@@ -442,7 +445,7 @@
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                         <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers"/>
+                         <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("Mobile") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
@@ -756,7 +759,7 @@
         <%}else{ %>
           	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
         <% }%>
-         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
+         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
       </div>
       <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
    </form>

@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.alepo.product.ase.model.SystemUserExtended"%>
+<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
+<%@page import="com.alepo.se.extension.model.SystemUserExtended"%>
 <%@ include file="../init.jsp"%>
 
 <%	
-	actionURL.setParameter("struts_action", "/ase/agentdetails_action");	
+	//actionURL.setParameter("mvcPath", "/ase/agentdetails_action");	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL.setParameter("CMD", "processChangePassword");
 	

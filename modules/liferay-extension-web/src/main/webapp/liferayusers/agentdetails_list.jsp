@@ -80,7 +80,7 @@
     Set<Long> keySet = systemAdminRoleMap.keySet();
     Set<Long> keyAffiliateAdminRoleSet = affiliateAdminRoleMap.keySet();
     Long roleId = 0L;
-    // boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
+    // boolean isMysql = (DBUtil.getInstance().getType() == "mysql");
     
     String queryId = null;
     if (affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex))
@@ -95,9 +95,9 @@
     StringBuilder mapStringBuilder = new StringBuilder(",");
     for (String roleName : applicationRoleMap.keySet())
     {
-        mapStringBuilder.append(applicationRoleMap.get(roleName));
+        mapStringBuilder.append(roleName);
         mapStringBuilder.append("=");
-        mapStringBuilder.append(applicationRoleMap.get(roleName));
+        mapStringBuilder.append(roleName);
         mapStringBuilder.append(",");
     }
 %>
@@ -174,10 +174,10 @@
 		table.user_.userId,
 		table.user_.screenName,
 		table.user_.active_,
-        table.user_.lastlogindate,
+        [d]table.user_.lastlogindate,
 		phoneNumbers,
-		table.user_.createdate,
-		table.user_.modifiedDate,
+		[d]table.user_.createdate,
+		[d]table.user_.modifiedDate,
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
@@ -191,7 +191,6 @@
 		table.user_.active_"
 	queryId="<%=queryId%>" 
 	sAjaxSource="<%=resourceURL.toString()%>"
-	beforecallbackfunction="pushfunction"	 	
 	languageKeyPrefix= "SYSTEM_USER"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
@@ -219,6 +218,7 @@
 	<fnrender columnIndex="7">
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
+	
 	<actionHTML>
 	    <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
 	</actionHTML>
