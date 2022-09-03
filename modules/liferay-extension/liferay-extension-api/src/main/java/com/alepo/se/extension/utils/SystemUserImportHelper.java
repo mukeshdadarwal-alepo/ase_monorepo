@@ -1,4 +1,4 @@
-package com.alepo.se.hooks.utils;
+package com.alepo.se.extension.utils;
 
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;

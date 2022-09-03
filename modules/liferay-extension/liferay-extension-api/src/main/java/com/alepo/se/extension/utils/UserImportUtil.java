@@ -1,4 +1,4 @@
-package com.alepo.se.hooks.utils;
+package com.alepo.se.extension.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
