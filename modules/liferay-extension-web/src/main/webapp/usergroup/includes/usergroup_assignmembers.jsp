@@ -35,10 +35,10 @@
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
-	<actionHTML> <input id="add-button" type="button"
+	<actionHTML> <input id="add-button" type="Button" class="delete-button"
 		value="<liferay-ui:message key="USERGROUP_ASSING_MEMBERS"/>"
-		onClick="javascript: confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssign,
-		'#oTableUserGroupAssign-list','Are you sure you want to add selected user(s) to department as department member(s)?','json');" />
+		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssign,
+		'oTableUserGroupAssign-list','Are you sure you want to add selected user(s) to department as department member(s)?','json');" />
 	</actionHTML>
 </alepo-datatable:datatable>	
 

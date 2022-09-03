@@ -92,14 +92,6 @@
         queryId = "liferayextension.systemusers";
     }
     
-    StringBuilder mapStringBuilder = new StringBuilder(",");
-    for (String roleName : applicationRoleMap.keySet())
-    {
-        mapStringBuilder.append(roleName);
-        mapStringBuilder.append("=");
-        mapStringBuilder.append(roleName);
-        mapStringBuilder.append(",");
-    }
 %>
 
 <script type="text/javascript">	
@@ -163,7 +155,7 @@
 		  { 
 			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>}
 		<% }else {%>
-				  { data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ "0"  }
+				  { data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0"  }
 		<% } %>
 	}
 	
@@ -175,7 +167,6 @@
 		table.user_.screenName,
 		table.user_.active_,
         [d]table.user_.lastlogindate,
-		phoneNumbers,
 		[d]table.user_.createdate,
 		[d]table.user_.modifiedDate,
 		table.user_.firstName,
@@ -194,6 +185,7 @@
 	languageKeyPrefix= "SYSTEM_USER"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
+	beforecallbackfunction="pushfunction"
 	hidddenColumnsIndex="0,3,4,5,6,8"
 	sortedColumnIndex="1,2"
 	addVisible="true"
@@ -203,7 +195,9 @@
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.name">
-	=All,<%=mapStringBuilder.toString()%> 
+	=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
+		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
+		<%}%>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.user_.active_">
 	=Select,1=True,0=False
