@@ -5,6 +5,7 @@ package com.alepo.product.ase.extensions.action;
 
 import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.ADD_AGENT_FAILED;
 
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -112,6 +113,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         User user = null;
         ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
+        String struts_action = GetterUtil.getString(ParamUtil.getString(req, StringPoolExt.STRUTS_ACTION));
         try
         {
             String cmd = ParamUtil.getString(req, "CMD");
@@ -126,6 +128,11 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             else if (cmd.equals("processChangePassword"))
             {
                 return processChangePassword(req);
+            }
+            if ("/ase/usersimport_action".equalsIgnoreCase(struts_action))
+            {
+            	UsersImportAction usersImportAction = new UsersImportAction();
+                return usersImportAction.processSpecific(req, url, entity);
             }
             else
             {
