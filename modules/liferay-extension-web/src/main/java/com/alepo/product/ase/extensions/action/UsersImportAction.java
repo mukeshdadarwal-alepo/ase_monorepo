@@ -24,6 +24,8 @@ import com.alepo.se.utils.pojo.LogWriterVO;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
@@ -59,10 +61,12 @@ public class UsersImportAction extends GenericPortlet
         {
             ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
             String downloadRequest = themeDisplay.getURLPortal() + "/servlet/DownloadServlet?";
-            String fileLocation = System.getProperty("catalina.base");
+            String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
             logger.info("File Location defined in catalina.base : " + fileLocation);
-            File f = new File(fileLocation + "/temp.out");
-            FileUtils.remoteFileUpload(req, f, "dataFile");
+            File f = new File(fileLocation);
+            //FileUtils.remoteFileUpload(req, f, "dataFile");
+            if (f.exists())
+            {
             List<String> dataFileContent = FileUtils.readContents(f);
             int dataSize = dataFileContent.size();
             logger.info("dataSize====" + dataSize);
@@ -108,8 +112,9 @@ public class UsersImportAction extends GenericPortlet
                     }
                     else
                     {
-                        User u = PortalUtil.getUser(req);
-                        LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId());
+                        User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
+                        LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
+                                CompanyThreadLocal.getCompanyId());
                         listLogWriterVO.add(logWriterVO);
                         if (logWriterVO.getErrorCode().equals("0"))
                         {
@@ -163,10 +168,16 @@ public class UsersImportAction extends GenericPortlet
                 return new ActionResponseClass(99999, "Nothing to import");
             }
         }
+        else
+        {
+            logger.debug("System user import file is not present.");
+            return new ActionResponseClass(99999, "System user import file is not present.");
+        }
+        }
         catch (Exception e)
         {
             logger.error(e.getMessage(), e);
             return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
         }
-    }
+    }    
 }

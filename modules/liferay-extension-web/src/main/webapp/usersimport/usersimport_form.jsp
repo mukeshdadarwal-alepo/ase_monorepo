@@ -1,6 +1,5 @@
 <%@page import="com.liferay.portal.kernel.model.User" %>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="org.apache.axis.utils.StringUtils"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
 <%@page import="java.util.Date"%>
 <%@page import="java.text.Format"%>
@@ -22,7 +21,7 @@ jQuery(document).ready(function() {
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-usersimport-form').valid()){
-				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
 				return true;
 			}
 			return false;
