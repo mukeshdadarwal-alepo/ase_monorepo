@@ -103,7 +103,7 @@
 %>
 
 <script type="text/javascript">	
-
+    
 	function editURL(id, display){
 	<%
 		PortletURL editURL = renderResponse.createRenderURL();
@@ -167,9 +167,6 @@
 		<% } %>
 	}
 	
-	function importUser() {
-		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS" />','<%=importURL.toString()%>');
-	}  
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
@@ -223,7 +220,7 @@
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
 	<actionHTML>
-	<alepo-core:button id="importUser" class="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="importUser();"/>
+	    <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
 	</actionHTML>
 	
 </alepo-datatable:datatable>	
