@@ -22,14 +22,13 @@ import java.util.TreeSet;
 public class SystemUserImportHelper
 {
 
-    public void importSystemUser()
+    public void importSystemUser(String fileLocation)
     {
         logger.info("SystemUserImportHelper.importSystemUser()");
         try
         {
             List<LogWriterVO> listLogWriterVO = new ArrayList<LogWriterVO>();
             // code added to fetch compulsory services
-            String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
             logger.info("File Location defined in catalina.base : " + fileLocation);
             File f = new File(fileLocation);
             if (f.exists())
