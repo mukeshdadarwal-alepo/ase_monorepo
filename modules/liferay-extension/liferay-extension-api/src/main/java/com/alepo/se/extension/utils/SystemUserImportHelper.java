@@ -1,5 +1,6 @@
 package com.alepo.se.extension.utils;
 
+import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -18,11 +19,12 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 
+import org.apache.commons.lang.StringEscapeUtils;
 
 public class SystemUserImportHelper
 {
 
-    public void importSystemUser(String fileLocation)
+    public ActionResponseClass importSystemUser(String fileLocation) throws Exception
     {
         logger.info("SystemUserImportHelper.importSystemUser()");
         try
@@ -104,6 +106,7 @@ public class SystemUserImportHelper
                     if (returnCode != 0 && returnCode == dataSize)
                     {
                         logger.debug("Data successfully imported.");
+                        return new ActionResponseClass(0, returnCode + " records imported successfully.");
                     }
                     else
                     {
@@ -120,19 +123,32 @@ public class SystemUserImportHelper
                             logger.error("cannot write file for userImport/BatchOperation");
                             logger.error(e.getMessage(), e);
                         }
+                        if (returnCode == 0)
+                        {
+                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(dataSize + " records are not imported. \n Please see "
+                                    + complete_path + " for more detail."));
+                        }
+                        else
+                        {
+                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(returnCode + " records successfully imported and "
+                                    + (dataSize - returnCode) + " records not are imported. \n Please see " + complete_path + " for more detail."));
+                        }
                     }
                 }
             }
             else
             {
                 logger.debug("System user import file is not present.");
+                return new ActionResponseClass(99999, "Nothing to import");
             }
         }
         catch (Exception e)
         {
             logger.error(e.getMessage());
             logger.debug(e);
+            return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
         }
+		return new ActionResponseClass(99999, "Unknown Error");
     }
 
     private static final Log logger = LogFactoryUtil.getLog(SystemUserImportHelper.class);

@@ -43,7 +43,11 @@ public class SystemUserImportAction implements LifecycleAction
     {
     	String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
         SystemUserImportHelper helper = new SystemUserImportHelper();
-        helper.importSystemUser(fileLocation);
+        try {
+			helper.importSystemUser(fileLocation);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
         _log.info("processLifecycleEvent");
     }
 
