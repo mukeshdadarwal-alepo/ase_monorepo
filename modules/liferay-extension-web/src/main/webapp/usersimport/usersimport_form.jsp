@@ -10,7 +10,7 @@
 	String mode=request.getParameter("CMD");
 	PortletURL renderURL2 = renderResponse.createRenderURL();
 	String strutsPath = "/ase/usersimport_action"; 
-	actionURL.setParameter("struts_action",strutsPath);
+	//actionURL.setParameter("struts_action",strutsPath);
 	actionURL.setParameter("CMD", "import");
 	actionURL.setParameter("ENTITY", User.class.getName());
 %>
