@@ -96,6 +96,10 @@
 
 <script type="text/javascript">	
     
+    function onSuccessExecute(data)
+    {
+	    oTableAgentDetails.draw(true);
+    }
 	function editURL(id, display){
 	<%
 		PortletURL editURL = renderResponse.createRenderURL();
@@ -161,6 +165,10 @@
 	
 </script>
 
+<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
+		<jsp:include page="updateassociation.jsp"></jsp:include>
+<%}%>
+
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
 	datatableColumns="
 		table.user_.userId,
@@ -177,7 +185,7 @@
 	searchColumns="
 		table.user_.userId,
 		table.user_.firstName,
-		table.role_.name,
+		table.role_.roleId,
 		table.user_.emailAddress,
 		table.user_.active_"
 	queryId="<%=queryId%>" 
@@ -194,8 +202,8 @@
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
-	<searchColumnValues columnName="table.role_.name">
-	=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
+	<searchColumnValues columnName="table.role_.roleId">
+	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
@@ -213,8 +221,12 @@
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
 	
+	
 	<actionHTML>
+	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
 	    <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
+	    <%}%>
 	</actionHTML>
+	
 	
 </alepo-datatable:datatable>	

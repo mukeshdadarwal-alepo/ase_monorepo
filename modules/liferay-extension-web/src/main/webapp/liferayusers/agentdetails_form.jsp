@@ -310,9 +310,10 @@
                         </select>
                      </alepo-core:td>
                  </alepo-core:tr>
-                  <alepo-core:tr class="myaccount departments" >
+                  <alepo-core:tr class="myaccount departments">
                      <%			
-                        PortletURL portletURLGroup = renderResponse.createRenderURL();
+                        PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
                         portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
                         SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
                         
@@ -328,7 +329,7 @@
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple"  class="" >
+                        <select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="true" >
                            <%for (UserGroup group : userGroups) {	
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
@@ -340,9 +341,10 @@
                         </select>
                      </alepo-core:td>
                  </alepo-core:tr>
-                  <alepo-core:tr class="myaccount"  style="display: none">
+                  <alepo-core:tr class="myaccount" style="display: none">
                      <%			
-                        PortletURL portletURL = renderResponse.createRenderURL();
+                        PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
                         portletURL.setParameter("struts_action", "/enterprise_admin/select_community");
                         SearchContainer searchContainer =	new GroupSearch(renderRequest, portletURL);
                         
@@ -383,7 +385,7 @@
                      </alepo-core:td>
                      <alepo-core:td>
                         <div class="roleIdWrapper">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="multiple"  onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_ADMIN_TYPE"/>
+                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="true" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_ADMIN_TYPE"/>
                               </font>')">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
@@ -412,7 +414,7 @@
                  <alepo-core:tr  dependson="firstName">
                      <alepo-core:td width="27%">
                         <label>
-                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/>
+                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/> <font color="red">*</font>
                         </label>
                      </alepo-core:td>
                      <alepo-core:td width="23%">
@@ -430,7 +432,7 @@
                  <alepo-core:tr dependson="lastname">
                      <alepo-core:td>
                         <label>
-                           <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/>
+                           <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/> <font color="red">*</font>
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
@@ -441,11 +443,11 @@
                    <alepo-core:tr dependson="phoneNumber3">
                      <alepo-core:td>
                         <label>
-                           <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/>
+                           <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                         <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+                         <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="required"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("Mobile") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
@@ -602,7 +604,7 @@
 						</label>
 						</alepo-core:td>
 						<alepo-core:td width="23%">
-						<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %></textarea>
+						<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" style="width: 75%;height:70px;" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
 						</alepo-core:td>
 				 </alepo-core:tr>
 				 <alepo-core:tr id="ipfromval">
