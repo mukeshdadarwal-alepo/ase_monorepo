@@ -81,7 +81,7 @@ public class ParallelProcessThread extends Thread
                 ctx.getKeyparamMap().remove(multipleParamName);
                 genericPortlet.overrideDeleteContext(ctx, pKeys[index]);
                 actionResponseClass = genericPortlet.processOperation(ctx);
-                if (actionResponseClass.getStatusCode() == 0)
+                if (actionResponseClass.isSucceeded())
                 {
                     concurrentProcessorUtil.logSuccess(new String[]{pKeys[index]});
                 }

@@ -96,7 +96,7 @@ public class ImportExecutor implements Runnable
                 ctx = prepareContext(importHeader, value, ctx, index);
             }
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-            if (response.getStatusCode() == 0)
+            if (response.isSucceeded())
             {
                 importProcessor_.logSuccess(importData_);
             }
