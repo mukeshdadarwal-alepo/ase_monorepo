@@ -167,6 +167,10 @@
 		<% } %>
 	}
 	
+	function openImportUsersPopup(){
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',450,370);
+	}
+	
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
@@ -220,7 +224,7 @@
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
 	<actionHTML>
-	    <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
-	</actionHTML>
+		<alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
+    </actionHTML>
 	
 </alepo-datatable:datatable>	
