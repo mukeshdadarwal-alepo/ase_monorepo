@@ -126,7 +126,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     public static void genericActionAudit(String operation, Map<String, String[]> requestKeyparamMap, ActionResponseClass actionResponseClass)
     {
         AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
-        if (actionResponseClass.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        if (actionResponseClass.isSucceeded() && threadObect.getList().size() > 0)
         {
             Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
