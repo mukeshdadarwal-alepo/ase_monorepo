@@ -31,7 +31,6 @@ jQuery(document).ready(function() {
 	    	if(data.statusCode == 0)
 	    	{
 				$("#alepo-usersimport-form").before('<span class="response portlet-msg-success"> '+ htmlDecode(data.statusText) +' </span>');
-				onSuccessExecute({});
 			}
 			else
 			{
