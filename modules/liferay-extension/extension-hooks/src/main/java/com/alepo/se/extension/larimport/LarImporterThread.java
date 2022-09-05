@@ -6,21 +6,17 @@ import com.liferay.exportimport.kernel.lar.PortletDataHandlerKeys;
 import com.liferay.exportimport.kernel.model.ExportImportConfiguration;
 import com.liferay.exportimport.kernel.service.ExportImportConfigurationLocalServiceUtil;
 import com.liferay.exportimport.kernel.service.ExportImportLocalServiceUtil;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.GroupConstants;
 import com.liferay.portal.kernel.model.Layout;
-import com.liferay.portal.kernel.model.LayoutSet;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
-import com.liferay.portal.kernel.service.LayoutSetLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
 import com.liferay.portal.kernel.util.PropsUtil;
 
@@ -45,16 +41,12 @@ public class LarImporterThread implements Runnable
     @Override
     public void run()
     {
-        String systemGroups = GetterUtil.getString(PropsUtil.get("system.groups"), StringPool.BLANK);
-        String[] systemGroupsArray = systemGroups.split(",");
-        for (String systemGroup : systemGroupsArray)
-        {
-            importLarForgroup(systemGroup);
-        }
+        importLar("admin");
+        //importLar("Guest");
     }
 
 
-    private void importLarForgroup(String groupName)
+    private void importLar(String groupName)
     {
         List<Group> groupList = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
                 .filter(grp -> groupName.equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
@@ -63,22 +55,14 @@ public class LarImporterThread implements Runnable
             Group group = groupList.get(0);
             try
             {
-                String privateCommunityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
+                String communityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
                 List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), true);
-                if (layoutList.size() == 0)
-                {
-                    _log.warn(layoutList.size()
-                            + " layout records found , system will attempt to auto import lar, please have patience , the status will be updated on completion!");
-                    _log.info("Waiting for 5 seconds before lar import!");
-                    Thread.sleep(5000);
-                    _log.info("Resuming lar import after waiting for 5 seconds !");
-                    importLarFile(group, privateCommunityLar);
-                }
-                else
-                {
-                    _log.warn(layoutList.size()
-                            + " layout records found , will not attempt to auto import lar, please import lar manually if required !");
-                }
+                _log.warn(layoutList.size()
+                        + " layout records found , system will attempt to auto import lar, please have patience , the status will be updated on completion!");
+                _log.info("Waiting for 5 seconds before lar import!");
+                Thread.sleep(5000);
+                _log.info("Resuming lar import after waiting for 5 seconds !");
+                importLarFile(group, communityLar);
             }
             catch (InterruptedException e)
             {
@@ -126,7 +110,7 @@ public class LarImporterThread implements Runnable
             ExportImportConfiguration exportImportConfiguration = ExportImportConfigurationLocalServiceUtil.addDraftExportImportConfiguration(
                     user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
             ExportImportLocalServiceUtil.importLayouts(exportImportConfiguration, larFile);
-            _log.info("Lar file imported successfully for group " + group);
+            _log.info("Lar file imported successfully for group " + group.getGroupKey());
             //
             // Update group
             group.setManualMembership(false);

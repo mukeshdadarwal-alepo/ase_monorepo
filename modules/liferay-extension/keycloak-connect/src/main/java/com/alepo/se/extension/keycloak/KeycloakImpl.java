@@ -74,12 +74,6 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
-    public KeycloakImpl()
-    {
-        _log.info("KeycloakImpl initialized!");
-    }
-
-
     @Override
     public boolean isSSOEnabled()
     {
