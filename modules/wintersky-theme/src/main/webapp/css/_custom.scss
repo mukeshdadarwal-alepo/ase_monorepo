@@ -135,3 +135,73 @@ body {
 	background-repeat: no-repeat;
 	background-position: center;
 }
+
+.savebuttonimg
+{
+    background: url("/o/wintersky-theme/images/ase/Database.png") 5px 50% no-repeat scroll !important;
+    padding-right: 15px;
+    padding-left: 25px !important;
+}
+
+.addbuttonimg
+{
+    padding-right: 15px;
+    padding-left: 25px !important;
+    background: url("/o/wintersky-theme/images/ase/Create.png") 5px 50% no-repeat scroll !important;
+}
+
+.resetbuttonimg
+{
+    background: url("/o/wintersky-theme/images/ase/Sync.png") 5px 50% no-repeat scroll !important;
+    padding-right: 15px;
+    padding-left: 25px !important;
+}
+
+.delete-button , #delete-button
+{
+    background: url("/o/wintersky-theme/images/ase/Trash.png") 5px 50% no-repeat scroll !important;
+    padding-right: 15px;
+    padding-left: 25px !important;
+}
+
+.hide-searchbuttonimg
+{
+    background: url("/o/wintersky-theme/images/ase/minimize.png") 5px 50% no-repeat scroll !important;
+    padding-right: 15px;
+    padding-left: 25px !important;
+}
+
+.import-exportbuttonimg
+{
+    background: url("/o/wintersky-theme/images/ase/Script.png") 5px 50% no-repeat scroll !important;
+    padding-right: 15px;
+    padding-left: 25px !important;
+}
+
+.editbuttonimg
+{
+	background: url('/o/wintersky-theme/images/ase/Modify.png') no-repeat scroll 5px 50% transparent !important;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.cancel-button , #cancel-button
+{
+	background: url('/o/wintersky-theme/images/ase/Cancel_.png') no-repeat scroll 5px 50% transparent !important;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.searchbuttonimg
+{
+	background: url('/o/wintersky-theme/images/ase/Find.png') no-repeat scroll 5px 50% transparent !important;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.updatebuttonimg
+{
+	background: url('/o/wintersky-theme/images/ase/Update.png') no-repeat scroll 5px 50% transparent !important;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
