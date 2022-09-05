@@ -18,6 +18,14 @@ public class LarImportHelper
     public void importLar()
     {
         Thread thread = new Thread(() -> {
+            try
+            {
+                Thread.sleep(15000);
+            }
+            catch (InterruptedException e)
+            {
+                e.printStackTrace();
+            }
             Future<?> future = startImportTask();
             while (!future.isDone())
             {
