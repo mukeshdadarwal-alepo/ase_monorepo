@@ -56,8 +56,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .update-button').addClass('btn').addClass('btn-outline-primary').addClass('updatebuttonimg');
 	jQuery('.aleposewrapper #reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
 	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancel-buttonimg');
+	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancel-buttonimg');
 	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
 	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
 	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-outline-primary').addClass('searchbuttonimg');
