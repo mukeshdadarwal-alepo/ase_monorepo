@@ -163,6 +163,10 @@
 		<% } %>
 	}
 	
+	function openImportUsersPopup(){
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',450,370);
+	}
+	
 </script>
 
 <%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
@@ -224,7 +228,7 @@
 	
 	<actionHTML>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
-	    <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
+	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
 	    <%}%>
 	</actionHTML>
 	

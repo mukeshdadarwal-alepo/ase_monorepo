@@ -10,7 +10,7 @@
 	String mode=request.getParameter("CMD");
 	PortletURL renderURL2 = renderResponse.createRenderURL();
 	String strutsPath = "/ase/usersimport_action"; 
-	actionURL.setParameter("struts_action",strutsPath);
+	//actionURL.setParameter("struts_action",strutsPath);
 	actionURL.setParameter("CMD", "import");
 	actionURL.setParameter("ENTITY", User.class.getName());
 %>
@@ -31,7 +31,6 @@ jQuery(document).ready(function() {
 	    	if(data.statusCode == 0)
 	    	{
 				$("#alepo-usersimport-form").before('<span class="response portlet-msg-success"> '+ htmlDecode(data.statusText) +' </span>');
-				onSuccessExecute({});
 			}
 			else
 			{

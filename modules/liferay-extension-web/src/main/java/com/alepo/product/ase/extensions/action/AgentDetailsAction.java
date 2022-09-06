@@ -113,7 +113,6 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         User user = null;
         ThemeDisplay themeDisplay = (ThemeDisplay) req.getAttribute(WebKeys.THEME_DISPLAY);
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
-        String struts_action = GetterUtil.getString(ParamUtil.getString(req, StringPoolExt.STRUTS_ACTION));
         try
         {
             String cmd = ParamUtil.getString(req, "CMD");
@@ -129,7 +128,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 return processChangePassword(req);
             }
-            if ("/ase/usersimport_action".equalsIgnoreCase(struts_action))
+            if (cmd.equals("import"))
             {
             	UsersImportAction usersImportAction = new UsersImportAction();
                 return usersImportAction.processSpecific(req, url, entity);
