@@ -101,7 +101,7 @@
 	Map<String,Integer> phoneTypeMap = new HashMap<String,Integer>();
 	//List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
 	//Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direcF value has been used here.
-	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".phone");
+	List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.phone");
 	for(ListType phType : phoneTypes){
 		phoneTypeMap.put(phType.getName(),((Number)phType.getListTypeId()).intValue());
 	}
@@ -166,13 +166,13 @@
 			if(phones.size()>0){
 				for(Phone phone : phones){					
 					ListType phoneListType = ListTypeServiceUtil.getListType(phone.getTypeId());
-					if(phoneListType.getName().equalsIgnoreCase("Mobile")){
+					if(phoneListType.getName().equalsIgnoreCase("mobile-phone")){
 						selecteUserMobile = phone;
 					}
-					if(phoneListType.getName().equalsIgnoreCase("Business")){
+					if(phoneListType.getName().equalsIgnoreCase("business")){
 						selecteUserBusiness = phone;					
 					}
-					if(phoneListType.getName().equalsIgnoreCase("Personal")){
+					if(phoneListType.getName().equalsIgnoreCase("personal")){
 						selecteUserHome = phone;
 					}
 				}
@@ -276,7 +276,7 @@
                         <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="popup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','370');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>
@@ -448,7 +448,7 @@
                      </alepo-core:td>
                      <alepo-core:td>
                          <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="required"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("Mobile") %>" />
+                        <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
                      </alepo-core:td>
@@ -463,7 +463,7 @@
                      <alepo-core:td>
                      	<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value=""  maxlength="16" class="" />
                         <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("Personal") %>" />
+                        <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
                      </alepo-core:td>
@@ -477,7 +477,7 @@
                      <alepo-core:td>
                      	<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="" maxlength="16" class="" />
                         <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("Business") %>" />
+                        <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
                      </alepo-core:td>
@@ -716,9 +716,9 @@
                <%
                   //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
            	      //Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
-                  List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".address");
+                  List<ListType> addressTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.address");
                   	for (ListType suffix : addressTypes) {
-                  	if(suffix.getName().equalsIgnoreCase("Business")){	
+                  	if(suffix.getName().equalsIgnoreCase("business")){	
                   %>
                <input id="addressTypeId1" type="hidden" value="<%=suffix.getListTypeId() %>" name="<portlet:namespace/>addressTypeId1">
                <% }} %>

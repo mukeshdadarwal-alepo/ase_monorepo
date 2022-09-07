@@ -114,7 +114,8 @@
 		var url = '<%=editURL%>' + '&<%=plns%>' + 'p_u_i_d=' + id;
 		return '<a href="' + url + '">' + display + '</a>';
 	}
-	
+	//TODO: Column "PhoneNumbers" is removed from table as fnRender calls the below function but queryId
+	//"liferayextension.systemusersphonenumbers" is removed from CRM database
 	function updatePhoneNo(userid) {
 		var aoLData = [];
 		aoLData.push( 
@@ -198,7 +199,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="0,3,4,5,6,8"
+	hidddenColumnsIndex="0,3,4,5,7"
 	sortedColumnIndex="1,2"
 	addVisible="true"
 	addMvcPath="/liferayusers/agentdetails_form.jsp"
