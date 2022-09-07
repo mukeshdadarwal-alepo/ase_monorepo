@@ -461,7 +461,7 @@
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                     	<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value=""  maxlength="16" class="" />
+                     	<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
                         <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
@@ -475,7 +475,7 @@
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                     	<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="" maxlength="16" class="" />
+                     	<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="" />
                         <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />

@@ -128,7 +128,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 return processChangePassword(req);
             }
-            if (cmd.equals("import"))
+            else if (cmd.equals("import"))
             {
             	UsersImportAction usersImportAction = new UsersImportAction();
                 return usersImportAction.processSpecific(req, url, entity);

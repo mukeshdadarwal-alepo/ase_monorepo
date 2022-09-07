@@ -65,7 +65,7 @@
     String strutsPath1 = "/ase/usersimport_action";
     PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
             PortletRequest.RENDER_PHASE);
-    importURL.setParameter("mvcPath", "/usersimport/usersimport_view.jsp");
+    importURL.setParameter("mvcPath", "/usersimport/usersimport_form.jsp");
     importURL.setParameter("CMD", "userimport");
     importURL.setWindowState(LiferayWindowState.POP_UP);
     
