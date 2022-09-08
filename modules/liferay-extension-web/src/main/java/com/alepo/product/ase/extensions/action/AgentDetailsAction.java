@@ -645,9 +645,8 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         	userLockoutFlag = ParamUtil.getBoolean(actionRequest, "userLockout");
         }
         int status = userActiveFlag ? 0 : 5;
-        User updateActive = null;
-        updateActive.setStatus(status);
-        UserLocalServiceUtil.updateLockout(updateActive, userLockoutFlag);
+        user.setStatus(status);
+        UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[]
         {user, oldScreenName};

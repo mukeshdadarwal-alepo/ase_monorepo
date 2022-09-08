@@ -637,7 +637,7 @@
                           &nbsp;&nbsp;&nbsp;&nbsp; <alepo-core:message key="SYSUSERADDRESS1" />
                         </label>
                      </alepo-core:td>
-                     <alepo-core:td width="23%"><input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet11"/></alepo-core:td>
+                     <alepo-core:td width="23%"><input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/></alepo-core:td>
                  </alepo-core:tr>
                  <alepo-core:tr>
                      <alepo-core:td>
@@ -645,10 +645,10 @@
                           &nbsp;&nbsp;&nbsp;&nbsp;  <alepo-core:message key="SYSUSERADDRESS2" />
                         </label>
                      </alepo-core:td>
-                     <alepo-core:td><input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet21"/></alepo-core:td>
+                     <alepo-core:td><input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/></alepo-core:td>
                  </alepo-core:tr>
                  <alepo-core:tr>
-                     <alepo-core:td  >
+                     <alepo-core:td>
                         <label>
                             &nbsp;&nbsp;&nbsp;&nbsp;<alepo-core:message key="SYSUSERCOUNTRY" />
                         </label>
