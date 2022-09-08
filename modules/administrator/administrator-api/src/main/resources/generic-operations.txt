@@ -13,10 +13,10 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.OperationsEvent","command":"update","uniqueCheckColumns":"commandName"}
 
 [SYSUSER_OTPEMAIL][This operation is being executed when marking a user finalize.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@sysUserOtpParam|SEND_SYSUSER_OTP_EMAIL|false|true
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sysUserOtpParam|SEND_SYSUSER_OTP_EMAIL|false|true
 
 [SYSUSER_OTPSMS][This operation is being executed when marking a user finalize.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@sysUserOtpParam|SEND_SYSUSER_OTP_SMS|false|true
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sysUserOtpParam|SEND_SYSUSER_OTP_SMS|false|true
 
 [addNotificationEventType][The operation is used to transfer the inventory]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.EventType","generatePrimaryKey":"false","command":"add"}
