@@ -3,7 +3,7 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"<div id='preferenesContainer'></div>"+
 		"<hr><br/>"+
 		"<div class='actions'>" +
-		"<button class='save-button btn btn-outline-primary' onclick='return savePreferences();' ><span class='glyphicon glyphicon-plus-sign'></span>"+Liferay.Language.get('SAVE_PREFERENCES')+"</button>" +
+		"<button class='save-button btn btn-outline-primary' onclick='return savePreferences();' ><>"+Liferay.Language.get('SAVE_PREFERENCES')+"</button>" +
 		"<button class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' >"+Liferay.Language.get('CLEAR_PREFERENCES')+"</button>" +
 		"<button class='cancel-button btn btn-outline-secondary' onclick='closeDialog()' >"+Liferay.Language.get('CLOSE')+"</button>" +
 		"</div></form>";
