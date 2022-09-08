@@ -208,6 +208,7 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("</fieldset>");
         out.append("</div>");
         out.append("<div id=\"view-content-panel\" style=\"display:none\"></div>");
+        out.append("<div id='preferences-dialog' style='display:none' title='Basic dialog'><p>This is the default dialog </p></div>");
         return out.toString();
     }
 
@@ -700,8 +701,9 @@ public class DataTableTag extends DataTableTagAttributes
         // TODO: Buttons to be configured as per futture requirement
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
         out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'},"
-                + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config )}}"
-                + "],");
+                + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
+                + " , '" + searchColumns.replaceAll("\\p{Cc}", "").strip() + "','" + preferenceSearchConditions() + "')}}" + "],");
         out.append("'colReorder': true,");
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
