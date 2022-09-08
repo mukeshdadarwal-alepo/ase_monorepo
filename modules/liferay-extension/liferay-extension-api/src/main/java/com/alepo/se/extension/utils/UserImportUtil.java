@@ -2,7 +2,11 @@ package com.alepo.se.extension.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.utils.pojo.LogWriterVO;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -19,22 +23,42 @@ import com.liferay.portal.kernel.exception.UserScreenNameException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Address;
+import com.liferay.portal.kernel.model.Contact;
+import com.liferay.portal.kernel.model.EmailAddress;
 import com.liferay.portal.kernel.model.Group;
+import com.liferay.portal.kernel.model.ListType;
+import com.liferay.portal.kernel.model.PasswordPolicy;
+import com.liferay.portal.kernel.model.Phone;
+import com.liferay.portal.kernel.model.Region;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroup;
+import com.liferay.portal.kernel.model.Website;
+import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.ListTypeServiceUtil;
+import com.liferay.portal.kernel.service.PasswordPolicyLocalServiceUtil;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextFactory;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.StringUtil;
+import com.liferay.portal.kernel.util.TimeZoneUtil;
+import com.liferay.portal.kernel.util.Validator;
+import com.liferay.portal.model.impl.AddressImpl;
+import com.liferay.portal.model.impl.ListTypeImpl;
+import com.liferay.portal.model.impl.PhoneImpl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -190,6 +214,8 @@ public class UserImportUtil
         String password2 = password1;
         String screenName = getString(dataMap, "screenName");
         String emailAddress = getString(dataMap, "email");
+        String languageId = getString(dataMap, "language");
+        String timeZoneId = TimeZoneUtil.getDefault().getID();
         String firstName = getString(dataMap, "firstName");
         String middleName = getString(dataMap, "middleName");
         String lastName = getString(dataMap, "lastName");
@@ -199,6 +225,7 @@ public class UserImportUtil
         int birthdayDay = getInteger(dataMap, "birthdayDay", 01);
         int birthdayYear = getInteger(dataMap, "birthdayYear", 1970);
         String jobTitle = getString(dataMap, "jobTitle");
+        long passwordPolicy = getPassworPolicyIds(dataMap, "passwordPolicy", companyId);
         long groupIds[] = getCommunitiesIds(dataMap, "communities", companyId);
         long[] roleIds = getRoleIds(dataMap, "rolename");
         if (roleIds == null || roleIds.length == 0)
@@ -207,14 +234,29 @@ public class UserImportUtil
         }
         long[] organizationIds = getLongArray(dataMap, "organizationsSearchContainerPrimaryKeys");
         long[] userGroupIds = getUserGroupIds(dataMap, "department");
+        String openId = getString(dataMap, "openId");
         boolean sendEmail = true;
-        ServiceContext serviceContext = null;
+        List<Address> addresses = getAddresses(dataMap);
+        List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
+        List<Phone> phones = getPhones(dataMap);
+        List<Website> websites = new ArrayList<Website>();
+        List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
         boolean autoScreenName = false;
         boolean male = true;
         // Add user
-        User user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
-                Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
-                groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
+        SystemUserExtended extendedUser = null;
+        try
+        {
+            extendedUser = (SystemUserExtended) UIHelper.getObject(dataMap, UIHelper.returnEntityIMPL(SystemUserExtended.class));
+        }
+        catch (ClassNotFoundException e)
+        {
+        }
+        User user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
+                emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
+                birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
+                emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
@@ -443,4 +485,237 @@ public class UserImportUtil
         }
         return "";
     }
+    
+    /**
+     * Returns the password policy ids.
+     * 
+     * @param dataMap the data map
+     * @param param the param
+     * @param companyId the company id
+     * @return the passwor policy ids
+     */
+    private long getPassworPolicyIds(Map<String, Object> dataMap, String param, long companyId)
+    {
+        try
+        {
+            String passwordPolicyName = GetterUtil.getString(getMapValue(dataMap, param), StringPool.BLANK);
+            if (StringUtils.isNotBlank(passwordPolicyName))
+            {
+                DynamicQuery query = PasswordPolicyLocalServiceUtil.dynamicQuery();
+                query.add(RestrictionsFactoryUtil.eq(NAME_LITERAL, passwordPolicyName));
+                List<Object> passwordPolicies = PasswordPolicyLocalServiceUtil.dynamicQuery(query);
+                if (passwordPolicies != null && passwordPolicies.size() > 0)
+                {
+                    return ((PasswordPolicy) passwordPolicies.get(0)).getPasswordPolicyId();
+                }
+            }
+            else
+            {
+                return PasswordPolicyLocalServiceUtil.getDefaultPasswordPolicy(companyId).getPasswordPolicyId();
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.trace(e);
+        }
+        catch (PortalException e)
+        {
+            logger.error(e.getMessage());
+            logger.trace(e);
+        }
+        return 0;
+    }
+    
+    /**
+     * Returns the phone number.
+     * 
+     * @param dataMap the data map
+     * @return the phones
+     */
+    private List<Phone> getPhones(Map<String, Object> dataMap)
+    {
+        List<Phone> phones = new ArrayList<Phone>();
+        try
+        {
+            Map<String, Integer> phoneTypeMap = new HashMap<String, Integer>();
+            List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".phone");
+            for (ListType phType : phoneTypes)
+            {
+                phoneTypeMap.put(phType.getName(), (int) phType.getListTypeId());
+            }
+            Phone phoneMobiles = getPhone(dataMap, phoneTypeMap, "mobile", "mobile-phone");
+            if (phoneMobiles != null)
+            {
+                phones.add(phoneMobiles);
+            }
+            Phone phoneHomes = getPhone(dataMap, phoneTypeMap, "phonehome", "personal");
+            if (phoneHomes != null)
+            {
+                phones.add(phoneHomes);
+            }
+            Phone phoneWork = getPhone(dataMap, phoneTypeMap, "phonework", "business");
+            if (phoneWork != null)
+            {
+                phones.add(phoneWork);
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.debug(e);
+        }
+        return phones;
+    }
+    
+    /**
+     * Returns the phone number.
+     *
+     * @param dataMap the data map
+     * @param phoneTypeMap the phone type map
+     * @param phoneNumberType the phone number type
+     * @param phoneType the phone type
+     * @return the phone
+     */
+    private Phone getPhone(Map<String, Object> dataMap, Map<String, Integer> phoneTypeMap, String phoneNumberType, String phoneType)
+    {
+        Phone phone = null;
+        String number = getString(dataMap, phoneNumberType);
+        String extension = "0";
+        try
+        {
+            if (!Validator.isNull(number) && !Validator.isNull(extension))
+            {
+                int typeId = phoneTypeMap.get(phoneType);
+                boolean primary = true;
+                phone = new PhoneImpl();
+                phone.setPhoneId(0);
+                phone.setNumber(number);
+                phone.setExtension(extension);
+                phone.setTypeId(typeId);
+                phone.setPrimary(primary);
+            }
+        }
+        catch (NullPointerException npe)
+        {
+            logger.error(npe);
+            logger.debug(npe.getMessage());
+        }
+        catch (RuntimeException nte)
+        {
+            logger.error(nte);
+            logger.debug(nte.getMessage());
+        }
+        return phone;
+    }
+
+
+    /**
+     * Returns the addresses.
+     * 
+     * @param dataMap the data map
+     * @return the addresses
+     */
+    private List<Address> getAddresses(Map<String, Object> dataMap)
+    {
+        List<Address> addresses = new ArrayList<Address>();
+        try
+        {
+            String street1 = getString(dataMap, "address1");
+            String street2 = getString(dataMap, "address2");
+            String city = getString(dataMap, "city");
+            String zip = getString(dataMap, "zip");
+            if (Validator.isNull(street1) && Validator.isNull(street2) && Validator.isNull(city) && Validator.isNull(zip))
+            {
+                return addresses;
+            }
+            long countryId = getContryId(getString(dataMap, "country"));
+            long regionId = getRegionId(countryId, getString(dataMap, "state"));
+            int typeId = 0;
+            List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ".address");
+            for (ListType suffix : addressTypes)
+            {
+                if (suffix.getName().equalsIgnoreCase("Business"))
+                {
+                    typeId = (int) suffix.getListTypeId();
+                }
+            }
+            boolean mailing = true;
+            boolean primary = true;
+            Address address = new AddressImpl();
+            address.setAddressId(0);
+            address.setStreet1(street1);
+            address.setStreet2(street2);
+            address.setStreet3(StringPool.BLANK);
+            address.setCity(city);
+            address.setZip(zip);
+            address.setRegionId(regionId);
+            address.setCountryId(countryId);
+            address.setTypeId(typeId);
+            address.setMailing(mailing);
+            address.setPrimary(primary);
+            addresses.add(address);
+        }
+        catch (SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.debug(e);
+        }
+        return addresses;
+    }
+    
+    /**
+     * Returns the country id.
+     * 
+     * @param countryName the country name
+     * @return the contry id
+     */
+    private long getContryId(String countryName)
+    {
+        try
+        {
+            return CountryServiceUtil.getCountryByName(countryName).getCountryId();
+        }
+        catch (PortalException e)
+        {
+            logger.error(e.getMessage());
+            logger.debug(e);
+        }
+        catch (SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.debug(e);
+        }
+        return 0;
+    }
+    
+    /**
+     * Returns the region id.
+     * 
+     * @param countryId the country id
+     * @param stateName the state name
+     * @return the region id
+     */
+    private long getRegionId(long countryId, String stateName)
+    {
+        try
+        {
+            List<Region> regions = RegionServiceUtil.getRegions(countryId);
+            for (Region region : regions)
+            {
+                if (region.getName().equalsIgnoreCase(stateName))
+                {
+                    return region.getRegionId();
+                }
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.trace(e);
+        }
+        return 0;
+    }
+
+
 }
