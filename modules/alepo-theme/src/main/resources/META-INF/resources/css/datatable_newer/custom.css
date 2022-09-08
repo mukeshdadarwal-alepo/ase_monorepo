@@ -23,3 +23,24 @@
 .taglib-search-iterator td {
     padding: 4px;
 }
+
+.preferences-dialog {
+	width: auto !important;
+	min-height: 0px !important;
+	max-height: none !important;
+	height: auto !important;
+}
+
+.preferences-dialog .row {
+    padding: 5px;
+    border-bottom: 1px solid #0b5fff;
+}
+.preferences-header{
+	background-color: #f0f5ff ;
+}
+.preferences-container{
+	border: 1px solid #0b5fff;
+    border-radius: 5px;
+    padding-right: 15px;
+    padding-left: 15px;
+}
