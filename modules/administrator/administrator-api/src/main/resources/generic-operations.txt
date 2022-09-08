@@ -86,6 +86,3 @@ LicenseValidator.getInstance().reload();
 
 [clearCache]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
-
-[manageDatatablePreferences]
-JavaProcessor@|@com.alepo.se.administrator.processor.list.DatatablePreferencesProcessor@|@
