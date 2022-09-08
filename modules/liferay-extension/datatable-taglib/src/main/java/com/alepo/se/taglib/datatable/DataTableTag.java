@@ -703,7 +703,8 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'},"
                 + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
                 + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
-                + " , '" + searchColumns.replaceAll("\\p{Cc}", "").strip() + "','" + preferenceSearchConditions() + "')}}" + "],");
+                + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
+                + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}" + "],");
         out.append("'colReorder': true,");
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
