@@ -3,9 +3,9 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"<div id='preferenesContainer'></div>"+
 		"<hr><br/>"+
 		"<div class='actions'>" +
-		"<button class='save-button btn btn-outline-primary' onclick='return savePreferences();' ><>"+Liferay.Language.get('SAVE_PREFERENCES')+"</button>" +
-		"<button class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' >"+Liferay.Language.get('CLEAR_PREFERENCES')+"</button>" +
-		"<button class='cancel-button btn btn-outline-secondary' onclick='closeDialog()' >"+Liferay.Language.get('CLOSE')+"</button>" +
+		"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
+		"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
+		"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='closeDialog()' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
 		"</div></form>";
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
@@ -32,7 +32,7 @@ function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, user
 			}
 		},
 		error : function(error) {
-			console.log('error', error);
+			console.warn('Failed to get datatable preferences',error);
 		}
 	});
 }
