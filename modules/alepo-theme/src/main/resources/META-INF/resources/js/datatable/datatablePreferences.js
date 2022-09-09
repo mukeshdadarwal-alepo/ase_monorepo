@@ -5,7 +5,7 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"<div class='actions'>" +
 		"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
 		"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
-		"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='closeDialog()' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
+		"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='return closeDialog()' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
 		"</div></form>";
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
@@ -69,51 +69,55 @@ function toggelSearchColumn(tableId,index){
 
 function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
 	
-	$( "#preferences-dialog" ).dialog({
-		title: Liferay.Language.get('PREFERENCES'),
-		autoOpen: false,
-		height: 400,
-		width: 650,
-		modal: true,
-	});
-	
-	var mergedColumns = searchColumns +","+preferredSearchColumn;
-	var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
-		'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
-	'<input type="hidden" id="tableId" name="tableId" value="'+tableId+'">'+
-	'<input type="hidden" id="userId" name="userId" value="'+userId+'">';
-	
-	var preferencesTable = '<div class="preferences-container">'+
-		'<div class="row preferences-header">'+
-		'<div class="col"><label>'+Liferay.Language.get('SHOW_HIDE_COLUMS')+'</label></div>'+
-		'<div class="col"><label>'+Liferay.Language.get('SEARCH_ENABLE')+'</label></div>'+
-		'<div class="col"><label>'+Liferay.Language.get('TITLE')+'</label></div>'+
-		'</div>';
-	var aoColumns = dt.context[0].aoColumns;
-	for(var i=0; i<aoColumns.length; i++){
-		var column = aoColumns[i];
-
-		if(!column.sName || (column.sName && column.sName.indexOf('table')<0 )) continue;
+		$( "#preferences-dialog" ).dialog({
+			title: Liferay.Language.get('PREFERENCES'),
+			autoOpen: false,
+			height: 400,
+			width: 650,
+			modal: true,
+		});
 		
-		var visibleCheck = column.bVisible ? 'checked': '';
-		var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
-		var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
-		preferencesTable += '<div class="row">'+
-		'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>'+
-		'<div class="col">'+'<input class="searchCheckbox" onChange="toggelSearchColumn(\''+tableId+'\','+i+');" name="'+column.sName+'" '+searchableCheck+' '+disableSearchCheck+' type="checkbox">'+'</div>'+
-		'<div class="col">'+column.title+'</div>'+
-		'</div>';
-	}
-	preferencesTable +='</div>';
-	
-	$("#preferences-dialog").html(htmlForm);
-	$("#preferences-dialog").addClass('preferences-dialog');
-	
-	
-	$("#preferenesContainer").append(parameterContainer);
-	$("#preferenesContainer").append(preferencesTable);
-	
-	$("#preferences-dialog").dialog( "open" );
+		var aoColumns = dt.context[0].aoColumns;
+		aoColumns = aoColumns.filter(function(column) {
+			return column.sName;
+		});
+		if(tableId!='oTableScheduler-table'){
+			var mergedColumns = searchColumns +","+preferredSearchColumn;
+			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
+				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
+				'<input type="hidden" id="tableId" name="tableId" value="'+tableId+'">'+
+				'<input type="hidden" id="userId" name="userId" value="'+userId+'">';
+			
+			var preferencesTable = '<div class="preferences-container">'+
+				'<div class="row preferences-header">'+
+				'<div class="col"><label>'+Liferay.Language.get('SHOW_HIDE_COLUMS')+'</label></div>'+
+				'<div class="col"><label>'+Liferay.Language.get('SEARCH_ENABLE')+'</label></div>'+
+				'<div class="col"><label>'+Liferay.Language.get('TITLE')+'</label></div>'+
+				'</div>';
+			
+			for(var i=0; i<aoColumns.length; i++){
+				var column = aoColumns[i];
+				var visibleCheck = column.bVisible ? 'checked': '';
+				var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
+				var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
+				preferencesTable += '<div class="row">'+
+				'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>'+
+				'<div class="col">'+'<input class="searchCheckbox" onChange="toggelSearchColumn(\''+tableId+'\','+i+');" name="'+column.sName+'" '+searchableCheck+' '+disableSearchCheck+' type="checkbox">'+'</div>'+
+				'<div class="col">'+column.title+'</div>'+
+				'</div>';
+			}
+			preferencesTable +='</div>';
+			
+			$("#preferences-dialog").html(htmlForm);
+			$("#preferences-dialog").addClass('preferences-dialog');
+			
+			
+			$("#preferenesContainer").append(parameterContainer);
+			$("#preferenesContainer").append(preferencesTable);
+		}else{
+			$("#preferences-dialog").html("<div><p>Preferences are not available for this table!</p></div>");
+		}
+		$("#preferences-dialog").dialog( "open" );
 }
 
 function closeDialog(){
