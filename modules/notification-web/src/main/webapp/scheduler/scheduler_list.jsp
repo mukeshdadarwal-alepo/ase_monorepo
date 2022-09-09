@@ -128,7 +128,7 @@
 		return link + "<a href='#' onclick='return executeNow(\""+data+"\")'>Trigger Now</a>";
 	</fnrender>
 	<actionHTML>
-		<input type="button" class="delete-button" value='Delete'
+		<input type="button" class="delete-button" id="oTableScheduler_delete-button" value='Delete'
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
 		 style="display: none">
 	</actionHTML> 
