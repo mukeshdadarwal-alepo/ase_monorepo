@@ -18,7 +18,6 @@ import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
 import java.io.Serializable;
@@ -31,10 +30,12 @@ public class LarImporterThread implements Runnable
 {
 
     private static final Log _log = LogFactoryUtil.getLog(LarImporterThread.class);
+    File larFile;
 
 
-    public LarImporterThread()
+    public LarImporterThread(File larFile)
     {
+        this.larFile = larFile;
     }
 
 
@@ -42,7 +43,7 @@ public class LarImporterThread implements Runnable
     public void run()
     {
         importLar("admin");
-        //importLar("Guest");
+        // importLar("Guest");
     }
 
 
@@ -55,14 +56,13 @@ public class LarImporterThread implements Runnable
             Group group = groupList.get(0);
             try
             {
-                String communityLar = PropsUtil.get("default.group." + group.getGroupKey() + ".private.layouts.lar");
                 List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), true);
                 _log.warn(layoutList.size()
                         + " layout records found , system will attempt to auto import lar, please have patience , the status will be updated on completion!");
                 _log.info("Waiting for 5 seconds before lar import!");
                 Thread.sleep(5000);
                 _log.info("Resuming lar import after waiting for 5 seconds !");
-                importLarFile(group, communityLar);
+                importLarFile(group, this.larFile);
             }
             catch (InterruptedException e)
             {
@@ -72,11 +72,10 @@ public class LarImporterThread implements Runnable
     }
 
 
-    private void importLarFile(Group group, String privateCommunityLar)
+    private void importLarFile(Group group, File larFile)
     {
         try
         {
-            File larFile = new File(privateCommunityLar);
             _log.info("Importing lar file:" + larFile);
             User user = UserLocalServiceUtil.getUser(group.getCreatorUserId());
             Map<String, Serializable> importLayoutSettingsMap = ExportImportConfigurationSettingsMapFactoryUtil.buildImportLayoutSettingsMap(user,
