@@ -17,7 +17,6 @@
  * loaded.
  */
 AUI().ready(function() {
-	console.log('AUI ready ',jQuery);
 });
 
 /*
@@ -27,7 +26,6 @@ AUI().ready(function() {
  * current portlet
  */
 Liferay.Portlet.ready(function(_portletId, _node) {
-	console.log('wintersky main _portletId:', _portletId, '_node:', _node);
 });
 
 /*
@@ -35,7 +33,6 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  * page.
  */
 Liferay.on('allPortletsReady', function() {
-	console.log('wintersky main allPortletsReady in main js',jQuery,'  globalDateFormat:' ,globalDateFormat,' globalTimeFormat:',globalTimeFormat,'globalServerDateTime :',globalServerDateTime );
 	// Search Panel fields are aligned
 	jQuery('#search-list-panel .taglib-search-iterator tr').css('display','inline-flex');
 	jQuery('#search-list-panel .taglib-search-iterator td').css('display','inline-flex');
