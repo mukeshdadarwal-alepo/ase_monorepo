@@ -99,7 +99,6 @@
 		}		
 	}
 	function updateGroup(elem){
-		console.log('updateGroup',elem);
 		var configGroup = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" />',"");
 		modalPopup('Update','<%=groupURL%>&configGroup='+configGroup);
 		event.stopPropagation();
@@ -177,7 +176,6 @@
           =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
 	<fnrender columnIndex="1">
-		console.log('data:',data," configGroup:",row['configGroup'],subSystemsMap.get(data));
 		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
 	</fnrender>
 	<fnrender columnIndex="4">

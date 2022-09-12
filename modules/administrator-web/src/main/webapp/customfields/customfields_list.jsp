@@ -27,7 +27,6 @@
 
 <script type="text/javascript">
 	function onSuccessExecute(data){
-		console.log('onSuccessExecute in list',data);
 		oTableCustomFields.draw(true);
 	}
 	function addKey(popwin_name, editURL){ 

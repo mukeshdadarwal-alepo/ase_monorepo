@@ -30,7 +30,6 @@ function returnRenderURL(dataId,textValue)
 
 function fnFormatOperationHistoryActiveDetails(aData )
 {
-	console.log('aData',aData);
 	var sOut = '';
 	sOut += '<table class="taglib-search-iterator" width="100%">';
 	sOut += '<tr>';			
