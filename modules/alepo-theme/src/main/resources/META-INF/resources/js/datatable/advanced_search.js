@@ -1,4 +1,3 @@
-console.log('Hello i am advanced_search.js',jQuery,window.$,'$.fn.jquery:',$.fn.jquery,'$().jquery:',$().jquery);
 function doSearch(datatableName, formId){
 	var actionHTML;
 	actionHTML = $('.actions', '#' + formId).html();

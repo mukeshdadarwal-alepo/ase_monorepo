@@ -24,7 +24,6 @@ function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, user
 		"data": dataObj,
 		"async" : false,
 		success : function(data) {
-			console.log('data', data);
 			if (isSucceeded(data.statusCode)) {
 				applyPreferences(dtTable,data.entity);
 			} else {
@@ -125,7 +124,6 @@ function closeDialog(){
 }
 
 function savePreferences(){
-	console.log('savePreferences:');
 	var plid= $('#plid').val();
 	var tableId= $('#tableId').val();
 	var userId= $('#userId').val();
@@ -142,7 +140,6 @@ function savePreferences(){
 			searchColumns +=searchColumns==""?$(this).attr("name"):","+$(this).attr("name");
 		}					
 	});
-	console.log('hiddenColumns:',hiddenColumns,' searchColumns:',searchColumns);
 	//
 	var dataObj = new Array();
 	dataObj.push({"name":"plid","value":plid});
@@ -191,7 +188,6 @@ function clearPreferences(){
 		"data": dataObj,
 		"async" : false,
 		success : function(data) {
-			console.log('data', data);
 			if (isSucceeded(data.statusCode)) {
 				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
 			} else {
