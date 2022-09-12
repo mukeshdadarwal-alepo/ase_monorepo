@@ -107,7 +107,6 @@ $(document).ready(function() {
 	});
 });
 function fnShowNodeDetails(key){
-	console.log('function fnShowNodeDetails...:',key);	
 	var sOut = '<table id="session-calls-' + key + '" class="display">';
 	sOut +='<thead>';
 	sOut +='<tr class="portlet-section-header results-header">';
