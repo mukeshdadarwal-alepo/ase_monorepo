@@ -16,10 +16,8 @@
 function editVariable(id){		
 		var path = '<%=templatePath%>'+id;
 		jQuery.getJSON( path, null, function (json) {
-			console.log('json',json);
 			jQuery("input[name=<portlet:namespace/>eventtypeid]").val(json.aaData[0][0]);
 			jQuery("input[name=<portlet:namespace/>typename]").val(json.aaData[0][1]);
-			console.log('[name=<portlet:namespace/>classname]',json.aaData[0][2]);
 			//jQuery("[name=<portlet:namespace/>classname]").val(json.aaData[0][2]);
 			jQuery("[name=_eventType_WAR_notification_classname]").val(""+json.aaData[0][2]);
 			if(json.aaData[0][3]==1){
