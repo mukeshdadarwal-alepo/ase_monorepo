@@ -18,6 +18,9 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+
+import java.io.File;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -38,8 +41,13 @@ public class LarImportAction implements LifecycleAction
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
         _log.info("LarImportAction processLifecycleEvent");
-        LarImportHelper helper = new LarImportHelper();
-        helper.importLar();
+        String communityLar = PropsUtil.get("default.group.admin.private.layouts.lar");
+        File larFile = new File(communityLar);
+        if (larFile.exists())
+        {
+            LarImportHelper helper = new LarImportHelper();
+            helper.importLar(larFile);
+        }
     }
 
     private static final Log _log = LogFactoryUtil.getLog(LarImportAction.class);
