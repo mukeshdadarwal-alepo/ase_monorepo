@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.portlet.LiferayWindowState;
 import com.liferay.portal.kernel.portlet.PortletURLFactoryUtil;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.ArrayUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.StringUtil;
@@ -207,6 +208,7 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("</fieldset>");
         out.append("</div>");
         out.append("<div id=\"view-content-panel\" style=\"display:none\"></div>");
+        out.append("<div id='preferences-dialog' style='display:none' title='Basic dialog'><p>This is the default dialog </p></div>");
         return out.toString();
     }
 
@@ -677,7 +679,8 @@ public class DataTableTag extends DataTableTagAttributes
     @SuppressWarnings("deprecation")
     private void getSearchTableJavaScript(StringBuilder out)
     {
-        String nameSpace = serviceContext.getThemeDisplay().getPortletDisplay().getNamespace();
+        ThemeDisplay themeDisplay = serviceContext.getThemeDisplay();
+        String nameSpace = themeDisplay.getPortletDisplay().getNamespace();
         String portletId = nameSpace.substring(1, nameSpace.length() - 1);
         String tableId = tableIdentifier + "-table";
         String listFormId = tableIdentifier + "-list";
@@ -695,7 +698,13 @@ public class DataTableTag extends DataTableTagAttributes
         out.append("'lengthMenu': [[10, 50, 100, 1000, 5000], [10, 50, 100, 1000, 5000]],");
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // out.append("'dom': '<\"alptabletop\"lB>rtip<\"alptablebottom\">',");
-        out.append("'buttons': ['copy', 'excel', 'pdf', 'colvis'],");
+        // TODO: Buttons to be configured as per futture requirement
+        // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
+        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'},"
+                + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
+                + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
+                + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}" + "],");
         out.append("'colReorder': true,");
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
@@ -742,7 +751,9 @@ public class DataTableTag extends DataTableTagAttributes
         }
         out.append(dateRestrictionBuffer.toString());
         out.append(" return data; } },");
-        out.append("'drawCallback': function( settings ) { var api = this.api();");
+        //
+        out.append("'drawCallback': function( settings ) { var api = new $.fn.dataTable.Api( settings ); datatableDrawCallback('" + tableId + "', '"
+                + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + ", settings," + themeDisplay.getUserId() + ");");
         if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
         {
             out.append(String.format(" if(api.rows().data().length == 0){  showSearch('#%s','#%s'); } ", searchFormId, listFormId));

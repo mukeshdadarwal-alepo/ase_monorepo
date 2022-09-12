@@ -178,6 +178,10 @@ public class CustomFieldsTaglib extends TagSupport
                         + "').attr('style','display:none');" + "$('#showMoreDiv" + entityName + "').css('margin','7px');"
                         + "return false;}</script>");
             }
+            else
+            {
+                logger.info(" Customfields are not configured in the 'Customfields' table for entity " + entityName);
+            }
         }
         catch (RuntimeException e)
         {
