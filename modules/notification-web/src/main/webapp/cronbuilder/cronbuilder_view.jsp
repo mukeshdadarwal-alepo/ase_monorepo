@@ -578,7 +578,6 @@
 					}
 				}
 		);		
-		console.log('checking ....');
 		var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 		var checkedRadio  = $("[type=radio]:checked",$current_tab);
 		if(checkedRadio.length> 0 ){
@@ -715,7 +714,6 @@
 	
 	function onSuccessExecute(data)
 	{
-		console.log('onSuccessExecuteCron',data);
 		$("#startdate").html(data.additional.startDate);
 		$("#nextfiredates").html(data.additional.nextFireDates);
 		$("#expression").html(data.additional.cronExpression);
