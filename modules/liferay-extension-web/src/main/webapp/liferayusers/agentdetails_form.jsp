@@ -385,7 +385,7 @@
                      </alepo-core:td>
                      <alepo-core:td>
                         <div class="roleIdWrapper">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="true" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_ADMIN_TYPE"/>
+                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_ADMIN_TYPE"/>
                               </font>')">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
@@ -634,7 +634,7 @@
                  <alepo-core:tr>
                      <alepo-core:td width="27%" >
                         <label>
-                          &nbsp;&nbsp;&nbsp;&nbsp; <alepo-core:message key="SYSUSERADDRESS1" />
+                          <alepo-core:message key="SYSUSERADDRESS1" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td width="23%"><input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/></alepo-core:td>
@@ -642,7 +642,7 @@
                  <alepo-core:tr>
                      <alepo-core:td>
                         <label>
-                          &nbsp;&nbsp;&nbsp;&nbsp;  <alepo-core:message key="SYSUSERADDRESS2" />
+                          <alepo-core:message key="SYSUSERADDRESS2" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td><input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/></alepo-core:td>
@@ -650,7 +650,7 @@
                  <alepo-core:tr>
                      <alepo-core:td>
                         <label>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<alepo-core:message key="SYSUSERCOUNTRY" />
+                            <alepo-core:message key="SYSUSERCOUNTRY" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
@@ -662,7 +662,7 @@
                  <alepo-core:tr>
                      <alepo-core:td  >
                         <label>
-                           &nbsp;&nbsp;&nbsp;&nbsp; <alepo-core:message key="SYSUSERSTATE" />
+                           <alepo-core:message key="SYSUSERSTATE" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
@@ -672,7 +672,7 @@
                  <alepo-core:tr>
                      <alepo-core:td>
                         <label>
-                           &nbsp;&nbsp;&nbsp;&nbsp; <alepo-core:message key="SYSUSERCITY" />
+                           <alepo-core:message key="SYSUSERCITY" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td><input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>addressCity1"    /></alepo-core:td>
@@ -680,7 +680,7 @@
                  <alepo-core:tr>
                      <alepo-core:td>
                         <label>
-                           &nbsp;&nbsp;&nbsp;&nbsp; <alepo-core:message key="SYSUSERZIP" />
+                           <alepo-core:message key="SYSUSERZIP" />
                         </label>
                      </alepo-core:td>
                      <alepo-core:td><input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>addressZip1" /></alepo-core:td>
@@ -821,7 +821,7 @@ function resetFormLater(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
 		});
 		// Options displayed in comma-separated list	
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
 		
 		$("#ipcriteria").change(function(){
@@ -864,28 +864,28 @@ function resetFormLater(){
 	}
 	function enableDisableOTP(val){
 		if(val=='0'){
-			$("[name=<portlet:namespace/>otpMethod]").attr("disabled","disabled");
+			$("#otpMethod").prop("disabled", true);
 			$("[name=<portlet:namespace/>otpEnabled]").val("false");
 			$("[name=<portlet:namespace/>otpOverrideGroup]").val("false");
 		}else if(val=='1'){
-			$("[name=<portlet:namespace/>otpMethod]").attr("disabled","disabled");				
+			$("#otpMethod").prop("disabled", true);				
 			$("[name=<portlet:namespace/>otpEnabled]").val("false");
 			$("[name=<portlet:namespace/>otpOverrideGroup]").val("true");
 		}else if(val=='2'){
-			$("[name=<portlet:namespace/>otpMethod]").removeAttr("disabled");		
+			$("#otpMethod").prop("disabled", false);		
 			$("[name=<portlet:namespace/>otpEnabled]").val("true");
 			$("[name=<portlet:namespace/>otpOverrideGroup]").val("true");
 		}
 	}
 	function enableDisableIPBINDING(val){
 		if(val=='0'){
-			$(".ipbidningfield").each(function(){$(this).attr("disabled","disabled")});
+			$(".ipbidningfield").each(function(){$(this).prop("disabled", true);});
 			$("[name=<portlet:namespace/>ipBindingOverrideGroup]").val("false");
 		}else if(val=='2'){
-			$(".ipbidningfield").each(function(){$(this).removeAttr("disabled")});
+			$(".ipbidningfield").each(function(){$(this).prop("disabled", false);});
 			$("[name=<portlet:namespace/>ipBindingOverrideGroup]").val("true");			
 		}else if(val=='1'){
-			$(".ipbidningfield").each(function(){$(this).attr("disabled","disabled")});
+			$(".ipbidningfield").each(function(){$(this).prop("disabled", true);});
 			$("[name=<portlet:namespace/>ipBindingOverrideGroup]").val("true");
 		}
 		showHideIPRange($("#ipcriteria").val(),val);
@@ -932,7 +932,7 @@ function resetFormLater(){
 					$("[name="+$(this).attr("id")+"]").val("false");
 				}			 
 		 });
-		 $("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
+		 $("#staticIps").prop("disabled", false);
 		 //set phoneindexes
 		 var phoneIndexes = [];
 

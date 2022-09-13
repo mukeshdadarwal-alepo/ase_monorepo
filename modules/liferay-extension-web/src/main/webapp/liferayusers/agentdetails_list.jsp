@@ -178,7 +178,7 @@
 	datatableColumns="
 		table.user_.userId,
 		table.user_.screenName,
-		table.user_.active_,
+		table.user_.status,
         [d]table.user_.lastlogindate,
 		[d]table.user_.createdate,
 		[d]table.user_.modifiedDate,
@@ -192,7 +192,7 @@
 		table.user_.firstName,
 		table.role_.roleId,
 		table.user_.emailAddress,
-		table.user_.active_"
+		table.user_.status"
 	queryId="<%=queryId%>" 
 	sAjaxSource="<%=resourceURL.toString()%>"
 	languageKeyPrefix= "SYSTEM_USER"
@@ -208,30 +208,28 @@
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
-	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
+	=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
-	<searchColumnValues columnName="table.user_.active_">
+	<searchColumnValues columnName="table.user_.status">
 	=Select,1=True,0=False
 	</searchColumnValues>
 	<fnrender columnIndex="1">
 	    return editURL(row['userId'], row['screenName']);
 	</fnrender>
 	<fnrender columnIndex="2">
-		if(row['active_']== 0 ) return "Inactive";
-		else return "Active";
+		if(row['status']== 5) return "Inactive";
+		else if(row['status']== 0)  return "Active";
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="6">
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
-	
 	
 	<actionHTML>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
 	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
 	    <%}%>
 	</actionHTML>
-	
 	
 </alepo-datatable:datatable>	
