@@ -3,6 +3,7 @@ package com.alepo.se.extension.larimport;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.io.File;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -15,7 +16,7 @@ public class LarImportHelper
     private ExecutorService executor = Executors.newSingleThreadExecutor();
 
 
-    public void importLar()
+    public void importLar(File larFile)
     {
         Thread thread = new Thread(() -> {
             try
@@ -26,7 +27,7 @@ public class LarImportHelper
             {
                 e.printStackTrace();
             }
-            Future<?> future = startImportTask();
+            Future<?> future = startImportTask(larFile);
             while (!future.isDone())
             {
                 _log.info("Import lar is in progress, please do not stop the server, next update in 5 seconds...");
@@ -49,9 +50,9 @@ public class LarImportHelper
     }
 
 
-    public Future<?> startImportTask()
+    public Future<?> startImportTask(File larFile)
     {
-        Runnable task = new Thread(new LarImporterThread());
+        Runnable task = new Thread(new LarImporterThread(larFile));
         return executor.submit(task);
     }
 }
