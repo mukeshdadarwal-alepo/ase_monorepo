@@ -142,7 +142,6 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 	if(param == "EnableTrace") {
 			if (typeof message != "undefined" && message.length > 0){
 				msg = message;
-				console.log("EnableTrace msg: "+msg);
 
 			}
 			else{
@@ -152,7 +151,6 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 			var postData=data;
 			
 			url = url + "&Tracecmd=" + data;
-			console.log("Tracecmd url: "+url);
 					
 			if(confirm(msg)) {		
 				if (responseType=='json'){
@@ -360,7 +358,6 @@ function openAddButton(){
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
-		console.log('popupURL:',popupURL);
 	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 650 , 580)">'+row['attributeName']+' </a>';
 }
 </script>

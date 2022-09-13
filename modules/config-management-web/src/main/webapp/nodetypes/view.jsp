@@ -27,7 +27,6 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 
 <script>
 	jQuery(function($) {
-		console.log('portlet-body width:',$('.portlet-body').width());
 		$('#MySplitter').width(1200).height(950).split({
 			orientation : 'vertical',
 			limit : 100,

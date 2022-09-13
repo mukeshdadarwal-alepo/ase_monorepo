@@ -24,7 +24,6 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 		function editURL(row){
 			var popupURL = '<%=addOps%>';
 				popupURL = popupURL+'&recId='+row['recId'];
-				console.log('popupURL:',popupURL);
 			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 580)">'+row['operationName']+' </a>';
 		}
 </script>
