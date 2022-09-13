@@ -71,7 +71,6 @@ function saveCurrentOperation(){
 				return true;
 			}, 
 			success: function(json) {
-				console.log('json:',json);
 				$("#loading-div-background").hide();
 				if(json.statusCode == "0"){								
 					if(operationCommand=="add"){
@@ -282,7 +281,6 @@ function createBeanShellDialog(){
 		modal: true,
 		buttons: {
 			"Update": function() {
-				console.log('editor1.getValue()',editor1.getValue());
 				$(eventTextArea).val(editor1.getValue());
 				$( this ).dialog( "close" );						
 			},
@@ -392,9 +390,7 @@ function uploadAndImport(){
 		cache: false,
 		timeout: 600000,
 		success: function (data) {
-			console.log("SUCCESS : ", data);
 			var responseObj = $.parseJSON(data);
-			console.log('responseObj:',responseObj);
 			$("#loading-div-background").hide();
 			$("#importform").reset();
 			
@@ -757,7 +753,6 @@ function deleteOperation(operationIndex,operationName){
 				dataType: 'json',
 				data: {"primaryKey" : operationIndex,"operationName":operationName,"CMD":"deletePipelineOperation"},								
 				success: function(data) {
-					console.log('data',data);
 					if(isSucceeded(data.statusCode)){
 						getSuccessMessage(data.statusText);	
 						getOperations($("[name=searchterm]").val(),0,10);
@@ -788,8 +783,6 @@ function loadOperation(operationIndex,operationName){
 		dataType: 'json',
 		data: {"operationIndex" : operationIndex,'CMD':'loadOperation'},								
 		success: function(data) {
-			console.log('data............',data);
-			console.log('data.entity',data.entity);
 			cancelCurrentOperation();
 			var entityData = data.entity;	
 			var processorTData  = entityData.Processors.replace(/\\'/g,'\'');

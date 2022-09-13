@@ -69,7 +69,6 @@
 	
 	function fnFormatOperationHistoryActiveDetails(aData )
 	{
-		console.log('aData',aData);
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%">';
 		sOut += '<tr>';			
