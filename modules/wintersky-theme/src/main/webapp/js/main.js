@@ -62,8 +62,14 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
 	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
 	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
+	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
 	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
+	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
 	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
+	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
+	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
+	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
 	
 	//
 	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
