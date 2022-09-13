@@ -41,5 +41,4 @@ dependencies {
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
     compileOnly 'commons-io:commons-io:2.8.0'
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
-	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
 }
