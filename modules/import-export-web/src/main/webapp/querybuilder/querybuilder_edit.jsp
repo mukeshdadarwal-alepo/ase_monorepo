@@ -74,7 +74,6 @@ function changeUrlToExport(){
 		
 	}
 	function onSuccessExecute(data){
-		console.log('data on edit form',data);
 		//oTable.draw(true);
 		var downloadResourceURL =  '<%=cleanResourceURL%>';
 		downloadResourceURL = downloadResourceURL.replace('FILE_NAME',data.additional.fileName);

@@ -10,10 +10,8 @@
 jQuery(document).ready(function() {
 	$('[name=tableNamePurge]').change(function(){
 		var sel = document.getElementById('tableNamePurge');
-		console.log("tableNamePurge index : " + sel.selectedIndex );
 		$('[name=columnNamePurge]').prop('selectedIndex',sel.selectedIndex);
 		var selcol = document.getElementById('columnNamePurge');
-		console.log("columnNamePurge index : "+ selcol.selectedIndex );
 		
 	});
 	makeAjaxSubmit('purgeDataForm', true, false);
