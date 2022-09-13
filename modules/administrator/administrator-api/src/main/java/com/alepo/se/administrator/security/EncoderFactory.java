@@ -56,7 +56,7 @@ public class EncoderFactory
             }
             else if (encryptionType.equals(EncoderAlgoIntf.MD5_ALGO))
             {
-                if (objectType.equalsIgnoreCase("Users"))
+                if (objectType.equalsIgnoreCase("Users") || objectType.equalsIgnoreCase("AAAUsers"))
                 {
                     secAlgo = new MD5_Algo(objectType);
                 }
@@ -64,6 +64,10 @@ public class EncoderFactory
                 {
                     secAlgo = new PlainAlgo(objectType);
                 }
+            }
+            else if (encryptionType.equals(EncoderAlgoIntf.CRYPT_ALGO))
+            {
+                secAlgo = new Crypt_Algo(objectType);
             }
         }
         catch (Exception e)
@@ -109,5 +113,13 @@ public class EncoderFactory
             return resultObjectType;
         }
         return "";
+    }
+
+
+    public static String getPasswordSalt()
+    {
+        String passwordSalt = "";
+        passwordSalt = ConfUtil.getInstance().getKeyValue("[PasswordSecurity]", "PasswordSalt", "rbs.conf");
+        return passwordSalt;
     }
 }
