@@ -1,4 +1,3 @@
-console.log('Hello i am jQuery Validation Plugin v1.19.3');
 /*!
  * jQuery Validation Plugin v1.19.3
  *

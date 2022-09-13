@@ -35,7 +35,6 @@
 /* ------------------------------------------------------------------------- */
 
 var SimpleDateFormat;
-console.log('In SimpleDateFormat file...');
 (function() {
 	function isUndefined(obj) {
 		return typeof obj == "undefined";
