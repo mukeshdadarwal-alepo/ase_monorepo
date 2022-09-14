@@ -5,6 +5,7 @@ import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -24,9 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 public class AuditTrailAsyncDBWriterThread implements Runnable
@@ -52,9 +51,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         this.operation = operation;
         String subscriberIndex = GetterUtil.getString(contextMap.get("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.getString(contextMap.get("subscriberId"), StringPool.BLANK);
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
+        MDCHelper.put("subscriberIndex", subscriberIndex);
+        MDCHelper.put("subscriberId", subscriberId);
+        MDCHelper.put("RequestId", requestId);
         this.userThreadObject = userThreadObject;
         this.defaultSkipTableNames = defaultSkipTableNames;
         this.skipTableList = skipTableList;

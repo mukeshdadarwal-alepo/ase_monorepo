@@ -3,12 +3,13 @@
  */
 package com.alepo.se.administrator.server.cachereload;
 
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.Properties;
-
-import org.apache.log4j.Logger;
 
 
 // TODO: Auto-generated Javadoc
@@ -23,7 +24,7 @@ public final class CacheObjectProperties
     /** The instance. */
     private static CacheObjectProperties instance;
     /** The logger. */
-    Logger logger = Logger.getLogger(CacheObjectProperties.class);
+    Log logger = LogFactoryUtil.getLog(CacheObjectProperties.class);
 
 
     /**
