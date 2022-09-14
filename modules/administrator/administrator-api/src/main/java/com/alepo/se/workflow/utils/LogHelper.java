@@ -27,44 +27,41 @@ public class LogHelper
      */
     public static void logContext(DelegateContext ctx, Log logger_)
     {
-        if (logger_.isDebugEnabled())
+        String transactioId = MDCHelper.get("RequestId");
+        String subscriberId = MDCHelper.get("subscriberId");
+        String subscriberIndex = MDCHelper.get("subscriberIndex");
+        StringBuffer buff = new StringBuffer(
+                "\n-------- Input Parameters - " + transactioId + " - " + subscriberId + " - " + subscriberIndex + "   --------");
+        buff.append("\nOperationCode=" + ctx.getOperationCode());
+        buff.append("\nSource=" + ctx.getSource());
+        try
         {
-            String transactioId = MDCHelper.get("RequestId");
-            String subscriberId = MDCHelper.get("subscriberId");
-            String subscriberIndex = MDCHelper.get("subscriberIndex");
-            StringBuffer buff = new StringBuffer(
-                    "\n-------- Input Parameters - " + transactioId + " - " + subscriberId + " - " + subscriberIndex + "   --------");
-            buff.append("\nOperationCode=" + ctx.getOperationCode());
-            buff.append("\nSource=" + ctx.getSource());
-            try
+            if (ctx.getLastLoggedKeyParamMap() != null && !ctx.getLastLoggedKeyParamMap().isEmpty())
             {
-                if (ctx.getLastLoggedKeyParamMap() != null && !ctx.getLastLoggedKeyParamMap().isEmpty())
+                MapDifference<String, Object> diff = createDifferenceMap(ctx.getKeyparamMap(), ctx.getLastLoggedKeyParamMap());
+                if (diff != null)
                 {
-                    MapDifference<String, Object> diff = createDifferenceMap(ctx.getKeyparamMap(), ctx.getLastLoggedKeyParamMap());
-                    if (diff != null)
-                    {
-                        appendMapString(buff, diff.entriesOnlyOnLeft());
-                        appendMapDiffence(buff, diff.entriesDiffering());
-                    }
-                    else
-                    {
-                        appendMapString(buff, ctx.getKeyparamMap());
-                    }
+                    appendMapString(buff, diff.entriesOnlyOnLeft());
+                    appendMapDiffence(buff, diff.entriesDiffering());
                 }
                 else
                 {
                     appendMapString(buff, ctx.getKeyparamMap());
                 }
             }
-            catch (Exception ex)
+            else
             {
-                logger_.error("Failed to log modifed context, because " + ex.getMessage() + ". logging complete context.");
                 appendMapString(buff, ctx.getKeyparamMap());
             }
-            buff.append("\n--------------------------------");
-            logger_.debug(buff.toString());
-            ctx.setLastLoggedKeyParamMap();
         }
+        catch (Exception ex)
+        {
+            logger_.error("Failed to log modifed context, because " + ex.getMessage() + ". logging complete context.");
+            appendMapString(buff, ctx.getKeyparamMap());
+        }
+        buff.append("\n--------------------------------");
+        logger_.debug(buff.toString());
+        ctx.setLastLoggedKeyParamMap();
     }
 
 
