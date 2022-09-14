@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -29,7 +30,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -97,8 +97,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         {
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
             Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
-                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
+                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
             executor.execute(thread);
         }
         else
@@ -130,8 +130,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         {
             Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
-                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
+                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
             executor.execute(thread);
         }
         else

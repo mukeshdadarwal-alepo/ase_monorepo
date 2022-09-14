@@ -2,6 +2,7 @@ package com.alepo.se.workflow.utils;
 
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.google.common.base.Equivalence;
 import com.google.common.collect.MapDifference;
 import com.google.common.collect.MapDifference.ValueDifference;
@@ -13,7 +14,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 public class LogHelper
@@ -29,9 +29,9 @@ public class LogHelper
     {
         if (logger_.isDebugEnabled())
         {
-            String transactioId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            String subscriberId = UIHelper.getNonNullStringValue(MDC.get("subscriberId"));
-            String subscriberIndex = UIHelper.getNonNullStringValue(MDC.get("subscriberIndex"));
+            String transactioId = MDCHelper.get("RequestId");
+            String subscriberId = MDCHelper.get("subscriberId");
+            String subscriberIndex = MDCHelper.get("subscriberIndex");
             StringBuffer buff = new StringBuffer(
                     "\n-------- Input Parameters - " + transactioId + " - " + subscriberId + " - " + subscriberIndex + "   --------");
             buff.append("\nOperationCode=" + ctx.getOperationCode());

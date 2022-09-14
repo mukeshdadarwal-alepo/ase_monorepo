@@ -1,14 +1,16 @@
 package com.alepo.se.administrator.security;
 
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import org.apache.commons.codec.digest.Crypt;
-import org.apache.log4j.Logger;
 
 
 public class Crypt_Algo extends EncoderAlgo
 {
 
     private static final String CRYPT_ENCRYPT_STRING = "Crypt encrypted password";
-    private Logger _log = Logger.getLogger(Crypt_Algo.class);
+    private Log _log = LogFactoryUtil.getLog(Crypt_Algo.class);
 
 
     public Crypt_Algo(String objectType)
