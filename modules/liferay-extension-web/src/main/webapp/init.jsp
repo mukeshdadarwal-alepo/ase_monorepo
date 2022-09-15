@@ -3,6 +3,8 @@
 <%@page import="javax.portlet.PortletRequest"%>
 <%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@page import="javax.portlet.ResourceURL"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@ taglib uri="http://java.sun.com/portlet_2_0" prefix="portlet" %>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <%@ taglib uri="http://liferay.com/tld/aui" prefix="aui" %>
@@ -51,7 +53,11 @@
 	PortletURL actionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL.setWindowState(WindowState.NORMAL);
-
+	
+	PortletURL actionURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURL.setWindowState(WindowState.NORMAL);
+	
 	PortletRequest portletRequest=  (PortletRequest) request.getAttribute("javax.portlet.request");
 	PortletURL cleanResourceURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);

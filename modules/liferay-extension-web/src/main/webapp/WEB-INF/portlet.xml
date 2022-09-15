@@ -46,14 +46,14 @@
 	<portlet>
 		<portlet-name>liferayusers</portlet-name>
 		<display-name>Liferay Users</display-name>
-		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<portlet-class>com.alepo.product.ase.extensions.action.AgentDetailsAction</portlet-class>
 		<init-param>
 			<name>template-path</name>
 			<value>/</value>
 		</init-param>
 		<init-param>
 			<name>view-template</name>
-			<value>/liferayusers/view.jsp</value>
+			<value>/liferayusers/agentdetails_list.jsp</value>
 		</init-param>
 		<init-param>
 			<name>config-template</name>

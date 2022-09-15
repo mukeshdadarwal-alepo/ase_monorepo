@@ -1,0 +1,67 @@
+<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
+<%@page import="java.util.Date"%>
+<%@page import="java.text.Format"%>
+<%@page import="java.text.DateFormatSymbols"%>
+<%@ include file="../init.jsp" %>
+
+<%
+	String mode=request.getParameter("CMD");
+	PortletURL renderURL2 = renderResponse.createRenderURL();
+	String strutsPath = "/ase/usersimport_action"; 
+	//actionURL.setParameter("struts_action",strutsPath);
+	actionURL.setParameter("CMD", "import");
+	actionURL.setParameter("ENTITY", User.class.getName());
+%>
+<script type="text/javascript">
+jQuery(document).ready(function() {
+	$('#alepo-usersimport-form').ajaxForm({
+		dataType: 'json',
+		beforeSubmit: function(){
+			$('.response').remove();
+			if($('#alepo-usersimport-form').valid()){
+				$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/ajax-loader.gif?t=3" /><br/> Processing...</h3>' }); 
+				return true;
+			}
+			return false;
+		}, 
+	    success:    function(data) { 
+	    	
+	    	if(data.statusCode == 0)
+	    	{
+				$("#alepo-usersimport-form").before('<span class="response portlet-msg-success"> '+ htmlDecode(data.statusText) +' </span>');
+			}
+			else
+			{
+				$("#alepo-usersimport-form").before('<span class="response portlet-msg-error"> '+ htmlDecode(data.statusText) +' </span>');
+			}
+			$.unblockUI();
+		},
+		error: function(data)
+		{
+			$("#alepo-usersimport-form").before('<span class="response portlet-msg-error"> Unknown Error </span>');
+			$.unblockUI();
+		}
+	});
+});
+function htmlDecode(input){
+  var e = document.createElement('div');
+  e.innerHTML = input;
+  return e.childNodes.length === 0 ? "" : e.childNodes[0].nodeValue;
+}
+</script>
+
+<form id="alepo-usersimport-form" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+	<table class="taglib-search-iterator" width="90%">
+		<tr>
+				<td><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></td>
+				<td><input type="file" name="<portlet:namespace/>dataFile" class="required"></td>
+		</tr>
+	</table>
+	 <br/>
+        <hr/>
+        <br/>
+        <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
+         <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>      
+</form>
