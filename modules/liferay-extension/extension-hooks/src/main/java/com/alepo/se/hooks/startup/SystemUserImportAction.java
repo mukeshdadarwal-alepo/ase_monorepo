@@ -13,7 +13,7 @@
  */
 package com.alepo.se.hooks.startup;
 
-import com.alepo.se.hooks.utils.SystemUserImportHelper;
+import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
@@ -41,8 +41,13 @@ public class SystemUserImportAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
+    	String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
         SystemUserImportHelper helper = new SystemUserImportHelper();
-        helper.importSystemUser();
+        try {
+			helper.importSystemUser(fileLocation);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
         _log.info("processLifecycleEvent");
     }
 

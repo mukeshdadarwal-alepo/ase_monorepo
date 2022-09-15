@@ -14,9 +14,37 @@
 
 package com.alepo.se.extension.service.impl;
 
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.base.SystemUserExtendedLocalServiceBaseImpl;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.model.Address;
+import com.liferay.portal.kernel.model.Contact;
+import com.liferay.portal.kernel.model.EmailAddress;
+import com.liferay.portal.kernel.model.Phone;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.Website;
+import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
+import com.liferay.portal.kernel.service.EmailAddressLocalServiceUtil;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.PasswordPolicyRelLocalServiceUtil;
+import com.liferay.portal.kernel.service.PhoneLocalServiceUtil;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.service.WebsiteLocalServiceUtil;
+import com.liferay.portal.kernel.service.persistence.UserUtil;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import org.apache.commons.lang.ArrayUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -39,5 +67,386 @@ import org.osgi.service.component.annotations.Component;
  */
 @Component(property = "model.class.name=com.alepo.se.extension.model.SystemUserExtended", service = AopService.class)
 public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalServiceBaseImpl {
+    
+    public User addUser(long creatorId, long companyId, boolean autoPassword, java.lang.String password1, java.lang.String password2,
+            boolean autoScreenName, java.lang.String screenName, java.lang.String emailAddress, java.lang.String openId, java.util.Locale locale,
+            java.lang.String languageId, java.lang.String timeZoneId, java.lang.String firstName, java.lang.String middleName,
+            java.lang.String lastName, int prefixId, int suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear,
+            java.lang.String jobTitle, long[] groupIds, long[] organizationIds, long[] roleIds, long[] userGroupIds, boolean sendEmail,
+            java.util.List<com.liferay.portal.kernel.model.Address> addresses, java.util.List<com.liferay.portal.kernel.model.EmailAddress> emailAddresses,
+            java.util.List<com.liferay.portal.kernel.model.Phone> phones, java.util.List<com.liferay.portal.kernel.model.Website> websites,
+            java.util.List<com.liferay.announcements.kernel.model.AnnouncementsDelivery> announcementsDelivers,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext, long passwordPolicy, SystemUserExtended systemUserExtended)
+                    throws SystemException
+    {
+        return addUser(creatorId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, openId, locale, languageId,
+                timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
+                organizationIds, roleIds, userGroupIds, sendEmail, addresses, emailAddresses, phones, websites, announcementsDelivers, serviceContext,
+                passwordPolicy, systemUserExtended, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#addUser(long, long, boolean, java.lang.String, java.lang.String, boolean,
+     * java.lang.String, java.lang.String, java.lang.String, java.util.Locale, java.lang.String, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, int, int, boolean, int, int, int, java.lang.String, long[], long[], long[], long[], boolean, java.util.List, java.util.List,
+     * java.util.List, java.util.List, java.util.List, com.liferay.portal.service.ServiceContext, long,
+     * com.alepo.product.ase.model.SystemUserExtended)
+     */
+    public User addUser(long creatorId, long companyId, boolean autoPassword, java.lang.String password1, java.lang.String password2,
+            boolean autoScreenName, java.lang.String screenName, java.lang.String emailAddress, java.lang.String openId, java.util.Locale locale,
+            java.lang.String languageId, java.lang.String timeZoneId, java.lang.String firstName, java.lang.String middleName,
+            java.lang.String lastName, int prefixId, int suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear,
+            java.lang.String jobTitle, long[] groupIds, long[] organizationIds, long[] roleIds, long[] userGroupIds, boolean sendEmail,
+            java.util.List<com.liferay.portal.kernel.model.Address> addresses, java.util.List<com.liferay.portal.kernel.model.EmailAddress> emailAddresses,
+            java.util.List<com.liferay.portal.kernel.model.Phone> phones, java.util.List<com.liferay.portal.kernel.model.Website> websites,
+            java.util.List<com.liferay.announcements.kernel.model.AnnouncementsDelivery> announcementsDelivers,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext, long passwordPolicy, SystemUserExtended systemUserExtended,
+            boolean keycloakRequest) throws SystemException
+    {
+        User user = null;
+        try
+        {
+            user = UserLocalServiceUtil.addUser(creatorId, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
+                    locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
+                    new long[]{}, organizationIds, new long[]{}, userGroupIds, sendEmail, serviceContext);
+            user.setLanguageId(languageId);
+            user.setTimeZoneId(timeZoneId);
+            UserLocalServiceUtil.updateUser(user);
+            if (!ArrayUtils.isEmpty(userGroupIds))
+            {
+                UserUtil.setUserGroups(user.getUserId(), userGroupIds);
+            }
+            // addresses, emailAddresses, phones, websites, announcementsDelivers,
+            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
+            updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
+            updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
+            systemUserExtended.setUserId(user.getUserId());
+            if (passwordPolicy != 0)
+            {
+                PasswordPolicyRelLocalServiceUtil.addPasswordPolicyRel(passwordPolicy, User.class.getName(), user.getUserId());
+            }
+            if (!ArrayUtils.isEmpty(roleIds))
+            {
+                RoleLocalServiceUtil.addUserRoles(user.getUserId(), roleIds);
+            }
+            // update groups....
+            if (!ArrayUtils.isEmpty(groupIds))
+            {
+                GroupLocalServiceUtil.addUserGroups(user.getUserId(), groupIds);
+            }
+            addSystemUserExtended(systemUserExtended);
+            if (!keycloakRequest)
+            {
+                //TODO: Keycloak code to be handled
+                //KeyCloakUtil.addKeycloakUser(user, password1, systemUserExtended);
+            }
+            return user;
+        }
+        catch (Exception ex)
+        {
+            try
+            {
+                if (user != null)
+                {
+                    UserLocalServiceUtil.deleteUser(user.getUserId());
+                }
+            }
+            catch (Exception e1)
+            {
+            }
+            throw new SystemException(ex);
+        }
+    }
+
+
+    /*
+     * Updates the system user.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateUser(long, java.lang.String, java.lang.String, java.lang.String,
+     * boolean, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, int, boolean, int, int, int, java.lang.String,
+     * java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String, long[], long[], long[], java.util.List, long[], java.util.List, java.util.List, java.util.List,
+     * java.util.List, java.util.List, com.liferay.portal.service.ServiceContext, long, com.alepo.product.ase.model.SystemUserExtended)
+     */
+    public User updateUser(long userId, java.lang.String oldPassword, java.lang.String newPassword1, java.lang.String newPassword2,
+            boolean passwordReset, java.lang.String reminderQueryQuestion, java.lang.String reminderQueryAnswer, java.lang.String screenName,
+            java.lang.String emailAddress, java.lang.String openId, java.lang.String languageId, java.lang.String timeZoneId,
+            java.lang.String greeting, java.lang.String comments, java.lang.String firstName, java.lang.String middleName, java.lang.String lastName,
+            int prefixId, int suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, java.lang.String smsSn,
+            java.lang.String aimSn, java.lang.String facebookSn, java.lang.String icqSn, java.lang.String jabberSn, java.lang.String msnSn,
+            java.lang.String mySpaceSn, java.lang.String skypeSn, java.lang.String twitterSn, java.lang.String ymSn, java.lang.String jobTitle,
+            long[] groupIds, long[] organizationIds, long[] roleIds, java.util.List<com.liferay.portal.kernel.model.UserGroupRole> userGroupRoles,
+            long[] userGroupIds, java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+            java.util.List<com.liferay.portal.kernel.model.EmailAddress> emailAddresses, java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+            java.util.List<com.liferay.portal.kernel.model.Website> websites,
+            java.util.List<com.liferay.announcements.kernel.model.AnnouncementsDelivery> announcementsDelivers,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext, long passwordPolicy, SystemUserExtended systemUserExtended)
+                    throws SystemException
+    {
+        try
+        {
+            User user = null;
+            user = UserLocalServiceUtil.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion,
+                    reminderQueryAnswer, screenName, emailAddress, false, new byte[]{}, languageId, timeZoneId, greeting, comments, firstName, middleName,
+                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle, new long[]{}, organizationIds, new long[]{}, userGroupRoles, userGroupIds,
+                    serviceContext);
+            // addresses, emailAddresses, phones, websites, announcementsDelivers
+            PasswordPolicyRelLocalServiceUtil.deletePasswordPolicyRel(User.class.getName(), user.getUserId());
+            if (passwordPolicy != 0)
+            {
+                PasswordPolicyRelLocalServiceUtil.addPasswordPolicyRel(passwordPolicy, User.class.getName(), user.getUserId());
+            }
+            // update roles....
+            RoleLocalServiceUtil.unsetUserRoles(userId, user.getRoleIds());
+            if (roleIds != null)
+            {
+                RoleLocalServiceUtil.addUserRoles(userId, roleIds);
+            }
+            // update groups....
+            GroupLocalServiceUtil.unsetUserGroups(userId, user.getGroupIds());
+            if (groupIds != null)
+            {
+                GroupLocalServiceUtil.addUserGroups(userId, groupIds);
+            }
+            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
+            updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
+            updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
+            systemUserExtended.setUserId(user.getUserId());
+            try
+            {
+                updateSystemUserExtended(systemUserExtended);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            //TODO: Keycloak code to be handled
+            //KeyCloakUtil.updateKeycloakUser(user, systemUserExtended);
+            return user;
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+    
+    /*
+     * Updates the system user account.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateMyAccount(long, java.lang.String, java.lang.String, java.lang.String,
+     * boolean, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, int, int, boolean, int, int, int, java.lang.String,
+     * java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String, long[], long[], long[], java.util.List, long[], java.util.List, java.util.List, java.util.List,
+     * java.util.List, java.util.List, com.liferay.portal.service.ServiceContext, long, com.alepo.product.ase.model.SystemUserExtended)
+     */
+    public User updateMyAccount(long userId, java.lang.String oldPassword, java.lang.String newPassword1, java.lang.String newPassword2,
+            boolean passwordReset, java.lang.String reminderQueryQuestion, java.lang.String reminderQueryAnswer, java.lang.String screenName,
+            java.lang.String emailAddress, java.lang.String openId, java.lang.String languageId, java.lang.String timeZoneId,
+            java.lang.String greeting, java.lang.String comments, java.lang.String firstName, java.lang.String middleName, java.lang.String lastName,
+            int prefixId, int suffixId, boolean male, int birthdayMonth, int birthdayDay, int birthdayYear, java.lang.String smsSn,
+            java.lang.String aimSn, java.lang.String facebookSn, java.lang.String icqSn, java.lang.String jabberSn, java.lang.String msnSn,
+            java.lang.String mySpaceSn, java.lang.String skypeSn, java.lang.String twitterSn, java.lang.String ymSn, java.lang.String jobTitle,
+            long[] groupIds, long[] organizationIds, long[] roleIds, java.util.List<com.liferay.portal.kernel.model.UserGroupRole> userGroupRoles,
+            long[] userGroupIds, java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+            java.util.List<com.liferay.portal.kernel.model.EmailAddress> emailAddresses, java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+            java.util.List<com.liferay.portal.kernel.model.Website> websites,
+            java.util.List<com.liferay.announcements.kernel.model.AnnouncementsDelivery> announcementsDelivers,
+            com.liferay.portal.kernel.service.ServiceContext serviceContext, long passwordPolicy, SystemUserExtended systemUserExtended)
+                    throws SystemException
+    {
+        try
+        {
+            User user = UserLocalServiceUtil.getUser(userId);
+            user = UserLocalServiceUtil.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion,
+                    reminderQueryAnswer, screenName, emailAddress, false, new byte[]{}, languageId, timeZoneId, greeting, comments, firstName, middleName,
+                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle, user.getGroupIds(), organizationIds, user.getRoleIds(), userGroupRoles,
+                    user.getUserGroupIds(), serviceContext);
+            // addresses, emailAddresses, phones, websites, announcementsDelivers
+            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
+            updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
+            updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
+            systemUserExtended.setUserId(user.getUserId());
+            PasswordPolicyRelLocalServiceUtil.deletePasswordPolicyRel(User.class.getName(), user.getUserId());
+            if (passwordPolicy != 0)
+            {
+                PasswordPolicyRelLocalServiceUtil.addPasswordPolicyRel(passwordPolicy, User.class.getName(), user.getUserId());
+            }
+            try
+            {
+                updateSystemUserExtended(systemUserExtended);
+            }
+            catch (Exception e)
+            {
+                throw e;
+            }
+            //TODO: Keycloak code to be handled
+            //KeyCloakUtil.updateKeycloakUser(user, systemUserExtended);
+            return user;
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+    
+    public void deleteUser(long userId) throws PortalException, SystemException
+    {
+        User user = UserLocalServiceUtil.getUserById(userId);
+        UserLocalServiceUtil.deleteUser(userId);
+        try
+        {
+            deleteSystemUserExtended(userId);
+            //TODO: Keycloak code to be handled
+            //KeyCloakUtil.deleteUser(user);
+            UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+            ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) user);
+        }
+        catch (Exception e)
+        {
+        }
+        try
+        {
+            String query = "DELETE FROM DATATABLEVIEWPREFERENCES WHERE USERID = '[USERID]'";
+            query = query.replace("[USERID]", String.valueOf(userId));
+            CustomQueryLocalServiceUtil.queryExecute(query, null);
+        }
+        catch (Exception e)
+        {
+        }
+    }
+    
+    /*
+     * Updates the system user address.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateAddresses(long, java.lang.String, long, java.util.List)
+     */
+    @SuppressWarnings("deprecation")
+    public void updateAddresses(long userId, String className, long classPK, List<Address> addresses, ServiceContext serviceContext) throws PortalException, SystemException
+    {
+        Set<Long> addressIds = new HashSet<Long>();
+        for (Address address : addresses)
+        {
+            long addressId = address.getAddressId();
+            String street1 = address.getStreet1();
+            String street2 = address.getStreet2();
+            String street3 = address.getStreet3();
+            String city = address.getCity();
+            String zip = address.getZip();
+            long regionId = address.getRegionId();
+            long countryId = address.getCountryId();
+            int typeId = (int) address.getTypeId();
+            boolean mailing = address.isMailing();
+            boolean primary = address.isPrimary();
+            if (addressId <= 0)
+            {
+                address = AddressLocalServiceUtil.addAddress(userId, className, classPK, street1, street2, street3, city, zip, regionId, countryId,
+                        typeId, mailing, primary, serviceContext);
+                addressId = address.getAddressId();
+            }
+            else
+            {
+                AddressLocalServiceUtil.updateAddress(addressId, street1, street2, street3, city, zip, regionId, countryId, typeId, mailing, primary);
+            }
+            addressIds.add(addressId);
+        }
+    }
+    
+    /*
+     * Updates the system user email address.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateEmailAddresses (long, java.lang.String, long, java.util.List)
+     */
+    public void updateEmailAddresses(long userid, String className, long classPK, List<EmailAddress> emailAddresses, ServiceContext serviceContext)
+            throws PortalException, SystemException
+    {
+        Set<Long> emailAddressIds = new HashSet<Long>();
+        for (EmailAddress emailAddress : emailAddresses)
+        {
+            long emailAddressId = emailAddress.getEmailAddressId();
+            String address = emailAddress.getAddress();
+            int typeId = (int) emailAddress.getTypeId();
+            boolean primary = emailAddress.isPrimary();
+            if (emailAddressId <= 0)
+            {
+                emailAddress = EmailAddressLocalServiceUtil.addEmailAddress(userid, className, classPK, address, typeId, primary, serviceContext);
+                emailAddressId = emailAddress.getEmailAddressId();
+            }
+            else
+            {
+                EmailAddressLocalServiceUtil.updateEmailAddress(emailAddressId, address, typeId, primary);
+            }
+            emailAddressIds.add(emailAddressId);
+        }
+    }
+
+
+    /*
+     * Updates the system user phone number.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updatePhones(long, java.lang.String, long, java.util.List)
+     */
+    public void updatePhones(long userid, String className, long classPK, List<Phone> phones, ServiceContext serviceContext ) throws PortalException, SystemException
+    {
+        Set<Long> phoneIds = new HashSet<Long>();
+        for (Phone phone : phones)
+        {
+            long phoneId = phone.getPhoneId();
+            String number = phone.getNumber();
+            String extension = phone.getExtension();
+            int typeId = (int) phone.getTypeId();
+            boolean primary = phone.isPrimary();
+            if (phoneId <= 0)
+            {
+                phone = PhoneLocalServiceUtil.addPhone(userid, className, classPK, number, extension, typeId, primary, serviceContext);
+                phoneId = phone.getPhoneId();
+            }
+            else
+            {
+                PhoneLocalServiceUtil.updatePhone(phoneId, number, extension, typeId, primary);
+            }
+            phoneIds.add(phoneId);
+        }
+    }
+
+
+    /*
+     * Updates the website.
+     * 
+     * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateWebsites(long, java.lang.String, long, java.util.List)
+     */
+    public void updateWebsites(long userId, String className, long classPK, List<Website> websites, ServiceContext serviceContext) throws PortalException, SystemException
+    {
+        Set<Long> websiteIds = new HashSet<Long>();
+        for (Website website : websites)
+        {
+            long websiteId = website.getWebsiteId();
+            String url = website.getUrl();
+            int typeId = (int) website.getTypeId();
+            boolean primary = website.isPrimary();
+            if (websiteId <= 0)
+            {
+                website = WebsiteLocalServiceUtil.addWebsite(userId, className, classPK, url, typeId, primary, serviceContext);
+                websiteId = website.getWebsiteId();
+            }
+            else
+            {
+                WebsiteLocalServiceUtil.updateWebsite(websiteId, url, typeId, primary);
+            }
+            websiteIds.add(websiteId);
+        }
+    }
+    
+    
+    
+    
 
 }
