@@ -165,14 +165,12 @@
 	}
 	
 	function openImportUsersPopup(){
-		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',450,370);
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,235);
 	}
 	
 </script>
 
-<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
-		<jsp:include page="updateassociation.jsp"></jsp:include>
-<%}%>
+
 
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
 	datatableColumns="
@@ -188,7 +186,7 @@
 		table.role_.name,
 		checkbox"
 	searchColumns="
-		table.user_.userId,
+		table.user_.screenName,
 		table.user_.firstName,
 		table.role_.roleId,
 		table.user_.emailAddress,
@@ -213,7 +211,7 @@
 		<%}%>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.user_.status">
-	=Select,1=True,0=False
+	=Select,1=Active,0=Inactive
 	</searchColumnValues>
 	<fnrender columnIndex="1">
 	    return editURL(row['userId'], row['screenName']);
@@ -227,6 +225,9 @@
 	</fnrender>
 	
 	<actionHTML>
+	<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
+		<jsp:include page="updateassociation.jsp"></jsp:include>
+    <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
 	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
 	    <%}%>

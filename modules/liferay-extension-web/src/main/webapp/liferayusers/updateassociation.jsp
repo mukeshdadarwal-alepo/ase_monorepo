@@ -31,7 +31,7 @@
 </script>
 
 
-<input id="update-admin" type="button" value="<liferay-ui:message key="update-associations" />"/>
+<alepo-core:button id="update-admin" class="update-button" languageKey="update-associations" />
   
 	
 		
