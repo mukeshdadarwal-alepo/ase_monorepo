@@ -40,7 +40,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ScheduledEventAction extends a generic action class to perform the scheduled
  * event and return action response.
