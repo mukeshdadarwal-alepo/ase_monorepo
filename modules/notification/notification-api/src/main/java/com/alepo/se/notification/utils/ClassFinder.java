@@ -17,7 +17,6 @@ import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.framework.ServiceReference;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ClassFinder is used to find the classes or sub classes.
  */

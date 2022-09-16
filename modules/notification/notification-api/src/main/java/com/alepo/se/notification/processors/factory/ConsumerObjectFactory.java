@@ -11,9 +11,9 @@ import com.alepo.se.notification.processors.impl.EventProducerImpl;
 import com.alepo.se.notification.processors.intf.EventProducerIntf;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ConsumerObjectFactory acts as a factory for creating consumer object and returns event producer.
+ * The class ConsumerObjectFactory acts as a factory for creating consumer object and
+ * returns event producer.
  */
 public final class ConsumerObjectFactory
 {

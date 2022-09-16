@@ -14,7 +14,6 @@ import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * This is the DBProcessor interface.
  */

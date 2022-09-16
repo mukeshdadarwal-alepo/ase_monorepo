@@ -16,7 +16,6 @@ import org.osgi.service.component.annotations.Component;
  * @author kailas.chougule
  *
  */
-// TODO
 @Component(service = Notification.class)
 public class PushNotificationProcessor extends Notification
 {
@@ -24,7 +23,6 @@ public class PushNotificationProcessor extends Notification
     @Override
     protected TriggerResponse process() throws TriggerProcessException
     {
-        // TODO Auto-generated method stub
         return null;
     }
     /*

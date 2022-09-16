@@ -3,24 +3,26 @@
  */
 package com.alepo.se.notification.exception.custom;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DigestGenerationException populates the digest generation exception message.
  */
-public class DigestGenerationException extends Exception {
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+public class DigestGenerationException extends Exception
+{
 
-	/**
-	 * Instantiates a new digest generation exception.
-	 *
-	 * @param message the message
-	 * @param ex the ex
-	 */
-	public DigestGenerationException(String message, Throwable ex) {
-		super(message, ex);
-	}
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
+
+
+    /**
+     * Instantiates a new digest generation exception.
+     *
+     * @param message the message
+     * @param ex the ex
+     */
+    public DigestGenerationException(String message, Throwable ex)
+    {
+        super(message, ex);
+    }
 }

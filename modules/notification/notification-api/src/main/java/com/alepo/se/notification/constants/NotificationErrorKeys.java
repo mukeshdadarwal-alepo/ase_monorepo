@@ -6,7 +6,6 @@ package com.alepo.se.notification.constants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotificationErrorKeys provides information on error messages with a specified
  * detail.

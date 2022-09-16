@@ -58,7 +58,6 @@ public class MessageBusProducerServiceImpl
         }
         catch (MessageBusException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
     }

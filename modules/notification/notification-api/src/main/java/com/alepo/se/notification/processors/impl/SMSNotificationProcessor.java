@@ -46,7 +46,6 @@ import org.jsmpp.session.SMPPSession;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SMSNotificationProcessor extends Notification class to send SMS notifications
  * to the subscriber.

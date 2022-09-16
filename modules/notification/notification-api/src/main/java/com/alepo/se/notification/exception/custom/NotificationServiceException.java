@@ -7,9 +7,9 @@
 // Source File Name: NotificationServiceException.java
 package com.alepo.se.notification.exception.custom;
 
-// TODO: Auto-generated Javadoc
 /**
- * The class NotificationServiceException instantiates a new notification service exception and populates the notification service exception message.
+ * The class NotificationServiceException instantiates a new notification service
+ * exception and populates the notification service exception message.
  */
 public class NotificationServiceException extends Exception
 {

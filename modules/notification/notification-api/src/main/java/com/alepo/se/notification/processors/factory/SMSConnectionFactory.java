@@ -25,7 +25,6 @@ import org.jsmpp.session.BindParameter;
 import org.jsmpp.session.SMPPSession;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SMSConnectionFactory acts as a factory for creating SMS connection objects.
  */
@@ -241,7 +240,6 @@ public final class SMSConnectionFactory
      */
     public NumberingPlanIndicator getDestNPI()
     {
-        // TODO Auto-generated method stub
         return destNPI;
     }
 
@@ -253,12 +251,13 @@ public final class SMSConnectionFactory
      */
     public GSMSpecificFeature getEmsClass()
     {
-        // TODO Auto-generated method stub
         return emsClass;
     }
 
+
     /**
      * Set EMS Class.
+     * 
      * @param value
      */
     public void setEmsClass(GSMSpecificFeature value)

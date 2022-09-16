@@ -26,9 +26,9 @@ import java.util.Iterator;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The Class FailedEventProcessor is used to process the failed events and retry a failed event, if occurred using the retry mechanism.
+ * The Class FailedEventProcessor is used to process the failed events and retry a failed
+ * event, if occurred using the retry mechanism.
  */
 public final class FailedEventProcessor extends Thread
 {
