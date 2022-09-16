@@ -53,6 +53,76 @@ public class SystemUserExtendedLocalServiceWrapper
 			systemUserExtended);
 	}
 
+	@Override
+	public com.liferay.portal.kernel.model.User addUser(
+			long creatorId, long companyId, boolean autoPassword,
+			String password1, String password2, boolean autoScreenName,
+			String screenName, String emailAddress, String openId,
+			java.util.Locale locale, String languageId, String timeZoneId,
+			String firstName, String middleName, String lastName, int prefixId,
+			int suffixId, boolean male, int birthdayMonth, int birthdayDay,
+			int birthdayYear, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds, long[] userGroupIds,
+			boolean sendEmail,
+			java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+			java.util.List<com.liferay.portal.kernel.model.EmailAddress>
+				emailAddresses,
+			java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+			java.util.List<com.liferay.portal.kernel.model.Website> websites,
+			java.util.List
+				<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+					announcementsDelivers,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext,
+			long passwordPolicy,
+			com.alepo.se.extension.model.SystemUserExtended systemUserExtended)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.addUser(
+			creatorId, companyId, autoPassword, password1, password2,
+			autoScreenName, screenName, emailAddress, openId, locale,
+			languageId, timeZoneId, firstName, middleName, lastName, prefixId,
+			suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
+			groupIds, organizationIds, roleIds, userGroupIds, sendEmail,
+			addresses, emailAddresses, phones, websites, announcementsDelivers,
+			serviceContext, passwordPolicy, systemUserExtended);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.model.User addUser(
+			long creatorId, long companyId, boolean autoPassword,
+			String password1, String password2, boolean autoScreenName,
+			String screenName, String emailAddress, String openId,
+			java.util.Locale locale, String languageId, String timeZoneId,
+			String firstName, String middleName, String lastName, int prefixId,
+			int suffixId, boolean male, int birthdayMonth, int birthdayDay,
+			int birthdayYear, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds, long[] userGroupIds,
+			boolean sendEmail,
+			java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+			java.util.List<com.liferay.portal.kernel.model.EmailAddress>
+				emailAddresses,
+			java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+			java.util.List<com.liferay.portal.kernel.model.Website> websites,
+			java.util.List
+				<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+					announcementsDelivers,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext,
+			long passwordPolicy,
+			com.alepo.se.extension.model.SystemUserExtended systemUserExtended,
+			boolean keycloakRequest)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.addUser(
+			creatorId, companyId, autoPassword, password1, password2,
+			autoScreenName, screenName, emailAddress, openId, locale,
+			languageId, timeZoneId, firstName, middleName, lastName, prefixId,
+			suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
+			groupIds, organizationIds, roleIds, userGroupIds, sendEmail,
+			addresses, emailAddresses, phones, websites, announcementsDelivers,
+			serviceContext, passwordPolicy, systemUserExtended,
+			keycloakRequest);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -127,6 +197,14 @@ public class SystemUserExtendedLocalServiceWrapper
 
 		return _systemUserExtendedLocalService.deleteSystemUserExtended(
 			systemUserExtended);
+	}
+
+	@Override
+	public void deleteUser(long userId)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_systemUserExtendedLocalService.deleteUser(userId);
 	}
 
 	@Override
@@ -312,6 +390,86 @@ public class SystemUserExtendedLocalServiceWrapper
 		return _systemUserExtendedLocalService.getSystemUserExtendedsCount();
 	}
 
+	@Override
+	public void updateAddresses(
+			long userId, String className, long classPK,
+			java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_systemUserExtendedLocalService.updateAddresses(
+			userId, className, classPK, addresses, serviceContext);
+	}
+
+	@Override
+	public void updateEmailAddresses(
+			long userid, String className, long classPK,
+			java.util.List<com.liferay.portal.kernel.model.EmailAddress>
+				emailAddresses,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_systemUserExtendedLocalService.updateEmailAddresses(
+			userid, className, classPK, emailAddresses, serviceContext);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.model.User updateMyAccount(
+			long userId, String oldPassword, String newPassword1,
+			String newPassword2, boolean passwordReset,
+			String reminderQueryQuestion, String reminderQueryAnswer,
+			String screenName, String emailAddress, String openId,
+			String languageId, String timeZoneId, String greeting,
+			String comments, String firstName, String middleName,
+			String lastName, int prefixId, int suffixId, boolean male,
+			int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
+			String aimSn, String facebookSn, String icqSn, String jabberSn,
+			String msnSn, String mySpaceSn, String skypeSn, String twitterSn,
+			String ymSn, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds,
+			java.util.List<com.liferay.portal.kernel.model.UserGroupRole>
+				userGroupRoles,
+			long[] userGroupIds,
+			java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+			java.util.List<com.liferay.portal.kernel.model.EmailAddress>
+				emailAddresses,
+			java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+			java.util.List<com.liferay.portal.kernel.model.Website> websites,
+			java.util.List
+				<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+					announcementsDelivers,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext,
+			long passwordPolicy,
+			com.alepo.se.extension.model.SystemUserExtended systemUserExtended)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.updateMyAccount(
+			userId, oldPassword, newPassword1, newPassword2, passwordReset,
+			reminderQueryQuestion, reminderQueryAnswer, screenName,
+			emailAddress, openId, languageId, timeZoneId, greeting, comments,
+			firstName, middleName, lastName, prefixId, suffixId, male,
+			birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn,
+			icqSn, jabberSn, msnSn, mySpaceSn, skypeSn, twitterSn, ymSn,
+			jobTitle, groupIds, organizationIds, roleIds, userGroupRoles,
+			userGroupIds, addresses, emailAddresses, phones, websites,
+			announcementsDelivers, serviceContext, passwordPolicy,
+			systemUserExtended);
+	}
+
+	@Override
+	public void updatePhones(
+			long userid, String className, long classPK,
+			java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_systemUserExtendedLocalService.updatePhones(
+			userid, className, classPK, phones, serviceContext);
+	}
+
 	/**
 	 * Updates the system user extended in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -330,6 +488,61 @@ public class SystemUserExtendedLocalServiceWrapper
 
 		return _systemUserExtendedLocalService.updateSystemUserExtended(
 			systemUserExtended);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.model.User updateUser(
+			long userId, String oldPassword, String newPassword1,
+			String newPassword2, boolean passwordReset,
+			String reminderQueryQuestion, String reminderQueryAnswer,
+			String screenName, String emailAddress, String openId,
+			String languageId, String timeZoneId, String greeting,
+			String comments, String firstName, String middleName,
+			String lastName, int prefixId, int suffixId, boolean male,
+			int birthdayMonth, int birthdayDay, int birthdayYear, String smsSn,
+			String aimSn, String facebookSn, String icqSn, String jabberSn,
+			String msnSn, String mySpaceSn, String skypeSn, String twitterSn,
+			String ymSn, String jobTitle, long[] groupIds,
+			long[] organizationIds, long[] roleIds,
+			java.util.List<com.liferay.portal.kernel.model.UserGroupRole>
+				userGroupRoles,
+			long[] userGroupIds,
+			java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+			java.util.List<com.liferay.portal.kernel.model.EmailAddress>
+				emailAddresses,
+			java.util.List<com.liferay.portal.kernel.model.Phone> phones,
+			java.util.List<com.liferay.portal.kernel.model.Website> websites,
+			java.util.List
+				<com.liferay.announcements.kernel.model.AnnouncementsDelivery>
+					announcementsDelivers,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext,
+			long passwordPolicy,
+			com.alepo.se.extension.model.SystemUserExtended systemUserExtended)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.updateUser(
+			userId, oldPassword, newPassword1, newPassword2, passwordReset,
+			reminderQueryQuestion, reminderQueryAnswer, screenName,
+			emailAddress, openId, languageId, timeZoneId, greeting, comments,
+			firstName, middleName, lastName, prefixId, suffixId, male,
+			birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn,
+			icqSn, jabberSn, msnSn, mySpaceSn, skypeSn, twitterSn, ymSn,
+			jobTitle, groupIds, organizationIds, roleIds, userGroupRoles,
+			userGroupIds, addresses, emailAddresses, phones, websites,
+			announcementsDelivers, serviceContext, passwordPolicy,
+			systemUserExtended);
+	}
+
+	@Override
+	public void updateWebsites(
+			long userId, String className, long classPK,
+			java.util.List<com.liferay.portal.kernel.model.Website> websites,
+			com.liferay.portal.kernel.service.ServiceContext serviceContext)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_systemUserExtendedLocalService.updateWebsites(
+			userId, className, classPK, websites, serviceContext);
 	}
 
 	@Override
