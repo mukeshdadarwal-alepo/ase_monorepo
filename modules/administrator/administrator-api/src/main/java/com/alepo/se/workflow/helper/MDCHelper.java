@@ -49,4 +49,10 @@ public class MDCHelper
     {
         MDC.put(key, value);
     }
+
+
+    public static String getInstanceId()
+    {
+        return GetterUtil.getString(System.getenv("INSTANCE_ID"), StringPool.BLANK);
+    }
 }

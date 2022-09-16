@@ -548,7 +548,7 @@ public class DelegateHandler implements DelegateHandlerService
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
-     //TODO : Duplicate method in PipelineWorkflowUtil
+    // TODO : Duplicate method in PipelineWorkflowUtil
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
         User user = null;
@@ -562,7 +562,7 @@ public class DelegateHandler implements DelegateHandlerService
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName()));
+        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
     }
 
 

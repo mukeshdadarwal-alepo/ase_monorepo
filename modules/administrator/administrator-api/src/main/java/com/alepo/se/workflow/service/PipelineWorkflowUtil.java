@@ -487,7 +487,7 @@ public class PipelineWorkflowUtil
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName()));
+        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
     }
 
 
