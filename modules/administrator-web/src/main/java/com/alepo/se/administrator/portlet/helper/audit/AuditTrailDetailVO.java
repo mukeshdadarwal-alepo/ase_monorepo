@@ -6,7 +6,6 @@ package com.alepo.se.administrator.portlet.helper.audit;
 import java.io.Serializable;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AuditTrailDetailVO lists the audit trial details on each update.
  */
