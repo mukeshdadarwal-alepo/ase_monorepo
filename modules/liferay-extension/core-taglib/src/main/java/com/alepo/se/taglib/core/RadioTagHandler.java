@@ -18,7 +18,6 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class RadioTagHandler is used to create the custom radio tags.
  */
@@ -27,12 +26,13 @@ public class RadioTagHandler extends AlepoInputTag implements DynamicAttributes
 
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(RadioTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
      */
     @Override
@@ -86,8 +86,12 @@ public class RadioTagHandler extends AlepoInputTag implements DynamicAttributes
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

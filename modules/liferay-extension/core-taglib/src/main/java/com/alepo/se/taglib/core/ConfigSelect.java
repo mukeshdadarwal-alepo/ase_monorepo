@@ -21,9 +21,9 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ConfigSelect extends tag support to select configuration group and implements dynamic attribute to get the value. 
+ * The class ConfigSelect extends tag support to select configuration group and implements
+ * dynamic attribute to get the value.
  */
 @SuppressWarnings("serial")
 public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttributes

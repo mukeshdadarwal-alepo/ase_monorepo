@@ -17,7 +17,6 @@ import javax.servlet.jsp.JspWriter;
 import javax.servlet.jsp.tagext.DynamicAttributes;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class MessageTagHandler is used to create the message tags.
  */
@@ -26,18 +25,17 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
 
     /** The dependson. */
     private String dependson = "";
-    
     /** The key. */
     private String key;
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(MessageTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doInitBody()
      */
     @Override
@@ -47,7 +45,9 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -56,7 +56,9 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -73,7 +75,6 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
         catch (Exception e)
         {
             _logger.error(e);
-           
         }
         return EVAL_PAGE;
     }
@@ -167,8 +168,12 @@ public class MessageTagHandler extends AlepoBodyTagSupport implements DynamicAtt
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

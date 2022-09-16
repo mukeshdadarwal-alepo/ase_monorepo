@@ -32,7 +32,6 @@ import javax.servlet.jsp.tagext.TagSupport;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class CustomFieldsTaglib allows to create custom tag fields which can be used in
  * JSP.
