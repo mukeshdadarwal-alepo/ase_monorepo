@@ -18,9 +18,9 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SelectTagHandler is used to select a tag and implement dynamic attribute to get the result.
+ * The class SelectTagHandler is used to select a tag and implement dynamic attribute to
+ * get the result.
  */
 @SuppressWarnings("serial")
 public class SelectTagHandler extends AlepoBodyTagSupport implements DynamicAttributes
@@ -28,12 +28,13 @@ public class SelectTagHandler extends AlepoBodyTagSupport implements DynamicAttr
 
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(SelectTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -42,7 +43,9 @@ public class SelectTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -124,8 +127,12 @@ public class SelectTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

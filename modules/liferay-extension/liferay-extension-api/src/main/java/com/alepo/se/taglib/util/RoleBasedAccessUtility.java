@@ -28,7 +28,6 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class RoleBasedAccessUtility allows role based access and is responsible for
  * restricting system access to authorized users.
@@ -74,7 +73,7 @@ public final class RoleBasedAccessUtility
      * @return the role map
      * @throws Exception the exception
      */
-     @Deprecated
+    @Deprecated
     public Map<Long, String> getRoleMap(Map<Long, String> roleMap, String portletNameVar) throws Exception
     {
         Map<String, String> liferayRoleNameMap = getLiferayRolesMap();
@@ -213,7 +212,7 @@ public final class RoleBasedAccessUtility
      *
      * @return the liferay roles map
      */
-     @Deprecated
+    @Deprecated
     public Map<String, String> getLiferayRolesMap()
     {
         Map<String, String> liferayRoleNameMap = new HashMap<String, String>();
@@ -231,7 +230,6 @@ public final class RoleBasedAccessUtility
         liferayRoleNameMap.put("Affiliate Admin", "Affiliate Admin");
         return liferayRoleNameMap;
     }
-
 
 
     /**

@@ -20,7 +20,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.jsp.tagext.TagSupport;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AlepoTagSupport extends support to create the custom Alepo tags.
  */

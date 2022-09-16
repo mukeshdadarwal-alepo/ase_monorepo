@@ -309,7 +309,7 @@ public class KeycloakImpl implements KeycloakService
                 user.setLastName(userObj.getLastName());
                 user.setEmail(userObj.getEmailAddress());
                 Map<String, Object> attributes = new HashMap<String, Object>();
-                // TODO:
+                // TODO: CRM Implementation
                 // attributes.put("affiliateId",
                 // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 // user.setAttributes(attributes);
