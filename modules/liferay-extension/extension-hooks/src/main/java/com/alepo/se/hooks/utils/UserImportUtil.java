@@ -2,6 +2,7 @@ package com.alepo.se.hooks.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -185,6 +186,11 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
+        boolean sendEmail = true;
+        ServiceContext serviceContext = null;
+        boolean autoScreenName = false;
+        boolean male = true;
+        //
         String password1 = getString(dataMap, "password");
         String password2 = password1;
         String screenName = getString(dataMap, "screenName");
@@ -206,10 +212,7 @@ public class UserImportUtil
         }
         long[] organizationIds = getLongArray(dataMap, "organizationsSearchContainerPrimaryKeys");
         long[] userGroupIds = getUserGroupIds(dataMap, "department");
-        boolean sendEmail = true;
-        ServiceContext serviceContext = null;
-        boolean autoScreenName = false;
-        boolean male = true;
+        String source = getSourceString(dataMap, "source");
         // Add user
         User user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
                 Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
@@ -217,9 +220,16 @@ public class UserImportUtil
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
+        user.getExpandoBridge().setAttribute("source", source);
         UserLocalServiceUtil.updateUser(user);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[]{user, StringPool.BLANK};
+    }
+
+
+    private String getSourceString(Map<String, Object> dataMap, String param)
+    {
+        return GetterUtil.getString(getMapValue(dataMap, param), StringPoolExt.SOURCE_ADMIN);
     }
 
 
