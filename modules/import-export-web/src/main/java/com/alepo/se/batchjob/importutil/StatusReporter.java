@@ -17,9 +17,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.apache.commons.lang.StringUtils;
 
 
-
-
-// TODO: Auto-generated Javadoc
 /**
  * The class StatusReporter is used to log status report of the import process.
  * 
@@ -27,19 +24,14 @@ import org.apache.commons.lang.StringUtils;
 public class StatusReporter implements Runnable
 {
 
-    
     /** The record count_. */
     private final AtomicInteger recordCount_ = new AtomicInteger(0);
-    
     /** The failed count_. */
     private final AtomicInteger failedCount_ = new AtomicInteger(0);
-    
     /** The success count_. */
     private final AtomicInteger successCount_ = new AtomicInteger(0);
-    
     /** The start time_. */
     private final Date startTime_;
-    
     /** The import data. */
     private final BatchImportData importData;
 
@@ -125,7 +117,7 @@ public class StatusReporter implements Runnable
         }
         catch (Exception e)
         {
-            //logger.error(e);
+            // logger.error(e);
         }
     }
 
@@ -147,19 +139,21 @@ public class StatusReporter implements Runnable
     public void logSuccess(String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        //successlogger_.debug(recordData);
+        // successlogger_.debug(recordData);
         successCount_.incrementAndGet();
         logRecord(0, "Imported successfully", recordData);
     }
 
-    public void logSuccess(long errorCode, String errorMsg,String[] dataset)
+
+    public void logSuccess(long errorCode, String errorMsg, String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        //successlogger_.debug(recordData);
+        // successlogger_.debug(recordData);
         successCount_.incrementAndGet();
         logRecord(errorCode, errorMsg, recordData);
     }
-    
+
+
     /**
      * Logs and maintains the failure count.
      *
@@ -170,7 +164,7 @@ public class StatusReporter implements Runnable
     public void logFailure(long errorCode, String errorMsg, String[] dataset)
     {
         String recordData = StringUtils.join(dataset, "|");
-        //failureLogger_.fatal(recordData);
+        // failureLogger_.fatal(recordData);
         failedCount_.incrementAndGet();
         logRecord(errorCode, errorMsg, recordData);
     }
@@ -187,8 +181,8 @@ public class StatusReporter implements Runnable
     {
         try
         {
-            BatchImportedRecords record = BatchImportedRecordsLocalServiceUtil.createBatchImportedRecords(CounterLocalServiceUtil
-                    .increment(BatchImportedRecords.class.getName()));
+            BatchImportedRecords record = BatchImportedRecordsLocalServiceUtil
+                    .createBatchImportedRecords(CounterLocalServiceUtil.increment(BatchImportedRecords.class.getName()));
             record.setErrorCode(String.valueOf(errorCode));
             record.setErrorMessage(errorMsg);
             record.setRecordData(recordData);
@@ -197,7 +191,7 @@ public class StatusReporter implements Runnable
         }
         catch (Exception ex)
         {
-            //logger.error(ex);
+            // logger.error(ex);
         }
     }
 

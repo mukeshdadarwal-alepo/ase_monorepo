@@ -76,7 +76,6 @@ public class QueryBuilderAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
                 for (Iterator iterator = columnMap.keySet().iterator(); iterator.hasNext();)
@@ -120,7 +119,6 @@ public class QueryBuilderAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             }
@@ -147,7 +145,6 @@ public class QueryBuilderAction extends GenericCRUDPortlet
             }
             catch (IOException e)
             {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
         }

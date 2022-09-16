@@ -11,8 +11,6 @@ import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
-
-// TODO: Auto-generated Javadoc
 /**
  * The class FileImporter allows to import the data file into the system.
  * 
@@ -22,13 +20,10 @@ public final class FileImporter
 
     /** The instance. */
     private static FileImporter instance = new FileImporter();
-    
     /** The batch importer. */
     private static ExecutorService batchImporter = Executors.newFixedThreadPool(5);
-    
     /** The running jobs. */
     private static ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = new ConcurrentSkipListMap<Long, ImportFileProcessor>();
-    
     /** The lock. */
     private static Object lock = new Object();
 

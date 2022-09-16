@@ -25,7 +25,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ImportFileProcessor contains methods to import the data file and access the
  * data.

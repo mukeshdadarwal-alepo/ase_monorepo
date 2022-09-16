@@ -18,19 +18,17 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class TemplateHelper acts as a helper for creating templates.
  * 
  */
- 
 public class TemplateHelper
 {
 
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
 
-  
- 
+
     public static void tplWriter(String fileName, List<String> writingContent)
     {
         String fileLocation = ConfUtil.get("tpl.file.location");
@@ -47,14 +45,14 @@ public class TemplateHelper
             if (f.exists())
             {
                 boolean isDelete = f.delete();
-                if(isDelete)
+                if (isDelete)
                 {
                     logger.info("File is deleted.");
                 }
-				boolean isNewFile = f.createNewFile();
-                if(isNewFile)
+                boolean isNewFile = f.createNewFile();
+                if (isNewFile)
                 {
-                	logger.info("New File is created.");
+                    logger.info("New File is created.");
                 }
             }
             FileUtils.writeContents(f, writingContent, true);
@@ -108,49 +106,29 @@ public class TemplateHelper
         return false;
     }
 
-// TODO @Jitendra Jaware Please check
- /*   public static Map<String, String[]> importData(String tableName, String columnList, List<String> valueList) throws Exception
-    {
-        String[] invalidDatavalues = null;
-        Map<String, String[]> resultMap = new HashMap<String, String[]>();
-        if (TemplateValidator.validateDataFile(columnList, valueList))
-        {
-            logger.debug("Data validated with template defined");
-            try
-            {
-                Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, valueList);
-                logger.debug("Column list : " + TemplateContentGenerator.shredDataType(columnList, false));
-                int returnCode = CustomQueryLocalServiceUtil.executeInsert(tableName, TemplateContentGenerator.shredDataType(columnList, false),
-                        allDataValues.get("validDataValues"));
-                logger.debug(returnCode + " records successfully imported");
-                if (allDataValues.get("inValidDataValues") != null)
-                {
-                    invalidDatavalues = allDataValues.get("inValidDataValues");
-                }
-                String[] errorCode = {returnCode + ""};
-                resultMap.put("errorCode", errorCode);
-                if (invalidDatavalues != null)
-                {
-                    resultMap.put("invalidRecords", invalidDatavalues);
-                }
-                return resultMap;
-            }
-            catch (Exception e)
-            {
-                logger.warn(e.getMessage());
-                logger.error(e);
-                logger.debug(e);
-            }
-        }
-        else
-        {
-            logger.debug("Data validation failed with template defined");
-            throw new Exception("Data validation failed with template defined");
-        }
-        return resultMap;
-    }
-*/
 
+    // TODO @Jitendra Jaware Please check
+    /*
+     * public static Map<String, String[]> importData(String tableName, String columnList,
+     * List<String> valueList) throws Exception { String[] invalidDatavalues = null;
+     * Map<String, String[]> resultMap = new HashMap<String, String[]>(); if
+     * (TemplateValidator.validateDataFile(columnList, valueList)) {
+     * logger.debug("Data validated with template defined"); try { Map<String, String[]>
+     * allDataValues = TemplateContentGenerator.parseInsertableData(columnList,
+     * valueList); logger.debug("Column list : " +
+     * TemplateContentGenerator.shredDataType(columnList, false)); int returnCode =
+     * CustomQueryLocalServiceUtil.executeInsert(tableName,
+     * TemplateContentGenerator.shredDataType(columnList, false),
+     * allDataValues.get("validDataValues")); logger.debug(returnCode +
+     * " records successfully imported"); if (allDataValues.get("inValidDataValues") !=
+     * null) { invalidDatavalues = allDataValues.get("inValidDataValues"); } String[]
+     * errorCode = {returnCode + ""}; resultMap.put("errorCode", errorCode); if
+     * (invalidDatavalues != null) { resultMap.put("invalidRecords", invalidDatavalues); }
+     * return resultMap; } catch (Exception e) { logger.warn(e.getMessage());
+     * logger.error(e); logger.debug(e); } } else {
+     * logger.debug("Data validation failed with template defined"); throw new
+     * Exception("Data validation failed with template defined"); } return resultMap; }
+     */
     public static List<String> parseDataContent(List dataContent, boolean flag, int columnNumbers, String parsingChar)
     {
         List<String> parsedDataContent = new ArrayList<String>();
@@ -229,8 +207,8 @@ public class TemplateHelper
     }
 
 
-    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit) throws Exception,
-            SystemException
+    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
+            throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
         String customQuery = buildQuery(tableName, columnList, whereclause);

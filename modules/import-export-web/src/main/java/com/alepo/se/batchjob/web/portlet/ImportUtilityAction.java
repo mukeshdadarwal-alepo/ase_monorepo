@@ -35,7 +35,6 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ImportUtilityAction allows to perform and manage the bulk import operation of
  * data/records into the system.
@@ -96,7 +95,6 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             }
             catch (Exception e)
             {
-                // TODO Auto-generated catch block
                 e.printStackTrace();
             }
             if (file != null && file.exists())
@@ -107,7 +105,6 @@ public class ImportUtilityAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    // TODO Auto-generated catch block
                     e.printStackTrace();
                 }
             }
@@ -212,14 +209,12 @@ public class ImportUtilityAction extends GenericCRUDPortlet
         }
         catch (AlepoCustomException e)
         {
-            // TODO Auto-generated catch block
             logger.error(e.getMessage(), e);
             return new ActionResponseClass(9998, "Failed : " + e.getMessage());
         }
         /*
-         * catch (Exception e) { // TODO Auto-generated catch block
-         * logger.error(e.getMessage(), e); return new ActionResponseClass(9999,
-         * "Failed : " + e.getMessage()); }
+         * catch (Exception e) { logger.error(e.getMessage(), e); return new
+         * ActionResponseClass(9999, "Failed : " + e.getMessage()); }
          */
     }
 
