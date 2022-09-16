@@ -27,7 +27,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.sql.SQLException;
@@ -546,16 +548,21 @@ public class DelegateHandler implements DelegateHandlerService
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
+     //TODO : Duplicate method in PipelineWorkflowUtil
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
+        User user = null;
         if (UserObjectThreadLocal.getObject() != null)
         {
-            ctx.setUser(UserObjectThreadLocal.getObject().getUser());
+            user = UserObjectThreadLocal.getObject().getUser();
         }
         else
         {
-            ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId()));
+            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
         }
+        ctx.setUser(user);
+        ctx.setPerformedBy(user.getUserId());
+        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getScreenName()));
     }
 
 

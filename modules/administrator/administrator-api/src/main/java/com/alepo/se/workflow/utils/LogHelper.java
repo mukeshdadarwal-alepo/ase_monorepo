@@ -1,19 +1,23 @@
 package com.alepo.se.workflow.utils;
 
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.helper.MDCHelper;
 import com.google.common.base.Equivalence;
 import com.google.common.collect.MapDifference;
 import com.google.common.collect.MapDifference.ValueDifference;
 import com.google.common.collect.Maps;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.model.BaseModel;
 
 import java.io.Serializable;
+import java.util.Collections;
 import java.util.Map;
 import java.util.Map.Entry;
-
-import org.apache.commons.lang.StringUtils;
+import java.util.concurrent.ConcurrentSkipListMap;
+import java.util.stream.Collectors;
 
 
 public class LogHelper
@@ -27,41 +31,72 @@ public class LogHelper
      */
     public static void logContext(DelegateContext ctx, Log logger_)
     {
-        String transactioId = MDCHelper.get("RequestId");
-        String subscriberId = MDCHelper.get("subscriberId");
-        String subscriberIndex = MDCHelper.get("subscriberIndex");
-        StringBuffer buff = new StringBuffer(
-                "\n-------- Input Parameters - " + transactioId + " - " + subscriberId + " - " + subscriberIndex + "   --------");
-        buff.append("\nOperationCode=" + ctx.getOperationCode());
-        buff.append("\nSource=" + ctx.getSource());
+        ConcurrentSkipListMap<String, Object> contextMap = cloneMap(ctx.getKeyparamMap());
+        ConcurrentSkipListMap<String, Object> lastLoggedKeyParamMap = cloneMap(ctx.getLastLoggedKeyParamMap());
+        JSONObject requestContext = JSONFactoryUtil.createJSONObject();
+        JSONObject logContext = JSONFactoryUtil.createJSONObject();
+        logContext.put("operationCode", ctx.getOperationCode());
+        logContext.put("source", ctx.getSource());
+        //
+        JSONObject newValues = null;
+        JSONObject changedValues = null;
         try
         {
-            if (ctx.getLastLoggedKeyParamMap() != null && !ctx.getLastLoggedKeyParamMap().isEmpty())
+            if (!lastLoggedKeyParamMap.isEmpty())
             {
-                MapDifference<String, Object> diff = createDifferenceMap(ctx.getKeyparamMap(), ctx.getLastLoggedKeyParamMap());
+                MapDifference<String, Object> diff = createDifferenceMap(contextMap, lastLoggedKeyParamMap);
                 if (diff != null)
                 {
-                    appendMapString(buff, diff.entriesOnlyOnLeft());
-                    appendMapDiffence(buff, diff.entriesDiffering());
+                    newValues = appendMapString(diff.entriesOnlyOnLeft());
+                    changedValues = appendMapDiffence(diff.entriesDiffering());
                 }
                 else
                 {
-                    appendMapString(buff, ctx.getKeyparamMap());
+                    newValues = appendMapString(contextMap);
                 }
             }
             else
             {
-                appendMapString(buff, ctx.getKeyparamMap());
+                newValues = appendMapString(contextMap);
             }
         }
         catch (Exception ex)
         {
             logger_.error("Failed to log modifed context, because " + ex.getMessage() + ". logging complete context.");
-            appendMapString(buff, ctx.getKeyparamMap());
+            newValues = appendMapString(contextMap);
         }
-        buff.append("\n--------------------------------");
-        logger_.debug(buff.toString());
+        logContext.put("newValues", newValues);
+        logContext.put("changedValues", changedValues);
+        logContext.put("inputParameters", contextMap);
+        requestContext.put("requestContext", logContext);
+        logger_.debug(requestContext.toString());
         ctx.setLastLoggedKeyParamMap();
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private static ConcurrentSkipListMap<String, Object> cloneMap(Map<String, Object> keyparamMap)
+    {
+        ConcurrentSkipListMap<String, Object> contextMap = new ConcurrentSkipListMap<String, Object>();
+        if (keyparamMap != null)
+        {
+            contextMap = new ConcurrentSkipListMap<String, Object>(keyparamMap);
+            contextMap.computeIfPresent("password", (key, value) -> "*****");
+            contextMap.computeIfPresent("encryptedPassword", (key, value) -> "*****");
+            contextMap.computeIfPresent("pin", (key, value) -> "*****");
+            // Converting the model object and hiding sensitive information
+            Map<String, Object> modelObjectMap = contextMap.entrySet().stream().filter(entry -> entry.getValue() instanceof BaseModel)
+                    .collect(Collectors.toMap(Map.Entry::getKey, e -> {
+                        Map map = ((BaseModel) e.getValue()).getModelAttributes();
+                        map.values().removeAll(Collections.singleton(StringPoolExt.EMPTY));
+                        map.computeIfPresent("password", (key, value) -> "*****");
+                        map.computeIfPresent("encryptedPassword", (key, value) -> "*****");
+                        map.computeIfPresent("pin", (key, value) -> "*****");
+                        return map;
+                    }));
+            contextMap.putAll(modelObjectMap);
+        }
+        return contextMap;
     }
 
 
@@ -73,19 +108,15 @@ public class LogHelper
      */
     public static void logResponse(DelegateResponse response, Log logger_)
     {
-        StringBuffer buff = new StringBuffer("\n----- Output Parameters for thread : " + Thread.currentThread().getName() + " starts--------");
-        buff.append("\nResponse Code=" + response.getStatusCode());
-        buff.append("\nResponse Message=" + response.getStatusMessage());
-        for (Map.Entry<String, Object> mapEntry : response.getKeyparamMap().entrySet())
-        {
-            if (!StringUtils.isEmpty(String.valueOf(mapEntry.getValue())) && !mapEntry.getKey().toLowerCase().contains("password")
-                    && !mapEntry.getKey().toLowerCase().contains("pin"))
-            {
-                buff.append("\n" + mapEntry.getKey() + "=" + mapEntry.getValue());
-            }
-        }
-        buff.append("\n------------------ Output Parameters for thread : " + Thread.currentThread().getName() + " ends --------------");
-        logger_.debug(buff.toString());
+        ConcurrentSkipListMap<String, Object> responseMap = cloneMap(response.getKeyparamMap());
+        JSONObject createJSONObject = JSONFactoryUtil.createJSONObject();
+        createJSONObject.put("responseCode", response.getStatusCode());
+        createJSONObject.put("responseMessage", response.getStatusMessage());
+        createJSONObject.put("statusKey", response.getStatusKey());
+        createJSONObject.put("outputParameters", responseMap);
+        JSONObject contextResponse = JSONFactoryUtil.createJSONObject();
+        contextResponse.put("ContextResponse", createJSONObject);
+        logger_.debug(contextResponse.toString());
     }
 
 
@@ -95,56 +126,17 @@ public class LogHelper
      * @param buff the buff
      * @param entriesDiffering the entries differing
      */
-    private static void appendMapDiffence(StringBuffer buff, Map<String, ValueDifference<Object>> entriesDiffering)
+    private static JSONObject appendMapDiffence(Map<String, ValueDifference<Object>> entriesDiffering)
     {
-        if (!entriesDiffering.isEmpty())
+        JSONObject changedValues = JSONFactoryUtil.createJSONObject();
+        for (Entry<String, ValueDifference<Object>> entry : entriesDiffering.entrySet())
         {
-            buff.append("\n--- Changed Values ---");
-            for (Entry<String, ValueDifference<Object>> mapEntry : entriesDiffering.entrySet())
-            {
-                if (!mapEntry.getKey().toLowerCase().equals("rowmap"))
-                {
-                    if (!mapEntry.getKey().toLowerCase().contains("password"))
-                    {
-                        if (mapEntry.getValue().rightValue() instanceof String && mapEntry.getValue().leftValue() instanceof String)
-                        {
-                            buff.append("\n" + mapEntry.getKey() + " = [Old Value : " + mapEntry.getValue().rightValue() + "] [New Value : "
-                                    + mapEntry.getValue().leftValue() + "]");
-                        }
-                        else
-                        {
-                            buff.append("\n" + mapEntry.getKey() + " = \n[Old Value : " + mapEntry.getValue().rightValue() + "] \n[New Value : "
-                                    + mapEntry.getValue().leftValue() + "]");
-                        }
-                    }
-                }
-                else
-                {
-                    buff.append("\n" + mapEntry.getKey() + " = \n[Old Value :");
-                    Map<String, String>[] maps = (Map[]) mapEntry.getValue().rightValue();
-                    if (maps != null)
-                    {
-                        for (Map<String, String> map : maps)
-                        {
-                            buff.append("[");
-                            buff.append(map.toString());
-                            buff.append("]");
-                        }
-                    }
-                    buff.append("\n[New Value :");
-                    maps = (Map[]) mapEntry.getValue().leftValue();
-                    if (maps != null)
-                    {
-                        for (Map<String, String> map : maps)
-                        {
-                            buff.append("[");
-                            buff.append(map.toString());
-                            buff.append("]");
-                        }
-                    }
-                }
-            }
+            JSONObject changedValue = JSONFactoryUtil.createJSONObject();
+            changedValue.put("oldValue", entry.getValue().leftValue());
+            changedValue.put("newValue", entry.getValue().rightValue());
+            changedValues.put(entry.getKey(), changedValue);
         }
+        return changedValues;
     }
 
 
@@ -154,37 +146,9 @@ public class LogHelper
      * @param buff the buff
      * @param printMap the print map
      */
-    private static void appendMapString(StringBuffer buff, Map<String, Object> printMap)
+    private static JSONObject appendMapString(Map<String, Object> printMap)
     {
-        if (!printMap.isEmpty())
-        {
-            buff.append("\n--- Newly Added Values ---");
-            for (Map.Entry<String, Object> mapEntry : printMap.entrySet())
-            {
-                if (!mapEntry.getKey().toLowerCase().startsWith("rollback"))
-                {
-                    if (!mapEntry.getKey().toLowerCase().equals("rowmap"))
-                    {
-                        if (!StringUtils.isEmpty(String.valueOf(mapEntry.getValue())) && !mapEntry.getKey().toLowerCase().contains("password")
-                                && !mapEntry.getKey().toLowerCase().contains("pin"))
-                        {
-                            buff.append("\n" + mapEntry.getKey() + " = " + mapEntry.getValue());
-                        }
-                    }
-                    else
-                    {
-                        buff.append("\n" + mapEntry.getKey() + " = ");
-                        Map<String, String>[] maps = (Map[]) mapEntry.getValue();
-                        for (Map<String, String> map : maps)
-                        {
-                            buff.append("[");
-                            buff.append(map.toString());
-                            buff.append("]");
-                        }
-                    }
-                }
-            }
-        }
+        return JSONFactoryUtil.createJSONObject(printMap);
     }
 
 
