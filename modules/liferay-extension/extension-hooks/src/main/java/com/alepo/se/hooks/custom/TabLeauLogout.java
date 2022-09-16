@@ -19,60 +19,68 @@ import javax.servlet.http.HttpSession;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class TabLeauLogout is used to logout from the tableau server.
  *
  */
 @Component(immediate = true, property = "key=logout.events.pre", service = LifecycleAction.class)
-public class TabLeauLogout implements LifecycleAction {
+public class TabLeauLogout implements LifecycleAction
+{
 
-	@Activate
-	public void activate() {
+    @Activate
+    public void activate()
+    {
+        _log.debug("activate");
+    }
 
-		if (_log.isInfoEnabled()) {
-			_log.info("activate");
-		}
-	}
 
-	@Override
-	public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException {
+    @Override
+    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
+    {
+        _log.debug("TabLeauLogout Post Action");
+        run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+    }
 
-		if (_log.isInfoEnabled()) {
-			_log.info("TabLeauLogout Post Action");
-		}
 
-		run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
-	}
+    public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException
+    {
+        HttpSession session = request.getSession();
+        String clientIp = PortalUtil.getOriginalServletRequest(request).getRemoteAddr();
+        if ("0:0:0:0:0:0:0:1".equals(clientIp))
+        {
+            try
+            {
+                clientIp = PropsUtil.get("alepo.tableau.serverIP");
+            }
+            catch (Exception e)
+            {
+                _log.error(e);
+            }
+        }
+        try
+        {
+            _log.info("Logout Ip address : " + clientIp);
+            String sessionClientIp = String.valueOf(session.getAttribute("tabLeauAuthenticatedClientIp"));
+            sessionClientIp = TabLeauUtil.removeSearchString(sessionClientIp, clientIp);
+            LogedInTableauClientIpLocalServiceUtil.deleteLogedInTableauClientIp(clientIp);
+            _log.info("Remove " + clientIp + " IP from Session.");
+            session.setAttribute("tabLeauAuthenticatedClientIp", sessionClientIp);
+            _log.debug("Updated Session String : " + sessionClientIp);
+        }
+        catch (PortalException portalException)
+        {
+            _log.info("IP from not found.");
+            _log.debug(portalException.getMessage());
+            _log.trace(portalException);
+        }
+        catch (SystemException systemException)
+        {
+            _log.info("IP from not found.");
+            _log.debug(systemException.getMessage());
+            _log.trace(systemException);
+        }
+    }
 
-	public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException {
-		HttpSession session = request.getSession();
-		String clientIp = PortalUtil.getOriginalServletRequest(request).getRemoteAddr();
-		if ("0:0:0:0:0:0:0:1".equals(clientIp)) {
-			try {
-				clientIp = PropsUtil.get("alepo.tableau.serverIP");
-			} catch (Exception e) {
-				_log.error(e);
-			}
-		}
-		try {
-			_log.info("Logout Ip address : " + clientIp);
-			String sessionClientIp = String.valueOf(session.getAttribute("tabLeauAuthenticatedClientIp"));
-			sessionClientIp = TabLeauUtil.removeSearchString(sessionClientIp, clientIp);
-			LogedInTableauClientIpLocalServiceUtil.deleteLogedInTableauClientIp(clientIp);
-			_log.info("Remove " + clientIp + " IP from Session.");
-			session.setAttribute("tabLeauAuthenticatedClientIp", sessionClientIp);
-			_log.debug("Updated Session String : " + sessionClientIp);
-		} catch (PortalException portalException) {
-			_log.info("IP from not found.");
-			_log.debug(portalException.getMessage());
-			_log.trace(portalException);
-		} catch (SystemException systemException) {
-			_log.info("IP from not found.");
-			_log.debug(systemException.getMessage());
-			_log.trace(systemException);
-		}
-	}
-
-	private static final Log _log = LogFactoryUtil.getLog(TabLeauLogout.class);
+    private static final Log _log = LogFactoryUtil.getLog(TabLeauLogout.class);
 }

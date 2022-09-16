@@ -11,9 +11,9 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class RoleBasedAccess allows to instantiate a new role based access and is responsible for restricting system access to authorized users.
+ * The class RoleBasedAccess allows to instantiate a new role based access and is
+ * responsible for restricting system access to authorized users.
  */
 public class RoleBasedAccess
 {

@@ -25,7 +25,6 @@ import javax.servlet.http.HttpServletResponse;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class LogoutEventTracker is used to track the logout events of system
  * users.

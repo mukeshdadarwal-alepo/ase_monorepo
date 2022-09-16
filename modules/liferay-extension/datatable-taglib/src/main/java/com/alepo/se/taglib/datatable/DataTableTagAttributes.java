@@ -20,7 +20,6 @@ import javax.servlet.jsp.tagext.BodyTagSupport;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DataTableTagAttributes allows to create custom data table tag which performs
  * data table operation and returns the data.

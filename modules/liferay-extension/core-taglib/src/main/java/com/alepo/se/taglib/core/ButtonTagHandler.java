@@ -20,7 +20,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ButtonTagHandler extends support to create custom button tags and implements dynamic tag attributes to get the result.
  */

@@ -697,8 +697,7 @@ public class DataTableTag extends DataTableTagAttributes
         out.append(String.format("'serverSide': %s ,", bServerSide));
         out.append("'lengthMenu': [[10, 50, 100, 1000, 5000], [10, 50, 100, 1000, 5000]],");
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
-        // out.append("'dom': '<\"alptabletop\"lB>rtip<\"alptablebottom\">',");
-        // TODO: Buttons to be configured as per futture requirement
+        // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
         out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'},"
                 + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"

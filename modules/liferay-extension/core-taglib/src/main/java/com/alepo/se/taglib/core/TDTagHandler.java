@@ -18,7 +18,6 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class TDTagHandler is used to create the TD tags.
  */
@@ -41,7 +40,6 @@ public class TDTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
     @Override
     public void doInitBody() throws JspException
     {
-        // TODO Auto-generated method stub
         super.doInitBody();
     }
 
