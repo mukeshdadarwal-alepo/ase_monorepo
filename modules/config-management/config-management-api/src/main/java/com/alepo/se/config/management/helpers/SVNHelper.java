@@ -42,7 +42,6 @@ import org.tmatesoft.svn.core.io.diff.SVNDeltaGenerator;
 import org.tmatesoft.svn.core.wc.SVNWCUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SVNHelper is used for configuration management SVN authentication.
  * 
@@ -52,19 +51,14 @@ public final class SVNHelper
 
     /** The Constant instance. */
     private static final SVNHelper instance = new SVNHelper();
-    
     /** The svn enabled. */
     private boolean svnEnabled;
-    
     /** The svn url. */
     private String svnURL;
-    
     /** The svn user name. */
     private String svnUserName;
-    
     /** The svn password. */
     private String svnPassword;
-    
     /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(SVNHelper.class);
 
