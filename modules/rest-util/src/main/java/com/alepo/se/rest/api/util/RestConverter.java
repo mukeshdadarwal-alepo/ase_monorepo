@@ -32,8 +32,6 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
-import org.apache.commons.lang.StringUtils;
-
 
 public class RestConverter
 {
@@ -193,6 +191,7 @@ public class RestConverter
             return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
+        keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         try
         {
             User user = getUser(httpServletRequest);
@@ -215,15 +214,8 @@ public class RestConverter
             context.setOperationCode(operation);
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
-            context.setValue("performBy", user.getUserId());
-            if (StringUtils.isEmpty(user.getFullName()))
-            {
-                context.setSource(user.getScreenName().toLowerCase());
-            }
-            else
-            {
-                context.setSource(user.getFullName());
-            }
+            context.setPerformedBy(user.getUserId());
+            context.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
         }
         catch (PortalException e)
         {

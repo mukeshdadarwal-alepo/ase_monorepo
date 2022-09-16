@@ -230,7 +230,7 @@ public class RestResponse
         // ATDD is check for response body with errorCode 204 , instead of relying on http
         // error code, so following check is commented
         else if (getErrorCode()
-                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND)))
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_CONTENT_NOT_FOUND)))
         // || getErrorCode()
         // .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK,
         // BasicErrorCodes.KEY_RECORD_NOT_FOUND)))
