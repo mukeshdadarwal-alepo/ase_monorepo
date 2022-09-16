@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Date;
 import java.util.List;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class CMConfUpdateHelper provides helper to update the CM configuration request.
  *
