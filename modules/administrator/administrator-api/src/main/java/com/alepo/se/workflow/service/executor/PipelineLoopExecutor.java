@@ -9,9 +9,9 @@ import com.alepo.se.workflow.pojo.PipelineProcessorVO;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PipelineLoopExecutor is used to initialize and execute the pipeline loop processor.
+ * The class PipelineLoopExecutor is used to initialize and execute the pipeline loop
+ * processor.
  * 
  */
 public class PipelineLoopExecutor extends PipelineAbstractExecutor
@@ -19,10 +19,8 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
 
     /** The iterator. */
     private String iterator;
-    
     /** The processors. */
     private List<PipelineExecutorIntf> processors;
-    
     /** The break loop on error. */
     private boolean breakLoopOnError;
 
@@ -34,7 +32,7 @@ public class PipelineLoopExecutor extends PipelineAbstractExecutor
      * @param operationName the operation name
      * @throws Exception the exception
      */
-	public PipelineLoopExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
+    public PipelineLoopExecutor(PipelineProcessorVO processorObj, String operationName) throws Exception
     {
         this.iterator = processorObj.getProcessorData();
         this.breakLoopOnError = processorObj.isReturnExecution();

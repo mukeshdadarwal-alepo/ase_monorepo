@@ -8,7 +8,6 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class RequestProcessor instantiates a new request processor.
  */

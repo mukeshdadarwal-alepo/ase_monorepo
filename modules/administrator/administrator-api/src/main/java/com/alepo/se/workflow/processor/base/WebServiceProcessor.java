@@ -6,6 +6,7 @@ package com.alepo.se.workflow.processor.base;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.KeyParam;
@@ -108,7 +109,7 @@ public class WebServiceProcessor extends RequestProcessorAbstract
         {
             Request request = new Request();
             // request.setSubSystemId(ctx.getUser().getScreenName());
-            request.setSubSystemPassword(DelegateContext.PASSWORD_ADMIN);
+            request.setSubSystemPassword(StringPoolExt.PASSWORD_ADMIN);
             request.setSessionId(ctx.getSource());
             request.setKeyParam(getKeyParams(ctx.getKeyparamMap()));
             String configParam = "";

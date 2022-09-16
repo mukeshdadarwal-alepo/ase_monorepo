@@ -27,7 +27,6 @@ import net.padlocksoftware.padlock.validator.Validator;
 import net.padlocksoftware.padlock.validator.ValidatorException;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class LicenseValidator is used to check and validate the user license.
  */
@@ -71,7 +70,7 @@ public final class LicenseValidator implements Runnable
 
     // Set of action not allowed in Grace period
     enum NotAllowedAction {
-         validateExpressPay, createHostedPaymentLog, redeemRewardPoints, debitRewardPoints, giftCredit, creditLinePurchase, addSubscriberMigration, updateSubscriberAdditionalInformation, updateSubscriberDetailAdditionalInformation, cancelService, addSubscriber, purchaseService, SwitchProduct, SwitchProductEOP, revokeSwitchProductEOP, refillAccountByOffer, manualRenew, refillAccountByVoucher;
+        validateExpressPay, createHostedPaymentLog, redeemRewardPoints, debitRewardPoints, giftCredit, creditLinePurchase, addSubscriberMigration, updateSubscriberAdditionalInformation, updateSubscriberDetailAdditionalInformation, cancelService, addSubscriber, purchaseService, SwitchProduct, SwitchProductEOP, revokeSwitchProductEOP, refillAccountByOffer, manualRenew, refillAccountByVoucher;
 
         public static boolean contains(String operation)
         {
@@ -207,7 +206,6 @@ public final class LicenseValidator implements Runnable
         {
             logger.trace("Count only active user because Compatibility Mode is 1.");
             usersQuery = "select activeUserCount from LICENSEVALIDATIONUSERCOUNT where licensevalidationindex = 1";
-
         }
         logger.trace("User count query : " + usersQuery);
         return usersQuery;

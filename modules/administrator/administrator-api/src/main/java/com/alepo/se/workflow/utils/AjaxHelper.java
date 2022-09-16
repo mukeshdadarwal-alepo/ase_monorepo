@@ -38,7 +38,6 @@ import java.util.TreeMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AjaxHelper is a utility class containing Ajax search related utility
  * functions.

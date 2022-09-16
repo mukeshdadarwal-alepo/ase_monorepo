@@ -49,7 +49,7 @@ public class StatusCodeUtil implements StatusCodeService
      */
     public StatusCodeUtil()
     {
-        logger.info("StatusCodeUtil is reading the ResourceBundle" + INSTANCE);
+        logger.info("StatusCodeUtil is reading the ResourceBundle");
     }
 
 

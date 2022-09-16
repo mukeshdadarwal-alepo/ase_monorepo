@@ -65,7 +65,7 @@ public class PipelineWorkflowProcessImpl implements PipelineWorkflowProcessServi
 		DelegateResponse oldResponse = null;
 		try {
 			DelegateContext ctx = object.getContext();
-			// TODO: Implement operation lock service after subscriber module resolution
+			// TODO: CRM:Implement operation lock service after subscriber module resolution
 			// CustomerOperationLockService lockService =
 			// CustomerOperationLockService.getInstance();
 			// lockService.getUserOperationLock(ctx);
