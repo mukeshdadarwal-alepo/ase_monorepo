@@ -3,6 +3,7 @@
  */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -79,7 +80,7 @@ public class ImportExecutor implements Runnable
         try
         {
             CompanyThreadLocal.setCompanyId(companyId);
-            DelegateContext ctx = new DelegateContext(DelegateContext.SOURCE_IMPORT);
+            DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             List<String> importHeader = importProcessor_.getImportHeader();
             for (int index = 0; index < importData_.length; index++)
