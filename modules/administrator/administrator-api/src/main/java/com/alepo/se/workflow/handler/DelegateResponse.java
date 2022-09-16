@@ -23,7 +23,6 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DelegateResponse is used to print the delegate response information.
  */
@@ -136,29 +135,6 @@ public class DelegateResponse implements DelegateResponseIntf
     public Long getStatusCode()
     {
         return statusCode;
-    }
-
-
-    /**
-     * Logs the logger.
-     * 
-     * @param logger_ the logger_
-     */
-    public void log(Log logger_)
-    {
-        StringBuffer buff = new StringBuffer("\n----- Output Parameters for thread : " + Thread.currentThread().getName() + " starts--------");
-        buff.append("\nResponse Code=" + this.getStatusCode());
-        buff.append("\nResponse Message=" + this.getStatusMessage());
-        for (Map.Entry<String, Object> mapEntry : this.getKeyparamMap().entrySet())
-        {
-            if (!StringUtils.isEmpty(String.valueOf(mapEntry.getValue())) && !mapEntry.getKey().toLowerCase().contains("password")
-                    && !mapEntry.getKey().toLowerCase().contains("pin"))
-            {
-                buff.append("\n" + mapEntry.getKey() + "=" + mapEntry.getValue());
-            }
-        }
-        buff.append("\n------------------ Output Parameters for thread : " + Thread.currentThread().getName() + " ends --------------");
-        logger_.debug(buff.toString());
     }
 
 

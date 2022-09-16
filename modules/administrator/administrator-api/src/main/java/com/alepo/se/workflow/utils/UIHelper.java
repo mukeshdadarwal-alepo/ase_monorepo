@@ -46,7 +46,6 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class UIHelper is a user interface helper class containing utility methods
  * responsible for handling the presentation or user interface.

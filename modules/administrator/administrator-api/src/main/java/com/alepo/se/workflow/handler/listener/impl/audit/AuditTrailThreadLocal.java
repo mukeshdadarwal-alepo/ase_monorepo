@@ -3,36 +3,39 @@
  */
 package com.alepo.se.workflow.handler.listener.impl.audit;
 
-// TODO: Auto-generated Javadoc
 /**
- * The class AuditTrailHandlerThreadLocal is used to handle the AuditTrail
- * thread objects.
+ * The class AuditTrailHandlerThreadLocal is used to handle the AuditTrail thread objects.
  * 
  */
-public class AuditTrailThreadLocal {
+public class AuditTrailThreadLocal
+{
 
-	/**
-	 * Returns the thread object.
-	 *
-	 * @return the thread obect
-	 */
-	public static AuditTrailThreadObject getThreadObect() {
-		AuditTrailThreadObject object = _threadLocal.get();
-		if (object == null) {
-			_threadLocal.set(new AuditTrailThreadObject());
-		}
-		return _threadLocal.get();
-	}
+    /**
+     * Returns the thread object.
+     *
+     * @return the thread obect
+     */
+    public static AuditTrailThreadObject getThreadObect()
+    {
+        AuditTrailThreadObject object = _threadLocal.get();
+        if (object == null)
+        {
+            _threadLocal.set(new AuditTrailThreadObject());
+        }
+        return _threadLocal.get();
+    }
 
-	/**
-	 * Sets the object.
-	 *
-	 * @param threadObject the new object
-	 */
-	public static void setObject(AuditTrailThreadObject threadObject) {
-		_threadLocal.set(threadObject);
-	}
 
-	/** The _thread local. */
-	private static ThreadLocal<AuditTrailThreadObject> _threadLocal = new ThreadLocal<AuditTrailThreadObject>();
+    /**
+     * Sets the object.
+     *
+     * @param threadObject the new object
+     */
+    public static void setObject(AuditTrailThreadObject threadObject)
+    {
+        _threadLocal.set(threadObject);
+    }
+
+    /** The _thread local. */
+    private static ThreadLocal<AuditTrailThreadObject> _threadLocal = new ThreadLocal<AuditTrailThreadObject>();
 }

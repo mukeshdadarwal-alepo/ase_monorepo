@@ -14,7 +14,6 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import groovy.lang.GroovyShell;
 import groovy.lang.Script;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class BeanShellExecutionProcessor extends a request processor abstract
  * class to initialize and execute the bean shell operation.

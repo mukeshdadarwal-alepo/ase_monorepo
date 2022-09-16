@@ -6,7 +6,6 @@ package com.alepo.se.workflow.handler;
 import java.util.concurrent.atomic.AtomicInteger;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DelegateThreadObject is used to set and return the delegate response status.
  */
@@ -15,13 +14,10 @@ public class DelegateThreadObject
 
     /** The context. */
     private DelegateContext context;
-    
     /** The response_. */
     private DelegateResponse response_;
-    
     /** The error response. */
     private DelegateResponse errorResponse;
-    
     /** The recurrence_. */
     private AtomicInteger recurrence_ = new AtomicInteger(0);
 

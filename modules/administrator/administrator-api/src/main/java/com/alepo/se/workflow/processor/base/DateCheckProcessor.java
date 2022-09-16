@@ -13,9 +13,9 @@ import java.util.Date;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class DateCheckProcessor extends a request processor abstract class to check the date of an operation.
+ * The class DateCheckProcessor extends a request processor abstract class to check the
+ * date of an operation.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DateCheckProcessor extends RequestProcessorAbstract
@@ -37,8 +37,8 @@ public class DateCheckProcessor extends RequestProcessorAbstract
      * Processes the request.
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

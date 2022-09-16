@@ -17,7 +17,6 @@ import java.util.List;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class QueryContextImpl contains the utility methods for switching between the
  * database i.e from primary to secondary and vice-a-versa.

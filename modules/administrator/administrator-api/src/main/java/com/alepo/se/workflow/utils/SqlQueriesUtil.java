@@ -15,7 +15,6 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SqlQueriesUtil contains the utility methods to manage the Sql statements run
  * by the Sql query.

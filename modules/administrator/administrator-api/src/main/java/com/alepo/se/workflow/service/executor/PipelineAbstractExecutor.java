@@ -13,9 +13,9 @@ import java.util.LinkedList;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PipelineAbstractExecutor is used to initialize and execute the pipeline processor.
+ * The class PipelineAbstractExecutor is used to initialize and execute the pipeline
+ * processor.
  */
 public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
 {
@@ -32,8 +32,7 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
      * @return the list
      * @throws Exception the exception
      */
-    protected List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName)
-            throws Exception
+    protected List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName) throws Exception
     {
         return initializeProcessors(processors, operationName, false);
     }
@@ -48,8 +47,8 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
      * @return the list
      * @throws Exception the exception
      */
-    private List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName,
-            boolean internal) throws Exception
+    private List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName, boolean internal)
+            throws Exception
     {
         List<PipelineExecutorIntf> processorInstances = new LinkedList<PipelineExecutorIntf>();
         for (PipelineProcessorVO processorObj : processors)
@@ -67,9 +66,7 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
             }
             else if (processorObj.getProcessorType().equalsIgnoreCase("JavaProcessor"))
             {
-                if (internal
-                        && processorObj.getProcessorData().equalsIgnoreCase(
-                                "com.alepo.subscriber.history.HistoryLogProcessor"))
+                if (internal && processorObj.getProcessorData().equalsIgnoreCase("com.alepo.subscriber.history.HistoryLogProcessor"))
                 {
                     _logger.info("Skipping initialization of HistoryLogProcessor in internal operations");
                 }
@@ -82,8 +79,7 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
             else if (processorObj.getProcessorType().equalsIgnoreCase("Operation"))
             {
                 processorInstances.addAll(initializeProcessors(
-                        PipelineWorkflowUtil.getInstance().getOperation(processorObj.getProcessorData())
-                                .getProcessors(), operationName, true));
+                        PipelineWorkflowUtil.getInstance().getOperation(processorObj.getProcessorData()).getProcessors(), operationName, true));
             }
             else if (processorObj.getProcessorType().equalsIgnoreCase("LoopProcessor"))
             {
