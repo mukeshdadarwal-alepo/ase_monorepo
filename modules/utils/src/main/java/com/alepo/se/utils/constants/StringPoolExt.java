@@ -17,7 +17,7 @@ public class StringPoolExt extends StringPool
     /** The Constant SOURCE_WSRC. */
     public static final String SOURCE_WSRC = "Selfcare";
     /** The Constant SOURCE_ADMIN. */
-    public static final String SOURCE_ADMIN = "Customer care";
+    public static final String SOURCE_ADMIN = "Customer Care";
     /** The Constant PASSWORD_ADMIN. */
     public static final String PASSWORD_ADMIN = "Customer0123ABCabccare";
     /** The Constant SOURCE_IMPORT. */
