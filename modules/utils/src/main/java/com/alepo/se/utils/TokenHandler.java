@@ -9,9 +9,9 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class TokenHandler provides the utility methods to add, update, delete or modify the tokens.
+ * The class TokenHandler provides the utility methods to add, update, delete or modify
+ * the tokens.
  */
 public final class TokenHandler
 {

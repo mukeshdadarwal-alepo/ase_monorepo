@@ -7,10 +7,10 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AseInfoLogger provides information about user login.
  */
+@Deprecated
 public final class AseInfoLogger
 {
 

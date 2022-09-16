@@ -40,10 +40,6 @@ public class UserObjectThreadLocal
     public static UserThreadObject getObject()
     {
         UserThreadObject threadObject = _threadLocal.get();
-        if (_log.isDebugEnabled())
-        {
-            _log.debug("getObject: " + threadObject);
-        }
         try
         {
             if (threadObject == null)
@@ -65,10 +61,6 @@ public class UserObjectThreadLocal
 
     public static void setObject(UserThreadObject threadObject)
     {
-        if (_log.isDebugEnabled())
-        {
-            _log.debug("setObject: " + threadObject);
-        }
         _threadLocal.set(threadObject);
     }
 

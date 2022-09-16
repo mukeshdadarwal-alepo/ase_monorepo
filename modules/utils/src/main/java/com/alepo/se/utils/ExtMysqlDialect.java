@@ -6,7 +6,6 @@ package com.alepo.se.utils;
 import java.sql.Types;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * This is the interface for ExtMysqlDialect Class.
  *

@@ -3,7 +3,6 @@
  */
 package com.alepo.se.utils.constants;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class BasicErrorCodes provides information on error codes along with the error
  * messages.
@@ -184,4 +183,6 @@ public interface BasicErrorCodes
     String KEY_MESSAGE_RECORD_NOT_FOUND = "MESSAGE_RECORD_NOT_FOUND";
     String KEY_AUTHENTICATION_FAILURE_INACTIVE_USER = "AUTHENTICATION_FAILURE_INACTIVE_USER";
     String KEY_RESOURCE_NOT_FOUND = "RESOURCE_NOT_FOUND";
+    String KEY_INVALID_PARAMETER_PASSED = "INVALID_PARAMETER_PASSED";
+    String KEY_CONTENT_NOT_FOUND = "CONTENT_NOT_FOUND";
 }

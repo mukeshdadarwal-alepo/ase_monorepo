@@ -20,9 +20,8 @@ import java.util.regex.Pattern;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SQLBlockReader is used as a access point to read a SQL block. 
+ * The class SQLBlockReader is used as a access point to read a SQL block.
  * 
  *
  * @SuppressWarnings(PMD.TooManyMethods)

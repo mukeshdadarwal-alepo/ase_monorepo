@@ -6,13 +6,27 @@ package com.alepo.se.utils.constants;
 import com.liferay.petra.string.StringPool;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class StringPoolExt will create a string pool object from a stream.
  */
 public class StringPoolExt extends StringPool
 {
 
+    /** The Constant WSRC_SUBSYSTEM. */
+    public static final String WSRC_SUBSYSTEM = "wsrc";
+    /** The Constant SOURCE_WSRC. */
+    public static final String SOURCE_WSRC = "Selfcare";
+    /** The Constant SOURCE_ADMIN. */
+    public static final String SOURCE_ADMIN = "Customer Care";
+    /** The Constant PASSWORD_ADMIN. */
+    public static final String PASSWORD_ADMIN = "Customer0123ABCabccare";
+    /** The Constant SOURCE_IMPORT. */
+    public static final String SOURCE_IMPORT = "Bulk Import";
+    /** The Constant SOURCE_PREPAY_CARD. */
+    public static final String SOURCE_PREPAY_CARD = "Prepay Card";
+    /** The Constant SOURCE_DATAPASS. */
+    public static final String SOURCE_DATAPASS = "Datapass";
+    //
     /** The Constant CMD. */
     public static final String CMD = "CMD";
     /** The Constant STRUTS_ACTION. */
@@ -103,4 +117,7 @@ public class StringPoolExt extends StringPool
     public static final String ROWMAP = "rowMap";
     /** The Constant String. */
     public static final String LISTNAME = "listName";
+    public static final String GTE = "gte";
+    public static final String LTE = "lte";
+    public static final Object EMPTY = "";
 }
