@@ -209,6 +209,11 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
+        boolean sendEmail = true;
+        ServiceContext serviceContext = null;
+        boolean autoScreenName = false;
+        boolean male = true;
+        //
         String password1 = getString(dataMap, "password");
         String password2 = password1;
         String screenName = getString(dataMap, "screenName");
@@ -234,6 +239,7 @@ public class UserImportUtil
         long[] organizationIds = getLongArray(dataMap, "organizationsSearchContainerPrimaryKeys");
         long[] userGroupIds = getUserGroupIds(dataMap, "department");
         String openId = getString(dataMap, "openId");
+        String source = getSourceString(dataMap, "source");
         boolean sendEmail = true;
         List<Address> addresses = getAddresses(dataMap);
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
@@ -259,9 +265,16 @@ public class UserImportUtil
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
+        user.getExpandoBridge().setAttribute("source", source);
         UserLocalServiceUtil.updateUser(user);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[]{user, StringPool.BLANK};
+    }
+
+
+    private String getSourceString(Map<String, Object> dataMap, String param)
+    {
+        return GetterUtil.getString(getMapValue(dataMap, param), StringPoolExt.SOURCE_ADMIN);
     }
 
 
