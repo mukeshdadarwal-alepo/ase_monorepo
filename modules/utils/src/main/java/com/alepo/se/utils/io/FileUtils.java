@@ -111,7 +111,7 @@ public final class FileUtils
         {
             FileImpl.getInstance().delete(destination);
         }
-        FileImpl.getInstance().copyDirectory(source, destination);
+        FileImpl.getInstance().copyFile(source, destination);
     }
     /**
      * Returns the secure pdf writer.
