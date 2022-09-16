@@ -44,7 +44,6 @@ import org.apache.activemq.ActiveMQSession;
 import org.apache.activemq.ScheduledMessage;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class EventProducerImpl contains the utility methods to manage and send the
  * notifications to the subscriber.

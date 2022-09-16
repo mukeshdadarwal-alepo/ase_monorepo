@@ -12,7 +12,6 @@ import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
 import com.alepo.se.notification.processors.pojo.TriggerResponse;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * This is the EventProducerIntf interface.
  */

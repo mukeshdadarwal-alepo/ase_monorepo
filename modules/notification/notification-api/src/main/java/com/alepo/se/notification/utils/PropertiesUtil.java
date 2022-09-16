@@ -10,9 +10,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PropertiesUtil contains the utility methods for creating, retrieving and loading properties.
+ * The class PropertiesUtil contains the utility methods for creating, retrieving and
+ * loading properties.
  */
 public final class PropertiesUtil
 {

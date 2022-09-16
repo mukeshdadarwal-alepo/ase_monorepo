@@ -27,7 +27,6 @@ import org.apache.activemq.ClientInternalExceptionListener;
 import org.apache.activemq.transport.TransportListener;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotificationMain initializes the consumer, communicates with active mq and
  * then send notification messages to the subscriber.

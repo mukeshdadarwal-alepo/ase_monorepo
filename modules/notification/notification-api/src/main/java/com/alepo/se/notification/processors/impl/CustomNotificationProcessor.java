@@ -19,7 +19,6 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class CustomNotificationProcessor extends notification class to create custom
  * notifications.

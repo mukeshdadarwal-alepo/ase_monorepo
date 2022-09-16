@@ -27,7 +27,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class NotificationEventProcessor.
  */

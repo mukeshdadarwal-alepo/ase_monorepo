@@ -12,7 +12,6 @@ import java.util.Date;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SchedulerRequestNotification extends a scheduler request class to manage the
  * notification requests for the subscriber.

@@ -41,7 +41,6 @@ import org.apache.activemq.ActiveMQSession;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 // Referenced classes of package com.alepo.notification.processors.impl:
 /**
  * The class EventConsumer uses event dispatcher to send notifications to the third-party

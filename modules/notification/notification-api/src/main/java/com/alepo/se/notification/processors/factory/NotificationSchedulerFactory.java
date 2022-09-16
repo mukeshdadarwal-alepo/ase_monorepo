@@ -29,7 +29,6 @@ import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotificationSchedulerFactory acts as a factory for creating notification
  * scheduler objects.
