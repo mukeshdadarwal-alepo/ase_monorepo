@@ -10,9 +10,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class SQLQueryPlaceHolderUtil is a utility class to extract, parse, replace and manage the SQL query place holder variables.
+ * The class SQLQueryPlaceHolderUtil is a utility class to extract, parse, replace and
+ * manage the SQL query place holder variables.
  */
 public final class SQLQueryPlaceHolderUtil
 {

@@ -18,7 +18,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class OperationRestrictionListener receives operation restriction events. The class
  * that is interested in processing a operation restriction event implements this

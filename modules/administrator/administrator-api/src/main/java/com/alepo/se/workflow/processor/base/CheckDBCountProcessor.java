@@ -20,9 +20,9 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CheckDBCountProcessor processes the query on DB count check and validates the response.
+ * The class CheckDBCountProcessor processes the query on DB count check and validates the
+ * response.
  */
 public class CheckDBCountProcessor extends RequestProcessor
 {
@@ -160,7 +160,9 @@ public class CheckDBCountProcessor extends RequestProcessor
     /*
      * Processes the request.
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
