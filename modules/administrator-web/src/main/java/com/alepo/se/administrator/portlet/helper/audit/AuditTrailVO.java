@@ -6,34 +6,27 @@ package com.alepo.se.administrator.portlet.helper.audit;
 import java.io.Serializable;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class AuditTrailVO lists the audit trail changes, capturing the entire audit trail information on each update.
+ * The class AuditTrailVO lists the audit trail changes, capturing the entire audit trail
+ * information on each update.
  */
 public class AuditTrailVO implements Serializable
 {
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
-    
     /** The audit log index. */
     private String auditLogIndex;
-    
     /** The audit time. */
     private String auditTime;
-    
     /** The user id. */
     private String userId;
-    
     /** The action. */
     private String action;
-    
     /** The table name. */
     private String tableName;
-    
     /** The record id. */
     private String recordId;
-    
     /** The ip address. */
     private String ipAddress;
 
