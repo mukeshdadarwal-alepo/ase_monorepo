@@ -7,9 +7,9 @@ import java.security.SecureRandom;
 import java.util.Random;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class GenerateRandomString allows to generate random string consisting of numeric characters.
+ * The class GenerateRandomString allows to generate random string consisting of numeric
+ * characters.
  */
 public final class GenerateRandomString
 {
@@ -54,7 +54,7 @@ public final class GenerateRandomString
     {
         for (int index = 0; index < 10; index++)
         {
-            //System.out.println(generateOTP());
+            // System.out.println(generateOTP());
         }
     }
 }

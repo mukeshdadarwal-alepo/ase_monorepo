@@ -9,7 +9,6 @@ import java.security.SecureRandom;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class MD5 groups the utility methods for MD5 computation.
  * <p>

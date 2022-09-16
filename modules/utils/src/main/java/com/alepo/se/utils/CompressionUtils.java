@@ -13,9 +13,9 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CompressionUtils provides utility methods which can be used for the purpose of data compression.
+ * The class CompressionUtils provides utility methods which can be used for the purpose
+ * of data compression.
  */
 public final class CompressionUtils
 {

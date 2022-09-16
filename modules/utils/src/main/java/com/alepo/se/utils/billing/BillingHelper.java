@@ -11,9 +11,9 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class BillingHelper contains the utility methods which are used in calculating the service expiration date for a subscriber.
+ * The class BillingHelper contains the utility methods which are used in calculating the
+ * service expiration date for a subscriber.
  */
 // don't remove this, util you fix all pmd issues
 @SuppressWarnings("PMD")
@@ -33,8 +33,9 @@ public final class BillingHelper
 
 
     /**
-     * ***************************************************************** Function : CalculateExpirationDate Description :Determines the expiration
-     * date of the account. The expiration date is a single day after which the account duration expires.
+     * ***************************************************************** Function :
+     * CalculateExpirationDate Description :Determines the expiration date of the account.
+     * The expiration date is a single day after which the account duration expires.
      *
      * @param userStartDate the user start date
      * @param accountPeriod the account period
@@ -42,7 +43,8 @@ public final class BillingHelper
      * @param billAnniversary the bill anniversary
      * @param billingDate the billing date
      * @param dateStamp the date stamp
-     * @return expireDate returns the expireDate. * * * * * * * * * * * * * * * * * * * * *********************************************
+     * @return expireDate returns the expireDate. * * * * * * * * * * * * * * * * * * * *
+     * *********************************************
      */
     // @formatter:off
     @SuppressWarnings({"static-access", "deprecation"})

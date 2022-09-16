@@ -9,9 +9,9 @@ import java.util.Map;
 import java.util.ResourceBundle;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ResourceBundleReader manages the resources for a locale using the resource bundle reader.
+ * The class ResourceBundleReader manages the resources for a locale using the resource
+ * bundle reader.
  */
 public final class ResourceBundleReader
 {

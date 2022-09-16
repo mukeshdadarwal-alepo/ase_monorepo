@@ -3,7 +3,6 @@
  */
 package com.alepo.se.utils.constants;
 
-// TODO: Auto-generated Javadoc
 /**
  * The class BasicErrorCodes provides information on error codes along with the error
  * messages.
