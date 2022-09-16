@@ -30,7 +30,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class BatchImportHelper is used to generate and compile the batch import data while
  * performing the batch import operation.
@@ -73,7 +72,6 @@ public final class BatchImportHelper
      */
     public static BatchImportHelper getInstance()
     {
-        // TODO Auto-generated method stub
         return instance;
     }
 

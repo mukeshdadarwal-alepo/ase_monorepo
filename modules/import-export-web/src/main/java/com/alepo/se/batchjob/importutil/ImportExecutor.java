@@ -15,7 +15,6 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ImportExecutor runs the executor in order to perform data import.
  */
@@ -24,16 +23,12 @@ public class ImportExecutor implements Runnable
 
     /** The import data_. */
     private final String[] importData_;
-    
     /** The command_. */
     private final String command_;
-    
     /** The import processor_. */
     private final ImportFileProcessor importProcessor_;
-    
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
-    
     /** The company id. */
     private final long companyId;
 
@@ -73,7 +68,9 @@ public class ImportExecutor implements Runnable
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Runnable#run()
      */
     @Override
