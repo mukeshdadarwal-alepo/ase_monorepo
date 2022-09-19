@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+
+<model-hints>
+	<model name="com.alepo.se.batchjob.model.BatchImportedRecords">
+		<field name="recordIndex" type="long" />
+		<field name="batchImportLogIndex" type="long" />
+		<field name="errorCode" type="String" />
+		<field name="errorMessage" type="String" />
+		<field name="recordData" type="String" />
+	</model>
+	<model name="com.alepo.se.batchjob.model.BatchImportFiles">
+		<field name="batchImportLogIndex" type="long" />
+		<field name="importFileContents" type="String" />
+	</model>
+	<model name="com.alepo.se.batchjob.model.BatchImportLogs">
+		<field name="batchImportLogIndex" type="long" />
+		<field name="identifier" type="String" />
+		<field name="numOfThreads" type="int" />
+		<field name="status" type="int" />
+		<field name="importInfo" type="String" />
+		<field name="importDate" type="Date" />
+		<field name="importedBy" type="String" />
+		<field name="importFileName" type="String" />
+	</model>
+	<model name="com.alepo.se.batchjob.model.ExportTemplate">
+		<field name="templateIndex" type="long" />
+		<field name="templateName" type="String" />
+		<field name="templateDescription" type="String" />
+		<field name="createdBy" type="String" />
+		<field name="lastUpdatedBy" type="String" />
+		<field name="lastUpdatedOn" type="Date" />
+		<field name="tplTables" type="String" />
+		<field name="selectedFields" type="String" />
+		<field name="whereClause" type="String" />
+	</model>
+</model-hints>
