@@ -229,7 +229,7 @@
 
 <fieldset>
    <legend>
-      <alepo-core:message key="LOGIN_DETAILS" />
+      <alepo-core:message key="SYSTEM_USER_LOGIN_DETAILS" />
    </legend>
    <form id="alepo-agentdetails-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
       <table class="taglib-search-iterator" width="100%">
@@ -241,7 +241,7 @@
                         <label> <alepo-core:message key="SYSUSERUSERID" /> <font color="red">*</font>  </label>
                      </alepo-core:td>
                      <alepo-core:td width="23%">
-                        <input type="text" id="systemUserScreenName"    name="<portlet:namespace/>screenName" <%=createUser?"":"readonly=readonly" %> value="<%=selectedUser.getScreenName() %>"  class="required"    />
+                        <input type="text" id="systemUserScreenName"    name="<portlet:namespace/>screenName" <%=createUser?"":"readonly=readonly" %> value="<%=selectedUser.getScreenName() %>"  class="required" style="float: left;"   />
                         <liferay-ui:icon-help message="screenname-help" />
                      </alepo-core:td>
                  </alepo-core:tr>
@@ -259,7 +259,7 @@
                            <font color="red">*</font>
                         </label>
                      </alepo-core:td>
-                     <alepo-core:td><input type="password" id="nasSecretId" name="<portlet:namespace/>password" autocomplete="off"   id="passwordId"    class="required"    onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_PASSWORD"/></font>')" /></alepo-core:td>
+                     <alepo-core:td><input type="password" id="nasSecretId" name="<portlet:namespace/>password" autocomplete="off"   id="passwordId"    class="required" /></alepo-core:td>
                  </alepo-core:tr>
                  <alepo-core:tr>
                      <alepo-core:td>
@@ -268,7 +268,7 @@
                            <font color="red">*</font>
                         </label>
                      </alepo-core:td>
-                     <alepo-core:td><input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required"   onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_CONFIRM_PASSWORD"/></font>')"/></alepo-core:td>
+                     <alepo-core:td><input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required" /></alepo-core:td>
                  </alepo-core:tr>
                   <% }else{%>
                  <alepo-core:tr>
@@ -276,7 +276,7 @@
                         <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','370');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','300');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>
@@ -385,8 +385,7 @@
                      </alepo-core:td>
                      <alepo-core:td>
                         <div class="roleIdWrapper">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_ADMIN_TYPE"/>
-                              </font>')">					
+                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
 	                                 	String selected = "";
@@ -615,7 +614,7 @@
 						</label>
 					 </alepo-core:td>
 					 <alepo-core:td width="23%">
-						<input type="text"  name="<portlet:namespace/>ipBindingFromField" value="<%=extendedUser.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingFrom()) %>" class="ipAddress populateIpAddress ipbidningfield"  id="<portlet:namespace/>ipBindingFrom"   />
+						<input type="text"  name="<portlet:namespace/>ipBindingFromField" value="<%=extendedUser.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingFrom()) %>" class="ipAddress populateIpAddress ipbidningfield required"  id="<portlet:namespace/>ipBindingFrom"   />
 						<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />							
 					 </alepo-core:td>
 				 </alepo-core:tr>
@@ -627,7 +626,7 @@
 						</label>
 					 </alepo-core:td>
 					 <alepo-core:td width="23%">							
-						<input type="text"  class="ipAddress populateIpAddress ipbidningfield" name="<portlet:namespace/>ipBindingToIdField" value="<%=extendedUser.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
+						<input type="text"  class="ipAddress populateIpAddress ipbidningfield required" name="<portlet:namespace/>ipBindingToIdField" value="<%=extendedUser.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
 						<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
 					 </alepo-core:td>
 				 </alepo-core:tr>
@@ -891,7 +890,7 @@ function resetFormLater(){
 		showHideIPRange($("#ipcriteria").val(),val);
 	}
 	function showHideIPRange(val,enableDisabelFlag){
-			$("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
+		    $("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
 			$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo],[name=<portlet:namespace/>staticIps]").removeClass("required");	
 			if(val == 'STATICIP'){
 				$("#ipstaticval").show();

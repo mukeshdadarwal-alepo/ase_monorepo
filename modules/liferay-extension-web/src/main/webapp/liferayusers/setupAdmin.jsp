@@ -1,4 +1,3 @@
-
 <%@page import="com.alepo.se.utils.AseInfoLogger"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 <%@page import="com.liferay.portal.kernel.service.UserLocalServiceUtil"%>
@@ -17,6 +16,16 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
+<%@page import="com.liferay.portal.kernel.service.ServiceContext"%>
+<%@page import="com.liferay.portal.kernel.service.ServiceContextThreadLocal"%>
+<%@page import="com.liferay.portal.kernel.security.permission.PermissionChecker"%>
+<%@page import="com.liferay.portal.kernel.security.permission.PermissionCheckerFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.security.permission.PermissionThreadLocal"%>
+<%@page import="com.liferay.portal.kernel.model.Company"%>
+<%@page import="com.liferay.portal.kernel.service.CompanyLocalServiceUtil"%>
+<%@page import="com.liferay.portal.util.PropsValues"%>
+<%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
+<%@page import="com.liferay.portal.kernel.security.auth.PrincipalThreadLocal"%>
 
 <%
 final Log logger = AseInfoLogger.getLogger();
@@ -58,8 +67,18 @@ final Log logger = AseInfoLogger.getLogger();
 		}
 		
 		logger.info("companyId=" + companyId+",groupId="+groupId);
-		UserServiceUtil.addGroupUsers(groupId, addUserIds);
+		ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
 
+		//Following code added to resolve "PermissionChecker not initialized" error
+		//ScreenName of currently loggedIn user to be added in place of "dunning"
+		Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsValues.COMPANY_DEFAULT_WEB_ID);
+        CompanyThreadLocal.setCompanyId(company.getCompanyId());
+        User user = UserLocalServiceUtil.getUserByScreenName(company.getCompanyId(), "dunning");
+        PrincipalThreadLocal.setName(user.getUserId());
+        PermissionChecker permissionChecker1 = PermissionCheckerFactoryUtil.create(user);
+        PermissionThreadLocal.setPermissionChecker(permissionChecker1);
+        
+		UserServiceUtil.addGroupUsers(groupId, addUserIds, serviceContext);
 		LiveUsers.joinGroup(companyId, groupId, addUserIds);
 			
 	}
@@ -71,4 +90,5 @@ final Log logger = AseInfoLogger.getLogger();
 	JSONObject json = JSONFactoryUtil.createJSONObject();
 	json.put("result" , "Successfully Updated all Operators");
 	out.print(json.toString());
+	
 %>

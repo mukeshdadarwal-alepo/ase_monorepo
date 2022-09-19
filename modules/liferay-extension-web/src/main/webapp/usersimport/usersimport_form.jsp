@@ -54,12 +54,12 @@ function htmlDecode(input){
 
 <form id="alepo-usersimport-form" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 	<table class="taglib-search-iterator" width="90%">
+	<br/>
 		<tr>
 				<td><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></td>
 				<td><input type="file" name="<portlet:namespace/>dataFile" class="required"></td>
 		</tr>
 	</table>
-	 <br/>
         <hr/>
         <br/>
         <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
