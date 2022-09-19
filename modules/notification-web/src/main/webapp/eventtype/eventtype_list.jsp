@@ -16,16 +16,14 @@
 function editVariable(id){		
 		var path = '<%=templatePath%>'+id;
 		jQuery.getJSON( path, null, function (json) {
-			console.log('json',json);
 			jQuery("input[name=<portlet:namespace/>eventtypeid]").val(json.aaData[0][0]);
 			jQuery("input[name=<portlet:namespace/>typename]").val(json.aaData[0][1]);
-			console.log('[name=<portlet:namespace/>classname]',json.aaData[0][2]);
 			//jQuery("[name=<portlet:namespace/>classname]").val(json.aaData[0][2]);
 			jQuery("[name=_eventType_WAR_notification_classname]").val(""+json.aaData[0][2]);
 			if(json.aaData[0][3]==1){
-				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(0)").attr('checked','checked');
+				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(0)").prop('checked','checked');
 			}else{
-				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(1)").attr('checked','checked');
+				jQuery("input[name=<portlet:namespace/>htmlcontents]:eq(1)").prop('checked','checked');
 			}
 			jQuery("textarea[name=<portlet:namespace/>fieldconfig]").val(json.aaData[0][4]);
 			jQuery("input[name=<portlet:namespace/>CMD]").val("updateNotificationEventType");

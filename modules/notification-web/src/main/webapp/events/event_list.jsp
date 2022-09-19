@@ -67,7 +67,6 @@ var titleLength = '';
 	});
 	var tinymceid = 'contents';
 	function editEvent(id){
-		console.log('editEvent');
 		var path = '<%=templatePath%>'+id;
 		jQuery.getJSON( path, null, function (json) { 	
 			
@@ -137,15 +136,12 @@ var titleLength = '';
 	}
 	
 	function loadFieldInfo(val){
-		console.log('loadFieldInfoval',val);
 		var isInAppEvent = false;
 		if (22 == val) {
 			isInAppEvent = true;
 		}
 		var path = '<%=templatePath1%>'+val;
 		jQuery.getJSON( path, null, function (json) {
-			console.log('json:',json);
-			console.log('label :',json.aaData[0][2]);
 			var obj;
 			try{
 				obj = jQuery.parseJSON(json.aaData[0][2]);

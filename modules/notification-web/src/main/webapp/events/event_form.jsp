@@ -89,7 +89,7 @@
 			}
 	    	oTableEvent.draw(true);
 	    	$('[type=submit]').removeAttr("disabled");
-	    	if(data.statusCode == 0){
+	    	if(isSucceeded(data.statusCode)){
 	    		if(!$("input[name=<portlet:namespace/>eventname]").is('[readonly]')){
 	    			resetEventForm();
 	    		}
