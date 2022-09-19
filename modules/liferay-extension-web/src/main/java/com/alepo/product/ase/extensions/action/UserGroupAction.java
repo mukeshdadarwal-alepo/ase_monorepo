@@ -44,12 +44,11 @@ import com.alepo.se.utils.user.UserThreadObject;
 import com.liferay.portal.kernel.service.ServiceContext;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class UserGroupAction allows to perform an action (add, update, delete) on the user group. 
+ * The class UserGroupAction allows to perform an action (add, update, delete) on the user
+ * group.
  */
-@Transactional(isolation = Isolation.PORTAL, rollbackFor =
-{PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public class UserGroupAction extends GenericCRUDPortlet
 {
 
@@ -60,7 +59,8 @@ public class UserGroupAction extends GenericCRUDPortlet
     /*
      * Processes the specific action request.
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest, javax.portlet.PortletURL, java.lang.Class)
+     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
+     * javax.portlet.PortletURL, java.lang.Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
@@ -256,7 +256,8 @@ public class UserGroupAction extends GenericCRUDPortlet
                 // clear owners here
                 try
                 {
-                    DynamicQuery query = UserGroupOwnerLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("userGroupId", GetterUtil.getLong(pKeys[i])));
+                    DynamicQuery query = UserGroupOwnerLocalServiceUtil.dynamicQuery()
+                            .add(RestrictionsFactoryUtil.eq("userGroupId", GetterUtil.getLong(pKeys[i])));
                     List<Object> ownerList = UserGroupOwnerLocalServiceUtil.dynamicQuery(query);
                     for (Object ownerObj : ownerList)
                     {
@@ -278,10 +279,12 @@ public class UserGroupAction extends GenericCRUDPortlet
     private String[] getKeys(ActionRequest req)
     {
         String[] pKeys = null;
-        if(req.getParameterMap().containsKey("deleteItem[]")) {
+        if (req.getParameterMap().containsKey("deleteItem[]"))
+        {
             pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         }
-        else if(req.getParameterMap().containsKey(StringPoolExt.DELETEITEM)) {
+        else if (req.getParameterMap().containsKey(StringPoolExt.DELETEITEM))
+        {
             pKeys = ParamUtil.getStringValues(req, StringPoolExt.DELETEITEM);
         }
         return pKeys;
@@ -300,7 +303,8 @@ public class UserGroupAction extends GenericCRUDPortlet
         String groupName = ParamUtil.getString(req, "name");
         String description = ParamUtil.getString(req, "description");
         ServiceContext serviceContext = new ServiceContext();
-        UserGroupLocalServiceUtil.addUserGroup(PortalUtil.getUser(req).getUserId(), PortalUtil.getUser(req).getCompanyId(), groupName, description,serviceContext);
+        UserGroupLocalServiceUtil.addUserGroup(PortalUtil.getUser(req).getUserId(), PortalUtil.getUser(req).getCompanyId(), groupName, description,
+                serviceContext);
         UserGroup group = (UserGroup) getUserGroupsWithName(groupName).get(0);
         try
         {
@@ -341,7 +345,7 @@ public class UserGroupAction extends GenericCRUDPortlet
         String description = ParamUtil.getString(req, "description");
         ServiceContext serviceContext = new ServiceContext();
         UserGroup group = UserGroupLocalServiceUtil.updateUserGroup(PortalUtil.getUser(req).getCompanyId(), ParamUtil.getLong(req, "userGroupId"),
-                groupName, description,serviceContext);
+                groupName, description, serviceContext);
         UserGroupExtended groupExtended = (UserGroupExtended) UIHelper.getObject(req, UIHelper.returnEntityIMPL(UserGroupExtended.class));
         try
         {
