@@ -12,28 +12,28 @@ import com.alepo.se.notification.processors.pojo.TriggerRequest;
 
 import java.util.Map;
 
-// TODO: Auto-generated Javadoc
+
 // Referenced classes of package com.alepo.product.ase.hooks.beanshell:
 // ScriptingException, ExecutionException
 /**
  * This is the interface for ScriptingExecutor.
  */
-public interface ScriptingExecutor {
+public interface ScriptingExecutor
+{
 
-	/**
-	 * Evaluates the request.
-	 * 
-	 * @param set              the set
-	 * @param map              the map
-	 * @param event
-	 * @param triggerRequest
-	 * @param map2
-	 * @param returnStatement
-	 * @param methodDefinition
-	 * @param s                the s
-	 * @return the object
-	 * @throws ScriptingException the scripting exception
-	 */
-	Object eval(String eventName, String script, Map<String, Object> map, Map<String, Object> map2,
-			TriggerRequest triggerRequest, Event event);
+    /**
+     * Evaluates the request.
+     * 
+     * @param set the set
+     * @param map the map
+     * @param event
+     * @param triggerRequest
+     * @param map2
+     * @param returnStatement
+     * @param methodDefinition
+     * @param s the s
+     * @return the object
+     * @throws ScriptingException the scripting exception
+     */
+    Object eval(String eventName, String script, Map<String, Object> map, Map<String, Object> map2, TriggerRequest triggerRequest, Event event);
 }

@@ -1,22 +1,22 @@
 /*
  * Alepo Copyright
  */
-// Home Page: http://members.fortunecity.com/neshkov/dj.html  http://www.neshkov.com/dj.html - Check often for new version!
-// Decompiler options: packimports(3) 
-// Source File Name:   ProcessorObjectFactory.java
-
+// Home Page: http://members.fortunecity.com/neshkov/dj.html
+// http://www.neshkov.com/dj.html - Check often for new version!
+// Decompiler options: packimports(3)
+// Source File Name: ProcessorObjectFactory.java
 package com.alepo.se.notification.processors.factory;
 
 import com.alepo.se.notification.processors.impl.DBProcessorImpl;
 import com.alepo.se.notification.processors.impl.Dispatcher;
 import com.alepo.se.notification.processors.intf.DBProcessor;
 
-// TODO: Auto-generated Javadoc
-// Referenced classes of package com.alepo.notification.processors.factory:
-//            SMSConnectionFactory
 
+// Referenced classes of package com.alepo.notification.processors.factory:
+// SMSConnectionFactory
 /**
- * The class ProcessorObjectFactory acts as a factory for creating processor object objects.
+ * The class ProcessorObjectFactory acts as a factory for creating processor object
+ * objects.
  */
 public final class ProcessorObjectFactory
 {
@@ -28,6 +28,7 @@ public final class ProcessorObjectFactory
     {
     }
 
+
     /**
      * Returns the dispatcher.
      *
@@ -37,6 +38,7 @@ public final class ProcessorObjectFactory
     {
         return Dispatcher.getInstance();
     }
+
 
     /**
      * Returns the DB processor.
@@ -48,12 +50,13 @@ public final class ProcessorObjectFactory
         return DBProcessorImpl.getInstance();
     }
 
+
     /**
      * Returns the SMS connection.
      *
      * @return the SMS connection
      */
-    public static  SMSConnectionFactory getSMSConnection()
+    public static SMSConnectionFactory getSMSConnection()
     {
         return SMSConnectionFactory.getInstance();
     }

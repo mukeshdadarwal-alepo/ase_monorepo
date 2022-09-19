@@ -43,7 +43,6 @@ import org.apache.commons.lang.StringUtils;
 import aQute.bnd.annotation.ProviderType;
 
 
-// TODO: Auto-generated Javadoc
 // Referenced classes of package com.alepo.notification.processors.vo:
 /**
  * The class Notification is used to manage and send the notifications to the subscriber.

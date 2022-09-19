@@ -38,7 +38,6 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DBProcessorImpl contains the utility methods to manage DB operations which
  * are used for interacting with notification events.

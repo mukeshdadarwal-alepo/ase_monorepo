@@ -33,7 +33,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SchedulerAjaxProcessor allows Ajax scheduling using the generic Ajax
  * processor.

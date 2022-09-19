@@ -1,4 +1,4 @@
-Bundle-Name: Notification API
+Bundle-Name: Alepo Notification API
 Bundle-SymbolicName: com.alepo.se.notification.api
 Bundle-Version: 12.0.0
 Revision: HEAD

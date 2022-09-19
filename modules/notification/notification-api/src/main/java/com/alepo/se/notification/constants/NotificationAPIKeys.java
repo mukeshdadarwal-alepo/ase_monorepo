@@ -3,7 +3,6 @@
  */
 package com.alepo.se.notification.constants;
 
-// TODO: Auto-generated Javadoc
 /**
  * This is the EmailRuleStatusCodeInterface.
  * 

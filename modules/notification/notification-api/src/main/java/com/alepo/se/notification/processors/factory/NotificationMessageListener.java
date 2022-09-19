@@ -14,7 +14,6 @@ import com.liferay.portal.kernel.messaging.MessageListener;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotificationMessageListener receives notification message events. The class
  * that is interested in processing a notification message event implements this interface

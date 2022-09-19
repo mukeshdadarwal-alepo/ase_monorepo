@@ -9,6 +9,7 @@ import com.alepo.se.notification.processors.pojo.DataItem;
 import com.alepo.se.notification.processors.pojo.TriggerRequest;
 import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -27,7 +28,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class NotificationEventProcessor.
  */
@@ -321,7 +321,7 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
      */
     private String getInitiatorName(DelegateContext ctx)
     {
-        if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+        if (ctx.getSource().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
         {
             return String.valueOf(ctx.getValue("subscriberId"));
         }

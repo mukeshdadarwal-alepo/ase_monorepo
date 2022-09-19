@@ -32,7 +32,6 @@ import java.util.Properties;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotificationDelayLoader is used to load the delayed notification messages.
  */

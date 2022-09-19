@@ -3,7 +3,6 @@
  */
 package com.alepo.se.notification.processors.factory;
 
-// TODO: Auto-generated Javadoc
 /**
  * This is ScheduledEventProcessor interface.
  */

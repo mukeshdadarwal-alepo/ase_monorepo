@@ -9,9 +9,9 @@ import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CustomScheduleEventProcessor implements the scheduled event processor to create custom scheduled events.
+ * The class CustomScheduleEventProcessor implements the scheduled event processor to
+ * create custom scheduled events.
  */
 public class CustomScheduleEventProcessor implements ScheduledEventProcessor
 {
@@ -19,9 +19,8 @@ public class CustomScheduleEventProcessor implements ScheduledEventProcessor
     /*
      * Processes the scheduled event.
      * 
-     * @see
-     * com.alepo.notification.processors.factory.ScheduledEventProcessor#processScheduledEvent
-     * (java.lang.String, java.lang.String)
+     * @see com.alepo.notification.processors.factory.ScheduledEventProcessor#
+     * processScheduledEvent (java.lang.String, java.lang.String)
      */
     @Override
     public void processScheduledEvent(String eventName, String jobName)
