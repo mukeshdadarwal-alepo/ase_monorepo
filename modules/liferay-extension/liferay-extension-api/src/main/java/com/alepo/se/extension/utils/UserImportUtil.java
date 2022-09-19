@@ -4,6 +4,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
@@ -210,7 +211,6 @@ public class UserImportUtil
             throws SystemException, AlepoCustomException, PortalException
     {
         boolean sendEmail = true;
-        ServiceContext serviceContext = null;
         boolean autoScreenName = false;
         boolean male = true;
         //
@@ -240,15 +240,13 @@ public class UserImportUtil
         long[] userGroupIds = getUserGroupIds(dataMap, "department");
         String openId = getString(dataMap, "openId");
         String source = getSourceString(dataMap, "source");
-        boolean sendEmail = true;
         List<Address> addresses = getAddresses(dataMap);
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
         List<Phone> phones = getPhones(dataMap);
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        boolean autoScreenName = false;
-        boolean male = true;
+        
         // Add user
         SystemUserExtended extendedUser = null;
         try
