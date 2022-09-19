@@ -15,7 +15,7 @@
 		<requires-namespaced-parameters>false</requires-namespaced-parameters>
 		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>liferayusers</css-class-wrapper>
+		<css-class-wrapper>liferayusers aleposewrapper</css-class-wrapper>
 	</portlet>
 	<portlet>
 		<portlet-name>managerba</portlet-name>
@@ -57,6 +57,14 @@
 		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>applicationrole aleposewrapper</css-class-wrapper>
+	</portlet>
+	<portlet>
+		<portlet-name>usergroup</portlet-name>
+		<instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>usergroup aleposewrapper</css-class-wrapper>
 	</portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>

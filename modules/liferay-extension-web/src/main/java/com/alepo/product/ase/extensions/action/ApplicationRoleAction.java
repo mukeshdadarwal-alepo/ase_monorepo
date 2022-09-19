@@ -34,7 +34,6 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ApplicationRoleAction allows to perform an action on the role from the
  * application role panel.
@@ -73,7 +72,8 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 _logger.debug("In Application Role, Request parameterMap:" + req.getParameterMap());
                 Role parentRoleType = RoleLocalServiceUtil.getRole(PortalUtil.getCompanyId(req), req.getParameter("parentRole"));
                 // entityImpl = (RoleImpl) UIHelper.getObject(req, RoleImpl.class);
-                //entityImpl = (Role) UIHelper.getObject(req, UIHelper.returnEntityIMPL(Role.class));
+                // entityImpl = (Role) UIHelper.getObject(req,
+                // UIHelper.returnEntityIMPL(Role.class));
                 entityImpl.setName(name);
                 entityImpl.setTitle(name);
                 long pKey = CounterLocalServiceUtil.increment(Role.class.getName());
@@ -153,13 +153,14 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
             return new ActionResponseClass("deleteRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
         }
         else if (cmd != null && cmd.equals("editRole"))
-        {   
+        {
             String name = ParamUtil.getString(req, "name");
             _logger.debug("Updating Role...");
             String recId = req.getParameter("recId");
             long pKey = Long.parseLong(recId);
             Role entityImpl = RoleLocalServiceUtil.createRole(0L);
-            // entityImpl = (Role) UIHelper.getObject(req, UIHelper.returnEntityIMPL(Role.class));
+            // entityImpl = (Role) UIHelper.getObject(req,
+            // UIHelper.returnEntityIMPL(Role.class));
             entityImpl.setName(name);
             entityImpl.setTitle(name);
             entityImpl.setPrimaryKey(pKey);
@@ -194,7 +195,6 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                 return new ActionResponseClass("updateRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
             }
         }
-        
         return null;
     }
 }
