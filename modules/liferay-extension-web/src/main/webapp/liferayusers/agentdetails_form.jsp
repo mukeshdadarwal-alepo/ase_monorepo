@@ -890,7 +890,7 @@ function resetFormLater(){
 		showHideIPRange($("#ipcriteria").val(),val);
 	}
 	function showHideIPRange(val,enableDisabelFlag){
-		$("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
+		    $("#ipBindingTo,#ipBindingFrom,#staticIps").html("");	
 			$("[name=<portlet:namespace/>ipBindingFrom],[name=<portlet:namespace/>ipBindingTo],[name=<portlet:namespace/>staticIps]").removeClass("required");	
 			if(val == 'STATICIP'){
 				$("#ipstaticval").show();
