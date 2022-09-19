@@ -23,20 +23,23 @@ import com.alepo.se.workflow.pojo.PipelineOperationVO;
 import com.alepo.se.workflow.service.PipelineWorkflowUtil;
 import com.alepo.se.workflow.service.executor.PipelineOperationExecutor;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.expando.kernel.model.ExpandoColumnConstants;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.TreeMap;
 
 import org.hibernate.exception.ConstraintViolationException;
@@ -562,7 +565,7 @@ public class DelegateHandler implements DelegateHandlerService
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
+        ctx.setSource(deriveSourceFromUser(user));
     }
 
 
@@ -594,5 +597,27 @@ public class DelegateHandler implements DelegateHandlerService
             value = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", groupKey[0], groupKey[1]);
         }
         return value;
+    }
+
+
+    private String deriveSourceFromUser(User user)
+    {
+        String source = StringPool.BLANK;
+        try
+        {
+            int type = user.getExpandoBridge().getAttributeType("source");
+            if (type == ExpandoColumnConstants.STRING_ARRAY)
+            {
+                String[] value = (String[]) user.getExpandoBridge().getAttribute("source");
+                String[] defaultValue = (String[]) user.getExpandoBridge().getAttributeDefault("source");
+                Optional<String> sourceOptional = Arrays.stream(defaultValue).filter(item -> value[0].equalsIgnoreCase(item)).findFirst();
+                source = sourceOptional.isPresent() ? sourceOptional.get() : user.getFullName();
+            }
+        }
+        catch (RuntimeException e)
+        {
+            source = user.getFullName();
+        }
+        return source;
     }
 }
