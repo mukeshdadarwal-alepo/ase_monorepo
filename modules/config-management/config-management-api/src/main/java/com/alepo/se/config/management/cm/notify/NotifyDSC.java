@@ -17,7 +17,6 @@ import java.util.Iterator;
 import org.json.JSONObject;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NotifyDSC is used to notify the port and display the data.
  *
