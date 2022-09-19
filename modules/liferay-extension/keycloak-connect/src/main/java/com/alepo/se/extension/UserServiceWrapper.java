@@ -58,7 +58,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
                     firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
                     organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             return user;
         }
@@ -83,7 +83,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress,
                     facebookId, openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             return user;
         }
@@ -101,18 +101,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.info("UserServiceWrapper.addUser() 3");
             user = super.addUser(user);
-            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
-            
+            return user;
         }
         catch (RuntimeException e)
         {
             throw e;
         }
-        catch (PortalException e)
-        {
-        }
-        return user;
     }
 
 
@@ -129,7 +125,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUserWithWorkflow(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName,
                     emailAddress, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             return user;
         }
