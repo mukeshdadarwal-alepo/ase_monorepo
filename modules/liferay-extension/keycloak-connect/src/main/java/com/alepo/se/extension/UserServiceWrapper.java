@@ -1,13 +1,7 @@
 package com.alepo.se.extension;
 
-import com.liferay.portal.kernel.service.UserLocalServiceWrapper;
-
-import java.util.List;
-import java.util.Locale;
-
 import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
-import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -17,6 +11,10 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceWrapper;
+
+import java.util.List;
+import java.util.Locale;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
