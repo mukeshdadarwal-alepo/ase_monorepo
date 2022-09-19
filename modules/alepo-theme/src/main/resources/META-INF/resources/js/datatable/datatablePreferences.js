@@ -1,0 +1,203 @@
+var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-fm' method='POST'>" +
+		"<br/>" +
+		"<div id='preferenesContainer'></div>"+
+		"<hr><br/>"+
+		"<div class='actions'>" +
+		"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
+		"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
+		"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='return closeDialog()' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
+		"</div></form>";
+
+function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
+	var dtTable = $('#' + tableId).DataTable();
+	//
+	var dataObj = new Array();
+	dataObj.push({"name":"plid","value":plid});
+	dataObj.push({"name":"CMD","value":"get"});
+	dataObj.push({"name":"userid","value":userId});
+	dataObj.push({"name":"tableId","value":tableId});
+	//
+	$.ajax({
+		"dataType" : 'json',
+		"type" : "POST",
+		"url" : "/o/alepo-theme/html/datatable_preference.jsp",
+		"data": dataObj,
+		"async" : false,
+		success : function(data) {
+			if (isSucceeded(data.statusCode)) {
+				applyPreferences(dtTable,data.entity);
+			} else {
+				console.warn('Failed to get datatable preferences');
+			}
+		},
+		error : function(error) {
+			console.warn('Failed to get datatable preferences',error);
+		}
+	});
+}
+
+function applyPreferences(dtTable,entity){
+	var hiddenColumnPref = entity.hiddenColumns.split(",");
+	//hide columns logic 
+	var aOColumns = dtTable.context[0].aoColumns;
+	var reDraw = false;
+	for (var index = 0; index < aOColumns.length; index++) {
+		var column = aOColumns[index];
+		if (hiddenColumnPref.includes(column.sName)) {
+			dtTable.column( index ).visible( false, false );
+		}else{
+			dtTable.column( index ).visible( true, true );
+		}
+	}
+		
+	//Column order logic 
+	var colOrder = entity.columnOrder.trim();	
+	if(colOrder!=null && colOrder!="" ){
+		//colOrderPref = $.parseJSON(colOrder);
+	}
+}
+
+function showHideColumn(checkBoxElement,tableId,index){
+	var isChecked = $(checkBoxElement).prop('checked');
+	var dtTable = $('#' + tableId).DataTable();
+	dtTable.column( index ).visible(isChecked, isChecked );
+}
+
+function toggelSearchColumn(tableId,index){
+}
+
+function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
+	
+		$( "#preferences-dialog" ).dialog({
+			title: Liferay.Language.get('PREFERENCES'),
+			autoOpen: false,
+			height: 400,
+			width: 650,
+			modal: true,
+		});
+		
+		var aoColumns = dt.context[0].aoColumns;
+		aoColumns = aoColumns.filter(function(column) {
+			return column.sName;
+		});
+		if(tableId!='oTableScheduler-table'){
+			var mergedColumns = searchColumns +","+preferredSearchColumn;
+			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
+				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
+				'<input type="hidden" id="tableId" name="tableId" value="'+tableId+'">'+
+				'<input type="hidden" id="userId" name="userId" value="'+userId+'">';
+			
+			var preferencesTable = '<div class="preferences-container">'+
+				'<div class="row preferences-header">'+
+				'<div class="col"><label>'+Liferay.Language.get('SHOW_HIDE_COLUMS')+'</label></div>'+
+				'<div class="col"><label>'+Liferay.Language.get('SEARCH_ENABLE')+'</label></div>'+
+				'<div class="col"><label>'+Liferay.Language.get('TITLE')+'</label></div>'+
+				'</div>';
+			
+			for(var i=0; i<aoColumns.length; i++){
+				var column = aoColumns[i];
+				var visibleCheck = column.bVisible ? 'checked': '';
+				var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
+				var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
+				preferencesTable += '<div class="row">'+
+				'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>'+
+				'<div class="col">'+'<input class="searchCheckbox" onChange="toggelSearchColumn(\''+tableId+'\','+i+');" name="'+column.sName+'" '+searchableCheck+' '+disableSearchCheck+' type="checkbox">'+'</div>'+
+				'<div class="col">'+column.title+'</div>'+
+				'</div>';
+			}
+			preferencesTable +='</div>';
+			
+			$("#preferences-dialog").html(htmlForm);
+			$("#preferences-dialog").addClass('preferences-dialog');
+			
+			
+			$("#preferenesContainer").append(parameterContainer);
+			$("#preferenesContainer").append(preferencesTable);
+		}else{
+			$("#preferences-dialog").html('<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>Preferences are not available for this table</div></div></div></div></div>');
+		}
+		$("#preferences-dialog").dialog( "open" );
+}
+
+function closeDialog(){
+	$('#preferences-dialog').dialog('close');
+}
+
+function savePreferences(){
+	var plid= $('#plid').val();
+	var tableId= $('#tableId').val();
+	var userId= $('#userId').val();
+	var hiddenColumns = "";
+	$("[type=checkbox].showHideCheckbox",$('#datatable-preferences-fm').find('#preferenesContainer')).each(function(){
+		if(!$(this).is(":checked")){
+			hiddenColumns +=hiddenColumns==""?$(this).attr("name"):","+$(this).attr("name");
+		}					
+	});
+	
+	var searchColumns = "";
+	$("[type=checkbox].searchCheckbox",$('#datatable-preferences-fm').find('#preferenesContainer')).each(function(){
+		if($(this).is(":checked") && !$(this).is(":disabled")){
+			searchColumns +=searchColumns==""?$(this).attr("name"):","+$(this).attr("name");
+		}					
+	});
+	//
+	var dataObj = new Array();
+	dataObj.push({"name":"plid","value":plid});
+	dataObj.push({"name":"CMD","value":"save"});
+	dataObj.push({"name":"userid","value":userId});
+	dataObj.push({"name":"tableId","value":tableId});
+	dataObj.push({"name":"hiddenColumns","value":hiddenColumns});
+	dataObj.push({"name":"searchColumns","value":searchColumns});
+	//
+	$.ajax({
+		"dataType" : 'json',
+		"type" : "POST",
+		"url" : "/o/alepo-theme/html/datatable_preference.jsp",
+		"data": dataObj,
+		"async" : false,
+		success : function(data) {
+			if (isSucceeded(data.statusCode)) {
+				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
+			} else {
+				console.warn('Failed to get datatable preferences');
+				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
+			}
+		},
+		error : function(error) {
+			console.log('error', error);
+			showErrorAlert($('#datatable-preferences-fm'), error);
+		}
+	});
+}
+
+function clearPreferences(){
+	
+	var plid= $('#plid').val();
+	var tableId= $('#tableId').val();
+	var userId= $('#userId').val();
+	var dataObj = new Array();
+	dataObj.push({"name":"plid","value":plid});
+	dataObj.push({"name":"CMD","value":"clear"});
+	dataObj.push({"name":"userid","value":userId});
+	dataObj.push({"name":"tableId","value":tableId});
+	//
+	$.ajax({
+		"dataType" : 'json',
+		"type" : "POST",
+		"url" : "/o/alepo-theme/html/datatable_preference.jsp",
+		"data": dataObj,
+		"async" : false,
+		success : function(data) {
+			if (isSucceeded(data.statusCode)) {
+				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
+			} else {
+				console.warn('Failed to get datatable preferences');
+				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
+			}
+		},
+		error : function(error) {
+			console.log('error', error);
+			showErrorAlert($('#datatable-preferences-fm'), error);
+		}
+	});
+}

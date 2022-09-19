@@ -1,15 +1,12 @@
-console.log('Hello i common ajax js');
 Liferay = { ...Liferay,
 	    Popup : {
 	        close(){
-	            console.log('popup closing');
 	            closePopup();	
 	        }
 	    },
 	    Portal : {
 	    	ToolTip: {
 	    		show(){
-	    			console.log('ToolTip show');
 	    		}
 	    	}
 	    }
@@ -25,7 +22,6 @@ function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
 		searchDateFormat = new SimpleDateFormat(globalDateFormat + ' ' + globalTimeFormat);
-		console.log('searchDateFormat :',searchDateFormat);
 	} catch (e) {
 		// TODO: handle exception
 		console.error(e);
@@ -35,7 +31,6 @@ function getSearchDateFormat(){
 function getDisplayDateFormat(){
 	try {
 		displayDateFormat = new SimpleDateFormat(dateFormat);
-		console.log('displayDateFormat :',displayDateFormat );
 	} catch (e) {
 		// TODO: handle exception
 		console.error(e);
@@ -43,7 +38,6 @@ function getDisplayDateFormat(){
 	return displayDateFormat ;
 }
 function getServerDateTime(){
-	console.log('globalServerDateTime :',globalServerDateTime );
 	return globalServerDateTime ? globalServerDateTime : '' ;
 }
 var Request = {	
@@ -133,11 +127,9 @@ function validateAndPopup(formId,title, url){
 	}
 }
 function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
-	//console.log('globalServerDateTime:',globalServerDateTime);
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
-	//console.log('DialogId :',dialogId);
 	Liferay.Util.openWindow(
 		{
 			dialog: {
@@ -182,12 +174,9 @@ function closePopup(dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
-	console.log('DialogId :',dialogId);
 	try {
-		console.log('try added   :');
 		Liferay.Util.getWindow(dialogId).destroy();	
 	} catch (e) {
-		console.log('close catched  :');
 		//In expression builder the popup is not closing thats why added this code snippet to close popup on click of the iframe close button
 		try {
 			parent.$("button").closest(".close").click();
@@ -216,7 +205,6 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			return false;
 		},
 		success : function(data) {
-			console.log('Success data:',data);
 			clearAlert();
 			/**
 			 * If extendSuccessAction is true do not show show 	
@@ -322,7 +310,6 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
  * @returns
  */
 function showProgressAlert(formId, statusText) {
-	console.log('formId, statusText',formId, statusText)
 	$(formId).find('.actions').find('input').each(function() {
 	  Liferay.Util.toggleDisabled(this,true);
 	});
@@ -386,7 +373,6 @@ function clearAlert() {
 function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestrict){
 	setDefaultSearchDate(searchFordId, fromField, toField, 0);
 	var restrictionResult = setRestrictionOnDateSerach(searchFordId, fromField, toField, daysToRestrict);
-	console.log('restrictionResult:',restrictionResult);
 	var columns='';
 	var values='';
 	var conditions='';
@@ -410,7 +396,6 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 	  }
 	  updated_values = updated_values + element + ',';
 	});
-	console.log('updated_values: ' + updated_values);
 	output['SEARCH_COLUMNS'] = columns;
 	output['SEARCH_VALUES'] = updated_values;
 	output['SEARCH_CONDITIONS'] = conditions;
@@ -428,7 +413,6 @@ function setDefaultSearchDate(searchFordId, fromField, toField,days){
 		$('[searchCondition=' + toField + ']', '#' + searchFordId).val(getSearchDateFormat().format(toDate));
 	}
 	var fromDate = new Date();
-	console.log('fromDate :',fromDate , 'days:',days );
 	fromDate.setDate((fromDate.getDate() - days));
 	fromDate.setHours(0,0,0,0);
 	var toFiledDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
@@ -444,7 +428,6 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	var toFiledParseDate = Date.parse(toFiledDate);
 	var fromFieldDate = $('[searchCondition=' + fromField + ']', '#' + searchFordId).val();
 	var formFieldParesDate=Date.parse(fromFieldDate);
-	console.log('fromFieldDate :',fromFieldDate ,'toFiledDate:',toFiledDate);
 	var diffDays=Math.floor(((toFiledParseDate-formFieldParesDate)/86400000)+1);
 	 //skip the year diff 
 	 if(diffDays>=335)
@@ -603,7 +586,6 @@ function checkAll(obj,elementName, buttonIdToHideShow) {
 		var tableId = $(obj).closest('table')[0].id;
 		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
 	}
-	console.log('in checkAll items:',items);
     for (var i=0; i<items.length && !items[i].disabled; i++) 
     {
     	items[i].checked = obj.checked;
@@ -638,13 +620,11 @@ function confirmDel(param,url,elementName) {
 }
 
 function confirmAndDeleteMultiple(url, oTable) {
-	console.log('confirmAndDeleteMultiple 531');
 	confirmDelRecords("delmultiple", url, oTable, '', '', 'json');
 }
 
 
 function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
-	console.log('confirmDelRecords 536');
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
@@ -780,7 +760,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 		}
 	}
 }
-function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
+function checkAllRev(elementName, checkBoxName, buttonIdToHideShow,tableId) {
 	if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
 		elementName = "deleteItem";
 		}
@@ -793,16 +773,11 @@ function checkAllRev(elementName, checkBoxName, buttonIdToHideShow) {
 	
 	if(size == getCheckedCount(elementName)) 
 	{
-		for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
-		{
-			document.getElementsByName(checkBoxName)[i].checked = true;
-		}	
+		$('#'+tableId).find('[name="'+checkBoxName+'"]').prop('checked', true);
 	} 
 	else 
-	{     for(var i=0;i<document.getElementsByName(checkBoxName).length; i++)
-		{
-			document.getElementsByName(checkBoxName)[i].checked = false;
-		}	
+	{    
+		$('#'+tableId).find('[name="'+checkBoxName+'"]').prop('checked', false);
 	}
 	
 	checkDeleteAll(elementName,buttonIdToHideShow);
@@ -824,8 +799,6 @@ function getCheckedCount(elementName) {
 }
 
 function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
-	console.log('checkDeleteAll' , obj);
-	console.log('checkDeleteAll jqurey' , obj);
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
@@ -835,7 +808,6 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 		items = $('#'+tableId+' > tbody > tr > td > [name='+elementName+']');
 	}
 	
-	console.log('items:',items);
 	checkedCount=0;
 	for (i=0; i< items.length; i++)
 	{
@@ -893,12 +865,14 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 			}
 			return false;
 		},
-	    success:    function(data) {clearAlert();
+	    success:    function(data) {
+	    		clearAlert();
 				if (isSucceeded(data.statusCode)) {
 					showSuccessAlert($('#' + formId), data.statusText);
 				} else {
 					showErrorAlert($('#' + formId), data.statusText);
 				}
+				$('.dataTable').find('input[type="checkbox"]').prop('checked',false);
 				$('#' + formId).find('.actions').html(actionHTML);
 				
 				try{

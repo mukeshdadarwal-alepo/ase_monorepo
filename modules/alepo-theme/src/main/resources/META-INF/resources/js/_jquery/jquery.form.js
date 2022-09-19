@@ -1,4 +1,3 @@
-console.log('Hello i am jQuery Form Plugin');
 /*!
  * jQuery Form Plugin
  * version: 3.51.0-2014.06.20

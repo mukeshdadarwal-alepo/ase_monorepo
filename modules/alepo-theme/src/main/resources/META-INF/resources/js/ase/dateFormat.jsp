@@ -1,7 +1,7 @@
 
+<%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%@page import="java.util.Date"%>
 <%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
 <%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.json.JSONObject"%>
