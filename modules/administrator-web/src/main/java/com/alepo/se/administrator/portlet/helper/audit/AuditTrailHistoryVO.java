@@ -6,9 +6,9 @@ package com.alepo.se.administrator.portlet.helper.audit;
 import java.io.Serializable;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class AuditTrailHistoryVO lists the audit trail history information on every submission.
+ * The class AuditTrailHistoryVO lists the audit trail history information on every
+ * submission.
  */
 public class AuditTrailHistoryVO implements Serializable
 {
@@ -144,7 +144,6 @@ public class AuditTrailHistoryVO implements Serializable
      */
     public static AuditTrailHistoryVO createObject()
     {
-        // TODO Auto-generated method stub
         return new AuditTrailHistoryVO();
     }
 }
