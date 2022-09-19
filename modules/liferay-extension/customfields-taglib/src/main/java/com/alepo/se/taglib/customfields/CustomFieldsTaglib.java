@@ -32,7 +32,6 @@ import javax.servlet.jsp.tagext.TagSupport;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class CustomFieldsTaglib allows to create custom tag fields which can be used in
  * JSP.
@@ -177,6 +176,10 @@ public class CustomFieldsTaglib extends TagSupport
                         + "$('#showMoreDiv" + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName
                         + "').attr('style','display:none');" + "$('#showMoreDiv" + entityName + "').css('margin','7px');"
                         + "return false;}</script>");
+            }
+            else
+            {
+                logger.info(" Customfields are not configured in the 'Customfields' table for entity " + entityName);
             }
         }
         catch (RuntimeException e)

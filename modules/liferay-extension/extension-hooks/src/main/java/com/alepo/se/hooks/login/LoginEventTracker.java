@@ -37,7 +37,6 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class LoginEventTracker is used to track the login events of system users.
  */

@@ -64,4 +64,6 @@ public interface LiferayExtensionErrorKeys extends BasicErrorCodes
     public static final String KEY_NO_USER_WITH_THIS_DEVICETOKEN = "NO_USER_WITH_THIS_DEVICETOKEN";
     /** The Constant KEY_PASSWORD_LENGTH_ERROR. */
     public static final String KEY_PIN_LENGTH_ERROR = "PIN_LENGTH_ERROR";
+    /** The Constant KEY_WRONG_ROLE_ERROR. */
+    public static final String KEY_WRONG_ROLE_ERROR = "WRONG_ROLE_ERROR";
 }

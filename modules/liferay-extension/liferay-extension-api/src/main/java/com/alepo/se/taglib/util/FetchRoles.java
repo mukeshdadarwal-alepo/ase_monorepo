@@ -24,7 +24,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class FetchRoles is used to fetch roles depending on the input parameters.
  */

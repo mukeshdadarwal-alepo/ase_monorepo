@@ -6,7 +6,6 @@ package com.alepo.se.taglib.core;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AlepoInputTag extends support to create the custom Alepo input tags.
  */
@@ -15,7 +14,6 @@ public class AlepoInputTag extends AlepoTagSupport
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
-    
     /** The name. */
     private String name;
 

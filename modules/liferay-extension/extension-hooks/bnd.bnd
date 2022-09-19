@@ -1,5 +1,5 @@
-Bundle-Name: Extension Hooks
-Bundle-SymbolicName: com.alepo.se.hooks
+Bundle-Name: Alepo Extension Hooks
+Bundle-SymbolicName: com.alepo.se.extension.hooks
 Bundle-Version: 12.0.0
 Revision: HEAD
 Branch: main

@@ -1,0 +1,11 @@
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	//
+	compileInclude 'org.keycloak:keycloak-core:16.1.0'
+	compileInclude 'org.keycloak:keycloak-admin-client:16.1.0'
+	compileInclude 'org.keycloak:keycloak-common:16.1.0'
+	compileInclude 'org.keycloak:keycloak-adapter-core:16.1.0'
+	compileInclude 'org.keycloak:keycloak-authz-client:16.1.0'
+}

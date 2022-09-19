@@ -18,7 +18,6 @@ import javax.servlet.jsp.tagext.DynamicAttributes;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class TRTagHandler is used to create the TR tags.
  */
@@ -41,7 +40,6 @@ public class TRTagHandler extends AlepoBodyTagSupport implements DynamicAttribut
     @Override
     public void doInitBody() throws JspException
     {
-        // TODO Auto-generated method stub
         super.doInitBody();
     }
 

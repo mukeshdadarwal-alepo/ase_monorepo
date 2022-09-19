@@ -18,24 +18,28 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class CheckTagHandler extends Alepo input tag to check the tags and implements dynamic tag attributes to get the value. 
+ * The class CheckTagHandler extends Alepo input tag to check the tags and implements
+ * dynamic tag attributes to get the value.
  */
 public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
 {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     /** The checked. */
     private String checked;
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
     Log _logger = LogFactoryUtil.getLog(CheckTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.TagSupport#doStartTag()
      */
     @Override
@@ -138,8 +142,12 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

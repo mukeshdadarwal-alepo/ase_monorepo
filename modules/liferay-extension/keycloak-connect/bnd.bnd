@@ -1,0 +1,13 @@
+Bundle-Name: Alepo Keycloak Connect
+Bundle-SymbolicName: com.alepo.se.extension.keycloak
+Bundle-Version: 1.0.0
+Import-Package: !org.apache.avalon.*,\
+	!org.apache.http.*,\
+	!org.apache.log.*,\
+	!org.eclipse.*,\
+	!org.jboss.*,\
+	!org.keycloak.adapters.spi,\
+	*
+DynamicImport-Package: org.keycloak.admin.client.token
+-sources: true
+-fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning
