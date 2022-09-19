@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.exception;
+package com.alepo.se.batchjob.importutil.exception;
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ImportException prints an error message about the exception thrown by the methods.
+ * The class ImportException prints an error message about the exception thrown by the
+ * methods.
  */
 public class ImportException extends Exception
 {

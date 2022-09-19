@@ -20,8 +20,8 @@
 <%@page import="com.liferay.portal.kernel.service.*"%>
 <%@page import="com.liferay.portal.service.*"%>
 <%@page import="com.liferay.portlet.*"%>
+<%@page import="javax.portlet.MimeResponse.Copy"%>
 <%@page import="javax.portlet.PortletRequest"%>
-<%@page import="org.hibernate.criterion.Projections"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <%@page import="java.text.DateFormat"%>
@@ -35,22 +35,24 @@
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
-<%@page import="com.alepo.se.taglib.datatable.*"%>
 <%
 	String ctxPath = request.getContextPath();
 	if (ctxPath != null && ctxPath.length()==1) {
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = renderResponse.createRenderURL();
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL.setWindowState(WindowState.NORMAL);
 
-	PortletURL actionURL = renderResponse.createActionURL();
+	PortletURL actionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL.setWindowState(WindowState.NORMAL);
 
-	PortletURL actionURL2 = renderResponse.createActionURL();
+	PortletURL actionURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL2.setWindowState(WindowState.NORMAL);
-
+	
+	PortletRequest portletRequest=  (PortletRequest) request.getAttribute("javax.portlet.request");
+	PortletURL cleanResourceURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	
 	String plns = "";
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();

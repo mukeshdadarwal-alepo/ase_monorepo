@@ -1,20 +1,21 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
+
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import java.util.List;
 
-import org.apache.axis.utils.StringUtils;
-import org.apache.log4j.Logger;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.liferay.portal.security.auth.CompanyThreadLocal;
+import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ImportExecutor runs the executor in order to perform data import.
  */
@@ -23,16 +24,12 @@ public class ImportExecutor implements Runnable
 
     /** The import data_. */
     private final String[] importData_;
-    
     /** The command_. */
     private final String command_;
-    
     /** The import processor_. */
     private final ImportFileProcessor importProcessor_;
-    
     /** The logger. */
-    private final Logger logger = Logger.getLogger(ImportExecutor.class);
-    
+    private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
     /** The company id. */
     private final long companyId;
 
@@ -72,7 +69,9 @@ public class ImportExecutor implements Runnable
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Runnable#run()
      */
     @Override
@@ -81,7 +80,7 @@ public class ImportExecutor implements Runnable
         try
         {
             CompanyThreadLocal.setCompanyId(companyId);
-            DelegateContext ctx = new DelegateContext(DelegateContext.SOURCE_IMPORT);
+            DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             List<String> importHeader = importProcessor_.getImportHeader();
             for (int index = 0; index < importData_.length; index++)
@@ -95,7 +94,7 @@ public class ImportExecutor implements Runnable
                 ctx = prepareContext(importHeader, value, ctx, index);
             }
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-            if (response.getStatusCode() == 0)
+            if (response.isSucceeded())
             {
                 importProcessor_.logSuccess(importData_);
             }

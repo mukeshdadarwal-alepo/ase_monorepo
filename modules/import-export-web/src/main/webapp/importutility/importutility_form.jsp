@@ -1,20 +1,21 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
    String strutsPath = "/importutility/importutility_action"; 
-   actionURL.setParameter("struts_action",strutsPath);
+   //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "import");
    
-   renderURL2.setWindowState(LiferayWindowState.POP_UP);
-   renderURL2.setParameter("CMD", "viewtemplate");
-   Map<String,String> importOperations = ConfUtil.getInstance().getKeyValues("ImportOperations","");
+	renderURL2.setWindowState(LiferayWindowState.POP_UP);
+	renderURL2.setParameter("mvcPath","/importutility/importutility_template.jsp");
+	renderURL2.setParameter("CMD", "viewtemplate");
+	Map<String,String> importOperations = ConfUtil.getInstance().getKeyValues("ImportOperations","");
    
-   PortletURL renderURL3 = renderResponse.createRenderURL();
-   renderURL3.setWindowState(LiferayWindowState.EXCLUSIVE);
-   renderURL3.setParameter("CMD", "edit"); 	  
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+  	renderURL3.setWindowState(LiferayWindowState.POP_UP);
+  	renderURL3.setParameter("mvcPath","/importutility/importutility_status.jsp");
+   	renderURL3.setParameter("CMD", "edit"); 	  
  %>
 <script type="text/javascript">
    jQuery(document).ready(function() {
@@ -30,7 +31,7 @@
    });
    function showTemplate(){
    	var templateId = $("[name=<portlet:namespace/>commandName]").val();
-   	popup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId);
+   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId,850,500);
    	return false;
    }
    

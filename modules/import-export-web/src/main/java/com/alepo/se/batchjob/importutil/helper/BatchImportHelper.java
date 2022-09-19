@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.helper;
+package com.alepo.se.batchjob.importutil.helper;
 
 import java.io.File;
 import java.net.InetAddress;
@@ -10,39 +10,37 @@ import java.rmi.dgc.VMID;
 import java.util.Date;
 import java.util.Set;
 
-import javax.xml.bind.DatatypeConverter;
-
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.product.ase.model.BatchImportFiles;
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.service.BatchImportFilesLocalServiceUtil;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.importutil.FileImporter;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.alepo.util.CompressionUtils;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import jakarta.xml.bind.DatatypeConverter;
+
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.batchjob.importutil.FileImporter;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportFiles;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportFilesLocalServiceUtil;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.utils.CompressionUtils;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class BatchImportHelper is used to generate and compile the batch import data while performing the batch import operation.
+ * The class BatchImportHelper is used to generate and compile the batch import data while
+ * performing the batch import operation.
  */
 public final class BatchImportHelper
 {
 
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BatchImportHelper.class);
-    
     /** The instance. */
     private static BatchImportHelper instance = new BatchImportHelper();
-    
     /** The network identifier. */
     private String networkIdentifier;
 
@@ -74,7 +72,6 @@ public final class BatchImportHelper
      */
     public static BatchImportHelper getInstance()
     {
-        // TODO Auto-generated method stub
         return instance;
     }
 
@@ -178,7 +175,7 @@ public final class BatchImportHelper
     {
         BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(importIndex);
         BatchImportFiles file = BatchImportFilesLocalServiceUtil.getBatchImportFiles(importIndex);
-        String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;      
+        String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;
         File tempFile = new File(fileLocation, batchImportStatusObj.getImportFileName());
         FileUtils.writeByteArrayToFile(tempFile, CompressionUtils.decompress(toByteArray(file.getImportFileContents())));
         return tempFile;
@@ -209,7 +206,7 @@ public final class BatchImportHelper
             if (!FileImporter.getRunningJobs().isEmpty())
             {
                 Set<Long> keySet = FileImporter.getRunningJobs().keySet();
-                String[] runningArray = keySet.toArray(new String[keySet.size()]);
+                String[] runningArray = keySet.stream().map(String::valueOf).toArray(size -> new String[size]);
                 String inString = StringUtils.join(runningArray, ",");
                 String inStringJoin = " and BatchImportLogIndex not in (" + inString + ") ";
                 query.append(inStringJoin);

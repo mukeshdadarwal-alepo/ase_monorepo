@@ -1,16 +1,12 @@
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
+<%@page import="com.alepo.se.batchjob.service.ExportTemplateLocalServiceUtil"%>
+
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.service.ExportTemplateLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ExportTemplate"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="java.util.Date"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-
 <%
 final Log logger = LogFactoryUtil.getLog("querybuilder_edit.jsp");
 String recId = request.getParameter("recId");
@@ -21,20 +17,26 @@ logger.info("ExportTemplate======"+exportTemplate);
 PortletURL updateURL = renderResponse.createActionURL();
 updateURL.setParameter("ENTITY", ExportTemplate.class.getName());
 updateURL.setParameter("CMD", "edit");
-updateURL.setParameter("struts_action", "/querybuilder/querybuilder_action");
+updateURL.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 
-ResourceURL downloadURL = renderResponse.createResourceURL();
+//ResourceURL downloadURL = renderResponse.createResourceURL();
+ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 String strutsPath="/querybuilder/querybuilder_action";
-downloadURL.setParameter("struts_action", strutsPath);
+//downloadURL.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 downloadURL.setParameter("dir", "Exportdata");
 downloadURL.setParameter("downloadRequest", "downloadRequest");
+downloadURL.setParameter("CMD", "editform");
+downloadURL.setParameter("recId", request.getParameter("recId"));
 
 
 
 PortletURL exportUrl = renderResponse.createActionURL();
 exportUrl.setParameter("ENTITY", ExportTemplate.class.getName());
 exportUrl.setParameter("CMD", "export");
-exportUrl.setParameter("struts_action", "/querybuilder/querybuilder_action");
+exportUrl.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
+
+cleanResourceURL.setParameter("downloadRequest", "downloadRequest");
+cleanResourceURL.setParameter("fileName", "FILE_NAME");
 
 %>
 <%!
@@ -68,8 +70,20 @@ function changeUrlToExport(){
 	function onSuccessExecute(data){
 		$("#alepo-eportTemplate-updatefm").attr("action","<%=updateURL%>");
 		$("#fileToDownload").attr("href",'<%=downloadURL%>&fileName='+data.additional.fileName);
-		oTable.fnDraw(true);
+		oTable.draw(true);
 		
+	}
+	function onSuccessExecute(data){
+		//oTable.draw(true);
+		var downloadResourceURL =  '<%=cleanResourceURL%>';
+		downloadResourceURL = downloadResourceURL.replace('FILE_NAME',data.additional.fileName);
+		if(isSucceeded(data.statusCode)){
+			$('#downloadcontainer').css('display','');
+			$('#downloadLink').attr('href',downloadResourceURL);
+			$('#fileToDownload').attr('href',downloadResourceURL);
+		}else{
+			$('#downloadcontainer').hide();
+		}
 	}
  		
 </script>
@@ -81,12 +95,15 @@ function changeUrlToExport(){
 		}
 	%>
 
-
+<fieldset>
+	<legend><liferay-ui:message key="TEMPLATE"/></legend>
 <form id="alepo-eportTemplate-updatefm" class="crudform" name="<portlet:namespace/>updatefm" action="<%=updateURL%>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>templateIndex" value="<%=exportTemplate.getTemplateIndex() %>" />
 	
-<fieldset>
-	<legend><liferay-ui:message key="TEMPLATE"/></legend>
+
+	<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
+				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
 	<table class="taglib-search-iterator" width="90%">
 		
 		<tr<%=getDisplay("templateName")%>>		
@@ -119,7 +136,7 @@ function changeUrlToExport(){
 		</tr>
 		<tr <%=getDisplay("selectedFields")%>>
 				<td ><label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label></td>
-				<td><textarea name="<portlet:namespace/>selectedFields"  id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
+				<td><textarea name="<portlet:namespace/>selectedFields" style="width: 75%;height:75px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
 			</tr>
 		<tr<%=getDisplay("tplTables")%> >
 			<td ><label><liferay-ui:message key="TPL_TABLES" /></label></td>
@@ -138,5 +155,7 @@ function changeUrlToExport(){
 			<input id="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
 			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
 		</div>
-</fieldset>
+
 </form>
+
+</fieldset>

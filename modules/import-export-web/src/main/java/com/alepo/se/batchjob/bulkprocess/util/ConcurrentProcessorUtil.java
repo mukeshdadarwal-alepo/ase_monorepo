@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.bulkprocess.util;
+package com.alepo.se.batchjob.bulkprocess.util;
 
 import java.net.InetAddress;
 import java.net.UnknownHostException;
@@ -17,25 +17,25 @@ import java.util.concurrent.TimeUnit;
 import javax.portlet.ActionRequest;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.Logger;
 
-import com.alepo.action.GenericAction;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.BatchImportLogs;
-import com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil;
-import com.alepo.product.bulkprocess.ParallelProcessThread;
-import com.alepo.product.bulkprocess.vo.ParallelProcessData;
-import com.alepo.product.importutil.StatusReporter;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.alepo.util.StringPoolExt;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.batchjob.bulkprocess.ParallelProcessThread;
+import com.alepo.se.batchjob.bulkprocess.vo.ParallelProcessData;
+import com.alepo.se.batchjob.importutil.StatusReporter;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ImportFileProcessor contains methods to import the data file and access the
  * data.
@@ -59,7 +59,7 @@ public class ConcurrentProcessorUtil implements Runnable
     }
 
     /** The logger. */
-    private Logger logger = Logger.getLogger(ConcurrentProcessorUtil.class);
+    private static Log logger = LogFactoryUtil.getLog(ConcurrentProcessorUtil.class);
     /** The status reporter_. */
     private StatusReporter statusReporter_;
     /** The import data. */
@@ -78,7 +78,7 @@ public class ConcurrentProcessorUtil implements Runnable
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
     /** The company id. */
     private ActionRequest actionRequest;
-    private GenericAction genericAction;
+    private GenericPortlet genericPortlet;
     private String[] pKeys;
 
 
@@ -91,7 +91,7 @@ public class ConcurrentProcessorUtil implements Runnable
      * @param companyId the company id
      * @throws SystemException
      */
-    public ConcurrentProcessorUtil(GenericAction genericAction, ActionRequest actionRequest, String[] pKeys) throws SystemException
+    public ConcurrentProcessorUtil(GenericPortlet genericAction, ActionRequest actionRequest, String[] pKeys) throws SystemException
     {
         BatchImportLogs importObj = BatchImportLogsLocalServiceUtil
                 .createBatchImportLogs(CounterLocalServiceUtil.increment(BatchImportLogs.class.getName()));
@@ -114,7 +114,7 @@ public class ConcurrentProcessorUtil implements Runnable
         parallelExecutor = Executors.newFixedThreadPool(importData.getNumberOfThreads());
         this.actionRequest = actionRequest;
         this.pKeys = pKeys;
-        this.genericAction = genericAction;
+        this.genericPortlet = genericPortlet;
     }
     /*
      * (non-Javadoc)
@@ -151,7 +151,7 @@ public class ConcurrentProcessorUtil implements Runnable
             parallelProcessData.setActionRequest(actionRequest);
             parallelProcessData.setBatchImportLogIndex(batchLogIndex);
             parallelProcessData.setConcurrentProcessorUtil(this);
-            parallelProcessData.setGenericAction(genericAction);
+            parallelProcessData.setGenericAction(genericPortlet);
             parallelProcessData.setpKeys(pKeys);
             for (int i = 0; i < pKeys.length; i += processPerThread)
             {

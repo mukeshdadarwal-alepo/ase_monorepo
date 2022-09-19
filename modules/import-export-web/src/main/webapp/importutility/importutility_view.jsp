@@ -1,6 +1,6 @@
-<%@page import="com.alepo.product.importutil.helper.BatchImportHelper"%>
+<%@page import="com.alepo.se.batchjob.model.BatchImportLogs"%>
+<%@page import="com.alepo.se.batchjob.importutil.helper.BatchImportHelper"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
 <%@page import="java.util.Date"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%
@@ -8,14 +8,14 @@
 	BatchImportHelper.getInstance().cancelImportsPendingInShutdown();
 
 %>
-<alepo-core:help name="importData-guide"/>
+<!-- //TODO: Multiple jQuery references to be removed -->
 <script>
 
 var oldJQuery = jQuery.noConflict();
 </script>
-<script src="<%=ctxPath %>/html/js/jquery.js"></script>
-<script src="<%=ctxPath %>/html/js/ajaxFormUpload.js"></script>
-<script src="<%=ctxPath %>/html/js/script.js"></script>
+<script src="<%=ctxPath %>/js/jquery.js"></script>
+<script src="<%=ctxPath %>/js/ajaxFormUpload.js"></script>
+<script src="<%=ctxPath %>/js/script.js"></script>
 <script>
 var jqnew = jQuery.noConflict();
 $ = jQuery = oldJQuery;
@@ -27,19 +27,20 @@ $ = jQuery = oldJQuery;
 	#status {float:left;padding:5px;}	
 </style>
 <%
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL2.setParameter("CMD", "current");
-	renderURL2.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL2.setParameter("mvcPath","/importutility/importutility_current.jsp");
+	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	String strutsPath = "/importutility/importutility_action"; 
-    actionURL.setParameter("struts_action",strutsPath);
+    actionURL.setParameter("mvcPath","/importutility/importutility_status.jsp");
     actionURL.setParameter("CMD", "getImportStatus");   
-    
-    actionURL2.setParameter("struts_action",strutsPath);
+    //actionURL2.setParameter("mvcPath",strutsPath);
     actionURL2.setParameter("CMD", "cancelImport");  
     
     ResourceURL actionURL3 = renderResponse.createResourceURL();
-    actionURL3.setParameter("struts_action",strutsPath);
+  //actionURL3.setParameter("mvcPath",strutsPath);
     actionURL3.setParameter("CMD", "downloadImportFile"); 
     
 	   
@@ -76,7 +77,7 @@ $ = jQuery = oldJQuery;
 					if(entity.Status == 1){						
 						setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 10000);
 					}	
-					window['otable'+ entity.BatchImportLogIndex].fnDraw(true);		
+					window['otable'+ entity.BatchImportLogIndex].draw(true);		
 				},
 				error: function(error, data){
 				}
@@ -141,22 +142,28 @@ $ = jQuery = oldJQuery;
 	addUpdateWithPopup="false"
 	aaSorting="[[ 3, 'desc' ]]"	
 	entityClass="<%=BatchImportLogs.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	addMvcPath="/importutility/importutility_form.jsp"
+	updateMvcPath="/importutility/importutility_status.jsp"
 	queryId="importlogs.list"
+	deleteCMD="delete"
+	addVisible="true"
+	deleteVisible="true"
 	showUpdateLink = "true"
-	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate"
-	>			
+	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
-		 <input type="Button" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+		 <input type="Button" class="btn btn-outline-primary" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
 	</actionHTML>
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued
 	</searchColumnValues>
 	<fnrender columnIndex="2">
-		if((oObj.aData[2] == 2)) {
+		if((row['Status'] == 2)) {
 			return "Finished";	
-		}else if((oObj.aData[2] == 3)) {
+		}else if((row['Status'] == 3)) {
 			return "Cancelled";	
-		}else if((oObj.aData[2] == 5)) {
+		}else if((row['Status'] == 5)) {
 			return "Failed";	
 		}
 		return "Queued";

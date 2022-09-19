@@ -1,13 +1,14 @@
-<%@page import="com.alepo.product.importutil.ImportFileProcessor"%>
-<%@page import="com.alepo.product.importutil.FileImporter"%>
+<%@page import="com.alepo.se.batchjob.importutil.ImportFileProcessor"%>
+<%@page import="com.alepo.se.batchjob.importutil.FileImporter"%>
 <%@page import="java.util.concurrent.ConcurrentSkipListMap"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
 <%
-	PortletURL renderURL3 = renderResponse.createRenderURL();
-	renderURL3.setWindowState(LiferayWindowState.EXCLUSIVE);
-	renderURL3.setParameter("CMD", "edit"); 	  
-
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL3.setWindowState(LiferayWindowState.POP_UP);
+	renderURL3.setParameter("CMD", "edit");
+	renderURL3.setParameter("mvcPath", "/importutility/importutility_status.jsp");
+	
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
    if(!runningJobs.isEmpty()){
    %>

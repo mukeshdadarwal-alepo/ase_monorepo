@@ -1,17 +1,16 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil;
+package com.alepo.se.batchjob.importutil;
 
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class FileImporter allows to import the data file into the system.
  * 
@@ -21,13 +20,10 @@ public final class FileImporter
 
     /** The instance. */
     private static FileImporter instance = new FileImporter();
-    
     /** The batch importer. */
     private static ExecutorService batchImporter = Executors.newFixedThreadPool(5);
-    
     /** The running jobs. */
     private static ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = new ConcurrentSkipListMap<Long, ImportFileProcessor>();
-    
     /** The lock. */
     private static Object lock = new Object();
 

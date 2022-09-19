@@ -1,41 +1,35 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.importutil.vo;
+package com.alepo.se.batchjob.importutil.vo;
+
+import com.alepo.se.batchjob.model.BatchImportLogs;
 
 import java.io.File;
 import java.io.Serializable;
 
 import org.apache.commons.lang.builder.ToStringBuilder;
 
-import com.alepo.product.ase.model.BatchImportLogs;
 
-
-// TODO: Auto-generated Javadoc
 /**
- * The class BatchImportData is used to perform and manage the batch import data operation.
+ * The class BatchImportData is used to perform and manage the batch import data
+ * operation.
  */
 public class BatchImportData implements Serializable
 {
 
     /** The import file. */
     private File importFile;
-    
     /** The number of threads. */
     private int numberOfThreads;
-    
     /** The command name. */
     private String commandName;
-    
     /** The batch import log obj. */
     private BatchImportLogs batchImportLogObj;
-    
     /** The imported by user id. */
     private String importedByUserId;
-    
     /** The file name. */
     private String fileName;
-    
     private String overrideValue;
 
 
@@ -149,7 +143,9 @@ public class BatchImportData implements Serializable
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Object#toString()
      */
     public String toString()
@@ -167,6 +163,7 @@ public class BatchImportData implements Serializable
     {
         this.batchImportLogObj = batchImportLogObj;
     }
+
 
     /**
      * Returns the value to override with given key.

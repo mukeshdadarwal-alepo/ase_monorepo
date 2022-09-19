@@ -1,23 +1,22 @@
+<%@page import="com.alepo.se.batchjob.model.BatchImportedRecords"%>
+<%@page import="com.alepo.se.batchjob.model.BatchImportLogs"%>
+<%@page import="com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.BatchImportedRecords"%>
-<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
-<%@page import="com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil"%>
+
 <%
    long logindex = ParamUtil.getLong(request,"recId");
    boolean fromimport = ParamUtil.getBoolean(request,"fromimport");
    boolean fromDeleteSubscriber = GetterUtil.getBoolean(request.getParameter("fromDeleteSubscriber"),false);
    String tableIdentifier = "otable"+logindex;
-   
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/importutility/importutility_action"; 
-   actionURL.setParameter("struts_action",strutsPath);
+   //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "getImportStatus");   
    
-   String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
+   //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
 	 
 %>
-
 <fieldset style="width:45%;float:left;min-height:205px;" class="fl crudform" id="statusFieldset_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
             <legend>
                 <label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label>
@@ -76,7 +75,7 @@
        		   		 
        		  <div class="actions">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
-       		  	 	<input type="button" class="remove-button" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
+       		  	 	<input type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
        		  	 <% } %>       		  	 
        		  	<% if(!fromimport){ %>
        		  	 	<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
@@ -99,23 +98,29 @@
             </span>
          </fieldset>
      <div style="clear:both"></div>
-   
+<script type="text/javascript">
+function pushfunction(form, data){
+       data['appFilter'] = "table.BatchImportedRecords.BatchImportLogIndex:"+ <%=batchImportStatusObj.getBatchImportLogIndex()%>
+}
+</script>
 <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
    datatableColumns="
-   table.BatchImportedRecords.RecordIndex,
-   table.BatchImportedRecords.ErrorCode,
-   table.BatchImportedRecords.ErrorMessage,	
-   table.BatchImportedRecords.RecordData"	
+	   table.BatchImportedRecords.RecordIndex,
+	   table.BatchImportedRecords.ErrorCode,
+	   table.BatchImportedRecords.ErrorMessage,	
+	   table.BatchImportedRecords.RecordData"
+   sDom = '<\"alptabletop\"l>r<\"alptablewrapper\"t>ip<\"alptablebottom\">'	   	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
    aaSorting="[[ 0, 'desc' ]]"	
    addVisible="false"
-   pushVariables="<%=pushVariables %>"
+   beforecallbackfunction="pushfunction"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
-   queryId="importlogs.recordslist"	
-   >
+   sAjaxSource="<%=cleanResourceURL.toString() %>"
+   processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+   queryId="importlogs.recordslist">
    <fnrender columnIndex="1">
-      return oObj.aData[1];
+      return row['ErrorCode'];
    </fnrender>
 </alepo-datatable:datatable>
 <script>
@@ -161,7 +166,7 @@
 	          if(entity.Status == 1){            
 	            setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 1000);
 	          }  
-	          window['otable'+ entity.BatchImportLogIndex].fnDraw(true);    
+	          window['otable'+ entity.BatchImportLogIndex].draw(true);    
 	        },
 	        error: function(error, data){
 	        }
