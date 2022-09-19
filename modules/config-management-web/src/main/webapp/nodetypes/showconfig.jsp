@@ -107,7 +107,7 @@ var editor ;
 		    success:  function(data) {		    	
 				 $.unblockUI();	
 				 
-		    	if(data.statusCode == 0){	    			
+		    	if(isSucceeded(data.statusCode)){	    			
 		    		$("#customstatusdiv").html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>').css('display','block').fadeOut(10000);
 		    	}
 		    	else{

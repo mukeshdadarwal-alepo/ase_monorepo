@@ -226,7 +226,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
                 String[] pKeyValues = pKeys[i].split(":");
                 String compositeKeyArray2 = pKeyValues[1];
                 String compositeKeyArray3 = pKeyValues[2];
-                String compositeKeyArray4 = pKeyValues[4];
+                String compositeKeyArray4 = pKeyValues[3];
                 if (compositeKeyArray4.equalsIgnoreCase("IMSI"))
                 {
                     compositeKeyArray4 = "Subscription-Id:Subscription-Id-Type = 1:Subscription-Id-Data";
@@ -729,7 +729,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             // from cluster...
             ConfNode node = (ConfNode) actionResponseClass.getEntity();
             logger.info("primary key of node added is " + node.getRecId());
-            if (actionResponseClass.getStatusCode() == 0)
+            if (actionResponseClass.isSucceeded())
             {
                 // cluster operations...
                 // operations...
@@ -842,7 +842,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             // from cluster...
             LogPath node = (LogPath) actionResponseClass.getEntity();
             logger.info("primary key of node added is " + node.getRecId());
-            if (actionResponseClass.getStatusCode() == 0)
+            if (actionResponseClass.isSucceeded())
             {
                 // cluster operations...
                 // operations...
@@ -907,7 +907,7 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             // from cluster...
             ConfFilePath node = (ConfFilePath) actionResponseClass.getEntity();
             logger.info("primary key of node added is " + node.getRecId());
-            if (actionResponseClass.getStatusCode() == 0)
+            if (actionResponseClass.isSucceeded())
             {
                 // cluster operations...
                 // operations...

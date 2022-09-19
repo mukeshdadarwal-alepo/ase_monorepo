@@ -35,7 +35,7 @@ licenceUrl.setParameter("nodeType", request.getParameter("nodeType"));
 			}, 
 		    success:    function(data) { 
 		    	$.unblockUI();
-			    if(data.statusCode == 0 ){						
+			    if(isSucceeded(data.statusCode)){						
 						$("#sessionstatusdiv").html("<span class='response portlet-msg-success'>"+data.statusText+"</span>").css("display","block").fadeOut(10000);	
 						loadContents('<%=licenceUrl%>');	
 						$('#importlicence_fm').resetForm();

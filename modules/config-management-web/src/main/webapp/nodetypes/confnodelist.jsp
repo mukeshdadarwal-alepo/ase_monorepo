@@ -129,7 +129,7 @@ jQuery(document).ready(function() {
 				},
 		    success:  function(data) {		    	
 				 $.unblockUI();
-				 if(data.statusCode == 0){	    			
+				 if(isSucceeded(data.statusCode)){	    			
 			    		$("#statusdiv").html('<span class="response portlet-msg-success"> '+ data.statusText +' </span>').css('display','block');
 			    		downloadLicenseStatusFile();
 			    	}
@@ -184,7 +184,8 @@ jQuery(document).ready(function() {
 		deleteVisible="true" 
 		showUpdateLink="true" 
 		addUpdateWithPopup="true"
-		linkColumnIndex="1">
+		linkColumnIndex="1"
+		popupWidthHeight="550,450">
 	</alepo-datatable:datatable>
 	
 	

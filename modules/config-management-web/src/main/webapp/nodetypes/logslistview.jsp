@@ -9,7 +9,6 @@ addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 %>
 <script>
 function addPopup(){
-	console.log('addPopup');
 	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>',null, 450, 450);
 }
 function onSuccessExecute(data){

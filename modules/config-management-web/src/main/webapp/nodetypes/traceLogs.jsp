@@ -57,7 +57,7 @@ DisableTrace.setParameter("global", request.getParameter("global"));
 
 //PortletURL showClusterlogs =renderResponse.createRenderURL();
 PortletURL showClusterlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-showClusterlogs.setParameter("CMD", "/nodetypes/confnodelist.jsp");
+showClusterlogs.setParameter("mvcPath", "/nodetypes/confnodes_list.jsp");
 showClusterlogs.setParameter("CMD", "showClusterlogs");
 showClusterlogs.setParameter("nodeId",request.getParameter("nodeType"));
 showClusterlogs.setParameter("nodeType",request.getParameter("nodeType"));
@@ -108,10 +108,6 @@ function traceConfigurationsPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 
-function showEditPopup(id){
-	var url = '<%=addtrace%>';
-	addContentsPopup('Update Operation',url+"&recId="+id,500,250);
-}
 
 function loadLogs(path){
 	return loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace='+path);
@@ -119,7 +115,7 @@ function loadLogs(path){
 }
 
 function loadClusterLogs(path){	
-	addContentsPopup('View Log','<%=showClusterlogs%>&IsTraceLog=1&filePath='+path,500,250);
+	modalPopup('View Logs','<%=showClusterlogs%>&IsTraceLog=1&filePath='+path,700,600);
 }
 
 
@@ -146,7 +142,6 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 	if(param == "EnableTrace") {
 			if (typeof message != "undefined" && message.length > 0){
 				msg = message;
-				console.log("EnableTrace msg: "+msg);
 
 			}
 			else{
@@ -156,7 +151,6 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 			var postData=data;
 			
 			url = url + "&Tracecmd=" + data;
-			console.log("Tracecmd url: "+url);
 					
 			if(confirm(msg)) {		
 				if (responseType=='json'){
@@ -175,7 +169,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 							return true;
 						},
 						success:    function(data) {
-							if(data.statusCode == 0)
+							if(isSucceeded(data.statusCode))
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 								oTable.draw(true);
@@ -282,7 +276,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 							return true;
 						},
 						success:    function(data) {
-							if(data.statusCode == 0)
+							if(isSucceeded(data.statusCode))
 							{
 								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 								oTable.draw(true);
@@ -358,10 +352,12 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 function traceLogPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
+function openAddButton(){
+    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,450);
+}
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
-		console.log('popupURL:',popupURL);
 	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 650 , 580)">'+row['attributeName']+' </a>';
 }
 </script>
@@ -381,11 +377,12 @@ function editURL(row){
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
 	hidddenColumnsIndex="4,6,7"
-	addVisible="true"
+	addVisible="false"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
+	beforecallbackfunction="traceLogPushfunction"
 	deleteCMD="deletetrace"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1">
@@ -412,6 +409,9 @@ function editURL(row){
 	    return checkboxHtml;
 										
 	</fnrender>	
+	<actionHTML>
+        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Trace" onClick="openAddButton();"/>
+    </actionHTML>
 	
 	  
 </alepo-datatable:datatable>
