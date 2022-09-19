@@ -14,6 +14,8 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
@@ -30,11 +32,12 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.ws.rs.core.MultivaluedMap;
 
-import org.apache.commons.lang.StringUtils;
-
 
 public class RestConverter
 {
+
+    private static final Log logger_ = LogFactoryUtil.getLog(RestConverter.class);
+
 
     /**
      * Creates the response object.
@@ -185,9 +188,10 @@ public class RestConverter
     {
         DelegateContext context = new DelegateContext();
         Map<String, Object> keyparamMap = formParams.entrySet().stream().filter(entry -> {
-            return entry.getValue().size() > 0 && (entry.getValue().get(0) != null);
+            return !StringPool.BLANK.equalsIgnoreCase(entry.getKey()) && entry.getValue().size() >= 0 && entry.getValue().get(0) != null;
         }).collect(Collectors.toMap(Map.Entry::getKey, e -> e.getValue().get(0)));
         String operation = getOperationNameOrThrowError(keyparamMap);
+        keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         try
         {
             User user = getUser(httpServletRequest);
@@ -210,15 +214,8 @@ public class RestConverter
             context.setOperationCode(operation);
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
-            context.setValue("performBy", user.getUserId());
-            if (StringUtils.isEmpty(user.getFullName()))
-            {
-                context.setSource(user.getScreenName().toLowerCase());
-            }
-            else
-            {
-                context.setSource(user.getFullName());
-            }
+            context.setPerformedBy(user.getUserId());
+            context.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
         }
         catch (PortalException e)
         {

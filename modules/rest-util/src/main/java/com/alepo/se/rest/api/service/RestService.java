@@ -160,6 +160,15 @@ public interface RestService
     }
 
 
+    public default RestResponse resourceNotFound(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
+    {
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
+        delegateResponse.setStatusKey(GetterUtil.getString(formParams.getFirst(StringPoolExt.OPERATION), StringPool.BLANK),
+                BasicErrorCodes.KEY_RESOURCE_NOT_FOUND);
+        return RestConverter.createRestResponse(delegateResponse);
+    }
+
+
     public default RestResponse invalidQueryParamResponse(MultivaluedMap<String, String> queryParams)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();

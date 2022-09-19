@@ -7,8 +7,12 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 
 import javax.ws.rs.core.Response;
 
@@ -34,6 +38,8 @@ public class RestResponse
     private static final Object ERRORCODE_EQUAL = "errorCode=";
     /** The Constant ERROR_MESSAGE_EQUAL. */
     private static final Object ERROR_MESSAGE_EQUAL = ", errorMessage=";
+    // The same set is member is of delegateResponse
+    private Set<Long> successStatusCodes = new HashSet<Long>(Arrays.asList(0L, 200L, 1016001L, 1018001L));
 
 
     /**
@@ -217,14 +223,21 @@ public class RestResponse
          * what data is returned should not depend on the erroCode , it should return all
          * data received from delegateResponse
          */
-        if (getErrorCode().equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_SUCCESS))))
+        if (successStatusCodes.contains(GetterUtil.getLong(getErrorCode(), -1)))
         {
             return httpResponse(200, withErrorCode);
         }
+        // ATDD is check for response body with errorCode 204 , instead of relying on http
+        // error code, so following check is commented
         else if (getErrorCode()
-                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_MESSAGE_RECORD_NOT_FOUND))))
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_CONTENT_NOT_FOUND)))
+        // || getErrorCode()
+        // .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK,
+        // BasicErrorCodes.KEY_RECORD_NOT_FOUND)))
+        )
         {
-            return Response.status(204).build();
+            // return Response.status(204).build();
+            return httpResponse(204, withErrorCode);
         }
         else if (getErrorCode()
                 .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_UNKNOWN_ERROR))))
@@ -241,6 +254,12 @@ public class RestResponse
                 .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE))))
         {
             return httpResponseWithMessage(403);
+        }
+        else if (getErrorCode()
+                .equals(String.valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_RESOURCE_NOT_FOUND)))
+                || getErrorCode().equals("resourceNotFound"))
+        {
+            return httpResponseWithMessage(404);
         }
         else if (getErrorCode().equals(String
                 .valueOf(StatusCodeUtil.getInstance().getStatusCode(StringPool.BLANK, BasicErrorCodes.KEY_USER_NOT_ALLOWED_TO_PERFORM_OPERATION))))
