@@ -287,8 +287,6 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             {
                 throw e;
             }
-            //TODO: Keycloak code to be handled
-            //KeyCloakUtil.updateKeycloakUser(user, systemUserExtended);
             return user;
         }
         catch (Exception ex)

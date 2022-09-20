@@ -43,7 +43,6 @@ import com.liferay.portal.kernel.service.PasswordPolicyLocalServiceUtil;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.ServiceContextFactory;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
@@ -54,7 +53,6 @@ import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.TimeZoneUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.model.impl.AddressImpl;
-import com.liferay.portal.model.impl.ListTypeImpl;
 import com.liferay.portal.model.impl.PhoneImpl;
 
 import java.util.ArrayList;
@@ -246,7 +244,6 @@ public class UserImportUtil
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        
         // Add user
         SystemUserExtended extendedUser = null;
         try
@@ -256,14 +253,33 @@ public class UserImportUtil
         catch (ClassNotFoundException e)
         {
         }
-        User user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
-                emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
-                birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
-                emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
+        User user = null;
+        if (serviceContext != null)
+        {
+            user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
+                    emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
+                    birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
+                    emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
+            try
+            {
+                user.getExpandoBridge().setAttribute("source", source);
+            }
+            catch (RuntimeException e)
+            {
+                logger.warn("Failed to set customfield " + e.getMessage());
+            }
+        }
+        else
+        {
+            user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
+                    Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
+                    jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, null);
+            extendedUser.setUserId(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+        }
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
-        user.getExpandoBridge().setAttribute("source", source);
         UserLocalServiceUtil.updateUser(user);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[]{user, StringPool.BLANK};
@@ -495,7 +511,8 @@ public class UserImportUtil
         }
         return "";
     }
-    
+
+
     /**
      * Returns the password policy ids.
      * 
@@ -536,7 +553,8 @@ public class UserImportUtil
         }
         return 0;
     }
-    
+
+
     /**
      * Returns the phone number.
      * 
@@ -577,7 +595,8 @@ public class UserImportUtil
         }
         return phones;
     }
-    
+
+
     /**
      * Returns the phone number.
      *
@@ -673,7 +692,8 @@ public class UserImportUtil
         }
         return addresses;
     }
-    
+
+
     /**
      * Returns the country id.
      * 
@@ -698,7 +718,8 @@ public class UserImportUtil
         }
         return 0;
     }
-    
+
+
     /**
      * Returns the region id.
      * 
@@ -726,6 +747,4 @@ public class UserImportUtil
         }
         return 0;
     }
-
-
 }
