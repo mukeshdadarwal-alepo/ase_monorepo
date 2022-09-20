@@ -720,7 +720,7 @@
                  <% if(!defaultValues.isEmpty()) {%>
                  <alepo-core:tr>
                      <alepo-core:td>
-                        <label id="sourceLabel">
+                        <label>
                            <alepo-core:message key="SOURCE" />
                         </label>
                      </alepo-core:td>
