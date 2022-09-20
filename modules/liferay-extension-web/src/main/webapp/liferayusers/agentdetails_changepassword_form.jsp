@@ -43,6 +43,7 @@
 		</table>
 		</fieldset>
 		<hr>
+		<br>
 		<div class="actions"> 
 			<input type="submit" id="update-button" value="<liferay-ui:message key="UPDATE"/>" />
 			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />

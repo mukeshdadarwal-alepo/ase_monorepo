@@ -198,7 +198,6 @@ System.out.println("mode---" + mode);
 				</select> 
 			</td>
 		</tr>
-
 		<tr>
 			<td><label> <liferay-ui:message key="PARENT_ROLE" /><font class="parentRoleAlert" color="red">*</font></label></td>
 			<td>
@@ -247,7 +246,7 @@ System.out.println("mode---" + mode);
 			</td>
 			<td class="ipstaticval"><label><liferay-ui:message key="IPBINDINGSTATICIPS"/></label></td>
 			<td class="ipstaticval">
-				<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=recordMapping.getStaticIps() %></textarea><br />		
+				<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" style="width: 75%;height:70px;" maxchars="500"><%=recordMapping.getStaticIps() %></textarea><br />		
 			</td>
 		</tr>
 		<tr >

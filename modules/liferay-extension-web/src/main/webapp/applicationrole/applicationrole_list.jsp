@@ -42,7 +42,7 @@ function getEditUrl(pKey)
 {
 	var url="<%= editURL %>";
 	url=url.replace('recId_value',pKey);
-	z=modalPopup('Edit Role',url);
+	z=modalPopup('Edit Role',url,'700','390');
 	return z;
 }
 
@@ -67,7 +67,7 @@ function getEditUrl(pKey)
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true"
 	deleteCMD ="deleteRole" 
-	popupWidthHeight = "700,400">
+	popupWidthHeight = "700,390">
 	<fnrender columnIndex="1">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
