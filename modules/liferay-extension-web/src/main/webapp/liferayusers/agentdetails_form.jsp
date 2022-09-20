@@ -223,6 +223,17 @@
 	renderURL1.setParameter("mvcPath", "/liferayusers/agentdetails_changepassword_form.jsp");
 	renderURL1.setWindowState(LiferayWindowState.POP_UP);
 	renderURL1.setParameter("p_u_i_d",selectedUser.getUserId()+"");
+	
+	String source = "";
+	List<String> defaultValues = new ArrayList<>();
+	try{
+	    defaultValues = Arrays.asList((String[]) user.getExpandoBridge().getAttributeDefault("source"));
+	    String[] sourceArray =  (String[]) selectedUser.getExpandoBridge().getAttribute("source");
+	    if(sourceArray.length>0){
+	        source =sourceArray[0]; 
+	    }
+	  }catch(Exception e){
+	  }  
 %>
 
 
@@ -706,6 +717,23 @@
                         </select>
                      </alepo-core:td>
                  </alepo-core:tr>
+                 <% if(!defaultValues.isEmpty()) {%>
+                 <alepo-core:tr>
+                     <alepo-core:td>
+                        <label id="sourceLabel">
+                           <alepo-core:message key="SOURCE" />
+                        </label>
+                     </alepo-core:td>
+                     <alepo-core:td>
+                        <select id="sourceChannel" name="<portlet:namespace/>source">
+                           <%
+      		                for(String sourceOption: defaultValues){%>
+                          <option value="<%=sourceOption%>" <%=source.equalsIgnoreCase(sourceOption)?"selected=selected":"" %> ><%=sourceOption %></option>	
+                           <%} %>
+                        </select>
+                     </alepo-core:td>
+                 </alepo-core:tr>
+                 <%}%>
                  </table>
                 <input type="hidden" value="1" name="<portlet:namespace/>addressesIndexes">			
                <input type="hidden" value="true" name="<portlet:namespace/>addressMailing1">
@@ -786,7 +814,6 @@ function resetFormLater(){
 	$(document).ready(function() {
 		var affIndex = '<%=affiliateUser%>';
 		var hideRole = '<%=hideRole%>';
-		
 		if((affIndex != null) && (affIndex != "") && (affIndex != 0)) {
 			$("[name=<portlet:namespace/>affiliateIndex]").val(affIndex);
 		}

@@ -165,7 +165,7 @@
 	}
 	
 	function openImportUsersPopup(){
-		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,235);
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,260);
 	}
 	
 </script>
