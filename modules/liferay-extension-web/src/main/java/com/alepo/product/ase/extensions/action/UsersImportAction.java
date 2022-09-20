@@ -28,13 +28,14 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class UsersImportAction is used to perform a user import data operation. 
+ * The class UsersImportAction is used to perform a user import data operation.
  */
 public class UsersImportAction extends GenericPortlet
 {
@@ -52,16 +53,17 @@ public class UsersImportAction extends GenericPortlet
      * @return the action response class
      * @throws Exception the exception
      */
-    /* (non-Javadoc)
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest, javax.portlet.PortletURL, java.lang.Class)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
+     * javax.portlet.PortletURL, java.lang.Class)
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
-            String fileLocation = System.getProperty("catalina.base") + "/temp.out" ;
-            logger.info("File Location defined in catalina.base : " + fileLocation);
-            File f = new File(fileLocation);
-            FileUtils.remoteFileUpload(req, f, "dataFile");
-            SystemUserImportHelper helper = new SystemUserImportHelper();
-            return helper.importSystemUser(fileLocation);
-    }    
+        UploadPortletRequest uploadPortletRequest = PortalUtil.getUploadPortletRequest(req);
+        File file = uploadPortletRequest.getFile("dataFile");
+        SystemUserImportHelper helper = new SystemUserImportHelper();
+        return helper.importSystemUser(file.getAbsolutePath());
+    }
 }
