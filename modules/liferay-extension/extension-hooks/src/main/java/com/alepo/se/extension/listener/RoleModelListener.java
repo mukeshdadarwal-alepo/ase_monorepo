@@ -40,7 +40,7 @@ public class RoleModelListener extends BaseModelListener<Role>
             {
                 userRole.setSubtype("Affiliate Admin");
             }
-            else if (rolesList.contains(userRole.getName()) && !"API".equalsIgnoreCase(userRole.getName()))
+            else if (rolesList.contains(userRole.getName()))
             {
                 userRole.setSubtype("System Admin");
             }
