@@ -72,7 +72,7 @@ function saveCurrentOperation(){
 			}, 
 			success: function(json) {
 				$("#loading-div-background").hide();
-				if(json.statusCode == "0"){								
+				if(isSucceeded(json.statusCode)){								
 					if(operationCommand=="add"){
 						getOperations($("[name=searchterm]").val(),0,10);	
 						if($.trim(operationName)!=""){
@@ -396,7 +396,7 @@ function uploadAndImport(){
 			
 
 			var responseObj = $.parseJSON(data);
-			if(responseObj.statusCode == "0"){
+			if(isSucceeded(responseObj.statusCode)){
 				getSuccessMessage(responseObj.statusText,$("#import-form .dialogcontainer"));
 				getOperations($("[name=searchterm]").val(),0,10);
 				
@@ -410,7 +410,7 @@ function uploadAndImport(){
 				table +="<thead><tr><th>Operation</th><th>Response</th></tr></thead><tbody>"; 
 				jQuery.each(jsonObject, function(key, val) {
 					  table+="<tr><td>"+key+"</td><td>"+val+"</td></tr>";
-					  if(responseObj.statusCode == "0"){
+					  if(isSucceeded(responseObj.statusCode)){
 						  $(".operationProcessorClass").each(function(){
 								if($("operation[value="+key+"]",$(this)).length==0){
 									$(this).append('<option value="'+key+'">'+key+'</option>');
@@ -475,7 +475,7 @@ function createTestScreenDialog(){
 				}, 
 				success: function(json) {
 					$("#loading-div-background").hide();
-					if(json.statusCode == "0"){	
+					if(isSucceeded(json.statusCode)){	
 						getSuccessMessage(json.statusText+" <a href='#' onclick='return showResponseDialog()'>View Response</a>",".dialogcontainer");
 						
 						var jsonObject = json.entity;
