@@ -60,6 +60,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -243,7 +244,6 @@ public class UserImportUtil
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-        serviceContext.getExpandoBridgeAttributes().putIfAbsent("source", source);
         // Add user
         SystemUserExtended extendedUser = null;
         try
@@ -253,10 +253,23 @@ public class UserImportUtil
         catch (ClassNotFoundException e)
         {
         }
-        User user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
-                emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
-                birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
-                emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
+        User user = null;
+        if (serviceContext != null)
+        {
+            user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
+                    emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
+                    birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
+                    emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
+            user.getExpandoBridge().setAttribute("source", source);
+        }
+        else
+        {
+            user = UserLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
+                    Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
+                    jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, null);
+            extendedUser.setUserId(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+        }
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
