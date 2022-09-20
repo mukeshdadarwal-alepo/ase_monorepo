@@ -2,12 +2,14 @@ package com.alepo.se.workflow.handler;
 
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.rits.cloning.Cloner;
 
 import java.util.Date;
 import java.util.Map;
@@ -18,7 +20,6 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class DelegateContext is used to add, read and update the user.
  */
@@ -27,20 +28,6 @@ public class DelegateContext
 // implements StateFullContext
 {
 
-    /** The Constant WSRC_SUBSYSTEM. */
-    public static final String WSRC_SUBSYSTEM = "wsrc";
-    /** The Constant SOURCE_WSRC. */
-    public static final String SOURCE_WSRC = "Selfcare";
-    /** The Constant SOURCE_ADMIN. */
-    public static final String SOURCE_ADMIN = "Customer care";
-    /** The Constant PASSWORD_ADMIN. */
-    public static final String PASSWORD_ADMIN = "Customer0123ABCabccare";
-    /** The Constant SOURCE_IMPORT. */
-    public static final String SOURCE_IMPORT = "Bulk Import";
-    /** The Constant SOURCE_PREPAY_CARD. */
-    public static final String SOURCE_PREPAY_CARD = "Prepay Card";
-    /** The Constant SOURCE_DATAPASS. */
-    public static final String SOURCE_DATAPASS = "Datapass";
     /** The keyparam map. */
     private Map<String, Object> keyparamMap;
     /** The operation code. */
@@ -49,6 +36,8 @@ public class DelegateContext
     private User user_;
     /** The source_. */
     private String source_;
+    /** The performedBy. */
+    private Long performedBy;
     /** The last logged key param map. */
     private Map<String, Object> lastLoggedKeyParamMap;
     /** The operations event. */
@@ -56,7 +45,7 @@ public class DelegateContext
     /** The Constant logger. */
     private final static Log logger = LogFactoryUtil.getLog(DelegateContext.class);
     /** The Constant BACKWORD_COMPATIBILITY_KEYMAPPING. */
-    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);;
+    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
 
 
     /**
@@ -64,7 +53,7 @@ public class DelegateContext
      */
     public DelegateContext()
     {
-        this(SOURCE_ADMIN);
+        this(StringPoolExt.SOURCE_ADMIN);
     }
 
 
@@ -77,9 +66,9 @@ public class DelegateContext
     {
         source_ = source;
         keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        //TODO: This is to be resolved for CRM 
-        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
-        //BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        // TODO: This is to be resolved for CRM
+        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
     }
 
 
@@ -90,12 +79,8 @@ public class DelegateContext
      */
     public boolean isInternal()
     {
-        if (getSource().equalsIgnoreCase(SOURCE_ADMIN) || getSource().equalsIgnoreCase(SOURCE_PREPAY_CARD)
-                || getSource().equalsIgnoreCase(SOURCE_DATAPASS))
-        {
-            return true;
-        }
-        return false;
+        return (getSource().equalsIgnoreCase(StringPoolExt.SOURCE_ADMIN) || getSource().equalsIgnoreCase(StringPoolExt.SOURCE_PREPAY_CARD)
+                || getSource().equalsIgnoreCase(StringPoolExt.SOURCE_DATAPASS));
     }
 
 
@@ -278,6 +263,7 @@ public class DelegateContext
      * 
      * @see com.alepo.stateful.context.StateFullContext#getKeyparamMap()
      */
+    @Deprecated
     public Map<String, Object> getKeyparamMapForLog()
     {
         Map<String, Object> keyparamMapforLog = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
@@ -324,7 +310,13 @@ public class DelegateContext
     {
         if (keyparamMap.containsKey("process_dateStamp") && !StringUtils.isEmpty(keyparamMap.get("process_dateStamp") + ""))
         {
-            return AjaxHelper.convertStringToDate(keyparamMap.get("process_dateStamp") + "");
+            try
+            {
+                return AjaxHelper.convertStringToDate(keyparamMap.get("process_dateStamp") + "");
+            }
+            catch (Exception e)
+            {
+            }
         }
         return new Date();
     }
@@ -401,6 +393,27 @@ public class DelegateContext
     /**
      * Sets the last logged key parameter map.
      */
+    public void setLastLoggedKeyParamMap()
+    {
+        try
+        {
+            Cloner cloner = new Cloner();
+            lastLoggedKeyParamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
+            for (Entry<String, Object> e : getKeyparamMap().entrySet())
+            {
+                lastLoggedKeyParamMap.put(e.getKey(), cloner.deepClone(e.getValue()));
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.error(ex);
+        }
+    }
+
+
+    /**
+     * Sets the last logged key parameter map.
+     */
     // TODO:
     /**
      * The class Equals.
@@ -424,5 +437,17 @@ public class DelegateContext
     public OperationsEvent getOperationEvent()
     {
         return this.operationsEvent;
+    }
+
+
+    public void setPerformedBy(Long performedBy)
+    {
+        this.performedBy = performedBy;
+    }
+
+
+    public Long getPerformedBy()
+    {
+        return performedBy;
     }
 }

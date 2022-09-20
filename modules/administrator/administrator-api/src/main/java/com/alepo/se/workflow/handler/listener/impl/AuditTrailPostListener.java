@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -29,7 +30,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import org.apache.log4j.MDC;
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -37,7 +37,6 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class OperationRestrictionListener receives operation restriction events. The class
  * that is interested in processing a operation restriction event implements this
@@ -97,8 +96,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         {
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
             Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
-                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
+                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
             executor.execute(thread);
         }
         else
@@ -126,12 +125,12 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     public static void genericActionAudit(String operation, Map<String, String[]> requestKeyparamMap, ActionResponseClass actionResponseClass)
     {
         AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
-        if (actionResponseClass.getStatusCode() == 0 && threadObect.getList().size() > 0)
+        if (actionResponseClass.isSucceeded() && threadObect.getList().size() > 0)
         {
             Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, GetterUtil.get(MDC.get("RequestId"), StringPool.BLANK),
-                    keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
+                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
             executor.execute(thread);
         }
         else

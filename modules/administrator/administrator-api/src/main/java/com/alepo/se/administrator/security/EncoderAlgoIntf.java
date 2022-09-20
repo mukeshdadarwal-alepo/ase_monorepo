@@ -12,15 +12,13 @@ public interface EncoderAlgoIntf
 
     /** The plain algo. */
     String PLAIN_ALGO = "0";
-    
     /** The xor algo. */
     String XOR_ALGO = "6";
-    
     /** The des algo. */
     String DES_ALGO = "7";
-    
-    /** The M d5_ algo. */
+    /** The MD5_ algo. */
     String MD5_ALGO = "1";
+    String CRYPT_ALGO = "9";
 
 
     /**

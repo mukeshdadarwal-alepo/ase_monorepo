@@ -5,6 +5,7 @@ import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -24,9 +25,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-
 import org.apache.commons.lang.StringUtils;
-import org.apache.log4j.MDC;
 
 
 public class AuditTrailAsyncDBWriterThread implements Runnable
@@ -43,6 +42,10 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     private static String[] KEYS = {"cachedModel", "columnBitmask", "entityCacheEnabled", "escapedModel", "finderCacheEnabled", "modelClass",
             "modelClassName", "new", "primaryKeyObj", "encryptedPassword"};
     private static List<String> KEY_CONSTANT_LIST = Arrays.asList(KEYS);
+    //
+    private String subscriberIndex;
+    private String subscriberId;
+    private String requestId;
 
 
     public AuditTrailAsyncDBWriterThread(LinkedList<Map<Integer, Object>> list, String operation, String requestId, Map<String, String> contextMap,
@@ -52,9 +55,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         this.operation = operation;
         String subscriberIndex = GetterUtil.getString(contextMap.get("subscriberIndex"), StringPool.BLANK);
         String subscriberId = GetterUtil.getString(contextMap.get("subscriberId"), StringPool.BLANK);
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
+        this.subscriberIndex = subscriberIndex;
+        this.subscriberId = subscriberId;
+        this.requestId = requestId;
         this.userThreadObject = userThreadObject;
         this.defaultSkipTableNames = defaultSkipTableNames;
         this.skipTableList = skipTableList;
@@ -65,6 +68,9 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     @Override
     public void run()
     {
+        MDCHelper.put("subscriberIndex", this.subscriberIndex);
+        MDCHelper.put("subscriberId", this.subscriberId);
+        MDCHelper.put("RequestId", this.requestId);
         while (!actionLogList.isEmpty())
         {
             Map<Integer, Object> auditedObjectMap = actionLogList.poll();

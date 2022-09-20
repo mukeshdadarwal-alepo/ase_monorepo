@@ -6,6 +6,7 @@ import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.utils.LogHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -77,16 +78,15 @@ public abstract class RequestProcessorAbstract
         try
         {
             operation = ctx.getOperationCode();
-            // TODO:Jitendra
-            // logContext(ctx);
+            LogHelper.logContext(ctx, logger_);
             response = processRequest(ctx);
-            logResponse(response);
+            LogHelper.logResponse(response, logger_);
         }
         catch (Exception e)
         {
             logger_.error("Failed to process request ", e);
             response.setStatusKey(operation, BasicErrorCodes.KEY_UNKNOWN_ERROR, e.getMessage());
-            logResponse(response);
+            LogHelper.logResponse(response, logger_);
         }
         finally
         {
@@ -160,26 +160,6 @@ public abstract class RequestProcessorAbstract
         DelegateResponse destResponseLocal = sourceResponse.cloneResponse();
         destResponseLocal.getKeyparamMap().putAll(sourceResponse.getKeyparamMap());
         return destResponseLocal;
-    }
-
-
-    /**
-     * Logs the context.
-     * 
-     * @param ctx the ctx
-     */
-    // TODO:Jitendra
-    /*
-     * private void logContext(DelegateContext ctx) { ctx.log(logger_); }
-     */
-    /**
-     * Logs the response.
-     * 
-     * @param response the response
-     */
-    private void logResponse(DelegateResponse response)
-    {
-        response.log(logger_);
     }
 
 

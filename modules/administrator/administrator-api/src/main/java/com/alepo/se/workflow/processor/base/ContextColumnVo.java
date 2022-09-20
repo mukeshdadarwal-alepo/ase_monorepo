@@ -7,9 +7,9 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ContextColumnVo is used to instantiate a context column VO and return the source column and destination key.
+ * The class ContextColumnVo is used to instantiate a context column VO and return the
+ * source column and destination key.
  */
 public class ContextColumnVo
 {

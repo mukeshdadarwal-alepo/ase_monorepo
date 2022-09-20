@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -305,7 +306,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.trace("{ rowCount: " + items.size() + "}");
             if (items.isEmpty())
             {
-                throw new NoRecordFoundException();
+                throw new NoRecordFoundException(operation);
             }
             int i = 0;
             Map<String, String>[] rowMap = new Map[items.size()];
@@ -399,7 +400,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      */
     protected String processKey(String key)
     {
-        return key.replace(IPSTRING, "").replace("[d]", "");
+        return key.replace(IPSTRING, "").replace("[d]", "").replace("[b]", "");
     }
 
 
@@ -419,35 +420,45 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, _requestMap.keySet().toString());
         }
         String whereClause = "";
-        for (Entry<String, TableData> e : _requestMap.entrySet())
+        removeGenericNotRequiredColumn(inputMap);
+        for (Entry<String, String> inputEntry : inputMap.entrySet())
         {
-            if (inputMap.containsKey(e.getKey()))
+            if (_requestMap.containsKey(inputEntry.getKey()))
             {
-                String actualValue = inputMap.get(e.getKey());
-                if (e.getValue().getCondition().equals("like"))
+                TableData columnData = _requestMap.get(inputEntry.getKey());
+                String actualValue = inputEntry.getValue();
+                if (columnData.getCondition().equals("like"))
                 {
-                    whereClause = whereClause + " AND " + e.getValue().getColumnName() + " like '%" + actualValue + "%' ";
+                    whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
                 }
                 else
                 {
-                    if (e.getValue().getColumnName().contains("[d]"))
+                    if (columnData.getColumnName().contains("[d]"))
                     {
                         logger_.trace("date element appending to_date , as db detected is oracle");
-                        actualValue = AjaxHelper.getDbDateFormat(actualValue);
-                        whereClause = whereClause + "and " + e.getValue().getColumnName().replace("[d]", "") + " "
-                                + AjaxHelper.getSQLOperator(e.getValue().getCondition()) + " " + actualValue + " ";
+                        try
+                        {
+                            actualValue = AjaxHelper.getDbDateFormat(actualValue);
+                        }
+                        catch (AlepoCustomException e1)
+                        {
+                            throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
+                                    inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
+                        }
+                        whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
+                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
                     }
-                    else if (e.getValue().getColumnName().contains(IPSTRING))
+                    else if (columnData.getColumnName().contains(IPSTRING))
                     {
                         logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
                                 + CommonUtils.getInstance().convertIpIntoLong(actualValue));
-                        whereClause = whereClause + "and " + e.getValue().getColumnName().replace(IPSTRING, "") + " "
-                                + AjaxHelper.getSQLOperator(e.getValue().getCondition()) + " '"
+                        whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
+                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
                                 + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
                     }
                     else
                     {
-                        if (AjaxHelper.getSQLOperator(e.getValue().getCondition()).equals("in"))
+                        if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
                         {
                             if (actualValue.contains(","))
                             {
@@ -457,22 +468,26 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                             {
                                 continue;
                             }
-                            whereClause = whereClause + "and " + e.getValue().getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(e.getValue().getCondition()) + "( '" + actualValue + "' )";
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
                         }
-                        else if (SERIAL_NUMBER_STRING_LIST.contains(e.getKey().toUpperCase()))
+                        else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
                         {
                             String modifiedvalue = "cast(" + actualValue + " as int)";
-                            whereClause = whereClause + "and " + e.getValue().getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(e.getValue().getCondition()) + modifiedvalue + " ";
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
                         }
                         else
                         {
-                            whereClause = whereClause + "and " + e.getValue().getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(e.getValue().getCondition()) + " '" + actualValue + "' ";
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
                         }
                     }
                 }
+            }
+            else
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_PARAMETER_PASSED, inputEntry.getKey());
             }
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
@@ -486,6 +501,17 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
         }
         return query.replaceAll("\\[WHERE_CLAUSE\\]", Matcher.quoteReplacement(whereClause));
+    }
+
+
+    private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
+    {
+        String apiMetaKeys = ConfUtil.get("APIMetaKeysToSkipForQuery");
+        List<String> apiMetaKeysList = Arrays.asList(apiMetaKeys.split(","));
+        for (String key : apiMetaKeysList)
+        {
+            inputMap.remove(key);
+        }
     }
 
 
@@ -609,6 +635,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             if (key.contains("[d]"))
             {
                 return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DABABASE_DATE_FORMAT).parse(String.valueOf(value)));
+            }
+            else if (key.contains("[b]"))
+            {
+                return String.valueOf(GetterUtil.getBoolean(value));
             }
             else if (String.valueOf(value).startsWith("$"))
             {

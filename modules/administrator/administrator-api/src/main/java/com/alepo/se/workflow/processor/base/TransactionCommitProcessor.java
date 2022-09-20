@@ -10,7 +10,6 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class TransactionCommitProcessor processes a transaction commit request.
  */

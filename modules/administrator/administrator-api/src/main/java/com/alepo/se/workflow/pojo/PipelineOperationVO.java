@@ -6,9 +6,9 @@ package com.alepo.se.workflow.pojo;
 import java.util.LinkedList;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class PipelineOperationVO is used to instantiate a pipeline operation and returns the operation index, name and description.
+ * The class PipelineOperationVO is used to instantiate a pipeline operation and returns
+ * the operation index, name and description.
  */
 public class PipelineOperationVO
 {
@@ -21,7 +21,6 @@ public class PipelineOperationVO
     private LinkedList<PipelineProcessorVO> processors;
     /** The operation description. */
     private String operationDescription;
-    
     /** The field permission key. */
     private String fieldPermissionKey;
 
@@ -91,9 +90,8 @@ public class PipelineOperationVO
     @Override
     public String toString()
     {
-        return "operation : {\"operationName\" :\"" + operationName + "\",\"operationIndex\" :\"" + operationIndex
-                + "\",\"operationDescription\" :\"" + operationDescription + "\",\"fieldPermissionKey\" :\"" + fieldPermissionKey
-                + "\", \"processors\":" + processors + "}";
+        return "operation : {\"operationName\" :\"" + operationName + "\",\"operationIndex\" :\"" + operationIndex + "\",\"operationDescription\" :\""
+                + operationDescription + "\",\"fieldPermissionKey\" :\"" + fieldPermissionKey + "\", \"processors\":" + processors + "}";
     }
 
 

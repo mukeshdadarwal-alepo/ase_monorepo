@@ -15,7 +15,6 @@ import java.util.Map.Entry;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SetResponseProcessor is used to set response for the input entity.
  */

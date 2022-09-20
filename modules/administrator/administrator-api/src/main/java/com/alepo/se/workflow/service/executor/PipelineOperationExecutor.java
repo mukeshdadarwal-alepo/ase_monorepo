@@ -8,44 +8,50 @@ import com.alepo.se.workflow.pojo.PipelineOperationVO;
 
 import java.util.List;
 
-// TODO: Auto-generated Javadoc
+
 /**
- * The class PipelineOperationExecutor instantiates and executes the pipeline
- * operation.
+ * The class PipelineOperationExecutor instantiates and executes the pipeline operation.
  */
-public class PipelineOperationExecutor extends PipelineAbstractExecutor {
+public class PipelineOperationExecutor extends PipelineAbstractExecutor
+{
 
-	/** The operation name. */
-	private final String operationName;
-	/** The processsors. */
-	private final List<PipelineExecutorIntf> processsors;
+    /** The operation name. */
+    private final String operationName;
+    /** The processsors. */
+    private final List<PipelineExecutorIntf> processsors;
 
-	/**
-	 * Instantiates a new pipeline operation executor.
-	 * 
-	 * @param operationVO the operation vo
-	 * @throws Exception the exception
-	 */
-	public PipelineOperationExecutor(PipelineOperationVO operationVO) throws Exception {
-		operationName = operationVO.getOperationName();
-		processsors = initializeProcessors(operationVO.getProcessors(), operationName);
-	}
 
-	/**
-	 * Returns the operation name.
-	 * 
-	 * @return the operation name
-	 */
-	public String getOperationName() {
-		return operationName;
-	}
+    /**
+     * Instantiates a new pipeline operation executor.
+     * 
+     * @param operationVO the operation vo
+     * @throws Exception the exception
+     */
+    public PipelineOperationExecutor(PipelineOperationVO operationVO) throws Exception
+    {
+        operationName = operationVO.getOperationName();
+        processsors = initializeProcessors(operationVO.getProcessors(), operationName);
+    }
 
-	/**
-	 * Returns the processors.
-	 * 
-	 * @return the processors
-	 */
-	public List<PipelineExecutorIntf> getProcesssors() {
-		return processsors;
-	}
+
+    /**
+     * Returns the operation name.
+     * 
+     * @return the operation name
+     */
+    public String getOperationName()
+    {
+        return operationName;
+    }
+
+
+    /**
+     * Returns the processors.
+     * 
+     * @return the processors
+     */
+    public List<PipelineExecutorIntf> getProcesssors()
+    {
+        return processsors;
+    }
 }

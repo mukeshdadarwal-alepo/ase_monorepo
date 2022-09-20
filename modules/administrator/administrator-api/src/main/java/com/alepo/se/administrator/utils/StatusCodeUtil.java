@@ -49,7 +49,7 @@ public class StatusCodeUtil implements StatusCodeService
      */
     public StatusCodeUtil()
     {
-        logger.info("StatusCodeUtil is reading the ResourceBundle" + INSTANCE);
+        logger.info("StatusCodeUtil is reading the ResourceBundle");
     }
 
 
@@ -179,8 +179,8 @@ public class StatusCodeUtil implements StatusCodeService
         String statusMessage = LanguageUtil.get(locale, languageKey);
         if (statusMessage.equalsIgnoreCase(operationStatusKey))
         {
+            logger.trace("Actual error key" + statusKey);
             statusMessage = LanguageUtil.get(locale, statusKey);
-            logger.debug("Actual error key" + operationStatusKey);
         }
         if (statusMessage.equalsIgnoreCase(statusKey))
         {
@@ -189,7 +189,7 @@ public class StatusCodeUtil implements StatusCodeService
             buffer.append("\n Language entry for '" + languageKey + "' and '" + statusKey + "' key is missing, please add for either.");
             buffer.append(SEPARATOR);
             logger.trace(buffer.toString());
-            logger.debug("Actual error key" + statusKey);
+            logger.debug("Optionally matched error key" + statusKey);
         }
         return statusMessage;
     }

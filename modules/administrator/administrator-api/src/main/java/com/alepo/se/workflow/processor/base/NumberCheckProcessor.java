@@ -7,6 +7,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.petra.string.StringPool;
 
 import java.math.BigDecimal;
 
@@ -14,7 +15,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class NumberCheckProcessor verifies whether the input request contains number.
  */
@@ -38,8 +38,8 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
      * Processes the request.
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -47,10 +47,13 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
         String value = getConfigurationParamName();
         String[] param = value.split(",");
         DelegateResponse response = getNewResponseObject();
-        for (String key : param)
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+        String inputkey = StringPool.BLANK;
+        try
         {
-            try
+            for (String key : param)
             {
+                inputkey = key;
                 if (key.contains(":"))
                 {
                     String key_ = key.split(":")[0];
@@ -70,11 +73,11 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
                     }
                 }
             }
-            catch (AlepoCustomException e)
-            {
-                logger_.error(e.getMessage());
-                response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key).toString(), key);
-            }
+        }
+        catch (AlepoCustomException e)
+        {
+            logger_.error(e.getMessage());
+            response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(inputkey).toString(), inputkey);
         }
         return response;
     }
@@ -107,13 +110,13 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
                 }
                 catch (NumberFormatException nfe)
                 {
-                    response.setStatusKey(operation,BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key_).toString(), key_);
-                    return response;
+                    /// response.setStatusKey(operation,
+                    /// BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key_).toString(),
+                    /// key_);
+                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key_).toString(), key_);
                 }
-                response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
             }
         }
-        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         return response;
     }
 

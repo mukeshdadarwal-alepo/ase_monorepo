@@ -20,6 +20,7 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.PipelineWorkflowComnands;
 import com.alepo.se.utils.logger.PerformanceLogger;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateFactory;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -42,7 +43,10 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
@@ -58,7 +62,6 @@ import org.apache.commons.lang.StringUtils;
 import org.hibernate.exception.ConstraintViolationException;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class PipelineWorkflowUtil contains the utility methods to perform and manage the
  * pipeline work flow operation.
@@ -470,15 +473,21 @@ public class PipelineWorkflowUtil
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
+    // TODO : Duplicate method in DelegateHandler
     private void setContextUser(DelegateContext ctx) throws PortalException, SystemException
     {
-        // TODO:
-        /*
-         * if (UserObjectThreadLocal.getObject() != null) {
-         * ctx.setUser(UserObjectThreadLocal.getObject().getUser()); } else {
-         * ctx.setUser(UserLocalServiceUtil.getDefaultUser(PortalUtil.
-         * getDefaultCompanyId())); }
-         */
+        User user = null;
+        if (UserObjectThreadLocal.getObject() != null)
+        {
+            user = UserObjectThreadLocal.getObject().getUser();
+        }
+        else
+        {
+            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+        }
+        ctx.setUser(user);
+        ctx.setPerformedBy(user.getUserId());
+        ctx.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
     }
 
 

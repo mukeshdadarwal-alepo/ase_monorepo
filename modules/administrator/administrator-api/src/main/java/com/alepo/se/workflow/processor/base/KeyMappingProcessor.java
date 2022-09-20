@@ -16,7 +16,6 @@ import org.osgi.service.component.annotations.Component;
 import java.util.Properties;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class KeyMappingProcessor is used to map the key process request and return the processed map.
  */
