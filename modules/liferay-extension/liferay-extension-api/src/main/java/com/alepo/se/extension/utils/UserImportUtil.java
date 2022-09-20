@@ -260,7 +260,14 @@ public class UserImportUtil
                     emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
                     birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
                     emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
-            user.getExpandoBridge().setAttribute("source", source);
+            try
+            {
+                user.getExpandoBridge().setAttribute("source", source);
+            }
+            catch (RuntimeException e)
+            {
+                logger.warn("Failed to set customfield " + e.getMessage());
+            }
         }
         else
         {
