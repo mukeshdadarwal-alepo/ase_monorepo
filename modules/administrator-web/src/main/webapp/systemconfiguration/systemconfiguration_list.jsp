@@ -99,8 +99,7 @@
 		}		
 	}
 	function updateGroup(elem){
-		var configGroup = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" />',"");
-		modalPopup('Update','<%=groupURL%>&configGroup='+configGroup);
+		modalPopup('Update','<%=groupURL%>&configGroup='+elem);
 		event.stopPropagation();
 		return false;
 	}
