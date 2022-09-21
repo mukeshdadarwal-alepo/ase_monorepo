@@ -47,7 +47,7 @@ public class UserObjectThreadLocal
                 ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
                 User u = UserLocalServiceUtil.getUser(serviceContext.getGuestOrUserId());
                 UserThreadObject thObj = new UserThreadObject(u);
-                thObj.setRemoteIp(serviceContext.getRemoteAddr());
+                thObj.setRemoteIp(serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr()));
                 setObject(thObj);
                 return thObj;
             }
