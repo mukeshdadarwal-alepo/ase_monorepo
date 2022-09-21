@@ -141,9 +141,10 @@ if(groupDeleted){
 			<input type="submit" id="save-button"  value="<liferay-ui:message key="SAVE"/>" />
 			<input type="button" class="cancel-button" onClick="location.href='<%=renderURL.toString()%>'" value="<liferay-ui:message key="CANCEL"/>" />
 			<% if(recId != 0){%>
-				<input type="button" class="delete-button" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
+				<input type="button" class="btn btn-outline-danger" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
 	 		<% }%>		
 	</div>
+	<br/>
 </form>
 </fieldset>	
 <% if(recId != 0){%>
