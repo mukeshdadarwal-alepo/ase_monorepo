@@ -43,7 +43,7 @@ function onSuccessExecute(data){
 					<td width="5%">
 						<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey().replace(' ', '.')%>"/></label>
 					</td>
-					<td>
+					<td class="flex">
 						<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
 						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
 						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
