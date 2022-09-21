@@ -498,21 +498,4 @@ public final class CommonUtils
             return false;
         }
     }
-
-
-    public static String getRealIpFromRequest(HttpServletRequest request)
-    {
-        if (StringUtils.isNotEmpty(GetterUtil.getString(request.getHeader("X-Forwarded-For"))))
-        {
-            return GetterUtil.getString(request.getHeader("X-Forwarded-For"));
-        }
-        else if (StringUtils.isNotEmpty(GetterUtil.getString(request.getHeader("HTTP_X_FORWARDED_FOR"))))
-        {
-            return GetterUtil.getString(request.getHeader("HTTP_X_FORWARDED_FOR"));
-        }
-        else
-        {
-            return request.getRemoteAddr();
-        }
-    }
 }
