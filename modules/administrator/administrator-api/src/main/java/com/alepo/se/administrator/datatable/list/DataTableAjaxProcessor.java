@@ -175,7 +175,11 @@ public class DataTableAjaxProcessor
         {
             resultQuery = resultQuery.split("order")[0];
         }
-        resultQuery = resultQuery.replace("SELECT_CLAUSE", "count(*)");
+        if (resultQuery.contains("group"))
+        {
+            resultQuery = resultQuery.split("group")[0];
+        }
+        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
         return resultQuery.trim();
     }
 
@@ -189,13 +193,13 @@ public class DataTableAjaxProcessor
             try
             {
                 QueryContext queryContext = new QueryContextImpl(queryId);
-                queryContext.setCustomQuery(getCountQuery(newQuery));
+                queryContext.setCustomQuery(getCountQuery(newQuery.toLowerCase()));
                 queryContext.setStartCount(0);
                 queryContext.setMaxCount(1);
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
                 totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
             }
-            catch (SystemException | QueryNotFoundException e)
+            catch (Exception e)
             {
                 // Hack to display Pagination , in case of exception
                 if (itemsSize < amount)
