@@ -42,6 +42,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -565,7 +566,10 @@ public class DelegateHandler implements DelegateHandlerService
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
-        ctx.setSource(deriveSourceFromUser(user));
+        if (StringUtils.isEmpty(ctx.getSource()))
+        {
+            ctx.setSource(deriveSourceFromUser(user));
+        }
     }
 
 

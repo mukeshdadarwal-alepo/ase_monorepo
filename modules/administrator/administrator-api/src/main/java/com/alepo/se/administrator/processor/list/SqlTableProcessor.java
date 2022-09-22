@@ -29,7 +29,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
@@ -229,11 +228,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
     private String getCountQuery(String resultQuery)
     {
-        if (resultQuery.contains("order"))
+        if (resultQuery.toLowerCase().contains("order"))
         {
-            resultQuery = resultQuery.split("order")[0];
+            resultQuery = resultQuery.toLowerCase().split("order")[0];
         }
-        resultQuery = resultQuery.replace("[SELECT_CLAUSE]", "count(*)");
+        if (resultQuery.toLowerCase().contains("group"))
+        {
+            resultQuery = resultQuery.toLowerCase().split("group")[0];
+        }
+        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
         return resultQuery.trim();
     }
 
