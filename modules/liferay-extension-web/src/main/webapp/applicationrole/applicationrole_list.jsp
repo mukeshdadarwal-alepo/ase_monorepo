@@ -67,7 +67,7 @@ function getEditUrl(pKey)
 	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true"
 	deleteCMD ="deleteRole" 
-	popupWidthHeight = "700,390">
+	popupWidthHeight = "700,415">
 	<fnrender columnIndex="1">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
