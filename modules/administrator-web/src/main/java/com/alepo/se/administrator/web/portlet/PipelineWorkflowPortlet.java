@@ -108,8 +108,7 @@ public class PipelineWorkflowPortlet extends GenericPortlet
      */
     private ActionResponseClass processReInitialize()
     {
-        DelegateHandler.getInstance();
-        // sendUpdateNotification();
+        DelegateHandler.getInstance().initializePipeline();
         return new ActionResponseClass(0, "Operations reinitialized successfully");
     }
 

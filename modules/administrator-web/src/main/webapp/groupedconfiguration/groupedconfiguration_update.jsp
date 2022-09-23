@@ -15,7 +15,7 @@ jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
 });
 function onSuccessExecute(data){
-	oTableSystemConfiguration.fnDraw(false);
+	parent.oTableSystemConfiguration.draw(false);
 }
 </script>
 <fieldset>
