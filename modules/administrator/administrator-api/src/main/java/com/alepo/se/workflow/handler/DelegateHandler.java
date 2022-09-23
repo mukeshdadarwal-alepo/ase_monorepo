@@ -12,6 +12,7 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.annotations.Loggable;
@@ -30,6 +31,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
@@ -566,10 +568,7 @@ public class DelegateHandler implements DelegateHandlerService
         }
         ctx.setUser(user);
         ctx.setPerformedBy(user.getUserId());
-        if (StringUtils.isEmpty(ctx.getSource()))
-        {
-            ctx.setSource(deriveSourceFromUser(user));
-        }
+        ctx.setSource(deriveSourceFromUser(user));
     }
 
 
@@ -609,13 +608,25 @@ public class DelegateHandler implements DelegateHandlerService
         String source = StringPool.BLANK;
         try
         {
-            int type = user.getExpandoBridge().getAttributeType("source");
-            if (type == ExpandoColumnConstants.STRING_ARRAY)
+            Map<String, String> headers = ServiceContextThreadLocal.getServiceContext().getHeaders();
+            if (headers.containsKey("user-agent") && headers.get("user-agent").contains("Mozilla"))
             {
-                String[] value = (String[]) user.getExpandoBridge().getAttribute("source");
-                String[] defaultValue = (String[]) user.getExpandoBridge().getAttributeDefault("source");
-                Optional<String> sourceOptional = Arrays.stream(defaultValue).filter(item -> value[0].equalsIgnoreCase(item)).findFirst();
-                source = sourceOptional.isPresent() ? sourceOptional.get() : user.getFullName();
+                source = StringPoolExt.SOURCE_ADMIN;
+            }
+            else
+            {
+                int type = user.getExpandoBridge().getAttributeType("source");
+                if (type == ExpandoColumnConstants.STRING_ARRAY)
+                {
+                    String[] value = (String[]) user.getExpandoBridge().getAttribute("source");
+                    String[] defaultValue = (String[]) user.getExpandoBridge().getAttributeDefault("source");
+                    Optional<String> sourceOptional = Arrays.stream(defaultValue).filter(item -> value[0].equalsIgnoreCase(item)).findFirst();
+                    source = sourceOptional.isPresent() ? sourceOptional.get() : user.getFullName();
+                }
+                if (StringUtils.isEmpty(source))
+                {
+                    source = user.getFullName();
+                }
             }
         }
         catch (RuntimeException e)
