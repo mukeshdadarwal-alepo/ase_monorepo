@@ -17,6 +17,8 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -202,6 +204,8 @@ public class RestConverter
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
                         "System user account is not Active");
             }
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            serviceContext.setUserId(user.getUserId());
             if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE,
@@ -209,6 +213,9 @@ public class RestConverter
             }
             context.setOperationCode(operation);
             context.getKeyparamMap().putAll(keyparamMap);
+            context.setUser(user);
+            context.setPerformedBy(user.getUserId());
+            context.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
         }
         catch (PortalException e)
         {
