@@ -4,6 +4,8 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.rest.api.pojo.RestResponse;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.KeyParam;
@@ -204,13 +206,15 @@ public class RestConverter
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
                         "System user account is not Active");
             }
-            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
             if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
             {
                 throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE,
                         "Insufficient Role - API - [subsystemId=" + user.getUserId() + "]");
             }
+            ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+            serviceContext.setUserId(user.getUserId());
+            UserObjectThreadLocal.setObject(
+                    new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             context.setOperationCode(operation);
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
