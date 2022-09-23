@@ -57,10 +57,10 @@ public class SystemConfigurationPortlet extends GenericPortlet
             String cmd = ParamUtil.getString(req, StringPoolExt.CMD, StringPool.BLANK);
             if ("updateGroup".equalsIgnoreCase(cmd))
             {
-                String[] subsystemIndex = UIHelper.getStringValues(req, "subsystemIndex");
-                String[] configKey = UIHelper.getStringValues(req, "configKey");
-                String[] configGroup = UIHelper.getStringValues(req, "configGroup");
-                String[] configValue = UIHelper.getStringValues(req, "configValue");
+                String[] subsystemIndex = ParamUtil.getStringValues(req, "subsystemIndex");
+                String[] configKey = ParamUtil.getStringValues(req, "configKey");
+                String[] configGroup = ParamUtil.getStringValues(req, "configGroup");
+                String[] configValue = ParamUtil.getStringValues(req, "configValue");
                 logger.debug("From request subsystemIndex=" + Arrays.toString(subsystemIndex) + ", configKey=" + Arrays.toString(configKey)
                         + ", configGroup=" + Arrays.toString(configGroup) + ", configValue" + Arrays.toString(configValue));
                 SystemConfigurationsPK systemConfigurationsPK = new SystemConfigurationsPK();
@@ -159,7 +159,7 @@ public class SystemConfigurationPortlet extends GenericPortlet
         try
         {
             SystemConfigurationsLocalServiceUtil.clearCache();
-            String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
+            String[] pKeys = ParamUtil.getStringValues(req, StringPoolExt.DELETEITEM);
             logger.info("Deleting configurations for " + Arrays.toString(pKeys));
             Map<String, String[]> parameterMap = new HashMap<String, String[]>();
             parameterMap.put("pKeys", pKeys);
