@@ -171,13 +171,13 @@ public class DataTableAjaxProcessor
 
     private String getCountQuery(String resultQuery)
     {
-        if (resultQuery.contains("order"))
+        if (resultQuery.contains("order by"))
         {
-            resultQuery = resultQuery.split("order")[0];
+            resultQuery = resultQuery.split("order by")[0];
         }
-        if (resultQuery.contains("group"))
+        if (resultQuery.contains("group by"))
         {
-            resultQuery = resultQuery.split("group")[0];
+            resultQuery = resultQuery.split("group by")[0];
         }
         resultQuery = "select count(*) from" + resultQuery.split("from")[1];
         return resultQuery.trim();

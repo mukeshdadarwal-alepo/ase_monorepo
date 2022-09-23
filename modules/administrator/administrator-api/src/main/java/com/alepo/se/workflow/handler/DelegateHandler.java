@@ -196,7 +196,7 @@ public class DelegateHandler implements DelegateHandlerService
      * 
      * @throws Exception the exception
      */
-    private void initializePipeline()
+    public void initializePipeline()
     {
         Map<String, PipelineOperationVO> allOperations = PipelineWorkflowUtil.getInstance().getAllOperations();
         // Importing file if not already imported

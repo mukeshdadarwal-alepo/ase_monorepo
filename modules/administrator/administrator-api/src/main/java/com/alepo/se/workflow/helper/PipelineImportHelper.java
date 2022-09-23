@@ -151,6 +151,6 @@ public class PipelineImportHelper
 
     public void initializePipeline()
     {
-        DelegateHandler.getInstance();
+        DelegateHandler.getInstance().initializePipeline();
     }
 }
