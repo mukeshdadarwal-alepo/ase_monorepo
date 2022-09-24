@@ -213,6 +213,7 @@ public class KeycloakImpl implements KeycloakService
                     keycloakUserResource.update(user);
                     //
                     updateKeycloakUserRole(userObj, keycloakUserResource);
+                    changePassword(userObj, userObj.getPassword(), false);
                 }
                 else
                 {
