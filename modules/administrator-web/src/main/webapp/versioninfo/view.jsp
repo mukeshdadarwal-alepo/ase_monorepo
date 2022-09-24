@@ -39,23 +39,23 @@
 			<td>
 				<Table class="taglib-search-iterator" width="100%">
 					<tr>
-						<td width="15%"><label><liferay-ui:message key="VERSION"/></label></td>
+						<td width="25%"><label><liferay-ui:message key="VERSION"/></label></td>
 						<td><H4><%=props.getProperty("module.label") %></H4></td>
 					</tr>
 					<tr>
-						<td width="15%"><label><liferay-ui:message key="REVISION"/></label></td>
+						<td width="25%"><label><liferay-ui:message key="REVISION"/></label></td>
 						<td><H4><%=props.getProperty("module.revision") %></H4></td>
 					</tr>
 					<tr>
-						<td width="15%"><label><liferay-ui:message key="REPOSITORY_BRANCH"/></label></td>
+						<td width="25%"><label><liferay-ui:message key="REPOSITORY_BRANCH"/></label></td>
 						<td><H4><%=props.getProperty("module.branch") %></H4></td>
 					</tr>
 					<tr>
-						<td width="15%"><label><liferay-ui:message key="NUMBER_OF_SUB_MODULES"/></label></td>
+						<td width="25%"><label><liferay-ui:message key="NUMBER_OF_SUB_MODULES"/></label></td>
 						<td><H4><%=packages.size() %></H4></td>
 					</tr>
 					<tr>
-						<td width="15%"><label ><liferay-ui:message key="BUILD_DATE"/></label></td>
+						<td width="25%"><label ><liferay-ui:message key="BUILD_DATE"/></label></td>
 						<td><H4><%=props.getProperty("build.date") %><H4></td>
 					</tr>
 				</table>
