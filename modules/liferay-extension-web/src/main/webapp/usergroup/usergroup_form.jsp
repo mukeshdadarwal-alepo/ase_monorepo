@@ -78,7 +78,7 @@ if(groupDeleted){
  function onSuccessExecute(data)
 	{
 	 if(data.entity == null){
-		 window.location = '<%=cancelURL%>';	 
+		 
 	 }else{
 		 getEditUrl(data.entity.UserGroupId);
 	 }	 	
@@ -108,9 +108,9 @@ if(groupDeleted){
 <form id="alepo-usergroup-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
 	<table class="taglib-search-iterator" style="width:70%">					
 		<tr <%=getDisplay("userGroupName")%>>
-			<td width="25%"><label><liferay-ui:message key="USERGROUPNAME"/><%=getRequiredFont("userGroupName")%></label></td>
+			<td width="25%"><label><liferay-ui:message key="USERGROUPNAME"/><%=getRequiredFont("userGroupName")%> <font color="red">*</font> </label></td>
 			<td width="25%">
-				<input type="text" name="<portlet:namespace/>name" value="<%=group.getName() %>" class="<%=getRequiredClass("userGroupName")%>" <%=getDisabled("userGroupName")%>  />
+				<input type="text" name="<portlet:namespace/>name" value="<%=group.getName() %>" class="<%=getRequiredClass("userGroupName")%> required" <%=getDisabled("userGroupName")%>  />
 			</td>						
 			<td width="50%" colspan="2">&nbsp;
 			</td>					
@@ -128,7 +128,7 @@ if(groupDeleted){
 					<label><liferay-ui:message key="USERGROUPDESCRIPTION"/><%=getRequiredFont("userGroupDescription")%></label>
 				</td>
 				<td >
-					<textarea name="<portlet:namespace/>description" maxchars="1024" maxlength="1024" class="<%=getRequiredClass("userGroupDescription")%>" <%=getDisabled("userGroupDescription")%>  ><%=group.getDescription() %></textarea>
+					<textarea name="<portlet:namespace/>description" maxchars="1024" maxlength="1024" style="width:75%;height:90px;" class="<%=getRequiredClass("userGroupDescription")%>" <%=getDisabled("userGroupDescription")%>  ><%=group.getDescription() %></textarea>
 			</td>
 			<td colspan="2">&nbsp;
 			</td>		
@@ -141,9 +141,10 @@ if(groupDeleted){
 			<input type="submit" id="save-button"  value="<liferay-ui:message key="SAVE"/>" />
 			<input type="button" class="cancel-button" onClick="location.href='<%=renderURL.toString()%>'" value="<liferay-ui:message key="CANCEL"/>" />
 			<% if(recId != 0){%>
-				<input type="button" class="delete-button" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
+				<input type="button" class="btn btn-outline-danger" value="<liferay-ui:message key="DELETE_USERGROUP"/>" onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}"/>
 	 		<% }%>		
 	</div>
+	<br/>
 </form>
 </fieldset>	
 <% if(recId != 0){%>

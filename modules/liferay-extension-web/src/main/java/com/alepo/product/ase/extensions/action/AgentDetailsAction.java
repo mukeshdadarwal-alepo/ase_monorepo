@@ -511,7 +511,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         List<Phone> phones = UsersAdminUtil.getPhones(actionRequest);
         List<Website> websites = UsersAdminUtil.getWebsites(actionRequest);
         List<AnnouncementsDelivery> announcementsDeliveries = getAnnouncementsDeliveries(actionRequest);
+        //Configuring the CustomFields
+        String source = ParamUtil.getString(actionRequest, "source");
         ServiceContext serviceContext = ServiceContextFactory.getInstance(User.class.getName(), actionRequest);
+        if (!source.isEmpty()) {
+        serviceContext.getExpandoBridgeAttributes().putIfAbsent("source", source);
+        }
         User user = null;
         String oldScreenName = StringPoolExt.BLANK;
         
