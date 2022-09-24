@@ -194,7 +194,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.info("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
-            KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
+            KeycloakUtil.getInstance().changePassword(user, password1, false);
             user = super.updatePassword(userId, password1, password2, passwordReset);
             return user;
         }
