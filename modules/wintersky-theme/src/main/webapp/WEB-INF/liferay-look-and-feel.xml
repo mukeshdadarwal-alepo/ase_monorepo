@@ -34,7 +34,7 @@
 		</roles>
 		<color-scheme id="01" name="Alepo Default">
 	       <default-cs>true</default-cs>
-	       <css-class>default</css-class>
+	       <css-class>light</css-class>
 	       <color-scheme-images-path>
 	           ${images-path}/color_schemes/${css-class}
 	       </color-scheme-images-path>
