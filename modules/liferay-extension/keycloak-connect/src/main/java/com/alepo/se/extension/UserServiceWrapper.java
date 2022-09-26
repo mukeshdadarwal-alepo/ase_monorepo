@@ -175,7 +175,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.updateUser() 1" + serviceContext.getExpandoBridgeAttributes());
+            _logger.info("UserServiceWrapper.updateUser() 2" + serviceContext.getExpandoBridgeAttributes());
             User user = super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
                     screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
