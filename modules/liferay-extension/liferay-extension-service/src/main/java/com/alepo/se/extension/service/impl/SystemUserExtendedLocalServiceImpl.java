@@ -111,7 +111,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
         {
             user = UserLocalServiceUtil.addUser(creatorId, companyId, false, password1, password2, autoScreenName, screenName, emailAddress,
                     locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle,
-                    new long[]{}, organizationIds, new long[]{}, userGroupIds, sendEmail, serviceContext);
+                    groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
             user.setLanguageId(languageId);
             user.setTimeZoneId(timeZoneId);
             UserLocalServiceUtil.updateUser(user);
@@ -139,11 +139,6 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
                 GroupLocalServiceUtil.addUserGroups(user.getUserId(), groupIds);
             }
             addSystemUserExtended(systemUserExtended);
-            if (!keycloakRequest)
-            {
-                //TODO: Keycloak code to be handled
-                //KeyCloakUtil.addKeycloakUser(user, password1, systemUserExtended);
-            }
             return user;
         }
         catch (Exception ex)
@@ -226,8 +221,6 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             {
                 throw e;
             }
-            //TODO: Keycloak code to be handled
-            //KeyCloakUtil.updateKeycloakUser(user, systemUserExtended);
             return user;
         }
         catch (Exception ex)
@@ -303,8 +296,6 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
         try
         {
             deleteSystemUserExtended(userId);
-            //TODO: Keycloak code to be handled
-            //KeyCloakUtil.deleteUser(user);
             UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
             ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) user);
         }

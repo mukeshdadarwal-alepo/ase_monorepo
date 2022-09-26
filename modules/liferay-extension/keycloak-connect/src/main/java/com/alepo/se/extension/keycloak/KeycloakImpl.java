@@ -313,7 +313,7 @@ public class KeycloakImpl implements KeycloakService
                 // attributes.put("affiliateId",
                 // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 // user.setAttributes(attributes);
-                user.setEnabled(true);
+                user.setEnabled(user.isEnabled());
                 Response result = keycloak.realm(getClientRealm()).users().create(user);
                 if (result.getStatus() != 201)
                 {
@@ -468,5 +468,12 @@ public class KeycloakImpl implements KeycloakService
     public String getClientId()
     {
         return clientId;
+    }
+
+
+    @Override
+    public void deleteRole(Role role)
+    {
+        keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
     }
 }
