@@ -188,6 +188,13 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             throw e;
         }
     }
+    
+    @Override
+    public User updateUser(User user) {
+        super.updateUser(user);
+        KeycloakUtil.getInstance().updateUserStatus(user, user.isActive());
+        return user;
+    }
 
 
     @Override
