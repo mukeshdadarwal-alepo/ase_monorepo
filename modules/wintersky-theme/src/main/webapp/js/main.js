@@ -34,6 +34,8 @@ Liferay.Portlet.ready(function(_portletId, _node) {
  */
 Liferay.on('allPortletsReady', function() {
 	// Search Panel fields are aligned
+	jQuery('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
+	
 	jQuery('#search-list-panel .taglib-search-iterator tr').css('display','inline-flex');
 	jQuery('#search-list-panel .taglib-search-iterator td').css('display','inline-flex');
 	//
