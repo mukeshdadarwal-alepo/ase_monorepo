@@ -1,5 +1,6 @@
 package com.alepo.se.administrator.datatable.list;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -16,9 +17,11 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.DateUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
+import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -148,19 +151,11 @@ public class DataTableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, newQuery);
                 logger.info("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
-                // Hack to display Pagination even without getting the count
-                if (items.size() < amount)
-                {
-                    result.put("recordsTotal", startIndex + items.size());
-                    result.put("recordsFiltered", startIndex + items.size());
-                }
-                else
-                {
-                    result.put("recordsTotal", startIndex + items.size() + 1);
-                    result.put("recordsFiltered", startIndex + items.size() + 1);
-                }
+                result.put("recordsTotal", totalRecords);
+                result.put("recordsFiltered", totalRecords);
                 // result.put("actual_records", startIndex + items.size());
                 result.put("draw", ParamUtil.getInteger(request, "draw"));
             }
@@ -171,6 +166,66 @@ public class DataTableAjaxProcessor
             logger.debug(e);
         }
         return result;
+    }
+
+
+    private String getCountQuery(String resultQuery)
+    {
+        if (resultQuery.contains("order by"))
+        {
+            resultQuery = resultQuery.split("order by")[0];
+        }
+        if (resultQuery.contains("group by"))
+        {
+            resultQuery = resultQuery.split("group by")[0];
+        }
+        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
+        return resultQuery.trim();
+    }
+
+
+    private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
+    {
+        long totalRecords = 0;
+        boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
+        if (returnTotalRecordsCount)
+        {
+            try
+            {
+                QueryContext queryContext = new QueryContextImpl(queryId);
+                queryContext.setCustomQuery(getCountQuery(newQuery.toLowerCase()));
+                queryContext.setStartCount(0);
+                queryContext.setMaxCount(1);
+                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+            }
+            catch (Exception e)
+            {
+                // Hack to display Pagination , in case of exception
+                if (itemsSize < amount)
+                {
+                    totalRecords = startIndex + itemsSize;
+                }
+                else
+                {
+                    totalRecords = startIndex + itemsSize + 1;
+                }
+            }
+        }
+        else
+        {
+            // Hack to display Pagination even without getting the count in case of
+            // configuration is disabled
+            if (itemsSize < amount)
+            {
+                totalRecords = startIndex + itemsSize;
+            }
+            else
+            {
+                totalRecords = startIndex + itemsSize + 1;
+            }
+        }
+        return totalRecords;
     }
 
 
