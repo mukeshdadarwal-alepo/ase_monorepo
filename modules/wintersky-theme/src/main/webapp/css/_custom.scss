@@ -231,10 +231,6 @@ ul .dropdown-menu {
 	padding: 12px;
 }
 
-.breadcrumb {
-	background-color: white;
-}
-
 #main-content {
 	background-image: url(/wintersky-theme/images/ase/custom/body_bg.png) center top repeat-y rgb(88, 126, 149);
 }
@@ -343,4 +339,8 @@ ul.child-menu {
     color: #6b6c7e;
     font-size: 1.2rem;
     font-weight: 600;
+}
+table.dataTable thead th {
+    background-color: #dce7fe;
+    color: #000;
 }
