@@ -12,7 +12,6 @@
     if(license!=null){
 %>		
 <fieldset class="info crudform">
-	<div> 
 		<legend><liferay-ui:message key="SERVER_INFORMATION" /></legend>
 			
 		<table class="taglib-search-iterator">
@@ -45,6 +44,10 @@
 				<td colspan="2" nowrap="nowrap"><div style="font-weight: normal;"><%=LicenseValidator.getInstance().getLicenseState() %></div></td>
 			</tr>
 		</table>
-		</div>
 	</fieldset>
 <%}%>
+<style>
+#portlet_licenseinformation_WAR_administrator fieldset {
+  height : 215px
+}
+</style>
