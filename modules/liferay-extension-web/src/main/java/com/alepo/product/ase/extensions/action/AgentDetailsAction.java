@@ -649,7 +649,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         }
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
-        UserLocalServiceUtil.updateUser(user);
+        UserLocalServiceUtil.updateStatus(user.getUserId(), status, serviceContext);
         UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         return new Object[] {user, oldScreenName};
