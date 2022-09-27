@@ -503,7 +503,7 @@ function onSuccessExecute(data){
 				<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
 					<option></option>
 				</select>
-				<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary addbuttonimg valid" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+				<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary addbuttonimg" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
 			</td>
 		</tr>
 		<tr>
@@ -545,7 +545,7 @@ function onSuccessExecute(data){
 					</option>
 				</select>
 				<input type="text" id="value" style="width: 168px;" name="<portlet:namespace/>value" disabled="disabled"/>
-				<input type="button" class="btn btn-outline-secondary addbuttonimg valid" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+				<input type="button" class="btn btn-outline-secondary addbuttonimg" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
 			</td>
 		</tr>
 	</table>
