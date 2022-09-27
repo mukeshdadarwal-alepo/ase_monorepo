@@ -1,9 +1,11 @@
 package com.alepo.se.theme;
 
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -15,6 +17,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -34,7 +38,30 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("globalTimeFormat", globalTimeFormat());
         contextObjects.put("globalServerDateTime", globalServerDateTime());
         contextObjects.put("calendarDateFormat", calendarDateFormat());
-        
+        contextObjects.put("user_roles", getUserRoles(httpServletRequest));
+    }
+
+
+    private String getUserRoles(HttpServletRequest httpServletRequest)
+    {
+        try
+        {
+            List<String> roleSubTypeList = Arrays.asList("Affiliate Admin", "System Admin");
+            ThemeDisplay themeDisplay = (ThemeDisplay) httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY);
+            Stream<Role> stream = themeDisplay.getUser().getRoles().stream().filter(role -> roleSubTypeList.contains(role.getSubtype()));
+            if (stream.count() > 0)
+            {
+                return StringPool.BLANK;
+            }
+            else
+            {
+                return "Roles: " + stream.map(role -> role.getName()).collect(Collectors.joining(", "));
+            }
+        }
+        catch (Exception e)
+        {
+            return StringPool.BLANK;
+        }
     }
 
 
@@ -93,7 +120,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         }
         return dateFormat;
     }
-    
+
 
     private String calendarDateFormat()
     {
