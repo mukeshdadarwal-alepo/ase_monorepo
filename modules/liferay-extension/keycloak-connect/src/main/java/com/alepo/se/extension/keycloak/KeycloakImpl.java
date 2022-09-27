@@ -314,7 +314,7 @@ public class KeycloakImpl implements KeycloakService
                 // attributes.put("affiliateId",
                 // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 // user.setAttributes(attributes);
-                user.setEnabled(user.isEnabled());
+                user.setEnabled(true);
                 Response result = keycloak.realm(getClientRealm()).users().create(user);
                 if (result.getStatus() != 201)
                 {

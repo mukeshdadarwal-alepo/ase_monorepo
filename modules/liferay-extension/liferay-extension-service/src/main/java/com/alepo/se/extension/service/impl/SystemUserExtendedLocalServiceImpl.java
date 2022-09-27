@@ -188,7 +188,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             User user = null;
             user = UserLocalServiceUtil.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion,
                     reminderQueryAnswer, screenName, emailAddress, false, new byte[]{}, languageId, timeZoneId, greeting, comments, firstName, middleName,
-                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle, new long[]{}, organizationIds, new long[]{}, userGroupRoles, userGroupIds,
+                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds,
                     serviceContext);
             // addresses, emailAddresses, phones, websites, announcementsDelivers
             PasswordPolicyRelLocalServiceUtil.deletePasswordPolicyRel(User.class.getName(), user.getUserId());
