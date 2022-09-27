@@ -26,4 +26,6 @@ test-results
 /modules
 /modules/**
 /ext
-/ext/**
+configs/*/*/conf/ase/pipeline
+configs/*/*/conf/ase/database
+!**/tomcat*/bin

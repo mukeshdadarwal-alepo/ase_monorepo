@@ -1,2 +1,0 @@
-CREATE DATABASE IF NOT EXISTS lportal character set utf8;
-java -jar liquibase.jar update
