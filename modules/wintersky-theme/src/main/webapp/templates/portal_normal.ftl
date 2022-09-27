@@ -31,7 +31,7 @@
 	</#if>
 </script>
 <div class="d-flex flex-column min-vh-100">
-	<#if show_control_menu?? && show_control_menu==true>
+	<#if show_control_menu>
         <@liferay.control_menu />
     </#if>
 
