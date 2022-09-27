@@ -59,32 +59,10 @@
 								</#if>
 							</div>
 							
-							<#if is_signed_in>
-							<div class="autofit-col autofit-col-expand">
-									<div class="justify-content-md-end mr-4 navbar-form">
-										<label class="user-info-name" >${user_name}</label>
-									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
-									<label class="user-info-role">${user_roles}</label>
-									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
-									 <label class="server-date-time">${globalServerDateTime}</label> 
-									</div>
-							</div>
-							</#if>
-							
 							<div class="autofit-col">
 								<@liferay.user_personal_bar />
 							</div>
-							<#if is_signed_in>
-							<div class="autofit-col">
-								<@liferay_portlet["runtime"]
-												defaultPreferences=default_preferences
-												portletProviderAction=portletProviderAction.VIEW
-												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
-									</div>
-							</div>
-							</#if>
+							
 						</div>
 					</div>
 				</div>
