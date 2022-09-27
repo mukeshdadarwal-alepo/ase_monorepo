@@ -189,14 +189,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         }
     }
     
-    @Override
-    public User updateUser(User user) {
-        super.updateUser(user);
-        KeycloakUtil.getInstance().updateUserStatus(user, user.isActive());
-        return user;
-    }
-
-
+    
     @Override
     public User updatePassword(long userId, String password1, String password2, boolean passwordReset)
             throws com.liferay.portal.kernel.exception.PortalException
