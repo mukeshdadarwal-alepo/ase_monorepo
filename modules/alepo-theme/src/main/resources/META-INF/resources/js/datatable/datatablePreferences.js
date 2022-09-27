@@ -9,6 +9,11 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"</div></form>";
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
+	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
+	$('.dataTables_paginate').addClass('btn-group btn-group-toggle');
+	$('.paginate_button').addClass('btn btn-outline-primary btn-sm').removeClass('paginate_button');
+	$('.btn-group-toggle .current').removeClass('btn-outline-primary').addClass('btn-primary');
+	
 	var dtTable = $('#' + tableId).DataTable();
 	//
 	var dataObj = new Array();
