@@ -470,4 +470,11 @@ public class KeycloakImpl implements KeycloakService
     {
         return clientId;
     }
+
+
+    @Override
+    public void deleteRole(Role role)
+    {
+        keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
+    }
 }
