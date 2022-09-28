@@ -2,23 +2,22 @@
 sourceCompatibility = '11.0'
 targetCompatibility = '11.0'
 buildscript {
-  repositories {
-    jcenter()
-  }
-
-  dependencies {
-    classpath 'com.palominolabs.gradle.task:gradle-git-clone-task:0.0.2'
-  }
+	repositories {
+		jcenter()
+		maven {
+		  url "https://plugins.gradle.org/m2/"
+		}
+	}
+	dependencies {
+		classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
+	}
+}
+allprojects {
+   apply plugin: "com.gorylenko.gradle-git-properties"
 }
 project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
-
-task cloneSomeRepo(type: com.palominolabs.gradle.task.git.clone.GitCloneTask) {
-  dir = file("$buildDir/some-repo")
-  uri = 'git@github.com:palominolabs/gradle-git-clone-task-demo-repo.git'
-  treeish = 'v2' // a commit hash, or tag name, or branch name (with remote prefix, like 'origin/master')
-}
 
 task copyPipelineFile(type: Copy) {
      from ('modules/aaa-server/aaa-server-api/src/main/resources') {
