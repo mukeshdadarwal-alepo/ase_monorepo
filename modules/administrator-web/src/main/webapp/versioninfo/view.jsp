@@ -77,6 +77,7 @@
 				<th><liferay-ui:message key="PLUGIN_NAME"/></th>
 				<th><liferay-ui:message key="REPOSITORY_BRANCH"/></th>
 				<th><liferay-ui:message key="BUILD_DATE"/></th>
+				<th><liferay-ui:message key="TAGS"/></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -96,6 +97,7 @@
 				<td><%=versionInfo.getPluginName()%></td>
 				<td><%=versionInfo.getBranch()%></td>
 				<td><%=versionInfo.getBuildOn()%></td>
+				<td><%=versionInfo.getTags()%></td>
 			</tr>
 			<%
 			    }
