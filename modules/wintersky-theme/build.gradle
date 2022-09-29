@@ -11,6 +11,7 @@ buildscript {
 }
 plugins {
     id "org.sonarqube" version "3.4.0.2513"
+    id "com.gorylenko.gradle-git-properties" version "2.4.1"
 }
 sonarqube {
     properties {
