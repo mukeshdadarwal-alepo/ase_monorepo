@@ -106,7 +106,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
         else if (cmd != null && cmd.equals("deleteRole"))
         {
             _logger.debug("In process......................." + req.getParameterMap());
-            String[] pKeys = ParamUtil.getStringValues(req, StringPoolExt.DELETEITEM);
+            String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
             boolean isdeleted = false;
             _logger.debug("pKeys" + ArrayUtils.toString(pKeys));
             if ((pKeys != null) && (pKeys.length != 0))
