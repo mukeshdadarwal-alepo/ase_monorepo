@@ -55,7 +55,7 @@ public class KeycloakLogoutAction implements LifecycleAction
             _log.trace("KeycloakLoginFilter: " + request.getRequestURI());
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-            if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            if (!openIdConnectConfiguration.enabled() || openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
             {
                 _log.warn("No OpenID Connect Providers found.");
                 return;
