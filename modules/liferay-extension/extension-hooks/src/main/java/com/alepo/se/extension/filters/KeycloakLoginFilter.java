@@ -62,7 +62,7 @@ public class KeycloakLoginFilter implements Filter
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
             // Get OpenId Providers
-            if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            if (!openIdConnectConfiguration.enabled() || openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
             {
                 filterChain.doFilter(servletRequest, servletResponse);
                 return;
