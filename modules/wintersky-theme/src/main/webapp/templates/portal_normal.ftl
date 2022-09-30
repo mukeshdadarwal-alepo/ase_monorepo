@@ -31,7 +31,7 @@
 	</#if>
 </script>
 <div class="d-flex flex-column min-vh-100">
-	<#if show_control_menu??>
+	<#if show_control_menu>
         <@liferay.control_menu />
     </#if>
 
@@ -58,10 +58,11 @@
 									</div>
 								</#if>
 							</div>
-
+							
 							<div class="autofit-col">
 								<@liferay.user_personal_bar />
 							</div>
+							
 						</div>
 					</div>
 				</div>

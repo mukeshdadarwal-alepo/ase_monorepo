@@ -91,18 +91,20 @@ body {
 			}
 		}
 	}
-	.search-button{
+
+	.search-button {
 		background: url(/o/wintersky-theme/images/ase/Find.png) no-repeat scroll 5px 50%;
 		padding-left: 25px !important;
 	}
-	.ui-datepicker-trigger{
+
+	.ui-datepicker-trigger {
 		width: 30px;
 		height: 30px;
 		margin-top: 5px;
 	}
 }
 
-.btn-group + .info-panel {
+.btn-group+.info-panel {
 	@include media-breakpoint-up(sm) {
 		top: auto;
 	}
@@ -113,100 +115,236 @@ body {
 	color: #fff;
 	margin-top: 1rem;
 
-	> .container {
+	>.container {
 		padding-bottom: 3rem;
 		padding-top: 3rem;
 	}
 }
 
 #alepo-systemconfiguration-form input.form-control {
-    width: 90% !important;
+	width: 90% !important;
 }
+
 .yui3-widget-hd.modal-header {
-    color: var(--btn-outline-primary-color);
-    border-color: var(--btn-outline-primary-border-color);
-    background-color: var(--btn-outline-primary-hover-background-color);
+	color: var(--btn-outline-primary-color);
+	border-color: var(--btn-outline-primary-border-color);
+	background-color: var(--btn-outline-primary-hover-background-color);
 }
 
 
 .loadingdiv {
-    background-image: url(/o/wintersky-theme/images/ase/loading.gif);
-    height: 100px;
+	background-image: url(/o/wintersky-theme/images/ase/loading.gif);
+	height: 100px;
 	background-repeat: no-repeat;
 	background-position: center;
 }
 
-.savebuttonimg
-{
-    background: url("/o/wintersky-theme/images/ase/Database.png") 5px 50% no-repeat scroll ;
-    padding-right: 15px;
-    padding-left: 25px !important;
-}
-
-.addbuttonimg
-{
-    padding-right: 15px;
-    padding-left: 25px !important;
-    background: url("/o/wintersky-theme/images/ase/Create.png") 5px 50% no-repeat scroll ;
-}
-
-.resetbuttonimg
-{
-    background: url("/o/wintersky-theme/images/ase/Sync.png") 5px 50% no-repeat scroll;
-    padding-right: 15px;
-    padding-left: 25px !important;
-}
-
-.delete-button , #delete-button
-{
-    background: url("/o/wintersky-theme/images/ase/Trash.png") 5px 50% no-repeat scroll ;
-    padding-right: 15px;
-    padding-left: 25px !important;
-}
-
-.hide-searchbuttonimg
-{
-    background: url("/o/wintersky-theme/images/ase/minimize.png") 5px 50% no-repeat scroll ;
-    padding-right: 15px;
-    padding-left: 25px !important;
-}
-
-.import-exportbuttonimg
-{
-    background: url("/o/wintersky-theme/images/ase/Script.png") 5px 50% no-repeat scroll ;
-    padding-right: 15px;
-    padding-left: 25px !important;
-}
-
-.editbuttonimg
-{
-	background: url('/o/wintersky-theme/images/ase/Modify.png') no-repeat scroll 5px 50%  ;
+.savebuttonimg {
+	background: url("/o/wintersky-theme/images/ase/Database.png") 5px 50% no-repeat scroll;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
 
-.cancel-buttonimg
-{
-	background: url('/o/wintersky-theme/images/ase/Cancel_.png') no-repeat scroll 5px 50% ;
+.addbuttonimg {
+	padding-right: 15px;
+	padding-left: 25px !important;
+	background: url("/o/wintersky-theme/images/ase/Create.png") 5px 50% no-repeat scroll;
+}
+
+.resetbuttonimg {
+	background: url("/o/wintersky-theme/images/ase/Sync.png") 5px 50% no-repeat scroll;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
 
-.searchbuttonimg
-{
-	background: url('/o/wintersky-theme/images/ase/Find.png') no-repeat scroll 5px 50%  ;
+.delete-button,
+#delete-button {
+	background: url("/o/wintersky-theme/images/ase/Trash.png") 5px 50% no-repeat scroll;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
 
-.updatebuttonimg
-{
+.hide-searchbuttonimg {
+	background: url("/o/wintersky-theme/images/ase/minimize.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.import-exportbuttonimg {
+	background: url("/o/wintersky-theme/images/ase/Script.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.editbuttonimg {
+	background: url('/o/wintersky-theme/images/ase/Modify.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.cancel-buttonimg {
+	background: url('/o/wintersky-theme/images/ase/Cancel_.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.searchbuttonimg {
+	background: url('/o/wintersky-theme/images/ase/Find.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.updatebuttonimg {
 	background: url('/o/wintersky-theme/images/ase/Update.png') no-repeat scroll 5px 50%;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
 
 .view-buttonimg {
-	background: url('/o/wintersky-theme/images/ase/Text.png') no-repeat scroll 5px 50% ;
+	background: url('/o/wintersky-theme/images/ase/Text.png') no-repeat scroll 5px 50%;
 	padding-left: 25px !important;
+}
+
+
+/**  Color scheme specific css  starts here */
+
+.pb-3 .container-fluid {
+	background-image: url("/o/wintersky-theme/images/ase/custom/navigation_bg_grey.gif");
+}
+
+#navigationCollapse a {
+	color: #efefef;
+}
+
+ul .dropdown-menu {
+	background-color: #4A5C6A;
+}
+
+.pb-3 li .dropdown-item {
+	background-image: url("/o/wintersky-theme/images/ase/custom/navigation_bg_grey.gif");
+	margin-bottom: 5px;
+}
+
+.user-personal-bar {
+	background-image: url('/o/wintersky-theme/images/ase/common/banner_bg.png');
+	padding: 12px;
+}
+
+.py-3 {
+	background-image: url(/wintersky-theme/images/ase/custom/body_bg.png) center top repeat-y rgb(88, 126, 149);
+}
+
+/* for background
+.layout-content .portlet-layout {
+	background-image: url(/o/wintersky-theme/images/ase/custom/body_bg.png);
+}
+
+.py-3 {
+    background-image: url(/o/wintersky-theme/images/ase/custom/body_bg.png);
+}
+
+.pb-3 {
+    background-image: url(/o/wintersky-theme/images/ase/custom/body_bg.png);
+}*/
+
+/**  Color scheme specific css ends here */
+
+/***************************************************************************/
+/**               Generic CSS for all color schems                         */
+/***************************************************************************/
+.aleposewrapper fieldset {
+	padding: 10px;
+	border: 1px solid #678;
+	display: block;
+	position: relative;
+	margin: 0px !important;
+	margin-inline-start: 2px;
+	margin-inline-end: 2px;
+	padding-block-start: 0.35em;
+	padding-inline-start: 0.75em;
+	padding-inline-end: 0.75em;
+	padding-block-end: 0.625em;
+	min-inline-size: min-content;
+	border-radius: 5px;
+}
+
+.aleposewrapper legend {
+	cursor: pointer;
+	text-align: left;
+	color: #036;
+	display: block;
+	padding-inline-start: 2px;
+	padding-inline-end: 2px;
+	border-width: initial;
+	border-style: none;
+	border-color: initial;
+	border-image: initial;
+	width: auto;
+	font-size: 14pt;
+}
+.emssearch input[type="text"] {
+	width: 300px
+}
+
+.emssearch select {
+	width: 300px
+}
+
+//For sticky Menu at the top  to attch to pb-3
+.sticky {
+	position: fixed;
+	top: 50px;
+	width: 100%;
+	max-height: 50px;
+	height: 50px;
+	z-index: 1000
+}
+
+.navbar-classic.navbar-light {
+	border-bottom: 0px;
+}
+
+ul.child-menu {
+	margin-top: 0px;
+	border: 0px;
+}
+
+.dataTables_paginate .btn {
+	margin-right: 0px;
+	margin-left: 0px;
+	border-radius: 0px;
+}
+
+.pb-3,
+.py-3 {
+	padding-bottom: 0 !important;
+	padding-top: 0 !important;
+}
+
+.portlet-breadcrumb .portlet {
+	margin-bottom: 0px !important;
+}
+.emssearch input[type='text']{
+	width: 300px;
+}
+.emssearch select{
+	width: 300px;
+}
+.navbar-classic .nav-link {
+    color: #6b6c7e;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+table.dataTable thead th {
+    background-color: #dce7fe;
+    color: #000;
+}
+
+#footer > .container {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+#footer {
+    background-color: #446780;
 }
