@@ -38,7 +38,7 @@ task copyLanguageAndErrorCodeFile(type: Copy) {
 	//exclude 'com'
 	//include '**/*.properties'
 	//}
-	//into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
+	into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
 }
 
 task copyDatabase(type: Copy) {
