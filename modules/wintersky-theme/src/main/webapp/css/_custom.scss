@@ -128,7 +128,8 @@ body {
 .yui3-widget-hd.modal-header {
 	color: var(--btn-outline-primary-color);
 	border-color: var(--btn-outline-primary-border-color);
-	background-color: var(--btn-outline-primary-hover-background-color);
+	background: url(/o/wintersky-theme/images/ase/common/banner_bg.png);
+    background-position-x: -1px;
 }
 
 
