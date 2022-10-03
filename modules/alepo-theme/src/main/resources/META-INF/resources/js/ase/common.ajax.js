@@ -7,6 +7,7 @@ Liferay = { ...Liferay,
 	        }
 	    },
 	    Portal : {
+			...Liferay.Portal,
 	    	ToolTip: {
 	    		show(){
 	    			console.log('ToolTip show');
