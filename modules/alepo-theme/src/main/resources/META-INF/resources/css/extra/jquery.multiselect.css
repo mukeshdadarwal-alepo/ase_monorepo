@@ -30,6 +30,7 @@ background: url(/o/wintersky-theme/images/ase/dropdown_active.gif) right center 
 }
 .multiSelectOptions {
   overflow: auto;
+  overflow-x: hidden !important;
   max-height: 200px;
 }
 * html .multiSelectOptions { height: 200px; }
@@ -52,4 +53,7 @@ display: block;
   display: inline-block;
   padding: 5px;
   text-decoration: none;
+}
+.multiSelectOptions input[type=checkbox] {
+  margin-left: 10px;
 }
