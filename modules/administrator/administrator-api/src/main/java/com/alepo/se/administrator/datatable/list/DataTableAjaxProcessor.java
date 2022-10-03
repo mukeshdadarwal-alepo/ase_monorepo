@@ -665,6 +665,10 @@ public class DataTableAjaxProcessor
                 resultValue = "-1";
             }
         }
+        else if (resultValue.trim().startsWith("[ipv6]"))
+        {
+            return "'" + resultValue.replace("[ipv6]", "") + "'";
+        }
         return "'" + StringEscapeUtils.escapeSql(resultValue) + "'";
     }
 
