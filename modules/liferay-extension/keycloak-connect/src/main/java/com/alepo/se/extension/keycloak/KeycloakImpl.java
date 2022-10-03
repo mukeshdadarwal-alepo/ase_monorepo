@@ -114,7 +114,7 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             // Get OpenId Providers
-            if (!openIdConnectConfiguration.enabled() || openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
