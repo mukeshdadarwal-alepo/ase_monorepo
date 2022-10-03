@@ -24,8 +24,15 @@ function returnRenderURL(dataId,textValue)
 	var renderURL = '<%=summaryURL.toString()%>';
 	renderURL.replace("recId_value", dataId);
 	var popup_url=renderURL.replace("recId_value", dataId);
-	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' )"';
-	return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
+	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' ,500, 600)"';
+	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
+
+	if(textValue.length>100){
+		var firstPart = textValue.substring(0, 100);
+		return '<div style="max-width:300px; word-wrap: break-word;" title="'+textValue+'"><a href="javascript:;;"'+return_url+'>' + firstPart + '</a></div>';
+	}else{
+		return '<div style="max-width:300px; word-wrap: break-word;">' + textValue + '</div>';	
+	}
 }
 
 function fnFormatOperationHistoryActiveDetails(aData )
@@ -43,7 +50,10 @@ function fnFormatOperationHistoryActiveDetails(aData )
 	sOut += '</tr>';		
 	sOut += '<tr>';
 	sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + aData['COMMENTS'] + '</td>';
-	sOut += '</tr>';				
+	sOut += '</tr>';
+	sOut += '<tr>';
+	sOut += '<td width="5%"><label><liferay-ui:message key="UPDATESUMMARY" /></label></td><td >' + aData['UPDATESUMMARY'] + '</td>';
+	sOut += '</tr>';
 	sOut += '</table>';
 	return sOut;
 }
@@ -90,6 +100,7 @@ $(document).ready(function() {
 		[d]table.OPERATIONSHISTORY.eventdate"
 	queryId="<%=queryId %>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
+	hidddenColumnsIndex="3,5,8,9,10,11,12,13"
 	entityClass="<%OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
