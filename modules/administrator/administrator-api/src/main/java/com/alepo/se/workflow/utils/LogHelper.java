@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.model.BaseModel;
 
 import java.io.Serializable;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.ConcurrentSkipListMap;
@@ -84,6 +85,13 @@ public class LogHelper
             contextMap.computeIfPresent("password", (key, value) -> "*****");
             contextMap.computeIfPresent("encryptedPassword", (key, value) -> "*****");
             contextMap.computeIfPresent("pin", (key, value) -> "*****");
+            contextMap.computeIfPresent("oldObjectList", (key, value) -> {
+                List<Object> oldObjectList = (List<Object>) value;
+                List<Map> collect = oldObjectList.stream().filter(item -> (item instanceof BaseModel))
+                        .map(mapper -> ((BaseModel) mapper).getModelAttributes()).collect(Collectors.toList());
+                System.out.println("EMSRestImpl.post()");
+                return collect;
+            });
             // Converting the model object and hiding sensitive information
             Map<String, Object> modelObjectMap = contextMap.entrySet().stream().filter(entry -> entry.getValue() instanceof BaseModel)
                     .collect(Collectors.toMap(Map.Entry::getKey, e -> {
