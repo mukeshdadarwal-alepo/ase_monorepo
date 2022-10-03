@@ -34,11 +34,11 @@ task copyLanguageAndErrorCodeFile(type: Copy) {
 	exclude 'com'
 	include '**/*.properties'
 	}
-  from ('modules/administrator/administrator-api/src/main/resources') {
-	exclude 'com'
-	include '**/*.properties'
-	}
-	into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
+    //from ('modules/administrator/administrator-api/src/main/resources') {
+	//exclude 'com'
+	//include '**/*.properties'
+	//}
+	//into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
 }
 
 task copyDatabase(type: Copy) {
