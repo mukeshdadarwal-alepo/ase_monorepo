@@ -116,10 +116,9 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('#fromDate').addClass('dateTime fromDate');
 	jQuery(".dateTime").datetimepicker({
 		showButtonPanel: true,
-		showOn: "both",
-		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		//buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
 		dateFormat: calendarDateFormat,
-		buttonImageOnly: true,
+		buttonImageOnly: false,
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
 				var hour = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-hour')).val();
