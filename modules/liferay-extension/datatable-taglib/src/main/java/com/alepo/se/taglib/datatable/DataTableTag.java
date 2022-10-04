@@ -419,7 +419,7 @@ public class DataTableTag extends DataTableTagAttributes
                 }
                 else
                 {
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
+                    out.append(String.format("<div class=\"col-md-6\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
                     out.append(String.format(
                             "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\">",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
