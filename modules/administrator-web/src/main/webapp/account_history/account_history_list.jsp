@@ -104,6 +104,7 @@ $(document).ready(function() {
 	entityClass="<%OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	usePostMethod="true"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
 	<fnrender columnIndex="1">
 		<%if(isFromCust360){%>
