@@ -169,21 +169,6 @@ public class DataTableAjaxProcessor
     }
 
 
-    private String getCountQuery(String resultQuery)
-    {
-        if (resultQuery.contains("order by"))
-        {
-            resultQuery = resultQuery.split("order by")[0];
-        }
-        if (resultQuery.contains("group by"))
-        {
-            resultQuery = resultQuery.split("group by")[0];
-        }
-        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
-        return resultQuery.trim();
-    }
-
-
     private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
     {
         long totalRecords = 0;
@@ -193,7 +178,7 @@ public class DataTableAjaxProcessor
             try
             {
                 QueryContext queryContext = new QueryContextImpl(queryId);
-                queryContext.setCustomQuery(getCountQuery(newQuery.toLowerCase()));
+                queryContext.setCustomQuery(DatatableUtil.getCountQuery(newQuery));
                 queryContext.setStartCount(0);
                 queryContext.setMaxCount(1);
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
