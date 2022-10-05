@@ -7,6 +7,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
+import com.alepo.se.administrator.datatable.list.DatatableUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
 import com.alepo.se.administrator.utils.CommonUtils;
@@ -174,7 +175,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_NO_QUERY_LISTED, resultQuery);
         }
         resultQuery = appendWhereClause(resultQuery, inputMap);
-        String totalRecordsQuery = getCountQuery(resultQuery);
+        String totalRecordsQuery = DatatableUtil.getCountQuery(resultQuery);
         resultQuery = addSelectionCriteria(resultQuery);
         if (inputMap.containsKey("order"))
         {
@@ -223,21 +224,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         map.put("resultQuery", resultQuery);
         map.put("totalRecordsQuery", totalRecordsQuery);
         return map;
-    }
-
-
-    private String getCountQuery(String resultQuery)
-    {
-        if (resultQuery.toLowerCase().contains("order"))
-        {
-            resultQuery = resultQuery.toLowerCase().split("order")[0];
-        }
-        if (resultQuery.toLowerCase().contains("group"))
-        {
-            resultQuery = resultQuery.toLowerCase().split("group")[0];
-        }
-        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
-        return resultQuery.trim();
     }
 
 

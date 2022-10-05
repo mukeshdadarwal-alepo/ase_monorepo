@@ -49,4 +49,19 @@ public class DatatableUtil
         }
         return false;
     }
+
+
+    public static String getCountQuery(String resultQuery)
+    {
+        if (resultQuery.contains("order by"))
+        {
+            resultQuery = resultQuery.split("order by")[0];
+        }
+        if (resultQuery.contains("group by"))
+        {
+            resultQuery = resultQuery.split("group by")[0];
+        }
+        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
+        return resultQuery.trim();
+    }
 }
