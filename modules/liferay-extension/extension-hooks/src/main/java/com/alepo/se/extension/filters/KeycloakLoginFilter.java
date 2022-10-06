@@ -62,26 +62,29 @@ public class KeycloakLoginFilter implements Filter
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
             // Get OpenId Providers
-            if (!openIdConnectConfiguration.enabled() || openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            {
+                _log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
+                HttpServletRequest request = (HttpServletRequest) servletRequest;
+                HttpServletResponse response = (HttpServletResponse) servletResponse;
+                Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
+                for (Entry<String, String[]> entry : entrySet)
+                {
+                    _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
+                    request.setAttribute("redirect1", entry.getValue().length > 0 ? entry.getValue()[0] : "xyz");
+                }
+                // Get first OpenID Provider
+                String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
+                HttpSession session = request.getSession(false);
+                session.setAttribute("redirect_uri", "redirect_urixyz");
+                // Request Provider's authentication
+                openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
+            }
+            else
             {
                 filterChain.doFilter(servletRequest, servletResponse);
                 return;
             }
-            _log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
-            HttpServletRequest request = (HttpServletRequest) servletRequest;
-            HttpServletResponse response = (HttpServletResponse) servletResponse;
-            Set<Entry<String, String[]>> entrySet = servletRequest.getParameterMap().entrySet();
-            for (Entry<String, String[]> entry : entrySet)
-            {
-                _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
-                request.setAttribute("redirect1", entry.getValue().length > 0 ? entry.getValue()[0] : "xyz");
-            }
-            // Get first OpenID Provider
-            String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
-            HttpSession session = request.getSession(false);
-            session.setAttribute("redirect_uri", "redirect_urixyz");
-            // Request Provider's authentication
-            openIdConnectServiceHandler.requestAuthentication(openIdConnectProviderName, request, response);
         }
         catch (Exception e)
         {
