@@ -206,6 +206,14 @@ public class RestResponse
         }
         catch (Exception e)
         {
+            try
+            {
+                return JSONFactoryUtil.createJSONArray((String) object);
+            }
+            catch (Exception e2)
+            {
+                // TODO: handle exception
+            }
             return object;
         }
     }
