@@ -54,7 +54,7 @@
 		var renderURL = '<%=editURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\' )"';
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',450,660)"';
 		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
 	}
 	function returnCloneURL(dataValue, displayValue)
@@ -63,7 +63,7 @@
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
 		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url
-				+ '\' )"';
+				+ '\' ,450,700)"';
 		return "<a href='javascript:;;' "+return_url +">" + displayValue
 				+ "</a>";
 	}
@@ -156,18 +156,20 @@
 		table.b.subSystemIndex,
 		table.b.configGroup,
 		table.b.configKey,
-		table.b.configValue"
+		table.b.configValue,
+		table.b.valueType"
 	queryId="systemConguration.list" 	
 	languageKeyPrefix="SYSTEM_CONFIGURATION"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
-	hidddenColumnsIndex="2,6,7,8"
-	sortedColumnIndex="1,2" 
+	hidddenColumnsIndex="2,5,6,7,8"
+	sortedColumnIndex="2,3,8" 
 	addVisible="true"
 	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
-	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
-	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="true">
+	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ],[ 8, 'asc' ]]"
+	deleteVisible="false" showUpdateLink="true" 
+	popupWidthHeight = "450,660"> addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>

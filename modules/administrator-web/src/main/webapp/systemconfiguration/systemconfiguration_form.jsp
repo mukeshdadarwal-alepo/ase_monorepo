@@ -111,7 +111,7 @@
 							<td><label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>							
 							</td>
 							<td >
-							<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
+							<textarea style="width: 75%;height:60px;" name="<portlet:namespace/>configValue"><%=configValue %></textarea>
 							</td>
 						</tr>
 						<tr align="left" >
@@ -135,7 +135,7 @@
 								<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
 							</td>
 							<td>
-								<textarea name="<portlet:namespace/>description"><%=description %></textarea>
+								<textarea style="width: 75%;height:60px;" name="<portlet:namespace/>description"><%=description %> </textarea>
 							</td>
 						</tr>
 						<tr align="left" >
@@ -152,7 +152,6 @@
 				</td>
 			</tr>
 		</table>
-		<br/>
 		<hr/>
 		<br/>
 		<div class="actions">
