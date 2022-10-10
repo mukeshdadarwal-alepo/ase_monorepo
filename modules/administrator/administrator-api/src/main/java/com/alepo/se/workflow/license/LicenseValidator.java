@@ -5,19 +5,43 @@ package com.alepo.se.workflow.license;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
+import com.alepo.se.administrator.security.SecurityHelper;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
+import java.io.IOException;
+import java.net.Inet4Address;
+import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Enumeration;
 import java.util.List;
+import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
+
+import javax.net.ssl.SSLSocketFactory;
+
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.methods.HttpPut;
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.util.EntityUtils;
 
 import net.padlocksoftware.padlock.DefaultMacAddressProvider;
 import net.padlocksoftware.padlock.MacAddresses;
+import net.padlocksoftware.padlock.license.ImportException;
 import net.padlocksoftware.padlock.license.License;
 import net.padlocksoftware.padlock.license.LicenseIO;
 import net.padlocksoftware.padlock.license.LicenseState;
@@ -33,6 +57,7 @@ import net.padlocksoftware.padlock.validator.ValidatorException;
 public final class LicenseValidator implements Runnable
 {
 
+    private static boolean isExternalLicenseServer = false;
     /** The total active users_. */
     private long totalActiveUsers_ = Long.MAX_VALUE;
     /** The downward compatibility mode. */
@@ -129,8 +154,20 @@ public final class LicenseValidator implements Runnable
             try
             {
                 synchronized (this)
-                {
-                    wait(GetterUtil.getLong(ConfUtil.get("licenseReloadTime", "300000"), 300000));
+                {// AAA-777 : As a business user I should be able to configure AAA EMS
+                 // to request license info from license server at a regular interval.
+                    TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
+                    String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
+                    long timeInSecs = 86400;// 1day(time in seconds)
+                    if (LicenseReqFreq != null && !LicenseReqFreq.isEmpty() && CommonUtils.getInstance().isVallidNumber(LicenseReqFreq))
+                        timeInSecs = Long.valueOf(LicenseReqFreq);
+                    if (timeInSecs > 86400)
+                        timeInSecs = 86400; // maximum value is 1 day = 24hrs = 24*60*60
+                                            // seconds = 86400 seconds.
+                    if (timeInSecs < 300)
+                        timeInSecs = 86400; // minimum value is 5 minutes = 5*60 seconds =
+                                            // 300 seconds.
+                    wait(timeInSecs * 1000);
                 }
                 reload();
             }
@@ -148,20 +185,7 @@ public final class LicenseValidator implements Runnable
     {
         try
         {
-            logger.info("Reloading License..");
-            String licenseLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
-                    + "Alepo-License.lic";
-            logger.trace("Searching License file at location " + licenseLocation);
-            DefaultMacAddressProvider newProvider = new DefaultMacAddressProvider();
-            newProvider.setPermitVMAddresses(true);
-            logger.debug("Allowing Virtual Machine's MAC address to be validated");
-            MacAddresses.setMacAddressProvider(newProvider);
-            license_ = LicenseIO.importLicense(new File(licenseLocation));
-            long maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
-            if (maxActiveUsers == 0)
-            {
-                maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
-            }
+            long maxActiveUsers = evaluateLicenseAndGetMaxUsers();
             if (maxActiveUsers != 0)
             {
                 logger.trace("Querying Active Sessions For license Validation [hitCount = " + hitCount_ + ", currentTime = "
@@ -190,6 +214,131 @@ public final class LicenseValidator implements Runnable
             license_ = null;
             totalActiveUsers_ = Long.MAX_VALUE;
         }
+    }
+
+
+    private long evaluateLicenseAndGetMaxUsers() throws Exception
+    {
+        isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
+        return isExternalLicenseServer ? loadExternalLicense() : loadLocalLicense();
+    }
+
+
+    private long loadLocalLicense() throws ImportException, IOException
+    {
+        String licenseLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
+                + "Alepo-License.lic";
+        logger.trace("Searching License file at location " + licenseLocation);
+        DefaultMacAddressProvider newProvider = new DefaultMacAddressProvider();
+        newProvider.setPermitVMAddresses(true);
+        logger.debug("Allowing Virtual Machine's MAC address to be validated");
+        MacAddresses.setMacAddressProvider(newProvider);
+        license_ = LicenseIO.importLicense(new File(licenseLocation));
+        long maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
+        if (maxActiveUsers == 0)
+        {
+            maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
+        }
+        return maxActiveUsers;
+    }
+
+
+    private long loadExternalLicense() throws Exception
+    {
+        String licenseServerUrl = PropsUtil.get("license.server.url");
+        String licenseServerPort = PropsUtil.get("license.server.port");
+        long maxActiveUsers = 0;
+        logger.info("External License server enabled");
+        logger.debug("License Server Url=" + licenseServerUrl);
+        logger.debug("License Server Port=" + licenseServerPort);
+        // Create SSL socket factory obj.
+        SSLSocketFactory socketFactory;
+        String URL = licenseServerUrl + ":" + licenseServerPort;
+        socketFactory = SecurityHelper.createSocketFactory();
+        SSLConnectionSocketFactory sslsf = new SSLConnectionSocketFactory(socketFactory, null);
+        HttpClient client = HttpClients.custom().setSSLSocketFactory(sslsf).build();
+        // SA-685: Changes Required in EMS related to AAA Server changes
+        String emsIP = PropsUtil.get("ems.ip");
+        boolean isEmsIpCorrect = false;
+        String hostIP = null;
+        if (emsIP == null || emsIP.isEmpty())
+        {
+            logger.error("ems IP is not configured in properties file");
+        }
+        else
+        {
+            hostIP = emsIP;
+            // Check emsIP is correct IP
+            logger.info("checking ems IP [" + emsIP + "] with all network interfaces address");
+            try
+            {
+                Enumeration<NetworkInterface> nInterfaces = NetworkInterface.getNetworkInterfaces();
+                while (nInterfaces.hasMoreElements() && !isEmsIpCorrect)
+                {
+                    NetworkInterface nextNetworkInterface = nInterfaces.nextElement();
+                    Enumeration<InetAddress> inetAddresses = nextNetworkInterface.getInetAddresses();
+                    while (inetAddresses.hasMoreElements() && !isEmsIpCorrect)
+                    {
+                        InetAddress nextInetAddress = inetAddresses.nextElement();
+                        if (nextInetAddress instanceof Inet4Address)
+                        {
+                            String address = nextInetAddress.getHostAddress();
+                            if (address.equalsIgnoreCase(emsIP))
+                            {
+                                isEmsIpCorrect = true;
+                                logger.info("ems IP [" + emsIP + "] matched successfully");
+                            }
+                        }
+                    }
+                }
+            }
+            catch (SocketException e1)
+            {
+                logger.error("Error while checking ems IP [" + emsIP + "] :(SocketException) " + e1.getMessage());
+            }
+            finally
+            {
+                if (!isEmsIpCorrect)
+                {
+                    logger.error("ems IP [" + emsIP + "] in properties file is not matched with any network interface address");
+                }
+            }
+        }
+        logger.debug("hostIP=" + hostIP);
+        HttpPut put = new HttpPut(URL);
+        JSONObject jsondata = JSONFactoryUtil.createJSONObject();
+        jsondata.put("InstanceType", "AAAEMS");
+        jsondata.put("Operation", "Register");
+        jsondata.put("HostIp", hostIP);
+        StringEntity input = new StringEntity(jsondata.toString());
+        put.setEntity(input);
+        HttpResponse response = client.execute(put);
+        if (response.getStatusLine().getStatusCode() == 200)
+        {
+            logger.info("License details fetched successfully.");
+            HttpEntity entity = response.getEntity();
+            String responseString = EntityUtils.toString(entity, "UTF-8");
+            String source = "";
+            JSONObject licenseobj = JSONFactoryUtil.createJSONObject(responseString);
+            for (Object key : licenseobj.keySet())
+            {
+                // based on you key types
+                String keyStr = (String) key;
+                Object keyvalue = licenseobj.get(keyStr);
+                if (source.length() > 0)
+                    source = source + key + "=" + keyvalue + "\n";
+                else
+                    source = key + "=" + keyvalue + "\n";
+            }
+            licenseobj.put("creationDate", "2018-11-26");
+            if (licenseobj.has("LicenseValid"))
+            {
+                String islicenseValid = licenseobj.get("LicenseValid").toString();
+                if (islicenseValid.equalsIgnoreCase("Yes"))
+                    maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
+            }
+        }
+        return maxActiveUsers;
     }
 
 

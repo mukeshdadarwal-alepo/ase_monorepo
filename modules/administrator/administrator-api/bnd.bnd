@@ -35,8 +35,11 @@ Import-Package: \
 	\
 	!org.fusesource.jansi.*,\
 	!org.aspectj.runtime.internal,\
+	!org.apache.avalon.*,\
+	!org.apache.log.*,\
 	\
 	*
 DynamicImport-Package: *
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
+-fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning
