@@ -498,4 +498,25 @@ public final class CommonUtils
             return false;
         }
     }
+
+
+    /**
+     * Description checks input string is valid Amount or not.
+     * 
+     * @return String return boolean value.
+     * @author author : Amit Dharpawar Date : 16 Jan 2012
+     */
+    public boolean isVallidNumber(String input)
+    {
+        try
+        {
+            Long.parseLong(input);
+            return true;
+        }
+        catch (NumberFormatException e)
+        {
+            // s is not numeric
+            return false;
+        }
+    }
 }
