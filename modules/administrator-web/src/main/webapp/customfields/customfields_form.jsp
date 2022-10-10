@@ -133,7 +133,6 @@ function showHideValidations(val){
 				</td>			
 			</tr>	
 		</table>
-		<br/>
 		<hr/>
 		<br/>
 		<div class="actions">
