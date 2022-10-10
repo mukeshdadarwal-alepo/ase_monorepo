@@ -30,11 +30,27 @@ jQuery(document).ready(function() {
 	    	
 	    	if(data.statusCode == 0)
 	    	{
-				$("#alepo-usersimport-form").before('<span class="response portlet-msg-success"> '+ htmlDecode(data.statusText) +' </span>');
+				//$("#alepo-usersimport-form").before('<span class="response portlet-msg-success"> '+ htmlDecode(data.statusText) +' </span>');
+	    		Liferay.Util.openToast({
+	    			title: 'Success:',
+	    			message: data.statusText,
+	    			toastProps: {
+	    				autoClose: 5000,
+	    			},
+	    			type: 'success',
+	    		});
 			}
 			else
 			{
-				$("#alepo-usersimport-form").before('<span class="response portlet-msg-error"> '+ htmlDecode(data.statusText) +' </span>');
+				//$("#alepo-usersimport-form").before('<span class="response portlet-msg-error"> '+ htmlDecode(data.statusText) +' </span>');
+				Liferay.Util.openToast({
+					title: 'Error:',
+					message: data.statusText,
+					toastProps: {
+						autoClose: 5000,
+					},
+					type: 'danger',
+				});
 			}
 			$.unblockUI();
 		},
@@ -60,6 +76,7 @@ function htmlDecode(input){
 				<td><input type="file" name="<portlet:namespace/>dataFile" class="required"></td>
 		</tr>
 	</table>
+	<br/>
         <hr/>
         <br/>
         <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    

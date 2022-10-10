@@ -253,7 +253,7 @@ System.out.println("mode---" + mode);
 				<td >
 				<input type="hidden" name="<portlet:namespace/>otpEnabled" value="" />
 				<label><liferay-ui:message key="OTP Enabled"/> </label></td>
-				<td ><input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> class="checkboxField "/></td>
+				<td ><input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> style="margin-top: -4px !important;" class="checkboxField "/></td>
 				<td class="ipfromval"><label><liferay-ui:message key="IPBINDINGFROM"/></label></td>
 				<td class="ipfromval">
 					<input type="text" name="<portlet:namespace/>ipBindingFromField" value="<%=recordMapping.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingFrom()) %>" class=" ipAddress"  id="<portlet:namespace/>ipBindingFrom"   />
