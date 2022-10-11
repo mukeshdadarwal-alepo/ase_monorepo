@@ -40,11 +40,11 @@
 	}
 	
 	function editOperationLimitPopup(index) {
-		modalPopup('<liferay-ui:message key="EDIT_OPERATION_LIMIT" />','${updatelimitURL}&operationLimitIndex=' + index + '',null,600,700);
+		modalPopup('<liferay-ui:message key="EDIT_OPERATION_LIMIT" />','${updatelimitURL}&operationLimitIndex=' + index + '',550,630);
 	}
 	
 	function addOperationLimit() {
-		modalPopup('<liferay-ui:message key="ADD_OPERATION_LIMIT" />','${addURL}',600,700);
+		modalPopup('<liferay-ui:message key="ADD_OPERATION_LIMIT" />','${addURL}',550,630);
 	}
 	
 	function parseLimitData(data, property)

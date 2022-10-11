@@ -23,7 +23,7 @@
 	request.setAttribute("event", event);
 	
 	PortletURL renderManageRBA2 = PortalUtil.getControlPanelPortletURL(request, "rolelimits_WAR_liferayextension", PortletRequest.RENDER_PHASE);
-	renderManageRBA2.setWindowState(LiferayWindowState.POP_UP);
+	renderManageRBA2.setWindowState(LiferayWindowState.EXCLUSIVE);
 	renderManageRBA2.setParameter("recId",String.valueOf(recId));
 %>
  
@@ -99,7 +99,6 @@
 			</alepo-core:td>
 		</alepo-core:tr>
 	</table>
-	<br/>
 	<hr/>
 	<br/>
 	<div class="actions">
