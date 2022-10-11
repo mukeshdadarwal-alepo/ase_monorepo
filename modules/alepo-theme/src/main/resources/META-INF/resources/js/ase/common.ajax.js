@@ -284,7 +284,7 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 					successActionExecuted1 = true;
 				}
 			}catch(e){
-				console.error('Error while executing onSuccessExecute',e);
+				console.warn('Error while executing onSuccessExecute',e);
 			}
 			try{
 				if(parent.onSuccessExecute && !successActionExecuted1){
