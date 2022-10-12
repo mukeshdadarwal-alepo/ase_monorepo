@@ -44,13 +44,3 @@
     padding-right: 15px;
     padding-left: 15px;
 }
-
-input.dateTime  {
-    text-align: center;
-    background-image: url("/o/wintersky-theme/images/ase/calendar.png");
-    background-position: right center;
-    background-repeat: no-repeat;
-    padding-right: 18px;
-    background-size: 25px 25px;
-    cursor: pointer;
-  }
