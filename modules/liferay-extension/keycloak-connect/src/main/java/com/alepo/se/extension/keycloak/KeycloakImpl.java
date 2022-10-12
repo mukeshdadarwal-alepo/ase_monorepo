@@ -479,6 +479,9 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public void deleteRole(Role role)
     {
-        keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
+        if (isSSOEnabled)
+        {
+            keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
+        }
     }
 }
