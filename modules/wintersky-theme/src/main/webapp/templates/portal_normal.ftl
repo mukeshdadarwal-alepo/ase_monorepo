@@ -59,6 +59,20 @@
 								</#if>
 							</div>
 							
+							<#if is_signed_in>
+							<div class="autofit-col autofit-col-expand">
+									<div class="justify-content-md-end mr-4 navbar-form">
+										<label class="user-info-name" >${user_name}</label>
+									</div>
+									<div class="justify-content-md-end mr-4 navbar-form">
+									<label class="user-info-role">${user_roles}</label>
+									</div>
+									<div class="justify-content-md-end mr-4 navbar-form">
+									 <label class="server-date-time"><@liferay.language key="last.login.time" />: ${last_login_time}</label> 
+									</div>
+							</div>
+							</#if>
+
 							<div class="autofit-col">
 								<@liferay.user_personal_bar />
 							</div>
@@ -103,9 +117,14 @@
 			<footer id="footer" role="contentinfo">
 				<div class="container">
 					<div class="row">
-						<div class="col-md-12 text-center text-md-left">
-							<@liferay.language key="powered-by" />
-							<a class="text-white" href="http://www.alepo.com" rel="external">Alepo</a>
+						<div class="col-md-4 text-center text-md-left">
+							<@liferay.language key="footer.powered-by" />
+							<a class="text-white" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;&nbsp;
+							<a class="text-white" href="/o/alepo-theme/html/agreement.html" target="popup" 
+  									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
+						</div>
+						<div class="col-md-8 text-center text-md-left">
+						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
 						</div>
 					</div>
 				</div>
