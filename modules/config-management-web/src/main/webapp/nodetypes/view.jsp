@@ -86,3 +86,8 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	overflow: visible;
 }	
 </style>
+<style>
+.portlet-borderless .portlet-content {
+    padding: 0rem !important;
+}
+</style>
