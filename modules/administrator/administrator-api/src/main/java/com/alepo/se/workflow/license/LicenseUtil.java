@@ -63,6 +63,17 @@ public class LicenseUtil
     }
 
 
+    public static Date getGraceExpiryDate()
+    {
+        Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
+        Calendar c = Calendar.getInstance();
+        c.setTime(expirationDate);
+        c.add(Calendar.DATE, 30);
+        Date newExpirationDate = c.getTime();
+        return newExpirationDate;
+    }
+
+
     private static Date calaculateDate(Date expirationDate)
     {
         Calendar c = Calendar.getInstance();
