@@ -39,8 +39,8 @@ function openAddButton(){
     modalPopup('Add Node', '<%=addNode.toString()%>',550,450);
 }
 function cloneNodeData(id){
-	var url = '<%=cloneNode%>';	
-	addContentsPopup('Clone Node', url + "&recId=" + id, 550,450);
+	var url = '<%=cloneNode%>'+ '&' + 'recId='+ id;	
+	addContentsPopup('Clone Node', url, 550,400);
 	return false;
 }
 </script>
@@ -65,12 +65,12 @@ function cloneNodeData(id){
 	linkColumnIndex="1"
 	popupWidthHeight="550,450">
 	<fnrender columnIndex="3">
-		var b =  '<input type="button" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
+		var b =  '<input type="button" class="clone-button btn btn-outline-primary" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
 	    return b;
 		
 	</fnrender>
 	
      <actionHTML>
-        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Node" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Node" onClick="openAddButton();"/>
     </actionHTML>
 	</alepo-datatable:datatable>

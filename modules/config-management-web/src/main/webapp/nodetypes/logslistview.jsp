@@ -36,5 +36,5 @@ function loglistpushfunction(formId, data){
 	addUpdateWithPopup="true"
 	beforecallbackfunction="loglistpushfunction"
 	linkColumnIndex="1"
-	popupWidthHeight="500,400">
+	popupWidthHeight="500,350">
 </alepo-datatable:datatable>
