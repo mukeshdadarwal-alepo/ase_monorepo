@@ -9,6 +9,11 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"</div></form>";
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
+	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
+	$('.dataTables_paginate').addClass('btn-group btn-group-toggle');
+	$('.paginate_button').addClass('btn btn-outline-primary btn-sm').removeClass('paginate_button');
+	$('.btn-group-toggle .current').removeClass('btn-outline-primary').addClass('btn-primary');
+	
 	var dtTable = $('#' + tableId).DataTable();
 	//
 	var dataObj = new Array();
@@ -77,9 +82,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		});
 		
 		var aoColumns = dt.context[0].aoColumns;
-		aoColumns = aoColumns.filter(function(column) {
-			return column.sName;
-		});
 		if(tableId!='oTableScheduler-table'){
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
 			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
@@ -96,14 +98,16 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			
 			for(var i=0; i<aoColumns.length; i++){
 				var column = aoColumns[i];
-				var visibleCheck = column.bVisible ? 'checked': '';
-				var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
-				var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
-				preferencesTable += '<div class="row">'+
-				'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>'+
-				'<div class="col">'+'<input class="searchCheckbox" onChange="toggelSearchColumn(\''+tableId+'\','+i+');" name="'+column.sName+'" '+searchableCheck+' '+disableSearchCheck+' type="checkbox">'+'</div>'+
-				'<div class="col">'+column.title+'</div>'+
-				'</div>';
+				if(column.sName){
+					var visibleCheck = column.bVisible ? 'checked': '';
+					var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
+					var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
+					preferencesTable += '<div class="row">'+
+					'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>'+
+					'<div class="col">'+'<input class="searchCheckbox" onChange="toggelSearchColumn(\''+tableId+'\','+i+');" name="'+column.sName+'" '+searchableCheck+' '+disableSearchCheck+' type="checkbox">'+'</div>'+
+					'<div class="col">'+column.title+'</div>'+
+					'</div>';
+				}
 			}
 			preferencesTable +='</div>';
 			

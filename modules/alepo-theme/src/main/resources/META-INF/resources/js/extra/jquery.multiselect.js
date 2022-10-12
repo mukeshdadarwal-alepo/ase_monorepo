@@ -24,9 +24,9 @@ if(jQuery) (function($){
 			searchConditionAttr = $(this).attr("searchCondition");
 		}
 		$(this).removeAttr("disabled");
-        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('id')+'_display" value="" style="cursor: default;" />';
+        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
         html += '<div class="multiSelectOptions" style="position: absolute; z-index: 99999; display: none;">';
-		html += '<div style="background:#ddd;padding:2px;"><input type="text" class="searchcontainer" style="height:2rem;width: 190px !important;" /> </div>';
+        html += '<div style="background:#ddd;padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:2rem;width: 190px !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
         var selectedValues = "";
         $(select).find('OPTION').each( function() {
@@ -135,27 +135,27 @@ if(jQuery) (function($){
         if( o.selectAll ) {
           var sa = true;
           currentMultiSelect.next('.multiSelectOptions').find('INPUT:checkbox').not('.selectAll').each( function() {
-            if( !$(this).attr('checked') ) sa = false;
+            if( !$(this).is(':checked') ) sa = false;
           });
-          if( sa ) currentMultiSelect.next('.multiSelectOptions').find('INPUT.selectAll').attr('checked', true).parent().addClass('checked');
+          if( sa ) currentMultiSelect.next('.multiSelectOptions').find('INPUT.selectAll').prop('checked', true).parent().addClass('checked');
         }
 
         // Handle Select All
         currentMultiSelect.next('.multiSelectOptions').find('INPUT.selectAll').click( function() {
         
-          if( $(this).attr('checked') == true ) {
-        	  $(this).parent().parent().find('INPUT:checkbox').attr('checked', true).parent().addClass('checked'); 
+          if( $(this).is(':checked') ) {
+        	  $(this).parent().parent().find('INPUT:checkbox').prop('checked', true).parent().addClass('checked'); 
           	}else{
-        	  $(this).parent().parent().find('INPUT:checkbox').attr('checked', false).parent().removeClass('checked');
+        	  $(this).parent().parent().find('INPUT:checkbox').prop('checked', false).parent().removeClass('checked');
           	}
           // setvalues
           var allSelectVal = ""; 
           $(this).parent().parent().find('INPUT:checkbox').not("INPUT.selectAll").each(function(){
-        	  if( $(this).attr('checked') == true ) {
+        	  if( $(this).is(':checked') ) {
         		  allSelectVal += allSelectVal==""?$(this).val():","+$(this).val();
         	  }
           });
-          $("input[type=hidden][name="+$(select).attr("name")+"]").val(allSelectVal);
+          $("input[type=hidden][name='"+$(select).attr("name")+"']").val(allSelectVal);
         });
 
         // Handle checkboxes
@@ -326,17 +326,17 @@ if(jQuery) (function($){
       .next('.multiSelectConfirmation').show();
 	  $(this).next('.multiSelectOptions').find(".searchcontainer").focus();	
       // Position it
-      var offset = $(this).position();
+      var offset = $(this).offset();
       /*$(this).next('.multiSelectOptions').css({
         top: offset.top + $(this).outerHeight() + 'px'
       });*/
       $(this).next('.multiSelectOptions').css({
-        left: offset.left + 'px'
+        left: (offset.left - $(this).css('width'))  + 'px'
       });
 
       if ( o.showConfirmation != false ) {
         var multiSelectOptions = $(this).next('.multiSelectOptions');
-        var multiSelectOptionsOffset = multiSelectOptions.position();
+        var multiSelectOptionsOffset = multiSelectOptions.offset();
         multiSelectOptions.next('.multiSelectConfirmation').css({
           top: multiSelectOptionsOffset.top + multiSelectOptions.outerHeight() + 'px'
         });
@@ -385,12 +385,12 @@ if(jQuery) (function($){
       }
       var allSelectVal = ""; 
       $(this).parent().find('INPUT:checkbox').not("INPUT.selectAll").each(function(){
-    	  if( $(this).attr('checked') == true ) {
+    	  if( $(this).is(':checked') ) {
     		  allSelectVal += allSelectVal==""?$(this).val():","+$(this).val();
     	  }
       });
       var selectName = $(this).prev('INPUT.multiSelect').attr("id").replace("_display","");
-      $("input[type=hidden][name="+selectName+"]").val(allSelectVal);
+      $("input[type=hidden][name='"+selectName+"']").val(allSelectVal);
       $("#"+selectName).val(allSelectVal);
     },
 

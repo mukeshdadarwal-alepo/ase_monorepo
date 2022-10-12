@@ -5,6 +5,7 @@ Liferay = { ...Liferay,
 	        }
 	    },
 	    Portal : {
+			...Liferay.Portal,
 	    	ToolTip: {
 	    		show(){
 	    		}
