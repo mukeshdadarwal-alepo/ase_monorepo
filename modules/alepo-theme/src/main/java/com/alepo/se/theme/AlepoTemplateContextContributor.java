@@ -1,9 +1,12 @@
 package com.alepo.se.theme;
 
+import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -15,6 +18,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -28,30 +32,46 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     @Override
     public void prepare(Map<String, Object> contextObjects, HttpServletRequest httpServletRequest)
     {
+        ThemeDisplay themeDisplay = (ThemeDisplay) httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY);
         contextObjects.put("sample_text", "This is some sample text");
-        contextObjects.put("show_control_menu", canShowControl(httpServletRequest));
+        contextObjects.put("show_control_menu", canShowControl(themeDisplay.getUser()));
         contextObjects.put("globalDateFormat", globalDateFormat());
         contextObjects.put("globalTimeFormat", globalTimeFormat());
         contextObjects.put("globalServerDateTime", globalServerDateTime());
         contextObjects.put("calendarDateFormat", calendarDateFormat());
-        
+        contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
+        contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
+        contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
+    }
+
+
+    private Object getLastLogin(User user)
+    {
+        String dateFormat = StringPool.BLANK;
+        try
+        {
+            dateFormat = AjaxHelper.formatDate(user.getLastLoginDate());
+        }
+        catch (Exception e)
+        {
+            LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+            dateFormat = "First Login";
+        }
+        return dateFormat;
     }
 
 
     private String globalServerDateTime()
     {
-        String dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
+        String dateFormat = StringPool.BLANK;
         try
         {
             dateFormat = AjaxHelper.formatDate(new Date());
         }
-        catch (SystemException e)
-        {
-            LOGGER.error("Administrator module not initialized ! SystemException:" + e.getMessage());
-        }
         catch (Exception e)
         {
             LOGGER.error("Administrator module not initialized ! Exception:" + e.getMessage());
+            dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
         }
         return dateFormat;
     }
@@ -93,7 +113,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         }
         return dateFormat;
     }
-    
+
 
     private String calendarDateFormat()
     {
@@ -120,19 +140,31 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
      * @param httpServletRequest
      * @return
      */
-    private boolean canShowControl(HttpServletRequest httpServletRequest)
+    private boolean canShowControl(User user)
     {
         try
         {
             List<String> controlMenuRoleList = Arrays
                     .asList(GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
-            ThemeDisplay themeDisplay = (ThemeDisplay) httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY);
-            long count = themeDisplay.getUser().getRoles().stream().filter(role -> controlMenuRoleList.contains(role.getName())).count();
+            long count = user.getRoles().stream().filter(role -> controlMenuRoleList.contains(role.getName())).count();
             return count > 0;
         }
         catch (Exception e)
         {
             return false;
+        }
+    }
+
+
+    private String getRoles(User user)
+    {
+        try
+        {
+            return user.getRoles().stream().map(role -> role.getName()).collect(Collectors.joining(","));
+        }
+        catch (Exception e)
+        {
+            return "";
         }
     }
 
