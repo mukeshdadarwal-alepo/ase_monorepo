@@ -1,6 +1,7 @@
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
+actionURL.setParameter("struts_action", strutsPath);
 actionURL.setParameter("mvcPath", "/nodetypes/nodelistview.jsp"); 
 actionURL.setParameter("CMD", "deletedependentcheck"); 
 actionURL.setParameter("ENTITY", ConfNode.class.getName()); 
@@ -59,7 +60,7 @@ function cloneNodeData(id){
 	addMvcPath="/nodetypes/addnode.jsp"
 	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true"
+	deleteVisible="false" showUpdateLink="true"
 	beforecallbackfunction="confNodepushfunction"
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
@@ -72,5 +73,8 @@ function cloneNodeData(id){
 	
      <actionHTML>
         <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Node" onClick="openAddButton();"/>
+        <input type="button" class="delete-button" id="oTableNodeList_delete-button" style="display: none"
+						value='Delete'
+						onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();"/>
     </actionHTML>
 	</alepo-datatable:datatable>
