@@ -353,12 +353,12 @@ function traceLogPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 function openAddButton(){
-    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,450);
+    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,350);
 }
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
-	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 650 , 580)">'+row['attributeName']+' </a>';
+	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 550 , 350)">'+row['attributeName']+' </a>';
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"
@@ -392,25 +392,25 @@ function editURL(row){
 	
 	<fnrender columnIndex="3">
 		<%if(request.getParameter("global").equals("1")){ %>
-			var checkboxHtml =  '<input type="button" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
+			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
 		<%}else{ %>
-			var checkboxHtml =  '<input type="button" value="View Logs" onClick=\'return loadLogs("'+row['fileName']+'")\'>';	
+			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadLogs("'+row['fileName']+'")\'>';	
 		<%} %>
 		return checkboxHtml;
 	</fnrender>
 	<fnrender columnIndex="5">
 	
 		if(row['TraceFlag']=="false"){
-			var checkboxHtml =  '<input type="button" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
+			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
 		}
 		else{
-			var checkboxHtml =  '<input type="button" name="Tracecmd" value="DisableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';	
+			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="DisableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';	
 		}
 	    return checkboxHtml;
 										
 	</fnrender>	
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Trace" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Trace" onClick="openAddButton();"/>
     </actionHTML>
 	
 	  

@@ -24,7 +24,7 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 		function editURL(row){
 			var popupURL = '<%=addOps%>';
 				popupURL = popupURL+'&recId='+row['recId'];
-			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 580)">'+row['operationName']+' </a>';
+			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 450)">'+row['operationName']+' </a>';
 		}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
@@ -46,7 +46,7 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 	addUpdateWithPopup="true"
 	deleteCMD="opsdelete"
 	beforecallbackfunction="confOperationsPushfunction"
-	popupWidthHeight="650,550">
+	popupWidthHeight="650,450">
 	<fnrender columnIndex="1">
 		return editURL(row);                  						
 	</fnrender>
