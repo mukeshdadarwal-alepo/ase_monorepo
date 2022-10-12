@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -33,6 +34,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     public void prepare(Map<String, Object> contextObjects, HttpServletRequest httpServletRequest)
     {
         ThemeDisplay themeDisplay = (ThemeDisplay) httpServletRequest.getAttribute(WebKeys.THEME_DISPLAY);
+        HttpSession session = themeDisplay.getRequest().getSession();
         contextObjects.put("sample_text", "This is some sample text");
         contextObjects.put("show_control_menu", canShowControl(themeDisplay.getUser()));
         contextObjects.put("globalDateFormat", globalDateFormat());
@@ -41,7 +43,19 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("calendarDateFormat", calendarDateFormat());
         contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
         contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
-        contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
+        // If the user is logged in , then read the session varible which was set in
+        // LicenseInfoTrackerOnLoginEvent, else read it directly from LicenseUtil. As
+        // LicenseUtil.getMessageToSend() is heavy operation to perform which adversaly
+        // impacts the loading time of the portal
+        if (themeDisplay.isSignedIn())
+        {
+            contextObjects.put("license_expiration_message",
+                    GetterUtil.getString(session.getAttribute("license_expiration_message_session"), StringPool.BLANK));
+        }
+        else
+        {
+            contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
+        }
     }
 
 
