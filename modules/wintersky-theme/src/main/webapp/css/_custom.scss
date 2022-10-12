@@ -284,11 +284,11 @@ ul .dropdown-menu {
 	font-size: 14pt;
 }
 .emssearch input[type="text"] {
-	width: 300px
+	width: 250px
 }
 
 .emssearch select {
-	width: 300px
+	width: 250px
 }
 
 //For sticky Menu at the top  to attch to pb-3
@@ -325,12 +325,7 @@ ul.child-menu {
 .portlet-breadcrumb .portlet {
 	margin-bottom: 0px !important;
 }
-.emssearch input[type='text']{
-	width: 300px;
-}
-.emssearch select{
-	width: 300px;
-}
+
 .navbar-classic .nav-link {
     color: #6b6c7e;
     font-size: 1.2rem;
@@ -348,4 +343,7 @@ table.dataTable thead th {
 
 #footer {
     background-color: #446780;
+}
+.license_expiration_message{
+	font-weight: 500;
 }
