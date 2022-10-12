@@ -519,9 +519,9 @@ function call_ajax_search(oTableLocal){
 			} else {
 				search = "";
 			}
-			oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
-			oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
-			oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
+			//oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
+			//oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
+			//oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
 		}
 	}
 	oTableLocal.draw(true);
