@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.config.management.intf.CMConstants"%>
 <%@ include file="../init.jsp"%>
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
@@ -57,7 +58,7 @@
 	viewtraceLogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 	viewtraceLogs.setParameter("recId",""+recId);
 	viewtraceLogs.setParameter("p_p_state","exclusive");
-	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);	
+	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
 	viewtraceLogs.setParameter("ENTITY", TraceConfigurations.class.getName());
 	viewtraceLogs.setParameter("nodeId", request.getParameter("nodeId"));
 	viewtraceLogs.setParameter("nodeType", request.getParameter("nodeId"));
@@ -83,7 +84,7 @@
 <div style="float:right">
 	<input type="button" id="back-button" onclick="return loadContents('<%=showlogs%>')" value="Back To Log Folder"/>
 </div>
-
+lskdnflsdfnlsdf test
 <% } %>  
 <div style="clear:both"></div>
 <br />

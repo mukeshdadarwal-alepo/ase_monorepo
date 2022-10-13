@@ -1,6 +1,8 @@
 package com.alepo.se.config.management.web.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
+import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.model.ServerNode;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.server.cachereload.CacheReloadClient;
@@ -65,6 +67,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.ActionResponse;
@@ -1032,12 +1035,15 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             }
             responseMap = resMapTmp;
         }
-        String sColumnList = req.getParameter("sColumns");
-        List<String> sColumns_ = Arrays.asList(sColumnList.split(","));
-        obj.put("aaData", getJSONOArray(req, sColumns_, responseMap));
-        obj.put("iTotalRecords", responseMap.size());
-        obj.put("iTotalDisplayRecords", responseMap.size());
-        obj.put("sEcho", ParamUtil.getInteger(req, "sEcho"));
+        DataTableRequest dataTableRequest = new DataTableRequest(req);
+        List<String> sColumns = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getName).collect(Collectors.toList());
+        List<String> dataColumnName = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getData).collect(Collectors.toList());
+        logger.trace("sCoumns=" + sColumns);
+        // List<String> sColumns_ = Arrays.asList(sColumnList.split(","));
+        obj.put("data", getJSONOArray(dataTableRequest, req, sColumns, responseMap, dataColumnName));
+        obj.put("recordsTotal", responseMap.size());
+        obj.put("recordsFiltered", responseMap.size());
+        obj.put("draw", ParamUtil.getInteger(req, "draw"));
         return obj;
     }
 
@@ -1083,10 +1089,10 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         }
         String sColumnList = req.getParameter("sColumns");
         List<String> sColumns_ = Arrays.asList(sColumnList.split(","));
-        obj.put("aaData", getJSONOArray(req, sColumns_, responseMap));
-        obj.put("iTotalRecords", responseMap.size());
-        obj.put("iTotalDisplayRecords", responseMap.size());
-        obj.put("sEcho", ParamUtil.getInteger(req, "sEcho"));
+        // obj.put("aaData", getJSONOArray(req, sColumns_, responseMap));
+        // obj.put("iTotalRecords", responseMap.size());
+        // obj.put("iTotalDisplayRecords", responseMap.size());
+        // obj.put("sEcho", ParamUtil.getInteger(req, "sEcho"));
         return obj;
     }
 
@@ -1100,12 +1106,18 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
      * @return the JSONO array
      * @throws JSONException the JSON exception
      */
-    private JSONArray getJSONOArray(HttpServletRequest request_, List<String> sColumns, List<String> items) throws JSONException
+    @SuppressWarnings("rawtypes")
+    protected JSONArray getJSONOArray(DataTableRequest dataTableRequest, HttpServletRequest request, List<String> sColumns, List items,
+            List<String> dataColumnName) throws RuntimeException
     {
         JSONArray array = JSONFactoryUtil.createJSONArray();
-        int startIndex = AjaxHelper.getStart(ParamUtil.getString(request_, "iDisplayStart"));
+        int startIndex = dataTableRequest.getStart();
         logger.debug("startIndex => " + startIndex);
-        int amount = AjaxHelper.getCount(ParamUtil.getString(request_, "iDisplayLength"));
+        int amount = dataTableRequest.getLength();
+        if (amount < 0)
+        {
+            amount = items.size();
+        }
         if (amount < 0)
         {
             amount = items.size();
@@ -1125,27 +1137,27 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         List<String> subList = items.subList(startIndex, endIndex);
         for (String item : subList)
         {
-            JSONArray ja = JSONFactoryUtil.createJSONArray();
+            JSONObject ja = JSONFactoryUtil.createJSONObject();
             String itemVal[] = item.split(",");
             for (int i = 0; i < sColumns.size(); i++)
             {
                 String columnName = sColumns.get(i);
                 if (columnName.equals("filename"))
                 {
-                    ja.put(itemVal[0]);
+                    ja.put(columnName, itemVal[0]);
                 }
                 else if (columnName.equals("path"))
                 {
-                    ja.put(itemVal[1]);
+                    ja.put(columnName, itemVal[1]);
                 }
                 else if (columnName.equals("length"))
                 {
                     long kbSize = GetterUtil.getLong(itemVal[2]) / 1024;
-                    ja.put(kbSize + "KB");
+                    ja.put(columnName, kbSize + "KB");
                 }
-                else
+                else if (columnName.equals("view"))
                 {
-                    ja.put(StringPool.BLANK);
+                    ja.put(columnName, "");
                 }
             }
             array.put(ja);

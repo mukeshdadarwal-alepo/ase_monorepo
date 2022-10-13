@@ -48,7 +48,7 @@
 	});
 </script>
 
-<input style="margin:0 0 5px" type="button" value="Back To Node View" onClick="return loadContents('<%=nodeUrl%>')" id="back-button"/>
+<input style="margin:0 0 5px" type="button" value="Back To Node View" onClick="return loadContents('<%=nodeUrl%>')" id="back-button" class="btn btn-outline-primary btn-sm"/>
 <% if(finalMap.containsKey("ERROR")){%>
 <span class='response portlet-msg-error'><%=finalMap.get("ERROR") %></span>
 <%}else if(rootMap.size()< 1){%>
@@ -56,41 +56,30 @@
 <%}else{ %>
 <fieldset>
 	<legend><liferay-ui:message key="NODETYPES_LOAD_VERSION" /></legend>
-	
-	<Table class="taglib-search-iterator" width="100%">
-		<tr>
-			<td>
-				<Table class="taglib-search-iterator" width="100%">
+
+				<table class="taglib-search-iterator" width="100%">
 					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_VERSION" /></label></a></td>
+						<td width="25%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_VERSION" /></label></a></td>
 						<td><%=String.valueOf(rootMap.get("module.label"))%></td>
 					</tr>
 					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_REV" /></label></a></td>
+						<td width="25%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_REV" /></label></a></td>
 						<td><%=String.valueOf(rootMap.get("module.revision"))%></td>
 					</tr>
 					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_REPOSITORY_BRANCH" /></label></a></td>
+						<td width="25%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_REPOSITORY_BRANCH" /></label></a></td>
 						<td><%=String.valueOf(rootMap.get("module.branch"))%></td>
 					</tr>
 					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_NUMBER_OF_SUBMODULES" /></label></a></td>
+						<td width="25%"><a href="javascript:;;"><label><liferay-ui:message key="NODETYPES_NUMBER_OF_SUBMODULES" /></label></a></td>
 						<td><%=String.valueOf(rootMap.get("module.branch"))%></td>
 					</tr>
-				</table>
-			</td>
-			<td>
-				<Table class="taglib-search-iterator" width="100%">
 					<tr>
-						<td align="right"><a href="javascript:;;"><label style="text-decoration: underline"><liferay-ui:message key="NODETYPES_BUILD_DATE" /></label></a></td>
-					</tr>
-					<tr>
-						<td align="right"><%=String.valueOf(rootMap.get("build.date"))%></td>
+						<td width="25%"><a href="javascript:;;"><label style="text-decoration: underline"><liferay-ui:message key="NODETYPES_BUILD_DATE" /></label></a></td>
+						<td ><%=String.valueOf(rootMap.get("build.date"))%></td>
 					</tr>
 				</table>
 			</td>
-		</tr>
-	</Table>
 	<%if(!serverType.trim().equalsIgnoreCase("RBSISP") && moduleMap!=null && (!serverType.trim().equalsIgnoreCase("JETTY"))){ %>
 	<hr/>
 	<br />
