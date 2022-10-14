@@ -327,8 +327,8 @@
 		<textarea name="<portlet:namespace/>afterscdialog"  id="<portlet:namespace/>afterscdialog_field" style="width:100%;"></textarea>
 	</div>
 	<br />
-	<div ><input type="button" class="update-button" onClick="return updateData('aftersc')" value="Update" /> 
-	<input type="button" class="cancel-button" value="Close" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
+	<div ><input type="button" class="update-button btn btn-outline-primary updatebuttonimg" onClick="return updateData('aftersc')" value="Update" /> 
+	<input type="button" class="cancel-button btn btn-outline-danger cancel-buttonimg" value="Close" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
 	</div>
 	<div style="clear:both"></div>
 </div>
@@ -339,8 +339,8 @@
 		
 		</div>
 		<br />
-		<div ><input type="button" onClick="return updateData('beforesc')" value="Update" class="update-button"/> 
-		<input type="button"  value="Close" class="cancel-button" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
+		<div ><input type="button" onClick="return updateData('beforesc')" value="Update" class="update-button btn btn-outline-primary updatebuttonimg"/> 
+		<input type="button"  value="Close" class="cancel-button btn btn-outline-danger cancel-buttonimg" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
 		</div>
 	    <div style="clear:both"></div>
 </div>

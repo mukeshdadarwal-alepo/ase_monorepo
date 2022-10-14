@@ -92,13 +92,11 @@
 			</td>			
 		</tr>	
 		<tr>
-			<td><label><liferay-ui:message key="FIELDS_CONFIG"/><font color="red">*</font></label></td>
-			<td><textarea name="<portlet:namespace/>fieldconfig" class="description"  class="required"  ></textarea></td>
+			<td><label><liferay-ui:message key="FIELDS_CONFIG"/></label></td>
+			<td><textarea name="<portlet:namespace/>fieldconfig" class="description"  ></textarea></td>
 		</tr>		
 	</table>
-	<br/>
 	<hr/>
-	<br/>
 	<input type="submit" id="save-button" class="add-button" value="Save" />
 	<input type="hidden" id="eventtypeid" name="<portlet:namespace/>eventtypeid" value="" />
 	<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="typename" />

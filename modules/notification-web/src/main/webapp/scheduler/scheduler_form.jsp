@@ -70,7 +70,7 @@
 		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 750, 700, 'cronDialog');
 	}
 	function viewHelpPopup(){
-		modalPopup("test","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
+		modalPopup("Help","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
 	}
 </script> 
 
