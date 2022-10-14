@@ -23,7 +23,7 @@ showTracelogs.setParameter("global", request.getParameter("global"));//added so 
 
 /// Dynamic Query to get log's folder recid.
 String OCS_HOME = "";
-OCS_HOME="/home/aaaems/alepoaaa";
+OCS_HOME=System.getenv("OCS_HOME");
 OCS_HOME=OCS_HOME+"/Logs/Trace";
 LogPath logpath=null;
 
