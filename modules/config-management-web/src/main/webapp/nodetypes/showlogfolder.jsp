@@ -16,9 +16,11 @@
 	
 	PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showlogs.setParameter("CMD", "showlog");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 	showlogs.setParameter("recId",request.getParameter("recId"));
 	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
 	showlogs.setParameter("global","0");
+	showlogs.setWindowState(LiferayWindowState.POP_UP);
 %>
 <div>
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /></label><%= record.getPathName()%></span>
@@ -40,11 +42,18 @@
 	addMvcPath="/nodetypes/addlog.jsp"
 	updateMvcPath="/nodetypes/addlog.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
-	addUpdateWithPopup="true"
-	linkColumnIndex="1"
-	popupWidthHeight="450,350">
-	<actionHTML>
-    	<alepo-core:button id="add-button" class="add-button" languageKey="ADD_LOGFILE" onClick="addPopup()"/>
-    </actionHTML>
+	deleteVisible="true" showUpdateLink="false" 
+	linkColumnIndex="1">
+	<fnrender columnIndex="3">
+		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" onClick=\'return loadLogs("'+row['filename']+'")\'>';
+        return checkboxHtml;
+	</fnrender>
 </alepo-datatable:datatable>
+<script>
+jQuery(document).ready(function(){
+	createAccordian();
+});
+function loadLogs(path){
+	return loadContents('<%=showlogs%>&filePath='+path);
+}
+</script>

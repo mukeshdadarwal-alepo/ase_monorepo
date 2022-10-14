@@ -1,3 +1,5 @@
+<%@page import="com.alepo.se.config.management.factory.CMProcessingFactory"%>
+<%@page import="com.alepo.se.config.management.helpers.SVNHelper"%>
 <%@ include file="../init.jsp"%>
 <%
  	int recId = Integer.parseInt(request.getParameter("recId"));

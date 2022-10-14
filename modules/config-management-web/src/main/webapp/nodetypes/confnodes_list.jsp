@@ -15,14 +15,15 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 //Added for new requ on 25-11-14
 //PortletURL showTracelogs =renderResponse.createRenderURL();
 PortletURL showTracelogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+showTracelogs.setWindowState(LiferayWindowState.POP_UP);
 showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 showTracelogs.setParameter("CMD", "showTracelogs");
-showlogs.setParameter("nodeType", request.getParameter("nodeType"));
+showTracelogs.setParameter("nodeType", request.getParameter("nodeType"));
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 /// Dynamic Query to get log's folder recid.
 String OCS_HOME = "";
-OCS_HOME=System.getenv("OCS_HOME");
+OCS_HOME="/home/aaaems/alepoaaa";
 OCS_HOME=OCS_HOME+"/Logs/Trace";
 LogPath logpath=null;
 
@@ -45,11 +46,10 @@ if (listLogPath != null && listLogPath.size() > 0)
 
 
 function loadLogs(id){
-	
 	parent.loadContents('<%=showTracelogs%>&IsTraceLog=1&traceInstace=<%=FileName%>&nodeId='+id);	
 }
 function confNodesListPushfunction(formId, data){
-	data['appFilter']='table.confnodes.nodeType:<%=request.getParameter("nodeType")%>,table.confnodes.isGlobal:<%=request.getParameter("global")%>';
+	data['appFilter']='table.confnodes.nodeType:<%=request.getParameter("nodeType")%>';
 }
 
 </script>
@@ -68,6 +68,7 @@ function confNodesListPushfunction(formId, data){
 	deleteVisible="false" showUpdateLink="false" 
 	addUpdateWithPopup="false"
 	linkColumnIndex="1"
+	beforecallbackfunction="confNodesListPushfunction"
 	popupWidthHeight="600,550">
 	
 	<fnrender columnIndex="2">

@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.config.management.intf.CMConstants"%>
 <%@ include file="../init.jsp"%>
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
@@ -47,17 +48,14 @@
 	showFile.setParameter("recId",""+recId);
 	showFile.setParameter("directoryname",""+dir);
 	showFile.setParameter("global", request.getParameter("global"));
-	
 	//showFile.setParameter("isFromtraceLog",GetterUtil.getString(request.getParameter("IsTraceLog"));
-	
 
-	PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
+	PortletURL viewtraceLogs = renderResponse.createRenderURL();
 	//viewtraceLogs.setParameter("CMD", "traceLogs");
+	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
 	viewtraceLogs.setParameter("CMD", "showTracelogs");
 	viewtraceLogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 	viewtraceLogs.setParameter("recId",""+recId);
-	viewtraceLogs.setParameter("p_p_state","exclusive");
-	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);	
 	viewtraceLogs.setParameter("ENTITY", TraceConfigurations.class.getName());
 	viewtraceLogs.setParameter("nodeId", request.getParameter("nodeId"));
 	viewtraceLogs.setParameter("nodeType", request.getParameter("nodeId"));
@@ -67,7 +65,6 @@
 		viewtraceLogs.setParameter("traceInstace", request.getParameter("directoryname"));
 	}	
 	viewtraceLogs.setParameter("global",isGlobal);
-	
  %>	
 <div style="float:left">
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_LOG" /></label><%= record.getPathName()%></span>
@@ -77,13 +74,12 @@
 		<div></div>
 <% } else if (!(StringUtils.isBlank(isFromtraceLog)) && Integer.parseInt(isFromtraceLog)==1 ) { %>
 <div style="float:right">
-	<input type="button" id="back-button" onclick="return loadContents('<%=viewtraceLogs%>')" value="Back"/>
+	<input type="button" id="back-button" class='btn btn-outline-primary btn-sm' onclick="return loadContents('<%=viewtraceLogs%>')" value="Back"/>
 </div>
 <%  } else { %>
 <div style="float:right">
-	<input type="button" id="back-button" onclick="return loadContents('<%=showlogs%>')" value="Back To Log Folder"/>
+	<input type="button" id="back-button" class='btn btn-outline-primary btn-sm' onclick="return loadContents('<%=showlogs%>')" value="Back To Log Folder"/>
 </div>
-
 <% } %>  
 <div style="clear:both"></div>
 <br />
@@ -91,16 +87,16 @@
 
 <div style="float:left;padding:6px;">	
 	<input type="text" name="searchterm" /> 
-	<input type="button" id="searchBut" value="Search"/>
-	<input type="button" id="resetBut" value="Reset"/>
-	<input type="button" id="refreshBut" value="Refresh"   onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')" />
+	<input type="button" id="searchBut" value="Search" class='btn btn-outline-primary btn-sm'/>
+	<input type="button" id="resetBut" value="Reset" class='btn btn-outline-primary btn-sm'/>
+	<input type="button" id="refreshBut" value="Refresh" class='btn btn-outline-primary btn-sm'  onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')" />
 
 </div>
 <div style="float:right;padding:6px;">		
 	
-	<input type="button"  id="add-button" class="toppage" value="First Page"/ >
-	<input type="button" id="previous-button"  class="prevpage"  value="Previous" />
-	<input type="button" id="next-button" class="nextpage" value="Next" />
+	<input type="button"  id="add-button1" class="toppage btn btn-outline-primary btn-sm" value="First Page"/ >
+	<input type="button" id="previous-button"  class="prevpage btn btn-outline-primary btn-sm"  value="Previous" />
+	<input type="button" id="next-button" class="nextpage btn btn-outline-primary btn-sm" value="Next" />
 	
 </div>
 <div style="clear:both"></div>

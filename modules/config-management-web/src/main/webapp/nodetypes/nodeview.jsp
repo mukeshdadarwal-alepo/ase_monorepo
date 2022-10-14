@@ -101,14 +101,14 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 					<liferay-ui:message key="NODETYPES_MANAGE_OPERATIONS" />
 			</a>
 		</div>
-<%-- 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %> --%>
+		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 		<div class="conficon" <%=getDisplay("tracelog") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewtraceLogs%>')">
 				<img src="<%=ctxPath %>/images/operationicon1.png" />
 				<liferay-ui:message key="NODETYPES_TRACE_LOGS" />
 			</a>
 		</div>
-<%-- 		<%}%> --%>
+		<%}%>
 	   <div style="clear:both"></div>
 <script>
 jQuery(document).ready(function(){
