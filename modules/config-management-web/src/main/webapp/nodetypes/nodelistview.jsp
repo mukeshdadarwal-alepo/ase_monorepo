@@ -44,6 +44,12 @@ function cloneNodeData(id){
 	addContentsPopup('Clone Node', url, 550,400);
 	return false;
 }
+
+function showEditPopup(id){
+	var url = '<%=addNode%>';
+	addContentsPopup('Update Node',url+"&recId="+id,500,250);
+	return false;
+}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
 	datatableColumns="table.ConfNodes.recId,
@@ -58,15 +64,17 @@ function cloneNodeData(id){
 	entityClass="<%=ConfNode.class.getName() %>"
 	addVisible="false"
 	addMvcPath="/nodetypes/addnode.jsp"
-	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="true"
 	beforecallbackfunction="confNodepushfunction"
 	addUpdateWithPopup="true"
-	linkColumnIndex="1"
 	popupWidthHeight="550,450">
+	<fnrender columnIndex="1">
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['host']+' </a>';
+	              						return a;
+	</fnrender>
 	<fnrender columnIndex="3">
-		var b =  '<input type="button" class="clone-button btn btn-outline-primary" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
+		var b =  '<input type="button" class="clone-button btn btn-outline-primary btn-sm" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
 	    return b;
 		
 	</fnrender>

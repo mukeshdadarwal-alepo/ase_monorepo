@@ -17,6 +17,10 @@ function onSuccessExecute(data){
 function loglistpushfunction(formId, data){
 	data['appFilter']='table.LogPaths.nodeType:'+ <%=request.getParameter("nodeType")%>;
 }
+function showEditPopup(id){
+	var url = '<%=addLog%>';
+	modalPopup('Update Log File Info',url+"&recId="+id,500,350);
+}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableLogsList"	
 	datatableColumns="table.LogPaths.recId,
@@ -37,7 +41,12 @@ function loglistpushfunction(formId, data){
 	beforecallbackfunction="loglistpushfunction"
 	linkColumnIndex="1"
 	popupWidthHeight="500,350">
+	<fnrender columnIndex="1">
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['pathName']+' </a>';
+	              						return a;
+	</fnrender>
 	<actionHTML>
     	<alepo-core:button id="add-button" class="add-button" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
     </actionHTML>
 </alepo-datatable:datatable>
+Fix the Log update here

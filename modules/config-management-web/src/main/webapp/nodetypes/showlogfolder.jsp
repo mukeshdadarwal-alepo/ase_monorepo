@@ -45,7 +45,7 @@
 	deleteVisible="true" showUpdateLink="false" 
 	linkColumnIndex="1">
 	<fnrender columnIndex="3">
-		var checkboxHtml =  '<input type="button" class='btn btn-outline-primary btn-sm' value="View File" onClick=\'return loadLogs("'+row['filename']+'")\'>';
+		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" onClick=\'return loadLogs("'+row['filename']+'")\'>';
         return checkboxHtml;
 	</fnrender>
 </alepo-datatable:datatable>

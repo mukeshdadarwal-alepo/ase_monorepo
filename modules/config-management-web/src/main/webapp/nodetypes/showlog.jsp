@@ -82,9 +82,8 @@
 </div>
 <%  } else { %>
 <div style="float:right">
-	<input type="button" id="back-button" onclick="return loadContents('<%=showlogs%>')" value="Back To Log Folder"/>
+	<input type="button" id="back-button" class='btn btn-outline-primary btn-sm' onclick="return loadContents('<%=showlogs%>')" value="Back To Log Folder"/>
 </div>
-lskdnflsdfnlsdf test
 <% } %>  
 <div style="clear:both"></div>
 <br />
@@ -92,16 +91,16 @@ lskdnflsdfnlsdf test
 
 <div style="float:left;padding:6px;">	
 	<input type="text" name="searchterm" /> 
-	<input type="button" id="searchBut" value="Search"/>
-	<input type="button" id="resetBut" value="Reset"/>
-	<input type="button" id="refreshBut" value="Refresh"   onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')" />
+	<input type="button" id="searchBut" value="Search" class='btn btn-outline-primary btn-sm'/>
+	<input type="button" id="resetBut" value="Reset" class='btn btn-outline-primary btn-sm'/>
+	<input type="button" id="refreshBut" value="Refresh" class='btn btn-outline-primary btn-sm'  onclick="return loadContents('<%=showFile%>&IsTraceLog=1&filePath=<%=filePath%>')" />
 
 </div>
 <div style="float:right;padding:6px;">		
 	
-	<input type="button"  id="add-button" class="toppage" value="First Page"/ >
-	<input type="button" id="previous-button"  class="prevpage"  value="Previous" />
-	<input type="button" id="next-button" class="nextpage" value="Next" />
+	<input type="button"  id="add-button1" class="toppage btn btn-outline-primary btn-sm" value="First Page"/ >
+	<input type="button" id="previous-button"  class="prevpage btn btn-outline-primary btn-sm"  value="Previous" />
+	<input type="button" id="next-button" class="nextpage btn btn-outline-primary btn-sm" value="Next" />
 	
 </div>
 <div style="clear:both"></div>

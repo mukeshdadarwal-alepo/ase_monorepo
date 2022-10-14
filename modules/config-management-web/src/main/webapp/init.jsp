@@ -83,6 +83,5 @@
 @import "<%=ctxPath%>/css/jquery.treeview.css?1221211112";
 @import "<%=ctxPath%>/css/jquery.jscrollpane.css?122121211112";
 @import "<%=ctxPath%>/css/codemirror.css?122121211112";
-@import "<%=ctxPath%>/css/jquery.splitter.css?122121211112";
 </style>
 

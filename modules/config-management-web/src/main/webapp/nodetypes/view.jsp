@@ -12,27 +12,21 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 
 	<span class="ml-2">Subscribe</span>
 </div> --%>
-<div id="MySplitter">
-	<div id="LeftPane">
-			<div id="treeview"></div>
-	</div>
-	<!-- end of #foo -->
-	<div id="RightPane">
-		<div class="scroll-pane1">
-			<jsp:include page="/nodetypes/homerightpanel.jsp"></jsp:include>
-		</div>
-	</div>
-</div>
 
+<div class="container">
+  <div class="row">
+  	 <div class="col col-lg-3">
+		<div id="treeview"></div>
+    </div>
+    <div class="col col-lg-9">
+		<jsp:include page="/nodetypes/homerightpanel.jsp"></jsp:include>
+    </div>
+  </div>
+</div>
 
 <script>
 	jQuery(function($) {
-		$('#MySplitter').width(1200).height(950).split({
-			orientation : 'vertical',
-			limit : 100,
-			position : '15%',
-			percent : true
-		});
+		
 		//createAccordian();
 		loadTreeView();
 	});
@@ -79,10 +73,4 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	.conficon a{
 		padding:2px;
 	}
-.scroll-pane1
-{
-	width: 100%;
-	height: 100%;
-	overflow: visible;
-}	
 </style>

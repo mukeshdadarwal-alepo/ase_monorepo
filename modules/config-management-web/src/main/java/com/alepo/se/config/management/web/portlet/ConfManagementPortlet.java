@@ -1038,8 +1038,6 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
         DataTableRequest dataTableRequest = new DataTableRequest(req);
         List<String> sColumns = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getName).collect(Collectors.toList());
         List<String> dataColumnName = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getData).collect(Collectors.toList());
-        logger.trace("sCoumns=" + sColumns);
-        // List<String> sColumns_ = Arrays.asList(sColumnList.split(","));
         obj.put("data", getJSONOArray(dataTableRequest, req, sColumns, responseMap, dataColumnName));
         obj.put("recordsTotal", responseMap.size());
         obj.put("recordsFiltered", responseMap.size());
@@ -1087,12 +1085,13 @@ public class ConfManagementPortlet extends GenericCRUDPortlet
             }
             responseMap = resMapTmp;
         }
-        String sColumnList = req.getParameter("sColumns");
-        List<String> sColumns_ = Arrays.asList(sColumnList.split(","));
-        // obj.put("aaData", getJSONOArray(req, sColumns_, responseMap));
-        // obj.put("iTotalRecords", responseMap.size());
-        // obj.put("iTotalDisplayRecords", responseMap.size());
-        // obj.put("sEcho", ParamUtil.getInteger(req, "sEcho"));
+        DataTableRequest dataTableRequest = new DataTableRequest(req);
+        List<String> sColumns = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getName).collect(Collectors.toList());
+        List<String> dataColumnName = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getData).collect(Collectors.toList());
+        obj.put("data", getJSONOArray(dataTableRequest, req, sColumns, responseMap, dataColumnName));
+        obj.put("recordsTotal", responseMap.size());
+        obj.put("recordsFiltered", responseMap.size());
+        obj.put("draw", ParamUtil.getInteger(req, "draw"));
         return obj;
     }
 
