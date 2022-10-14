@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 
 <%
-//PortletURL addtrace = renderResponse.createRenderURL();
 PortletURL addtrace = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 
 addtrace.setWindowState(LiferayWindowState.POP_UP);
@@ -12,7 +11,6 @@ addtrace.setParameter("nodeType", request.getParameter("nodeType"));
 addtrace.setParameter("global", request.getParameter("global"));
 
 
-//PortletURL showlogs =renderResponse.createRenderURL();
 PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 showlogs.setParameter("CMD", "showlog");
@@ -21,7 +19,6 @@ showlogs.setParameter("global", request.getParameter("global"));//added so we ca
 
 
 
-//PortletURL showTracelogs =renderResponse.createRenderURL();
 PortletURL showTracelogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showTracelogs.setWindowState(LiferayWindowState.POP_UP);
 showTracelogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
@@ -30,7 +27,7 @@ showTracelogs.setParameter("nodeId",request.getParameter("nodeType"));
 showTracelogs.setParameter("global", request.getParameter("global"));//added so we can get it on showlog.jsp
 
 
-PortletURL EnableTrace = renderResponse.createActionURL();
+PortletURL EnableTrace = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 EnableTrace.setParameter("CMD", "enabletrace");
 EnableTrace.setParameter("ENTITY", TraceConfigurations.class.getName());
 EnableTrace.setParameter("nodeType", request.getParameter("nodeType"));
@@ -39,7 +36,7 @@ EnableTrace.setParameter("global", request.getParameter("global"));
 //out.println(request.getParameter("global"));
 //out.print(EnableTrace);
 
-PortletURL DisableTrace = renderResponse.createActionURL();
+PortletURL DisableTrace = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 DisableTrace.setParameter("CMD", "disabletrace");
 DisableTrace.setParameter("ENTITY", TraceConfigurations.class.getName());
 DisableTrace.setParameter("nodeType", request.getParameter("nodeType"));
@@ -47,7 +44,6 @@ DisableTrace.setParameter("commandName", "DisableTrace");
 DisableTrace.setParameter("global", request.getParameter("global"));
 
 
- //PortletURL traceLogs = renderResponse.createRenderURL();
  PortletURL traceLogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
  traceLogs.setWindowState(LiferayWindowState.POP_UP);
  traceLogs.setParameter("mvcPath", "/nodetypes/traceLogs.jsp");
@@ -55,7 +51,6 @@ DisableTrace.setParameter("global", request.getParameter("global"));
  traceLogs.setParameter("nodeType", request.getParameter("nodeType"));
  traceLogs.setParameter("global", "1");
 
-//PortletURL showClusterlogs =renderResponse.createRenderURL();
 PortletURL showClusterlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 showClusterlogs.setParameter("mvcPath", "/nodetypes/confnodes_list.jsp");
 showClusterlogs.setParameter("CMD", "showClusterlogs");
@@ -66,16 +61,14 @@ showClusterlogs.setWindowState(LiferayWindowState.POP_UP);
 
 /// Dynamic Query to get log's folder recid.
 String OCS_HOME = "";
-OCS_HOME=System.getenv("OCS_HOME");
+OCS_HOME="/home/aaaems/alepoaaa";
 OCS_HOME=OCS_HOME+"/Logs/Trace";
 //out.println(OCS_HOME);
 
 LogPath logpath=null;
 
-DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(
-                            PropertyFactoryUtil.forName("path").eq(OCS_HOME));
-
-                         
+DynamicQuery query = LogPathLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("path").eq(OCS_HOME));
+                      
                             
 List<LogPath> listLogPath = (List) LogPathLocalServiceUtil.dynamicQuery(query);
 
@@ -97,7 +90,8 @@ addtrace.setParameter("global",globalValue);
 String pushVariables = "appFilter=table.TraceConfigurations.nodeType:"+request.getParameter("nodeType")+",table.TraceConfigurations.isGlobal:"+request.getParameter("global");
 
 %>
-
+listLogPath : <%=listLogPath %>
+logpath : <%=logpath %>
 <script type="text/javascript">
 
 function onSuccessExecute(data){
@@ -415,3 +409,4 @@ function editURL(row){
 	
 	  
 </alepo-datatable:datatable>
+Trace log main list 

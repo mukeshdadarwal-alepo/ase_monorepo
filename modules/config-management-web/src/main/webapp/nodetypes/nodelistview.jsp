@@ -10,7 +10,6 @@ String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);
 
 
 PortletURL addNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-
 addNode.setWindowState(LiferayWindowState.POP_UP);
 addNode.setParameter("CMD", "addnode");
 addNode.setParameter("nodeType", request.getParameter("nodeType"));
@@ -41,13 +40,13 @@ function openAddButton(){
 }
 function cloneNodeData(id){
 	var url = '<%=cloneNode%>'+ '&' + 'recId='+ id;	
-	addContentsPopup('Clone Node', url, 550,400);
+	modalPopup('Clone Node', url, 550,400);
 	return false;
 }
 
 function showEditPopup(id){
 	var url = '<%=addNode%>';
-	addContentsPopup('Update Node',url+"&recId="+id,500,250);
+	modalPopup('Update Node',url+"&recId="+id,550,450);
 	return false;
 }
 </script>

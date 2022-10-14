@@ -15,15 +15,18 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 
 <div class="container">
   <div class="row">
-  	 <div class="col col-lg-3">
-		<div id="treeview"></div>
+  	 <div class="col col-lg-3 resize left">
+		<div id="treeview">
+		</div>
     </div>
-    <div class="col col-lg-9">
+    <div class="col col-lg-9 resize right">
 		<jsp:include page="/nodetypes/homerightpanel.jsp"></jsp:include>
     </div>
   </div>
 </div>
-
+<div style="display:none" id="loadingDiv">
+	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
+</div>
 <script>
 	jQuery(function($) {
 		
@@ -44,10 +47,6 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 		});
 		return false;
 	}	
-	function addContentsPopup(title,url,width,height){	
-		popup(title,url,width,height);
-		return false;
-	}
 	function loadTreeView(){
 		var url = '<%=treePaneUrl%>';
 		jQuery("#treeview").html(jQuery("#loadingDiv").html());
@@ -60,6 +59,7 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 <style>
 	.ui-accordion .ui-accordion-content{
 		padding: 5px 5px; 
+		height: fit-content !important;
 	}
 	.conficon{
 		float:left;
@@ -72,5 +72,31 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	}
 	.conficon a{
 		padding:2px;
+	}
+	.ui-widget-content a {
+	    color: #007fff !important;
+	}
+	
+	.container{
+		border-radius: 5px;
+		border: 1px solid #678;
+	}
+	.resize {
+	    overflow: auto;
+	}
+	
+	.left {
+	    border: 1px solid #678;
+	    display: inline;
+	    float: left;
+	}
+	
+	.right {
+	    border: 1px solid #678;
+	    display: inline;
+	    float: left;
+	}
+	.portlet-borderless .portlet-content {
+	    padding: 0rem !important;
 	}
 </style>

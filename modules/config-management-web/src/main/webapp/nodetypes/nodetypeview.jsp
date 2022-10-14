@@ -52,7 +52,7 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 <div id="customstatusdiv" style="display:none"></div>
 		<legend><a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a></legend>
 		<%-- <div class="conficon">
-			<a href="#" onClick="return addContentsPopup('Add Node','<%=addNodes%>',500,250)">
+			<a href="#" onClick="return modalPopup('Add Node','<%=addNodes%>',500,250)">
 				<img src="<%=ctxPath %>/images/icon.png" />
 					Add Node
 			</a>

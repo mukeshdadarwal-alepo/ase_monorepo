@@ -48,17 +48,14 @@
 	showFile.setParameter("recId",""+recId);
 	showFile.setParameter("directoryname",""+dir);
 	showFile.setParameter("global", request.getParameter("global"));
-	
 	//showFile.setParameter("isFromtraceLog",GetterUtil.getString(request.getParameter("IsTraceLog"));
-	
 
-	PortletURL viewtraceLogs = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
+	PortletURL viewtraceLogs = renderResponse.createRenderURL();
 	//viewtraceLogs.setParameter("CMD", "traceLogs");
+	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
 	viewtraceLogs.setParameter("CMD", "showTracelogs");
 	viewtraceLogs.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 	viewtraceLogs.setParameter("recId",""+recId);
-	viewtraceLogs.setParameter("p_p_state","exclusive");
-	viewtraceLogs.setWindowState(LiferayWindowState.POP_UP);
 	viewtraceLogs.setParameter("ENTITY", TraceConfigurations.class.getName());
 	viewtraceLogs.setParameter("nodeId", request.getParameter("nodeId"));
 	viewtraceLogs.setParameter("nodeType", request.getParameter("nodeId"));
@@ -68,7 +65,6 @@
 		viewtraceLogs.setParameter("traceInstace", request.getParameter("directoryname"));
 	}	
 	viewtraceLogs.setParameter("global",isGlobal);
-	
  %>	
 <div style="float:left">
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_LOG" /></label><%= record.getPathName()%></span>
@@ -78,7 +74,7 @@
 		<div></div>
 <% } else if (!(StringUtils.isBlank(isFromtraceLog)) && Integer.parseInt(isFromtraceLog)==1 ) { %>
 <div style="float:right">
-	<input type="button" id="back-button" onclick="return loadContents('<%=viewtraceLogs%>')" value="Back"/>
+	<input type="button" id="back-button" class='btn btn-outline-primary btn-sm' onclick="return loadContents('<%=viewtraceLogs%>')" value="Back"/>
 </div>
 <%  } else { %>
 <div style="float:right">
