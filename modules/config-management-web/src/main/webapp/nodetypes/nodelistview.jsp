@@ -1,6 +1,7 @@
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/nodetypes_action"; 
+actionURL.setParameter("struts_action", strutsPath);
 actionURL.setParameter("mvcPath", "/nodetypes/nodelistview.jsp"); 
 actionURL.setParameter("CMD", "deletedependentcheck"); 
 actionURL.setParameter("ENTITY", ConfNode.class.getName()); 
@@ -9,7 +10,6 @@ String checkBox2 = "<input type='checkbox' name='check' onClick='checkAll(this);
 
 
 PortletURL addNode = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-
 addNode.setWindowState(LiferayWindowState.POP_UP);
 addNode.setParameter("CMD", "addnode");
 addNode.setParameter("nodeType", request.getParameter("nodeType"));
@@ -39,8 +39,14 @@ function openAddButton(){
     modalPopup('Add Node', '<%=addNode.toString()%>',550,450);
 }
 function cloneNodeData(id){
-	var url = '<%=cloneNode%>';	
-	addContentsPopup('Clone Node', url + "&recId=" + id, 550,450);
+	var url = '<%=cloneNode%>'+ '&' + 'recId='+ id;	
+	modalPopup('Clone Node', url, 550,400);
+	return false;
+}
+
+function showEditPopup(id){
+	var url = '<%=addNode%>';
+	modalPopup('Update Node',url+"&recId="+id,550,450);
 	return false;
 }
 </script>
@@ -57,20 +63,25 @@ function cloneNodeData(id){
 	entityClass="<%=ConfNode.class.getName() %>"
 	addVisible="false"
 	addMvcPath="/nodetypes/addnode.jsp"
-	updateMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true"
+	deleteVisible="false" showUpdateLink="true"
 	beforecallbackfunction="confNodepushfunction"
 	addUpdateWithPopup="true"
-	linkColumnIndex="1"
 	popupWidthHeight="550,450">
+	<fnrender columnIndex="1">
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['host']+' </a>';
+	              						return a;
+	</fnrender>
 	<fnrender columnIndex="3">
-		var b =  '<input type="button" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
+		var b =  '<input type="button" class="clone-button btn btn-outline-primary btn-sm" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
 	    return b;
 		
 	</fnrender>
 	
      <actionHTML>
-        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Node" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Node" onClick="openAddButton();"/>
+        <input type="button" class="delete-button" id="oTableNodeList_delete-button" style="display: none"
+						value='Delete'
+						onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();"/>
     </actionHTML>
 	</alepo-datatable:datatable>

@@ -9,13 +9,17 @@ addLog.setParameter("mvcPath", "/nodetypes/addlog.jsp");
 %>
 <script>
 function addPopup(){
-	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>',null, 450, 450);
+	modalPopup('ADD_LOGFILE', '<%=addLog.toString()%>', 500,350);
 }
 function onSuccessExecute(data){
 	oTableLogsList.draw(true);
 }
 function loglistpushfunction(formId, data){
-	data['appFilter']='table.LogPaths.nodeType:"+ <%=request.getParameter("nodeType")%>';
+	data['appFilter']='table.LogPaths.nodeType:'+ <%=request.getParameter("nodeType")%>;
+}
+function showEditPopup(id){
+	var url = '<%=addLog%>';
+	modalPopup('Update Log File Info',url+"&recId="+id,500,350);
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableLogsList"	
@@ -28,7 +32,7 @@ function loglistpushfunction(formId, data){
 	queryId="LogPaths.list"
 	languageKeyPrefix="NODETYPES_LOGFILELIST"
 	entityClass="<%=LogPath.class.getName() %>"
-	addVisible="true"
+	addVisible="false"
 	addMvcPath="/nodetypes/addlog.jsp"
 	updateMvcPath="/nodetypes/addlog.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -36,5 +40,13 @@ function loglistpushfunction(formId, data){
 	addUpdateWithPopup="true"
 	beforecallbackfunction="loglistpushfunction"
 	linkColumnIndex="1"
-	popupWidthHeight="500,400">
+	popupWidthHeight="500,350">
+	<fnrender columnIndex="1">
+		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['pathName']+' </a>';
+	              						return a;
+	</fnrender>
+	<actionHTML>
+    	<alepo-core:button id="add-button" class="add-button" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
+    </actionHTML>
 </alepo-datatable:datatable>
+Fix the Log update here

@@ -14,7 +14,7 @@
 	languageKeyPrefix="NODETYPES_CONFIG_CHANGE_LOGS"
 	entityClass="<%=ConfNode.class.getName() %>"
 	hidddenColumnsIndex="0"
-	addVisible="true"
+	addVisible="false"
 	addMvcPath="/nodetypes/addlog.jsp"
 	updateMvcPath="/nodetypes/addlog.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"

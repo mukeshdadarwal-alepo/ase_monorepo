@@ -1,5 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%
+try{
  	int recId = Integer.parseInt(request.getParameter("recId"));
 	LogPath record = LogPathLocalServiceUtil.getLogPath(recId);	
 /* 	int nodeId = Integer.parseInt(request.getParameter("nodeId"));
@@ -15,7 +16,7 @@
 	actionURL.setParameter("recId",request.getParameter("recId"));
 	actionURL.setParameter("nodeId",request.getParameter("nodeId"));
 	
-	ResourceURL serverProcessingPath = renderResponse.createResourceURL();
+	ResourceURL serverProcessingPath = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	//serverProcessingPath.setParameter("struts_action", strutsActionPath);
 	serverProcessingPath.setParameter("mvcPath", "/nodetypes/showTracelogs.jsp");
 	serverProcessingPath.setParameter("CMD", "showTracelogs");	
@@ -25,17 +26,19 @@
 	
 	String traceInstance = request.getParameter("traceInstace").toString()+"/";
 	
-	//PortletURL showlogs =renderResponse.createRenderURL();
 	PortletURL showlogs = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showlogs.setParameter("CMD", "showlog");
+	showlogs.setParameter("mvcPath", "/nodetypes/showlog.jsp");
 	showlogs.setParameter("recId",request.getParameter("recId"));
 	showlogs.setParameter("nodeId",request.getParameter("nodeId"));
 	showlogs.setParameter("global", request.getParameter("global"));
+	showlogs.setWindowState(LiferayWindowState.POP_UP);
 	
 	String dirname=request.getParameter("traceInstace");
 	
 	
  %>
+ 
  <div>
 	<span class="portlet-title"><label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /></label><%= record.getPathName()%></span>
 	<p style="padding-top: 10px"><label><liferay-ui:message key="NODETYPES_FOLDERPATH" /></label><%= record.getPath()%>/<%=traceInstance%></p>
@@ -52,7 +55,7 @@ function loadShowTraceLogs(path){
 	path,
 	view"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
-	sAjaxSource="<%=resourceURL.toString() %>"
+	sAjaxSource="<%=serverProcessingPath.toString() %>"
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_PATH_IDENTIFIER"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
@@ -64,8 +67,11 @@ function loadShowTraceLogs(path){
 	popupWidthHeight="600,550">
 	
 	<fnrender columnIndex="3">
-		var checkboxHtml =  '<input type="button" value="View File" id="showtrace" onClick=\'return loadShowTraceLogs("'+row['filename']+'")\'>';
+		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" id="showtrace" onClick=\'return loadShowTraceLogs("'+row['filename']+'")\'>';
 	    return checkboxHtml;
 	</fnrender>
 	
 	</alepo-datatable:datatable>
+<%}catch(Exception e){%>
+    <liferay-ui:error key="error" message="The Logs are not available" />
+<%}%>

@@ -52,7 +52,7 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 <div id="customstatusdiv" style="display:none"></div>
 		<legend><a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a></legend>
 		<%-- <div class="conficon">
-			<a href="#" onClick="return addContentsPopup('Add Node','<%=addNodes%>',500,250)">
+			<a href="#" onClick="return modalPopup('Add Node','<%=addNodes%>',500,250)">
 				<img src="<%=ctxPath %>/images/icon.png" />
 					Add Node
 			</a>
@@ -92,14 +92,14 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 					Manage Operations
 			</a>
 		</div>
-<%-- 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %> --%>
+		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 			<div class="conficon" <%=getDisplay("tracelog") %>>
 				<a href="#" onClick="return loadNodeContents('<%=traceLogs%>')">
 					<img src="<%=ctxPath %>/images/operationicon1.png" />
 						Trace Logs
 				</a>
 			</div>
-<%-- 		<%}%> --%>
+	 		<%}%>
 	   <div style="clear:both"></div>
 
 <div id="nodeInnerContents">

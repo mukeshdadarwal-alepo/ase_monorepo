@@ -12,7 +12,7 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 <script type="text/javascript">
 		function updateURL(recordId){
 			var url = '<%=addConfig%>' + '&' + '<%=plns%>' + 'recId='+ recordId;
-			modalPopup('Details', url,880,750,null);
+			modalPopup('Details', url,730,650,null);
 
 		}
 		function onSuccessExecute(data){
@@ -22,7 +22,7 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 			data['appFilter']='table.ConfFilePaths.nodeType:<%=request.getParameter("nodeType")%>,table.ConfFilePaths.isGlobal:<%=request.getParameter("global")%>';
 		}
 		function openAddButton(){
-		    modalPopup('Add Configuration File', '<%=addConfig.toString()%>',880,750);
+		    modalPopup('Add Configuration File', '<%=addConfig.toString()%>',730,650);
 		}
 </script>
 
@@ -57,6 +57,6 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 		return "No"; 
 	</fnrender>
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button update-button" languageKey="Add Configuration File" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Configuration File" onClick="openAddButton();"/>
     </actionHTML>
 </alepo-datatable:datatable>

@@ -44,7 +44,7 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 		makeAjaxSubmit('node-fm',false,true);		
 	});
 	function onSuccessExecute(data){
-		oTableConfFilePathsList.draw(true);
+		parent.oTableConfFilePathsList.draw(true);
 	}
 	
 	function updateOperations(){
