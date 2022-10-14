@@ -99,6 +99,7 @@ public class StatusCodeUtil implements StatusCodeService
         try
         {
             String errorKey = getOperationStatusKey(operation, statusKey);
+            logger.trace("Finding StatusCode for key " + errorKey);
             statusCode = this.getValue(errorKey);
         }
         catch (NoSuchElementException e)
@@ -110,6 +111,7 @@ public class StatusCodeUtil implements StatusCodeService
                 buffer.append("\n Error code is missing for key :" + operation + "_" + statusKey);
                 buffer.append(SEPARATOR);
                 logger.trace(buffer.toString());
+                logger.trace("Finding StatusCode for key " + statusKey);
                 statusCode = this.getValue(statusKey);
             }
             catch (NoSuchElementException ex)
@@ -176,10 +178,11 @@ public class StatusCodeUtil implements StatusCodeService
      */
     public String getOperationMessage(Locale locale, String languageKey, String statusKey, String operationStatusKey)
     {
+        logger.trace("Finding StatusMessage for key 1 " + languageKey);
         String statusMessage = LanguageUtil.get(locale, languageKey);
         if (statusMessage.equalsIgnoreCase(operationStatusKey))
         {
-            logger.trace("Actual error key" + statusKey);
+            logger.trace("Finding StatusMessage for key 2 " + statusKey);
             statusMessage = LanguageUtil.get(locale, statusKey);
         }
         if (statusMessage.equalsIgnoreCase(statusKey))

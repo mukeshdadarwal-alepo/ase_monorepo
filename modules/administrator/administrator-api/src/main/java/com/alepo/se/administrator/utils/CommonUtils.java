@@ -11,7 +11,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -22,8 +21,6 @@ import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
-
-import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -495,6 +492,27 @@ public final class CommonUtils
         }
         catch (NumberFormatException nfe)
         {
+            return false;
+        }
+    }
+
+
+    /**
+     * Description checks input string is valid Amount or not.
+     * 
+     * @return String return boolean value.
+     * @author author : Amit Dharpawar Date : 16 Jan 2012
+     */
+    public boolean isVallidNumber(String input)
+    {
+        try
+        {
+            Long.parseLong(input);
+            return true;
+        }
+        catch (NumberFormatException e)
+        {
+            // s is not numeric
             return false;
         }
     }

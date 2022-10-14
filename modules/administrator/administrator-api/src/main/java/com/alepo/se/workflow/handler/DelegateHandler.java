@@ -18,6 +18,8 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
@@ -49,6 +51,8 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
+
+import org.osgi.service.component.annotations.Deactivate;
 
 
 @Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
@@ -83,6 +87,15 @@ public class DelegateHandler implements DelegateHandlerService
     {
         _logger.info("DelegateHandler initialized!" + _transactionHandlerLocalService);
         DelegateHandler.getInstance();
+    }
+
+
+    @Deactivate
+    public void destroy()
+    {
+        _logger.info("Destroying DelegateHandler and related thread local object!");
+        UserObjectThreadLocal.setObject(null);
+        AuditTrailThreadLocal.setObject(null);
     }
 
 
