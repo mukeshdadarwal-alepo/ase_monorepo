@@ -45,12 +45,13 @@
 	queryId="failure_operations_hisotry.list" 	
 	languageKeyPrefix="OPERATIONSERRORHISTORY"
 	entityClass="<%=OperationsErrorHistory.class.getName()%>"
-	hidddenColumnsIndex="8,9,11" 
-	aaSorting="[[ 9, \"desc\" ]]"
+	hidddenColumnsIndex="8,9,11"
+	sortedColumnIndex="1,2,5,6,7,10" 
+	aaSorting="[[ 9, 'desc' ]]"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	defaultDate="0" 
-    dataColumnToAddDefaultDateSerach="table.operationserrorhistory.eventdate">
+	defaultDate="0"
+	dataColumnToAddDefaultDateSerach="table.operationserrorhistory.eventdate" >
 	<fnrender columnIndex="4">
 		return '<div style="max-width:100px; word-wrap: break-word;">' + row['displayeventname'].replace(".0","") + '</div>';
 	</fnrender>
