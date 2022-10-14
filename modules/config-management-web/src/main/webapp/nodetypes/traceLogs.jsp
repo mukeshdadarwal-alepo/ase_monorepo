@@ -90,8 +90,6 @@ addtrace.setParameter("global",globalValue);
 String pushVariables = "appFilter=table.TraceConfigurations.nodeType:"+request.getParameter("nodeType")+",table.TraceConfigurations.isGlobal:"+request.getParameter("global");
 
 %>
-listLogPath : <%=listLogPath %>
-logpath : <%=logpath %>
 <script type="text/javascript">
 
 function onSuccessExecute(data){
@@ -409,4 +407,3 @@ function editURL(row){
 	
 	  
 </alepo-datatable:datatable>
-Trace log main list 
