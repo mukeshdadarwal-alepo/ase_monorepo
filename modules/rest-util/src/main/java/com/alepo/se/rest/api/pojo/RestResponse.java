@@ -187,7 +187,7 @@ public class RestResponse
             while (iterator.hasNext())
             {
                 String key = (String) iterator.next();
-                repObjKeyParam.put(key, getKeyParam().get(key));
+                repObjKeyParam.put(key, tryToParseJSON(getKeyParam().get(key)));
             }
         }
         if (getKeyParamArray() != null && getKeyParamArray().length() > 0)
@@ -195,6 +195,27 @@ public class RestResponse
             repObjKeyParam.put(arrayResponseKey, getKeyParamArray());
         }
         return repObjKeyParam.toString();
+    }
+
+
+    private Object tryToParseJSON(Object object)
+    {
+        try
+        {
+            return JSONFactoryUtil.createJSONObject((String) object);
+        }
+        catch (Exception e)
+        {
+            try
+            {
+                return JSONFactoryUtil.createJSONArray((String) object);
+            }
+            catch (Exception e2)
+            {
+                // TODO: handle exception
+            }
+            return object;
+        }
     }
 
 
