@@ -84,7 +84,7 @@ jQuery(document).ready(function() {
 						<%} else if (systemConfiguration.getValueType().equalsIgnoreCase("textarea")) {%>
 						<textarea name="configValue" style="width:90%"><%=systemConfiguration.getConfigValue() %></textarea>
 						<%} else{ %>
-						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%">
+						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
 						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription() )%>" />
 						<%} %>					
