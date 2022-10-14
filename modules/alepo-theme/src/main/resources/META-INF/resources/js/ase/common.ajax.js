@@ -5,6 +5,7 @@ Liferay = { ...Liferay,
 	        }
 	    },
 	    Portal : {
+			...Liferay.Portal,
 	    	ToolTip: {
 	    		show(){
 	    		}
@@ -283,7 +284,7 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 					successActionExecuted1 = true;
 				}
 			}catch(e){
-				console.error('Error while executing onSuccessExecute',e);
+				console.warn('Error while executing onSuccessExecute',e);
 			}
 			try{
 				if(parent.onSuccessExecute && !successActionExecuted1){
@@ -518,9 +519,9 @@ function call_ajax_search(oTableLocal){
 			} else {
 				search = "";
 			}
-			oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
-			oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
-			oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
+			//oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
+			//oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
+			//oSettings.aoPreSearchCols[ iColumn ].bSmart = false;
 		}
 	}
 	oTableLocal.draw(true);
