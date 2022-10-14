@@ -175,7 +175,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.updateUser() 1" + serviceContext.getExpandoBridgeAttributes());
+            _logger.info("UserServiceWrapper.updateUser() 2" + serviceContext.getExpandoBridgeAttributes());
             User user = super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
                     screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
@@ -188,8 +188,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             throw e;
         }
     }
-
-
+    
+    
     @Override
     public User updatePassword(long userId, String password1, String password2, boolean passwordReset)
             throws com.liferay.portal.kernel.exception.PortalException
@@ -198,7 +198,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.info("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
-            KeycloakUtil.getInstance().changePassword(user, password1, passwordReset);
+            KeycloakUtil.getInstance().changePassword(user, password1, false);
             user = super.updatePassword(userId, password1, password2, passwordReset);
             return user;
         }

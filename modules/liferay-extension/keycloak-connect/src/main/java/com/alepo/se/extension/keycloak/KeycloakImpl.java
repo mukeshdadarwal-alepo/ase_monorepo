@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -15,6 +16,7 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
+import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -56,6 +58,7 @@ public class KeycloakImpl implements KeycloakService
     @SuppressWarnings("rawtypes")
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
+    private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
 
 
     @SuppressWarnings({"rawtypes"})
@@ -68,9 +71,10 @@ public class KeycloakImpl implements KeycloakService
 
 
     @Activate
-    public void activate()
+    public void activate(Map<String, Object> properties)
     {
         _log.info("KeycloakImpl initialized!");
+        openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
     }
 
 
@@ -110,7 +114,7 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             // Get OpenId Providers
-            if (openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
@@ -213,6 +217,7 @@ public class KeycloakImpl implements KeycloakService
                     keycloakUserResource.update(user);
                     //
                     updateKeycloakUserRole(userObj, keycloakUserResource);
+                    changePassword(userObj, userObj.getPassword(), false);
                 }
                 else
                 {
@@ -468,5 +473,15 @@ public class KeycloakImpl implements KeycloakService
     public String getClientId()
     {
         return clientId;
+    }
+
+
+    @Override
+    public void deleteRole(Role role)
+    {
+        if (isSSOEnabled)
+        {
+            keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
+        }
     }
 }

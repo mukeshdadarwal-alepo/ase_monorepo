@@ -55,23 +55,26 @@ public class KeycloakLogoutAction implements LifecycleAction
             _log.trace("KeycloakLoginFilter: " + request.getRequestURI());
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-            if (openIdConnectProviderNames == null || openIdConnectProviderNames.isEmpty())
+            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            {
+                String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
+                OpenIdConnectProvider openIdConnectProvider = openIdConnectProviderRegistry
+                        .getOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(), openIdConnectProviderName);
+                Object oidcProviderMetadata = openIdConnectProvider.getOIDCProviderMetadata();
+                String oidcJson = oidcProviderMetadata.toString();
+                JSONObject oidcJsonObject = JSONFactoryUtil.createJSONObject(oidcJson);
+                Object authEndpoint = oidcJsonObject.get("authorization_endpoint");
+                String authEndpointUrl = authEndpoint.toString();
+                String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
+                String redirectUri = getRedirectUrl(request);
+                String logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
+                response.sendRedirect(logoutUrl);
+            }
+            else
             {
                 _log.warn("No OpenID Connect Providers found.");
                 return;
             }
-            String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
-            OpenIdConnectProvider openIdConnectProvider = openIdConnectProviderRegistry.getOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
-                    openIdConnectProviderName);
-            Object oidcProviderMetadata = openIdConnectProvider.getOIDCProviderMetadata();
-            String oidcJson = oidcProviderMetadata.toString();
-            JSONObject oidcJsonObject = JSONFactoryUtil.createJSONObject(oidcJson);
-            Object authEndpoint = oidcJsonObject.get("authorization_endpoint");
-            String authEndpointUrl = authEndpoint.toString();
-            String logoutEndpoint = StringUtil.replaceLast(authEndpointUrl, "/auth", "/logout");
-            String redirectUri = getRedirectUrl(request);
-            String logoutUrl = logoutEndpoint + "?redirect_uri=" + redirectUri;
-            response.sendRedirect(logoutUrl);
         }
         catch (Exception e)
         {

@@ -135,4 +135,19 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         }
         return role;
     }
+    
+    @Override
+    public Role deleteRole(Role role) {
+        
+        try
+        {
+            role = super.deleteRole(role);
+            KeycloakUtil.getInstance().deleteRole(role);
+        }
+        catch (PortalException e)
+        {
+        }
+        return role;
+        
+    }
 }
