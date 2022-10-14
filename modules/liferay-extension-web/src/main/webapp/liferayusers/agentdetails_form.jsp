@@ -287,7 +287,7 @@
                         <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','355');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>
@@ -340,7 +340,7 @@
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="true" >
+                        <select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" >
                            <%for (UserGroup group : userGroups) {	
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
@@ -396,7 +396,7 @@
                      </alepo-core:td>
                      <alepo-core:td>
                         <div class="roleIdWrapper">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId">					
+                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="multiple">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
 	                                 	String selected = "";
@@ -847,7 +847,7 @@ function resetFormLater(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
 		});
 		// Options displayed in comma-separated list	
-		//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
 		
 		$("#ipcriteria").change(function(){

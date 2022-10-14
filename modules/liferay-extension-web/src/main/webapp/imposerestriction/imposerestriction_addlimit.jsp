@@ -296,7 +296,6 @@
 				</alepo-core:td>
 			</alepo-core:tr>
 		</table>
-		<br/>
 		<hr/>
 		<br/>
 		<div class="actions">
