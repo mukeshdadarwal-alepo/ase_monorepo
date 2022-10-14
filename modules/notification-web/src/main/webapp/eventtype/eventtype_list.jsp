@@ -124,6 +124,8 @@ if (!Array.prototype.reduce)
 	deleteCMD="deleteNotificationEventType"
 	deleteVisible="true"
 	addVisible="false"
+	sortedColumnIndex="0,1,2"
+	aaSorting="[[ 1, 'asc' ]]"
 	entityClass="<%=EventType.class.getName()%>"
 	hidddenColumnsIndex="0">
 	
