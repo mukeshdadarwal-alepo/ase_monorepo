@@ -12,7 +12,10 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.util.PropsValues;
 
 import java.util.Map.Entry;
 import java.util.Set;
@@ -42,7 +45,7 @@ public class AuditTrailPreAction implements LifecycleAction
         for (Entry<String, String[]> entry : entrySet)
         {
             _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
-        }
+        } ;
         ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
         _log.info("ThemeDisplay IsSignedIn :" + themeDisplay.isSignedIn());
         try
@@ -52,6 +55,12 @@ public class AuditTrailPreAction implements LifecycleAction
             serviceContext.setUserId(user.getUserId());
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
+            // If this is guest site redirect to admin site
+            if (themeDisplay.getSiteGroup().getGroupKey().equalsIgnoreCase("guest") && themeDisplay.isSignedIn()
+                    && !lifecycleEvent.getRequest().getRequestURI().equalsIgnoreCase("/c/portal/logout"))
+            {
+                lifecycleEvent.getResponse().sendRedirect(PropsValues.DEFAULT_LANDING_PAGE_PATH);
+            }
         }
         catch (Exception e)
         {
