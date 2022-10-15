@@ -92,6 +92,7 @@
         queryId = "liferayextension.systemusers";
     }
     
+    boolean isMariaDB = (DBManagerUtil.getDB().getDBType() == DBType.MARIADB);
 %>
 
 <script type="text/javascript">	
@@ -157,17 +158,18 @@
 	
 	function pushfunction(formId, data){
     	<% if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)){ %>
-		  { 
-			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>}
+			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>;
 		<% }else {%>
-				  { data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0"  }
+			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0";
 		<% } %>
 	}
 	
 	function openImportUsersPopup(){
 		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,260);
 	}
-	
+	jQuery(document).ready(function() {
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	});
 </script>
 
 
@@ -183,7 +185,11 @@
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
-		table.role_.name,
+		<%if(isMariaDB){%>
+		table.group_concat(ROLE_.name),		    
+		<%}else{%>
+		table.LISTAGG(ROLE_.name @COMMA@ '@COMMA@ ') WITHIN GROUP (ORDER BY ROLE_.name),
+		<%} %>
 		checkbox"
 	searchColumns="
 		table.user_.screenName,
@@ -206,7 +212,7 @@
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
-	=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
+	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
