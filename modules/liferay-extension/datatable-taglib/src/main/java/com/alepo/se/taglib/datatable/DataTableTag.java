@@ -234,6 +234,8 @@ public class DataTableTag extends DataTableTagAttributes
         {
             key = key.replace(cfConstant, StringPool.BLANK);
         }
+        key = key.replace("group_concat", StringPool.BLANK).replace(StringPool.OPEN_PARENTHESIS, StringPool.BLANK)
+                .replace(StringPool.CLOSE_PARENTHESIS, StringPool.BLANK).replace(StringPool.SPACE, StringPool.BLANK);
         return LanguageUtil.get(serviceContext.getLocale(), key);
     }
 
