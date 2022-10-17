@@ -59,6 +59,12 @@ public class UserObjectThreadLocal
     }
 
 
+    public static void remove()
+    {
+        _threadLocal.remove();
+    }
+
+
     public static void setObject(UserThreadObject threadObject)
     {
         _threadLocal.set(threadObject);
