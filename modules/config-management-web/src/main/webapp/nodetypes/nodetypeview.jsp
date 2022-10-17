@@ -104,4 +104,11 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 
 <div id="nodeInnerContents">
 </div>
-
+<script>
+jQuery(document).ready(function(){
+	$('.conficon a').click(function(){ console.log($(this));
+		$('.conficon').removeClass('selected');
+		$(this).closest('.conficon').addClass('selected');
+	});
+});
+</script>

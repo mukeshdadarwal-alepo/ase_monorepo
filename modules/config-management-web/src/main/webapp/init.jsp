@@ -72,7 +72,6 @@
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js?4"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.cookie.js?2"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.treeview.js?2122222"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.jscrollpane.js?212222112"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.mousewheel.js?212211222"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js?212211222"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/lua.js?212211222"></script>
@@ -81,7 +80,6 @@
 <style type="text/css">		
 @import "<%=ctxPath%>/css/custom.css?4111112112122111111222";
 @import "<%=ctxPath%>/css/jquery.treeview.css?1221211112";
-@import "<%=ctxPath%>/css/jquery.jscrollpane.css?122121211112";
 @import "<%=ctxPath%>/css/codemirror.css?122121211112";
 </style>
 
