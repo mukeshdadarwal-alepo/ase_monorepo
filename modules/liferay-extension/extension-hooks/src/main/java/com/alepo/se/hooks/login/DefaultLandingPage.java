@@ -9,20 +9,16 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
-import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
-import com.liferay.portal.kernel.struts.LastPath;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.kernel.util.Validator;
-import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsValues;
 
-import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Properties;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -35,11 +31,12 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class DefaultLandingPage specifies the default page a newly logged in user gets
- * re-directed to.
+ * This class is not required, as the feature of landing.page is provided by liferay. But
+ * the old code also enabled the community log and role based timout extenstion so it is
+ * changed to accomodate only those changes and without re-naming
  *
  */
-@Component(immediate = true, enabled = false, property = "key=login.events.post", service = LifecycleAction.class)
+@Component(immediate = true, enabled = true, property = "key=login.events.post", service = LifecycleAction.class)
 public class DefaultLandingPage implements LifecycleAction
 {
 
@@ -72,24 +69,13 @@ public class DefaultLandingPage implements LifecycleAction
      */
     public void run(HttpServletRequest request, HttpServletResponse response)
     {
-        String path = PropsValues.DEFAULT_LANDING_PAGE_PATH;
         try
         {
             _log.info("Checking Communities to get the Default landing page");
             User user = PortalUtil.getUser(request);
-            List<Group> myPlaces = user.getMySiteGroups();
-            String enableCommunityLogo = ConfUtil.getInstance().getKeyValue("Misc", "enableCommunityLogo", StringPool.BLANK);
-            for (Group myPlace : myPlaces)
-            {
-                myPlace = myPlace.toEscapedModel();
-                if (myPlace.isSite() && !myPlace.getName().equalsIgnoreCase("Guest"))
-                {
-                    _log.info("default Community for " + user.getFullName() + ":" + myPlace.getName() + " - CommunityDetails:" + myPlace);
-                    path = "/group" + myPlace.getFriendlyURL();
-                    break;
-                }
-            }
-            if (enableCommunityLogo.equalsIgnoreCase("true"))
+            boolean enableCommunityLogo = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("Misc", "enableCommunityLogo", StringPool.BLANK),
+                    false);
+            if (enableCommunityLogo)
             {
                 _log.info("Checking Communities to get the community logo");
                 HttpSession session = request.getSession();
@@ -124,55 +110,30 @@ public class DefaultLandingPage implements LifecycleAction
                     }
                 }
             }
-            _log.info(user.getFullName() + " - will be forwarded to " + path);
-            int sessionTimeout = PropsValues.SESSION_TIMEOUT;
-            long[] roleids1 = user.getRoleIds();
-            int roleTimeOut = 0;
-            for (long id : roleids1)
+            // PropsUtil.getProperties(PropsKeys.SESSION_TIMEOUT, false);
+            Properties properties = PropsUtil.getProperties(PropsKeys.SESSION_TIMEOUT + ".role", false);
+            if (properties.size() > 0)
             {
-                // System.out.println("assigned roles: " + id);
-                String roleName = RoleLocalServiceUtil.getRole(id).getName().replace(" ", "");
-                String propName = PropsKeys.SESSION_TIMEOUT + "." + roleName;
-                // System.out.println("Role Name "+propName );
-                int propTimeOut = GetterUtil.getInteger(PropsUtil.get(propName));
-                if (propTimeOut > roleTimeOut)
-                    roleTimeOut = propTimeOut;
+                int sessionTimeout = PropsValues.SESSION_TIMEOUT;
+                long[] roleids1 = user.getRoleIds();
+                int roleTimeOut = 0;
+                for (long id : roleids1)
+                {
+                    String roleName = RoleLocalServiceUtil.getRole(id).getName().replace(" ", "");
+                    String propName = PropsKeys.SESSION_TIMEOUT + "." + roleName;
+                    int propTimeOut = GetterUtil.getInteger(PropsUtil.get(propName));
+                    if (propTimeOut > roleTimeOut)
+                        roleTimeOut = propTimeOut;
+                }
+                if (roleTimeOut != 0)
+                    sessionTimeout = roleTimeOut * 60;
+                int sessionTimeoutMinute = sessionTimeout * 60;
+                request.getSession().setMaxInactiveInterval(sessionTimeoutMinute);
             }
-            if (roleTimeOut != 0)
-                sessionTimeout = roleTimeOut * 60;
-            int sessionTimeoutMinute = sessionTimeout * 60;
-            request.getSession().setMaxInactiveInterval(sessionTimeoutMinute);
         }
         catch (Exception ex)
         {
             _log.fatal(ex);
-        }
-        if (Validator.isNotNull(path))
-        {
-            LastPath lastPath = new LastPath(StringPool.BLANK, path);
-            HttpSession session = request.getSession();
-            session.setAttribute(WebKeys.LAST_PATH, lastPath);
-        }
-        LicenseMessageLoader(request);
-    }
-
-
-    /*
-     * sets LicenseExpiryNotificationSender instance in the session which will be used in
-     * to get License expiry message to display on the header of all pages
-     */
-    private void LicenseMessageLoader(HttpServletRequest request)
-    {
-        try
-        {
-            HttpSession session = request.getSession();
-            Class LicenseExpiryNotificationSender = Class.forName("com.alepo.license.LicenseExpiryNotificationSender");
-            Method method = LicenseExpiryNotificationSender.getMethod("getInstance");
-            session.setAttribute("LicenseExpiryNotificationSender", method.invoke(null));
-        }
-        catch (Exception e)
-        {
-            _log.error(e.getMessage());
         }
     }
 

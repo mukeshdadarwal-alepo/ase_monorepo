@@ -234,6 +234,8 @@ public class DataTableTag extends DataTableTagAttributes
         {
             key = key.replace(cfConstant, StringPool.BLANK);
         }
+        key = key.replace("group_concat", StringPool.BLANK).replace(StringPool.OPEN_PARENTHESIS, StringPool.BLANK)
+                .replace(StringPool.CLOSE_PARENTHESIS, StringPool.BLANK).replace(StringPool.SPACE, StringPool.BLANK);
         return LanguageUtil.get(serviceContext.getLocale(), key);
     }
 
@@ -690,6 +692,10 @@ public class DataTableTag extends DataTableTagAttributes
         {
             out.append(String.format("hideSearch('#%s', '#%s');", searchFormId, listFormId));
         }
+        if (!StringUtils.isEmpty(getDefaultDateSetText()))
+        {
+            out.append(getDefaultDateSetText());
+        }
         out.append("var " + tableIdentifier + "; ");
         out.append("jQuery(document).ready(function() {");
         out.append(String.format(" %s = jQuery('#%s').DataTable({ ", tableIdentifier, tableId));
@@ -718,9 +724,7 @@ public class DataTableTag extends DataTableTagAttributes
             out.append("try{");
             out.append(String.format("parent['%s']('%s',data); ", getBeforecallbackfunction(), searchFormId));
             out.append("}catch(err){ ");
-            out.append(" console.log('in catch for pushfunction',err); ");
             out.append(String.format("this['%s']('%s',data); ", getBeforecallbackfunction(), searchFormId));
-            out.append(" console.log('after this pushfunction'); ");
             out.append("}");
         }
         out.append(String.format(" data['processorType']  = '%s'; ", processorClass));
