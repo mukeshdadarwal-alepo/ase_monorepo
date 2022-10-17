@@ -93,18 +93,10 @@
 </alepo-datatable:datatable>
 </div>
 <style>
-[name="table.LOGINTRACKER.STATUS"]{
-	width: 175px;
-	min-width: 175px;
-	max-width: 175px;
-}
+
 #LOGINTRACKER_USERID,#LOGINTRACKER_STATUS,#LOGINTRACKER_HOST{
 	max-width: 80px;
     min-width: 80px;
     width: 80px;
-}
-input[name="table.LOGINTRACKER.USERID"]{
-	max-width:165px;
-	width:165px;
 }
 </style>

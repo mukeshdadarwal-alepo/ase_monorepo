@@ -38,7 +38,7 @@
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
 	<actionHTML> 
-	<input type="button" class="btn btn-outline-danger"
+	<input type="button" class="trash-button btn btn-outline-danger"
 		value="<liferay-ui:message key="DELETE_USERGROUPMEMBERS"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssigned,
 		'oTableUserGroupAssigned-list','Are you sure you want to remove selected member(s) from department','json');" />
