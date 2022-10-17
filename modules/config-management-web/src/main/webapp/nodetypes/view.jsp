@@ -29,8 +29,6 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 </div>
 <script>
 	jQuery(function($) {
-		
-		//createAccordian();
 		loadTreeView();
 	});
 	function loadContents(url){		
@@ -61,42 +59,63 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 		padding: 5px 5px; 
 		height: fit-content !important;
 	}
-	.conficon{
-		float:left;
-		margin:5px;		
-		width:79px;
-		text-align:center;
-	}	
+	.conficon {
+	    float: left;
+	    margin: 5px;
+	    width: 85px;
+	    text-align: center;
+	    border: 1px solid #c1c3c5; 
+	    height: 120px;
+	    border-radius: 5px;
+	}
 	.conficon img{
-		margin-bottom:5px;
+		margin:5px;
 	}
 	.conficon a{
 		padding:2px;
 	}
+	.conficon.selected{
+	    border: 1px solid #0b5fff; 
+	}
 	.ui-widget-content a {
 	    color: #007fff !important;
 	}
-	
 	.container{
 		border-radius: 5px;
 		border: 1px solid #678;
 	}
 	.resize {
 	    overflow: auto;
+	    min-height: 300px
 	}
 	
 	.left {
-	    border: 1px solid #678;
 	    display: inline;
 	    float: left;
+	    border-right: 1px solid #c1c3c5;
 	}
 	
 	.right {
-	    border: 1px solid #678;
 	    display: inline;
 	    float: left;
 	}
 	.portlet-borderless .portlet-content {
 	    padding: 0rem !important;
 	}
+	.aleposewrapper form {
+	  padding:10px
+	}
+	.portlet-title {
+	  font-weight: 500;
+	  font-size: 1rem;
+	}
+	.portlet-title label{
+	    font-weight: 500;
+	    font-size: 1rem;
+	  }
+	
+	.portlet-title label::after{
+	  content: ": "
+	}
+		
 </style>

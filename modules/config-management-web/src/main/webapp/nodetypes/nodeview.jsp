@@ -112,7 +112,10 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 	   <div style="clear:both"></div>
 <script>
 jQuery(document).ready(function(){
-//createAccordian();
+	$('.conficon a').click(function(){ console.log($(this));
+		$('.conficon').removeClass('selected');
+		$(this).closest('.conficon').addClass('selected');
+	});
 });
 
 function openDialog(url,title){

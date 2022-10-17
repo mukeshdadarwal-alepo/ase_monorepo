@@ -7,7 +7,6 @@
 		table.cn.UPDATEDDATE,
 		table.cn.ISPROCESSED,
 		table.c.UPDATINGHOST,
-		table.cn.SVNVERSION,
 		table.c.updatingUser"
 	sAjaxSource="<%=resourceURL.toString() %>"	
 	queryId="conf.configuration.list"
