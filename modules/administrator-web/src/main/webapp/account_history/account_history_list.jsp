@@ -105,7 +105,8 @@ $(document).ready(function() {
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	usePostMethod="true"
-	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
+	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
+	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10">
 	<fnrender columnIndex="1">
 		<%if(isFromCust360){%>
 		    return '';
