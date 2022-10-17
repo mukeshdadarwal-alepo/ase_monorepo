@@ -45,8 +45,16 @@ task copyDatabase(type: Copy) {
 	from "modules/aaa_database/${project.dbvendor}"
 	into "${project.tomcatPath}/conf/ase/database"
 }
+task copyRootGitProperties(type: Copy) {
+	from ('build/resources/main') {
+	include '**/*.properties'
+	}
+ 	into "build/dist"
+}
 
 distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile).dependsOn(copyDatabase)
+distBundle.finalizedBy generateGitProperties
+generateGitProperties.finalizedBy copyRootGitProperties
 
 if (project.hasProperty("skipCheck")) {
   gradle.startParameter.excludedTaskNames += "check"
