@@ -122,6 +122,9 @@ $ = jQuery = oldJQuery;
 	{	
 		window.open('<%=actionURL3%>&batchImportLogIndex='+importLogIndex);
 	}
+	jQuery(document).ready(function() {
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	});
 </script>
 <div id="content-panel">
 <alepo-datatable:datatable 
