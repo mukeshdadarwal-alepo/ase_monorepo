@@ -3,6 +3,7 @@
 <%@page import="com.liferay.portal.kernel.model.User" %>
 <%@page import="com.liferay.portal.kernel.model.Role" %>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal" %>
+<%@page import="com.liferay.portal.kernel.dao.db.*" %>
 <%
     // Code Added from agentdetails_search.jsp till try-catch block
     String affiliateIndex = ParamUtil.getString(request, "affiliateIndex");
@@ -185,11 +186,7 @@
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
-		<%if(isMariaDB){%>
 		table.group_concat(ROLE_.name),		    
-		<%}else{%>
-		table.LISTAGG(ROLE_.name @COMMA@ '@COMMA@ ') WITHIN GROUP (ORDER BY ROLE_.name),
-		<%} %>
 		checkbox"
 	searchColumns="
 		table.user_.screenName,
