@@ -76,8 +76,7 @@
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
 	hidddenColumnsIndex="1,6,7,8"
-	defaultDate="1" dataColumnToAddDefaultDateSerach="table.LOGINTRACKER.EVENTDATE"
-	dateRangeRestriction="table.LOGINTRACKER.EVENTDATE:10"
+	defaultDate="0" dataColumnToAddDefaultDateSerach="table.LOGINTRACKER.EVENTDATE"
 	aaSorting="[[ 5, 'desc' ]]">
 	<searchColumnCriterias columnName="table.LOGINTRACKER.STATUS">
 		eq=Is,ne=Is Not
