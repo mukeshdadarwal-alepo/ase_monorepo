@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+
+<deployment xmlns="http://xml.apache.org/axis/wsdd/" xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+	<service name="Plugin_ase_NotificationService" provider="java:RPC" style="rpc" use="encoded">
+		<arrayMapping xmlns:ns="urn:http.service.ase.product.alepo.com" xmlns:cmp-ns="http://www.w3.org/2001/XMLSchema" qname="ns:ArrayOf_xsd_anyType" type="java:java.lang.Object[]" innerType="cmp-ns:anyType" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"></arrayMapping>
+		<operation xmlns:operNS="urn:http.service.ase.product.alepo.com" xmlns:rtns="http://www.w3.org/2001/XMLSchema" name="trigger" qname="operNS:trigger" returnQName="triggerReturn" returnType="rtns:anyType" soapAction="">
+			<parameter xmlns:tns="urn:http.service.ase.product.alepo.com" qname="events" type="tns:ArrayOf_xsd_anyType"></parameter>
+		</operation>
+		<parameter name="allowedMethods" value="trigger" />
+		<parameter name="className" value="com.alepo.product.ase.service.http.NotificationServiceSoap" />
+		<parameter name="schemaUnqualified" value="urn:http.service.ase.product.alepo.com" />
+		<parameter name="typeMappingVersion" value="1.2" />
+		<parameter name="wsdlPortType" value="NotificationServiceSoap" />
+		<parameter name="wsdlServiceElement" value="NotificationServiceSoapService" />
+		<parameter name="wsdlServicePort" value="Plugin_ase_NotificationService" />
+		<parameter name="wsdlTargetNamespace" value="urn:http.service.ase.product.alepo.com" />
+	</service>
+</deployment>

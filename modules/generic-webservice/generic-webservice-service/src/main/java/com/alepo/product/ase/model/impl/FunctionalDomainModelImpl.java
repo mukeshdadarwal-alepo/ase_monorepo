@@ -68,18 +68,18 @@ public class FunctionalDomainModelImpl
 	public static final String TABLE_NAME = "webserivce";
 
 	public static final Object[][] TABLE_COLUMNS = {
-		{"SupplierIndex", Types.BIGINT}
+		{"WebserivceIndex", Types.BIGINT}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
 		new HashMap<String, Integer>();
 
 	static {
-		TABLE_COLUMNS_MAP.put("SupplierIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("WebserivceIndex", Types.BIGINT);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table webserivce (SupplierIndex LONG not null primary key)";
+		"create table webserivce (WebserivceIndex LONG not null primary key)";
 
 	public static final String TABLE_SQL_DROP = "drop table webserivce";
 
@@ -87,7 +87,7 @@ public class FunctionalDomainModelImpl
 		" ORDER BY functionalDomain.WebserivceIndex ASC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY webserivce.SupplierIndex ASC";
+		" ORDER BY webserivce.WebserivceIndex ASC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -526,8 +526,6 @@ public class FunctionalDomainModelImpl
 	private long _WebserivceIndex;
 
 	public <T> T getColumnValue(String columnName) {
-		columnName = _attributeNames.getOrDefault(columnName, columnName);
-
 		Function<FunctionalDomain, Object> function =
 			_attributeGetterFunctions.get(columnName);
 
@@ -554,17 +552,7 @@ public class FunctionalDomainModelImpl
 	private void _setColumnOriginalValues() {
 		_columnOriginalValues = new HashMap<String, Object>();
 
-		_columnOriginalValues.put("SupplierIndex", _WebserivceIndex);
-	}
-
-	private static final Map<String, String> _attributeNames;
-
-	static {
-		Map<String, String> attributeNames = new HashMap<>();
-
-		attributeNames.put("SupplierIndex", "WebserivceIndex");
-
-		_attributeNames = Collections.unmodifiableMap(attributeNames);
+		_columnOriginalValues.put("WebserivceIndex", _WebserivceIndex);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -578,7 +566,7 @@ public class FunctionalDomainModelImpl
 	static {
 		Map<String, Long> columnBitmasks = new HashMap<>();
 
-		columnBitmasks.put("SupplierIndex", 1L);
+		columnBitmasks.put("WebserivceIndex", 1L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

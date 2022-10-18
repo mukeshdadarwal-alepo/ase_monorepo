@@ -7,4 +7,7 @@
 	<model name="com.alepo.product.ase.model.FunctionalDomain">
 		<field name="WebserivceIndex" type="long" />
 	</model>
+	<model name="com.alepo.product.ase.model.Notification">
+		<field name="WebserivceIndex" type="long" />
+	</model>
 </model-hints>

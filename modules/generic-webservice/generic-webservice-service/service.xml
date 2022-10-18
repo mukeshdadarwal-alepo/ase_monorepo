@@ -12,6 +12,11 @@
 	<entity name="FunctionalDomain" table="webserivce"
 		local-service="true" remote-service="true">
 		<column name="WebserivceIndex" type="long" primary="true"
-			db-name="SupplierIndex" />
+			db-name="WebserivceIndex" />
 	</entity>
+	<entity name="Notification" table="webserivce" local-service="true"
+		remote-service="true">
+		<column name="WebserivceIndex" type="long" primary="true"
+			db-name="WebserivceIndex" />
+		</entity>
 </service-builder>
