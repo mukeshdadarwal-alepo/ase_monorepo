@@ -71,7 +71,7 @@ jQuery(document).ready(function() {
 		addVisible="false" 
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
-		defaultDate="1"
+		defaultDate="0"
 		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime"
 		dateRangeRestriction="table.actionLog.actionTime:10">
 		
