@@ -7,9 +7,9 @@
 // Source File Name: DBProcessor.java
 package com.alepo.se.notification.processors.intf;
 
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
 import com.alepo.se.notification.exception.custom.DBServiceException;
-import com.alepo.se.notification.processors.pojo.Notification;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
 
 import java.util.List;
 

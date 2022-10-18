@@ -7,6 +7,9 @@
 // Source File Name: Dispatcher.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.notification.constants.NotificationErrorKeys;
 import com.alepo.se.notification.exception.NoSuchNotificationObjException;
@@ -16,9 +19,6 @@ import com.alepo.se.notification.processors.factory.ConsumerObjectFactory;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.intf.DBProcessor;
 import com.alepo.se.notification.processors.intf.EventProducerIntf;
-import com.alepo.se.notification.processors.pojo.Notification;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationObjLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;

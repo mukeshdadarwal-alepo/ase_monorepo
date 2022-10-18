@@ -1,11 +1,11 @@
 package com.alepo.se.notification.license;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.DateUtil;
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.liferay.petra.string.StringPool;
@@ -144,6 +144,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
      * 
      * @returns String the message
      */
+    @Deprecated
     public String getMessageToSend()
     {
         String message = "";
@@ -179,6 +180,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
+    @Deprecated
     private Date calaculateDate(Date expirationDate)
     {
         Calendar c = Calendar.getInstance();
@@ -189,6 +191,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
     }
 
 
+    @Deprecated
     private Long calaculateExpirationDays(Date expirationDate)
     {
         Long days = (long) DateUtil.daysBetween(expirationDate, new Date());

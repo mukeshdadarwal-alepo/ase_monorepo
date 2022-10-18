@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.notification.processors.pojo;
+package com.alepo.notification.processors.vo;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.OperationsEvent;

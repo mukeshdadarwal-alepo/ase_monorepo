@@ -7,12 +7,12 @@
 // Source File Name: FailedEventProcessor.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
 import com.alepo.se.notification.model.NotificationObj;
 import com.alepo.se.notification.processors.factory.ConsumerObjectFactory;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.intf.DBProcessor;
 import com.alepo.se.notification.processors.intf.EventProducerIntf;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
 import com.alepo.se.notification.service.NotificationObjLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
 import com.liferay.portal.kernel.log.Log;

@@ -1,8 +1,8 @@
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
-import com.alepo.se.notification.processors.pojo.Notification;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
 import org.osgi.service.component.annotations.Component;

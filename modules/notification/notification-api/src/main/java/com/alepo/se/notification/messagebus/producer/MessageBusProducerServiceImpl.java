@@ -1,8 +1,8 @@
 package com.alepo.se.notification.messagebus.producer;
 
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.notification.messagebus.util.NotificationMDCHelper;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.messaging.Destination;

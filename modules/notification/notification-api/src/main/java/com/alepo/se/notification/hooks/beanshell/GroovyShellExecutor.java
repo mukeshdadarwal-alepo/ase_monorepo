@@ -7,8 +7,8 @@
 // Source File Name: BeanShellExecutor.java
 package com.alepo.se.notification.hooks.beanshell;
 
+import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.se.notification.model.Event;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
 import com.alepo.se.workflow.helper.GroovyConverter;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
