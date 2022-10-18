@@ -14,8 +14,8 @@
 
 package com.alepo.se.notification.service;
 
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;

@@ -3,11 +3,11 @@
  */
 package com.alepo.se.notification.processors;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.notification.constants.NotificationErrorKeys;
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;

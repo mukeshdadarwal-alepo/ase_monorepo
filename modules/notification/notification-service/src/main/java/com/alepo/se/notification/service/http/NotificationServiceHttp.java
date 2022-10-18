@@ -52,10 +52,10 @@ import com.liferay.portal.kernel.util.MethodKey;
  */
 public class NotificationServiceHttp {
 
-	public static com.alepo.se.notification.processors.pojo.TriggerResponse[]
+	public static com.alepo.notification.processors.vo.TriggerResponse[]
 		trigger(
 			HttpPrincipal httpPrincipal,
-			com.alepo.se.notification.processors.pojo.TriggerRequest[] events) {
+			com.alepo.notification.processors.vo.TriggerRequest[] events) {
 
 		try {
 			MethodKey methodKey = new MethodKey(
@@ -74,7 +74,7 @@ public class NotificationServiceHttp {
 					exception);
 			}
 
-			return (com.alepo.se.notification.processors.pojo.TriggerResponse[])
+			return (com.alepo.notification.processors.vo.TriggerResponse[])
 				returnObj;
 		}
 		catch (com.liferay.portal.kernel.exception.SystemException
@@ -90,7 +90,7 @@ public class NotificationServiceHttp {
 		NotificationServiceHttp.class);
 
 	private static final Class<?>[] _triggerParameterTypes0 = new Class[] {
-		com.alepo.se.notification.processors.pojo.TriggerRequest[].class
+		com.alepo.notification.processors.vo.TriggerRequest[].class
 	};
 
 }

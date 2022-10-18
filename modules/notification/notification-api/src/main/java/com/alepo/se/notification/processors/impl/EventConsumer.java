@@ -7,10 +7,10 @@
 // Source File Name: EventConsumer.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
 import com.alepo.se.notification.messagebus.util.NotificationMDCHelper;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
 import com.liferay.petra.string.StringPool;

@@ -49,9 +49,8 @@ public class NotificationServiceUtil {
 	 * @param events the events
 	 * @return the trigger response[]
 	 */
-	public static com.alepo.se.notification.processors.pojo.TriggerResponse[]
-		trigger(
-			com.alepo.se.notification.processors.pojo.TriggerRequest[] events) {
+	public static com.alepo.notification.processors.vo.TriggerResponse[]
+		trigger(com.alepo.notification.processors.vo.TriggerRequest[] events) {
 
 		return getService().trigger(events);
 	}

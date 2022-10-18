@@ -3,12 +3,12 @@
  */
 package com.alepo.se.notification.processors.factory;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.notification.constants.EmailRuleStatusCodeInterface;
 import com.alepo.se.notification.model.EmailRule;
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.EmailRuleLocalServiceUtil;
 import com.alepo.se.notification.service.EventLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;

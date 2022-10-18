@@ -7,15 +7,15 @@
 // Source File Name: DBProcessorImpl.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
+import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.se.notification.exception.custom.DBServiceException;
 import com.alepo.se.notification.model.Event;
 import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.model.NotificationObj;
 import com.alepo.se.notification.processors.intf.DBProcessor;
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.Notification;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
 import com.alepo.se.notification.service.EventLocalServiceUtil;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationObjLocalServiceUtil;
