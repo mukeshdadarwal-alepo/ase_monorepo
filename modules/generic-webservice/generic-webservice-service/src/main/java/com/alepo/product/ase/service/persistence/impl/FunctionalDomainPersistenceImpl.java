@@ -39,11 +39,9 @@ import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
-import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -92,12 +90,6 @@ public class FunctionalDomainPersistenceImpl
 	private FinderPath _finderPathCountAll;
 
 	public FunctionalDomainPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("WebserivceIndex", "SupplierIndex");
-
-		setDBColumnNames(dbColumnNames);
-
 		setModelClass(FunctionalDomain.class);
 
 		setModelImplClass(FunctionalDomainImpl.class);
@@ -548,18 +540,13 @@ public class FunctionalDomainPersistenceImpl
 	}
 
 	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
 	protected EntityCache getEntityCache() {
 		return entityCache;
 	}
 
 	@Override
 	protected String getPKDBName() {
-		return "SupplierIndex";
+		return "WebserivceIndex";
 	}
 
 	@Override
@@ -651,9 +638,6 @@ public class FunctionalDomainPersistenceImpl
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		FunctionalDomainPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"WebserivceIndex"});
 
 	@Override
 	protected FinderCache getFinderCache() {

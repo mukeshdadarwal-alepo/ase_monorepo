@@ -4,13 +4,19 @@
 <hibernate-mapping auto-import="false" default-lazy="false">
 	<import class="com.alepo.product.ase.model.BusinessDomain" />
 	<import class="com.alepo.product.ase.model.FunctionalDomain" />
+	<import class="com.alepo.product.ase.model.Notification" />
 	<class name="com.alepo.product.ase.model.impl.BusinessDomainImpl" table="webserivce">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="WebserivceIndex" name="webserivceIndex" type="long">
 			<generator class="assigned" />
 		</id>
 	</class>
 	<class name="com.alepo.product.ase.model.impl.FunctionalDomainImpl" table="webserivce">
-		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="SupplierIndex" name="WebserivceIndex" type="long">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="WebserivceIndex" type="long">
+			<generator class="assigned" />
+		</id>
+	</class>
+	<class name="com.alepo.product.ase.model.impl.NotificationImpl" table="webserivce">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="WebserivceIndex" type="long">
 			<generator class="assigned" />
 		</id>
 	</class>

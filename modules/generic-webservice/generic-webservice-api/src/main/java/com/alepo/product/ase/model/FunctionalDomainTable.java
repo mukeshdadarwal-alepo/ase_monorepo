@@ -33,7 +33,7 @@ public class FunctionalDomainTable extends BaseTable<FunctionalDomainTable> {
 
 	public final Column<FunctionalDomainTable, Long> WebserivceIndex =
 		createColumn(
-			"SupplierIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
+			"WebserivceIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
 
 	private FunctionalDomainTable() {
 		super("webserivce", FunctionalDomainTable::new);

@@ -19,6 +19,7 @@ import com.alepo.product.ase.service.FunctionalDomainLocalService;
 import com.alepo.product.ase.service.FunctionalDomainLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.BusinessDomainPersistence;
 import com.alepo.product.ase.service.persistence.FunctionalDomainPersistence;
+import com.alepo.product.ase.service.persistence.NotificationPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
@@ -469,6 +470,9 @@ public abstract class FunctionalDomainLocalServiceBaseImpl
 
 	@Reference
 	protected FunctionalDomainPersistence functionalDomainPersistence;
+
+	@Reference
+	protected NotificationPersistence notificationPersistence;
 
 	@Reference
 	protected com.liferay.counter.kernel.service.CounterLocalService

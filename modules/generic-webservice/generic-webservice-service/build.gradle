@@ -37,6 +37,7 @@ tasks.withType(Checkstyle) {
 dependencies {
 	compile project(":modules:generic-webservice:generic-webservice-api")
 	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:notification:notification-api")
     compileOnly project(":modules:utils")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
