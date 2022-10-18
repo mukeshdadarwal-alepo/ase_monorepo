@@ -64,9 +64,14 @@ import java.rmi.RemoteException;
 @Deprecated
 public class NotificationServiceSoap {
 
-	public static Object trigger(Object[] events) throws RemoteException {
+	public static com.alepo.notification.processors.vo.TriggerResponse[]
+			trigger(
+				com.alepo.notification.processors.vo.TriggerRequest[] events)
+		throws RemoteException {
+
 		try {
-			Object returnValue = NotificationServiceUtil.trigger(events);
+			com.alepo.notification.processors.vo.TriggerResponse[] returnValue =
+				NotificationServiceUtil.trigger(events);
 
 			return returnValue;
 		}

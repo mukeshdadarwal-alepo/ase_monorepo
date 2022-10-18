@@ -43,7 +43,9 @@ public class NotificationServiceUtil {
 		return getService().getOSGiServiceIdentifier();
 	}
 
-	public static java.lang.Object trigger(java.lang.Object[] events) {
+	public static com.alepo.notification.processors.vo.TriggerResponse[]
+		trigger(com.alepo.notification.processors.vo.TriggerRequest[] events) {
+
 		return getService().trigger(events);
 	}
 

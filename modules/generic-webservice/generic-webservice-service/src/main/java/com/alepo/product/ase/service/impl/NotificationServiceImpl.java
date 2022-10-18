@@ -11,7 +11,10 @@
  */
 package com.alepo.product.ase.service.impl;
 
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.product.ase.service.base.NotificationServiceBaseImpl;
+import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;
@@ -37,8 +40,8 @@ import org.osgi.service.component.annotations.Component;
 public class NotificationServiceImpl extends NotificationServiceBaseImpl
 {
 
-    public Object trigger(Object[] events)
+    public TriggerResponse[] trigger(TriggerRequest[] events)
     {
-        return new Object();
+        return NotificationServiceUtil.trigger(events);
     }
 }

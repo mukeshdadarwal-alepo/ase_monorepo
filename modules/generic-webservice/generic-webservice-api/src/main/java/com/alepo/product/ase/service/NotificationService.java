@@ -14,6 +14,9 @@
 
 package com.alepo.product.ase.service;
 
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
+
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
@@ -55,6 +58,6 @@ public interface NotificationService extends BaseService {
 	 */
 	public String getOSGiServiceIdentifier();
 
-	public Object trigger(Object[] events);
+	public TriggerResponse[] trigger(TriggerRequest[] events);
 
 }

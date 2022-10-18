@@ -41,7 +41,9 @@ public class NotificationServiceWrapper
 	}
 
 	@Override
-	public Object trigger(Object[] events) {
+	public com.alepo.notification.processors.vo.TriggerResponse[] trigger(
+		com.alepo.notification.processors.vo.TriggerRequest[] events) {
+
 		return _notificationService.trigger(events);
 	}
 
