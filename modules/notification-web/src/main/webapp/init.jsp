@@ -33,7 +33,7 @@
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
-<%@page import="com.alepo.se.notification.processors.pojo.*"%>
+<%@page import="com.alepo.notification.processors.vo.*"%>
 <%@page import="com.alepo.se.notification.model.*"%>
 <%@page import="com.alepo.se.notification.processors.factory.*"%>
 <%@page import="java.util.Map.Entry"%>
