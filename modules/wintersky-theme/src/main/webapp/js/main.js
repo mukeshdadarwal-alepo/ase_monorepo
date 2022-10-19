@@ -108,6 +108,11 @@ Liferay.on('allPortletsReady', function() {
 	
 	jQuery('.notificationwrapper #event-fm .form-control').width(800)
 	jQuery('.notificationwrapper #event-fm #eventtype').width(780)
+	
+	//Generic Card classes
+	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top card-border-color pt-2');
+	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body px-3 pt-4 border-bottom card-border-color')
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
