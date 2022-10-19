@@ -11,18 +11,23 @@
     
     if(license!=null){
 %>		
-<fieldset class="info crudform">
-		<legend><liferay-ui:message key="SERVER_INFORMATION" /></legend>
-			
-		<table class="taglib-search-iterator">
-			<tr>
-				<td><label><liferay-ui:message key="LICENSE_TO"/></label></td>
-				<td><%=(license.getLicensedTo() != null) ? license.getLicensedTo()  : "--" %></td>
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="LICENSE_NUMBER"/></label></td>
-				<td>
-					<%=license.getLicenseNumber()%>
+
+<div class="card lic-popup lic-card-margin">
+	<div class="alepo-card-header"><liferay-ui:message key="SERVER_INFORMATION" /></div>
+	<div class="alepo-card-body">
+		<div class="row p-2">
+			<div class="col-md-12">
+				<label class="text-font-a2a2a2"><liferay-ui:message key="LICENSE_TO"/></label>
+			</div>
+			<div class="col-md-12">
+				<label class="font-size-lic"><%=(license.getLicensedTo() != null) ? license.getLicensedTo()  : "--" %></label>
+			</div>
+			<div class="col-md-12">
+				<label class="text-font-a2a2a2"><liferay-ui:message key="LICENSE_NUMBER"/></label>
+			</div>
+			<div class="col-md-12">
+				<label class="font-size-lic">
+				<%=license.getLicenseNumber()%>
 					&nbsp;
 					<%
 					PortletURL licenseDetailURL = renderResponse.createRenderURL();
@@ -30,23 +35,47 @@
 					licenseDetailURL.setParameter("CMD", "license_details");
 					licenseDetailURL.setWindowState(LiferayWindowState.POP_UP);
 					%>
-					<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',600);">(<liferay-ui:message key="SHOW_LICENSE_INFORMATION" />)</a>
-					
-				</td>
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="LICENSE_PERIOD"/></label></td>
-				<td><%=dateFormat.format(license.getStartDate() ) + " To "%>  
+				</label>
+			</div>
+			<div class="col-md-12">
+				<label class="text-font-a2a2a2"><liferay-ui:message key="LICENSE_PERIOD"/></label>
+			</div>
+			<div class="col-md-12">
+				<label class="font-size-lic">
+				<%=dateFormat.format(license.getStartDate() ) + " To "%>  
 				<%= (license.getExpirationDate() != null) ? dateFormat.format(license.getExpirationDate() ) : "Perpetual"%>
-				</td>
-			</tr>
-			<tr>
-				<td colspan="2" nowrap="nowrap"><div style="font-weight: normal;"><%=LicenseValidator.getInstance().getLicenseState() %></div></td>
-			</tr>
-		</table>
-	</fieldset>
+				</label>
+			</div>
+			<br>
+			<br>
+			<br>
+			<div class="col-md-12">
+				<div style="font-weight: normal;"><%=LicenseValidator.getInstance().getLicenseState() %></div>
+			</div>
+			<br>
+			<br>
+			<br>
+			<div class="col-md-12  d-flex flex-row border-top card-border-color justify-content-center mx-0 pt-4">
+				<a href="javascript: modalPopup('<liferay-ui:message key="SERVER_INFORMATION" />', '<%=licenseDetailURL.toString()%>',600);"><liferay-ui:message key="SHOW_LICENSE_INFORMATION" /></a>
+			</div>
+		</div>
+	</div>
+</div>
 <%}%>
 <style>
+.lic-popup{
+	min-width: 350px;
+}
+.font-size-lic {
+	font-size: 1.3em;
+}
+
+.lic-card-margin{
+	margin: -2px 0px -15px -10px;
+}
+
+
+
 #portlet_licenseinformation_WAR_administrator fieldset {
   height : 215px
 }
