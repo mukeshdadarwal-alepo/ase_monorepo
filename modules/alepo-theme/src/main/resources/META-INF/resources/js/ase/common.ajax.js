@@ -729,7 +729,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
 							return true;
 						},
 						success: function(result){
@@ -958,7 +958,7 @@ function makeMonthYearPicker(className,fieldId){
 		changeMonth: true,
 		changeYear: true,
 		showButtonPanel: true,
-		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		buttonImage: "/o/alepo-theme/images/ase/calendar.png",
 		showOn: "both",
 		dateFormat: 'mm/yy',
 		onClose: function() {
