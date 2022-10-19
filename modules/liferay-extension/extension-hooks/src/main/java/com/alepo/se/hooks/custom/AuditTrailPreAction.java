@@ -7,7 +7,9 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
@@ -16,6 +18,8 @@ import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsValues;
 
 import java.util.Map.Entry;
+import java.util.stream.Collectors;
+import java.util.List;
 import java.util.Set;
 
 import org.osgi.service.component.annotations.Activate;
@@ -55,9 +59,13 @@ public class AuditTrailPreAction implements LifecycleAction
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             // If this is guest site redirect to admin site
             if (themeDisplay.getSiteGroup().getGroupKey().equalsIgnoreCase("guest") && themeDisplay.isSignedIn()
-                    && !lifecycleEvent.getRequest().getRequestURI().equalsIgnoreCase("/c/portal/logout"))
+                    && !lifecycleEvent.getRequest().getRequestURI().equalsIgnoreCase("/c/portal/logout")
+                    && !user.getScreenName().equalsIgnoreCase("master"))
             {
-                lifecycleEvent.getResponse().sendRedirect(PropsValues.DEFAULT_LANDING_PAGE_PATH);
+                List<Group> groupList = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
+                        .filter(grp -> "admin".equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
+                if (groupList.size() > 0)
+                    lifecycleEvent.getResponse().sendRedirect(PropsValues.DEFAULT_LANDING_PAGE_PATH);
             }
         }
         catch (Exception e)
