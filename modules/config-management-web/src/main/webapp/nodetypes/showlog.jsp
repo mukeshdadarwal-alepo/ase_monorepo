@@ -181,12 +181,12 @@ var bytesperpage = <%=CMConstants.BYTES_PER_PAGE%>;
 </script>
 <style>
 #next-button {
-	background: url('/o/wintersky-theme/images/ase/Next.png') no-repeat
+	background: url('/o/alepo-theme/images/ase/Next.png') no-repeat
 		scroll 5px 50% transparent;
 	padding-left: 25px;
 }
 #previous-button {
-	background: url('/o/wintersky-theme/images/ase/Previous.png') no-repeat scroll
+	background: url('/o/alepo-theme/images/ase/Previous.png') no-repeat scroll
 		5px 50% transparent;
 	padding-left: 25px;
 }
