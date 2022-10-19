@@ -116,7 +116,7 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('#fromDate').addClass('dateTime fromDate');
 	jQuery(".dateTime").datetimepicker({
 		showButtonPanel: true,
-		//buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
 		dateFormat: calendarDateFormat,
 		buttonImageOnly: false,
 		onSelect: function(selectedDate) {
