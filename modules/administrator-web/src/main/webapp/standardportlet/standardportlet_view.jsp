@@ -1,8 +1,9 @@
-<%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.theme.ThemeDisplay"%>
+<%@page import="com.liferay.portal.kernel.util.WebKeys"%>
+<%@ taglib uri="http://liferay.com/tld/ui" prefix="liferay-ui" %>
 
 <%
-ThemeDisplay themeDisplay1 = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
+ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
 String title = themeDisplay.getLayout().getName(themeDisplay.getLocale());
 %>
 <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
