@@ -73,8 +73,7 @@
 
  function getEditUrl(pKey)
  {
- 	var url="<%=editURL%>
-	";
+ 	var url="<%=editURL%>";
 		url = url.replace('recId_value', pKey);
 		window.location = url;
 	}
