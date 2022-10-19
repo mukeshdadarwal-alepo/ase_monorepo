@@ -11,6 +11,7 @@
 		<portlet id="licenseinformation" />
 		<portlet id="audittrail" />
 		<portlet id="administration" />
+		<portlet id="standardportlet" />
 	</category>
 	<category name="Workflow">
 		<portlet id="pipelineportlet" />
