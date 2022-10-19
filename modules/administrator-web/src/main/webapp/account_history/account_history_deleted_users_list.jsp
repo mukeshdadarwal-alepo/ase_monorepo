@@ -36,13 +36,13 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 	if ( id.src.match('minus') )
 	{
 	    /* This row is already open - close it */
-	    id.src = "/wintersky-theme/images/ase/plus.png";
+	    id.src = "/o/alepo-theme/images/ase/plus.png";
 	    oTablehistoryDeletedLog.fnClose( nTr );
 	}
 	else
 	{
 	   /* Open this row */
-	   id.src = "/wintersky-theme/images/ase/minus.png";
+	   id.src = "/o/alepo-theme/images/ase/minus.png";
 	   var aData = oTablehistoryDeletedLog.fnGetData( nTr );
 	   oTablehistoryDeletedLog.fnOpen( nTr, fnFormatOperationHistoryDeletedDetails(aData), 'details');
 	}
@@ -77,7 +77,7 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 			"aoColumnDefs": [
 								{"sName" : "details",
 									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="operationHistoryDeletedDetails(this)">';
+										return '<img class="expand" src="/o/alepo-theme/images/ase/plus.png" onclick="operationHistoryDeletedDetails(this)">';
 									}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
 								},
 								{"sName" : "table.users.userId" , "bVisible": true, "bSortable": true,  "aTargets": [1]},
