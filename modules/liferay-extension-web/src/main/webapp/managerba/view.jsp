@@ -237,49 +237,49 @@ var oTableImportTemplates;
 									    if (pdf.getControllType().equals("button"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Button OK)/Form Input (Button OK)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Button OK)/Form Input (Button OK)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("checkbox"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Checkbox)/Form Input (Checkbox)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Checkbox)/Form Input (Checkbox)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("text"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("textarea"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Textarea)/Form Input (Textarea)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Textarea)/Form Input (Textarea)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("radio"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Radio)/Form Input (Radio)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Radio)/Form Input (Radio)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("select"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Select Single)/Form Input (Select Single)_24x24.png">
+									src="/o/alepo-theme/images/ase/html/Form Input (Select Single)/Form Input (Select Single)_24x24.png">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("date"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png"">
+									src="/o/alepo-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png"">
 									<%
 									    }
 									        else if (pdf.getControllType().equals("popup"))
 									        {
 									%> <img alt="DATE"
-									src="/o/wintersky-theme/images/ase/html/View Source/View Source_24x24.png">
+									src="/o/alepo-theme/images/ase/html/View Source/View Source_24x24.png">
 									<%
 									    }
 									%>
