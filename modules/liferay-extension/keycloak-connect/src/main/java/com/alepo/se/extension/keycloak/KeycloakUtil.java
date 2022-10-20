@@ -18,11 +18,11 @@ public class KeycloakUtil
 
     public static KeycloakService getInstance()
     {
-        if (_service == null)
+        if (_service == null || _service.getKeycloak() == null)
         {
             synchronized (KeycloakUtil.class)
             {
-                if (_service == null)
+                if (_service == null || _service.getKeycloak() == null)
                 {
                     initializeService();
                 }

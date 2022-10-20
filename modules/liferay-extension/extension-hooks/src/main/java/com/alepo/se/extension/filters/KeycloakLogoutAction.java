@@ -55,7 +55,7 @@ public class KeycloakLogoutAction implements LifecycleAction
             _log.trace("KeycloakLoginFilter: " + request.getRequestURI());
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
-            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 String openIdConnectProviderName = openIdConnectProviderNames.iterator().next();
                 OpenIdConnectProvider openIdConnectProvider = openIdConnectProviderRegistry

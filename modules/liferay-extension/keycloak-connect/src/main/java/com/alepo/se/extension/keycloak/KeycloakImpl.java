@@ -5,6 +5,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -13,6 +14,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
@@ -114,7 +116,7 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             // Get OpenId Providers
-            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
@@ -153,12 +155,12 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
                         userObj.getEmailAddress(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
-                    keycloak.realm(getClientRealm()).users().get(user.getId()).remove();
+                    getKeycloak().realm(getClientRealm()).users().get(user.getId()).remove();
                 }
                 _log.debug("Keycloak call executed successfully - User deleted");
             }
@@ -181,12 +183,12 @@ public class KeycloakImpl implements KeycloakService
                 credential.setType(CredentialRepresentation.PASSWORD);
                 credential.setValue(password);
                 credential.setTemporary(passwordReset);
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
                         userObj.getEmailAddress(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
-                    keycloak.realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
+                    getKeycloak().realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
                 }
                 _log.debug("Keycloak call executed successfully - User Password Updated");
             }
@@ -205,7 +207,7 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
@@ -213,7 +215,7 @@ public class KeycloakImpl implements KeycloakService
                     user.setFirstName(userObj.getFirstName());
                     user.setLastName(userObj.getLastName());
                     user.setEmail(userObj.getEmailAddress());
-                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
+                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
                     keycloakUserResource.update(user);
                     //
                     updateKeycloakUserRole(userObj, keycloakUserResource);
@@ -240,12 +242,12 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
                     user.setEnabled(status);
-                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
+                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
                     keycloakUserResource.update(user);
                 }
                 _log.debug("Keycloak call executed successfully - User status(isActive) changed,  isActive :" + status);
@@ -264,13 +266,13 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
                         userObj.getEmailAddress(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
-                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
-                    RealmResource realmResource = keycloak.realm(clientRealm);
+                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
+                    RealmResource realmResource = getKeycloak().realm(clientRealm);
                     List<RoleRepresentation> rolesList = realmResource.roles().list();
                     List<RoleRepresentation> currentRoles = keycloakUserResource.roles().realmLevel().listAll();
                     String[] roles = roleNames.split(",");
@@ -319,7 +321,7 @@ public class KeycloakImpl implements KeycloakService
                 // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 // user.setAttributes(attributes);
                 user.setEnabled(true);
-                Response result = keycloak.realm(getClientRealm()).users().create(user);
+                Response result = getKeycloak().realm(getClientRealm()).users().create(user);
                 if (result.getStatus() != 201)
                 {
                     _log.error("Couldn't create user. " + result.getStatusInfo());
@@ -327,9 +329,9 @@ public class KeycloakImpl implements KeycloakService
                 }
                 String locationHeader = result.getHeaderString("Location");
                 String userId = locationHeader.replaceAll(".*/(.*)$", "$1");
-                UserResource userResource = keycloak.realm(getClientRealm()).users().get(userId);
+                UserResource userResource = getKeycloak().realm(getClientRealm()).users().get(userId);
                 userResource.resetPassword(credential);
-                RealmResource realmResource = keycloak.realm(clientRealm);
+                RealmResource realmResource = getKeycloak().realm(clientRealm);
                 List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
                 List<RoleRepresentation> rolesList = realmResource.roles().list();
                 List<Role> roles = userObj.getRoles();
@@ -361,11 +363,11 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                List<UserRepresentation> userResource = keycloak.realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
                 if (!userResource.isEmpty())
                 {
                     UserRepresentation user = userResource.get(0);
-                    UserResource keycloakUserResource = keycloak.realm(getClientRealm()).users().get(user.getId());
+                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
                     updateKeycloakUserRole(userObj, keycloakUserResource);
                 }
             }
@@ -377,13 +379,59 @@ public class KeycloakImpl implements KeycloakService
     }
 
 
+    @Override
+    public void fetchRoleFromKeycloakAndAssignToLiferayUser(User userObj)
+    {
+        if (isSSOEnabled)
+        {
+            try
+            {
+                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
+                if (!userResource.isEmpty())
+                {
+                    UserRepresentation user = userResource.get(0);
+                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
+                    updateLiferayUserRole(userObj.getUserId(), keycloakUserResource.roles().realmLevel().listAll());
+                }
+            }
+            catch (Exception ex)
+            {
+                _log.error(ex);
+            }
+        }
+    }
+
+
+    private void updateLiferayUserRole(long userId, List<RoleRepresentation> list)
+    {
+        try
+        {
+            long[] roleIds = list.stream().map(role -> {
+                try
+                {
+                    return RoleLocalServiceUtil.getRole(CompanyThreadLocal.getCompanyId(), role.getName()).getRoleId();
+                }
+                catch (PortalException e)
+                {
+                    return 0L;
+                }
+            }).filter(roleId -> roleId != 0).mapToLong(Long::longValue).toArray();
+            RoleLocalServiceUtil.addUserRoles(userId, roleIds);
+        }
+        catch (Exception e)
+        {
+            _log.error(e);
+        }
+    }
+
+
     private void updateKeycloakUserRole(User userObj, UserResource keycloakUserResource)
     {
         if (isSSOEnabled)
         {
             try
             {
-                RealmResource realmResource = keycloak.realm(clientRealm);
+                RealmResource realmResource = getKeycloak().realm(clientRealm);
                 List<RoleRepresentation> rolesList = realmResource.roles().list();
                 List<RoleRepresentation> currentRoles = keycloakUserResource.roles().realmLevel().listAll();
                 List<Role> roles = userObj.getRoles();
@@ -418,7 +466,7 @@ public class KeycloakImpl implements KeycloakService
         {
             try
             {
-                RealmResource realmResource = keycloak.realm(clientRealm);
+                RealmResource realmResource = getKeycloak().realm(clientRealm);
                 RoleRepresentation roleRepresentation = new RoleRepresentation();
                 roleRepresentation.setClientRole(true);
                 roleRepresentation.setName(roleName);
@@ -481,7 +529,20 @@ public class KeycloakImpl implements KeycloakService
     {
         if (isSSOEnabled)
         {
-            keycloak.realm(getClientRealm()).roles().deleteRole(role.getName());
+            getKeycloak().realm(getClientRealm()).roles().deleteRole(role.getName());
         }
+    }
+
+
+    @Override
+    public Keycloak getKeycloak()
+    {
+        return keycloak;
+    }
+
+
+    public void setKeycloak(Keycloak keycloak)
+    {
+        this.keycloak = keycloak;
     }
 }

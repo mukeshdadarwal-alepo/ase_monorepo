@@ -58,7 +58,7 @@ public class AuditTrailPreAction implements LifecycleAction
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             // If this is guest site redirect to admin site
-            if (themeDisplay.getSiteGroup().getGroupKey().equalsIgnoreCase("guest") && themeDisplay.isSignedIn()
+            /*if (themeDisplay.getSiteGroup().getGroupKey().equalsIgnoreCase("guest") && themeDisplay.isSignedIn()
                     && !lifecycleEvent.getRequest().getRequestURI().equalsIgnoreCase("/c/portal/logout")
                     && !user.getScreenName().equalsIgnoreCase("master"))
             {
@@ -66,7 +66,7 @@ public class AuditTrailPreAction implements LifecycleAction
                         .filter(grp -> "admin".equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
                 if (groupList.size() > 0)
                     lifecycleEvent.getResponse().sendRedirect(PropsValues.DEFAULT_LANDING_PAGE_PATH);
-            }
+            }*/
         }
         catch (Exception e)
         {
