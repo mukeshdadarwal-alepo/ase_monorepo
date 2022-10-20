@@ -299,14 +299,6 @@ ul.child-menu {
 	width: auto;
 	font-size: 14pt;
 }
-.emssearch input[type="text"] {
-	width: 100%;
-}
-
-.emssearch select {
-	width: 100%;
-}
-
 //For sticky Menu at the top  to attch to pb-3
 .sticky {
 	position: fixed;
@@ -381,9 +373,6 @@ input.dateTime  {
 	background-color: #f2f4f5 !important;
 }
 
-
-element.style {
-}
 .emssearch .btn:focus, .btn.focus {
     box-shadow: none;
    }
@@ -399,11 +388,24 @@ element.style {
 }
 
 .card-header-padding{
-	padding: 20px 0px 20px 20px;
+	padding: 20px 20px 20px 20px;
 	font-weight: 500;
     font-size: large;
     cursor: pointer;
 }
+
+.card-header .accordion-toggle:after {
+    /* symbol for "opening" accordion panels */
+    font-family: 'Glyphicons Halflings';
+    content: "\e114";
+    float: right;
+    color: #424242; 
+}
+.card-header .accordion-toggle.collapsed:after {
+    /* symbol for "collapsed" accordion panels */
+    content: "\e113";
+}
+
 
 .alepo-theme-color{
 	color :#ff3d57;
@@ -492,13 +494,13 @@ ul::-webkit-scrollbar-thumb {
     padding-top: 0px !important;
 }
 /**  Css for Navbar ends here */
-a {
+.aleposewrapper a {
     color: #ff3d57;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bolder;
 }
 
-a:hover {
+.aleposewrapper a:hover {
     color: #e2364d;
     text-decoration: none;
 }
@@ -508,3 +510,21 @@ a:hover {
     width: 500px !important;
 }
 
+.searchForm .form-group{
+	margin-bottom: 0px;
+}
+
+.search-field-group{
+	padding-bottom: 20px;
+}
+a.generic-text-color{
+	color:#424242;
+}
+
+a.generic-text-color:hover{
+	color:#424242;
+}
+
+label{
+	color:#424242;
+}
