@@ -198,14 +198,14 @@ public class DataTableTag extends DataTableTagAttributes
         if ((getSearchColumns() != null && !getSearchColumns().equals(StringPool.BLANK))
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
-            out.append(String.format("<fieldset><legend>%s</legend>", getLanguageValue("SEARCH")));
+            out.append(String.format("<div class=\"accordion\" id=\"alepo-search-accordion\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapseOne\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapseOne\">%s</a></div><div id=\"collapseOne\" class=\"collapse show\" data-parent=\"#alepo-search-accordion\"><div class=\"card-body\">", getLanguageValue("SEARCH")));
             getSearchTableHTMLForm(out, prefString);
-            out.append("</fieldset>");
+            out.append("</div></div></div></div>");
         }
-        out.append(String.format("<fieldset ><legend>%s</legend>", getLanguageValue(languageKeyPrefix + "_LIST")));
+        out.append("<div class=\"card\">");
         getSearchTableHTML(out);
         getSearchTableJavaScript(out);
-        out.append("</fieldset>");
+        out.append("</div></div>");
         out.append("</div>");
         out.append("<div id=\"view-content-panel\" style=\"display:none\"></div>");
         out.append("<div id='preferences-dialog' style='display:none' title='Basic dialog'><p>This is the default dialog </p></div>");
@@ -421,14 +421,14 @@ public class DataTableTag extends DataTableTagAttributes
                 }
                 else
                 {
-                    out.append(String.format("<div class=\"col-md-6\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
+                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
                     out.append(String.format(
-                            "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\">",
+                            "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
                     out.append(String.format(
-                            "<label>%s</label>" + " <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
+                            "<div class=\"col-md-4\"><label>%s</label><br/>" + "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
                                     + "</select><input type=\"text\" class=\"toDate search"
-                                    + " sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
+                                    + " sqlDate\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
                             getLanguageValue("TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
                             && getDataColumnToAddDefaultDateSerach() != null
@@ -513,18 +513,20 @@ public class DataTableTag extends DataTableTagAttributes
             }
             out.append("</div></div></div>");
         }
-        out.append("</div><br/><hr><br/>");
+        out.append("</div><br/><br/>");
+        out.append("<div class=\"alepo-card-footer px-3 pt-3\">");
         out.append(String.format("<input id='search-button' class='search-button' TYPE='submit' value='" + getLanguageValue("SEARCH_BUTTON")
                 + "' onclick='%s.draw(true);return false;'/> ", tableIdentifier));
         out.append(
                 String.format("<input class='reset-button' TYPE='button'  value='" + getLanguageValue("RESET") + "' onclick='doReset(%s,\"%s\");'/>",
                         tableIdentifier, searchFormId, tableIdentifier));
-        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
-        {
-            String listformId = tableIdentifier + "-list";
-            out.append(String.format("&nbsp;<input class='hide-search' TYPE='button'" + " value='%s' onclick=\"hideSearch('#%s','#%s');\"/>&nbsp;",
-                    getLanguageValue("HIDE_SEARCH"), searchFormId, listformId));
-        }
+        out.append("</div>");
+//        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
+//        {
+//            String listformId = tableIdentifier + "-list";
+//            out.append(String.format("&nbsp;<input class='hide-search' TYPE='button'" + " value='%s' onclick=\"hideSearch('#%s','#%s');\"/>&nbsp;",
+//                    getLanguageValue("HIDE_SEARCH"), searchFormId, listformId));
+//        }
         out.append("</form>");
     }
 
@@ -1078,6 +1080,7 @@ public class DataTableTag extends DataTableTagAttributes
         String formId = tableIdentifier + "-list";
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
+        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col-md-4 p-2 generic-text-color\">%s</div>", getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
         String searchButtonHTML = StringPool.BLANK;
@@ -1085,32 +1088,32 @@ public class DataTableTag extends DataTableTagAttributes
         String exportButtonHTML = StringPool.BLANK;
         if (Boolean.valueOf(addVisible))
         {
-            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button " + formId
+            addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button float-right " + formId
                     + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
                     + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
         {
-            importButtonHTML = "<input id=\"import-button\" class=\"import-button\" type=\"button\" value=\"" + getLanguageValue("IMPORT")
+            importButtonHTML = "<input id=\"import-button\" class=\"import-button float-right \" type=\"button\" value=\"" + getLanguageValue("IMPORT")
                     + "\" onClick=\"javascript:openPopUpForImport('" + enableImportExport + "','" + getImportURL() + "'," + tableIdentifier + ",'#"
                     + formId + "','','json');\"  />";
-            exportButtonHTML = "<input id=\"export-button\" class=\"export-button\" type=\"button\" value=\"" + getLanguageValue("EXPORT")
+            exportButtonHTML = "<input id=\"export-button\" class=\"export-button float-right \" type=\"button\" value=\"" + getLanguageValue("EXPORT")
                     + "\" onClick=\"javascript:confirmExport('delmultiple','" + getExportURL() + "'," + tableIdentifier + ",'#" + formId
                     + "','','json');\" style=\"display: none;\"  />";
         }
         if (Boolean.valueOf(deleteVisible))
         {
-            deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button\" type=\"button\" value=\""
+            deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right \" type=\"button\" value=\""
                     + getLanguageValue("DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "'," + tableIdentifier
                     + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
         }
-        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
-        {
-            String searchFormId = tableIdentifier + "-search";
-            searchButtonHTML = String.format("<input id=\"search-button\"  class=\"search-button show-search\" type=\"Button\" value=\""
-                    + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\" />", searchFormId, formId);
-        }
-        out.append(String.format("<div class=\"actions\">%s %s %s %s %s %s</div>", addButtonHTML, searchButtonHTML, importButtonHTML,
+//        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
+//        {
+//            String searchFormId = tableIdentifier + "-search";
+//            searchButtonHTML = String.format("<input id=\"search-button\"  class=\"search-button show-search\" type=\"Button\" value=\""
+//                    + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\" />", searchFormId, formId);
+//        }
+        out.append(String.format("<div class=\"col actions\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-card-body\">", addButtonHTML, searchButtonHTML, importButtonHTML,
                 exportButtonHTML, deleteButtonHTML, GetterUtil.getString(actionHTML)));
         // table processing
         String tableId = tableIdentifier + "-table";
@@ -1141,7 +1144,7 @@ public class DataTableTag extends DataTableTagAttributes
             }
         }
         out.append("</tr></thead><tbody><tr><td colspan='" + columnDataMap.size()
-                + "'class=\"dataTables_empty\">Loading data from server</td></tr></tbody></table></form>");
+                + "'class=\"dataTables_empty\">Loading data from server</td></tr></tbody></table></form></div>");
         return tableId;
     }
 
