@@ -15,6 +15,8 @@ import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
@@ -61,6 +63,7 @@ public class KeycloakImpl implements KeycloakService
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
+    boolean isKeycloakSSOEnabled = false;
 
 
     @SuppressWarnings({"rawtypes"})
@@ -77,6 +80,7 @@ public class KeycloakImpl implements KeycloakService
     {
         _log.info("KeycloakImpl initialized!");
         openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
+        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
     }
 
 
@@ -116,7 +120,7 @@ public class KeycloakImpl implements KeycloakService
         try
         {
             // Get OpenId Providers
-            if (openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 isSSOEnabled = true;
                 findOpenIdConnectProvider = openIdConnectProviderRegistry.findOpenIdConnectProvider(CompanyThreadLocal.getCompanyId(),
