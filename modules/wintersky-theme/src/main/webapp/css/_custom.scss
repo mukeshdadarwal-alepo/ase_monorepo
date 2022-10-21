@@ -217,7 +217,9 @@ body {
 /**  Color scheme specific css  starts here */
 
 .pb-3 .container-fluid {
-	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
+	background-color: #212f3c;
+    padding-left: 15px;
+    margin-bottom: 5px;
 }
 
 #navigationCollapse a {
@@ -226,16 +228,23 @@ body {
 
 ul .dropdown-menu {
 	background-color: #4A5C6A;
+	padding-top: 0px;
 }
 
 .pb-3 li .dropdown-item {
-	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
-	margin-bottom: 5px;
+	padding-top: 15px;
+    padding-bottom: 15px;
+    background-color: #212f3c;
 }
 
 .user-personal-bar {
-	background-image: url('/o/alepo-theme/images/ase/common/banner_bg.png');
-	padding: 12px;
+	padding: 8px;
+    background-color: #ffffff !important;
+    border: 1.2px solid black;
+}
+
+ul.child-menu {
+    margin-top: 2px !important;
 }
 
 .py-3 {
@@ -290,14 +299,6 @@ ul .dropdown-menu {
 	width: auto;
 	font-size: 14pt;
 }
-.emssearch input[type="text"] {
-	width: 250px
-}
-
-.emssearch select {
-	width: 250px
-}
-
 //For sticky Menu at the top  to attch to pb-3
 .sticky {
 	position: fixed;
@@ -332,11 +333,15 @@ ul.child-menu {
 .portlet-breadcrumb .portlet {
 	margin-bottom: 0px !important;
 }
-
+.emssearch input[type='text']{
+	width: 100%;
+}
+.emssearch select{
+	width: 100%;
+}
 .navbar-classic .nav-link {
-    color: #6b6c7e;
-    font-size: 1.2rem;
-    font-weight: 600;
+    font-size: 1em;
+    font-weight: 400;
 }
 table.dataTable thead th {
     background-color: #dce7fe;
@@ -363,3 +368,163 @@ input.dateTime  {
     background-size: 25px 25px;
     cursor: pointer;
   }
+
+.layout-content{ 
+	background-color: #f2f4f5 !important;
+}
+
+.emssearch .btn:focus, .btn.focus {
+    box-shadow: none;
+   }
+/***************************************************************************/
+/**     Card related generic css code                          			   */
+/***************************************************************************/
+.card{
+    background-color: #FFFFFF;
+}
+   
+.card-border-color{
+	border-color: #d9dddf !important;
+}
+
+.card-header-padding{
+	padding: 20px 20px 20px 20px;
+	font-weight: 500;
+    font-size: large;
+    cursor: pointer;
+}
+
+.card-header .accordion-toggle:after {
+    /* symbol for "opening" accordion panels */
+    font-family: 'Glyphicons Halflings';
+    content: "\e114";
+    float: right;
+    color: #424242; 
+}
+.card-header .accordion-toggle.collapsed:after {
+    /* symbol for "collapsed" accordion panels */
+    content: "\e113";
+}
+
+
+.alepo-theme-color{
+	color :#ff3d57;
+}
+
+.url-font{
+	font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+	text-decoration: none;
+}
+
+.text-font-a2a2a2{
+	color : #a2a2a2;
+}
+
+.font-size-label{
+font-size: 2.8rem;
+}
+
+.padding-top-35px{
+padding-top: 35px;
+}
+
+.vertical-row {
+ float:right;
+ height: 100%;
+ width:0.5px;
+ background-color: #a2a2a2;
+ opacity: .5;
+} 
+
+/**  Code to override white background on all pages  */
+
+.flex-fill {
+  background-color: #f2f4f5 !important;
+}
+
+.navbar-classic {
+  background-color: #f2f4f5 !important;
+}
+
+@media (min-width: 950px) {
+  .min-height-row {
+    min-height: 50px;
+  }
+}
+
+@media (min-width: 480px) and (max-width:950px) {
+  .min-height-row {
+    min-height: 70px;
+  }
+}
+
+/**  Css for Navbar  */
+
+.nav-link.text-truncate{
+	padding: 20px 15px 20px 15px;
+    margin: -1px 10px;
+}
+
+.lfr-nav-item.nav-item.selected.active , .active.selected , .dropdown-item.active {
+	border-bottom: 2px solid #ff3d57;
+}
+
+.lfr-nav-item:hover , .dropdown-item:hover {
+    border-bottom: 2px solid #ff3d57;
+    font-weight: 500;
+}
+
+
+ul::-webkit-scrollbar {
+  width: 10px;
+}
+
+ul::-webkit-scrollbar-track {
+  background-color: #212f3c;
+  border-radius: 0px;
+}
+
+ul::-webkit-scrollbar-thumb {
+  background-color: #ff3d57;
+  border-radius: 80px;
+}
+
+.dropdown-menu::after {
+    padding-top: 0px !important;
+}
+/**  Css for Navbar ends here */
+.aleposewrapper a {
+    color: #ff3d57;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bolder;
+}
+
+.aleposewrapper a:hover {
+    color: #e2364d;
+    text-decoration: none;
+}
+
+.textarea-ht-wd{
+	height: 65px !important; 
+    width: 500px !important;
+}
+
+.searchForm .form-group{
+	margin-bottom: 0px;
+}
+
+.search-field-group{
+	padding-bottom: 20px;
+}
+a.generic-text-color{
+	color:#424242;
+}
+
+a.generic-text-color:hover{
+	color:#424242;
+}
+
+label{
+	color:#424242;
+}
