@@ -11,6 +11,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.util.Portal;
@@ -26,6 +27,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpSession;
 
@@ -74,9 +76,12 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         LOG.debug("OIDC Access token: {}", accessToken);
         try
         {
-            long userId = PortalUtil.getUser(lifecycleEvent.getRequest()).getUserId();
-            List<Role> roles = getRolesFromToken(accessToken);
-            RoleLocalServiceUtil.addUserRoles(userId, roles);
+            User user = PortalUtil.getUser(lifecycleEvent.getRequest());
+            List<Role> roles = getNewRolesFromAccessToken(user, accessToken);
+            if (roles.size() > 0)
+            {
+                RoleLocalServiceUtil.addUserRoles(user.getUserId(), roles);
+            }
         }
         catch (PortalException e)
         {
@@ -85,7 +90,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
     }
 
 
-    private List<Role> getRolesFromToken(String accessToken)
+    private List<Role> getNewRolesFromAccessToken(User user, String accessToken)
     {
         List<Role> roles = new ArrayList<Role>();
         try
@@ -97,7 +102,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
             JSONObject payloadObject = JSONFactoryUtil.createJSONObject(payload);
             JSONObject realmAccessObject = payloadObject.getJSONObject("realm_access");
             JSONArray rolesArray = realmAccessObject.getJSONArray("roles");
-            List<String> systemRoles = Arrays.asList(PropsUtil.getArray("system.roles"));
+            List<String> systemRoles = getOnlyNewSystemRole(user);
             for (Object roleO : rolesArray)
             {
                 String roleName = (String) roleO;
@@ -112,6 +117,23 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
             return null;
         }
         return roles;
+    }
+
+
+    /**
+     * This method removes removes role , which are already associated with the user, so
+     * as to avoid un-required update
+     * 
+     * @param user
+     * @return
+     */
+    private List<String> getOnlyNewSystemRole(User user)
+    {
+        List<String> systemRoles = Arrays.asList(PropsUtil.getArray("system.roles"));
+        List<String> userRoleNameList = user.getRoles().stream().map(role -> role.getName()).collect(Collectors.toList());
+        List<String> newRoles = systemRoles.parallelStream().filter(roleName -> !userRoleNameList.contains(roleName)).collect(Collectors.toList());
+        LOG.debug(" newRoles {}", newRoles);
+        return newRoles;
     }
 
     @Reference

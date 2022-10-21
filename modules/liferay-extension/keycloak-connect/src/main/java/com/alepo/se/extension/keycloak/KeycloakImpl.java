@@ -19,10 +19,12 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegis
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
 
@@ -331,9 +333,9 @@ public class KeycloakImpl implements KeycloakService
                 userResource.resetPassword(credential);
                 RealmResource realmResource = getKeycloak().realm(clientRealm);
                 List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
-                List<RoleRepresentation> rolesList = realmResource.roles().list();
+                List<RoleRepresentation> realmLevelRolesList = realmResource.roles().list();
                 List<Role> roles = userObj.getRoles();
-                for (RoleRepresentation rep : rolesList)
+                for (RoleRepresentation rep : realmLevelRolesList)
                 {
                     for (Role role : roles)
                     {
@@ -385,7 +387,7 @@ public class KeycloakImpl implements KeycloakService
             {
                 RealmResource realmResource = getKeycloak().realm(clientRealm);
                 List<RoleRepresentation> rolesList = realmResource.roles().list();
-                List<RoleRepresentation> currentRoles = keycloakUserResource.roles().realmLevel().listAll();
+                List<RoleRepresentation> currentSystemRoles = getOnlyLiferaySystemRole(keycloakUserResource);
                 List<Role> roles = userObj.getRoles();
                 List<RoleRepresentation> rolesAssigned = new ArrayList<RoleRepresentation>();
                 for (RoleRepresentation rep : rolesList)
@@ -398,7 +400,7 @@ public class KeycloakImpl implements KeycloakService
                         }
                     }
                 }
-                keycloakUserResource.roles().realmLevel().remove(currentRoles);
+                keycloakUserResource.roles().realmLevel().remove(currentSystemRoles);
                 keycloakUserResource.roles().realmLevel().add(rolesAssigned);
                 _log.debug("Keycloak call executed successfully - User Added - ScreenName: " + userObj.getScreenName() + " rolesAssigned:"
                         + rolesAssigned);
@@ -410,6 +412,13 @@ public class KeycloakImpl implements KeycloakService
         }
     }
 
+
+    private List<RoleRepresentation> getOnlyLiferaySystemRole(UserResource keycloakUserResource)
+    {
+        List<String> systemRoles = Arrays.asList(PropsUtil.getArray("system.roles"));
+        return keycloakUserResource.roles().realmLevel().listAll().stream().filter(roleRep -> systemRoles.contains(roleRep.getName()))
+                .collect(Collectors.toList());
+    }
 
     @Override
     public void addKeycloakRole(String roleName, String description)
