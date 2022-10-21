@@ -4,6 +4,8 @@ import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceHandler;
 import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
@@ -39,11 +41,15 @@ import org.osgi.service.component.annotations.Reference;
 public class KeycloakLoginFilter implements Filter
 {
 
+    boolean isKeycloakSSOEnabled = false;
+
+
     @Activate
     public void activate(Map<String, Object> properties)
     {
         _log.info("activate");
         openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
+        isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
     }
 
 
@@ -62,7 +68,7 @@ public class KeycloakLoginFilter implements Filter
             Collection<String> openIdConnectProviderNames = openIdConnectProviderRegistry
                     .getOpenIdConnectProviderNames(CompanyThreadLocal.getCompanyId());
             // Get OpenId Providers
-            if (openIdConnectConfiguration.enabled() && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
+            if (isKeycloakSSOEnabled && openIdConnectProviderNames != null && !openIdConnectProviderNames.isEmpty())
             {
                 _log.trace("KeycloakLoginFilter: " + ((HttpServletRequest) servletRequest).getRequestURI());
                 HttpServletRequest request = (HttpServletRequest) servletRequest;
