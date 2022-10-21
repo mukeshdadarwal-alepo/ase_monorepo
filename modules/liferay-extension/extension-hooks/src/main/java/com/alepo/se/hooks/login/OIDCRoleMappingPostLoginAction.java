@@ -15,13 +15,9 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.util.Portal;
-import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectSession;
 import com.liferay.portal.security.sso.openid.connect.provider.OpenIdConnectSessionProvider;
-import com.nimbusds.openid.connect.sdk.op.OIDCProviderMetadata;
-import com.nimbusds.openid.connect.sdk.rp.OIDCClientMetadata;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -76,7 +72,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         LOG.debug("OIDC Access token: {}", accessToken);
         try
         {
-            User user = PortalUtil.getUser(lifecycleEvent.getRequest());
+            User user = _portal.getUser(lifecycleEvent.getRequest());
             List<Role> roles = getNewRolesFromAccessToken(user, accessToken);
             if (roles.size() > 0)
             {
@@ -136,8 +132,6 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         return newRoles;
     }
 
-    @Reference
-    private OpenIdConnectProviderRegistry<OIDCClientMetadata, OIDCProviderMetadata> _openIdConnectProviderRegistry;
     @Reference
     private Portal _portal;
     @Reference
