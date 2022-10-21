@@ -3,7 +3,6 @@ package com.alepo.se.extension.keycloak;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.security.auth.AuthException;
 
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
@@ -51,11 +50,5 @@ public interface KeycloakService
     void deleteRole(Role role);
 
 
-    void fetchRoleFromKeycloakAndAssignToLiferayUser(User userObj);
-
-
     Keycloak getKeycloak();
-
-
-    void verifyAccessToken(String token) throws AuthException;
 }

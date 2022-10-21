@@ -4,8 +4,6 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -14,13 +12,11 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
-import com.liferay.portal.security.sso.openid.connect.configuration.OpenIdConnectConfiguration;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -62,7 +58,6 @@ public class KeycloakImpl implements KeycloakService
     @SuppressWarnings("rawtypes")
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
-    private volatile OpenIdConnectConfiguration openIdConnectConfiguration;
     boolean isKeycloakSSOEnabled = false;
 
 
@@ -79,7 +74,6 @@ public class KeycloakImpl implements KeycloakService
     public void activate(Map<String, Object> properties)
     {
         _log.info("KeycloakImpl initialized!");
-        openIdConnectConfiguration = ConfigurableUtil.createConfigurable(OpenIdConnectConfiguration.class, properties);
         isKeycloakSSOEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
     }
 
@@ -379,52 +373,6 @@ public class KeycloakImpl implements KeycloakService
             {
                 _log.error(ex);
             }
-        }
-    }
-
-
-    @Override
-    public void fetchRoleFromKeycloakAndAssignToLiferayUser(User userObj)
-    {
-        if (isSSOEnabled)
-        {
-            try
-            {
-                List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), 0, 1);
-                if (!userResource.isEmpty())
-                {
-                    UserRepresentation user = userResource.get(0);
-                    UserResource keycloakUserResource = getKeycloak().realm(getClientRealm()).users().get(user.getId());
-                    updateLiferayUserRole(userObj.getUserId(), keycloakUserResource.roles().realmLevel().listAll());
-                }
-            }
-            catch (Exception ex)
-            {
-                _log.error(ex);
-            }
-        }
-    }
-
-
-    private void updateLiferayUserRole(long userId, List<RoleRepresentation> list)
-    {
-        try
-        {
-            long[] roleIds = list.stream().map(role -> {
-                try
-                {
-                    return RoleLocalServiceUtil.getRole(CompanyThreadLocal.getCompanyId(), role.getName()).getRoleId();
-                }
-                catch (PortalException e)
-                {
-                    return 0L;
-                }
-            }).filter(roleId -> roleId != 0).mapToLong(Long::longValue).toArray();
-            RoleLocalServiceUtil.addUserRoles(userId, roleIds);
-        }
-        catch (Exception e)
-        {
-            _log.error(e);
         }
     }
 
