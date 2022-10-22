@@ -1,10 +1,6 @@
 package com.alepo.se.administrator.datatable.list;
 
-import com.google.gson.Gson;
-
 import java.util.Collection;
-import java.util.Iterator;
-import java.util.List;
 
 
 public class DatatableUtil
@@ -61,7 +57,15 @@ public class DatatableUtil
         {
             resultQuery = resultQuery.split("group by")[0];
         }
-        resultQuery = "select count(*) from" + resultQuery.split("from")[1];
+        if (resultQuery.contains(" from "))
+        {
+            resultQuery = "select count(*) from" + resultQuery.split("from")[1];
+        }
+        else if (resultQuery.contains(" FROM "))
+        {
+            resultQuery = "select count(*) from" + resultQuery.split(" FROM ")[1];
+        }
+        resultQuery = resultQuery.replaceFirst("SELECT_CLAUSE", "1");
         return resultQuery.trim();
     }
 }
