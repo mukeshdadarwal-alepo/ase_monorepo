@@ -1,0 +1,34 @@
+Bundle-Name: external-oauth-validator
+Bundle-SymbolicName: com.alepo.se.extension.oauth.validator
+Bundle-Version: 1.0.0
+
+Bundle-ClassPath:\
+	.,\
+	lib/json-smart.jar,\
+	lib/accessors-smart.jar,\
+  
+-includeresource:\
+	lib/json-smart.jar=json-smart-2.3.jar,\
+	lib/accessors-smart.jar=accessors-smart-1.2.jar,\
+	
+Import-Package:\
+	com.google.crypto.tink.*;resolution:="optional",\
+	net.jcip.annotations.*;resolution:="optional",\
+	org.apache.tapestry5.*;resolution:="optional",\
+	org.bouncycastle.asn1.*;resolution:="optional",\
+	org.bouncycastle.cert.*;resolution:="optional",\
+	org.bouncycastle.crypto.*;resolution:="optional",\
+	org.bouncycastle.jce.provider.*;resolution:="optional",\
+	org.bouncycastle.*;resolution:="optional",\
+	org.codehaus.jettison.*;resolution:="optional",\
+	!org.slf4j.impl,\
+	*
+
+Export-Package:\ 
+	com.alepo.se.extension.oauth.validator.configuration,\
+	com.alepo.se.extension.oauth.validator.constants
+	
+-metatype: *
+-plugin.metatype: com.liferay.ant.bnd.metatype.MetatypePlugin
+-plugin.bundle: com.liferay.ant.bnd.resource.bundle.ResourceBundleLoaderAnalyzerPlugin
+-sources: true
