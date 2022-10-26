@@ -198,7 +198,7 @@ public class DataTableTag extends DataTableTagAttributes
         if ((getSearchColumns() != null && !getSearchColumns().equals(StringPool.BLANK))
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
-            out.append(String.format("<div class=\"accordion\" id=\"alepo-search-accordion\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapseOne\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapseOne\">%s</a></div><div id=\"collapseOne\" class=\"collapse show\" data-parent=\"#alepo-search-accordion\"><div class=\"card-body\">", getLanguageValue("SEARCH")));
+            out.append(String.format("<div class=\"accordion\" id=\"alepo-search-accordion\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapseOne\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapseOne\">%s</a></div><div id=\"collapseOne\" class=\"collapse \" data-parent=\"#alepo-search-accordion\"><div class=\"card-body\">", getLanguageValue("SEARCH")));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
         }
@@ -1080,7 +1080,7 @@ public class DataTableTag extends DataTableTagAttributes
         String formId = tableIdentifier + "-list";
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
-        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col-md-4 p-2 generic-text-color\">%s</div>", getLanguageValue(languageKeyPrefix + "_LIST")));
+        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col generic-text-color\">%s</div>", getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
         String searchButtonHTML = StringPool.BLANK;
@@ -1117,7 +1117,7 @@ public class DataTableTag extends DataTableTagAttributes
                 exportButtonHTML, deleteButtonHTML, GetterUtil.getString(actionHTML)));
         // table processing
         String tableId = tableIdentifier + "-table";
-        out.append("<br/><table id=\"" + tableId + "\" class=\"display\"> <thead> <tr class=\"portlet-section-header results-header\">");
+        out.append("<table id=\"" + tableId + "\" class=\"display\"> <thead> <tr class=\"portlet-section-header results-header\">");
         // get
         for (Map.Entry<String, String> entry : columnDataMap.entrySet())
         {
