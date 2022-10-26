@@ -74,10 +74,6 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
 	
 	//
-	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
-	jQuery('.aleposewrapper .crudform input[type="text"]').css("width", "200px");
-	jQuery('.aleposewrapper .crudform input[type="password"]').css("width", "200px");
-	jQuery('.aleposewrapper .crudform select').css("width", "200px");
 	//
 	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
 	jQuery('.aleposewrapper .searchForm input[type="text"]').css("width", "200px");
@@ -110,8 +106,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper #event-fm #eventtype').width(780)
 	
 	//Generic Card classes
-	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top card-border-color pt-2');
-	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
+	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color p-4');
 	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body px-3 pt-4 border-bottom card-border-color')
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');

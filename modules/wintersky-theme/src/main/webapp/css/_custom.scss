@@ -126,9 +126,9 @@ body {
 }
 
 .yui3-widget-hd.modal-header {
-	color: var(--btn-outline-primary-color);
-	border-color: var(--btn-outline-primary-border-color);
-	background: url(/o/alepo-theme/images/ase/common/banner_bg.png);
+	color: #424242;
+    border-color: #d9dddf;
+	background: #ffffff;
     background-position-x: -1px;
 }
 
@@ -468,11 +468,13 @@ padding-top: 35px;
 
 .lfr-nav-item.nav-item.selected.active , .active.selected , .dropdown-item.active {
 	border-bottom: 2px solid #ff3d57;
+	background-color: #304051 !important;
 }
 
-.lfr-nav-item:hover , .dropdown-item:hover {
+.lfr-nav-item.nav-item:hover , .dropdown-item:hover {
     border-bottom: 2px solid #ff3d57;
     font-weight: 500;
+    background-color: #304051 !important;
 }
 
 
@@ -527,4 +529,101 @@ a.generic-text-color:hover{
 
 label{
 	color:#424242;
+}
+
+.lic-popup{
+	min-width: 350px;
+}
+.font-size-lic {
+	font-size: 1.3em;
+}
+
+.lic-card-margin{
+	margin: -2px 0px -15px -10px;
+}
+
+.odd td{
+	padding-left: 20px !important;
+	font-weight: 600;
+	background-color: #f3f3f3 !important;
+}
+
+.even td{
+	padding-left: 20px !important;
+	font-weight: 600;
+	background-color: #ffffff !important;
+}
+
+.alptablewrapper a{
+	font-weight: 600 !important;
+}
+
+table.dataTable thead th {
+    background-color: #ffffff !important;
+}
+
+table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
+    background-color: #f1f1f1 !important;
+}
+
+table.dataTable.no-footer {
+    border-bottom: #ffffff !important;
+}
+
+.sorting_disabled input[type=checkbox]{
+	padding-left: 20px !important;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    border-bottom: 1px #D1D4D7 !important;
+}
+
+table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
+    background-color: #e0e0e0 !important;
+}
+
+.modal-header{
+	height: 76px;
+}
+
+.crudform input[type=checkbox] {
+    margin-left: 0px !important;
+}
+
+.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select{
+	width: 92%;
+}
+
+.aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select{
+	height: 34px;
+    min-height: 34px;
+
+}
+
+.txtarea_fullpage{
+	height:36px;
+	width: 96% !important;
+}
+
+.dataTables_length label{
+	align-items: center;
+}
+
+.dataTables_length select {
+    width: 70px !important;
+}
+
+//input tags css changes starts here
+
+.form-control:focus, .form-control.focus {
+    background-color: #ffffff;
+    border-color: #212f3c;
+    box-shadow: none;
+    color: #272833;
+    outline: 0;
+}
+
+.form-control {
+    background-color: #ffffff !important;
+    border-color: #dde2e3 !important;
 }
