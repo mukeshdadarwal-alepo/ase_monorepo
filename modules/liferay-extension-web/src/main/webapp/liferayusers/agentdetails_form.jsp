@@ -958,7 +958,7 @@ function resetFormLater(){
 					$("[name="+$(this).attr("id")+"]").val("false");
 				}			 
 		 });
-		 $("#staticIps").prop("disabled", false);
+		 $("[name=<portlet:namespace/>staticIps]").removeAttr("disabled");
 		 //set phoneindexes
 		 var phoneIndexes = [];
 
@@ -996,7 +996,7 @@ function resetFormLater(){
 			 $(".lockoutdiv").hide();
 		 }
 	}
-  
+    
   	function loadOTPAndIPBindingMessage(userIndex,fieldName)
   	{	 	  
 		var roleArray = []; 
