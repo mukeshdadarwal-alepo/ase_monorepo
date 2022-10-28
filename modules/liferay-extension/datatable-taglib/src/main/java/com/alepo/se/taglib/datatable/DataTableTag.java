@@ -367,7 +367,7 @@ public class DataTableTag extends DataTableTagAttributes
                                 hiddenTextTmp = "style=\"display:none\"";
                             }
                             out.append(String.format(
-                                    "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select> %s</div></div>",
+                                    "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
                                     getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp, selectTextBuilder.toString(),
                                     selectValueText.toString()));
                         }
