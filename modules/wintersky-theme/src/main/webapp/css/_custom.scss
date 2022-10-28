@@ -103,7 +103,7 @@ body {
 :root {
   --btn-primary-background-color: #ff3d57 !important;
   --btn-primary-border-color: #ff3d57 !important;
-  --btn-primary-color: #ffffff !important;
+  --btn-primary-color: #ffffff !important; 
   --btn-primary-hover-background-color: #e23c52 !important;
   --btn-primary-hover-border-color: #e23c52 !important;
   --btn-primary-hover-color: #ffffff !important;
@@ -163,7 +163,7 @@ body {
 .yui3-widget-hd.modal-header {
 	color: #424242;
     border-color: #d9dddf;
-	background: #ffffff;
+	background: var(--btn-primary-color);
     background-position-x: -1px;
 }
 
@@ -189,13 +189,6 @@ body {
 
 .resetbuttonimg {
 	background: url("/o/alepo-theme/images/ase/Sync.png") 5px 50% no-repeat scroll;
-	padding-right: 15px;
-	padding-left: 25px !important;
-}
-
-.delete-button,
-#delete-button {
-	background: url("/o/alepo-theme/images/ase/Trash.png") 5px 50% no-repeat scroll;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
@@ -274,7 +267,7 @@ ul .dropdown-menu {
 
 .user-personal-bar {
 	padding: 8px;
-    background-color: #ffffff !important;
+    background-color: var(--btn-primary-color) !important;
     border: 1.2px solid black;
 }
 
@@ -415,7 +408,7 @@ input.dateTime  {
 /**     Card related generic css code                          			   */
 /***************************************************************************/
 .card{
-    background-color: #FFFFFF;
+    background-color: var(--btn-primary-color);
 }
    
 .card-border-color{
@@ -426,6 +419,7 @@ input.dateTime  {
 	padding: 20px 20px 20px 20px;
 	font-weight: 500;
     font-size: large;
+    max-height: 76px;
     cursor: pointer;
 }
 
@@ -434,7 +428,10 @@ input.dateTime  {
     font-family: 'Glyphicons Halflings';
     content: "\e114";
     float: right;
-    color: #424242; 
+    color: #4d4d4d;
+    font-size: 15px;
+    padding-top: 6px;
+     
 }
 .card-header .accordion-toggle.collapsed:after {
     /* symbol for "collapsed" accordion panels */
@@ -443,7 +440,7 @@ input.dateTime  {
 
 
 .alepo-theme-color{
-	color :#ff3d57;
+	color : var(--btn-primary-background-color);
 }
 
 .url-font{
@@ -502,12 +499,12 @@ padding-top: 35px;
 }
 
 .lfr-nav-item.nav-item.selected.active , .active.selected , .dropdown-item.active {
-	border-bottom: 2px solid #ff3d57;
+	border-bottom: 2px solid var(--btn-primary-background-color);
 	background-color: #304051 !important;
 }
 
 .lfr-nav-item.nav-item:hover , .dropdown-item:hover {
-    border-bottom: 2px solid #ff3d57;
+    border-bottom: 2px solid var(--btn-primary-background-color);
     font-weight: 500;
     background-color: #304051 !important;
 }
@@ -526,7 +523,7 @@ ul::-webkit-scrollbar-track {
 }
 
 ul::-webkit-scrollbar-thumb {
-  background-color: #ff3d57;
+  background-color: var(--btn-primary-background-color);
   border-radius: 80px;
 }
 
@@ -535,7 +532,7 @@ ul::-webkit-scrollbar-thumb {
 }
 /**  Css for Navbar ends here */
 .aleposewrapper a {
-    color: #ff3d57;
+    color: var(--btn-primary-background-color);
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bolder;
 }
@@ -589,7 +586,7 @@ label{
 .even td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: #ffffff !important;
+	background-color: var(--btn-primary-color) !important;
 }
 
 .alptablewrapper a{
@@ -597,7 +594,7 @@ label{
 }
 
 table.dataTable thead th {
-    background-color: #ffffff !important;
+    background-color: var(--btn-primary-color) !important;
 }
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
@@ -605,7 +602,7 @@ table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.st
 }
 
 table.dataTable.no-footer {
-    border-bottom: #ffffff !important;
+    border-bottom: var(--btn-primary-color) !important;
 }
 
 .sorting_disabled input[type=checkbox]{
@@ -635,7 +632,10 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select{
 	height: 34px;
     min-height: 34px;
+}
 
+.aleposewrapper .crudform select{
+	padding-top: 2px;
 }
 
 .txtarea_fullpage{
@@ -655,7 +655,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 //input tags css changes starts here
 
 .form-control:focus, .form-control.focus {
-    background-color: #ffffff;
+    background-color: var(--btn-primary-color);
     border-color: #212f3c !important;
     box-shadow: none;
     color: #272833;
@@ -663,7 +663,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 }
 
 .form-control {
-    background-color: #ffffff !important;
+    background-color: var(--btn-primary-color) !important;
     border: 2px solid #dde2e3 !important;
 }
 
@@ -671,3 +671,42 @@ select.valid:focus, input.valid:focus, textarea.valid:focus, input[type="file"].
     box-shadow: none;
 }
 
+select.form-control {
+    background-image: url("/o/alepo-theme/images/ase/chevron-down-outline.svg") !important;
+    background-size: 0.8em 0.8em !important;
+}
+
+//Search first part css
+.input-group .search-condition-select.form-control{
+	margin-right: 0px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    background-color: #f3f3f3 !important;
+    border-right: 0px !important;
+}
+    
+//Search second part css
+.input-group .search.form-control{
+    margin-left: 0px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+}
+
+.aleposewrapper .btn{
+	height: 36px !important;
+    padding: 0px 14px 0px 14px !important;
+}
+
+.paging_full_numbers > .btn.btn-outline-primary.btn-sm , .paging_full_numbers .btn.btn-sm.btn-primary , .paging_full_numbers .btn.btn-outline-primary.btn-sm{
+	padding-bottom: 0.4375rem !important;
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+    padding-top: 0.4375rem !important;
+    height: 33px !important;
+}
+
+select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].error:focus {
+    box-shadow: none;
+}
