@@ -47,11 +47,11 @@
 
 input.dateTime  {
     text-align: center;
-    background-image: url("/o/wintersky-theme/images/ase/calendar.png");
-    background-position: right center;
+    background-image: url("/o/alepo-theme/images/ase/calendar-outline.png");
     background-repeat: no-repeat;
+    background-position: right 0.5em center;
+    background-size: 1.5em 1.5em;
     padding-right: 18px;
-    background-size: 25px 25px;
     cursor: pointer;
     width: 280px !important;
   }

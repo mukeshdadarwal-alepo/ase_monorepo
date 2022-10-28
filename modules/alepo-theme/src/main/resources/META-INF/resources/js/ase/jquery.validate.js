@@ -540,11 +540,11 @@
 											.format("Please enter a value greater than or equal to {0}."),
 									step : $.validator
 											.format("Please enter a multiple of {0}."),
-									ipAddress: "<br/>Require valid IPv4 address<br/> in dotted format.",
+									ipAddress: "Require valid IPv4 address in dotted format.",
 									mobile: "<br/>Not a valid Mobile number.",
-									ipv4: "<br/>Invalid IP v4 address.",
+									ipv4: "<br/>Invalid IPv4 address.",
 									cidr: "Invalid CIDR format.",
-									ipv6: "<br/>Require valid IPv6 address <br/>in colon separated format."		
+									ipv6: "Require valid IPv6 address in colon separated format."		
 								},
 
 								autoCreateRanges : false,
