@@ -63,18 +63,6 @@
 </div>
 <%}%>
 <style>
-.lic-popup{
-	min-width: 350px;
-}
-.font-size-lic {
-	font-size: 1.3em;
-}
-
-.lic-card-margin{
-	margin: -2px 0px -15px -10px;
-}
-
-
 
 #portlet_licenseinformation_WAR_administrator fieldset {
   height : 215px

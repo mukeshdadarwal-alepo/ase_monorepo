@@ -11,43 +11,54 @@ String simpleDateFormat = ConfUtil.get("admin.date.format");
 SimpleDateFormat dateFormat = new SimpleDateFormat(simpleDateFormat);
 License license = LicenseValidator.getInstance().getLicenseObject();
 %>
-<fieldset class="crudform">
-	<table class="taglib-search-iterator">
-		<tr>
-			<td><label><liferay-ui:message key="LICENSE_TO"/></label></td>
-			<td><%=(license.getLicensedTo() != null) ? license.getLicensedTo()  : "--" %></td>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="LICENSE_NUMBER"/></label></td>
-			<td><%=license.getLicenseNumber()%></td>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="LICENSE_PERIOD"/></label></td>
-			<td><%=dateFormat.format(license.getStartDate() ) + " To "%>  
+
+<div class="container-fluid taglib-search-iterator">
+	<div class="row px-4 ">
+		<div class="col-sm-6 pb-1" >
+			<label><liferay-ui:message key="LICENSE_TO"/></label>
+		</div>
+		<div class="col-sm-6 pb-1" >
+			<%=(license.getLicensedTo() != null) ? license.getLicensedTo()  : "--" %>
+		</div>
+	</div>
+	<div class="row px-4 ">
+		<div class="col-sm-6 pb-1" >
+			<label><liferay-ui:message key="LICENSE_PERIOD"/></label>
+		</div>
+		<div class="col-sm-6 pb-1" >
+			<%=dateFormat.format(license.getStartDate() ) + " To "%>  
 			<%= (license.getExpirationDate() != null) ? dateFormat.format(license.getExpirationDate() ) : "Perpetual"%>
-			</td>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="HARDWARE_LICENSE"/></label></td>
-			<td><%=StringUtils.isEmpty(StringUtils.join(license.getHardwareAddresses(), ",")) ? "Disabled" : "Enabled"%></td>
-		</tr>
-		<%
+		</div>
+	</div>
+	<div class="row px-4 ">
+		<div class="col-sm-6 pb-1" >
+			<label><liferay-ui:message key="HARDWARE_LICENSE"/></label>
+		</div>
+		<div class="col-sm-6 pb-1" >
+			<%=StringUtils.isEmpty(StringUtils.join(license.getHardwareAddresses(), ",")) ? "Disabled" : "Enabled"%>
+		</div>
+	</div>
+	<%
 		Properties licenseProps =  license.getProperties();
 		for(String key : licenseProps.stringPropertyNames()){
-		%>
-		    <tr>
-			<td><label><liferay-ui:message key="<%=key %>"/></label></td>
-			<td><%=licenseProps.getProperty(key, "")%></td>
-		</tr> 
-		<% 
-		}
-		%>
-		<tr>
-			<td colspan="2" nowrap="nowrap"><%=LicenseValidator.getInstance().getLicenseState() %></td>
-		</tr>
-	</table>
-	<hr/>
-	<div id="actions">
-		<input class="cancel-button" TYPE="button"" value="<liferay-ui:message key="CLOSE"/>" onclick="closePopup();"/>
+	%>
+	<div class="row px-4 ">
+		<div class="col-sm-6 pb-1" >
+			<label><liferay-ui:message key="<%=key %>"/></label>
+		</div>
+		<div class="col-sm-6 pb-1" >
+			<%=licenseProps.getProperty(key, "")%>
+		</div>
 	</div>
-</fieldset>
+	<% 
+		}
+	%>
+	<div class="row px-4">
+		<div class="col-sm-6 pb-1" >
+			<%=LicenseValidator.getInstance().getLicenseState() %>
+		</div>
+	</div>
+	<div id="actions alepo-card-footer pt-3 mr-0 pr-4 d-flex flex-row-reverse row border-top pt-2">
+		<input class="cancel-button" TYPE="button" value="<liferay-ui:message key="CLOSE"/>" onclick="closePopup();"/>
+	</div>
+</div>

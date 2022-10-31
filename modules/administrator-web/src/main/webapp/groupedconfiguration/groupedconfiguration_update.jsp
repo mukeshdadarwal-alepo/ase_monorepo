@@ -18,33 +18,32 @@ function onSuccessExecute(data){
 	parent.oTableSystemConfiguration.draw(false);
 }
 </script>
-<fieldset>
-	<legend><%=configGroup%></legend>
-<form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
 
-	
-		<table class="taglib-search-iterator" width="90%">
-<%
-        DynamicQuery query = SystemConfigurationsLocalServiceUtil.dynamicQuery().add(
-                				PropertyFactoryUtil.forName("primaryKey.configGroup").eq(configGroup)).addOrder(
-                				        OrderFactoryUtil.asc("primaryKey.subSystemIndex"));
-        List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
-        if(configs.size() > 0){
-			for(Object systemConfig : configs)
-			{
-			    SystemConfigurations systemConfiguration = (SystemConfigurations)systemConfig;
-			    if(systemConfiguration.isDisabled())
-			    {
-			        continue;
-			    }
-			    
-%>
-				<tr>
-					<td width="5%">
-						<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey().replace(' ', '.')%>"/></label>
-					</td>
-					<td class="flex">
-						<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
+<div class="container-fluid">
+<form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
+	<div class="row px-4 taglib-search-iterator">
+	<legend><%=configGroup%></legend>
+		<%
+				DynamicQuery query = SystemConfigurationsLocalServiceUtil.dynamicQuery().add(
+										PropertyFactoryUtil.forName("primaryKey.configGroup").eq(configGroup)).addOrder(
+												OrderFactoryUtil.asc("primaryKey.subSystemIndex"));
+				List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
+				if(configs.size() > 0){
+					for(Object systemConfig : configs)
+					{
+						SystemConfigurations systemConfiguration = (SystemConfigurations)systemConfig;
+						if(systemConfiguration.isDisabled())
+						{
+							continue;
+						}
+						
+		%>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey().replace(' ', '.')%>"/></label>
+			</div>
+			<div class="row">
+				<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
 						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
 						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
 						<%if(systemConfiguration.getValueType().equalsIgnoreCase("list")){%>
@@ -64,25 +63,20 @@ function onSuccessExecute(data){
 						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
 						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
-						<%} %>					
-					</td>
-				</tr>	
-<%						    
-			}
-%>
-			
-<%
-        }
-%>
-		</table>
-		
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-			<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup()"/>
+						<%} %>
+			</div>
 		</div>
-	
+		<%						    
+			}
+		%>
+			
+		<%
+       		}
+		%>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup()"/>
+	</div>
 </form>
-</fieldset>
+</div>

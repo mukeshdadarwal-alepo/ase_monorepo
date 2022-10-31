@@ -52,59 +52,64 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 		}
 	}
 </script>
-<div class="container-fluid container-fluid-max-xl">
+
+<div class="card">
 <form id="fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<fieldset>
-		<legend><big><liferay-ui:message key="AUDIT_TRAIL_HISOTRY"/> </big></legend>
-		<table class="taglib-search-iterator" width="90%">
-			<tr>
-				<td width="10%"><label><liferay-ui:message key="AUDIT_TRAIL_RECORD_ID"/></label></td>
-				<td><%=recordId %></td>
-				<td></td>
-			</tr>
-			<tr>
-				<td ><label><liferay-ui:message key="TABLE_NAME"/></label></td>
-				<td ><%=tableName %></td>
-			</tr>
-		</table>
-		<br/><hr/><br/>
-		<input class="save-button" type="submit" value="<liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>" onclick="return checkCheckbox();">
-		<input type="button" class="cancel-button"
-			value="<liferay-ui:message key='CANCEL'/>"
-			onClick="location.href='<%=renderBackURL.toString()%>'">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="AUDIT_TRAIL_HISOTRY"/></h4>
+  	<div class="alepo-card-body">
+    	<div class="row px-4">
+			<div class="col-md-3 pb-2">
+					<label><liferay-ui:message key="AUDIT_TRAIL_RECORD_ID"/></label>
+			</div>
+			<div class="col-md-3 pb-2">
+					<%=recordId %>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-3 pb-2">
+					<label><liferay-ui:message key="TABLE_NAME"/></label>
+			</div>
+			<div class="col-md-3 pb-2">
+					<%=tableName %>
+			</div>
+		</div>
+		<br/><br/>
+		<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+			<input class="save-button" type="submit" value="<liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>" onclick="return checkCheckbox();">
+			<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>" onClick="location.href='<%=renderBackURL.toString()%>'">
+		</div>
 		<br/><br/>
 		<table id="alepo-audittrail-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th><liferay-ui:message key="ACTION"/></th>
-				<th><liferay-ui:message key="USER_ID"/></th>
-				<th><liferay-ui:message key="TIME"/></th>
-				<th><liferay-ui:message key="IP_ADDRESS"/></th>
-				<th><liferay-ui:message key="REVISION_SELECTED"/></th>
-			</tr>
-		</thead>
-		<tbody>
-			<%
-				String auditIndex = "";
-				for(Iterator itr = items.iterator(); itr.hasNext();)
-				{
-					AuditTrailHistoryVO auditTrailHistoryVO = (AuditTrailHistoryVO) itr.next();
-					String checkBox2 = "<input type='checkbox' name='deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='checkAllRev(this);' />";
-					auditIndex = auditTrailHistoryVO.getAuditLogIndex();
-			 %>
-			<tr>
-				<td><%=auditTrailHistoryVO.getAction() %></td>
-				<td><%=auditTrailHistoryVO.getUserId() %></td>
-				<td><%=auditTrailHistoryVO.getAuditLogTime() %></td>
-				<td><%=auditTrailHistoryVO.getIpAddress() %></td>
-				<td><%= checkBox2 %></td>
-			</tr>
-			<%
-				}
-			 %>
-		</tbody>
-	</table>
-	
-</fieldset>
+			<thead>
+				<tr class="portlet-section-header results-header">
+					<th><liferay-ui:message key="ACTION"/></th>
+					<th><liferay-ui:message key="USER_ID"/></th>
+					<th><liferay-ui:message key="TIME"/></th>
+					<th><liferay-ui:message key="IP_ADDRESS"/></th>
+					<th><liferay-ui:message key="REVISION_SELECTED"/></th>
+				</tr>
+			</thead>
+			<tbody>
+				<%
+					String auditIndex = "";
+					for(Iterator itr = items.iterator(); itr.hasNext();)
+					{
+						AuditTrailHistoryVO auditTrailHistoryVO = (AuditTrailHistoryVO) itr.next();
+						String checkBox2 = "<input type='checkbox' name='deleteItem' value='" + auditTrailHistoryVO.getAuditLogIndex() + "' onClick='checkAllRev(this);' />";
+						auditIndex = auditTrailHistoryVO.getAuditLogIndex();
+				%>
+				<tr>
+					<td><%=auditTrailHistoryVO.getAction() %></td>
+					<td><%=auditTrailHistoryVO.getUserId() %></td>
+					<td><%=auditTrailHistoryVO.getAuditLogTime() %></td>
+					<td><%=auditTrailHistoryVO.getIpAddress() %></td>
+					<td><%= checkBox2 %></td>
+				</tr>
+				<%
+					}
+				%>
+			</tbody>
+		</table>
+	</div>
 </form>
 </div>

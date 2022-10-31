@@ -169,7 +169,7 @@
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ],[ 8, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="true" 
-	popupWidthHeight = "450,660"> addUpdateWithPopup="true">
+	popupWidthHeight = "650,450"> addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>

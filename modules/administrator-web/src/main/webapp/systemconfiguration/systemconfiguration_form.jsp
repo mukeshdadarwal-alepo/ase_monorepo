@@ -60,120 +60,123 @@
 		console.log('onSuccessExecute form:',onSuccessExecute);
 	}
 </script>
+
+<div class="container-fluid">
 <form id="alepo-systemconfiguration-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
- <fieldset>
-		<table class="taglib-search-iterator" width="90%">
-			<tr valign="top">
-				<td>
-					<table class="taglib-search-iterator">
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="SUBSYSTEM_ID"/><font color="red">*</font></label></td>
-							<td>	
-
-							<%
-							List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
-							if (mode.equals("form") || mode.equals("clone")){
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="SUBSYSTEM_ID"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<%
+					List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+					if (mode.equals("form") || mode.equals("clone")){
 							
-							 %>
-
-								<select name="<portlet:namespace/>subSystemIndex" class="required" >
-									<option value="">------  Select  ------</option>
-									<%
-                					for(SubSystems subSystems:subSystemsList){%>
-                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
-									<%}%>
-								</select>
-								<%}else{ %>
-								<select name="<portlet:namespace/>subSystemIndextemp" disabled="disabled">
-									<option value="">------  Select  ------</option>
-                					<%
-                					for(SubSystems subSystems:subSystemsList){%>
-                					<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
-									<%}%>
-								</select>
-								<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="<%=subSystemIndex %>"/>
-								<%}%>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_GROUP"/><font color="red">*</font></label></td>
-							<td>	
-								<input type="text" name="<portlet:namespace/>configGroup" value="<%=configGroup %>" <%=readonly%> class="required" maxchars="75"/>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_KEY"/><font color="red">*</font></label></td>
-							<td>	
-								<input type="text" name="<portlet:namespace/>configKey" value="<%=configKey %>" <%=readonly%> class="required" maxchars="75"/>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>							
-							</td>
-							<td >
-							<textarea style="width: 75%;height:60px;" name="<portlet:namespace/>configValue"><%=configValue %></textarea>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_VALUE_TYPE"/></label></td>
-							<td>	
-								<select name="<portlet:namespace/>valueType">
-									<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>	
-									<option value="list" <%=("list".equalsIgnoreCase(valueType))?"selected" :"" %>>Select Option</option>
-									<option value="textarea" <%=("textarea".equalsIgnoreCase(valueType))?"selected" :"" %>>Large Text</option>
-								</select>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label></td>
-							<td>	
-								<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td>
-								<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
-							</td>
-							<td>
-								<textarea style="width: 75%;height:60px;" name="<portlet:namespace/>description"><%=description %> </textarea>
-							</td>
-						</tr>
-						<tr align="left" >
-							<td><label>	<liferay-ui:message key="CONGURATION_DISABLED"/></label></td>
-							<td>	
-								<select name="<portlet:namespace/>disabled" value="<%=description %>"  >
-								<option value="true" <%=(disabled)? "selected" : "" %>>True</option>
-								<option value="false" <%=(!disabled)? "selected" : "" %>>False</option>
-								</select>
-								<input type="hidden"  name="<portlet:namespace/>primaryCheckColumns" value="subSystemIndex,configGroup,configKey" />
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<hr/>
-		<br/>
-		<div class="actions">
+				%>
+				<select name="<portlet:namespace/>subSystemIndex" class="required" >
+					<option value="">------  Select  ------</option>
+						<%
+                		for(SubSystems subSystems:subSystemsList){%>
+                		<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+						<%}%>
+				</select>
+					<%}else{ %>
+				<select name="<portlet:namespace/>subSystemIndextemp" disabled="disabled">
+					<option value="">------  Select  ------</option>
+                		<%
+                		for(SubSystems subSystems:subSystemsList){%>
+                		<option value="<%=subSystems.getSubSystemIndex() %>" <%=(subSystems.getSubSystemIndex()==subSystemIndex)? "selected" : "" %>><%=subSystems.getSubSystemId() %></option>
+						<%}%>
+				</select>
+				<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="<%=subSystemIndex %>"/>
+				<%}%>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_GROUP"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>configGroup" value="<%=configGroup %>" <%=readonly%> class="required" maxchars="75"/>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_DISABLED"/></label>
+			</div>
+			<div class="row">
+				<select name="<portlet:namespace/>disabled" value="<%=description %>"  >
+					<option value="true" <%=(disabled)? "selected" : "" %>>True</option>
+					<option value="false" <%=(!disabled)? "selected" : "" %>>False</option>
+				</select>
+				<input type="hidden"  name="<portlet:namespace/>primaryCheckColumns" value="subSystemIndex,configGroup,configKey" />
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_KEY"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>configKey" value="<%=configKey %>" <%=readonly%> class="required" maxchars="75"/>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_VALUE_TYPE"/></label>
+			</div>
+			<div class="row">
+				<select name="<portlet:namespace/>valueType">
+					<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>	
+					<option value="list" <%=("list".equalsIgnoreCase(valueType))?"selected" :"" %>>Select Option</option>
+					<option value="textarea" <%=("textarea".equalsIgnoreCase(valueType))?"selected" :"" %>>Large Text</option>
+				</select>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>description"><%=description %> </textarea>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
 		<%
 		if (mode.equals("form"))
-    {
-    %>
-	<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE_BUTTON"/>" >
-	<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-	<%}else if (mode.equals("edit"))
-    { %>
-    <input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE"/>" >
-	<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-	<%}else if (mode.equals("clone")){%>
-    <input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
-	<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-		
+    	{
+		%>
+		<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE_BUTTON"/>" >
+		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<%}else if (mode.equals("edit"))
+		{ %>
+		<input type="submit" class="save-button" value="<liferay-ui:message key="UPDATE"/>" >
+		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
+		<%}else if (mode.equals("clone")){%>
+		<input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
+		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
 		<br/><br/><font color="black">Note: Please select different Sub System Id to Clone.</font>
 		<%}%>
-		</div>
-	 </fieldset>		
+	</div>
 </form>
+</div>
