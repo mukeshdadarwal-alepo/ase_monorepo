@@ -523,7 +523,7 @@ ul::-webkit-scrollbar-track {
 }
 
 ul::-webkit-scrollbar-thumb {
-  background-color: var(--btn-primary-background-color);
+  background-color: #304051 ;
   border-radius: 80px;
 }
 
@@ -610,7 +610,7 @@ table.dataTable.no-footer {
 }
 
 table.dataTable thead th, table.dataTable thead td {
-    border-bottom: 1px #D1D4D7 !important;
+    border-bottom: 2px #dddddd !important;
 }
 
 table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
@@ -677,7 +677,7 @@ select.form-control {
 }
 
 //Search first part css
-.input-group .search-condition-select.form-control{
+.input-group .search-condition-select.form-control , .input-group-prepend .form-control{
 	margin-right: 0px;
     border-top-left-radius: 8px;
     border-bottom-left-radius: 8px;
@@ -709,4 +709,25 @@ select.form-control {
 
 select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].error:focus {
     box-shadow: none;
+}
+
+.aleposewrapper input[type=radio] {
+    height: 20px;
+}
+
+.search-date-group input.search.dateTime
+{
+	width: 385px !important;
+}
+
+table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border tbody tr:first-child td, table.dataTable.display tbody tr:first-child th, table.dataTable.display tbody tr:first-child td {
+    border-top: 2px solid #dddddd !important;
+}
+
+input[type="button"].btn , input[type="submit"].btn{
+    margin: 0px 5px;
+}
+
+.border-bottom {
+    border-bottom: 1.5px solid #f1f2f5 !important;
 }

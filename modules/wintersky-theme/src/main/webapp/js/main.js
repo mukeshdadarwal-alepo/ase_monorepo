@@ -72,13 +72,6 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
 	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
-	
-	//
-	//
-	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
-	jQuery('.aleposewrapper .searchForm input[type="text"]').css("width", "200px");
-	jQuery('.aleposewrapper .searchForm select').css("width", "200px");
-	jQuery('.aleposewrapper .search-condition-select').css("width", "80px");
 	// Notification module css
 	jQuery('.notificationwrapper select').addClass('form-control');
 	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
