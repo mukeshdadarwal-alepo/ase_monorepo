@@ -95,67 +95,78 @@ function changeUrlToExport(){
 		}
 	%>
 
-<fieldset>
-	<legend><liferay-ui:message key="TEMPLATE"/></legend>
+<div class="container-fluid">
 <form id="alepo-eportTemplate-updatefm" class="crudform" name="<portlet:namespace/>updatefm" action="<%=updateURL%>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>templateIndex" value="<%=exportTemplate.getTemplateIndex() %>" />
-	
-
 	<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
-				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
-	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
-	<table class="taglib-search-iterator" width="90%">
-		
-		<tr<%=getDisplay("templateName")%>>		
-				<td ><label> <liferay-ui:message key="TEMPLATE_NAME" /><font color="red">*</font></label></td>
-				<td ><input type="text"  name="<portlet:namespace/>templateName" maxlength="16"  class=" required <%=getRequiredClass("templateName")%>" value="<%=exportTemplate.getTemplateName() %>" <%=getDisabled("templateName")%>/></td>
+	<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	</div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" <%=getDisplay("templateName")%>>
+			<div class="row">
+				<label> <liferay-ui:message key="TEMPLATE_NAME" /><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text"  name="<portlet:namespace/>templateName" maxlength="16"  class=" required <%=getRequiredClass("templateName")%>" value="<%=exportTemplate.getTemplateName() %>" <%=getDisabled("templateName")%>/></td>
 				<%logger.info("Name in textbox======"+exportTemplate.getTemplateName()); %>
-		</tr>
-		<tr <%=getDisplay("templateDescription")%>>
-				<td ><label><liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label></td>
-				<td><textarea name="<portlet:namespace/>templateDescription"  id="templateDescription" class=" required" <%=getDisabled("templateDescription")%> ><%=exportTemplate.getTemplateDescription()%></textarea>
-				</td>
-		</tr>
-		
-		<tr <%=getDisplay("createdBy")%>>
-				<td ><label><liferay-ui:message key="QUERY_BUILDER_CREATEDBY"/></label></td>
-				<td> <input type="text" value="<%=userId%>" readonly="readonly">
-				</td>
-		</tr>
-		<tr>
-			<td colspan="2">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" <%=getDisplay("templateDescription")%>>
+			<div class="row">
+				<label><liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>templateDescription"  id="templateDescription" class=" required" <%=getDisabled("templateDescription")%> ><%=exportTemplate.getTemplateDescription()%></textarea>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" <%=getDisplay("createdBy")%>>
+			<div class="row">
+				<label><liferay-ui:message key="QUERY_BUILDER_CREATEDBY"/></label>
+			</div>
+			<div class="row">
+				<input type="text" value="<%=userId%>" readonly="readonly">
 				<input type="hidden" value="<%=PortalUtil.getUser(request).getUserId()%>" name="<portlet:namespace/>lastUpdatedBy"/>
-			</td>
-		</tr>
-		<tr <%=getDisplay("lastUpdatedOn")%>>
-				<td ><label><liferay-ui:message key="QUERY_BUILDER_LAST_UPDATED_ON"/></label></td>
-				<td> <input type="text" value="<%=AjaxHelper.formatDate(exportTemplate.getLastUpdatedOn())%>" readonly="readonly">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" <%=getDisplay("lastUpdatedOn")%>>
+			<div class="row">
+				<label><liferay-ui:message key="QUERY_BUILDER_LAST_UPDATED_ON"/></label>
+			</div>
+			<div class="row">
+				<input type="text" value="<%=AjaxHelper.formatDate(exportTemplate.getLastUpdatedOn())%>" readonly="readonly">
 				<%String currDate = AjaxHelper.formatDate(new Date());%>
 				<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
-				</td>
-		</tr>
-		<tr <%=getDisplay("selectedFields")%>>
-				<td ><label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label></td>
-				<td><textarea name="<portlet:namespace/>selectedFields" style="width: 75%;height:75px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
-			</tr>
-		<tr<%=getDisplay("tplTables")%> >
-			<td ><label><liferay-ui:message key="TPL_TABLES" /></label></td>
-			<td><textarea name="<portlet:namespace/>tplTables"  id="tplTables" class="<%=getRequiredClass("tplTables")%>" <%=getDisabled("tplTables")%> ><%=exportTemplate.getTplTables()%></textarea>
-	   </tr>
-	   <tr<%=getDisplay("whereClause")%> >
-				<TD><label><liferay-ui:message key="WHERE_CLAUSE"/></label></td>
-				<td><textarea name="<portlet:namespace/>whereClause"  id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=exportTemplate.getWhereClause()%></textarea>
-	  </tr> 
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-	    <div class="actions">
-	    	<input class="save-button" id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />
-			<input id="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
-			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
+			</div>
 		</div>
-
+		<div class="col-sm-6 pb-2" <%=getDisplay("selectedFields")%>>
+			<div class="row">
+				<label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>selectedFields" style="width: 92%;height:100px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" <%=getDisplay("tplTables")%>>
+			<div class="row">
+				<label><liferay-ui:message key="TPL_TABLES" /></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>tplTables"  id="tplTables" style="height:100px;" class="<%=getRequiredClass("tplTables")%>" <%=getDisabled("tplTables")%> ><%=exportTemplate.getTplTables()%></textarea>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
+			<div class="row">
+				<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+			</div>
+			<div class="row">
+				<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause"  id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=exportTemplate.getWhereClause()%></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		<input class="save-button" id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />
+		<input id="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
+		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">	
+	</div>
 </form>
-
-</fieldset>
+</div>

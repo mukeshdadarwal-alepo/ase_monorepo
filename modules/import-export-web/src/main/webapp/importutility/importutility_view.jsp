@@ -156,7 +156,7 @@ $ = jQuery = oldJQuery;
 	showUpdateLink = "true"
 	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
-		 <input type="Button" class="btn btn-outline-primary addbuttonimg" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
+		 <input type="Button" class="btn btn-outline-primary float-right" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
 	</actionHTML>
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued

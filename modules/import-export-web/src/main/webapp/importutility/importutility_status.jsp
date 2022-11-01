@@ -17,21 +17,24 @@
    //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
 	 
 %>
-<fieldset style="width:45%;float:left;min-height:205px;" class="fl crudform" id="statusFieldset_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
-            <legend>
-                <label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label>
-            </legend>         
-	         <table class="taglib-search-iterator" width="90%">
-	            <tr>
-	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_BatchImportLogIndex"/></label> </td>
-	               <td align="LEFT">
-	               		<span id="import_status_identifier_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><%=batchImportStatusObj.getBatchImportLogIndex() %></span>
-	               </td>	               
-	            </tr>
-	             <tr>
-	               <td width="200"> <label><liferay-ui:message key="BatchImportLogs_CURRENTSTUTS"/></label> </td>
-	               <td align="LEFT">
-	               		<span id="status_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><% if(batchImportStatusObj.getStatus() == 1){ %>
+<div class="container-fluid">
+<div class="row">
+	<div class="col-md-6">
+		<div class="card">
+  <h4 class="alepo-card-header generic-text-color"><label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label></h4>
+  		<div class="alepo-card-body">
+				<div class="row px-4">
+					<div class="col-md-6">
+						 <label> <liferay-ui:message key="BatchImportLogs_BatchImportLogIndex"/></label>
+					</div>
+					<div class="col-md-6">
+						<span id="import_status_identifier_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><%=batchImportStatusObj.getBatchImportLogIndex() %></span>
+					</div>
+					<div class="col-md-6">
+						 <label><liferay-ui:message key="BatchImportLogs_CURRENTSTUTS"/></label>
+					</div>
+					<div class="col-md-6">
+						<span id="status_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><% if(batchImportStatusObj.getStatus() == 1){ %>
 	               			Running
 	               		<% }else if(batchImportStatusObj.getStatus() == 2){ %>
 	               			Finished
@@ -39,41 +42,37 @@
 	               			Cancelled
 	               		<% }else if(batchImportStatusObj.getStatus() == 5){ %>
 	               			Failed
-	               		<% } %>	</span>               		
-	               </td>	               
-	            </tr>
-	            <tr>
-	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_ImportedBy"/></label> </td>
-	               <td align="LEFT">
-	               		<%=batchImportStatusObj.getImportedBy() %>
-	               </td>	               
-	            </tr>
-	             <tr>
-	               <td width="200"> <label> <liferay-ui:message key="NUMBER_OF_THREADS"/></label> </td>
-	               <td align="LEFT">
-	               		<%=batchImportStatusObj.getNumOfThreads() %>
-	               </td>	               
-	            </tr>
-	             <tr>
-	               <td width="200"> <label> <liferay-ui:message key="BatchImportLogs_ImportFileName"/></label> </td>
-	               <td align="LEFT">
-	               		<%=batchImportStatusObj.getImportFileName() %>
-	               </td>	               
-	            </tr>
-	            <tr>
-	               <td> <label> <liferay-ui:message key="BatchImportLogs_DOWNLOADFILE"/></label> </td>
-	               <td align="LEFT">
-	               		<div id="downloadFileLink_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
-	               			<a href="#" onclick="return downloadFile('<%=batchImportStatusObj.getBatchImportLogIndex() %>');"><liferay-ui:message key="BatchImportLogs_DOWNLOADFILE_LINK"/></a>
-	               		</div>
-	               </td>	               
-	            </tr>	            
-       		  </table>
-       		  <br />
-       		  
-       		  <hr />  
-       		   		 
-       		  <div class="actions">
+	               		<% } %>	</span>  
+					</div>
+					<div class="col-md-6">
+						 <label> <liferay-ui:message key="BatchImportLogs_ImportedBy"/></label>
+					</div>
+					<div class="col-md-6">
+						<%=batchImportStatusObj.getImportedBy() %>
+					</div>
+					<div class="col-md-6">
+						 <label> <liferay-ui:message key="NUMBER_OF_THREADS"/></label>
+					</div>
+					<div class="col-md-6">
+						<%=batchImportStatusObj.getNumOfThreads() %>
+					</div>
+					<div class="col-md-6">
+						 <label> <liferay-ui:message key="BatchImportLogs_ImportFileName"/></label>
+					</div>
+					<div class="col-md-6">
+						<%=batchImportStatusObj.getImportFileName() %>	
+					</div>
+					<div class="col-md-6">
+						 <label> <liferay-ui:message key="BatchImportLogs_DOWNLOADFILE"/></label>
+					</div>
+					<div class="col-md-6">
+						<div id="downloadFileLink_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
+							<a href="#" onclick="return downloadFile('<%=batchImportStatusObj.getBatchImportLogIndex() %>');"><liferay-ui:message key="BatchImportLogs_DOWNLOADFILE_LINK"/></a>
+						</div>	
+					</div>
+				</div>
+			</div>
+			<div class="actions alepo-card-footer p-3 mx-2">
        		  	 <% if(batchImportStatusObj.getStatus() == 1 && !fromDeleteSubscriber){ %>
        		  	 	<input type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
        		  	 <% } %>       		  	 
@@ -86,18 +85,29 @@
        		  	  <% if(batchImportStatusObj.getStatus() == 1){ %>
        		  			 <span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0">&nbsp;</span></span>
        		  	 	 <% } %>  
-       		  </div>
-         </fieldset>
-     
-         <fieldset style="width:50%;float:right;min-height:205px" class="fl">
-            <legend>
-                <label><liferay-ui:message key="BATCHIMPORT_STATUSINFO"/></label>
-            </legend>
-            <span id="importInfo_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
+      </div>
+</div>
+	</div>
+	<div class="col-md-6">
+		<div class="card">
+  <h4 class="alepo-card-header generic-text-color"><label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label></h4>
+  		<div class="alepo-card-body" style="min-height: 260px;">
+				<div class="row px-4">
+					<div class="col-md-6">
+						 <label><liferay-ui:message key="BATCHIMPORT_STATUSINFO"/></label>
+					</div>
+					<div class="col-md-6">
+						 <span id="importInfo_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
             	<%=batchImportStatusObj.getImportInfo() %>
             </span>
-         </fieldset>
-     <div style="clear:both"></div>
+					</div>
+				</div>
+			</div>
+</div> 
+	</div>
+</div>
+</div>
+<div style="clear:both"></div>
 <script type="text/javascript">
 function pushfunction(form, data){
        data['appFilter'] = "table.BatchImportedRecords.BatchImportLogIndex:"+ <%=batchImportStatusObj.getBatchImportLogIndex()%>

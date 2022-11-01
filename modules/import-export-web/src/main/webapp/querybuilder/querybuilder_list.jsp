@@ -35,7 +35,7 @@
 		var url='<%=editURL%>';
 		url = url.replace("recIdValue",templateIndex);
 		//alert(url);
-		z=modalPopup('Update ExportTemplate',url,580,700);
+		z=modalPopup('Update ExportTemplate',url,650,530);
 	    return z;
 	}
 

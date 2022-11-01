@@ -28,26 +28,28 @@
 .CodeMirror-lines pre:nth-child(even){color: green;}
 .CodeMirror-lines pre:nth-child(odd){color: #000;}
 </style>
-
-	<div>
+<div class="container-fluid">
+	<div class="row px-4">
 		<% if(importTemplates!=null && importTemplates.containsKey(operationName)){ %>
-			<div style="border:#ddd 1px solid">
+		<div style="border:#ddd 1px solid">
 				<textarea style="width:600px;height:400px" id="templateText"><%=importTemplates.get(operationName) %></textarea>
-			</div>
-			 <script>
-			    var editor = CodeMirror.fromTextArea(document.getElementById("templateText"), {
-			       mode: "markdown",
-					lineWrapping: true,
-				  lineNumbers: true,
-			      mode: "markdown",			      
-				  foldGutter: true,
-				gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"]
-			    });
-			  </script>
+		</div>
+		<script>
+			var editor = CodeMirror.fromTextArea(document.getElementById("templateText"), {
+			mode: "markdown",
+			lineWrapping: true,
+			lineNumbers: true,
+			mode: "markdown",			      
+			foldGutter: true,
+			gutters: ["CodeMirror-linenumbers", "CodeMirror-foldgutter"]
+			});
+		</script>
 		<% }else{ %>
 			<span class="response portlet-msg-error"> <liferay-ui:message key="BATCHIMPORT_TEMPLATENOTDEFINED"/> </span>
 		<% } %>	
 	</div>
-	<br>
-
-	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+	<div class="actions alepo-card-footer p-3 ml-2 mr-0">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
+	</div>
+</div>
+	
