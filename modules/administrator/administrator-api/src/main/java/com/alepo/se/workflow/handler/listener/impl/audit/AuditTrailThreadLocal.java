@@ -36,6 +36,12 @@ public class AuditTrailThreadLocal
         _threadLocal.set(threadObject);
     }
 
+
+    public static void remove()
+    {
+        _threadLocal.remove();
+    }
+
     /** The _thread local. */
     private static ThreadLocal<AuditTrailThreadObject> _threadLocal = new ThreadLocal<AuditTrailThreadObject>();
 }
