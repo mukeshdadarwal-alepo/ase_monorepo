@@ -1,7 +1,5 @@
 package com.alepo.product.ase.extensions.filter;
 
-import com.liferay.portal.kernel.util.WebKeys;
-
 import java.io.IOException;
 
 import javax.servlet.Filter;
