@@ -954,6 +954,7 @@ $.validator.addMethod( "maxsizetotal", function( value, element, param ) {
 	return true;
 }, $.validator.format( "Total size of all files must not exceed {0} bytes." ) );
 
+
 $.validator.addMethod( "mobileNL", function( value, element ) {
 	return this.optional( element ) || /^((\+|00(\s|\s?\-\s?)?)31(\s|\s?\-\s?)?(\(0\)[\-\s]?)?|0)6((\s|\s?\-\s?)?[0-9]){8}$/.test( value );
 }, "Please specify a valid mobile number." );
@@ -1507,5 +1508,14 @@ $.validator.addMethod( "zipcodeUS", function( value, element ) {
 $.validator.addMethod( "ziprange", function( value, element ) {
 	return this.optional( element ) || /^90[2-5]\d\{2\}-\d{4}$/.test( value );
 }, "Your ZIP-code must be in the range 902xx-xxxx to 905xx-xxxx." );
+
+$.validator.addMethod( "mobile", function( value, element ) {
+	return this.optional( element ) || /^(\+|\d)[0-9]{1,20}$/.test( value );
+}, "Please specify a valid mobile number." );
+
+$.validator.addMethod( "ipAddress", function( value, element ) {
+	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
+}, "Please enter a valid IP v4 address." );
+
 return $;
 }));
