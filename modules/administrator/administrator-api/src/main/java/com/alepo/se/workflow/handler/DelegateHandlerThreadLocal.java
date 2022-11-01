@@ -3,10 +3,6 @@
  */
 package com.alepo.se.workflow.handler;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-
 /**
  * The class DelegateHandlerThreadLocal is used to handle the delegate thread objects.
  * 

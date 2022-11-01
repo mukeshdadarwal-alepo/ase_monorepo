@@ -96,8 +96,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         {
             LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
             Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
-                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
+                    MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
+                    defaultSkipOperationName);
             executor.execute(thread);
         }
         else
@@ -128,9 +129,10 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
         if (actionResponseClass.isSucceeded() && threadObect.getList().size() > 0)
         {
             Map<String, String> keyparamMap = CommonUtils.convertStringArrayTOString(requestKeyparamMap);
-            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
-            Runnable thread = new AuditTrailAsyncDBWriterThread(auditObjectList, operation, MDCHelper.get("RequestId"), keyparamMap,
-                    UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList, defaultSkipOperationName);
+            LinkedList<Map<Integer, Object>> auditObjectList = threadObect.getList();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
+                    MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
+                    defaultSkipOperationName);
             executor.execute(thread);
         }
         else

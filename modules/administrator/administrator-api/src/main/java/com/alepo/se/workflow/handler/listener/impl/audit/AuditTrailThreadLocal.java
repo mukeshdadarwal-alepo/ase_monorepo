@@ -26,6 +26,13 @@ public class AuditTrailThreadLocal
     }
 
 
+    public static void remove()
+    {
+        _threadLocal.get().clearList();
+        _threadLocal.remove();
+    }
+
+
     /**
      * Sets the object.
      *
@@ -34,6 +41,12 @@ public class AuditTrailThreadLocal
     public static void setObject(AuditTrailThreadObject threadObject)
     {
         _threadLocal.set(threadObject);
+    }
+
+
+    public static void remove()
+    {
+        _threadLocal.remove();
     }
 
     /** The _thread local. */
