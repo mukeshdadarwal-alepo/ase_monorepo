@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.module.configuration.ConfigurationException;
 import com.liferay.portal.kernel.module.configuration.ConfigurationProvider;
 import com.liferay.portal.kernel.security.auth.AccessControlContext;
 import com.liferay.portal.kernel.security.auth.AuthException;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.security.auth.verifier.AuthVerifier;
 import com.liferay.portal.kernel.security.auth.verifier.AuthVerifierResult;
 import com.liferay.portal.kernel.service.CompanyLocalService;
@@ -83,12 +84,12 @@ public class ExternalOAuthValidator implements AuthVerifier
     }
 
 
-    private AuthVerifierResult verifyExternalAccessToken(AuthVerifierResult authVerifierResult, HttpServletRequest httpServletRequest,
+    public AuthVerifierResult verifyExternalAccessToken(AuthVerifierResult authVerifierResult, HttpServletRequest httpServletRequest,
             String accessTokenString)
     {
         try
         {
-            long companyId = _portal.getCompanyId(httpServletRequest);
+            long companyId = CompanyThreadLocal.getCompanyId();
             String oauthConfigurationUrl = getConfiguration(companyId).oauthConfigurationUrl();
             ExternalOAuthMetadata externalOAuthMetadata = ExternalOAuthUtil.getAuthorizationServerMetadata(oauthConfigurationUrl);
             String jwksUrl = externalOAuthMetadata.getJwksUrl();
@@ -160,7 +161,7 @@ public class ExternalOAuthValidator implements AuthVerifier
     private OAuth2ApplicationScopeAliasesLocalService _oAuth2ApplicationScopeAliasesLocalService;
     @Reference
     private OAuth2AuthorizationLocalService _oAuth2AuthorizationLocalService;
-    @Reference(unbind = "-", target = "(component.name=com.liferay.samples.fbo.oauth.validator.ExternalScopeChecker)")
+    @Reference(unbind = "-", target = "(component.name=com.alepo.se.extension.oauth.validator.ExternalScopeChecker)")
     private ScopeContext _scopeContext;
 
 

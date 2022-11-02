@@ -24,9 +24,10 @@ Import-Package:\
 	!org.slf4j.impl,\
 	*
 
-Export-Package:\ 
+Export-Package:\
 	com.alepo.se.extension.oauth.validator.configuration,\
-	com.alepo.se.extension.oauth.validator.constants
+	com.alepo.se.extension.oauth.validator.constants,\
+	com.alepo.se.extension.oauth.validator
 	
 -metatype: *
 -plugin.metatype: com.liferay.ant.bnd.metatype.MetatypePlugin
