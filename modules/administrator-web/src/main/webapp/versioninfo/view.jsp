@@ -20,53 +20,64 @@
 		});
 	});
 </script>
-<div class="container-fluid container-fluid-max-xl">
-<fieldset>
-	<legend></legend>
-	
-	<% 
-	List<PluginPackage> packages = PluginPackageUtil.getInstalledPluginPackages();
-	File mainPropertiesFile = new File(PrefsPropsUtil.getString("auto.deploy." + "tomcat" + ".dest.dir")
-            + File.separator + "ROOT" + "/WEB-INF/classes/version.properties");
-	if (mainPropertiesFile.exists())
-	{
-	    String propertiesString = FileUtil.read(mainPropertiesFile);
-	    Properties props = PropertiesUtil.load(propertiesString);
-	%>
-	<H3 ><%=props.getProperty("module.description") %></H3>
-	<Table class="taglib-search-iterator">
-		<tr>
-			<td>
-				<Table class="taglib-search-iterator" width="100%">
-					<tr>
-						<td width="25%"><label><liferay-ui:message key="VERSION"/></label></td>
-						<td><H4><%=props.getProperty("module.label") %></H4></td>
-					</tr>
-					<tr>
-						<td width="25%"><label><liferay-ui:message key="REVISION"/></label></td>
-						<td><H4><%=props.getProperty("module.revision") %></H4></td>
-					</tr>
-					<tr>
-						<td width="25%"><label><liferay-ui:message key="REPOSITORY_BRANCH"/></label></td>
-						<td><H4><%=props.getProperty("module.branch") %></H4></td>
-					</tr>
-					<tr>
-						<td width="25%"><label><liferay-ui:message key="NUMBER_OF_SUB_MODULES"/></label></td>
-						<td><H4><%=packages.size() %></H4></td>
-					</tr>
-					<tr>
-						<td width="25%"><label ><liferay-ui:message key="BUILD_DATE"/></label></td>
-						<td><H4><%=props.getProperty("build.date") %><H4></td>
-					</tr>
-				</table>
-			</td>
-		</tr>
-	</Table>
-	<%} %>
-	<br />
-	<hr/>
-	<label><liferay-ui:message key="SUB_MODULES"/></label>
-	<table
+
+<div class="card">
+			<% 
+			List<PluginPackage> packages = PluginPackageUtil.getInstalledPluginPackages();
+			File mainPropertiesFile = new File(PrefsPropsUtil.getString("auto.deploy." + "tomcat" + ".dest.dir")
+					+ File.separator + "ROOT" + "/WEB-INF/classes/version.properties");
+			if (mainPropertiesFile.exists())
+			{
+				String propertiesString = FileUtil.read(mainPropertiesFile);
+				Properties props = PropertiesUtil.load(propertiesString);
+			%>
+  <h4 class="alepo-card-header generic-text-color"><%=props.getProperty("module.description") %></h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label><liferay-ui:message key="VERSION"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=props.getProperty("module.label") %></H4>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label><liferay-ui:message key="REVISION"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=props.getProperty("module.revision") %></H4>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label><liferay-ui:message key="REPOSITORY_BRANCH"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=props.getProperty("module.branch") %></H4>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label><liferay-ui:message key="NUMBER_OF_SUB_MODULES"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=packages.size() %></H4>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label ><liferay-ui:message key="BUILD_DATE"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=props.getProperty("build.date") %><H4>
+			</div>
+		</div>
+		<%} %>
+		<br />
+		<hr/>
+		<h3 class="px-2"><liferay-ui:message key="SUB_MODULES"/></h3>
+		<table
 		id="versioninfo-table"
 		class="display">
 		<thead>
@@ -104,5 +115,5 @@
 			%>
 		</tbody>
 	</table>
-</fieldset>
-</div>
+	</div>
+</div>	
