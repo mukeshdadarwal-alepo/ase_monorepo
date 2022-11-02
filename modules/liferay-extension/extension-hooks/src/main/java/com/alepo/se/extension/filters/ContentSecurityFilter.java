@@ -1,15 +1,16 @@
 package com.alepo.se.extension.filters;
 
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.servlet.BaseFilter;
 
+import java.io.IOException;
 import java.util.Map;
 
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
-import javax.servlet.http.HttpServletRequest;
+import javax.servlet.FilterConfig;
+import javax.servlet.ServletException;
+import javax.servlet.ServletRequest;
+import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletResponse;
 
 import org.osgi.service.component.annotations.Activate;
@@ -32,7 +33,7 @@ import org.osgi.service.component.annotations.Component;
                 "url-pattern=/web/*", //
                 "url-pattern=*.jsp"//
         }, service = Filter.class)
-public class ContentSecurityFilter extends BaseFilter
+public class ContentSecurityFilter implements Filter
 {
 
     private volatile FilterConfiguration filterConfiguration;
@@ -46,19 +47,22 @@ public class ContentSecurityFilter extends BaseFilter
 
 
     @Override
-    protected Log getLog()
+    public void init(FilterConfig filterConfig)
     {
-        return _log;
     }
 
 
     @Override
-    protected void processFilter(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse, FilterChain filterChain)
-            throws Exception
+    public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
+        HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
         httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.getContentSecurityPolicy());
-        processFilter(ContentSecurityFilter.class.getName(), httpServletRequest, httpServletResponse, filterChain);
+        filterChain.doFilter(servletRequest, servletResponse);
     }
 
-    private static final Log _log = LogFactoryUtil.getLog(ContentSecurityFilter.class);
+
+    @Override
+    public void destroy()
+    {
+    }
 }
