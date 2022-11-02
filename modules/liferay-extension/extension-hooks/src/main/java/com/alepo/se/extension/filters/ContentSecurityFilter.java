@@ -56,7 +56,7 @@ public class ContentSecurityFilter implements Filter
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
         HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
-        httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.getContentSecurityPolicy());
+        httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.contentSecurityPolicy());
         filterChain.doFilter(servletRequest, servletResponse);
     }
 
