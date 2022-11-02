@@ -71,7 +71,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         MDCHelper.put("subscriberIndex", this.subscriberIndex);
         MDCHelper.put("subscriberId", this.subscriberId);
         MDCHelper.put("RequestId", this.requestId);
-        while (!actionLogList.isEmpty())
+        while (actionLogList != null && !actionLogList.isEmpty())
         {
             Map<Integer, Object> auditedObjectMap = actionLogList.poll();
             for (Entry<Integer, Object> entry : auditedObjectMap.entrySet())
