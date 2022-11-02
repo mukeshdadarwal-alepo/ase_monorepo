@@ -57,21 +57,21 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-secondary');
-	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
+	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
 	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
 	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
-	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
-	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
+	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary');
 	// Notification module css
 	jQuery('.notificationwrapper select').addClass('form-control');
 	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
@@ -89,11 +89,11 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
 	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-primary');
-	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-outline-danger').addClass('deletebuttonimg');
-	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-outline-danger').addClass('deletebuttonimg');
-	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
 	
 	jQuery('.notificationwrapper #event-fm .form-control').width(800)
 	jQuery('.notificationwrapper #event-fm #eventtype').width(780)

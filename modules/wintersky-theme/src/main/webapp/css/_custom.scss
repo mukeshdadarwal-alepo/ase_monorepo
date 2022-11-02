@@ -731,3 +731,64 @@ input[type="button"].btn , input[type="submit"].btn{
 .border-bottom {
     border-bottom: 1.5px solid #f1f2f5 !important;
 }
+
+//Department Tabs related css code startes here ...Replicate for other Tabs//
+
+#dept-tabs .ui-widget-header {
+    border: none;
+    min-height: 60px;
+    padding-left: 20px;
+    padding-top: 15px;
+    background: #ffffff;
+}
+
+
+#dept-tabs .ui-state-default a,#dept-tabs .ui-state-default a:link,#dept-tabs .ui-state-default a:visited,#dept-tabs a.ui-button,#dept-tabs a:link.ui-button,#dept-tabs a:visited.ui-button,#dept-tabs .ui-button {
+    color: #848484;
+}
+
+
+#dept-tabs .ui-state-hover a,#dept-tabs .ui-state-hover a:hover,#dept-tabs .ui-state-hover a:link,#dept-tabs .ui-state-hover a:visited,#dept-tabs .ui-state-focus a,#dept-tabs .ui-state-focus a:hover,#dept-tabs .ui-state-focus a:link,#dept-tabs .ui-state-focus a:visited,#dept-tabs a.ui-button:hover,#dept-tabs a.ui-button:focus {
+    color: #ff3d57 !important;
+}
+
+#dept-tabs .ui-state-hover,#dept-tabs .ui-widget-content .ui-state-hover,#dept-tabs .ui-widget-header .ui-state-hover,#dept-tabs .ui-state-focus,#dept-tabs .ui-widget-content .ui-state-focus,#dept-tabs .ui-widget-header .ui-state-focus,#dept-tabs .ui-button:hover,#dept-tabs .ui-button:focus {
+    background: #ffffff !important;
+}
+
+#dept-tabs .ui-state-active,#dept-tabs .ui-widget-content .ui-state-active,#dept-tabs .ui-widget-header .ui-state-active,#dept-tabs a.ui-button:active,#dept-tabs .ui-button:active,#dept-tabs .ui-button.ui-state-active:hover {
+    background: #ffffff !important;
+}
+
+#dept-tabs .ui-tabs .ui-tabs-nav li {
+    padding: 10px !important;
+}
+
+#dept-tabs .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+    border-bottom: 4px solid #ff3d57 !important;
+}
+
+#dept-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button,#dept-tabs html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
+    border: none;
+    background: #ffffff !important;
+}
+
+#dept-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
+    border: none !important;
+    background: #ffffff !important;
+}
+
+#dept-tabs .ui-tabs-active.ui-state-active{
+	border-bottom: 4px solid #ff3d57 !important;
+}
+
+#dept-tabs .ui-state-active a,#dept-tabs .ui-state-active a:link,#dept-tabs .ui-state-active a:visited {
+    color: #ff3d57 !important;
+}
+
+.ui-widget input{
+    font-size: 1rem !important;
+}
+
+//Department Tabs related code ends here //
+
