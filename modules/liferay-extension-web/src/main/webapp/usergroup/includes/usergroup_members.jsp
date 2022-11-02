@@ -16,11 +16,11 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableUserGroupAssigned"	
 	datatableColumns="
+		checkBox,
 		table.user_.userId,
 		table.user_.screenName,
 		table.user_.firstName,
-		table.user_.lastName,
-		checkBox"
+		table.user_.lastName"
 	searchColumns="
 		table.user_.screenName,
 		table.user_.firstName,
@@ -30,15 +30,15 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="0"
-	sortedColumnIndex="1"
+	hidddenColumnsIndex="1"
+	sortedColumnIndex="2"
 	addVisible="false"
-	aaSorting="[[ 1, 'asc' ]]"
+	aaSorting="[[ 2, 'asc' ]]"
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
 	<actionHTML> 
-	<input type="button" class="trash-button btn btn-outline-danger"
+	<input type="button" class="btn btn-outline-danger float-right"
 		value="<liferay-ui:message key="DELETE_USERGROUPMEMBERS"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssigned,
 		'oTableUserGroupAssigned-list','Are you sure you want to remove selected member(s) from department','json');" />

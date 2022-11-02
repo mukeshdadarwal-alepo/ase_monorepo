@@ -68,17 +68,20 @@ function htmlDecode(input){
 }
 </script>
 
+<div class="container-fluid">
 <form id="alepo-usersimport-form" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<table class="taglib-search-iterator" width="90%">
-	<br/>
-		<tr>
-				<td><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></td>
-				<td><input type="file" name="<portlet:namespace/>dataFile" class="required"></td>
-		</tr>
-	</table>
-	<br/>
-        <hr/>
-        <br/>
-        <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
-         <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>      
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" >
+				<label><liferay-ui:message key="DATA_FILE"/><font color="red">*</font></label>
+		</div>
+		<div class="col-sm-6 pb-2" >
+				<input type="file" name="<portlet:namespace/>dataFile" class="required">
+		</div>
+	</div>
+	<br>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		 <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
+         <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>
+	</div>
 </form>
+</div>
