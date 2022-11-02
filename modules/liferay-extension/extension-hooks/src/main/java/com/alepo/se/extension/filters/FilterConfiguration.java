@@ -5,7 +5,7 @@ import com.liferay.portal.configuration.metatype.annotations.ExtendedObjectClass
 import aQute.bnd.annotation.metatype.Meta;
 
 
-@ExtendedObjectClassDefinition(category = "foundation", scope = ExtendedObjectClassDefinition.Scope.SYSTEM)
+@ExtendedObjectClassDefinition(category = "security-tools", scope = ExtendedObjectClassDefinition.Scope.SYSTEM)
 @Meta.OCD(
         factory = true, id = "com.alepo.se.extension.filters.FilterConfiguration", localization = "content/Language",
         name = "Security_FilterConfiguration")
@@ -16,9 +16,9 @@ public interface FilterConfiguration
             description = "Content-Security-Policy",
             deflt = "default-src 'self';connect-src * data: blob: filesystem:;style-src 'self' data: 'unsafe-inline';img-src 'self' https://www.datatables.net data:;frame-src 'self' data:;font-src 'self' data:;media-src * data: blob: filesystem:;script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'self'",
             required = false)
-    public String getContentSecurityPolicy();
+    public String contentSecurityPolicy();
 
 
     @Meta.AD(description = "Host-Header-Policy", deflt = "localhost", required = false)
-    public String getHostHeaderPolicy();
+    public String hostHeaderPolicy();
 }
