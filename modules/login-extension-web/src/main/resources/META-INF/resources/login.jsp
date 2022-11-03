@@ -114,8 +114,22 @@
 						</div>
 					</c:when>
 				</c:choose>
-
-				<liferay-ui:error exception="<%= AuthException.class %>" message="authentication-failed" />
+				
+				<liferay-ui:error exception="<%= ConcurrentLoginException.class %>" message="max-sessions-exceeded" />
+				<liferay-ui:error exception="<%= AuthException.class %>">
+					<c:choose>
+						<c:when
+							test="<%=SessionMessages.contains(request, "license-expired")%>">
+							<%
+							    String licenseExpired = (String) SessionMessages.get(request, "license-expired");
+							%>
+							<liferay-ui:message key="<%=HtmlUtil.escape(licenseExpired)%>" />
+						</c:when>
+						<c:otherwise>
+							<liferay-ui:message key="authentication-failed" />
+						</c:otherwise>
+					</c:choose>
+				</liferay-ui:error>
 				<liferay-ui:error exception="<%= CompanyMaxUsersException.class %>" message="unable-to-log-in-because-the-maximum-number-of-users-has-been-reached" />
 				<liferay-ui:error exception="<%= CookieNotSupportedException.class %>" message="authentication-failed-please-enable-browser-cookies" />
 				<liferay-ui:error exception="<%= NoSuchUserException.class %>" message="authentication-failed" />
