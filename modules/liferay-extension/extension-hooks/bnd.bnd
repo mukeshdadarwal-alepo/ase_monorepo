@@ -5,7 +5,7 @@ Revision: HEAD
 Branch: main
 Export-Package: com.alepo.se.hooks.constants,\
 	com.alepo.se.extension.listener
--includeresource: @shiro-core-1.1.0.jar,@commons-httpclient-3.1.jar,@commons-codec-1.13.jar
+-includeresource: @commons-httpclient-3.1.jar,@commons-codec-1.13.jar
 -sources: true
 -jsp: *.jsp,*.jspf
 -plugin.jsp: com.liferay.ant.bnd.jsp.JspAnalyzerPlugin

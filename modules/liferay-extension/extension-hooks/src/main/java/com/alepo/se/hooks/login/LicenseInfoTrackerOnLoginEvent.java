@@ -50,19 +50,9 @@ public class LicenseInfoTrackerOnLoginEvent implements LifecycleAction
         try
         {
             _log.info("In LoginEventTracker");
-            ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
             HttpSession session = request.getSession();
             String messageToSend = LicenseUtil.getMessageToSend();
             session.setAttribute("license_expiration_message_session", messageToSend);
-            // On License grace period expiry user will not be able to login
-            boolean shouldLogout = LicenseUtil.getGraceExpiryDate().before((new Date()));
-            if (shouldLogout)
-            {
-                SessionErrors.add(session, "licenseExpiry", messageToSend);
-                SessionMessages.add(session, "userPending", messageToSend);
-                AuthenticatedSessionManagerUtil.signOutSimultaneousLogins(themeDisplay.getUserId());
-                response.sendRedirect(themeDisplay.getURLSignOut());
-            }
         }
         catch (Exception ex)
         {
