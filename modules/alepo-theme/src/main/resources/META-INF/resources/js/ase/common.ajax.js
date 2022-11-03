@@ -251,7 +251,6 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			}
 		},
 		error : function(error) {
-			console.log('Failure error:',error);
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
@@ -711,7 +710,6 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						},
 						error: function(data)
 						{
-							console.log('error 635',data);
 							showErrorAlert(boundary, data.statusText);
 							$(boundary).find('.actions').html(actionHTML);
 							if(typeof(onfailureExecute) == "function"){
@@ -911,7 +909,6 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 						}catch(err){
 							console.log('err :',err)
 						}
-						console.log('successActionExecuted',successActionExecuted);
 						try{
 							if(parent.onSuccessExecute && !successActionExecuted){
 								parent.onSuccessExecute(data);	

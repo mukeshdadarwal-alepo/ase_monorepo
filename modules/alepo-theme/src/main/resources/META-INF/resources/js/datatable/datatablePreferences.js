@@ -10,7 +10,6 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
 	$('.cancel-button').click(function(){ 
-		console.log('sdfsdfsdfsdf')
 		$('#preferences-dialog').dialog('close');
 	});
 	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
@@ -36,11 +35,11 @@ function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, user
 			if (isSucceeded(data.statusCode)) {
 				applyPreferences(dtTable,data.entity);
 			} else {
-				console.warn('Failed to get datatable preferences');
+				//console.warn('Failed to get datatable preferences');
 			}
 		},
 		error : function(error) {
-			console.warn('Failed to get datatable preferences',error);
+			//console.warn('Failed to get datatable preferences',error);
 		}
 	});
 }
@@ -76,11 +75,9 @@ function toggelSearchColumn(tableId,index){
 }
 
 function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
-		console.log('extendVisibility',tableId);
 		
 		var aoColumns = dt.context[0].aoColumns;
 		if(tableId!='oTableScheduler-table'){
-			console.log('searchColumns :',searchColumns );
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
 			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
 				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
@@ -200,12 +197,10 @@ function savePreferences(){
 			if (isSucceeded(data.statusCode)) {
 				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
 			} else {
-				console.warn('Failed to get datatable preferences');
 				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
 			}
 		},
 		error : function(error) {
-			console.log('error', error);
 			showErrorAlert($('#datatable-preferences-fm'), error);
 		}
 	});
@@ -232,12 +227,10 @@ function clearPreferences(){
 			if (isSucceeded(data.statusCode)) {
 				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
 			} else {
-				console.warn('Failed to get datatable preferences');
 				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
 			}
 		},
 		error : function(error) {
-			console.log('error', error);
 			showErrorAlert($('#datatable-preferences-fm'), error);
 		}
 	});
