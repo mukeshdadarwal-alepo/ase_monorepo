@@ -16,6 +16,7 @@ package com.alepo.se.hooks.login;
 import com.alepo.auth.exceptions.ConcurrentLoginException;
 import com.alepo.se.extension.model.LoginTracker;
 import com.alepo.se.extension.service.LoginTrackerLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -60,7 +61,7 @@ public class CheckConcurrentLogin implements Authenticator
      * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
      */
     public int authenticateByEmailAddress(long companyId, String emailAddress, String password, Map<String, String[]> headerMap,
-            Map<String, String[]> parameterMap) throws AuthException
+            Map<String, String[]> parameterMap) throws AuthException, ConcurrentLoginException
     {
         User user = null;
         try
@@ -85,7 +86,7 @@ public class CheckConcurrentLogin implements Authenticator
      * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
      */
     public int authenticateByScreenName(long companyId, String screenName, String password, Map<String, String[]> headerMap,
-            Map<String, String[]> parameterMap) throws AuthException
+            Map<String, String[]> parameterMap) throws AuthException, ConcurrentLoginException
     {
         User user = null;
         try
@@ -110,7 +111,7 @@ public class CheckConcurrentLogin implements Authenticator
      * long, java.lang.String, java.util.Map, java.util.Map)
      */
     public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
-            throws AuthException
+            throws AuthException, ConcurrentLoginException
     {
         User user = null;
         try
@@ -202,7 +203,7 @@ public class CheckConcurrentLogin implements Authenticator
                 {
                     headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
                 }
-                loginTracker.setHost(headerMap.get("remote_ip")[0]);
+                loginTracker.setHost(UserObjectThreadLocal.getObject().getRemoteIp());
                 loginTracker.setComments(headerMapFinal.toString());
                 _log.debug("User Info to log in CheckConcurrentLogin:" + loginTracker);
                 LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
