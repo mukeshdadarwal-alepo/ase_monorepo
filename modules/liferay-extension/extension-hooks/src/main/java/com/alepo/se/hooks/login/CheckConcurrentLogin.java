@@ -1,17 +1,15 @@
 /**
  * Copyright 2000-present Liferay, Inc.
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
+ * file except in compliance with the License. You may obtain a copy of the License at
  *
- *   http://www.apache.org/licenses/LICENSE-2.0
+ * http://www.apache.org/licenses/LICENSE-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied. See the License for the specific language governing
+ * permissions and limitations under the License.
  */
 package com.alepo.se.hooks.login;
 
@@ -37,195 +35,225 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.config.IniSecurityManagerFactory;
-import org.apache.shiro.mgt.SecurityManager;
-import org.apache.shiro.util.Factory;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
-@Component(immediate = true, property = { "key=auth.pipeline.pre" }, service = Authenticator.class)
-public class CheckConcurrentLogin implements Authenticator {
 
-	@Activate
-	public void activate() {
-		Factory<SecurityManager> factory = new IniSecurityManagerFactory(
-				"classpath:restrictloginsystemuser/userauth.ini");
+@Component(immediate = true, property = {"key=auth.pipeline.pre"}, service = Authenticator.class)
+public class CheckConcurrentLogin implements Authenticator
+{
 
-		SecurityUtils.setSecurityManager(factory.getInstance());
+    @Activate
+    public void activate()
+    {
+        if (_log.isInfoEnabled())
+        {
+            _log.info("activate");
+        }
+    }
 
-		if (_log.isInfoEnabled()) {
-			_log.info("activate");
-		}
-	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * com.liferay.portal.security.auth.Authenticator#authenticateByEmailAddress(
-	 * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
-	 */
-	public int authenticateByEmailAddress(long companyId, String emailAddress, String password,
-			Map<String, String[]> headerMap, Map<String, String[]> parameterMap) throws AuthException {
-		User user = null;
-		try {
-			user = UserLocalServiceUtil.getUserByEmailAddress(companyId, emailAddress);
-		} catch (Exception e) {
-			_log.fatal(e);
-			_log.warn("User retrieved is null");
-			addUnknownUserLoginHistory(emailAddress, headerMap);
-			return Authenticator.FAILURE;
-		}
-		return checkLogedUser(user, companyId, headerMap);
-	}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.liferay.portal.security.auth.Authenticator#authenticateByEmailAddress(
+     * long, java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+     */
+    public int authenticateByEmailAddress(long companyId, String emailAddress, String password, Map<String, String[]> headerMap,
+            Map<String, String[]> parameterMap) throws AuthException
+    {
+        User user = null;
+        try
+        {
+            user = UserLocalServiceUtil.getUserByEmailAddress(companyId, emailAddress);
+        }
+        catch (Exception e)
+        {
+            _log.fatal(e);
+            _log.warn("User retrieved is null");
+            addUnknownUserLoginHistory(emailAddress, headerMap);
+            return Authenticator.FAILURE;
+        }
+        return checkLogedUser(user, companyId, headerMap);
+    }
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
-	 * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
-	 */
-	public int authenticateByScreenName(long companyId, String screenName, String password,
-			Map<String, String[]> headerMap, Map<String, String[]> parameterMap) throws AuthException {
-		User user = null;
-		try {
-			user = UserLocalServiceUtil.getUserByScreenName(companyId, screenName);
-		} catch (Exception e) {
-			_log.fatal(e);
-			_log.warn("User retrieved is null");
-			addUnknownUserLoginHistory(screenName, headerMap);
-			return Authenticator.FAILURE;
-		}
-		return checkLogedUser(user, companyId, headerMap);
-	}
 
-	/*
-	 * (non-Javadoc)
-	 * 
-	 * @see
-	 * com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
-	 * long, java.lang.String, java.util.Map, java.util.Map)
-	 */
-	public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap,
-			Map<String, String[]> parameterMap) throws AuthException {
-		User user = null;
-		try {
-			user = UserLocalServiceUtil.getUser(userId);
-		} catch (Exception e) {
-			_log.fatal(e.getMessage());
-			_log.warn("User retrieved is null");
-			addUnknownUserLoginHistory(String.valueOf(userId), headerMap);
-			return Authenticator.FAILURE;
-		}
-		return checkLogedUser(user, companyId, headerMap);
-	}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.liferay.portal.security.auth.Authenticator#authenticateByScreenName(long,
+     * java.lang.String, java.lang.String, java.util.Map, java.util.Map)
+     */
+    public int authenticateByScreenName(long companyId, String screenName, String password, Map<String, String[]> headerMap,
+            Map<String, String[]> parameterMap) throws AuthException
+    {
+        User user = null;
+        try
+        {
+            user = UserLocalServiceUtil.getUserByScreenName(companyId, screenName);
+        }
+        catch (Exception e)
+        {
+            _log.fatal(e);
+            _log.warn("User retrieved is null");
+            addUnknownUserLoginHistory(screenName, headerMap);
+            return Authenticator.FAILURE;
+        }
+        return checkLogedUser(user, companyId, headerMap);
+    }
 
-	/**
-	 * Checks the logged user.
-	 *
-	 * @param user      the user
-	 * @param companyId the company id
-	 * @param headerMap the header map
-	 * @return the int
-	 * @throws ConcurrentLoginException the concurrent login exception
-	 */
-	private int checkLogedUser(User user, long companyId, Map<String, String[]> headerMap)
-			throws ConcurrentLoginException {
-		if (user == null) {
-			_log.warn("User retrieved is null");
-			return Authenticator.DNE;
-		}
-		if (USER_MAX_SESSION > 0) {
-			int activeSessions = 0;
-			try {
-				Map<String, UserTracker> sessionUsers = LiveUsers.getSessionUsers(companyId);
-				for (Entry<String, UserTracker> entrySet : sessionUsers.entrySet()) {
-					long loggedUser = entrySet.getValue().getUserId();
-					if (loggedUser == user.getUserId()) {
-						activeSessions++;
-					}
-					if (activeSessions >= USER_MAX_SESSION) {
-						addLoginHistory(user, headerMap);
-						throw new ConcurrentLoginException(
-								activeSessions + " - Session for user " + user.getFullName() + "Already active");
-					}
-				}
-				_log.info("Total active sessions for User: " + user.getFullName() + "=" + activeSessions);
-			} catch (ConcurrentLoginException e) {
-				_log.fatal(e.getMessage());
-				throw e;
-			}
-		} else {
-			_log.info("max.concurrent.user value read from config=" + USER_MAX_SESSION);
-		}
-		return Authenticator.SUCCESS;
-	}
 
-	/**
-	 * Adds the user login history.
-	 *
-	 * @param user      the user
-	 * @param headerMap the header map
-	 */
-	public void addLoginHistory(User user, Map<String, String[]> headerMap) {
-		_log.info("In LogoutFailureEventTracker");
-		if (user != null) {
-			try {
-				LoginTracker loginTracker = LoginTrackerLocalServiceUtil
-						.createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
-				loginTracker.setUserId(user.getScreenName());
-				loginTracker.setEventDate(new Date());
-				loginTracker.setStatus(Integer.parseInt("5"));
-				Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
-				for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet()) {
-					headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
-				}
-				loginTracker.setHost(headerMap.get("remote_ip")[0]);
-				loginTracker.setComments(headerMapFinal.toString());
-				_log.debug("User Info to log in CheckConcurrentLogin:" + loginTracker);
-				LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
-			} catch (SystemException e) {
-				_log.info("System Exception :" + e.getMessage());
-				_log.debug("System Exception :" + e);
-			}
-		} else {
-			_log.warn("User retrieved is null");
-		}
-	}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.liferay.portal.security.auth.Authenticator#authenticateByUserId(long,
+     * long, java.lang.String, java.util.Map, java.util.Map)
+     */
+    public int authenticateByUserId(long companyId, long userId, String password, Map<String, String[]> headerMap, Map<String, String[]> parameterMap)
+            throws AuthException
+    {
+        User user = null;
+        try
+        {
+            user = UserLocalServiceUtil.getUser(userId);
+        }
+        catch (Exception e)
+        {
+            _log.fatal(e.getMessage());
+            _log.warn("User retrieved is null");
+            addUnknownUserLoginHistory(String.valueOf(userId), headerMap);
+            return Authenticator.FAILURE;
+        }
+        return checkLogedUser(user, companyId, headerMap);
+    }
 
-	/**
-	 * Adds the unknown user login history.
-	 *
-	 * @param userId    the user id
-	 * @param headerMap the header map
-	 */
-	public void addUnknownUserLoginHistory(String userId, Map<String, String[]> headerMap) {
-		try {
-			LoginTracker loginTracker = LoginTrackerLocalServiceUtil
-					.createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
-			loginTracker.setUserId(userId);
-			loginTracker.setEventDate(new Date());
-			loginTracker.setStatus(Integer.parseInt("3"));
-			Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
-			for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet()) {
-				System.out.println(
-						"Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
-				headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
-			}
-			loginTracker.setHost(headerMap.get("remote_ip")[0]);
-			loginTracker.setComments(headerMapFinal.toString());
-			_log.debug("User Info to log in CheckConcurrentLogin:" + loginTracker);
-			LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
-		} catch (SystemException e) {
-			_log.info("System Exception :" + e.getMessage());
-			_log.debug("System Exception :" + e);
-		}
-	}
 
-	private static final Log _log = LogFactoryUtil.getLog(CheckConcurrentLogin.class);
-	/** The Constant USER_MAX_SESSION. */
-	public static final int USER_MAX_SESSION = GetterUtil.getInteger(PropsUtil.get("user.max.sessions"));
+    /**
+     * Checks the logged user.
+     *
+     * @param user the user
+     * @param companyId the company id
+     * @param headerMap the header map
+     * @return the int
+     * @throws ConcurrentLoginException the concurrent login exception
+     */
+    private int checkLogedUser(User user, long companyId, Map<String, String[]> headerMap) throws ConcurrentLoginException
+    {
+        if (user == null)
+        {
+            _log.warn("User retrieved is null");
+            return Authenticator.DNE;
+        }
+        if (USER_MAX_SESSION > 0)
+        {
+            int activeSessions = 0;
+            try
+            {
+                Map<String, UserTracker> sessionUsers = LiveUsers.getSessionUsers(companyId);
+                for (Entry<String, UserTracker> entrySet : sessionUsers.entrySet())
+                {
+                    long loggedUser = entrySet.getValue().getUserId();
+                    if (loggedUser == user.getUserId())
+                    {
+                        activeSessions++;
+                    }
+                    if (activeSessions >= USER_MAX_SESSION)
+                    {
+                        addLoginHistory(user, headerMap);
+                        throw new ConcurrentLoginException(activeSessions + " - Session for user " + user.getFullName() + "Already active");
+                    }
+                }
+                _log.info("Total active sessions for User: " + user.getFullName() + "=" + activeSessions);
+            }
+            catch (ConcurrentLoginException e)
+            {
+                _log.fatal(e.getMessage());
+                throw e;
+            }
+        }
+        else
+        {
+            _log.info("max.concurrent.user value read from config=" + USER_MAX_SESSION);
+        }
+        return Authenticator.SUCCESS;
+    }
 
+
+    /**
+     * Adds the user login history.
+     *
+     * @param user the user
+     * @param headerMap the header map
+     */
+    public void addLoginHistory(User user, Map<String, String[]> headerMap)
+    {
+        _log.info("In LogoutFailureEventTracker");
+        if (user != null)
+        {
+            try
+            {
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
+                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                loginTracker.setUserId(user.getScreenName());
+                loginTracker.setEventDate(new Date());
+                loginTracker.setStatus(Integer.parseInt("5"));
+                Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
+                for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
+                {
+                    headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
+                }
+                loginTracker.setHost(headerMap.get("remote_ip")[0]);
+                loginTracker.setComments(headerMapFinal.toString());
+                _log.debug("User Info to log in CheckConcurrentLogin:" + loginTracker);
+                LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
+            }
+            catch (SystemException e)
+            {
+                _log.info("System Exception :" + e.getMessage());
+                _log.debug("System Exception :" + e);
+            }
+        }
+        else
+        {
+            _log.warn("User retrieved is null");
+        }
+    }
+
+
+    /**
+     * Adds the unknown user login history.
+     *
+     * @param userId the user id
+     * @param headerMap the header map
+     */
+    public void addUnknownUserLoginHistory(String userId, Map<String, String[]> headerMap)
+    {
+        try
+        {
+            LoginTracker loginTracker = LoginTrackerLocalServiceUtil
+                    .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+            loginTracker.setUserId(userId);
+            loginTracker.setEventDate(new Date());
+            loginTracker.setStatus(Integer.parseInt("3"));
+            Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
+            for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
+            {
+                System.out.println("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
+                headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
+            }
+            loginTracker.setHost(headerMap.get("remote_ip")[0]);
+            loginTracker.setComments(headerMapFinal.toString());
+            _log.debug("User Info to log in CheckConcurrentLogin:" + loginTracker);
+            LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
+        }
+        catch (SystemException e)
+        {
+            _log.info("System Exception :" + e.getMessage());
+            _log.debug("System Exception :" + e);
+        }
+    }
+
+    private static final Log _log = LogFactoryUtil.getLog(CheckConcurrentLogin.class);
+    /** The Constant USER_MAX_SESSION. */
+    public static final int USER_MAX_SESSION = GetterUtil.getInteger(PropsUtil.get("user.max.sessions"));
 }
