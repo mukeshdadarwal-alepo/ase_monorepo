@@ -13,6 +13,7 @@ import javax.servlet.ServletRequest;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletResponse;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
@@ -56,7 +57,8 @@ public class ContentSecurityFilter implements Filter
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
         HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
-        httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.contentSecurityPolicy());
+        if (StringUtils.isNotBlank(filterConfiguration.contentSecurityPolicy()))
+            httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.contentSecurityPolicy());
         filterChain.doFilter(servletRequest, servletResponse);
     }
 
