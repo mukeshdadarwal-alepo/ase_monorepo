@@ -14,6 +14,8 @@
  */
 --%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
+<%@page import="com.alepo.auth.exceptions.*"%>
+
 <%
 boolean alepoStrangersAllowed = GetterUtil.getBoolean(PropsUtil.get("alepo.company.security.strangers"), false);
 %>
