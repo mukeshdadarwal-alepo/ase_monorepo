@@ -19,6 +19,6 @@ public interface FilterConfiguration
     public String contentSecurityPolicy();
 
 
-    @Meta.AD(description = "Host-Header-Policy", deflt = "localhost", required = false)
-    public String hostHeaderPolicy();
+    @Meta.AD(description = "Allowed-Hosts : comma separated list of allowed host", deflt = "", required = false)
+    public String allowedHosts();
 }
