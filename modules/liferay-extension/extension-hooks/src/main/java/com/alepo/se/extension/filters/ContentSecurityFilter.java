@@ -58,7 +58,9 @@ public class ContentSecurityFilter implements Filter
     {
         HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
         if (StringUtils.isNotBlank(filterConfiguration.contentSecurityPolicy()))
+        {
             httpServletResponse.addHeader("Content-Security-Policy", filterConfiguration.contentSecurityPolicy());
+        }
         filterChain.doFilter(servletRequest, servletResponse);
     }
 
