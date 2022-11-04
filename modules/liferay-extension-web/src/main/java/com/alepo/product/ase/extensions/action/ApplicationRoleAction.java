@@ -3,27 +3,15 @@
  */
 package com.alepo.product.ase.extensions.action;
 
-import java.util.List;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
-
-import org.apache.commons.lang.ArrayUtils;
-
-import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
-import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -32,6 +20,13 @@ import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+
+import java.util.List;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletURL;
+
+import org.apache.commons.lang.ArrayUtils;
 
 
 /**
@@ -51,6 +46,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
      * @see com.alepo.action.GenericCRUDAction#processSpecific(ActionRequest, PortletURL,
      * Class)
      */
+    @SuppressWarnings({"deprecation", "unchecked"})
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
@@ -106,7 +102,7 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
         else if (cmd != null && cmd.equals("deleteRole"))
         {
             _logger.debug("In process......................." + req.getParameterMap());
-            String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
+            String[] pKeys = req.getParameterValues("deleteItem[]");
             boolean isdeleted = false;
             _logger.debug("pKeys" + ArrayUtils.toString(pKeys));
             if ((pKeys != null) && (pKeys.length != 0))
@@ -148,9 +144,12 @@ public class ApplicationRoleAction extends GenericCRUDPortlet
                             msgStatus = "Role Deleted Successfully";
                         }
                     }
+                    isdeleted = true;
                 }
             }
-            return new ActionResponseClass("deleteRole", LiferayExtensionErrorKeys.KEY_SUCCESS);
+            return isdeleted
+                    ? new ActionResponseClass("deleteRole", LiferayExtensionErrorKeys.KEY_SUCCESS)
+                    : new ActionResponseClass("deleteRole", LiferayExtensionErrorKeys.KEY_FAILED);
         }
         else if (cmd != null && cmd.equals("editRole"))
         {
