@@ -9,13 +9,6 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.security.auth.session.AuthenticatedSessionManagerUtil;
-import com.liferay.portal.kernel.servlet.SessionErrors;
-import com.liferay.portal.kernel.servlet.SessionMessages;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
-import com.liferay.portal.kernel.util.WebKeys;
-
-import java.util.Date;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -50,19 +43,9 @@ public class LicenseInfoTrackerOnLoginEvent implements LifecycleAction
         try
         {
             _log.info("In LoginEventTracker");
-            ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
             HttpSession session = request.getSession();
             String messageToSend = LicenseUtil.getMessageToSend();
             session.setAttribute("license_expiration_message_session", messageToSend);
-            // On License grace period expiry user will not be able to login
-            boolean shouldLogout = LicenseUtil.getGraceExpiryDate().before((new Date()));
-            if (shouldLogout)
-            {
-                SessionErrors.add(session, "licenseExpiry", messageToSend);
-                SessionMessages.add(session, "userPending", messageToSend);
-                AuthenticatedSessionManagerUtil.signOutSimultaneousLogins(themeDisplay.getUserId());
-                response.sendRedirect(themeDisplay.getURLSignOut());
-            }
         }
         catch (Exception ex)
         {
