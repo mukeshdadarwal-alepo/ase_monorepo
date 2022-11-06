@@ -28,8 +28,11 @@ public class AuditTrailThreadLocal
 
     public static void remove()
     {
-        _threadLocal.get().clearList();
-        _threadLocal.remove();
+        if (_threadLocal != null && _threadLocal.get() != null)
+        {
+            _threadLocal.get().clearList();
+            _threadLocal.remove();
+        }
     }
 
 
