@@ -10,7 +10,7 @@ DynamicImport-Package: *
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../import-export-service/service.xml
 -liferay-aggregate-resource-bundles: \
-	com.alepo.se.administrator.api
+	com.alepo.se.language
 Import-Package:\
 	!javax.microedition.io,\
 	!net.sf.ehcache.*,\
