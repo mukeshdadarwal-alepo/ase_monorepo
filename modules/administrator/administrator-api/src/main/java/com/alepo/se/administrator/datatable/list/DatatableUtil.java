@@ -53,17 +53,25 @@ public class DatatableUtil
         {
             resultQuery = resultQuery.split("order by")[0];
         }
+        else if (resultQuery.contains("ORDER BY"))
+        {
+            resultQuery = resultQuery.split("ORDER BY")[0];
+        }
         if (resultQuery.contains("group by"))
         {
             resultQuery = resultQuery.split("group by")[0];
         }
+        else if (resultQuery.contains("GROUP BY"))
+        {
+            resultQuery = resultQuery.split("GROUP BY")[0];
+        }
         if (resultQuery.contains(" from "))
         {
-            resultQuery = "select count(*) from" + resultQuery.split("from")[1];
+            resultQuery = "select count(*) from " + resultQuery.split("from")[1];
         }
         else if (resultQuery.contains(" FROM "))
         {
-            resultQuery = "select count(*) from" + resultQuery.split(" FROM ")[1];
+            resultQuery = "select count(*) from " + resultQuery.split(" FROM ")[1];
         }
         resultQuery = resultQuery.replaceFirst("SELECT_CLAUSE", "1");
         return resultQuery.trim();

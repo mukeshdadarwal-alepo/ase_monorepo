@@ -15,16 +15,13 @@ public class ResourceReloadThread implements Runnable
 {
 
     private StatusCodeResourceBundleService statusCodeResourceBundle;
-    private CustomResourceBundle customResourceBundle;
-    private File watchedFolder;
+    private File watchedFolder = new File(System.getProperties().getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
+            + File.separator + "WEB-INF" + File.separator + "classes");;
 
 
-    public ResourceReloadThread(CustomResourceBundle customResourceBundle, StatusCodeResourceBundleService statusCodeResourceBundle,
-            File watchedFolder)
+    public ResourceReloadThread(StatusCodeResourceBundleService statusCodeResourceBundle)
     {
-        this.customResourceBundle = customResourceBundle;
         this.statusCodeResourceBundle = statusCodeResourceBundle;
-        this.watchedFolder = watchedFolder;
     }
 
 
@@ -64,7 +61,6 @@ public class ResourceReloadThread implements Runnable
 
     private void reloadResource()
     {
-        customResourceBundle.reloadResource();
         statusCodeResourceBundle.reloadResource();
     }
 }
