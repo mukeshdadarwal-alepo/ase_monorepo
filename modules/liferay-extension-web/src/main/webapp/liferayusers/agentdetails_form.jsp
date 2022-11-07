@@ -259,7 +259,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:td><input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required" /></alepo-core:td>
+					<input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required" />
 				</div>
 			</div>
 			<% }else{%>
