@@ -101,42 +101,174 @@ body {
 //Default Root elements of button color override according to new portal
 
 :root {
-  --btn-primary-background-color: #ff3d57 !important;
-  --btn-primary-border-color: #ff3d57 !important;
-  --btn-primary-color: #ffffff !important; 
-  --btn-primary-hover-background-color: #e23c52 !important;
-  --btn-primary-hover-border-color: #e23c52 !important;
-  --btn-primary-hover-color: #ffffff !important;
+  --alepo-btn-primary-background-color: #ff3d57 !important;
+  --alepo-btn-primary-border-color: #ff3d57 !important;
+  --alepo-btn-primary-color: #ffffff !important; 
+  --alepo-btn-primary-hover-background-color: #e23c52 !important;
+  --alepo-btn-primary-hover-background-color: #e23c52 !important;
+  --alepo-btn-primary-hover-color: #ffffff !important;
 }
 
 :root {
-  --btn-outline-primary-border-color: #ff3d57 !important;
-  --btn-outline-primary-color: #ff3d57 !important;
-  --btn-outline-primary-hover-background-color: #f0f5ff !important;
-  --btn-outline-primary-hover-border-color: #ff3d57 !important;
-  --btn-outline-primary-hover-color: #ff3d57 !important;
+  --alepo-btn-outline-primary-border-color: #ff3d57 !important;
+  --alepo-btn-outline-primary-color: #ff3d57 !important;
+  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
+  --alepo-btn-outline-primary-hover-border-color: #ff3d57 !important;
+  --alepo-btn-outline-primary-hover-color: #ff3d57 !important;
 }
 
 :root {
-  --btn-secondary-background-color: #ffffff !important;
-  --btn-secondary-border-color: #ff3d57 !important;
-  --btn-secondary-color: #ff3d57 !important;
-  --btn-secondary-hover-background-color: #f6f6f6 !important;
-  --btn-secondary-hover-border-color: #ff3d57 !important;
-  --btn-secondary-hover-color: #ff3d57 !important;
+  --alepo-btn-secondary-background-color: #ffffff !important;
+  --alepo-btn-secondary-border-color: #ff3d57 !important;
+  --alepo-btn-secondary-color: #ff3d57 !important;
+  --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-secondary-hover-border-color: #ff3d57 !important;
+  --alepo-btn-secondary-hover-color: #ff3d57 !important;
 }
 
 :root {
-  --btn-outline-secondary-border-color: #ff6d81 !important;
-  --btn-outline-secondary-color: #ff3d57 !important;
-  --btn-outline-secondary-hover-background-color: #f6f6f6 !important;
-  --btn-outline-secondary-hover-border-color: #fd6b7f !important;
-  --btn-outline-secondary-hover-color: #ff6d81 !important;
+  --alepo-btn-outline-secondary-border-color: #ff6d81 !important;
+  --alepo-btn-outline-secondary-color: #ff3d57 !important;
+  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-outline-secondary-hover-border-color: #fd6b7f !important;
+  --alepo-btn-outline-secondary-hover-color: #ff6d81 !important;
 }
 
 :root {
   --btn-link-color: #0b5fff;
   --btn-link-hover-color: #004ad7;
+}
+//button Primary CSS
+
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-primary-color);
+  border-color: var(--alepo-btn-primary-border-color);
+  background-color: var(--alepo-btn-primary-background-color);
+}
+
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: var(--alepo-btn-primary-hover-background-color);
+  background-color: var(--alepo-btn-primary-hover-background-color);
+}
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):focus, .btn-primary:not(.alert-btn):not(.dropdown-item).focus {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: var(--alepo-btn-primary-hover-background-color);
+  background-color: var(--alepo-btn-primary-hover-background-color);
+}
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: var(--alepo-btn-primary-hover-background-color);
+  background-color: var(--alepo-btn-primary-hover-background-color);
+}
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item)[aria-expanded=true], .btn-primary:not(.alert-btn):not(.dropdown-item).active, .btn-primary:not(.alert-btn):not(.dropdown-item).show, .show > .btn-primary:not(.alert-btn):not(.dropdown-item).dropdown-toggle {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: var(--alepo-btn-primary-hover-background-color);
+  background-color: var(--alepo-btn-primary-hover-background-color);
+}
+.aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):disabled, .btn-primary:not(.alert-btn):not(.dropdown-item).disabled {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: var(--alepo-btn-primary-hover-background-color);
+  background-color: var(--alepo-btn-primary-hover-background-color);
+}
+
+//Button outline Primary css
+
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-outline-primary-color);
+  border-color: var(--alepo-btn-outline-primary-border-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item):focus, .btn-outline-primary:not(.alert-btn):not(.dropdown-item).focus {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item)[aria-expanded=true], .btn-outline-primary:not(.alert-btn):not(.dropdown-item).active, .btn-outline-primary:not(.alert-btn):not(.dropdown-item).show, .show > .btn-outline-primary:not(.alert-btn):not(.dropdown-item).dropdown-toggle {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item):disabled, .btn-outline-primary:not(.alert-btn):not(.dropdown-item).disabled {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+
+//Secondary Button css
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-outline-secondary-color);
+  border-color: var(--alepo-btn-outline-secondary-border-color);
+}
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-btn-outline-secondary-hover-color);
+  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+}
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):focus, .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).focus {
+  color: var(--alepo-btn-outline-secondary-hover-color);
+  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+}
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-btn-outline-secondary-hover-color);
+  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+}
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item)[aria-expanded=true], .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).active, .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).show, .show > .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).dropdown-toggle {
+  color: var(--alepo-btn-outline-secondary-hover-color);
+  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+}
+.aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):disabled, .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).disabled {
+  color: var(--alepo-btn-outline-secondary-hover-color);
+  border-color: var(--alepo-btn-outline-secondary-hover-border-color);
+  background-color: var(--alepo-btn-outline-secondary-hover-background-color);
+}
+
+//Secondary Outline button color
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-secondary-color);
+  border-color: var(--alepo-btn-secondary-border-colo);
+  background-color: var(--alepo-btn-secondary-background-color);
+}
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-btn-secondary-hover-color);
+  border-color: var(--alepo-btn-secondary-hover-border-color);
+  background-color: var(--alepo-btn-secondary-hover-background-color);
+}
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):focus, .btn-secondary:not(.alert-btn):not(.dropdown-item).focus {
+  color: var(--alepo-btn-secondary-hover-color);
+  border-color: var(--alepo-btn-secondary-hover-border-color);
+  background-color: var(--alepo-btn-secondary-hover-background-color);
+}
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-btn-secondary-hover-color);
+  border-color: var(--alepo-btn-secondary-hover-border-color);
+  background-color: var(--alepo-btn-secondary-hover-background-color);
+}
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item)[aria-expanded=true], .btn-secondary:not(.alert-btn):not(.dropdown-item).active, .btn-secondary:not(.alert-btn):not(.dropdown-item).show, .show > .btn-secondary:not(.alert-btn):not(.dropdown-item).dropdown-toggle {
+  color: var(--alepo-btn-secondary-hover-color);
+  border-color: var(--alepo-btn-secondary-hover-border-color);
+  background-color: var(--alepo-btn-secondary-hover-background-color);
+}
+.aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):disabled, .btn-secondary:not(.alert-btn):not(.dropdown-item).disabled {
+  color: var(--alepo-btn-secondary-hover-color);
+  border-color: var(--alepo-btn-secondary-hover-border-color);
+  background-color: var(--alepo-btn-secondary-hover-background-color);
+}
+.aleposewrapper .btn-outline-primary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-outline-primary-color);
+  border-color: var(--alepo-btn-outline-primary-border-color);
 }
 
 .btn-group+.info-panel {
@@ -163,7 +295,7 @@ body {
 .yui3-widget-hd.modal-header {
 	color: #424242;
     border-color: #d9dddf;
-	background: var(--btn-primary-color);
+	background: var(--alepo-btn-primary-color);
     background-position-x: -1px;
 }
 
@@ -267,7 +399,7 @@ ul .dropdown-menu {
 
 .user-personal-bar {
 	padding: 8px;
-    background-color: var(--btn-primary-color) !important;
+    background-color: var(--alepo-btn-primary-color) !important;
     border: 1.2px solid black;
 }
 
@@ -299,10 +431,12 @@ ul.child-menu {
 /***************************************************************************/
 .aleposewrapper fieldset {
 	padding: 10px;
-	border: 1px solid #678;
+	border: 2px solid #eaeced;
 	display: block;
 	position: relative;
-	margin: 0px !important;
+	margin-bottom: 15px;
+    margin-top: 10px;
+    margin-left: 15px !important;
 	margin-inline-start: 2px;
 	margin-inline-end: 2px;
 	padding-block-start: 0.35em;
@@ -310,13 +444,13 @@ ul.child-menu {
 	padding-inline-end: 0.75em;
 	padding-block-end: 0.625em;
 	min-inline-size: min-content;
-	border-radius: 5px;
+	border-radius: 0px;
 }
 
 .aleposewrapper legend {
 	cursor: pointer;
 	text-align: left;
-	color: #036;
+	color: #474747;
 	display: block;
 	padding-inline-start: 2px;
 	padding-inline-end: 2px;
@@ -408,7 +542,7 @@ input.dateTime  {
 /**     Card related generic css code                          			   */
 /***************************************************************************/
 .card{
-    background-color: var(--btn-primary-color);
+    background-color: var(--alepo-btn-primary-color);
 }
    
 .card-border-color{
@@ -440,7 +574,7 @@ input.dateTime  {
 
 
 .alepo-theme-color{
-	color : var(--btn-primary-background-color);
+	color : var(--alepo-btn-primary-background-color);
 }
 
 .url-font{
@@ -499,12 +633,12 @@ padding-top: 35px;
 }
 
 .lfr-nav-item.nav-item.selected.active , .active.selected , .dropdown-item.active {
-	border-bottom: 2px solid var(--btn-primary-background-color);
+	border-bottom: 2px solid var(--alepo-btn-primary-background-color);
 	background-color: #304051 !important;
 }
 
 .lfr-nav-item.nav-item:hover , .dropdown-item:hover {
-    border-bottom: 2px solid var(--btn-primary-background-color);
+    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
     font-weight: 500;
     background-color: #304051 !important;
 }
@@ -532,7 +666,7 @@ ul::-webkit-scrollbar-thumb {
 }
 /**  Css for Navbar ends here */
 .aleposewrapper a {
-    color: var(--btn-primary-background-color);
+    color: var(--alepo-btn-primary-background-color);
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bolder;
 }
@@ -586,7 +720,7 @@ label{
 .even td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: var(--btn-primary-color) !important;
+	background-color: var(--alepo-btn-primary-color) !important;
 }
 
 .alptablewrapper a{
@@ -594,7 +728,7 @@ label{
 }
 
 table.dataTable thead th {
-    background-color: var(--btn-primary-color) !important;
+    background-color: var(--alepo-btn-primary-color) !important;
 }
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
@@ -602,7 +736,7 @@ table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.st
 }
 
 table.dataTable.no-footer {
-    border-bottom: var(--btn-primary-color) !important;
+    border-bottom: var(--alepo-btn-primary-color) !important;
 }
 
 .sorting_disabled input[type=checkbox]{
@@ -655,7 +789,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 //input tags css changes starts here
 
 .form-control:focus, .form-control.focus {
-    background-color: var(--btn-primary-color);
+    background-color: var(--alepo-btn-primary-color);
     border-color: #212f3c !important;
     box-shadow: none;
     color: #272833;
@@ -663,7 +797,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 }
 
 .form-control {
-    background-color: var(--btn-primary-color) !important;
+    background-color: var(--alepo-btn-primary-color) !important;
     border: 2px solid #dde2e3 !important;
 }
 
@@ -724,7 +858,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     border-top: 2px solid #dddddd !important;
 }
 
-input[type="button"].btn , input[type="submit"].btn{
+.aleposewrapper input[type="button"].btn ,.aleposewrapper input[type="submit"].btn{
     margin: 0px 5px;
 }
 
@@ -732,57 +866,59 @@ input[type="button"].btn , input[type="submit"].btn{
     border-bottom: 1.5px solid #f1f2f5 !important;
 }
 
-//Department Tabs related css code startes here ...Replicate for other Tabs//
+// Tabs related css code startes here ...Replicate for other Tabs//
 
-#dept-tabs .ui-widget-header {
+#alepo-tabs .ui-widget-header {
     border: none;
+    border-bottom: 2px solid #f3f3f3;
     min-height: 60px;
-    padding-left: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
     padding-top: 15px;
     background: #ffffff;
 }
 
 
-#dept-tabs .ui-state-default a,#dept-tabs .ui-state-default a:link,#dept-tabs .ui-state-default a:visited,#dept-tabs a.ui-button,#dept-tabs a:link.ui-button,#dept-tabs a:visited.ui-button,#dept-tabs .ui-button {
+#alepo-tabs .ui-state-default a,#dept-tabs .ui-state-default a:link,#dept-tabs .ui-state-default a:visited,#dept-tabs a.ui-button,#dept-tabs a:link.ui-button,#dept-tabs a:visited.ui-button,#dept-tabs .ui-button {
     color: #848484;
 }
 
 
-#dept-tabs .ui-state-hover a,#dept-tabs .ui-state-hover a:hover,#dept-tabs .ui-state-hover a:link,#dept-tabs .ui-state-hover a:visited,#dept-tabs .ui-state-focus a,#dept-tabs .ui-state-focus a:hover,#dept-tabs .ui-state-focus a:link,#dept-tabs .ui-state-focus a:visited,#dept-tabs a.ui-button:hover,#dept-tabs a.ui-button:focus {
+#alepo-tabs .ui-state-hover a,#dept-tabs .ui-state-hover a:hover,#dept-tabs .ui-state-hover a:link,#dept-tabs .ui-state-hover a:visited,#dept-tabs .ui-state-focus a,#dept-tabs .ui-state-focus a:hover,#dept-tabs .ui-state-focus a:link,#dept-tabs .ui-state-focus a:visited,#dept-tabs a.ui-button:hover,#dept-tabs a.ui-button:focus {
     color: #ff3d57 !important;
 }
 
-#dept-tabs .ui-state-hover,#dept-tabs .ui-widget-content .ui-state-hover,#dept-tabs .ui-widget-header .ui-state-hover,#dept-tabs .ui-state-focus,#dept-tabs .ui-widget-content .ui-state-focus,#dept-tabs .ui-widget-header .ui-state-focus,#dept-tabs .ui-button:hover,#dept-tabs .ui-button:focus {
+#alepo-tabs .ui-state-hover,#dept-tabs .ui-widget-content .ui-state-hover,#dept-tabs .ui-widget-header .ui-state-hover,#dept-tabs .ui-state-focus,#dept-tabs .ui-widget-content .ui-state-focus,#dept-tabs .ui-widget-header .ui-state-focus,#dept-tabs .ui-button:hover,#dept-tabs .ui-button:focus {
     background: #ffffff !important;
 }
 
-#dept-tabs .ui-state-active,#dept-tabs .ui-widget-content .ui-state-active,#dept-tabs .ui-widget-header .ui-state-active,#dept-tabs a.ui-button:active,#dept-tabs .ui-button:active,#dept-tabs .ui-button.ui-state-active:hover {
+#alepo-tabs .ui-state-active,#dept-tabs .ui-widget-content .ui-state-active,#dept-tabs .ui-widget-header .ui-state-active,#dept-tabs a.ui-button:active,#dept-tabs .ui-button:active,#dept-tabs .ui-button.ui-state-active:hover {
     background: #ffffff !important;
 }
 
-#dept-tabs .ui-tabs .ui-tabs-nav li {
+#alepo-tabs .ui-tabs .ui-tabs-nav li {
     padding: 10px !important;
 }
 
-#dept-tabs .ui-tabs .ui-tabs-nav li.ui-tabs-active {
+#alepo-tabs .ui-tabs .ui-tabs-nav li.ui-tabs-active {
     border-bottom: 4px solid #ff3d57 !important;
 }
 
-#dept-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button,#dept-tabs html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
+#alepo-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button,#dept-tabs html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
     border: none;
     background: #ffffff !important;
 }
 
-#dept-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
+#alepo-tabs .ui-state-default,#dept-tabs .ui-widget-content .ui-state-default,#dept-tabs .ui-widget-header .ui-state-default,#dept-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#dept-tabs html .ui-button.ui-state-disabled:active {
     border: none !important;
     background: #ffffff !important;
 }
 
-#dept-tabs .ui-tabs-active.ui-state-active{
+#alepo-tabs .ui-tabs-active.ui-state-active{
 	border-bottom: 4px solid #ff3d57 !important;
 }
 
-#dept-tabs .ui-state-active a,#dept-tabs .ui-state-active a:link,#dept-tabs .ui-state-active a:visited {
+#alepo-tabs .ui-state-active a,#dept-tabs .ui-state-active a:link,#dept-tabs .ui-state-active a:visited {
     color: #ff3d57 !important;
 }
 
@@ -790,5 +926,5 @@ input[type="button"].btn , input[type="submit"].btn{
     font-size: 1rem !important;
 }
 
-//Department Tabs related code ends here //
+// Tabs related code ends here //
 
