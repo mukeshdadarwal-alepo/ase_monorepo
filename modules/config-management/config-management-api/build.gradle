@@ -6,9 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/exception/**"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/model/**"
-        property "sonar.exclusions", "src/main/java/com/alepo/se/*/service/**"
+        property "sonar.inclusions", ["src/main/java/com/alepo/se/**/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/**/model/impl/*Impl.java"]
     }
 }
 pmd {
