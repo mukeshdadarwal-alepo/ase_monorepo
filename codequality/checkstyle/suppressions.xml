@@ -13,5 +13,15 @@
 
   <!-- Don't check JavaDoc on package-info. -->
   <suppress checks="JavadocStyleCheck" files="package-info.java"/>
+  
+  
+  <!-- AAAEMS modules specific suppression to be removed . -->
+  <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]rest[\\/]api[\\/]"/>
 
+  
+  <!-- AAA-Server modules specific suppression to be removed . -->
+  <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]exception[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]service[\\/]"/>
+  
 </suppressions>
