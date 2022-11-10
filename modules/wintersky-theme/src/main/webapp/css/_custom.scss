@@ -522,7 +522,7 @@ table.dataTable thead th {
 	font-weight: 500;
 }
 input.dateTime  {
-    text-align: center;
+    text-align: left !important;
     background-image: url("/o/alepo-theme/images/ase/calendar.png");
     background-position: right center;
     background-repeat: no-repeat;
@@ -547,14 +547,22 @@ input.dateTime  {
    
 .card-border-color{
 	border-color: #d9dddf !important;
+	border-bottom: 1.5px solid rgb(241, 242, 245) !important;
 }
 
 .card-header-padding{
 	padding: 20px 20px 20px 20px;
 	font-weight: 500;
     font-size: large;
-    max-height: 76px;
+    max-height: 65px;
     cursor: pointer;
+}
+
+.alepo-card-body{
+	padding-top: 16px;
+    padding-right: 24px;
+    padding-bottom: 8px;
+    padding-left: 24px;
 }
 
 .card-header .accordion-toggle:after {
@@ -667,8 +675,7 @@ ul::-webkit-scrollbar-thumb {
 /**  Css for Navbar ends here */
 .aleposewrapper a {
     color: var(--alepo-btn-primary-background-color);
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bolder;
+    font-weight: 500;
 }
 
 .aleposewrapper a:hover {
@@ -815,17 +822,24 @@ select.form-control {
 	margin-right: 0px;
     border-top-left-radius: 8px;
     border-bottom-left-radius: 8px;
-    border-top-right-radius: 0px;
+    border-top-left-radius: 8px;
     border-bottom-right-radius: 0px;
     background-color: #f3f3f3 !important;
     border-right: 0px !important;
 }
     
 //Search second part css
-.input-group .search.form-control{
+.input-group .search.form-control, .input-group .body-input {
     margin-left: 0px;
     border-top-right-radius: 8px;
     border-bottom-right-radius: 8px;
+}
+
+.inp-bdr-rad{
+	border-top-left-radius: 8px !important;
+ 	border-bottom-left-radius: 8px !important;
+	border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
 }
 
 .aleposewrapper .btn{
@@ -849,17 +863,13 @@ select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].
     height: 20px;
 }
 
-.search-date-group input.search.dateTime
-{
-	width: 385px !important;
-}
 
 table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border tbody tr:first-child td, table.dataTable.display tbody tr:first-child th, table.dataTable.display tbody tr:first-child td {
     border-top: 2px solid #dddddd !important;
 }
 
 .aleposewrapper input[type="button"].btn ,.aleposewrapper input[type="submit"].btn{
-    margin: 0px 5px;
+    margin:0px 5px 5px 5px;
 }
 
 .border-bottom {
@@ -874,7 +884,6 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     min-height: 60px;
     margin-left: 20px;
     margin-right: 20px;
-    padding-top: 15px;
     background: #ffffff;
 }
 
@@ -926,5 +935,11 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     font-size: 1rem !important;
 }
 
-// Tabs related code ends here //
+.ui-tabs .ui-tabs-nav .ui-tabs-anchor {
+    padding: 20px 30px 20px 30px !important;
+}
 
+// Tabs related code ends here //
+.mulsel-ht{
+	height: 130px !important;
+}

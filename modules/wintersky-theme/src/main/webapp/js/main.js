@@ -61,8 +61,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
-	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-primary');
 	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary');
 	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary');
 	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
@@ -85,12 +85,12 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper .edit-button').addClass('btn').addClass('btn-primary');
 	jQuery('.notificationwrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.notificationwrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
-	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-primary');
 	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-primary');
-	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
+	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-primary');
 	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
@@ -100,8 +100,8 @@ Liferay.on('allPortletsReady', function() {
 	
 	//Generic Card classes
 	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
-	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color p-4');
-	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body px-3 pt-4 border-bottom card-border-color')
+	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body card-border-color')
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
