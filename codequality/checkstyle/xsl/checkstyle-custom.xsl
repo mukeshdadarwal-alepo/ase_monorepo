@@ -10,7 +10,7 @@
     <body bgcolor="#FFFFEF">
     <p><b>Coding Style Check Results</b></p>
     <table border="1" cellspacing="0" cellpadding="2">
-	<tr bgcolor="#CC9966">
+	<tr bgcolor="#73486d">
 	    <th colspan="2"><b>Summary</b></th>
 	</tr>
 	<tr bgcolor="#CCF3D0">
@@ -41,7 +41,7 @@
 <xsl:template match="file[error]">
     <table bgcolor="#AFFFFF" width="95%" border="1" cellspacing="0" cellpadding="2">
 	<tr>
-	    <th> File: </th>
+	    <th>Alepo  File: </th>
 	    <td>
 		<xsl:value-of select="@name"/>
 	    </td>
