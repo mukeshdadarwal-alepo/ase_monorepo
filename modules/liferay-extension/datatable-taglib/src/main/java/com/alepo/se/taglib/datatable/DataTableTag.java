@@ -423,12 +423,12 @@ public class DataTableTag extends DataTableTagAttributes
                 {
                     out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
                     out.append(String.format(
-                            "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
+                            "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
                     out.append(String.format(
-                            "<div class=\"col-md-4\"><label>%s</label><br/>" + "<div class=\"form-group search-date-group\"> <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
+                            "<div class=\"col-md-4\"><label>%s</label><br/>" + "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
                                     + "</select><input type=\"text\" class=\"toDate search"
-                                    + " sqlDate\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
+                                    + " sqlDate inp-bdr-rad\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
                             getLanguageValue("TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
                             && getDataColumnToAddDefaultDateSerach() != null
@@ -1080,7 +1080,7 @@ public class DataTableTag extends DataTableTagAttributes
         String formId = tableIdentifier + "-list";
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
-        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col generic-text-color\">%s</div>", getLanguageValue(languageKeyPrefix + "_LIST")));
+        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col-4 generic-text-color\">%s</div>", getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
         String searchButtonHTML = StringPool.BLANK;
