@@ -3,6 +3,8 @@
  */
 package com.alepo.se.workflow.utils;
 
+import com.alepo.se.administrator.cache.ClusteredCacheManager;
+import com.alepo.se.administrator.model.SqlQuery;
 import com.alepo.se.administrator.service.SqlQueryLocalServiceUtil;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -13,6 +15,10 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentSkipListMap;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.framework.Bundle;
+import org.osgi.framework.BundleContext;
+import org.osgi.framework.FrameworkUtil;
+import org.osgi.util.tracker.ServiceTracker;
 
 
 /**
@@ -27,6 +33,8 @@ public final class SqlQueriesUtil
     private static final Log _logger = LogFactoryUtil.getLog(SqlQueriesUtil.class);
     /** The query map. */
     private Map<String, String> queryMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+    /** Clustered Cache Manager **/
+    ClusteredCacheManager clusteredCacheManager;
 
 
     /**
@@ -34,6 +42,36 @@ public final class SqlQueriesUtil
      */
     private SqlQueriesUtil()
     {
+        if (clusteredCacheManager == null)
+        {
+            synchronized (SqlQueriesUtil.class)
+            {
+                if (clusteredCacheManager == null)
+                {
+                    initializeClusteredCacheManager();
+                }
+            }
+        }
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void initializeClusteredCacheManager()
+    {
+        try
+        {
+            Bundle bundle = FrameworkUtil.getBundle(SqlQueriesUtil.class);
+            BundleContext bundleContext = bundle.getBundleContext();
+            ServiceTracker<ClusteredCacheManager, ClusteredCacheManager> serviceTracker = new ServiceTracker(bundleContext,
+                    ClusteredCacheManager.class, null);
+            serviceTracker.open();
+            clusteredCacheManager = serviceTracker.waitForService(500);
+            _logger.trace("ClusteredCacheManager for SqlQueries initialized !" + clusteredCacheManager);
+        }
+        catch (InterruptedException e)
+        {
+            _logger.error("Failed to instantiate the KeycloakService!");
+        }
     }
 
     /**
@@ -65,9 +103,10 @@ public final class SqlQueriesUtil
      */
     public Map<String, String> fetchQueriesFromDataBase()
     {
-        if (queryMap.isEmpty())
+        if (queryMap.isEmpty() || clusteredCacheManager.isCacheRefreshed(SqlQuery.class.getName()))
         {
             this.queryMap = SqlQueryLocalServiceUtil.getSQLMapByDatabaseType(DBManagerUtil.getDB().getDBType().getName());
+            clusteredCacheManager.put(SqlQuery.class.getName(), SqlQuery.class.getName());
         }
         return queryMap;
     }
@@ -114,6 +153,7 @@ public final class SqlQueriesUtil
             synchronized (queryMap)
             {
                 queryMap.clear();
+                clusteredCacheManager.delete(SqlQuery.class.getName());
                 _logger.info("All Queries has been cleared");
             }
         }
@@ -135,6 +175,7 @@ public final class SqlQueriesUtil
             synchronized (queryMap)
             {
                 queryMap.clear();
+                clusteredCacheManager.delete(SqlQuery.class.getName());
                 _logger.info("All Queries has been cleared");
             }
         }

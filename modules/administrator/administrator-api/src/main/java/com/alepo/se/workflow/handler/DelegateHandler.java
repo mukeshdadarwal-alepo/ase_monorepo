@@ -1,11 +1,13 @@
 package com.alepo.se.workflow.handler;
 
+import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.ErrorCodeProcessorException;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.administrator.custom.exception.TransactionCommitExeception;
 import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.model.PipelineOperations;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -67,6 +69,9 @@ public class DelegateHandler implements DelegateHandlerService
     /** The delegate post operation listeners. */
     private List<DelegatePostOperationListener> delegatePostOperationListeners = new ArrayList<DelegatePostOperationListener>();
     private static DelegateHandler delegateHandlerSingleTon;
+    /** Clustered Cache Manager **/
+    @Reference
+    ClusteredCacheManager clusteredCacheManager;
 
 
     // Following dependancy is required for initializing the module and initializing the
@@ -283,6 +288,15 @@ public class DelegateHandler implements DelegateHandlerService
         DelegateResponse response = new DelegateResponse();
         try
         {
+            // Checking if the pipeline cache is empty. If it empty then reinitialize.
+            // Pipeline cache might can be empty as a result of pipeline re-intialization
+            // on the other node in the cluster
+            if (clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
+            {
+                delegateHandlerSingleTon.delegateOperationMap.clear();
+                initializePipeline();
+                clusteredCacheManager.put(PipelineOperations.class.getName(), PipelineOperations.class.getName());
+            }
             if (delegateOperationMap.containsKey(operation))
             {
                 processContextBeforeExecutingRequest(operation, ctx);

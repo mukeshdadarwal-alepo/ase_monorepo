@@ -11,6 +11,7 @@
  */
 package com.alepo.se.administrator.service.impl;
 
+import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.service.base.SystemConfigurationsLocalServiceBaseImpl;
 import com.liferay.petra.string.StringPool;
@@ -26,6 +27,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -61,6 +63,9 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     protected static final Log logger = LogFactoryUtil.getLog(SystemConfigurationsLocalServiceImpl.class);
     /** The cache values. */
     private static Map<String, Map<String, String>> cacheValues = new TreeMap<String, Map<String, String>>(String.CASE_INSENSITIVE_ORDER);
+    /** Clustered Cache Manager **/
+    @Reference
+    ClusteredCacheManager clusteredCacheManager;
 
 
     /*
@@ -105,7 +110,14 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     {
         Map<String, String> values = null;
         final String configGroup_SystemId = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId);
-        if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId) || cacheValues.get(configGroup_SystemId).size() == 0)
+        // Checking if the SystemConfigurations cache is empty. If it empty then reloading
+        // it with values from database.
+        // reinitialize.
+        // SystemConfigurations cache might can be empty as a result of
+        // SystemConfigurations update
+        // on the other node in the same cluster
+        if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId) || cacheValues.get(configGroup_SystemId).size() == 0
+                || clusteredCacheManager.isCacheRefreshed(SystemConfigurations.class.getName()))
         {
             synchronized (cacheValues)
             {
@@ -129,6 +141,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                     }
                 }
                 cacheValues.put(configGroup_SystemId, values);
+                clusteredCacheManager.put(SystemConfigurations.class.getName(), SystemConfigurations.class.getName());
             }
         }
         else
@@ -150,6 +163,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
         synchronized (cacheValues)
         {
             cacheValues.clear();
+            clusteredCacheManager.delete(SystemConfigurations.class.getName());
         }
         logger.debug("After clearing SystemConfigurations cache..." + cacheValues.size());
     }
