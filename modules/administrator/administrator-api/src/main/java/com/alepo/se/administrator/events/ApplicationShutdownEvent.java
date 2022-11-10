@@ -1,8 +1,5 @@
 package com.alepo.se.administrator.events;
 
-import com.alepo.se.utils.user.UserObjectThreadLocal;
-import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
-import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;

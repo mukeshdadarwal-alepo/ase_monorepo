@@ -152,7 +152,7 @@ public class DataTableAjaxProcessor
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
                 long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, newQuery);
-                logger.info("items : " + items);
+                logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
                 result.put("recordsFiltered", totalRecords);
@@ -316,7 +316,7 @@ public class DataTableAjaxProcessor
             return resultCriteria;
         }
         List<String> filterList = Arrays.asList(filter.split(","));
-        logger.info("appFilter List=" + filterList);
+        logger.debug("appFilter List=" + filterList);
         Iterator<String> itr = filterList.iterator();
         while (itr.hasNext())
         {
@@ -423,7 +423,7 @@ public class DataTableAjaxProcessor
         List<String> searchColumns = Arrays.asList(aColumn.split(","));
         List<String> searchValues = Arrays.asList(aValues.split(","));
         List<String> searchConditions = Arrays.asList(aCondition.split(","));
-        logger.info("searchColumns=" + searchColumns + "\n searchConditions=" + searchConditions + "\n" + "searchValues=" + searchValues);
+        logger.debug("searchColumns=" + searchColumns + "\n searchConditions=" + searchConditions + "\n" + "searchValues=" + searchValues);
         if (searchValues == null || searchValues.size() == 0)
         {
             logger.trace("Advanced Search Not Required.. Returning");
@@ -518,7 +518,7 @@ public class DataTableAjaxProcessor
                 .filter(column -> (column.isOrderable() && StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
         for (int i = 0; i < sortableColumnList.size(); i++)
         {
-            logger.info("DataTableRequest Columns : " + dataTableRequest.getOrder());
+            logger.debug("DataTableRequest Columns : " + dataTableRequest.getOrder());
             String column = sortableColumnList.get(i).getName();
             String sortDir = sortableColumnList.get(i).getSortDir();
             String entityAttr = column;
