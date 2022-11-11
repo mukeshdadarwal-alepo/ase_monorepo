@@ -1,1 +1,10 @@
-CATALINA_OPTS="$CATALINA_OPTS -Dfile.encoding=UTF-8 -Djava.locale.providers=JRE,COMPAT,CLDR -Djava.net.preferIPv4Stack=true -Duser.timezone=Asia/Kolkata -Xms2560m -Xmx4560m -XX:MaxNewSize=1536m -XX:MaxMetaspaceSize=768m -XX:MetaspaceSize=768m -XX:NewSize=1536m -XX:SurvivorRatio=7 -Dlog4j2.formatMsgNoLookups=true"
+. "$CATALINA_HOME"/bin/base_setenv.sh
+CATALINA_OPTS="$CATALINA_OPTS -Djava.locale.providers=JRE,COMPAT,CLDR -Djava.net.preferIPv4Stack=true -Dlog4j2.formatMsgNoLookups=true"
+CATALINA_OPTS="$CATALINA_OPTS -Xms1024m -XX:MaxNewSize=1024m -XX:MaxMetaspaceSize=768m -XX:MetaspaceSize=768m -XX:NewSize=256m"
+###   User defined inputs for following variable ####
+CATALINA_OPTS="$CATALINA_OPTS -Duser.timezone=${COMPANY_DEFAULT_TIME_ZONE} -Xmx${JAVA_MAX_MEMORY}m"
+#### Cluster link related configuration 
+CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=${JGROUPS_BIND_ADDRESS} -Djgroups.tcpping.initial_hosts=${TCP_PING_INITIAL_HOST}"
+#### Sample Cluster link configuration for two node 
+## Node1 : CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=172.16.110.38 -Djgroups.tcpping.initial_hosts=172.16.110.38[7800],172.16.110.39[7800]"
+## Node2 : CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=172.16.110.39 -Djgroups.tcpping.initial_hosts=172.16.110.38[7800],172.16.110.39[7800]"
