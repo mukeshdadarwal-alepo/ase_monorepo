@@ -141,10 +141,7 @@
 			//unique: true,
 			persist: "cookie"
 		});
-		$('.scroll-pane').jScrollPane({
-			showArrows: true,
-			autoReinitialise: true
-		});
+
 		jQuery("#tree a").click(function(){
 			jQuery("#tree a").removeClass("treeselected");
 			jQuery(this).addClass("treeselected");
@@ -166,7 +163,7 @@
 .scroll-pane
 {
 	width: 100%;
-	height: 550px;
+	height: auto;
 	overflow: auto;
 }		
 </style>

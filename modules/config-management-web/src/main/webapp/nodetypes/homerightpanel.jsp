@@ -22,7 +22,7 @@
 	    
 	}
 %>
-<div style="padding: 0px 10px">
+<div style="padding: 10px">
 
 	<div id="treecontents" >					
 					<div style="min-height: 550px;">	
@@ -143,9 +143,10 @@
 	.nodestatus{
 		width:280px;
 		float:left;
-		border:#DDD 1px solid;
+		border: 1px solid #0b5fff;
 		margin:5px;
-		padding:10px;		
+		padding:10px;
+		border-radius: 5px;
 	}
 	
 	div .addButton {

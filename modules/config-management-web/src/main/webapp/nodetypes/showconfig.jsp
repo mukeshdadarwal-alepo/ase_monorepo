@@ -101,7 +101,7 @@ var editor ;
 			beforeSubmit: function(){		
 				if($('#node-fm').valid()){
 					$('[type=submit]').hide();
-					$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Saving Configuration, Please Wait ...</h3>' });
+					$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Saving Configuration, Please Wait ...</h3>' });
 					return true;
 				}
 				return false;
