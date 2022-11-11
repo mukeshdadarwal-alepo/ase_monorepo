@@ -4,6 +4,7 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 
+import org.keycloak.admin.client.Keycloak;
 import org.keycloak.common.VerificationException;
 
 
@@ -47,4 +48,7 @@ public interface KeycloakService
 
 
     void deleteRole(Role role);
+
+
+    Keycloak getKeycloak();
 }
