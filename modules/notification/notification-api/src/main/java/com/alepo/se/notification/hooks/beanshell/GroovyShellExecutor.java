@@ -7,8 +7,8 @@
 // Source File Name: BeanShellExecutor.java
 package com.alepo.se.notification.hooks.beanshell;
 
+import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.se.notification.model.Event;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
 import com.alepo.se.workflow.helper.GroovyConverter;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -75,7 +75,7 @@ public class GroovyShellExecutor implements ScriptingExecutor {
 		public static ExecutionInstance createExecutionInstance(String scriptContents) {
 			ExecutionInstance instance = new ExecutionInstance();
 			instance.hashCode = scriptContents.hashCode();
-			String methodDefinition = " def execute(java.util.TreeMap resultMap, java.util.TreeMap  dataItemsMap, com.alepo.se.notification.processors.pojo.TriggerRequest request, com.alepo.se.notification.model.Event event)";
+			String methodDefinition = " def execute(java.util.TreeMap resultMap, java.util.TreeMap  dataItemsMap, com.alepo.notification.processors.vo.TriggerRequest request, com.alepo.se.notification.model.Event event)";
 			String returnStatement = " return resultMap;";
 			String convertContents = GroovyConverter.convertContents(scriptContents, methodDefinition, returnStatement);
 			logger.debug("Converted Contents" + convertContents);

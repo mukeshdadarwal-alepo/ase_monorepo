@@ -3,13 +3,13 @@
  */
 package com.alepo.se.notification.utils;
 
+import com.alepo.notification.processors.vo.SchedulerRequestNotification;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
 import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.datatable.list.PaginationCriteria;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
-import com.alepo.se.notification.processors.pojo.SchedulerRequestNotification;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.ParamUtil;

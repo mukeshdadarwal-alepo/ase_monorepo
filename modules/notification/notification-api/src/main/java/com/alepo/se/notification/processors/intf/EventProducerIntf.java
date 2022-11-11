@@ -7,9 +7,9 @@
 // Source File Name: EventProducerIntf.java
 package com.alepo.se.notification.processors.intf;
 
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.notification.exception.custom.NotificationServiceException;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 
 
 /**

@@ -11,10 +11,9 @@ Export-Package:\
 	com.alepo.se.notification.processors,\
 	com.alepo.se.notification.processors.factory,\
 	com.alepo.se.notification.processors.impl,\
-	com.alepo.se.notification.processors.pojo,\
+	com.alepo.notification.processors.vo,\
 	com.alepo.se.notification.processors.intf,\
 	com.alepo.se.notification.utils,\
-	com.alepo.se.notification.hooks.startup,\
 	com.alepo.se.notification.messagebus.producer,\
 	com.alepo.se.notification.exception.custom
 	

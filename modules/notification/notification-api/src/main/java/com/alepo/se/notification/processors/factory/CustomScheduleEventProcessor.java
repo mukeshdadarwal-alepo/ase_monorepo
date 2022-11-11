@@ -3,9 +3,9 @@
  */
 package com.alepo.se.notification.processors.factory;
 
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 
 

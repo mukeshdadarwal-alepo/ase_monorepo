@@ -7,6 +7,11 @@
 // Source File Name: EventProducerImpl.java
 package com.alepo.se.notification.processors.impl;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerNotificationRequest;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.notification.exception.custom.NotificationServiceException;
 import com.alepo.se.notification.messagebus.util.NotificationMDCHelper;
@@ -14,11 +19,6 @@ import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.intf.DBProcessor;
 import com.alepo.se.notification.processors.intf.EventProducerIntf;
-import com.alepo.se.notification.processors.pojo.DataItem;
-import com.alepo.se.notification.processors.pojo.Notification;
-import com.alepo.se.notification.processors.pojo.TriggerNotificationRequest;
-import com.alepo.se.notification.processors.pojo.TriggerRequest;
-import com.alepo.se.notification.processors.pojo.TriggerResponse;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.alepo.se.notification.utils.PropertiesUtil;
 import com.alepo.se.utils.logger.PerformanceLogger;

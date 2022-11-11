@@ -3,7 +3,7 @@
 // http://www.neshkov.com/dj.html - Check often for new version!
 // Decompiler options: packimports(3)
 // Source File Name: TriggerResponse.java
-package com.alepo.se.notification.processors.pojo;
+package com.alepo.notification.processors.vo;
 
 import java.io.Serializable;
 import java.util.Arrays;

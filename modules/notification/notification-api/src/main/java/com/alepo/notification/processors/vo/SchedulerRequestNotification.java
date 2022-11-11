@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.notification.processors.pojo;
+package com.alepo.notification.processors.vo;
 
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.scheduler.SchedulerEngineHelperUtil;

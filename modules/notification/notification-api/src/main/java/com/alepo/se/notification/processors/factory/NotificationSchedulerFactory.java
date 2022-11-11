@@ -3,7 +3,7 @@
  */
 package com.alepo.se.notification.processors.factory;
 
-import com.alepo.se.notification.processors.pojo.SchedulerRequestNotification;
+import com.alepo.notification.processors.vo.SchedulerRequestNotification;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;

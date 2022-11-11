@@ -59,15 +59,14 @@ public class NotificationServiceSoap {
 	 * @param events the events
 	 * @return the trigger response[]
 	 */
-	public static com.alepo.se.notification.processors.pojo.TriggerResponse[]
+	public static com.alepo.notification.processors.vo.TriggerResponse[]
 			trigger(
-				com.alepo.se.notification.processors.pojo.TriggerRequest[]
-					events)
+				com.alepo.notification.processors.vo.TriggerRequest[] events)
 		throws RemoteException {
 
 		try {
-			com.alepo.se.notification.processors.pojo.TriggerResponse[]
-				returnValue = NotificationServiceUtil.trigger(events);
+			com.alepo.notification.processors.vo.TriggerResponse[] returnValue =
+				NotificationServiceUtil.trigger(events);
 
 			return returnValue;
 		}
