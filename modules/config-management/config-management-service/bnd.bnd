@@ -10,4 +10,4 @@ Export-Package:\
 	com.alepo.se.config.management.model.impl
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles: \
-	com.alepo.se.administrator.api
+	com.alepo.se.language
