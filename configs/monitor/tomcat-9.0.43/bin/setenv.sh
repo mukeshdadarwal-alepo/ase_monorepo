@@ -3,5 +3,10 @@ CATALINA_OPTS="$CATALINA_OPTS -Djava.locale.providers=JRE,COMPAT,CLDR -Djava.net
 CATALINA_OPTS="$CATALINA_OPTS -Xms1024m -XX:MaxNewSize=1024m -XX:MaxMetaspaceSize=768m -XX:MetaspaceSize=768m -XX:NewSize=256m"
 ###   User defined inputs for following variable ####
 CATALINA_OPTS="$CATALINA_OPTS -Duser.timezone=${COMPANY_DEFAULT_TIME_ZONE} -Xmx${JAVA_MAX_MEMORY}m"
+#### Cluster link related configuration 
+CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=${JGROUPS_BIND_ADDRESS} -Djgroups.tcpping.initial_hosts=${TCP_PING_INITIAL_HOST}"
+#### Sample Cluster link configuration for two node 
+## Node1 : CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=172.16.110.38 -Djgroups.tcpping.initial_hosts=172.16.110.38[7800],172.16.110.39[7800]"
+## Node2 : CATALINA_OPTS="$CATALINA_OPTS -Djgroups.bind_addr=172.16.110.39 -Djgroups.tcpping.initial_hosts=172.16.110.38[7800],172.16.110.39[7800]"
 ### Setting for promethes tomcat exporter ###
 CATALINA_OPTS="$CATALINA_OPTS -javaagent:%CATALINA_BASE%\conf\monitor\jmx_prometheus_javaagent-0.17.0.jar=7071:%CATALINA_BASE%\conf\monitor\tomcat.yml"
