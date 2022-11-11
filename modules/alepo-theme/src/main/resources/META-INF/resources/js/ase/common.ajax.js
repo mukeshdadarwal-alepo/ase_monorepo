@@ -206,48 +206,51 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 			return false;
 		},
 		success : function(data) {
-			clearAlert();
-			/**
-			 * If extendSuccessAction is true do not show show 	
-			 */
-			if (isSucceeded(data.statusCode) ) {
-				showSuccessAlert($('#' + formId), data.statusText);
-				if(extendSuccessAction){
+			try{
+				clearAlert();
+				/**
+				 * If extendSuccessAction is true do not show show 	
+				 */
+				if (isSucceeded(data.statusCode) ) {
+					showSuccessAlert($('#' + formId), data.statusText);
+					if(extendSuccessAction){
+						
+						extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
+					}
 					
-					extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
+					//Form should be reset in case of success
+					if (doFormReset){
+		    			resetForm(formId);
+		    		}
+				} else {
+					showErrorAlert($('#' + formId), data.statusText);
 				}
 				
-				//Form should be reset in case of success
-				if (doFormReset){
-	    			resetForm(formId);
-	    		}
-			} else {
-				showErrorAlert($('#' + formId), data.statusText);
+				//$('#' + formId).find('.actions').html(actionHTML);
+				resetProgressAlert($('#' + formId));
+				/**
+				 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
+				 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
+				 * redundant is not supported henceforth 
+				 */
+				/*var onsuccess = $('#' + formId).attr("onsuccess");
+				try{
+	    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
+	    				parent[onsuccess](data);
+	    			}
+	    			
+	    		}catch(err){
+	    			console.log('err',err);
+	    			try{
+	    				window[onsuccess](data);
+	    			}catch(e){}
+	    		}*/
+	    		
+			}catch(err){
+				
 			}
-			
-			//$('#' + formId).find('.actions').html(actionHTML);
-			resetProgressAlert($('#' + formId));
-			/**
-			 * onsuccess attribute of the form is deprecated , as there are less usage of it and can be 
-			 * easily replaced with onSuccessExecute. Handling this attribute is making the factionality 
-			 * redundant is not supported henceforth 
-			 */
-			/*var onsuccess = $('#' + formId).attr("onsuccess");
-			try{
-    			if(onsuccess!=null && onsuccess!=undefined && onsuccess!=""){
-    				parent[onsuccess](data);
-    			}
-    			
-    		}catch(err){
-    			console.log('err',err);
-    			try{
-    				window[onsuccess](data);
-    			}catch(e){}
-    		}*/
-    		
 		},
 		error : function(error) {
-			console.log('Failure error:',error);
 			clearAlert();
 			showErrorAlert(formId, data.statusText);
 			$('#' + formId).find('.actions').html(actionHTML);
@@ -287,7 +290,7 @@ function extendSuccessActionCall(data,extendSuccessAction,onSuccessCallBack){
 				console.warn('Error while executing onSuccessExecute',e);
 			}
 			try{
-				if(parent.onSuccessExecute && !successActionExecuted1){
+				if(parent && parent.onSuccessExecute && !successActionExecuted1){
 					parent.onSuccessExecute(data);	
 				}
 			}catch(e){
@@ -707,7 +710,6 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						},
 						error: function(data)
 						{
-							console.log('error 635',data);
 							showErrorAlert(boundary, data.statusText);
 							$(boundary).find('.actions').html(actionHTML);
 							if(typeof(onfailureExecute) == "function"){
@@ -725,7 +727,7 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						data:postData,
 						beforeSend: function(){
 							$('.response').remove();
-							$.blockUI({ message: '<h3><img src="/o/wintersky-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
+							$.blockUI({ message: '<h3><img src="/o/alepo-theme/images/ase/wait30trans.gif" /> Processing...</h3>' });
 							return true;
 						},
 						success: function(result){
@@ -907,7 +909,6 @@ function submitAjaxAction(actionURL, formId,extendSuccessAction){
 						}catch(err){
 							console.log('err :',err)
 						}
-						console.log('successActionExecuted',successActionExecuted);
 						try{
 							if(parent.onSuccessExecute && !successActionExecuted){
 								parent.onSuccessExecute(data);	
@@ -954,7 +955,7 @@ function makeMonthYearPicker(className,fieldId){
 		changeMonth: true,
 		changeYear: true,
 		showButtonPanel: true,
-		buttonImage: "/o/wintersky-theme/images/ase/calendar.png",
+		buttonImage: "/o/alepo-theme/images/ase/calendar.png",
 		showOn: "both",
 		dateFormat: 'mm/yy',
 		onClose: function() {

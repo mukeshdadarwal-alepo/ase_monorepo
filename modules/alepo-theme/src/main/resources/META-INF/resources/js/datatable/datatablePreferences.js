@@ -3,12 +3,15 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 		"<div id='preferenesContainer'></div>"+
 		"<hr><br/>"+
 		"<div class='actions'>" +
-		"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
-		"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
-		"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='return closeDialog()' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
+		//"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
+		//"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
+		//"<input type='button' class='cancel-button btn btn-outline-secondary' onclick='return closePreferencesDialog();' value='"+Liferay.Language.get('CLOSE')+"'\/>" +
 		"</div></form>";
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
+	$('.cancel-button').click(function(){ 
+		$('#preferences-dialog').dialog('close');
+	});
 	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
 	$('.dataTables_paginate').addClass('btn-group btn-group-toggle');
 	$('.paginate_button').addClass('btn btn-outline-primary btn-sm').removeClass('paginate_button');
@@ -32,11 +35,11 @@ function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, user
 			if (isSucceeded(data.statusCode)) {
 				applyPreferences(dtTable,data.entity);
 			} else {
-				console.warn('Failed to get datatable preferences');
+				//console.warn('Failed to get datatable preferences');
 			}
 		},
 		error : function(error) {
-			console.warn('Failed to get datatable preferences',error);
+			//console.warn('Failed to get datatable preferences',error);
 		}
 	});
 }
@@ -72,18 +75,9 @@ function toggelSearchColumn(tableId,index){
 }
 
 function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
-	
-		$( "#preferences-dialog" ).dialog({
-			title: Liferay.Language.get('PREFERENCES'),
-			autoOpen: false,
-			height: 400,
-			width: 650,
-			modal: true,
-		});
 		
 		var aoColumns = dt.context[0].aoColumns;
 		if(tableId!='oTableScheduler-table'){
-			console.log('searchColumns :',searchColumns );
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
 			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
 				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
@@ -126,10 +120,44 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		}else{
 			$("#preferences-dialog").html('<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>Preferences are not available for this table</div></div></div></div></div>');
 		}
-		$("#preferences-dialog").dialog( "open" );
+		//$("#preferences-dialog").dialog("open" );
+		$( "#preferences-dialog" ).dialog({
+			title: Liferay.Language.get('PREFERENCES'),
+			autoOpen: true,
+			height: 400,
+			width: 650,
+			modal: true,
+			buttons: [
+				{
+			      text: ''+Liferay.Language.get('SAVE_PREFERENCES'),
+			      icon: "ui-icon-disk",
+			      click: function() {
+			        savePreferences();
+			      },
+			      class: "btn btn-outline-primary"
+			    },
+			    {
+			      text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
+			      icon: "ui-icon-refresh",
+			      click: function() {
+			    	  clearPreferences();
+			      },
+			      class: "btn btn-outline-primary"
+			    },
+				{
+			      text: "Close",
+			      icon: "ui-icon-closethick",
+			      click: function() {
+			        $( this ).dialog( "close" );
+			      },
+			      class: "btn btn-outline-secondary"
+			    }
+			  ]
+		});
+		$("#preferences-dialog").closest('.ui-dialog').css("top","60px");
 }
 
-function closeDialog(){
+function closePreferencesDialog(){
 	$('#preferences-dialog').dialog('close');
 }
 
@@ -169,12 +197,10 @@ function savePreferences(){
 			if (isSucceeded(data.statusCode)) {
 				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
 			} else {
-				console.warn('Failed to get datatable preferences');
 				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
 			}
 		},
 		error : function(error) {
-			console.log('error', error);
 			showErrorAlert($('#datatable-preferences-fm'), error);
 		}
 	});
@@ -201,12 +227,10 @@ function clearPreferences(){
 			if (isSucceeded(data.statusCode)) {
 				showSuccessAlert($('#datatable-preferences-fm'), data.statusText);
 			} else {
-				console.warn('Failed to get datatable preferences');
 				showErrorAlert($('#datatable-preferences-fm'), data.statusText);
 			}
 		},
 		error : function(error) {
-			console.log('error', error);
 			showErrorAlert($('#datatable-preferences-fm'), error);
 		}
 	});
