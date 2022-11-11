@@ -3,6 +3,7 @@
 <%@page import="com.liferay.portal.kernel.model.User" %>
 <%@page import="com.liferay.portal.kernel.model.Role" %>
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal" %>
+<%@page import="com.liferay.portal.kernel.dao.db.*" %>
 <%
     // Code Added from agentdetails_search.jsp till try-catch block
     String affiliateIndex = ParamUtil.getString(request, "affiliateIndex");
@@ -92,6 +93,7 @@
         queryId = "liferayextension.systemusers";
     }
     
+    boolean isMariaDB = (DBManagerUtil.getDB().getDBType() == DBType.MARIADB);
 %>
 
 <script type="text/javascript">	
@@ -157,17 +159,18 @@
 	
 	function pushfunction(formId, data){
     	<% if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)){ %>
-		  { 
-			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>}
+			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>;
 		<% }else {%>
-				  { data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0"  }
+			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0";
 		<% } %>
 	}
 	
 	function openImportUsersPopup(){
 		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,260);
 	}
-	
+	jQuery(document).ready(function() {
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	});
 </script>
 
 
@@ -183,7 +186,7 @@
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
-		table.role_.name,
+		table.group_concat(ROLE_.name),		    
 		checkbox"
 	searchColumns="
 		table.user_.screenName,
@@ -206,7 +209,7 @@
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
-	=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
+	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>

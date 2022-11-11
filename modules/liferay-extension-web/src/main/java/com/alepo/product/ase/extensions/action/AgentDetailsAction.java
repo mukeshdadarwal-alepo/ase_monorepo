@@ -5,42 +5,26 @@ package com.alepo.product.ase.extensions.action;
 
 import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.ADD_AGENT_FAILED;
 
-
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.TreeSet;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.PortletRequest;
-import javax.portlet.PortletSession;
-import javax.portlet.PortletURL;
-import javax.portlet.RenderRequest;
-import javax.portlet.RenderResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-
-import org.apache.commons.lang.StringUtils;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.extension.model.RoleMapping;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.RoleMappingLocalServiceUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.taglib.util.OTPIPBindingSettingsVO;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.AddressCityException;
 import com.liferay.portal.kernel.exception.AddressStreetException;
 import com.liferay.portal.kernel.exception.AddressZipException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.liferay.portal.kernel.exception.ContactNameException;
 import com.liferay.portal.kernel.exception.PhoneNumberException;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -49,17 +33,7 @@ import com.liferay.portal.kernel.exception.UserEmailAddressException;
 import com.liferay.portal.kernel.exception.UserIdException;
 import com.liferay.portal.kernel.exception.UserPasswordException;
 import com.liferay.portal.kernel.exception.UserScreenNameException;
-import com.liferay.portal.kernel.transaction.Isolation;
-import com.liferay.portal.kernel.transaction.Transactional;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.language.LanguageUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
-import com.liferay.portal.kernel.util.StringUtil;
-import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.model.Address;
 import com.liferay.portal.kernel.model.CompanyConstants;
 import com.liferay.portal.kernel.model.EmailAddress;
@@ -76,20 +50,41 @@ import com.liferay.portal.kernel.service.ServiceContextFactory;
 import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.transaction.Isolation;
+import com.liferay.portal.kernel.transaction.Transactional;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.StringUtil;
+import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
-import com.liferay.users.admin.kernel.util.UsersAdminUtil;
-import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
 import com.liferay.portlet.admin.util.AdminUtil;
-import com.liferay.portlet.internal.InvokerPortletImpl;
+import com.liferay.users.admin.kernel.util.UsersAdminUtil;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletRequest;
+import javax.portlet.PortletSession;
+import javax.portlet.PortletURL;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+
+import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AgentDetailsAction allows the system administrators and agents to perform action (add, update, delete) on system users.
+ * The class AgentDetailsAction allows the system administrators and agents to perform
+ * action (add, update, delete) on system users.
  */
-@Transactional(isolation = Isolation.PORTAL, rollbackFor =
-{PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public class AgentDetailsAction extends GenericCRUDPortlet
 {
 
@@ -105,7 +100,8 @@ public class AgentDetailsAction extends GenericCRUDPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest, javax.portlet.PortletURL, java.lang.Class)
+     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
+     * javax.portlet.PortletURL, java.lang.Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
@@ -130,7 +126,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             }
             else if (cmd.equals("import"))
             {
-            	UsersImportAction usersImportAction = new UsersImportAction();
+                UsersImportAction usersImportAction = new UsersImportAction();
                 return usersImportAction.processSpecific(req, url, entity);
             }
             else
@@ -238,10 +234,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 }
                 else if (upe instanceof UserPasswordException.MustNotBeTrivial)
                 {
-                    throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
-                            LanguageUtil.get(
-                                    PortalUtil.getLocale(
-                                            request),
+                    throw new AlepoCustomException("", ADD_AGENT_FAILED, e, LanguageUtil.get(PortalUtil.getLocale(request),
                             "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters"));
                 }
                 else if (upe instanceof UserPasswordException.MustNotBeNull)
@@ -301,12 +294,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             }
             else if (ex instanceof AlepoRollBackException)
             {
-            	if (LiferayExtensionErrorKeys.KEY_WRONG_ROLE_ERROR.equals(ex.getMessage()))
-            	{
-            		throw new AlepoCustomException("", ADD_AGENT_FAILED, e, LanguageUtil.get(PortalUtil.getLocale(request),
-                            "You have selected wrong role for the agent"));
-            	}
-            	throw ex;
+                if (LiferayExtensionErrorKeys.KEY_WRONG_ROLE_ERROR.equals(ex.getMessage()))
+                {
+                    throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
+                            LanguageUtil.get(PortalUtil.getLocale(request), "You have selected wrong role for the agent"));
+                }
+                throw ex;
             }
             else
             {
@@ -325,20 +318,21 @@ public class AgentDetailsAction extends GenericCRUDPortlet
      * @throws Exception the exception
      */
     private ActionResponseClass processChangePassword(ActionRequest req) throws Exception
-    {	
+    {
         long userId = ParamUtil.getLong(req, "p_u_i_d");
         String oldPassword = ParamUtil.getString(req, "oldPassword");
         String password = ParamUtil.getString(req, "password");
         String confirmPassword = ParamUtil.getString(req, "confirmPassword");
         boolean passwordReset = ParamUtil.getBoolean(req, "passwordReset");
-        HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
-        if(!StringUtils.isEmpty(oldPassword)){
-        	User user1 = UserLocalServiceUtil.getUser(userId);
-        	long authticatedUserId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN, user1.getScreenName(),oldPassword);
-        	if(authticatedUserId == 0)
-        		throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_PASSWORDS_DO_NOT_MATCH_ERROR);        	
+        if (!StringUtils.isEmpty(oldPassword))
+        {
+            User user1 = UserLocalServiceUtil.getUser(userId);
+            long authticatedUserId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN,
+                    user1.getScreenName(), oldPassword);
+            if (authticatedUserId == 0)
+                throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_PASSWORDS_DO_NOT_MATCH_ERROR);
         }
-        User user = UserLocalServiceUtil.updatePassword(userId, password, confirmPassword, passwordReset);
+        UserLocalServiceUtil.updatePassword(userId, password, confirmPassword, passwordReset);
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey("agentChangePassword", LiferayExtensionErrorKeys.KEY_SUCCESS);
         return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage());
@@ -447,6 +441,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage());
     }
 
+
     /**
      * Updates the user.
      * 
@@ -454,6 +449,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
      * @return the object[]
      * @throws Exception the exception
      */
+    @SuppressWarnings("deprecation")
     protected Object[] updateUser(ActionRequest actionRequest) throws Exception
     {
         String cmd = ParamUtil.getString(actionRequest, "CMD");
@@ -496,8 +492,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         long groupIds[] = null;
         if (groupId != 0)
         {
-            groupIds = new long[]
-            {groupId};
+            groupIds = new long[]{groupId};
         }
         long[] organizationIds = getLongArray(actionRequest, "organizationsSearchContainerPrimaryKeys");
         long[] roleIds = getLongArray(actionRequest, "liferayRoleId");
@@ -509,41 +504,36 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         List<Phone> phones = UsersAdminUtil.getPhones(actionRequest);
         List<Website> websites = UsersAdminUtil.getWebsites(actionRequest);
         List<AnnouncementsDelivery> announcementsDeliveries = getAnnouncementsDeliveries(actionRequest);
-        //Configuring the CustomFields
+        // Configuring the CustomFields
         String source = ParamUtil.getString(actionRequest, "source");
         ServiceContext serviceContext = ServiceContextFactory.getInstance(User.class.getName(), actionRequest);
-        if (!source.isEmpty()) {
-        serviceContext.getExpandoBridgeAttributes().putIfAbsent("source", source);
+        if (!source.isEmpty())
+        {
+            serviceContext.getExpandoBridgeAttributes().putIfAbsent("source", source);
         }
         User user = null;
         String oldScreenName = StringPoolExt.BLANK;
-        
-        
-        
         if (cmd.equals("processCreate"))
         {
             // Add user
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3",0));
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
+                    UIHelper.returnEntityIMPL(SystemUserExtended.class));
+            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             User creatorUser = PortalUtil.getUser(actionRequest);
-            
-              user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser.getUserId(),
-              themeDisplay.getCompanyId(), false, password1, password2, autoScreenName,
-              screenName, emailAddress, openId, themeDisplay.getLocale(), languageId,
-              timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
-              birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
-              organizationIds, roleIds, userGroupIds, sendEmail, addresses,
-              emailAddresses, phones, websites, announcementsDeliveries, serviceContext,
-              passwordPolicy, extendedUser);
-             
+            user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser.getUserId(), themeDisplay.getCompanyId(), false, password1, password2,
+                    autoScreenName, screenName, emailAddress, openId, themeDisplay.getLocale(), languageId, timeZoneId, firstName, middleName,
+                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds,
+                    userGroupIds, sendEmail, addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy,
+                    extendedUser);
             // generateAuditTrails(actionRequest, user, ADD);
         }
         else if (cmd.equals("processAccountUpdate"))
         {// Update user
             user = PortalUtil.getSelectedUser(actionRequest, false);
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
+                    UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3",0));
+            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             try
             {
                 SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
@@ -564,7 +554,6 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                     firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn,
                     icqSn, jabberSn, msnSn, mySpaceSn, skypeSn, twitterSn, ymSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles,
                     userGroupIds, addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
-            // generateAuditTrails(actionRequest, user, UPDATE);
             if (!tempOldScreenName.equals(user.getScreenName()))
             {
                 oldScreenName = tempOldScreenName;
@@ -574,12 +563,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 // Reset the locale
                 HttpServletRequest request = PortalUtil.getHttpServletRequest(actionRequest);
                 HttpSession session = request.getSession();
-                //TODO: check for the use of Globals.LOCALE_KEY
-                //session.removeAttribute(Globals.LOCALE_KEY);
+                // TODO: check for the use of Globals.LOCALE_KEY
+                // session.removeAttribute(Globals.LOCALE_KEY);
                 // Clear cached portlet responses
                 PortletSession portletSession = actionRequest.getPortletSession();
-                //TODO:check for the use of InvokerPortletImpl.clearResponses()
-                //InvokerPortletImpl.clearResponses(portletSession);
+                // TODO:check for the use of InvokerPortletImpl.clearResponses()
+                // InvokerPortletImpl.clearResponses(portletSession);
                 // Password
                 if (Validator.isNotNull(password1))
                 {
@@ -591,9 +580,10 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         {
             // Update user
             user = PortalUtil.getSelectedUser(actionRequest, false);
-            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest, UIHelper.returnEntityIMPL(SystemUserExtended.class));
+            SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
+                    UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3",0));
+            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             try
             {
                 SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
@@ -605,17 +595,11 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             }
             String oldPassword = AdminUtil.getUpdateUserPassword(actionRequest, user.getUserId());
             String tempOldScreenName = user.getScreenName();
-            
-              user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(),
-              oldPassword, password1, password2, false, reminderQueryQuestion,
-              reminderQueryAnswer, screenName, emailAddress, openId, languageId,
-              timeZoneId, greeting, comments, firstName, middleName, lastName, prefixId,
-              suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn,
-              facebookSn, icqSn, jabberSn, msnSn, mySpaceSn, skypeSn, twitterSn, ymSn,
-              jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds,
-              addresses, emailAddresses, phones, websites, announcementsDeliveries,
-              serviceContext, passwordPolicy, extendedUser);
-             
+            user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(), oldPassword, password1, password2, false, reminderQueryQuestion,
+                    reminderQueryAnswer, screenName, emailAddress, openId, languageId, timeZoneId, greeting, comments, firstName, middleName,
+                    lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn, icqSn, jabberSn, msnSn,
+                    mySpaceSn, skypeSn, twitterSn, ymSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, addresses,
+                    emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
             // generateAuditTrails(actionRequest, user, UPDATE);
             if (!tempOldScreenName.equals(user.getScreenName()))
             {
@@ -626,12 +610,12 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 // Reset the locale
                 HttpServletRequest request = PortalUtil.getHttpServletRequest(actionRequest);
                 HttpSession session = request.getSession();
-                //TODO:check for the use of Globals.LOCALE_KEY
-                //session.removeAttribute(Globals.LOCALE_KEY);
+                // TODO:check for the use of Globals.LOCALE_KEY
+                // session.removeAttribute(Globals.LOCALE_KEY);
                 // Clear cached portlet responses
                 PortletSession portletSession = actionRequest.getPortletSession();
-                //TODO:check for the use of InvokerPortletImpl.clearResponses()
-                //InvokerPortletImpl.clearResponses(portletSession);
+                // TODO:check for the use of InvokerPortletImpl.clearResponses()
+                // InvokerPortletImpl.clearResponses(portletSession);
                 // Password
                 if (Validator.isNotNull(password1))
                 {
@@ -639,21 +623,24 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 }
             }
         }
-        boolean userActiveFlag=user.isActive();
-        boolean userLockoutFlag=user.getLockout();
-        if(!StringUtils.isEmpty(actionRequest.getParameter("userActive"))){
-        	userActiveFlag = ParamUtil.getBoolean(actionRequest, "userActive");
+        boolean userActiveFlag = user.isActive();
+        boolean userLockoutFlag = user.getLockout();
+        if (!StringUtils.isEmpty(actionRequest.getParameter("userActive")))
+        {
+            userActiveFlag = ParamUtil.getBoolean(actionRequest, "userActive");
         }
-        if(!StringUtils.isEmpty(actionRequest.getParameter("userLockout"))){
-        	userLockoutFlag = ParamUtil.getBoolean(actionRequest, "userLockout");
+        if (!StringUtils.isEmpty(actionRequest.getParameter("userLockout")))
+        {
+            userLockoutFlag = ParamUtil.getBoolean(actionRequest, "userLockout");
         }
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
         UserLocalServiceUtil.updateStatus(user.getUserId(), status, serviceContext);
         UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
-        return new Object[] {user, oldScreenName};
+        return new Object[]{user, oldScreenName};
     }
+
 
     /**
      * Returns the long array.
@@ -662,6 +649,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
      * @param name the name
      * @return the long array
      */
+    @SuppressWarnings("deprecation")
     protected long[] getLongArray(PortletRequest portletRequest, String name)
     {
         String value = portletRequest.getParameter(name);
