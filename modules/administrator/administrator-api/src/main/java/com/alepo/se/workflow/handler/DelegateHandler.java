@@ -1,11 +1,13 @@
 package com.alepo.se.workflow.handler;
 
+import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.ErrorCodeProcessorException;
 import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.administrator.custom.exception.TransactionCommitExeception;
 import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.model.PipelineOperations;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -19,7 +21,6 @@ import com.alepo.se.workflow.annotations.Loggable;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
-import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.alepo.se.workflow.helper.PipelineImportHelper;
 import com.alepo.se.workflow.license.LicenseValidator;
 import com.alepo.se.workflow.pojo.PipelineOperationVO;
@@ -50,9 +51,8 @@ import org.apache.commons.lang.StringUtils;
 import org.hibernate.exception.ConstraintViolationException;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
-
 import org.osgi.service.component.annotations.Deactivate;
+import org.osgi.service.component.annotations.Reference;
 
 
 @Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
@@ -69,6 +69,9 @@ public class DelegateHandler implements DelegateHandlerService
     /** The delegate post operation listeners. */
     private List<DelegatePostOperationListener> delegatePostOperationListeners = new ArrayList<DelegatePostOperationListener>();
     private static DelegateHandler delegateHandlerSingleTon;
+    /** Clustered Cache Manager **/
+    @Reference
+    ClusteredCacheManager clusteredCacheManager;
 
 
     // Following dependancy is required for initializing the module and initializing the
@@ -94,8 +97,8 @@ public class DelegateHandler implements DelegateHandlerService
     public void destroy()
     {
         _logger.info("Destroying DelegateHandler and related thread local object!");
-        UserObjectThreadLocal.setObject(null);
-        AuditTrailThreadLocal.setObject(null);
+        UserObjectThreadLocal.remove();
+        AuditTrailThreadLocal.remove();
     }
 
 
@@ -285,6 +288,15 @@ public class DelegateHandler implements DelegateHandlerService
         DelegateResponse response = new DelegateResponse();
         try
         {
+            // Checking if the pipeline cache is empty. If it empty then reinitialize.
+            // Pipeline cache might can be empty as a result of pipeline re-intialization
+            // on the other node in the cluster
+            if (clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
+            {
+                delegateHandlerSingleTon.delegateOperationMap.clear();
+                initializePipeline();
+                clusteredCacheManager.put(PipelineOperations.class.getName(), PipelineOperations.class.getName());
+            }
             if (delegateOperationMap.containsKey(operation))
             {
                 processContextBeforeExecutingRequest(operation, ctx);
@@ -346,6 +358,8 @@ public class DelegateHandler implements DelegateHandlerService
                     response.getStatusCode(), response.getStatusMessage(), response.getStatusKey());
             DelegateHandlerThreadLocal.getThreadObect().reset();
             DelegateHandlerThreadLocal.setObject(null);
+            UserObjectThreadLocal.remove();
+            AuditTrailThreadLocal.remove();
         }
         return response;
     }

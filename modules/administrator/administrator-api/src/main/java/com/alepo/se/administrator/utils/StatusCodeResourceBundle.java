@@ -43,6 +43,7 @@ public class StatusCodeResourceBundle extends ResourceBundle implements StatusCo
             _log.info("Blade Error Resource Bundle Deployed!");
         }
         reloadResource();
+        registerWatcherServiceOnContentPath();
     }
 
 
@@ -60,6 +61,14 @@ public class StatusCodeResourceBundle extends ResourceBundle implements StatusCo
         {
             this._resourceBundle = ResourceBundle.getBundle("content.Error_Messages", UTF8Control.INSTANCE);
         }
+    }
+
+
+    private void registerWatcherServiceOnContentPath()
+    {
+        ResourceReloadThread watcher = new ResourceReloadThread(this);
+        Thread watcherThread = new Thread(watcher);
+        watcherThread.start();
     }
 
 

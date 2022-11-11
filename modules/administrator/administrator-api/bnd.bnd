@@ -24,6 +24,7 @@ Export-Package: \
 	com.alepo.se.administrator.datatable.list,\
 	com.alepo.se.administrator.rba.config,\
 	com.alepo.se.administrator.server.cachereload.*,\
+	com.alepo.se.administrator.cache,\
 	com.alepo.se.workflow.license,\
 	com.alepo.se.workflow.*
 Import-Package: \
@@ -41,6 +42,8 @@ Import-Package: \
 	\
 	*
 DynamicImport-Package: *
+-liferay-aggregate-resource-bundles: \
+	com.alepo.se.language
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../administrator-service/service.xml,@commons-codec-1.13.jar
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning

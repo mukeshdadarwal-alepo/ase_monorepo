@@ -13,29 +13,39 @@ import org.apache.log4j.MDC;
 public class MDCHelper
 {
 
+    public static String SUBSCRIBER_INDEX = "subscriberIndex";
+    public static String SUBSCRIBER_ID = "subscriberId";
+    public static String REQUEST_ID = "RequestId";
+    //
+    private static String USER_INDEX = "userIndex";
+    private static String USER_ID = "userId";
+    private static String TRANSACTION_ID = "transactionId";
+
+
     public static void putMDCValuesInContext(DelegateContext context)
     {
-        String subscriberIndex = GetterUtil.getString(context.getValue("subscriberIndex"), StringPool.BLANK);
-        String subscriberId = GetterUtil.get(context.getValue("subscriberId"), StringPool.BLANK);
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", getRequestId(context));
+        String subscriberIndex = GetterUtil.getString(context.getValue(SUBSCRIBER_INDEX),
+                GetterUtil.getString(context.getValue(USER_INDEX), StringPool.BLANK));
+        String subscriberId = GetterUtil.get(context.getValue(SUBSCRIBER_ID), GetterUtil.getString(context.getValue(USER_ID), StringPool.BLANK));
+        MDC.put(SUBSCRIBER_INDEX, subscriberIndex);
+        MDC.put(SUBSCRIBER_ID, subscriberId);
+        MDC.put(REQUEST_ID, getRequestId(context));
     }
 
 
     public static String getRequestId(DelegateContext context)
     {
-        String transactionId = GetterUtil.get(MDC.get("RequestId"),
-                GetterUtil.getString(context.getValue("transactionId"), UUID.randomUUID().toString()));
+        String transactionId = GetterUtil.get(MDC.get(REQUEST_ID),
+                GetterUtil.getString(context.getValue(TRANSACTION_ID), UUID.randomUUID().toString()));
         return StringUtils.isNotEmpty(transactionId) ? transactionId : UUID.randomUUID().toString();
     }
 
 
     public static void removeMDCValuesFromContext()
     {
-        MDC.remove("subscriberIndex");
-        MDC.remove("subscriberId");
-        MDC.remove("RequestId");
+        MDC.remove(SUBSCRIBER_INDEX);
+        MDC.remove(SUBSCRIBER_ID);
+        MDC.remove(REQUEST_ID);
     }
 
 
