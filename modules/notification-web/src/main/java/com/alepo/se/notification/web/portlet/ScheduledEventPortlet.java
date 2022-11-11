@@ -3,6 +3,7 @@
  */
 package com.alepo.se.notification.web.portlet;
 
+import com.alepo.notification.processors.vo.SchedulerRequestNotification;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.model.ActionLog;
 import com.alepo.se.administrator.portlet.GenericPortlet;
@@ -10,7 +11,6 @@ import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.notification.processors.factory.CustomScheduleEventProcessor;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
-import com.alepo.se.notification.processors.pojo.SchedulerRequestNotification;
 import com.alepo.se.notification.utils.SchedulerAjaxProcessor;
 import com.alepo.se.workflow.audit.AuditTrailHelper;
 import com.alepo.se.workflow.utils.AjaxHelper;
