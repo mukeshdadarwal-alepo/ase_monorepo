@@ -54,7 +54,7 @@ License license = LicenseValidator.getInstance().getLicenseObject();
 		}
 	%>
 	<div class="row px-4">
-		<div class="col-sm-6 pb-1" >
+		<div class="col-sm-12 pb-1" >
 			<%=LicenseValidator.getInstance().getLicenseState() %>
 		</div>
 	</div>

@@ -113,7 +113,7 @@
 				+ '</tr>'
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_configValue" /></label>:</td>'
-				+ '<td> <div style="max-width:80%; word-wrap: break-word;">' + row['configValue'] + '</div> </td>'
+				+ '<td> <div style="max-width:600px; word-wrap: break-word;">' + row['configValue'] + '</div> </td>'
 				+ '</tr>'
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_listValue" /></label>:</td>'
@@ -141,7 +141,7 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
 	datatableColumns="
-		null,
+		checkbox,
 		table.b.subSystemIndex,
 		table.b.configGroup,
 		table.b.configKey,
@@ -151,7 +151,7 @@
 		table.b.description,
 		table.b.disabled,
 		clone,
-		checkbox"
+		null"
 	searchColumns="
 		table.b.subSystemIndex,
 		table.b.configGroup,

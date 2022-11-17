@@ -79,7 +79,6 @@ $(document).ready(function() {
 </script>
 <alepo-datatable:datatable tableIdentifier="oTablehistoryLog"	
 	datatableColumns="
-		null,
 		table.users.userId,
 		[d]table.operationshistory.eventdate,
 		table.operationshistory.UPDATESUMMARY,
@@ -92,7 +91,8 @@ $(document).ready(function() {
 		table.operationshistory.userIndex,
 		[ip]table.operationshistory.sourceIp,
 		table.operationshistory.transactionId,
-		table.operationshistory.instanceId"
+		table.operationshistory.instanceId
+		null"
 	searchColumns="
 		table.OPERATIONSHISTORY.SOURCE,
 		table.OPERATIONSHISTORY.OPERATORID,
@@ -100,14 +100,14 @@ $(document).ready(function() {
 		[d]table.OPERATIONSHISTORY.eventdate"
 	queryId="<%=queryId %>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
-	hidddenColumnsIndex="3,5,8,9,10,11,12,13"
+	hidddenColumnsIndex="2,4,7,8,9,10,11,12"
 	entityClass="<%OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	usePostMethod="true"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
 	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="0">
 		<%if(isFromCust360){%>
 		    return '';
 		<%}else{%>
@@ -118,10 +118,10 @@ $(document).ready(function() {
 		<%}%>
 	</fnrender>
 	
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="2">
 			return returnRenderURL(row['EVENTLOGINDEX'],row['UPDATESUMMARY']) ;
 	</fnrender>
-	<fnrender columnIndex="8">
+	<fnrender columnIndex="7">
 			return '<div style="max-width:100px; word-wrap: break-word;">' + row['COMMENTS'] +'</div>';
 	</fnrender>
 </alepo-datatable:datatable>
