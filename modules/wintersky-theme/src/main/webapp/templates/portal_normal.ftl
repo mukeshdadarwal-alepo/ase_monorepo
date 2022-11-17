@@ -38,8 +38,8 @@
 	<div class="d-flex flex-column flex-fill" id="wrapper">
 		<#if show_header>
 			<header id="banner">
-				<div class="navbar navbar-classic navbar-top py-3">
-					<div class="container-fluid container-fluid-max-xl user-personal-bar">
+				<div class="navbar navbar-classic navbar-top py-3" id="header-wrapper">
+					<div class="container-fluid user-personal-bar">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
 								<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
@@ -61,28 +61,32 @@
 							
 							<#if is_signed_in>
 							<div class="autofit-col autofit-col-expand">
-									<div class="justify-content-md-end mr-4 navbar-form">
+									<div class="justify-content-md-end navbar-form">
 										<label class="user-info-name" >${user_name}</label>
 									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
+									<div class="justify-content-md-end navbar-form">
 									<label class="user-info-role">${user_roles}</label>
 									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
+									<div class="justify-content-md-end navbar-form">
 									 <label class="server-date-time"><@liferay.language key="last.login.time" />: ${last_login_time}</label> 
 									</div>
 							</div>
 							</#if>
-
+							<div class="autofit-col pl-2 mr-2 vertical-bar">
+								<@liferay_portlet["runtime"]
+												defaultPreferences=default_preferences
+												portletProviderAction=portletProviderAction.VIEW
+												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
+							</div>
 							<div class="autofit-col">
 								<@liferay.user_personal_bar />
 							</div>
-							
 						</div>
 					</div>
 				</div>
 
-				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3">
-					<div class="container-fluid container-fluid-max-xl px-0">
+				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3" id="navbar-wrapper" >
+					<div class="container-fluid px-0">
 						<a class="${logo_css_class} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url}" rel="nofollow">
 							<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
 

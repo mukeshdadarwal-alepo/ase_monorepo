@@ -101,6 +101,7 @@ Liferay.on('allPortletsReady', function() {
 	//Generic Card classes
 	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
 	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
 	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body card-border-color')
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
