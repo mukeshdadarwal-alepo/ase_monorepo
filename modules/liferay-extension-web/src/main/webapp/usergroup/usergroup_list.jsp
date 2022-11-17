@@ -46,6 +46,7 @@ function getEditUrl(pKey)
 	addMvcPath="/usergroup/usergroup_form.jsp"
 	updateMvcPath="/usergroup/usergroup_form.jsp"
 	aaSorting="[[ 2, 'asc' ]]"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deleteUserGroups"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="2">

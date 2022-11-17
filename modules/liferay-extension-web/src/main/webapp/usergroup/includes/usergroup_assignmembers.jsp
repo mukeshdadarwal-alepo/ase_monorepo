@@ -30,6 +30,7 @@
 	entityClass="<%=UserGroup.class.getName()%>"
 	hidddenColumnsIndex="1"
 	sortedColumnIndex="2"
+	deleteKeyColumnIndex="1"
 	addVisible="false"
 	aaSorting="[[ 2, 'asc' ]]"
 	deleteVisible="false" 

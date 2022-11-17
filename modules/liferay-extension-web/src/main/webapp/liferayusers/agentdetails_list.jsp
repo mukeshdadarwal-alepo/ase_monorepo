@@ -203,6 +203,7 @@
 	hidddenColumnsIndex="1,4,5,6,7"
 	sortedColumnIndex="2,3"
 	addVisible="true"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/liferayusers/agentdetails_form.jsp"
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"

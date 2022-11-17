@@ -62,6 +62,7 @@ function getEditUrl(pKey)
 	hidddenColumnsIndex="1"
 	sortedColumnIndex="2,3"
 	addVisible="true"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/applicationrole/applicationrole_form.jsp"
 	updateMvcPath="/applicationrole/applicationrole_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
