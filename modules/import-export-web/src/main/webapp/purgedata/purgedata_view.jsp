@@ -58,7 +58,7 @@ jQuery(document).ready(function() {
 					</select>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-4 pb-2">
 				<div class="row">
 					<label style="white-space: nowrap;"><liferay-ui:message key="PURGE_TO_DATE" /></label>																						
 				</div>

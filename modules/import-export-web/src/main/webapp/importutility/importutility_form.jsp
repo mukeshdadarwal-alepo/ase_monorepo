@@ -100,7 +100,7 @@
           </div>
       </div>
       <div class="actions alepo-card-footer p-3 mx-2">
-        <input type="submit" class="add-button" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
+        <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
         <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
         <input id="cancel-button" type="button" class="back" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="CANCEL" />" /> 
 	    </div>

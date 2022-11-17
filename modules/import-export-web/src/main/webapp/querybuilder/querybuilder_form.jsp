@@ -484,12 +484,12 @@ function onSuccessExecute(data){
 			<div class="col-md-12 pb-2 px-0"  id="showColumns" style="display: none;">
 				<div class="row">
 				<div class="col-md-3">
-					<select name="<portlet:namespace/>leftColumnList" id="leftColumnList" style="width: 180px;">
+					<select name="<portlet:namespace/>leftColumnList" id="leftColumnList">
 					<option></option>
 					</select>
 				</div>
 				<div class="col-md-3">
-					<select name="<portlet:namespace/>columnConditon" id="columnConditon" style="width: 180px;" disabled="disabled">
+					<select name="<portlet:namespace/>columnConditon" id="columnConditon" disabled="disabled">
 					<option value="" SELECTED="selected">
 						Choose Condition
 					</option>
@@ -523,7 +523,7 @@ function onSuccessExecute(data){
 				</select>
 				</div>
 				<div class="col-md-3">
-					<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
+					<select name="<portlet:namespace/>rightColumnList" id="rightColumnList">
 					<option></option>
 				</select>
 				</div>
@@ -585,7 +585,7 @@ function onSuccessExecute(data){
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
 		<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
-		<input type="submit" class="save-button" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
+		<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
 		<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 	
 	</div>
 </form>

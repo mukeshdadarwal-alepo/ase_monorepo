@@ -130,12 +130,12 @@ $ = jQuery = oldJQuery;
 <alepo-datatable:datatable 
 	tableIdentifier="obatchimporttable"
 	datatableColumns="
+		checkbox,
 		table.BatchImportLogs.BatchImportLogIndex,
 		table.BatchImportLogs.ImportFileName,	
 		table.BatchImportLogs.Status,	
 		[d]table.BatchImportLogs.ImportDate,	
-		table.BatchImportLogs.ImportedBy,			
-		checkbox"	
+		table.BatchImportLogs.ImportedBy"	
 	searchColumns="
 		table.BatchImportLogs.BatchImportLogIndex,
 		table.BatchImportLogs.Status,		
@@ -143,7 +143,7 @@ $ = jQuery = oldJQuery;
 		[d]table.BatchImportLogs.ImportDate"
 	languageKeyPrefix="BATCHIMPORT"
 	addUpdateWithPopup="false"
-	aaSorting="[[ 3, 'desc' ]]"	
+	aaSorting="[[ 4, 'desc' ]]"	
 	entityClass="<%=BatchImportLogs.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
@@ -151,6 +151,7 @@ $ = jQuery = oldJQuery;
 	updateMvcPath="/importutility/importutility_status.jsp"
 	queryId="importlogs.list"
 	deleteCMD="delete"
+	deleteKeyColumnIndex="1"
 	addVisible="true"
 	deleteVisible="true"
 	showUpdateLink = "true"
@@ -161,7 +162,7 @@ $ = jQuery = oldJQuery;
 	<searchColumnValues columnName="table.BatchImportLogs.Status">
 		[multiselect]=All,2=Finished,3=Cancelled,5=Failed,0=Queued
 	</searchColumnValues>
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		if((row['Status'] == 2)) {
 			return "Finished";	
 		}else if((row['Status'] == 3)) {

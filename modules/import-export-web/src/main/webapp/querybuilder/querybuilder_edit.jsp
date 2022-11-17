@@ -164,7 +164,7 @@ function changeUrlToExport(){
 		</div>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
-		<input class="save-button" id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />
+		<input id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />
 		<input id="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />"/>
 		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">	
 	</div>
