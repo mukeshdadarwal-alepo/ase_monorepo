@@ -27,31 +27,48 @@
 	
 </script> 
 	
+<div class="container-fluid">
 <form id="node-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">		
-	<table class="taglib-search-iterator" width="90%">
-		<tr>
-			<td width="100"><label><liferay-ui:message key="NODETYPES_CLUSTERNAME" /><font color="red">*</font></label> </td>
-			<td><input type="text" name="<portlet:namespace/>typeName" value ="<%=record.getTypeName() %>" size="40" class="required"></td>
-		</tr>	
-		<tr>
-			<td><liferay-ui:message key="INSTALLATION_PATH" /></label> <font color="red">*</font><label></td>
-			<td><input type="text" name="<portlet:namespace/>installationPath" size="40"  value ="<%=record.getInstallationPath() %>" class="required"></td>
-		</tr>	
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_PARAMS" /></label></td>
-			<td><textarea name="<portlet:namespace/>params"><%=record.getParams() %></textarea></td>
-		</tr>	
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_DESC" /></label></td>
-			<td><textarea name="<portlet:namespace/>description"><%=record.getDescription() %></textarea></td>
-		</tr>		
-	</table>
-	<br/>
-	<hr/>
-	<br/>
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_CLUSTERNAME" /><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>typeName" value ="<%=record.getTypeName() %>" size="40" class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<liferay-ui:message key="INSTALLATION_PATH" /></label> <font color="red">*</font><label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>installationPath" size="40"  value ="<%=record.getInstallationPath() %>" class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_PARAMS" /></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>params"><%=record.getParams() %></textarea>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_DESC" /></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>description"><%=record.getDescription() %></textarea>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
 	<input id="save-button" type="submit" value="Save" />
+	<input id="reset-button" type="reset" value="Reset">
 	<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
 	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
-	<input id="reset-button" type="reset" value="Reset">			
+	</div>
 </form>
+</div>
 <% } %>

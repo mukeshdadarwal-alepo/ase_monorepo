@@ -58,28 +58,31 @@
 	
 </script> 
 
+<div class="container-fluid">
 <form id="command_fm" name="<portlet:namespace/>command_fm" action="<%= actionURL %>" method="POST" >
-&nbsp;
-<input type="hidden"  name="<portlet:namespace/>OPERATION" value="<%=operation%>" />
-<fieldset>
-			<legend class="colapsable expand">
-			<label><liferay-ui:message key="NODETYPES_CREATE_OPERATION" /></label>
-		</legend>
-		<div class="colapse-section">
-	<table class="taglib-search-iterator" width="90%">
-		<tr >
-			<td > <label><liferay-ui:message key="NODETYPES_OPERATION_NAME" /><font color="red">*</font> </label> </td>
-			<td><input type="text" name="<portlet:namespace/>operationName" id="operationName" size="40" class="required" value="<%=record.getOperationName() %>"/><input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="operationName" /></td>
-				
-		</tr>
-		<tr >
-			<td ><label><liferay-ui:message key="NODETYPES_OPERATION_DESCRIPTION" /></label></td>
-			<td><textarea rows="10" cols="35" name="<portlet:namespace/>operationDesc" ><%=record.getOperationDescription()%></textarea></td>
-		</tr>
-		
-		<tr>
-			<td> <label><liferay-ui:message key="NODETYPES_TYPE" /><font color="red">*</font> </label></td>
-			<td>
+	<input type="hidden"  name="<portlet:namespace/>OPERATION" value="<%=operation%>" />
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_OPERATION_NAME" /><font color="red">*</font> </label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>operationName" id="operationName" size="40" class="required" value="<%=record.getOperationName() %>"/><input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="operationName" />
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_OPERATION_DESCRIPTION" /></label>
+			</div>
+			<div class="row">
+				<textarea rows="10" cols="35" name="<portlet:namespace/>operationDesc" ><%=record.getOperationDescription()%></textarea>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_TYPE" /><font color="red">*</font> </label>
+			</div>
+			<div class="row">
 				<% if(record.getRecId()==0) {%>
 				<select name="<portlet:namespace/>type" class="required">					
 					<option value="java" <% if(record.getOperationType().equals("java")){ %>selected<%} %>>Java Bean Shell</option>
@@ -88,37 +91,29 @@
 				<%}else {%>
 				<input type="hidden" name="<portlet:namespace/>type" value="<%=record.getOperationType() %>" />
 				<%=record.getOperationType() %>
-				<%}%>			
-			</td>
-		</tr>
-		
-		<tr >
-			<td ><label><liferay-ui:message key="NODETYPES_UPLOAD_FILE" /> <% if(record.getRecId()==0) {%><font color="red">*</font><%} %></label> </td>
-			<td><input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %>"  size="35" value="<%=record.getFilePath()%>"/>
-			<% if(record.getRecId()!=0) {%><br /> <label><liferay-ui:message key="NODETYPES_UPLOAD" /></label><font color="green"><%=record.getFilePath() %></font> <%} %>				
-			</td>
-		</tr>			
-		<tr>
-			<td> <label><liferay-ui:message key="NODETYPES_ASYNCHRONOUS_OPERATION" /></label></td>
-			<td>
-				<input type="radio" name="<portlet:namespace/>isAsync" value="1" <% if(record.getIsAsync()==1) {%>checked<%} %>/> Yes &nbsp;&nbsp;	
-				<input type="radio" name="<portlet:namespace/>isAsync" value="0" <% if(record.getIsAsync()==0) {%>checked<%} %>/> No
-			</td>
-		</tr>		
-	</table>
-	</div>		
-
-		</fieldset>	
-
-	<table class="form-table-nostyle" width="200">
-		<tr>
-			<td><input type="submit" value="Save" id="save-button" onclick="return checkExtension();"></td>
-			<td><input type="button" value="Cancel" id="cancel-button" onClick="Liferay.Popup.close(this);"></td>
-			<td><input type="reset" value="Reset" id="reset-button">
-			<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />	
-			</td>
-		</tr>
-	</table>
-		
-		
+				<%}%>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_UPLOAD_FILE" /> <% if(record.getRecId()==0) {%><font color="red">*</font><%} %></label>
+				<input type="file" name="<portlet:namespace/>dataFile" value="Upload" class="<% if(record.getRecId()==0) {%>required<%} %>"  size="35" value="<%=record.getFilePath()%>"/>
+			<% if(record.getRecId()!=0) {%><br /> <label><liferay-ui:message key="NODETYPES_UPLOAD" /></label><font color="green"><%=record.getFilePath() %></font> <%} %>	
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				 <label><liferay-ui:message key="NODETYPES_ASYNCHRONOUS_OPERATION" /></label>
+				<input type="radio" name="<portlet:namespace/>isAsync" value="1" <% if(record.getIsAsync()==1) {%>checked<%} %>/> <label> &nbsp;&nbsp;Yes</label>	
+				<input type="radio" name="<portlet:namespace/>isAsync" value="0" <% if(record.getIsAsync()==0) {%>checked<%} %>/><label> &nbsp;&nbsp;No</label>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		<input type="submit" value="Save" id="save-button" onclick="return checkExtension();">
+		<input type="reset" value="Reset" id="reset-button">
+		<input type="button" value="Cancel" id="cancel-button" onClick="Liferay.Popup.close(this);">
+		<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />	
+	</div>
 </form>
+</div>

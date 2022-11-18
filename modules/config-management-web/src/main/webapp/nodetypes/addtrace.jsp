@@ -93,77 +93,58 @@
 	
 </script> 
 
+<div class="container-fluid">
 <form id="command_fm" name="<portlet:namespace/>command_fm" action="<%= actionURL %>" method="POST" >
-&nbsp;
-<input type="hidden"  name="<portlet:namespace/>OPERATION" value="<%=traceentity%>" />
-<fieldset>
-		<legend class="colapsable expand">
-			<label><liferay-ui:message key="TRACELOGS_CREATE_ENTITY" /></label>
-		</legend>
-		<div class="colapse-section">
-	<table class="taglib-search-iterator" width="90%">
-		<tr >
-			<td width="50%">
-				<table>
-					<tr>
-					<td> <label><liferay-ui:message key="TRACELOGS_ATTRIBUTE_NAME" /><font color="red">*</font></label> </td>
-					<%if(request.getParameter("recId")!=null){ %>
-					<td><select name="<portlet:namespace/>attributeName" id="attributeName" style="width:130px;"
-										class="<%=getRequiredClass("chargingMode")%>  required"
-									<%=getDisabled("chargingMode")%> style="max-width: 100px; width:80px;" >
-									<!--<option value="<%=record.getAttributeName()%>"selected="selected" ><%=record.getAttributeName()%></option> -->									
-									<%for(int j = 0; j < dataArr1.size(); j++) {%>
-									<%if(dataArr1.get(""+j).equals(record.getAttributeName())){ %>
-									<option value="<%=dataArr1.get(""+j)%>"  attrType="<%=requestfieldMap.get(""+j)%>" selected><%=dataArr1.get(""+j)%></option>
-									<%}else{%>
-									<option value="<%=dataArr1.get(""+j)%>" attrType="<%=requestfieldMap.get(""+j)%>" ><%=dataArr1.get(""+j)%></option>
-									<%}}%>
-								
-					</select></td>
+	<input type="hidden"  name="<portlet:namespace/>OPERATION" value="<%=traceentity%>" />
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="TRACELOGS_ATTRIBUTE_NAME" /><font color="red">*</font></label>
+			</div>
+			<%if(request.getParameter("recId")!=null){ %>
+			<div class="row">
+				<select name="<portlet:namespace/>attributeName" id="attributeName"
+					class="<%=getRequiredClass("chargingMode")%>  required"
+					<%=getDisabled("chargingMode")%> >
+					<!--<option value="<%=record.getAttributeName()%>"selected="selected" ><%=record.getAttributeName()%></option> -->									
+					<%for(int j = 0; j < dataArr1.size(); j++) {%>
+					<%if(dataArr1.get(""+j).equals(record.getAttributeName())){ %>
+					<option value="<%=dataArr1.get(""+j)%>"  attrType="<%=requestfieldMap.get(""+j)%>" selected><%=dataArr1.get(""+j)%></option>
 					<%}else{%>
-					<td><select name="<portlet:namespace/>attributeName" id="attributeName" style="width:130px;"
-										class="<%=getRequiredClass("chargingMode")%>  required"
-									<%=getDisabled("chargingMode")%> style="max-width: 100px; width:80px;" >
-									<%for(int j = 0; j < dataArr1.size(); j++) {%>
-										<option value="<%=dataArr1.get(""+j)%>"   attrType="<%=requestfieldMap.get(""+j)%>"><%=dataArr1.get(""+j)%></option>
-									<%}%>	
-					</select></td>									
-					<%}%>
-					<td><input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="attributeName" /></td>
-					</tr>	
-					<tr >
-						<td > <label><liferay-ui:message key="TRACELOGS_ATTRIBUTE_VALUE" /><font color="red">*</font></label></td>
-						<td><input type="text" name="<portlet:namespace/>attributeValue" id="attributeValue" size="16" class="required" value="<%=record.getAttributeValue() %>"/></td>
-					</tr>
-					<!--  <tr>
-						<td > <label><liferay-ui:message key="TRACELOGS_FILE_NAME" /><font color="red">*</font></label></td>
-						<%if(request.getParameter("recId")!=null){ %>
-						<td><input type="text" name="<portlet:namespace/>fileName" id="fileName" size="20" class="required" readonly="readonly" value="<%=record.getFileName() %>"/></td>
-					<% }else{ %>
-						<td><input type="text" name="<portlet:namespace/>fileName" id="fileName" size="20" class="required" value="<%=record.getFileName() %>"/></td>
-					<%}%>
-					</tr>-->
-					
-				</table>
-			</td>		
-		</tr>
-				
-	</table>
-	</div>		
-
-		</fieldset>	
-
-	<table class="form-table-nostyle" width="200">
-		<tr>
-			<td><input type="submit" value="Save" id="save-button" onclick="return EnableTrace();"></td>
-			<td><input type="button" value="Close" id="cancel-button" onClick="Liferay.Popup.close(this);"></td>
-			<td><input type="reset" value="Reset" id="reset-button">
-			<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />
-				<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
-			<input type="hidden" name="<portlet:namespace/>commandName" value="EnableTrace" />	
-			</td>
-		</tr>
-	</table>
-		
-		
+						<option value="<%=dataArr1.get(""+j)%>" attrType="<%=requestfieldMap.get(""+j)%>" ><%=dataArr1.get(""+j)%></option>
+					<%}}%>	
+				</select>
+			</div>
+			<%}else{%>
+			<div class="row">
+				<select name="<portlet:namespace/>attributeName" id="attributeName"
+					class="<%=getRequiredClass("chargingMode")%>  required"
+					<%=getDisabled("chargingMode")%> >
+					<%for(int j = 0; j < dataArr1.size(); j++) {%>
+					<option value="<%=dataArr1.get(""+j)%>"   attrType="<%=requestfieldMap.get(""+j)%>"><%=dataArr1.get(""+j)%></option>
+					<%}%>	
+				</select>
+			</div>
+			<%}%>
+			<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="attributeName" />
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				 <label><liferay-ui:message key="TRACELOGS_ATTRIBUTE_VALUE" /><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>attributeValue" id="attributeValue" size="16" class="required" value="<%=record.getAttributeValue() %>"/>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		<input type="submit" value="Save" id="save-button" onclick="return EnableTrace();">
+		<input type="reset" value="Reset" id="reset-button">
+		<input type="button" value="Close" id="cancel-button" onClick="Liferay.Popup.close(this);">
+		<input type="hidden" name="<portlet:namespace/>recId" value="<%=record.getRecId()%>" />
+		<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
+		<input type="hidden" name="<portlet:namespace/>commandName" value="EnableTrace" />	
+	</div>
 </form>
+</div>
+	

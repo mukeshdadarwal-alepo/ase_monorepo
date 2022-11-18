@@ -345,44 +345,46 @@ function traceLogPushfunction(formId, data){
 	data['appFilter']='table.TraceConfigurations.nodeType:<%=request.getParameter("nodeType")%>,table.TraceConfigurations.isGlobal:<%=request.getParameter("global")%>';
 }
 function openAddButton(){
-    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,350);
+    modalPopup('Add Trace', '<%=addtrace.toString()%>',550,300);
 }
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
-	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 550 , 350)">'+row['attributeName']+' </a>';
+	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 550 , 300)">'+row['attributeName']+' </a>';
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"
-	datatableColumns="table.TraceConfigurations.recId,
+	datatableColumns="
+		checkBox,
+		table.TraceConfigurations.recId,
 		table.TraceConfigurations.attributeName,
 		table.TraceConfigurations.attributeValue,
 		view,
 		table.TraceConfigurations.fileName,
 		trace,
 		table.TraceConfigurations.TraceFlag,
-		attributeName1,
-		checkBox"
+		attributeName1"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
-	hidddenColumnsIndex="4,6,7"
+	hidddenColumnsIndex="5,7,8"
 	addVisible="false"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
+	deleteKeyColumnIndex="1"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
 	beforecallbackfunction="traceLogPushfunction"
 	deleteCMD="deletetrace"
 	addUpdateWithPopup="true"
-	linkColumnIndex="1">
-	<fnrender columnIndex="1">
+	linkColumnIndex="2">
+	<fnrender columnIndex="2">
 		return editURL(row);                  						
 	</fnrender>
 	
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		<%if(request.getParameter("global").equals("1")){ %>
 			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" value="View Logs" onClick=\'return loadClusterLogs("'+row['fileName']+'")\'>';
 		<%}else{ %>
@@ -390,7 +392,7 @@ function editURL(row){
 		<%} %>
 		return checkboxHtml;
 	</fnrender>
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="6">
 	
 		if(row['TraceFlag']=="false"){
 			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
@@ -402,7 +404,7 @@ function editURL(row){
 										
 	</fnrender>	
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Trace" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Trace" onClick="openAddButton();"/>
     </actionHTML>
 	
 	  

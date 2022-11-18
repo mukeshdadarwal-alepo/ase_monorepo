@@ -13,19 +13,23 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	<span class="ml-2">Subscribe</span>
 </div> --%>
 
-<div class="container">
-  <div class="row">
-  	 <div class="col col-lg-3 resize left">
-		<div id="treeview">
+
+<div class="card">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="NODETYPES_CONFIG_MANAGEMENT" /></h4>
+	<div class="alepo-card-body">
+		<div class="row px-2">
+			<div class="col-md-2 resize left">
+				<div id="treeview">
+				</div>
+			</div>
+			<div class="col-md-10 resize right">
+				<jsp:include page="/nodetypes/homerightpanel.jsp"></jsp:include>
+			</div>
 		</div>
-    </div>
-    <div class="col col-lg-9 resize right">
-		<jsp:include page="/nodetypes/homerightpanel.jsp"></jsp:include>
-    </div>
-  </div>
+	</div>
 </div>
 <div style="display:none" id="loadingDiv">
-	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
+	<div style="padding-top:50px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
 </div>
 <script>
 	jQuery(function($) {
@@ -62,20 +66,24 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	.conficon {
 	    float: left;
 	    margin: 5px;
-	    width: 85px;
+	    width: 118px;
 	    text-align: center;
 	    border: 1px solid #c1c3c5; 
 	    height: 120px;
 	    border-radius: 5px;
 	}
 	.conficon img{
-		margin:5px;
+		margin:20px;
+	}
+
+	.conficon label{
+		color: #939393 !important;
 	}
 	.conficon a{
 		padding:2px;
 	}
 	.conficon.selected{
-	    border: 1px solid #0b5fff; 
+	    border: 1px solid #ff3d57; 
 	}
 	.ui-widget-content a {
 	    color: #007fff !important;

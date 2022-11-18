@@ -57,7 +57,7 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 <br />
 <div id="customstatusdiv" style="display:none"></div>
 	<h5 class="portlet-msg-accordian">
-		<a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a>
+		<label><liferay-ui:message key="NODETYPES_CONTROLS" /></label>
 	</h5>
 		<% if(nodeType.getParams().contains("NODESERVER")){ %>
 		<div class="conficon" <%=getDisplay("versioninfo") %>>
@@ -79,33 +79,33 @@ PortletURL viewtraceLogs = renderResponse.createRenderURL();
 		<div class="conficon" <%=getDisplay("systeminfo") %>>
 			<a href="#" onClick="openDialog('<%=probeUrl%>','System Information')">
 				<img src="<%=ctxPath %>/images/systeminfo.png" />
-					<liferay-ui:message key="NODETYPES_SYSTEM_INFO" />
+					<label><liferay-ui:message key="NODETYPES_SYSTEM_INFO" /></label>
 			</a>
 		</div>			
 		<% } %>
 		<div class="conficon" <%=getDisplay("configmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewConfig%>')">
-				<img src="<%=ctxPath %>/images/configfileicon.png" />
-					<liferay-ui:message key="NODETYPES_MANAGE_CONFIG_FILES" />
+				<img src="<%=ctxPath %>/images/manageconf.png" />
+					<label><liferay-ui:message key="NODETYPES_MANAGE_CONFIG_FILES" /></label>
 			</a>
 		</div>	
 			<div class="conficon" <%=getDisplay("nodestatus") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodeStatus%>')">
-				<img src="<%=ctxPath %>/images/nodestatusicon.png" />
-					<liferay-ui:message key="NODETYPES_NODE_STATUS" />
+				<img src="<%=ctxPath %>/images/nodestatusimg.png" />
+					<label><liferay-ui:message key="NODETYPES_NODE_STATUS" /></label>
 			</a>
 		</div>			
 		<div class="conficon" <%=getDisplay("operationmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewOperation%>')">
-				<img src="<%=ctxPath %>/images/operationicon.png" />
-					<liferay-ui:message key="NODETYPES_MANAGE_OPERATIONS" />
+				<img src="<%=ctxPath %>/images/manageops.png" />
+					<label><liferay-ui:message key="NODETYPES_MANAGE_OPERATIONS" /></label>
 			</a>
 		</div>
 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 		<div class="conficon" <%=getDisplay("tracelog") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewtraceLogs%>')">
-				<img src="<%=ctxPath %>/images/operationicon1.png" />
-				<liferay-ui:message key="NODETYPES_TRACE_LOGS" />
+				<img src="<%=ctxPath %>/images/tracelogicon.png" />
+				<label><liferay-ui:message key="NODETYPES_TRACE_LOGS" /></label>
 			</a>
 		</div>
 		<%}%>
@@ -126,6 +126,7 @@ function openDialog(url,title){
 }
 
 </script>
+<br>
 <div id="nodeInnerContents">
 
 </div>
