@@ -29,6 +29,9 @@
 		globalServerDateTime = '${globalServerDateTime}';
 		calendarDateFormat = '${calendarDateFormat}';
 	</#if>
+	$(document).ready(function(){
+	  $('[data-toggle="popover"]').popover();
+	});
 </script>
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu>
@@ -58,20 +61,6 @@
 									</div>
 								</#if>
 							</div>
-							
-							<#if is_signed_in>
-							<div class="autofit-col autofit-col-expand">
-									<div class="justify-content-md-end navbar-form">
-										<label class="user-info-name" >${user_name}</label>
-									</div>
-									<div class="justify-content-md-end navbar-form">
-									<label class="user-info-role">${user_roles}</label>
-									</div>
-									<div class="justify-content-md-end navbar-form">
-									 <label class="server-date-time"><@liferay.language key="last.login.time" />: ${last_login_time}</label> 
-									</div>
-							</div>
-							</#if>
 							<div class="autofit-col pl-2 mr-2 vertical-bar">
 								<@liferay_portlet["runtime"]
 												defaultPreferences=default_preferences
@@ -80,6 +69,11 @@
 							</div>
 							<div class="autofit-col">
 								<@liferay.user_personal_bar />
+							</div>
+							<div class="autofit-col pl-1">
+								<a title="${user_name}" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="${user_roles}<br> <b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
+								<label>${user_name}</label>
+								</a>
 							</div>
 						</div>
 					</div>
