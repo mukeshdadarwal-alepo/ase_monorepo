@@ -61,7 +61,7 @@
 					</div>
 
 					<div class="contentDiv"
-						style="border: 1px solid #A6C9E2; border-radius: 5px; height: 500px; padding: 5px; overflow: auto;">
+						style="border: 1px solid #e2eaf0; border-radius: 5px; height: 500px; padding: 5px; overflow: auto;">
 						<div class="dropable operationsContainser" style="margin: 0px;">
 							<ol class="mainOL">
 								<li class="placeholder" style="padding: 5px">Add operation
@@ -77,28 +77,28 @@
 	<div class="fixed-controls">
 		<div class="draggable">
 			<div class="draggable-control">
-				<img src="/o/administrator/images/Actions-office-chart-pie-icon.png" />
+				<img src="/o/administrator/images/beanshell.png" />
 				<span>BeanShell</span>
 			</div>
 		</div>
 		<div class="draggable">
 			<div class="draggable-control">
-				<img src="/o/administrator/images/bar-chart-icon.png" /> <span>Processor</span>
+				<img src="/o/administrator/images/processor.png" /> <span>Processor</span>
 			</div>
 		</div>
 		<div class="draggable">
 			<div class="draggable-control">
-				<img src="/o/administrator/images/Pie-chart-icon.png" /> <span>Condition</span>
+				<img src="/o/administrator/images/condition.png" /> <span>Condition</span>
 			</div>
 		</div>
 		<div class="draggable">
 			<div class="draggable-control">
-				<img src="/o/administrator/images/loop.png" /> &nbsp;<span>Loop</span>
+				<img src="/o/administrator/images/looped.png" /> &nbsp;<span>Loop</span>
 			</div>
 		</div>
 		<div class="draggable">
 			<div class="draggable-control">
-				<img src="/o/administrator/images/chart-icon.png" /> <span>Operation</span>
+				<img src="/o/administrator/images/Operation.png" /> <span>Operation</span>
 			</div>
 		</div>
 	</div>
@@ -108,7 +108,7 @@
 			<div class="ui-widget-content">
 				<div class="searchContainser">
 					<input type="text" name="searchterm" style="width: 100%"
-						class="searchfield form-control" placeholder="Enter Search Term"></input>
+						class="searchfield form-control" placeholder="Search Operation"></input>
 				</div>
 				<div class="operationsSearchPanel"></div>
 	
