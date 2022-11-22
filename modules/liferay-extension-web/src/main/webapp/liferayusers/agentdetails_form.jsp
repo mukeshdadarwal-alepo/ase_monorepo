@@ -720,9 +720,7 @@
             <input id="addressTypeId1" type="hidden" value="<%=suffix.getListTypeId() %>" name="<portlet:namespace/>addressTypeId1">
             <% }} %>
 		</div>
-		<div class="row px-4">
-         	<customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
-      	</div>
+        <customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(createUser){ %>
