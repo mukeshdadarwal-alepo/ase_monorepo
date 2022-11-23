@@ -49,4 +49,4 @@ buildService {
 
 group = "com.alepo.product.ase"
 
-jar.dependsOn(buildWSDD)
+jar.finalizedBy buildWSDD
