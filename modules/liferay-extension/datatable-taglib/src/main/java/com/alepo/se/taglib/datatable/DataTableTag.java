@@ -28,6 +28,7 @@ import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.model.impl.PortletImpl;
 
+import java.net.URLDecoder;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -782,24 +783,47 @@ public class DataTableTag extends DataTableTagAttributes
         }
         out.append("}); ");
         out.append("}); ");
-        //
+        // Add URL Creation -- starts
         PortletURL createFormURL = PortletURLFactoryUtil.create(serviceContext.getRequest(),
                 serviceContext.getThemeDisplay().getPortletDisplay().getId(), serviceContext.getThemeDisplay().getPlid(),
                 PortletRequest.RENDER_PHASE);
-        createFormURL.setParameter("mvcPath", addMvcPath);
+        boolean renderAjaxFormForAdd = true;
+        String mvcPathForAdd = addMvcPath != null ? addMvcPath : StringPool.BLANK;
+        if (addMvcPath != null && GetterUtil.getBoolean(addMvcPath.contains("?"), false))
+        {
+            mvcPathForAdd = addMvcPath.split("\\?")[0];
+            renderAjaxFormForAdd = GetterUtil.getBoolean(getValueFromQueryString(addMvcPath, "renderAjaxForm"), true);
+        }
+        createFormURL.setParameter("mvcPath", mvcPathForAdd);
         createFormURL.setParameter("CMD", addCMD);
         createFormURL.setParameter("ENTITY", entityClass);
+        // Add URL Creation -- ends
         //
+        // Update URL Creation -- starts
+        boolean renderAjaxFormForUpdate = true;
         PortletURL updateFormURL = PortletURLFactoryUtil.create(serviceContext.getRequest(),
                 serviceContext.getThemeDisplay().getPortletDisplay().getId(), serviceContext.getThemeDisplay().getPlid(),
                 PortletRequest.RENDER_PHASE);
-        updateFormURL.setParameter("mvcPath", updateMvcPath);
+        String mvcPathForUpdate = updateMvcPath != null ? updateMvcPath : StringPool.BLANK;
+        if (updateMvcPath != null && GetterUtil.getBoolean(updateMvcPath.contains("?"), false))
+        {
+            mvcPathForUpdate = updateMvcPath.split("\\?")[0];
+            renderAjaxFormForUpdate = GetterUtil.getBoolean(getValueFromQueryString(updateMvcPath, "renderAjaxForm"), true);
+        }
+        updateFormURL.setParameter("mvcPath", mvcPathForUpdate);
         updateFormURL.setParameter("CMD", updateCMD);
         updateFormURL.setParameter("ENTITY", entityClass);
+        // Update URL Creation -- ends
         try
         {
-            createFormURL.setWindowState(LiferayWindowState.POP_UP);
-            updateFormURL.setWindowState(LiferayWindowState.POP_UP);
+            if (renderAjaxFormForAdd)
+            {
+                createFormURL.setWindowState(LiferayWindowState.POP_UP);
+            }
+            if (renderAjaxFormForUpdate)
+            {
+                updateFormURL.setWindowState(LiferayWindowState.POP_UP);
+            }
         }
         catch (Exception e)
         {
@@ -816,10 +840,32 @@ public class DataTableTag extends DataTableTagAttributes
         }
         else
         {
-            out.append("function " + portletId + "updateRecord(recId){displayPage('" + updateFormURL.toString()
-                    + "&recId='+recId,'view-content-panel','showPageData','search-list-panel');return false; } ");
-            out.append("function " + portletId + "addRecord(){ displayPage('" + createFormURL.toString()
-                    + "','view-content-panel','showPageData','search-list-panel');return false;} ");
+            out.append("function " + portletId + "updateRecord(recId){");
+            // + "location.href='"+updateFormURL.toString()+"&recId='+recId'"
+            //
+            if (renderAjaxFormForUpdate)
+            {
+                out.append("displayPage('" + updateFormURL.toString()
+                        + "&recId='+recId,'view-content-panel','showPageData','search-list-panel');return false; ");
+            }
+            else
+            {
+                out.append("location.href='" + updateFormURL.toString() + "&recId='+recId;");
+            }
+            //
+            out.append("} ");
+            out.append("function " + portletId + "addRecord(){ ");
+            //
+            if (renderAjaxFormForAdd)
+            {
+                out.append("displayPage('" + createFormURL.toString() + "','view-content-panel','showPageData','search-list-panel');return false;");
+            }
+            else
+            {
+                out.append("location.href='" + createFormURL.toString() + "';");
+            }
+            //
+            out.append("} ");
             out.append("function " + tableIdentifier
                     + "_cancelPage(){ $(\"#search-list-panel\").show();$(\"#view-content-panel\").html(\"\");$(\"#view-content-panel\").hide();   "
                     + tableIdentifier + ".draw(false);} ");
@@ -827,6 +873,27 @@ public class DataTableTag extends DataTableTagAttributes
         }
         // with next page...
         out.append("</script>");
+    }
+
+
+    private String getValueFromQueryString(String path, String key)
+    {
+        try
+        {
+            Map<String, String> map = new HashMap<String, String>();
+            String[] parameters = URLDecoder.decode(path.split("\\?")[1], "UTF-8").split("&");
+            for (int i = 0; i < parameters.length; i++)
+            {
+                String firstPair = parameters[i];
+                String[] nameValue = firstPair.split("=");
+                map.put(nameValue[0], nameValue[1]);
+            }
+            return map.get(key);
+        }
+        catch (Exception e)
+        {
+            return StringPool.BLANK;
+        }
     }
 
 

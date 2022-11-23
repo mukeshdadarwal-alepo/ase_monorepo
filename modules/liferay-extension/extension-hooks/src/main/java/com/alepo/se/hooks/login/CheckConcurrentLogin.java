@@ -239,7 +239,7 @@ public class CheckConcurrentLogin implements Authenticator
             Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
             for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
             {
-                System.out.println("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
+                _log.trace("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
                 headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
             }
             loginTracker.setHost(headerMap.get("remote_ip")[0]);
