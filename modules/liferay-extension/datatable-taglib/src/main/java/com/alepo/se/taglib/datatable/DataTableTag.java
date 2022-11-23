@@ -191,14 +191,15 @@ public class DataTableTag extends DataTableTagAttributes
      * @throws AlepoCustomException
      */
     private String getDataTableString()
-    {
+    {	
+    	String AccordionId = tableIdentifier + "-Acc-searchtab";
         StringBuilder out = new StringBuilder();
         out.append("<div id=\"search-list-panel\">");
         String prefString = preferenceSearchConditions();
         if ((getSearchColumns() != null && !getSearchColumns().equals(StringPool.BLANK))
                 || (prefString != null && !prefString.equals(StringPool.BLANK)))
         {
-            out.append(String.format("<div class=\"accordion\" id=\"alepo-search-accordion\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapseOne\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapseOne\">%s</a></div><div id=\"collapseOne\" class=\"collapse \" data-parent=\"#alepo-search-accordion\"><div class=\"card-body\">", getLanguageValue("SEARCH")));
+            out.append(String.format("<div class=\"accordion\" id=\"alepo-search-accordion-%s\"><div class=\"card\"><div class=\"alepo-card-header card-header\" data-toggle=\"collapse\" data-target=\"#collapse-%s\" aria-expanded=\"true\"><a class=\"accordion-toggle generic-text-color\" data-toggle=\"collapse\" data-parent=\"#accordion\" href=\"#collapse-%s\">%s</a></div><div id=\"collapse-%s\" class=\"collapse \" data-parent=\"#alepo-search-accordion-%s\"><div class=\"card-body\">",AccordionId,AccordionId,AccordionId, getLanguageValue("SEARCH"),AccordionId,AccordionId));
             getSearchTableHTMLForm(out, prefString);
             out.append("</div></div></div></div>");
         }
