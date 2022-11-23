@@ -125,7 +125,7 @@ public class LoginFailureEventTracker implements AuthFailure
                 Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
                 for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
                 {
-                    System.out.println("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
+                    logger_.trace("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
                     headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
                 }
                 //TODO : capture remote ip
