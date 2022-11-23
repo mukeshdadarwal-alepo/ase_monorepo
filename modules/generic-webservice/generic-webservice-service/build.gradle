@@ -48,3 +48,5 @@ buildService {
 }
 
 group = "com.alepo.product.ase"
+
+jar.finalizedBy buildWSDD
