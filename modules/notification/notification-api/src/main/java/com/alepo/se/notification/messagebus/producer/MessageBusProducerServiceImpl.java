@@ -69,7 +69,7 @@ public class MessageBusProducerServiceImpl
         Set<MessageListener> listeners = destination.getMessageListeners();
         for (MessageListener curListener : listeners)
         {
-            System.out.println("MessageSenderServiceImpl.getDestinationStatistics()" + curListener);
+            _log.trace("MessageSenderServiceImpl.getDestinationStatistics()" + curListener);
         }
         DestinationStatistics dstatiStrics = destination.getDestinationStatistics();
         return dstatiStrics;
