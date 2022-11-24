@@ -61,7 +61,7 @@
 					</div>
 
 					<div class="contentDiv"
-						style="border: 1px solid #e2eaf0; border-radius: 5px; height: 500px; padding: 5px; overflow: auto;">
+						style="border: 2px solid #dde2e3; border-radius: 5px; height: 500px; padding: 5px; overflow: auto;">
 						<div class="dropable operationsContainser" style="margin: 0px;">
 							<ol class="mainOL">
 								<li class="placeholder" style="padding: 5px">Add operation
@@ -115,13 +115,13 @@
 			</div>
 			<div class="import_export_container" >
 			   <div> 
-			      <a href="#" onclick="importOperations();return false;"> <img src="/o/administrator/images/database-arrow-down-icon.png"> <span>Import</span> </a> 
+			      <a href="#" onclick="importOperations();return false;"> <img src="/o/administrator/images/Pipe-export.png"><br><br> <span style="margin-left: 16px;">Import</span> </a> 
 			   </div>
 			   <div> 
-			      <a href="#" onclick="exportOperation();return false;"> <img src="/o/administrator/images/database-arrow-up-icon.png"> <span>Export</span> </a> 
+			      <a href="#" onclick="exportOperation();return false;"> <img src="/o/administrator/images/Pipe-import.png"> <br><br><span style="margin-left: 16px;">Export</span> </a> 
 			   </div>
 			   <div> 
-			      <a href="#" onclick="reinitializeOperation();return false;"> <img src="/o/administrator/images/PasswordResetIcon.png"> <br> <span>Re-Initialize</span> </a> 
+			      <a href="#" onclick="reinitializeOperation();return false;" style="padding-left: 0px;"> <img src="/o/administrator/images/Pipe-reinit.png"> <br> <span>Re-Initialize</span> </a> 
 			   </div>
 			</div>
         </div>

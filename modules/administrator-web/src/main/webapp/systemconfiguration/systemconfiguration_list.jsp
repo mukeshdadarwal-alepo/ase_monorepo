@@ -62,9 +62,9 @@
 		var renderURL = '<%=cloneURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url
+		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
 				+ '\' ,450,700)"';
-		return "<a href='javascript:;;' "+return_url +">" + displayValue
+		return "<a href='javascript:;;' "+return_url +"><img src='/o/alepo-theme/images/ase/Clone.png' alt='Clone' width='18' height='18'>"
 				+ "</a>";
 	}
 	$(document).ready(function() {
@@ -150,7 +150,7 @@
 		table.b.listValue,
 		table.b.description,
 		table.b.disabled,
-		clone,
+		Actions,
 		null"
 	searchColumns="
 		table.b.subSystemIndex,
@@ -196,6 +196,6 @@
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
 	</fnrender>
 	<rowGroupingJS columnName="configGroup">
-			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><img src="/o/alepo-theme/images/ase/Edit-ic.png" alt="Update" width="18" height="18"></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	
