@@ -71,7 +71,7 @@
 								<@liferay.user_personal_bar />
 							</div>
 							<div class="autofit-col pl-1">
-								<a title="${user_name}" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="${user_roles}<br> <b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
+								<a title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
 								<label>${user_name}</label>
 								</a>
 							</div>
