@@ -8,7 +8,6 @@ import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.petra.mail.MailEngine;
 import com.liferay.petra.mail.MailEngineException;
