@@ -48,20 +48,29 @@
 	});
 	
 </script> 
+
+<div class="card">
 <form id="variables-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		
-	<table class="taglib-search-iterator" style="width: 50%">
-		<tr>
-			<td><label><liferay-ui:message key="TYPENAME"/> <font color="red">*</font></label> </td>
-			<td><input type="text" name="<portlet:namespace/>typename"  class="required"></td>
-		</tr>	
-		
-		<tr>
-			<td><label><liferay-ui:message key="CLASS"/> <font color="red">*</font></label> </td>
-			<% 
+  <h4 class="alepo-card-header generic-text-color">Event Types</h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="TYPENAME"/> <font color="red">*</font></label> 
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>typename"  class="required">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="CLASS"/> <font color="red">*</font></label> 
+				</div>
+				<% 
 				if(eventTypeClasses.size()>0){
-			%>
-			<td><select name="<portlet:namespace/>classname" class="required selectClass" >
+				%>
+				<div class="row">
+					<select name="<portlet:namespace/>classname" class="required selectClass" >
 				<option value=""><liferay-ui:message key="SELECT"/></option>
 				<% for(Object className :eventTypeClasses){ 
 					String simpleClassName = String.valueOf(className);
@@ -79,29 +88,37 @@
 				%>
 					<option value="<%=className+"" %>"><%=String.valueOf(simpleClassName)%></option>
 				<% } %>
-			</select></td>
-			<% }else{ %>
-			<td><input type="text" name="<portlet:namespace/>classname" class="required"></td>
-			<% } %>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="ISHTML"/></label></td>
-			<td>
-				<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked"/> Yes 
-				<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" /> No
-			</td>			
-		</tr>	
-		<tr>
-			<td><label><liferay-ui:message key="FIELDS_CONFIG"/></label></td>
-			<td><textarea name="<portlet:namespace/>fieldconfig" class="description"  ></textarea></td>
-		</tr>		
-	</table>
-	<hr/>
-	<input type="submit" id="save-button" class="add-button" value="Save" />
-	<input type="hidden" id="eventtypeid" name="<portlet:namespace/>eventtypeid" value="" />
-	<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="typename" />
-	<input type="hidden"  name="<portlet:namespace/>CMD" value="addNotificationEventType" />
-	
-	<input id="reset-button" type="reset" value="Reset" onClick="resetTemplateForm()">	
-			
+			</select>
+				</div>
+				<% }else{ %>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>classname" class="required">
+				</div>
+				<% } %>
+			</div>
+			<div class="col-md-6 pb-2 pt-4" >
+				<div class="row">
+					<label><liferay-ui:message key="ISHTML"/></label>
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked"/> Yes 
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" /> No
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="FIELDS_CONFIG"/></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>fieldconfig" class="description"  ></textarea>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+		<input type="submit" id="save-button" class="add-button" value="Save" />
+		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>eventtypeid" value="" />
+		<input type="hidden"  name="<portlet:namespace/>uniqueCheckColumns" value="typename" />
+		<input type="hidden"  name="<portlet:namespace/>CMD" value="addNotificationEventType" />
+		<input id="reset-button" type="reset" value="Reset" onClick="resetTemplateForm()">	
+	</div>
 </form>
+</div>

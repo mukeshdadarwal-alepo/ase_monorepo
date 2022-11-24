@@ -25,18 +25,26 @@ select {
     width: 145px;
 }
 </style>	
-	<form id="conf-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator" width="80%">
-			<tr>
-				<td >	
-					<table class="taglib-search-iterator">
-						<tr>
-							<td width="25%"><label><liferay-ui:message key="SMPP_HOST"/> <font color="red">*</font></label> </td>
-							<td width="25%"><input type="text" name="<portlet:namespace/>host" class="required" size="20"  /></td>
-							
-							<td width="25%"><label><liferay-ui:message key="TYPE_OF_NUMBER_DEST"/></label></td>
-							<td width="25%">
-								<select name="<portlet:namespace/>typeofnumberdest">
+	
+<div class="card">
+<form id="conf-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="SMPP_PARAMETERS" /></h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="SMPP_HOST"/> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>host" class="required" size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="TYPE_OF_NUMBER_DEST"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>typeofnumberdest">
 									<option value="UNKNOWN">Unknown</option>
 									<option value="INTERNATIONAL">International</option>
 									<option value="NATIONAL">National</option>
@@ -45,15 +53,22 @@ select {
 									<option value="ALPHANUMERIC">Alphanumeric</option>
 									<option value="ABBREVIATED">Abbreviated</option>
 								</select>
-							</td>
-						</tr>
-						<tr>
-							<td><label><liferay-ui:message key="SMPP_PORT"/> <font color="red">*</font></label> </td>
-							<td><input type="text" class="required" name="<portlet:namespace/>port"  size="20"  /></td>
-							
-							<td><label><liferay-ui:message key="NUMBERING_PLAN_INDICATOR_DEST"/></label></td>
-							<td>
-								<select name="<portlet:namespace/>planindicatordest">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="SMPP_PORT"/> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" class="required" name="<portlet:namespace/>port"  size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="NUMBERING_PLAN_INDICATOR_DEST"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>planindicatordest">
 									<option value="UNKNOWN">Unknown</option>
 									<option value="ISDN">ISDN</option>
 									<option value="DATA">Data</option>
@@ -64,20 +79,31 @@ select {
 									<option value="ERMES">ERMES</option>
 									<option value="INTERNET">Internet</option>
 									<option value="WAP">WAP Client Id</option>
-								</select>		
-							</td>
-						</tr>
-						<tr>
-							<td><label><liferay-ui:message key="BIND_SYSTEM_TYPE"/><font color="red">*</font></label></td>
-							<td><input type="text" class="required" name="<portlet:namespace/>systemtype"  size="20"  /></td>
-							
-							<td><label><liferay-ui:message key="ESM_CLASS"/> <font color="red">*</font></label> </td>
-							<td><input type="text" class="required" name="<portlet:namespace/>esmclass"  size="20"  /></td>
-						</tr>
-						<tr>
-							<td><label><liferay-ui:message key="TYPE_OF_NUMBER_BIND"/></label></td>
-							<td>
-								<select name="<portlet:namespace/>typeofnumberbind">
+								</select>	
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="BIND_SYSTEM_TYPE"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" class="required" name="<portlet:namespace/>systemtype"  size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="ESM_CLASS"/> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" class="required" name="<portlet:namespace/>esmclass"  size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="TYPE_OF_NUMBER_BIND"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>typeofnumberbind">
 									<option value="UNKNOWN">Unknown</option>
 									<option value="INTERNATIONAL">International</option>
 									<option value="NATIONAL">National</option>
@@ -86,11 +112,14 @@ select {
 									<option value="ALPHANUMERIC">Alphanumeric</option>
 									<option value="ABBREVIATED">Abbreviated</option>
 								</select>
-							</td>
-							
-							<td><label><liferay-ui:message key="TYPE_OF_NUMBER_SOURCE"/></label></td>
-							<td>
-								<select name="<portlet:namespace/>typeofnumbersource">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="TYPE_OF_NUMBER_SOURCE"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>typeofnumbersource">
 								<option value="UNKNOWN">Unknown</option>
 								<option value="INTERNATIONAL">International</option>
 								<option value="NATIONAL">National</option>
@@ -99,12 +128,14 @@ select {
 								<option value="ALPHANUMERIC">Alphanumeric</option>
 								<option value="ABBREVIATED">Abbreviated</option>
 								</select>
-							</td>
-						</tr>
-						<tr>
-							<td><label><liferay-ui:message key="NUMBERING_PLAN_INDICATOR_BIND"/></label></td>
-							<td>
-								<select name="<portlet:namespace/>planindicatorbind">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+				<label><liferay-ui:message key="NUMBERING_PLAN_INDICATOR_BIND"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>planindicatorbind">
 								<option value="UNKNOWN">Unknown</option>
 								<option value="ISDN">ISDN</option>
 								<option value="DATA">Data</option>
@@ -115,12 +146,15 @@ select {
 								<option value="ERMES">ERMES</option>
 								<option value="INTERNET">Internet</option>
 								<option value="WAP">WAP Client Id</option>
-								</select>			
-							</td>
-							
-							<td><label><liferay-ui:message key="PLAN_INDICATOR_SOURCE"/></label></td>
-							<td>
-								<select name="<portlet:namespace/>planindicatorsource">
+								</select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="PLAN_INDICATOR_SOURCE"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>planindicatorsource">
 									<option value="UNKNOWN">Unknown</option>
 									<option value="ISDN">ISDN</option>
 									<option value="DATA">Data</option>
@@ -132,36 +166,42 @@ select {
 									<option value="INTERNET">Internet</option>
 									<option value="WAP">WAP Client Id</option>
 								</select>
-							</td>	
-						</tr>		
-						<tr>
-							<td><label><liferay-ui:message key="SERVICE_TYPE"/></label> </td>
-							<td><input type="text" name="<portlet:namespace/>servicetype"  size="20"  /></td>
-						</tr>		
-						<tr>
-							<td><label><liferay-ui:message key="SYSTEMID"/> <font color="red">*</font></label> </td>
-							<td><input type="text" class="required" name="<portlet:namespace/>systemid"  size="20"  /></td>
-							
-							<td colspan="2"></td>
-						</tr>	
-						<tr>
-							<td><label><liferay-ui:message key="PASSWORD"/> <font color="red">*</font></label> </td>
-							<td><input type="password" class="required" name="<portlet:namespace/>password"  size="20"  style="width: 200px;"/></td>
-							
-							<td colspan="2"></td>
-						</tr>						
-					</table>
-				</td>
-			</tr>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="SERVICE_TYPE"/></label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>servicetype"  size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="SYSTEMID"/> <font color="red">*</font></label> 
+				</div>
+				<div class="row">
+					<input type="text" class="required" name="<portlet:namespace/>systemid"  size="20"  />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="PASSWORD"/> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="password" class="required" name="<portlet:namespace/>password"  size="20"/>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
 			<input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE"/>" />	
 			<input type="hidden" name="<portlet:namespace/>recId" value="1" />
-		</div> 
-	</form>
+	</div>
+</form>
+</div>
+	
+
 <%
 	try{
 	SMPPConfiguration conf = SMPPConfigurationLocalServiceUtil.getSMPPConfiguration(1);

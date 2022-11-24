@@ -74,14 +74,17 @@
 	}
 </script> 
 
+<div class="card">
 <form id="scheduler-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<legend><liferay-ui:message key="EVENT_SCHEDULE_ACTIONS" /></legend>	
-	<br/>
-	<table class="taglib-search-iterator" width="60%">
-		<tr>
-			<td width="100"><label><liferay-ui:message key="EVENT"/><font color="red">*</font></label></td>
-			<td>
-				<select name="<portlet:namespace/>eventName" class="required">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="EVENT_SCHEDULE_ACTIONS" /></h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="EVENT"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>eventName" class="required">
 					<option value="">-- Select --</option>
 					<%
 						if(eventNames!=null){
@@ -90,37 +93,49 @@
 					%>
 						<option value="<%=event.getEventname()%>"><%=event.getEventname()%></option>
 					<%}} %>
-				</select>		
-			</td>
-		</tr>	
-		
-		<tr>
-			<td><label><liferay-ui:message key="CRON_TEXT"/><font color="red">*</font></label></td>
-			<td style="display: flex;">
-				<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
-				<input type="button" class="edit-button" value="Build" onclick='viewBuildPopup();	return false;' /> 
-				<input type="button" class="edit-button" value="Help" onclick='viewHelpPopup();return false;' /> 
-			</td>
-		</tr>			
-		<tr>
-			<td><label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label></td>
-			<td style="display: flex"><input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label></td>
-			<td style="display: flex"><input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a></td>
-		</tr>		
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<div class="actions">
+				</select>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="CRON_TEXT"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<div class="col-md-6 px-0">
+						<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
+					</div>
+					<div class="col-md-1 px-0">
+						<input type="button" class="edit-button" value="Build" onclick='viewBuildPopup();	return false;' /> 
+					</div>
+					<div class="col-md-1 px-0">
+						<input type="button" class="edit-button" value="Help" onclick='viewHelpPopup();return false;' /> 
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
 		<input type="submit" class="save-button" value="Save"/>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
 		<input id="reset-button" type="reset" value="Reset">
 	</div>
-			
 </form>
-
-
+</div>
+	
 

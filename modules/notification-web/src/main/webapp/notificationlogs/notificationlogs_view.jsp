@@ -121,7 +121,7 @@ function closeDialog(elem){
     <div style="background:#FFF;border:#ddd 1px solid;">
 		<div   id="nfcontents" style="padding:10px"></div>		
 	</div>
-    <p style="padding:10px 10px 10px 0;"> 
-		<input type="button" onclick="return closeDialog(this)" value="Cancel" class="btn btn-outline-danger" id="cancel-button" />
-	</p>
+    <div class="actions alepo-card-footer p-3 mx-2 float-right">
+		<input type="button" onclick="return closeDialog(this)" value="Cancel" class="btn btn-outline-secondary" id="cancel-button" />
+	</div>
 </div>
