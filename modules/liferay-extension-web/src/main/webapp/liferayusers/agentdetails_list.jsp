@@ -204,7 +204,7 @@
 	sortedColumnIndex="2,3"
 	addVisible="true"
 	deleteKeyColumnIndex="1"
-	addMvcPath="/liferayusers/agentdetails_form.jsp"
+	addMvcPath="/liferayusers/agentdetails_form.jsp?renderAjaxForm=false"
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
 	deleteCMD="processDelete"
