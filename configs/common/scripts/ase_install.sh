@@ -9,10 +9,8 @@ if [ $USER == "root" ]; then
    echo -en "\033[31m Product can not be installed with root user,Please create some other user\033[0m \n"
    exit 1 ;
 fi
-#export DIST_HOME=/tmp/ase_dist_`date +%Y%m%d_%H%M%S`
-export DIST_HOME=/tmp/ase_dist
+export DIST_HOME=/tmp/ase_dist_`date +%Y%m%d_%H%M%S`
 export ADMIN_DIST_HOME=$DIST_HOME/ase
-echo "1"
 #########################################
 ### MAIN
 ########################################
@@ -22,8 +20,7 @@ then
 	echo "Usage: sh install.sh tar_file"
 	exit -1
 fi
-#rm -rf $DIST_HOME
-mkdir -p $DIST_HOME
+rm -rf $DIST_HOME
 mkdir -p $DIST_HOME/ase
 cp $1 $DIST_HOME
 cd $DIST_HOME

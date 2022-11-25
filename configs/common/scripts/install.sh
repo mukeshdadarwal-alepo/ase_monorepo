@@ -55,10 +55,7 @@ else
 fi
 ####
 
-#$ADMIN_DIST_HOME=/tmp/ase_dist_`date +%Y%m%d_%H%M%S`
 TOMCAT_DIR_NAME=tomcat-9.0.43
-ADMIN_DIST_HOME_1=$1
-
 echo "Installation temp dir is: $ADMIN_DIST_HOME"
 
 ###################################
@@ -107,43 +104,57 @@ backup(){
 }
 
 ###########################################################################################
-###Function to perform database configuration
+###Function to perform databse configuration
 ###########################################################################################
 configuremariadb(){
 	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
-	echo -en "Please enter database IP: "
+	echo -en "Please enter Database IP: "
 		read DATABASE_IP
-	echo -en "Please enter database port: "
+	echo -en "Please enter Database Port: "
 		read DATABASE_PORT
-	echo -en "Please enter schema name: "
+	echo -en "Please enter Schema Name: "
 		read DATABASE_SCHEMA
-	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
+
+	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true"
+
 	`sed -i "s,WRITE_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
 	`sed -i "s,READ_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
-	echo -en "Please enter secondry database username: "
+
+	echo -en "Please enter Database Username: "
 	read DATABASE_USER
+
 	`sed -i "s/WRITE_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
 	`sed -i "s/READ_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
-	echo -en "Please enter database password: "
-	read DATABASE_PWD
+
+	echo -en "Please enter Database Password: "
+	read -s DATABASE_PWD
+
 	`sed -i "s/WRITE_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
-	`sed -i "s/WRITE_DB_PASSWORD/${DATABASE_USER}/g"  $SERVERXML_FILE`
+	`sed -i "s/READ_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
 	
-	echo -en "Please enter secondry database IP: "
-		read DATABASE_IP
-	echo -en "Please enter secondry database port: "
-		read DATABASE_PORT
-	echo -en "Please enter secondry database schema name: "
-		read DATABASE_SCHEMA
-	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
+	echo -en "\nPlease enter Secondary Database IP: "
+	read DATABASE_IP
+
+	echo -en "Please enter Secondary Database Port: "
+	read DATABASE_PORT
+
+	echo -en "Please enter Secondary Database Schema Name: "
+	read DATABASE_SCHEMA
+
+	MARIA_DB_URL="jdbc:mariadb://${DATABASE_IP}:${DATABASE_PORT}/${DATABASE_SCHEMA}?useUnicode=true\&amp;characterEncoding=UTF-8\&amp;useFastDateParsing=false\&amp;zeroDateTimeBehavior=convertToNull\&amp;useOldAliasMetadataBehavior=true"
 	`sed -i "s,SECONDARY_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
-	echo -en "Please enter secondry database username: "
+
+	echo -en "Please enter Secondary Database Username: "
 	read DATABASE_USER
+
 	`sed -i "s/SECONDARY_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
-	echo -en "Please enter secondry database password: "
-	read DATABASE_PWD
+
+	echo -en "Please enter Secondry Database Password: "
+	read -s DATABASE_PWD
+
 	`sed -i "s/SECONDARY_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
-	echo -en "Database properties configured successfully."
+
+	echo -en "\nDatabase Properties Configured Successfully."
 }
 
 ###########################################################################################
@@ -151,15 +162,16 @@ configuremariadb(){
 ###########################################################################################
 configure() {
 #Application server configuration 
-echo -en "Do you want to configure server port and database connection: [y/n]"
+echo -en "Do you want to configure Server Port and Database Connection: [y/n]"
 read SERV_CONF_FLAG
-echo "Input for applicaiton server configuration starts "
+#echo "Input for applicaiton server configuration starts "
 APPLICATION_PORT=""
 #setting WRITEDB 
 #setting SecondaryDB
+cp -rf ${EMS_HOME}/conf/server.xml.default ${EMS_HOME}/conf/server.xml
 if [ "$SERV_CONF_FLAG" == "y" ]; then
 	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
-    echo -en "Please enter the Application Port (please enter the port where you are planning to run the application): "
+    echo -en "Please enter the Application Port (Please enter the Port where you are planning to run the application): "
     read APP_PORT
 	APPLICATION_PORT=$APP_PORT
 	sed -i "s/port\=\"8080\"/port=\"${APP_PORT}\"/"   $SERVERXML_FILE
@@ -167,26 +179,25 @@ if [ "$SERV_CONF_FLAG" == "y" ]; then
 	
 	
 	##Capturing All the already configured crontab to preserver already configured crons
-	cron_entry=`crontab -l -u $UNAME > /tmp/cronentry`
+	#cron_entry=`crontab -l -u $UNAME > /tmp/cronentry`
+	cron_entry=`crontab -l > /tmp/cronentry`
 	##To Check if Crontab is already present
-	crontab_exists1() {
-		`crontab -l -u $UNAME | grep  "${EMS_HOME}/bin/watchdog.sh" >/dev/null 2>/dev/null`
+	crontab_exists() {
+		# `crontab -l -u $UNAME | grep  "${EMS_HOME}/bin/watchdog.sh" >/dev/null 2>/dev/null`
+		`crontab -l | grep  "${EMS_HOME}/bin/watchdog.sh" >/dev/null 2>/dev/null`
 	}
-	if ! crontab_exists1; then
-	
-	
-	
+
+	if ! crontab_exists; then
 	#Alert Configuration in Cron
 	echo "*/5 * * * * ${EMS_HOME}/bin/watchdog.sh" >> /tmp/cronentry
-	crontab -u $UNAME /tmp/cronentry
-	
+	crontab /tmp/cronentry
 	fi
 		
 fi
 
 echo "Application port configured $APPLICATION_PORT"
 #Creating a WatchDog copy from the default watchdog.
-echo "Input for WatchDog configuration starts "
+#echo "WatchDog Configuration :  "
 if [ ! -f ${EMS_HOME}/bin/watchdog.sh ]; then
         cp ${EMS_HOME}/bin/watchdog.sh.default ${EMS_HOME}/bin/watchdog.sh 2>/dev/null
 
@@ -204,10 +215,10 @@ if [ ! -f ${EMS_HOME}/bin/watchdog.sh ]; then
 		
 
 fi
-
+echo "WatchDog Configuration Completed"
 
 #Creating a EmailAlert copy from the default EmailAlert.
-echo "Input for EmailAlert configuration starts "
+echo "Input for EmailAlert configuration : "
 if [ ! -f ${EMS_HOME}/bin/EmailAlert.pl ]; then
 
         cp ${EMS_HOME}/bin/EmailAlert.pl.default ${EMS_HOME}/bin/EmailAlert.pl 2>/dev/null
