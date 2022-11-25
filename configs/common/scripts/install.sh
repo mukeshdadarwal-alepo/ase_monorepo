@@ -107,7 +107,7 @@ backup(){
 }
 
 ###########################################################################################
-###Function to perform databse configuration
+###Function to perform database configuration
 ###########################################################################################
 configuremariadb(){
 	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
@@ -151,7 +151,7 @@ configuremariadb(){
 ###########################################################################################
 configure() {
 #Application server configuration 
-echo -en "Do you want to configure server port and databse connection: [y/n]"
+echo -en "Do you want to configure server port and database connection: [y/n]"
 read SERV_CONF_FLAG
 echo "Input for applicaiton server configuration starts "
 APPLICATION_PORT=""
