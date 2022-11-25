@@ -1,13 +1,6 @@
 import java.util.*;
 import com.alepo.notification.processors.vo.*;
-import com.alepo.product.ase.service.*;
-import com.liferay.portal.kernel.log.*;
-import com.liferay.portal.kernel.dao.orm.*;
-import com.alepo.product.ase.model.*;
-import com.alepo.security.EncoderAlgoIntf;
-import com.liferay.portal.kernel.util.*;
-
-
+import com.alepo.se.notification.service.*;
 DataItem[] dataItems = request.getDataItems();
 DataItem[] newDataItems = new DataItem[dataItems.length + 1];
 String userIndex ="";
@@ -15,7 +8,7 @@ int index = 0;
 for(DataItem item :dataItems) {
 	newDataItems[index] = item;
 	index++;
-	if(item.getKey().equalsIgnoreCase("userName")){
+	if(item.getKey().equalsIgnoreCase("userIndex")){
 	userIndex = item.getValue();	
 	}
 }

@@ -216,6 +216,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
                 _log.debug("NotificationPreferences feature is disabled by the admin");
                 return true;
             }
+            // Following is the CRM Specific code.
             long subscriberIndex = 0l;
             if (event.getDataItems() != null)
             {
