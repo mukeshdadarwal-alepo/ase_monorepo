@@ -109,7 +109,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<input type="submit" value="Save" id="save-button" onclick="return checkExtension();">
 		<input type="reset" value="Reset" id="reset-button">
 		<input type="button" value="Cancel" id="cancel-button" onClick="Liferay.Popup.close(this);">

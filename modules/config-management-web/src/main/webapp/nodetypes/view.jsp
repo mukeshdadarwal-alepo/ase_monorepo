@@ -29,7 +29,7 @@ PortletURL treePaneUrl = PortletURLFactoryUtil.create(request, themeDisplay.getP
 	</div>
 </div>
 <div style="display:none" id="loadingDiv">
-	<div style="padding-top:50px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
+	<div style="padding-top:50px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/Alepotheme-loader.gif" /><br /><br />Loading Contents, Please Wait....</div>
 </div>
 <script>
 	jQuery(function($) {
