@@ -67,37 +67,37 @@
     padding: 15px 10px 15px 15px !important;
 }
 
-.ui-widget-header {
+.ui-dialog-titlebar.ui-corner-all.ui-widget-header.ui-helper-clearfix.ui-draggable-handle {
 	border: none !important;
     border-bottom: 1px solid #ddd !important;
     background: #ffffff !important;
 }
-.btn-outline-primary:not(.alert-btn):not(.dropdown-item) {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-primary:not(.alert-btn):not(.dropdown-item) {
     color: var(--alepo-btn-outline-primary-color);
     border-color: var(--alepo-btn-outline-primary-border-color);
 }
 
-.btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
     color: var(--alepo-btn-outline-primary-hover-color);
     border-color: var(--alepo-btn-outline-primary-hover-border-color);
     background-color: var(--alepo-btn-outline-primary-hover-background-color);
 }
-.btn-outline-primary:not(.alert-btn):not(.dropdown-item):focus, .btn-outline-primary:not(.alert-btn):not(.dropdown-item).focus {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-primary:not(.alert-btn):not(.dropdown-item):focus,.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-primary:not(.alert-btn):not(.dropdown-item).focus {
     color: var(--alepo-btn-outline-primary-hover-color);
     border-color: var(--alepo-btn-outline-primary-hover-border-color);
     background-color: var(--alepo-btn-outline-primary-hover-background-color);
 }
 
-.btn-outline-secondary:not(.alert-btn):not(.dropdown-item) {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) {
     color: var(--alepo-btn-outline-secondary-color);
     border-color: var(--alepo-btn-outline-secondary-border-color);
 }
-.btn-outline-secondary:not(.alert-btn):not(.dropdown-item):active {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):active {
     color: var(--alepo-btn-outline-secondary-hover-color);
     border-color: var(--alepo-btn-outline-secondary-hover-border-color);
     background-color: var(--alepo-btn-outline-secondary-hover-background-color);
 }
-.btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover {
+.ui-dialog-buttonpane.ui-widget-content.ui-helper-clearfix .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover {
     color: var(--alepo-btn-outline-secondary-hover-color);
     border-color: var(--alepo-btn-outline-secondary-hover-border-color);
     background-color: var(--alepo-btn-outline-secondary-hover-background-color);
