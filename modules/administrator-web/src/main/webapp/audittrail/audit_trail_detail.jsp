@@ -47,7 +47,7 @@
 			</table>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderBackURL.toString()%>'" >
 	</div>
   </div>

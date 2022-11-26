@@ -175,7 +175,7 @@ function showHideValidations(val){
 		<textarea  name="<portlet:namespace/>fieldvalues" class="txtarea_fullpage">${record.fieldvalues}</textarea>
 		<div style="font-weight:bold"><liferay-ui:message key="CUSTOMFIELDS_VALUESMESSAGE" /></div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<input class="save-button" type="submit" value="Save" onclick="return populateCheckboxs()"/>	
 		<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
 	</div>

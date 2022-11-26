@@ -158,7 +158,7 @@
 			</div>
 		</div>
 	</div>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<%
 		if (mode.equals("form"))
     	{

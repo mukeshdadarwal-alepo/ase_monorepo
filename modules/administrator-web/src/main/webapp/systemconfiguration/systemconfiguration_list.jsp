@@ -153,8 +153,8 @@
 		Actions,
 		null"
 	searchColumns="
-		table.b.subSystemIndex,
-		table.b.configGroup,
+		[hf]table.b.subSystemIndex,
+		[hf]table.b.configGroup,
 		table.b.configKey,
 		table.b.configValue,
 		table.b.valueType"
