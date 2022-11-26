@@ -296,7 +296,11 @@ public class DataTableTag extends DataTableTagAttributes
                                 searchFieldHTML.get(searchColumnName)));
                     }
                     else
-                    {
+                    {	
+                    	StringBuilder selectTextBuilder = new StringBuilder(
+                                 "<option value=\"eq\">Is</option><option value=\"sw\">StartsWith</option><option value=\"ew\">EndsWith</option><option value=\"like\">Contains</option><option value=\"ne\">Not Equals</option>");
+                    	boolean isHiddenCriteria = false;
+                    	String hiddenTextTmp = StringPool.BLANK;
                         String searchColumnId = searchColumnLanguage.toUpperCase();
                         if (searchColumnNameTmp.length > 1)
                         {
@@ -308,11 +312,15 @@ public class DataTableTag extends DataTableTagAttributes
                             searchColumnName = searchColumnName.replace(ipConstant, StringPool.BLANK);
                             searchClass = "ipAddress";
                         }
+                        if (searchColumnName.contains("[hf]"))
+                        {	
+                        	selectTextBuilder.setLength(0);
+                            isHiddenCriteria = true;
+                            searchColumnName = searchColumnName.replace("[hf]", StringPool.BLANK);
+                            hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
+                        }
                         searchColumnName = searchColumnName.replaceAll("@.*$", StringPool.BLANK);
                         searchColumnId = searchColumnId.replaceAll("@.*$", StringPool.BLANK);
-                        boolean isHiddenCriteria = false;
-                        StringBuilder selectTextBuilder = new StringBuilder(
-                                "<option value=\"eq\">Is</option><option value=\"sw\">StartsWith</option><option value=\"ew\">EndsWith</option><option value=\"like\">Contains</option><option value=\"ne\">Not Equals</option>");
                         if (searchColumnCriterias.containsKey(searchColumnName))
                         {
                             selectTextBuilder.setLength(0);
@@ -346,10 +354,9 @@ public class DataTableTag extends DataTableTagAttributes
                                 selectTextBuilder.append("<option value=\"in\">IN</option>");
                                 isHiddenCriteria = true;
                             }
-                            String hiddenTextTmp = StringPool.BLANK;
                             if (selectTextBuilder.length() == 0 || isHiddenCriteria)
                             {
-                                hiddenTextTmp = "style=\"max-width:256px;width:150px;\"";
+                                hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
                             }
                             selectValueText = new StringBuilder(String.format("<select class=\"search %s\" %s name=\"%s\" searchCondition=\"%s\" %s>",
                                     searchClass, multipleText, searchColumnName, searchColumnId, hiddenTextTmp));
@@ -363,7 +370,6 @@ public class DataTableTag extends DataTableTagAttributes
                         }
                         if (selectTextBuilder.length() > 0)
                         {
-                            String hiddenTextTmp = StringPool.BLANK;
                             if (isHiddenCriteria)
                             {
                                 hiddenTextTmp = "style=\"display:none\"";
