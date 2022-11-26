@@ -72,7 +72,7 @@
 	addVisible="false"
 	entityClass="<%= LoginTracker.class.getName() %>"
 	searchColumns="table.LOGINTRACKER.USERID,
-					table.LOGINTRACKER.HOST,
+					[hf]table.LOGINTRACKER.HOST,
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
 	hidddenColumnsIndex="0,5,6,7"
