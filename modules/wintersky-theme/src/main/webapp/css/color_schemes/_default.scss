@@ -867,3 +867,11 @@ border-bottom: 2px solid #f3f3f3;
 .controls-visible .portlet:hover > .portlet-content-editable, .controls-visible .portlet.open > .portlet-content-editable, .controls-visible .portlet.focus > .portlet-content-editable {
     border-color: transparent !important;
 }
+
+.aleposewrapper #showmenu, .aleposewrapper #showmenuedit{
+    cursor: pointer;
+}
+
+.nav_ht{
+    height: 60px;
+}

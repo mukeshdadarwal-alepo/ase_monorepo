@@ -42,10 +42,10 @@
 		<#if show_header>
 			<header id="banner">
 				<div class="navbar navbar-classic navbar-top py-3" id="header-wrapper">
-					<div class="container-fluid user-personal-bar">
+					<div class="container-fluid user-personal-bar nav_ht">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-								<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
+								<img alt="${logo_description}" class="mr-2" height="40" src="${site_logo}" />
 
 								<#if show_site_name>
 									<h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
@@ -67,7 +67,7 @@
 												portletProviderAction=portletProviderAction.VIEW
 												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
 							</div>
-							<div class="autofit-col">
+							<div class="autofit-col pl-1">
 								<@liferay.user_personal_bar />
 							</div>
 							<div class="autofit-col pl-1">
