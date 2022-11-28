@@ -516,4 +516,37 @@ public final class CommonUtils
             return false;
         }
     }
+
+
+    public long ipToLong(String ipadreess1)
+    {
+        String addresType = getIpAddressType(ipadreess1);
+        String[] splitContent = null;
+        if (addresType != null)
+        {
+            if (addresType.equals(IP4STRING))
+            {
+                splitContent = ipadreess1.split("\\.");
+            }
+            else
+            {
+                splitContent = ipadreess1.split("\\:");
+            }
+            int ipaddress = 0;
+            for (int index = 0; index < splitContent.length - 1; index++)
+            {
+                if (Integer.parseInt(splitContent[index]) <= 255 && Integer.parseInt(splitContent[index]) >= 0)
+                {
+                    ipaddress = (ipaddress | Integer.parseInt(splitContent[index])) << 8;
+                }
+            }
+            logger.info("check ipaddress " + ipaddress);
+            if (ipaddress < 0)
+            {
+                return Integer.toUnsignedLong(ipaddress | Integer.parseInt(splitContent[splitContent.length - 1]));
+            }
+            return ipaddress | Integer.parseInt(splitContent[splitContent.length - 1]);
+        }
+        return -11;
+    }
 }

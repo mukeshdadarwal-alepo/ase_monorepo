@@ -642,7 +642,20 @@ public class DataTableAjaxProcessor
             resultValue = resultValue.replace("[ip]", "");
             try
             {
-                resultValue = String.valueOf(CommonUtils.getInstance().convertIpIntoLong(resultValue));
+                resultValue = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(resultValue));
+            }
+            catch (Exception e)
+            {
+                logger.error(e);
+                resultValue = "-1";
+            }
+        }
+        if (resultValue.trim().startsWith("[aip]"))
+        {
+            resultValue = resultValue.replace("[aip]", "");
+            try
+            {
+                resultValue = String.valueOf(CommonUtils.getInstance().ipToLong(resultValue));
             }
             catch (Exception e)
             {
