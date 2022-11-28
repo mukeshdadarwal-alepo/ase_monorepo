@@ -32,7 +32,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.TreeMap;
 
 import javax.portlet.ActionRequest;
@@ -1011,5 +1010,22 @@ public final class UIHelper
             }
         }
         return exists;
+    }
+
+
+    public static String[] getStringValues(Map<String, Object> keyparamMap, String param)
+    {
+        if (keyparamMap.containsKey(param))
+        {
+            return Arrays.stream(String.valueOf(keyparamMap.get(param)).split(StringPoolExt.COMMA)).toArray(String[]::new);
+        }
+        else if (keyparamMap.containsKey(param + "[]"))
+        {
+            return Arrays.stream(String.valueOf(keyparamMap.get(param + "[]")).split(StringPoolExt.COMMA)).toArray(String[]::new);
+        }
+        else
+        {
+            return new String[0];
+        }
     }
 }
