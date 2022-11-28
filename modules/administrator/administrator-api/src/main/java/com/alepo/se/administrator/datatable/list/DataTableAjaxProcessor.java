@@ -128,7 +128,8 @@ public class DataTableAjaxProcessor
                     StringBuilder selectClause = new StringBuilder();
                     for (String entityAttr : sColumns)
                     {
-                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
+                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table.")
+                                || entityAttr.startsWith("[aip]table."))
                         {
                             String searchColumn = replaceCOMMA(getSearchColumn(entityAttr));
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
@@ -522,7 +523,8 @@ public class DataTableAjaxProcessor
             String column = sortableColumnList.get(i).getName();
             String sortDir = sortableColumnList.get(i).getSortDir();
             String entityAttr = column;
-            if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[d]table."))
+            if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")
+                    || entityAttr.startsWith("[d]table."))
             {
                 if (orderBy == null)
                 {
@@ -576,7 +578,8 @@ public class DataTableAjaxProcessor
                 String columnName = sColumns.get(i);
                 String entityAttr = columnName;
                 Object[] values = (Object[]) obj;
-                if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[d]table."))
+                if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")
+                        || entityAttr.startsWith("[d]table."))
                 {
                     if (values[resultArrayIndex] == null)
                     {
@@ -694,6 +697,10 @@ public class DataTableAjaxProcessor
         {
             resultCoumnName = resultCoumnName.trim().replace("[ip]", "");
         }
+        if (resultCoumnName.startsWith("[aip]"))
+        {
+            resultCoumnName = resultCoumnName.trim().replace("[aip]", "");
+        }
         return resultCoumnName;
     }
 
@@ -711,7 +718,7 @@ public class DataTableAjaxProcessor
         String resulrKey = key.trim().replace("table.", "");
         try
         {
-            if (resulrKey.startsWith("[ip]"))
+            if (resulrKey.startsWith("[ip]") || resulrKey.startsWith("[aip]"))
             {
                 logger.trace("key=" + resulrKey + ", value=" + resultValue);
                 if (!StringUtils.isEmpty(resultValue) && null != resultValue)
@@ -775,7 +782,8 @@ public class DataTableAjaxProcessor
                 StringBuilder selectClause = new StringBuilder("Select ");
                 for (String entityAttr : sColumns)
                 {
-                    if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
+                    if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table.")
+                            || entityAttr.startsWith("[aip]table."))
                     {
                         selectClause.append(getSearchColumn(entityAttr).replace("@", " AS ") + ", ");
                     }
