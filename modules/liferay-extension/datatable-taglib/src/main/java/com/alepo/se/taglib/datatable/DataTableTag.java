@@ -68,6 +68,7 @@ public class DataTableTag extends DataTableTagAttributes
     protected static String decimalPlaces = StringPool.BLANK;
     protected static String dtConstant = "[d]";
     protected static String ipConstant = "[ip]";
+    protected static String aipConstant = "[aip]";
     protected static String cfConstant = "[cf]";
 
 
@@ -232,6 +233,10 @@ public class DataTableTag extends DataTableTagAttributes
         {
             key = key.replace(ipConstant, StringPool.BLANK);
         }
+        else if (key.startsWith(aipConstant))
+        {
+            key = key.replace(aipConstant, StringPool.BLANK);
+        }
         else if (key.startsWith(cfConstant))
         {
             key = key.replace(cfConstant, StringPool.BLANK);
@@ -318,6 +323,11 @@ public class DataTableTag extends DataTableTagAttributes
                             isHiddenCriteria = true;
                             searchColumnName = searchColumnName.replace("[hf]", StringPool.BLANK);
                             hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
+                        }
+                        if (searchColumnName.contains(aipConstant))
+                        {
+                            searchColumnName = searchColumnName.replace(aipConstant, StringPool.BLANK);
+                            searchClass = "aipAddress";
                         }
                         searchColumnName = searchColumnName.replaceAll("@.*$", StringPool.BLANK);
                         searchColumnId = searchColumnId.replaceAll("@.*$", StringPool.BLANK);
