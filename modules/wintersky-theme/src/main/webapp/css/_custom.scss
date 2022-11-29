@@ -220,28 +220,6 @@ body {
 	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
 }
 
-#navigationCollapse a {
-	color: #efefef;
-}
-
-ul .dropdown-menu {
-	background-color: #4A5C6A;
-}
-
-.pb-3 li .dropdown-item {
-	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
-	margin-bottom: 5px;
-}
-
-.user-personal-bar {
-	background-image: url('/o/alepo-theme/images/ase/common/banner_bg.png');
-	padding: 12px;
-}
-
-.py-3 {
-	background-image: url(/o/alepo-theme/images/ase/custom/body_bg.png) center top repeat-y rgb(88, 126, 149);
-}
-
 /* for background
 .layout-content .portlet-layout {
 	background-image: url(/o/alepo-theme/images/ase/custom/body_bg.png);
@@ -308,15 +286,6 @@ ul .dropdown-menu {
 	z-index: 1000
 }
 
-.navbar-classic.navbar-light {
-	border-bottom: 0px;
-}
-
-ul.child-menu {
-	margin-top: 0px;
-	border: 0px;
-}
-
 .dataTables_paginate .btn {
 	margin-right: 0px;
 	margin-left: 0px;
@@ -333,11 +302,6 @@ ul.child-menu {
 	margin-bottom: 0px !important;
 }
 
-.navbar-classic .nav-link {
-    color: #6b6c7e;
-    font-size: 1.2rem;
-    font-weight: 600;
-}
 table.dataTable thead th {
     background-color: #dce7fe;
     color: #000;

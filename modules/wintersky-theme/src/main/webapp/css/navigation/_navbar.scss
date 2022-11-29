@@ -1,28 +1,33 @@
-.collapse.open {
-	display: block;
+.dropdown-menu {
+    margin-top: 0;
+}
+.dropdown-menu .dropdown-toggle::after {
+    vertical-align: middle;
+    border-left: 4px solid;
+    border-bottom: 4px solid transparent;
+    border-top: 4px solid transparent;
+}
+.dropdown-menu .dropdown .dropdown-menu {
+    left: 100%;
+    top: 0%;
+    margin:0 20px;
+    border-width: 0;
 }
 
-.navbar-toggler-icon {
-	background-image: clay-icon(bars, $gray-900);
-	height: 1em;
-	width: 1em;
+.dropdown-menu > li a:hover,
+.dropdown-menu > li.show {
+	background: red;
+	color: white;
 }
-
-.navbar-nav .nav-item.hover {
-	&:after {
-		bottom: -$dropdown-spacer;
-		content: '';
-		height: $dropdown-spacer;
-		left: 0;
-		position: absolute;
-		width: 100%;
-	}
+.dropdown-menu > li.show > a{
+	color: white;
 }
-
-.navbar {
-	.navbar-toggler {
-		.c-inner {
-			max-width: none;
-		}
-	}
+.dropdown-menu{
+	overflow: unset;
+}
+@media (min-width: 768px) {
+    .dropdown-menu .dropdown .dropdown-menu {
+        margin:0;
+        border-width: 1px;
+    }
 }
