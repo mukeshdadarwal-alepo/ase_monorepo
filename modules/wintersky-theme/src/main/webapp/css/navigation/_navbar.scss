@@ -1,33 +1,82 @@
-.dropdown-menu {
+#navbar-wrapper .dropdown-menu {
     margin-top: 0;
 }
-.dropdown-menu .dropdown-toggle::after {
+#navbar-wrapper .dropdown-menu .dropdown-toggle::after {
     vertical-align: middle;
     border-left: 4px solid;
     border-bottom: 4px solid transparent;
     border-top: 4px solid transparent;
 }
-.dropdown-menu .dropdown .dropdown-menu {
+#navbar-wrapper .dropdown-menu .dropdown .dropdown-menu {
     left: 100%;
     top: 0%;
     margin:0 20px;
     border-width: 0;
 }
-
-.dropdown-menu > li a:hover,
-.dropdown-menu > li.show {
-	background: red;
-	color: white;
-}
-.dropdown-menu > li.show > a{
-	color: white;
-}
-.dropdown-menu{
+#navbar-wrapper .dropdown-menu{
 	overflow: unset;
 }
 @media (min-width: 768px) {
-    .dropdown-menu .dropdown .dropdown-menu {
+    #navbar-wrapper .dropdown-menu .dropdown .dropdown-menu {
         margin:0;
         border-width: 1px;
     }
 }
+
+/**  Css for Navbar  */
+#navbar-wrapper .navbar-dark .navbar-nav .nav-link {
+    color: #efefef !important;
+    margin: 10px 16px 10px 16px !important;
+}
+
+#navbar-wrapper .dropdown > .dropdown-menu {
+    padding-top: 5px;
+    margin-top: 2px;
+}
+
+
+#navbar-wrapper .nav-item.selected{
+    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
+	background-color: #304051 !important;
+}
+#navbar-wrapper .nav-item .dropdown-item{
+    padding-top: 15px !important;
+    padding-bottom: 15px !important;
+}
+
+#navbar-wrapper .navbar-nav > li.nav-item:hover {
+    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
+    background-color: #304051 !important;
+}
+
+#navbar-wrapper .dropdown-item:focus {
+    box-shadow:none !important;
+}
+
+#navbar-wrapper .dropdown-menu {
+    background-color: #212f3c;
+    border: 1px solid #212f3c;
+    border-radius: 0rem 0rem 0.25rem 0.25rem !important;
+    
+    
+}
+#navbar-wrapper .dropdown-item {
+    color: #efefef;
+}
+
+#navbar-wrapper .dropdown-menu > li a:hover,#navbar-wrapper .dropdown-menu > li.show {
+    background-color: #304051 !important;
+    color: #efefef;
+}
+#navbar-wrapper .navbar {
+    padding: 0px !important;
+}
+
+#navbar-wrapper .portlet {
+	margin-bottom: 0px !important;
+}
+
+#navbar-wrapper .navbar-nav .nav-item,#navbar-wrapper .navbar-nav .nav-item .dropdown {
+    background-color: #212f3c;
+}
+/**  Css for Navbar ends here */

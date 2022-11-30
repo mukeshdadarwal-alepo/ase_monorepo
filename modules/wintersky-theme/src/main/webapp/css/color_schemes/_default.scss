@@ -513,51 +513,6 @@ padding-top: 35px;
   }
 }
 
-/**  Css for Navbar  */
-#navbar-wrapper .navbar-dark .navbar-nav .nav-link {
-    color: #efefef !important;
-    margin: 10px 16px 10px 16px !important;
-}
-
-#navbar-wrapper .dropdown > .dropdown-menu {
-    padding-top: 5px;
-    margin-top: 2px;
-}
-
-
-#navbar-wrapper .nav-item.selected{
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-	background-color: #304051 !important;
-}
-#navbar-wrapper .nav-item .dropdown-item{
-    padding-top: 15px !important;
-    padding-bottom: 15px !important;
-}
-
-#navbar-wrapper .navbar-nav > li.nav-item:hover {
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-    background-color: #304051 !important;
-}
-
-#navbar-wrapper .dropdown-menu {
-    background-color: #212f3c;
-    border: 1px solid #212f3c;
-    border-radius: 0.25rem;
-    
-}
-#navbar-wrapper .dropdown-item {
-    color: #efefef;
-}
-
-#navbar-wrapper .dropdown-menu > li a:hover, .dropdown-menu > li.show {
-    background-color: #304051 !important;
-    color: #efefef;
-}
-#navbar-wrapper .navbar {
-    padding: 0px !important;
-}
-
-/**  Css for Navbar ends here */
 .aleposewrapper a ,.notificationwrapper a , .login-container a {
     color: var(--alepo-btn-primary-background-color);
     font-weight: 500;
@@ -837,10 +792,6 @@ border-bottom: 2px solid #f3f3f3;
     color: #ff3d57 !important;
 }
 
-#navbar-wrapper .portlet {
-	margin-bottom: 0px !important;
-}
-
 .vertical-bar{
     border-right: 1px solid #617689;
 }
@@ -903,4 +854,8 @@ border-bottom: 2px solid #f3f3f3;
 
 .login-container .form-group {
     margin-bottom: 1rem !important;
+}
+
+.login-container .taglib-text ,.login-container .input-checkbox-wrapper {
+    margin-left: 5px;
 }
