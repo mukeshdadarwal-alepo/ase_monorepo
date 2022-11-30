@@ -67,7 +67,7 @@
 		$(field).prev().prev().val("");
 	}
 	function viewBuildPopup(){
-		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 750, 700, 'cronDialog');
+		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');
 	}
 	function viewHelpPopup(){
 		modalPopup("Help","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
