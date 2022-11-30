@@ -72,7 +72,7 @@
 	addVisible="false"
 	entityClass="<%= LoginTracker.class.getName() %>"
 	searchColumns="table.LOGINTRACKER.USERID,
-					[hf]table.LOGINTRACKER.HOST,
+					table.LOGINTRACKER.HOST,
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
 	hidddenColumnsIndex="0,5,6,7"
@@ -84,7 +84,9 @@
 	<searchColumnValues columnName="table.LOGINTRACKER.STATUS">
             =All,1=Login,2=Logout,4=FailedLogin[Password Incorrect],5=FailedLogin[Max Concurrent User Sesscion Exceeded]
 	</searchColumnValues>
-
+	<searchColumnCriterias columnName="table.LOGINTRACKER.HOST">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
 	<fnrender columnIndex="3">
 		return getLoginEvent(row['STATUS']) ;
 	</fnrender>
