@@ -44,7 +44,7 @@
               factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
               pathname="conf/tomcat-users.xml" />
     <Resource name="jdbc/ReadLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
       maximumPoolSize="10"
@@ -54,7 +54,7 @@
       dataSource.user="READ_DB_USER"
       dataSource.password="READ_DB_PASSWORD" />
     <Resource name="jdbc/WriteLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
       maximumPoolSize="10"
@@ -64,7 +64,7 @@
       dataSource.user="WRITE_DB_USER"
       dataSource.password="WRITE_DB_PASSWORD" />  
     <Resource name="jdbc/SecondaryLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
       maximumPoolSize="10"
