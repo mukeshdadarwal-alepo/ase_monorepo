@@ -12,19 +12,8 @@
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
    if(!runningJobs.isEmpty()){
    %>
-   
-	<div class="customtabs">
-	<div id="tabs">
-		<ul>
-		<%	
-		for (Map.Entry<Long, ImportFileProcessor> entry : runningJobs.entrySet())
-		   { %>
-		   <li><a href="<%=renderURL3%>&recId=<%=entry.getKey()%>"><liferay-ui:message key="BATCHIMPORT_RUNNINGTAB"/> <%= entry.getKey()%></a></li>
-		<% } %>
-	</ul>	
-	</div>
-	</div>
-	<script>
+
+<script>
     jQuery(document).ready(function(){
     	jQuery( "#tabs" ).tabs({
 			cache: true,
@@ -38,14 +27,40 @@
 		});
 	});	
 </script>
-<%
-   }else{
-   %>
-<span class="response portlet-msg-error">
-   <liferay-ui:message key="BATCHIMPORT_NOIMPORTRUNNING"/>
-</span>
-<% 
-   }
-   %>
-   <br />
-     <input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+
+<div class="card">
+  	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div id="tabs" class="col-md-12 pb-2">
+			<ul>
+				<%	
+				for (Map.Entry<Long, ImportFileProcessor> entry : runningJobs.entrySet())
+				{ %>
+				<li><a href="<%=renderURL3%>&recId=<%=entry.getKey()%>"><liferay-ui:message key="BATCHIMPORT_RUNNINGTAB"/> <%= entry.getKey()%></a></li>
+				<% } %>
+			</ul>
+			</div>
+			<div class="actions alepo-card-footer p-3 mx-2">
+				<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+			</div>
+		</div>
+	</div>
+<div>
+				<%
+				}else{
+				%>
+				<div class="card">
+					<div class="alepo-card-body">
+						<div class="row px-4">
+							<div class="response portlet-msg-error col-md-12">
+								<liferay-ui:message key="BATCHIMPORT_NOIMPORTRUNNING"/>
+							</div>
+						</div>
+					</div>
+					<div class="actions alepo-card-footer p-3 mx-2">
+						<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+					</div>
+				</div>
+				<% 
+				}
+				%>

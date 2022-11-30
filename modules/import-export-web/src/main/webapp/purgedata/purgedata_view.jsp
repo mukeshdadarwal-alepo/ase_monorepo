@@ -25,62 +25,54 @@ jQuery(document).ready(function() {
 	});
 });
 </script>
-<div id="purgeData-result"></div>
-<fieldset><legend><liferay-ui:message key="PURGE_DATA" /></legend>
-	<form id="purgeDataForm" action="<%= purgeUrl %>" method="POST">
-		<table class="taglib-search-iterator">
-			
-			<tr>
-				<td width="5%"> 
-					<label style="white-space: nowrap;" ><liferay-ui:message key="TABLE_NAME" /></label>									
-				</td>									
-				<td>
-				<select name="tableNamePurge" id="tableNamePurge">										
-					<option value="AccountingLog">Accounting Log</option>
-					<option value="ActionLog">Action Log</option>
-					<option value="AuthenticationLog">Authentication Log</option>
-					<!-- changes as per  Bug 14477 - Provisioning Logs: 'ProvisioningLogs' table should be available for purging -->
-<!-- 					<option value="provisioninglogs">Provisioning Logs</option>							 -->
-<!-- 					<option value="Notifications">Notification F\W Logs</option>							 -->
-<!-- 					<option value="NotificationLogs">Notification F\W Processing Logs</option> -->
-<!-- 					<option value="OperationsHistory">Operations History</option> -->
-<!-- 					<option value="externaltransactionlog">External Transaction Logs</option> -->
-				</select>
-				<select name="columnNamePurge" id="columnNamePurge" style="display: none;">										
-					<option value="acctDate">Accounting Log</option>
-					<option value="ActionTime">Action Log</option>
-					<option value="timeStamp">Authentication Log</option>
-<!-- 					<option value="dateofprovisioning">Date Of Provisioning</option> -->
-<!-- 					<option value="createdDate">Created Date</option>								 -->
-<!-- 					<option value="processDate">Process Date</option> -->
-<!-- 					<option value="eventDate">Event Date</option> -->
-<!-- 					<option value="transactiontime">Transaction Time</option> -->
-				</select>
-				</td>
-			</tr>
-			<tr align="left">
-				<td>
+<div class="card">
+<form id="purgeDataForm" action="<%= purgeUrl %>" method="POST">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="PURGE_DATA" /></h4>
+  	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<div class="row">
+					<label style="white-space: nowrap;" ><liferay-ui:message key="TABLE_NAME" /></label>
+				</div>
+				<div class="row">
+					<select name="tableNamePurge" id="tableNamePurge">										
+						<option value="AccountingLog">Accounting Log</option>
+						<option value="ActionLog">Action Log</option>
+						<option value="AuthenticationLog">Authentication Log</option>
+						<!-- changes as per  Bug 14477 - Provisioning Logs: 'ProvisioningLogs' table should be available for purging -->
+	<!-- 					<option value="provisioninglogs">Provisioning Logs</option>							 -->
+	<!-- 					<option value="Notifications">Notification F\W Logs</option>							 -->
+	<!-- 					<option value="NotificationLogs">Notification F\W Processing Logs</option> -->
+	<!-- 					<option value="OperationsHistory">Operations History</option> -->
+	<!-- 					<option value="externaltransactionlog">External Transaction Logs</option> -->
+					</select>
+					<select name="columnNamePurge" id="columnNamePurge" style="display: none;">										
+						<option value="acctDate">Accounting Log</option>
+						<option value="ActionTime">Action Log</option>
+						<option value="timeStamp">Authentication Log</option>
+	<!-- 					<option value="dateofprovisioning">Date Of Provisioning</option> -->
+	<!-- 					<option value="createdDate">Created Date</option>								 -->
+	<!-- 					<option value="processDate">Process Date</option> -->
+	<!-- 					<option value="eventDate">Event Date</option> -->
+	<!-- 					<option value="transactiontime">Transaction Time</option> -->
+					</select>
+				</div>
+			</div>
+			<div class="col-md-4 pb-2">
+				<div class="row">
 					<label style="white-space: nowrap;"><liferay-ui:message key="PURGE_TO_DATE" /></label>																						
-				</td>
-				<td>
+				</div>
+				<div class="row">
 					<input type="text" class="toDate"  readonly="readonly" name="purgeToDate" size="23">	
-				</td>
-			</tr>
-			<tr align="left">
-				<td colspan="2">
-					<br />						
-					<hr/>
-					<br/>
-					<div class="actions">
-						<input id="delete-button"  class="delete-button"  type="submit" value="<liferay-ui:message key="CLEAN_DATA" />" 
-							onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"/>
-						<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
-						<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
-					</div>
-				</td>
-				
-			</tr>
-		</table>
-	</form>
-</fieldset>
-
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+			<input id="delete-button"  class="delete-button"  type="submit" value="<liferay-ui:message key="CLEAN_DATA" />" 
+				onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"/>
+			<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
+			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
+	</div>
+</form>
+</div>
