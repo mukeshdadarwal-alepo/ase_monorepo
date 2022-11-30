@@ -153,8 +153,8 @@
 		Actions,
 		null"
 	searchColumns="
-		[hf]table.b.subSystemIndex,
-		[hf]table.b.configGroup,
+		table.b.subSystemIndex,
+		table.b.configGroup,
 		table.b.configKey,
 		table.b.configValue,
 		table.b.valueType"
@@ -176,6 +176,12 @@
 	 <searchColumnValues columnName="table.b.configGroup">
           =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
+	 <searchColumnCriterias columnName="table.b.subSystemIndex">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.b.configGroup">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
 	<fnrender columnIndex="1">
 		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
 	</fnrender>
