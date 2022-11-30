@@ -41,7 +41,7 @@
 	<div class="d-flex flex-column flex-fill" id="wrapper">
 		<#if show_header>
 			<header id="banner">
-				<div class="navbar navbar-classic navbar-top py-3" id="header-wrapper">
+				<div class="navbar navbar-classic navbar-top py-3 px-0" id="header-wrapper">
 					<div class="container-fluid user-personal-bar nav_ht">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
@@ -55,13 +55,9 @@
 							<#assign preferences = freeMarkerPortletPreferences.getPreferences({"portletSetupPortletDecoratorId": "barebone", "destination": "/search"}) />
 
 							<div class="autofit-col autofit-col-expand">
-								<#if show_header_search>
-									<div class="justify-content-md-end mr-4 navbar-form" role="search">
-										<@liferay.search_bar default_preferences="${preferences}" />
-									</div>
-								</#if>
+								
 							</div>
-							<div class="autofit-col pl-2 mr-2 vertical-bar">
+							<div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
 								<@liferay_portlet["runtime"]
 												defaultPreferences=default_preferences
 												portletProviderAction=portletProviderAction.VIEW
@@ -79,7 +75,7 @@
 					</div>
 				</div>
 
-				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3" id="navbar-wrapper" >
+				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper" >
 					<div class="container-fluid px-0">
 						<a class="${logo_css_class} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url}" rel="nofollow">
 							<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
