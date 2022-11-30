@@ -73,7 +73,7 @@
                        <label> <liferay-ui:message key="DATA_FILE"/>
                         <font color="red">*</font> (Only *.txt file)</label>
                      </td>
-                     <td><input type="file" name="<portlet:namespace/>dataFile" class="required" accept="txt"></td>
+                     <td><input type="file" name="<portlet:namespace/>dataFile" class="required" accept="*.txt"></td>
                   </tr>
                   <tr>
                      <td >
