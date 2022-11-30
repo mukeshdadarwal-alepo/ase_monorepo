@@ -317,6 +317,7 @@ public class DataTableTag extends DataTableTagAttributes
                             searchColumnName = searchColumnName.replace(ipConstant, StringPool.BLANK);
                             searchClass = "ipAddress";
                         }
+                        //TODO : Hides Search Criteria before Input fields
                         if (searchColumnName.contains("[hf]"))
                         {	
                         	selectTextBuilder.setLength(0);
@@ -439,7 +440,7 @@ public class DataTableTag extends DataTableTagAttributes
                 }
                 else
                 {
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage)));
+                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage +"_FROM")));
                     out.append(String.format(
                             "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
@@ -447,7 +448,7 @@ public class DataTableTag extends DataTableTagAttributes
                             "<div class=\"col-md-4\"><label>%s</label><br/>" + "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\">" + "<option value=\"le\">Less Than Equals</option>"
                                     + "</select><input type=\"text\" class=\"toDate search"
                                     + " sqlDate inp-bdr-rad\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
-                            getLanguageValue("TO"), searchColumnToId, searchColumnName, searchColumnToId));
+                            getLanguageValue(searchColumnLanguage +"_TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
                             && getDataColumnToAddDefaultDateSerach() != null
                             && getDataColumnToAddDefaultDateSerach().equalsIgnoreCase(searchColumnName))
