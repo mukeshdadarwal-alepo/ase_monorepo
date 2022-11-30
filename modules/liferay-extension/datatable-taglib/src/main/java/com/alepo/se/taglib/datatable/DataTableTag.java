@@ -257,7 +257,7 @@ public class DataTableTag extends DataTableTagAttributes
     private void getSearchTableHTMLForm(StringBuilder out, String prefString)
     {
         String searchFormId = tableIdentifier + "-search";
-        out.append(String.format("<form id=\"%s\" class=\"searchForm\"> <div class=\"form-group\">  <div class=\"row\">", searchFormId));
+        out.append(String.format("<form id=\"%s\" class=\"searchForm\"> <div class=\"form-group\">  <div class=\"row px-4\">", searchFormId));
         String searchColumnArray[] = StringUtils.split(getSearchColumns(), ",");
         searchColumnArray = mergeSearchConditions(searchColumnArray, prefString);
         String searchColumns = StringUtils.join(searchColumnArray, ",");
@@ -302,10 +302,6 @@ public class DataTableTag extends DataTableTagAttributes
                     }
                     else
                     {	
-                    	StringBuilder selectTextBuilder = new StringBuilder(
-                                 "<option value=\"eq\">Is</option><option value=\"sw\">StartsWith</option><option value=\"ew\">EndsWith</option><option value=\"like\">Contains</option><option value=\"ne\">Not Equals</option>");
-                    	boolean isHiddenCriteria = false;
-                    	String hiddenTextTmp = StringPool.BLANK;
                         String searchColumnId = searchColumnLanguage.toUpperCase();
                         if (searchColumnNameTmp.length > 1)
                         {
@@ -316,15 +312,7 @@ public class DataTableTag extends DataTableTagAttributes
                         {
                             searchColumnName = searchColumnName.replace(ipConstant, StringPool.BLANK);
                             searchClass = "ipAddress";
-                        }
-                        //TODO : Hides Search Criteria before Input fields
-                        if (searchColumnName.contains("[hf]"))
-                        {	
-                        	selectTextBuilder.setLength(0);
-                            isHiddenCriteria = true;
-                            searchColumnName = searchColumnName.replace("[hf]", StringPool.BLANK);
-                            hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
-                        }
+                        }       
                         if (searchColumnName.contains(aipConstant))
                         {
                             searchColumnName = searchColumnName.replace(aipConstant, StringPool.BLANK);
@@ -332,6 +320,9 @@ public class DataTableTag extends DataTableTagAttributes
                         }
                         searchColumnName = searchColumnName.replaceAll("@.*$", StringPool.BLANK);
                         searchColumnId = searchColumnId.replaceAll("@.*$", StringPool.BLANK);
+                        boolean isHiddenCriteria = false;
+                        StringBuilder selectTextBuilder = new StringBuilder(
+                                "<option value=\"eq\">Is</option><option value=\"sw\">StartsWith</option><option value=\"ew\">EndsWith</option><option value=\"like\">Contains</option><option value=\"ne\">Not Equals</option>");
                         if (searchColumnCriterias.containsKey(searchColumnName))
                         {
                             selectTextBuilder.setLength(0);
@@ -348,9 +339,14 @@ public class DataTableTag extends DataTableTagAttributes
                                 selectTextBuilder.append(String.format("<option value=\"%s\">%s</option>", optVal[0], optVal[1]));
                             }
                         }
+                        String hiddenTextTmp = StringPool.BLANK;
+                        if (isHiddenCriteria)
+                        {
+                            hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
+                        }
                         StringBuilder selectValueText = new StringBuilder(
-                                String.format("<input class=\"search %s\" type=\"text\" size=\"25\" name=\"%s\" searchCondition=\"%s\">", searchClass,
-                                        searchColumnName, searchColumnId));
+                                String.format("<input class=\"search %s\" type=\"text\" size=\"25\" name=\"%s\" searchCondition=\"%s\" %s>", searchClass,
+                                        searchColumnName, searchColumnId,hiddenTextTmp));
                         if (searchColumnValues.containsKey(searchColumnName))
                         {
                             String searchValue = GetterUtil.getString(searchColumnValues.get(searchColumnName)).trim();
@@ -365,7 +361,7 @@ public class DataTableTag extends DataTableTagAttributes
                                 selectTextBuilder.append("<option value=\"in\">IN</option>");
                                 isHiddenCriteria = true;
                             }
-                            if (selectTextBuilder.length() == 0 || isHiddenCriteria)
+                            if (isHiddenCriteria)
                             {
                                 hiddenTextTmp = "style=\"border-top-right-radius: 4px;border-bottom-right-radius: 4px;\"";
                             }
@@ -380,10 +376,10 @@ public class DataTableTag extends DataTableTagAttributes
                             selectValueText.append("</select>");
                         }
                         if (selectTextBuilder.length() > 0)
-                        {
+                        {	
                             if (isHiddenCriteria)
                             {
-                                hiddenTextTmp = "style=\"display:none\"";
+                                hiddenTextTmp = "style=\"display:none \"";
                             }
                             out.append(String.format(
                                     "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
