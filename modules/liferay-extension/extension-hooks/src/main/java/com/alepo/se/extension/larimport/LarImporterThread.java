@@ -154,7 +154,7 @@ public class LarImporterThread implements Runnable
             Group group = groupList.get(0);
             try
             {
-                List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), true);
+                List<Layout> layoutList = LayoutLocalServiceUtil.getLayouts(group.getGroupId(), false);
                 _log.warn(layoutList.size() + " layout records found for guest site  !");
                 _log.info("Waiting for a second before lar import!");
                 Thread.sleep(1000);
