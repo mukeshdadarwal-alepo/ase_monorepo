@@ -17,7 +17,6 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
-import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -34,7 +33,7 @@ public class LarImportHelper
 {
 
     private static final Log _log = LogFactoryUtil.getLog(LarImportHelper.class);
-    private static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
+    static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
     private ExecutorService executor = Executors.newSingleThreadExecutor();
     public static LarImportHelper instance = null;
 
@@ -61,11 +60,10 @@ public class LarImportHelper
         {
             User user = PortalUtil.getUser(request);
             _log.info("Please wait while the menu lar is being imported, it might take some time. Initiated by:" + user.getScreenName());
-            String communityLar = PropsUtil.get("default.group.admin.private.layouts.lar");
-            File larFile = new File(communityLar);
-            if (larFile.exists())
+            String defaultScrenName = PropsUtil.get("default.admin.screen.name");
+            if (defaultScrenName.equalsIgnoreCase(user.getScreenName()))
             {
-                importLar(user, larFile, response);
+                importLar(user, response);
             }
         }
         catch (RuntimeException | PortalException ex)
@@ -75,7 +73,7 @@ public class LarImportHelper
     }
 
 
-    public void importLar(User user, File larFile, HttpServletResponse response)
+    public void importLar(User user, HttpServletResponse response)
     {
         Thread thread = new Thread(() -> {
             try
@@ -86,7 +84,7 @@ public class LarImportHelper
             {
                 e.printStackTrace();
             }
-            Future<?> future = startImportTask(user, larFile, response);
+            Future<?> future = startImportTask(user, response);
             while (!future.isDone())
             {
                 _log.info("Import lar is in progress, please do not stop the server, next update in 5 seconds...");
@@ -152,10 +150,10 @@ public class LarImportHelper
     }
 
 
-    public Future<?> startImportTask(User user, File larFile, HttpServletResponse response)
+    public Future<?> startImportTask(User user, HttpServletResponse response)
     {
         createSiteGroup(user);
-        Runnable task = new Thread(new LarImporterThread(user, larFile, response));
+        Runnable task = new Thread(new LarImporterThread(user, response));
         return executor.submit(task);
     }
 }
