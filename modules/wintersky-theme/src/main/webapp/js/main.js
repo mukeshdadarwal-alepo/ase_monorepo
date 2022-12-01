@@ -231,13 +231,10 @@ Liferay.on('allPortletsReady', function() {
         navbar_expand: 'lg'
     };
     $.fn.bootnavbar = function() {
-    	console.log('in custom js for navigation');
-        var screen_width = $(document).width();
-        console.log('evaluate condition ' + (screen_width >= defaults.lg));
+    	var screen_width = $(document).width();
         if(screen_width >= defaults.lg){
             $(this).find('.dropdown').hover(function() {
-            	console.log('1 dropdown hover');
-                $(this).addClass('show');
+            	$(this).addClass('show');
                 $(this).find('.dropdown-menu').first().addClass('show').addClass('animated fadeIn').one('animationend oAnimationEnd mozAnimationEnd webkitAnimationEnd', function () {
                     $(this).removeClass('animated fadeIn');
                 });
@@ -248,7 +245,6 @@ Liferay.on('allPortletsReady', function() {
         }
 
         $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
-        	console.log('2 dropdown-menu dropdown-toggle');
           if (!$(this).next().hasClass('show')) {
             $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
           }
@@ -256,7 +252,6 @@ Liferay.on('allPortletsReady', function() {
           $subMenu.toggleClass('show');
 
           $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
-        	  console.log('3 dropdown-submenu .show');
             $('.dropdown-submenu .show').removeClass("show");
           });
 
