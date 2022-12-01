@@ -15,7 +15,6 @@ import com.liferay.portal.kernel.model.Layout;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
 
@@ -25,17 +24,23 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import javax.servlet.http.HttpServletResponse;
+
 
 public class LarImporterThread implements Runnable
 {
 
     private static final Log _log = LogFactoryUtil.getLog(LarImporterThread.class);
     File larFile;
+    User user;
+    HttpServletResponse response;
 
 
-    public LarImporterThread(File larFile)
+    public LarImporterThread(User user, File larFile, HttpServletResponse response)
     {
         this.larFile = larFile;
+        this.user = user;
+        this.response = response;
     }
 
 
@@ -43,11 +48,10 @@ public class LarImporterThread implements Runnable
     public void run()
     {
         importLar("admin");
-        // importLar("Guest");
     }
 
 
-    private void importLar(String groupName)
+    public void importLar(String groupName)
     {
         List<Group> groupList = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
                 .filter(grp -> groupName.equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
@@ -62,7 +66,7 @@ public class LarImporterThread implements Runnable
                 _log.info("Waiting for 5 seconds before lar import!");
                 Thread.sleep(5000);
                 _log.info("Resuming lar import after waiting for 5 seconds !");
-                importLarFile(group, this.larFile);
+                importPrivateCommunityLar(group);
             }
             catch (InterruptedException e)
             {
@@ -72,14 +76,13 @@ public class LarImporterThread implements Runnable
     }
 
 
-    private void importLarFile(Group group, File larFile)
+    private void importPrivateCommunityLar(Group group)
     {
         try
         {
-            _log.info("Importing lar file:" + larFile);
-            User user = UserLocalServiceUtil.getUser(group.getCreatorUserId());
-            Map<String, Serializable> importLayoutSettingsMap = ExportImportConfigurationSettingsMapFactoryUtil.buildImportLayoutSettingsMap(user,
-                    group.getGroupId(), true, null,
+            _log.info("Importing lar file:" + this.larFile);
+            Map<String, Serializable> importLayoutSettingsMap = ExportImportConfigurationSettingsMapFactoryUtil.buildImportLayoutSettingsMap(
+                    this.user, group.getGroupId(), true, null,
                     HashMapBuilder.put(PortletDataHandlerKeys.PERMISSIONS, new String[]{Boolean.TRUE.toString()})
                             .put(PortletDataHandlerKeys.PORTLET_DATA, new String[]{Boolean.TRUE.toString()})
                             .put(PortletDataHandlerKeys.LOGO, new String[]{Boolean.TRUE.toString()})
@@ -107,8 +110,8 @@ public class LarImporterThread implements Runnable
                             .put("PORTLET_DATA_com_liferay_layout_admin_web_portlet_GroupPagesPortlet", new String[]{Boolean.TRUE.toString()})
                             .put("privateLayout", new String[]{Boolean.TRUE.toString()}).build());
             ExportImportConfiguration exportImportConfiguration = ExportImportConfigurationLocalServiceUtil.addDraftExportImportConfiguration(
-                    user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
-            ExportImportLocalServiceUtil.importLayouts(exportImportConfiguration, larFile);
+                    this.user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
+            ExportImportLocalServiceUtil.importLayouts(exportImportConfiguration, this.larFile);
             _log.info("Lar file imported successfully for group " + group.getGroupKey());
             //
             // Update group
