@@ -25,7 +25,7 @@ mkdir -p $DIST_HOME/ase
 cp $1 $DIST_HOME
 cd $DIST_HOME
 echo "Extracting $1 to $DIST_HOME/ase"
-tar -xf $1 -C ./ase
+tar -xzf $1 -C ./ase
 
 
 #########################################
