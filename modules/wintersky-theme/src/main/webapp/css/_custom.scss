@@ -109,8 +109,7 @@ body {
 
 #footer {
 	background-color: $complementary-color;
-	color: #fff;
-	margin-top: 1rem;
+	color: #272833;;
 
 	>.container {
 		padding-bottom: 3rem;
@@ -304,10 +303,11 @@ table.dataTable thead th {
 }
 
 #footer {
-    background-color: #446780;
+    background-color: #ffffff;
 }
 .license_expiration_message{
 	font-weight: 500;
+	color: #272833;
 }
 input.dateTime  {
     text-align: left !important;
@@ -326,3 +326,10 @@ input.dateTime  {
 .emssearch .btn:focus, .btn.focus {
     box-shadow: none;
    }
+.footer-text-color{
+	color: #272833;
+}
+#footer a:hover{
+	color: #e2364d;
+    text-decoration: none;
+}

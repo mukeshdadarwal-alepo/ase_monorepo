@@ -231,10 +231,11 @@ Liferay.on('allPortletsReady', function() {
         navbar_expand: 'lg'
     };
     $.fn.bootnavbar = function() {
-    	var screen_width = $(document).width();
+        var screen_width = $(document).width();
+        console.log('evaluate condition ' + (screen_width >= defaults.lg));
         if(screen_width >= defaults.lg){
             $(this).find('.dropdown').hover(function() {
-            	$(this).addClass('show');
+                $(this).addClass('show');
                 $(this).find('.dropdown-menu').first().addClass('show').addClass('animated fadeIn').one('animationend oAnimationEnd mozAnimationEnd webkitAnimationEnd', function () {
                     $(this).removeClass('animated fadeIn');
                 });

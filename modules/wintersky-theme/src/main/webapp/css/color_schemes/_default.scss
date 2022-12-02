@@ -859,3 +859,8 @@ border-bottom: 2px solid #f3f3f3;
 .login-container .taglib-text ,.login-container .input-checkbox-wrapper {
     margin-left: 5px;
 }
+
+.ui-datepicker-current-day .ui-state-default.ui-state-active{
+    background-color: #9e9e9e !important;
+    border: 1px solid #000000 !important;
+}
