@@ -1,5 +1,6 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<script type="text/javascript" language="javascript" src="/o/import-export/js/formatting.js"></script>
 <%
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
@@ -44,7 +45,7 @@
 </script>
 
 <div class="card uploadContentsDiv">
- <form id="alepo-usersimport-form" class="crudform" enctype="multipart/form-data" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
+<form id="alepo-usersimport-form" class="crudform" enctype="multipart/form-data" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
   <h4 class="alepo-card-header generic-text-color"> <liferay-ui:message key="IMPORT_DATA"/></h4>
   	  <div class="alepo-card-body taglib-search-iterator">
 		      <div class="row px-4 pb-2">
@@ -59,8 +60,10 @@
                   for (Map.Entry<String, String> entry : importOperations.entrySet())
                 { %>
                   <option value="<%=entry.getKey() %>"><%=entry.getValue() %></option>
+                  console.log("Key: " + <%=entry.getKey() %> + "value " + <%=entry.getValue() %>);
                 <% }} %>                           
               </select>
+              
               <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none">View Template</a>
             </div>
           </div>
@@ -69,7 +72,7 @@
               <label> <liferay-ui:message key="DATA_FILE"/><font color="red">*</font> (Only *.txt file)</label>
             </div>
             <div class="col-md-3">
-              <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="*.txt">
+              <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
             </div>
           </div>
           <div class="row px-4 pb-4">

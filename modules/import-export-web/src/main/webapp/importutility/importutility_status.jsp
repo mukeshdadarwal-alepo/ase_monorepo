@@ -93,10 +93,10 @@
   <h4 class="alepo-card-header generic-text-color"><label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label></h4>
   		<div class="alepo-card-body" style="min-height: 260px;">
 				<div class="row px-4">
-					<div class="col-md-6">
+					<div class="col-md-3">
 						 <label><liferay-ui:message key="BATCHIMPORT_STATUSINFO"/></label>
 					</div>
-					<div class="col-md-6">
+					<div class="col-md-9">
 						 <span id="importInfo_<%=batchImportStatusObj.getBatchImportLogIndex() %>">
             	<%=batchImportStatusObj.getImportInfo() %>
             </span>
