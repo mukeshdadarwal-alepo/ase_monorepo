@@ -14,12 +14,13 @@
    //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "getImportStatus");   
    
+	renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
    //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
 	 
 %>
 <div class="container-fluid">
 <div class="row">
-	<div class="col-md-6">
+	<div class="col-md-6 pl-0">
 		<div class="card">
   <h4 class="alepo-card-header generic-text-color"><label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label></h4>
   		<div class="alepo-card-body">
@@ -77,7 +78,7 @@
        		  	 	<input type="button" class="remove-button btn btn-danger" onclick="return cancelImport('<%=batchImportStatusObj.getBatchImportLogIndex() %>')" id="cancel_button_<%=batchImportStatusObj.getBatchImportLogIndex() %>" value="<liferay-ui:message key="BATCHIMPORT_CANCELIMPORT" />"/>
        		  	 <% } %>       		  	 
        		  	<% if(!fromimport){ %>
-       		  	 	<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+									<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
        		  	 <% } %>
        		  	  <% if(fromDeleteSubscriber){ %>
                   <input id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()" value="<liferay-ui:message key="BACK" />" />
@@ -88,7 +89,7 @@
       </div>
 </div>
 	</div>
-	<div class="col-md-6">
+	<div class="col-md-6 pr-0">
 		<div class="card">
   <h4 class="alepo-card-header generic-text-color"><label><liferay-ui:message key="BATCHIMPORT_DETAILS"/></label></h4>
   		<div class="alepo-card-body" style="min-height: 260px;">

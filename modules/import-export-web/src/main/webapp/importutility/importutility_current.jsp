@@ -9,6 +9,8 @@
 	renderURL3.setParameter("CMD", "edit");
 	renderURL3.setParameter("mvcPath", "/importutility/importutility_status.jsp");
 	
+	renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
+	
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
    if(!runningJobs.isEmpty()){
    %>
@@ -41,7 +43,7 @@
 			</ul>
 			</div>
 			<div class="actions alepo-card-footer p-3 mx-2">
-				<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+				<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
 			</div>
 		</div>
 	</div>
@@ -58,7 +60,7 @@
 						</div>
 					</div>
 					<div class="actions alepo-card-footer p-3 mx-2">
-						<input id="cancel-button" type="button" class="cancel" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="BACK" />" />
+						<input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="BACK" />" onClick="location.href='<%=renderURL.toString()%>'"/>
 					</div>
 				</div>
 				<% 

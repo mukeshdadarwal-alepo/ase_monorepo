@@ -8,6 +8,8 @@
    //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "import");
    
+  renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
+
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	renderURL2.setParameter("CMD", "viewtemplate");
@@ -105,8 +107,8 @@
       <div class="actions alepo-card-footer p-3 mx-2">
         <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
         <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
-        <input id="cancel-button" type="button" class="back" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="CANCEL" />" /> 
-	    </div>
+        <input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+      </div>
 </form>
 </div>
 <div id="importStatusDiv"></div>
