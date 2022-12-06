@@ -16,7 +16,7 @@
    
 	renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
    //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
-	 
+
 %>
 <div class="container-fluid">
 <div class="row">
@@ -117,9 +117,9 @@ function pushfunction(form, data){
 <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
    datatableColumns="
 	   table.BatchImportedRecords.RecordIndex,
+	   table.BatchImportedRecords.RecordData,
 	   table.BatchImportedRecords.ErrorCode,
-	   table.BatchImportedRecords.ErrorMessage,	
-	   table.BatchImportedRecords.RecordData"
+	   table.BatchImportedRecords.ErrorMessage"
    sDom = '<\"alptabletop\"l>r<\"alptablewrapper\"t>ip<\"alptablebottom\">'	   	
    languageKeyPrefix="BATCHIMPORTROWS"
    addUpdateWithPopup="false"
@@ -129,13 +129,14 @@ function pushfunction(form, data){
    entityClass="<%=BatchImportedRecords.class.getName() %>"
    sAjaxSource="<%=cleanResourceURL.toString() %>"
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-   queryId="importlogs.recordslist">
-   <fnrender columnIndex="1">
+   queryId="importlogs.recordslist"
+   hidddenColumnsIndex="0">
+   <fnrender columnIndex="2">
       return row['ErrorCode'];
    </fnrender>
 </alepo-datatable:datatable>
 <script>
-   jQuery(document).ready(function() {		
+   jQuery(document).ready(function() {	
 	 <% if(batchImportStatusObj.getStatus() == 1){ %>		 	
 	 	updateImportStatus('<%=batchImportStatusObj.getBatchImportLogIndex() %>');
 	 <% }else if(fromimport){%>
