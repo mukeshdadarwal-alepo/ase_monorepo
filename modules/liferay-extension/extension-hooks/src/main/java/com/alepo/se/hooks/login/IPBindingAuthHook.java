@@ -73,7 +73,9 @@ public class IPBindingAuthHook implements Authenticator
         User user = null;
         try
         {
+            _log.info("Before getUserByEmailAddress");
             user = UserLocalServiceUtil.getUserByEmailAddress(companyId, emailAddress);
+            _log.info("After getUserByEmailAddress");
         }
         catch (PortalException e)
         {
