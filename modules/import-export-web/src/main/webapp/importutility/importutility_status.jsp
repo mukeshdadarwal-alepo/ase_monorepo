@@ -16,7 +16,6 @@
    
 	renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
    //String pushVariables = "table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
-
 %>
 <div class="container-fluid">
 <div class="row">
@@ -111,7 +110,7 @@
 <div style="clear:both"></div>
 <script type="text/javascript">
 function pushfunction(form, data){
-       data['appFilter'] = "table.BatchImportedRecords.BatchImportLogIndex:"+ <%=batchImportStatusObj.getBatchImportLogIndex()%>
+       data['appFilter'] = "table.BatchImportedRecords.BatchImportLogIndex:"+ <%=batchImportStatusObj.getBatchImportLogIndex()%> + ",table.BatchImportedRecords.ErrorCode:0:!="   ; 
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
