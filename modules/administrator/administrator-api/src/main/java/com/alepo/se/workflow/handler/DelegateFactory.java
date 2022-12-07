@@ -49,14 +49,13 @@ public class DelegateFactory
      */
     public RequestProcessorAbstract getArgumentBasedRequestProcessor(String className, String constParam, String operationName) throws Exception
     {
-        _logger.info("OperationName=" + operationName + ", delegateClass=" + className);
         _logger.trace("OperationName=" + operationName + ", delegateClass=" + className + ", delegateParam=" + constParam);
         if (_processorMap.containsKey(className))
         {
             Map<String, RequestProcessorAbstract> map = _processorMap.get(className);
             if (map.containsKey(constParam))
             {
-                _logger.info("Factory already contains a instance with same characteristic, hence returning same");
+                _logger.debug("Factory already contains a instance with same characteristic, hence returning same");
                 return map.get(constParam);
             }
         }
@@ -74,14 +73,14 @@ public class DelegateFactory
         }
         if (_processorMap.containsKey(className))
         {
-            _logger.debug("Delegate already present in factory appending instance of new characteristcs : config: " + constParam + ", delegate: "
+            _logger.trace("Delegate already present in factory appending instance of new characteristcs : config: " + constParam + ", delegate: "
                     + className);
             Map<String, RequestProcessorAbstract> map = _processorMap.get(className);
             map.put(constParam, requestProcessorAbstract);
         }
         else
         {
-            _logger.debug("Adding delegate to factory with '" + constParam + "' config, className: " + className + "[" + constParam + "]");
+            _logger.trace("Adding delegate to factory with '" + constParam + "' config, className: " + className + "[" + constParam + "]");
             Map<String, RequestProcessorAbstract> map = new HashMap<String, RequestProcessorAbstract>();
             map.put(constParam, requestProcessorAbstract);
             _processorMap.put(className, map);
