@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.util.PropsValues;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentSkipListMap;
@@ -103,10 +104,14 @@ public final class SqlQueriesUtil
      */
     public Map<String, String> fetchQueriesFromDataBase()
     {
-        if (queryMap.isEmpty() || clusteredCacheManager.isCacheRefreshed(SqlQuery.class.getName()))
+        if (queryMap.isEmpty() || (PropsValues.CLUSTER_LINK_ENABLED && clusteredCacheManager.isCacheRefreshed(SqlQuery.class.getName())))
         {
             this.queryMap = SqlQueryLocalServiceUtil.getSQLMapByDatabaseType(DBManagerUtil.getDB().getDBType().getName());
-            clusteredCacheManager.put(SqlQuery.class.getName(), SqlQuery.class.getName());
+            // If cluster is enabled then only change cache.
+            if (PropsValues.CLUSTER_LINK_ENABLED)
+            {
+                clusteredCacheManager.put(SqlQuery.class.getName(), SqlQuery.class.getName());
+            }
         }
         return queryMap;
     }

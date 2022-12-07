@@ -325,7 +325,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             responseMap.put("rowMap", rowMap);
             delegateResponse.putKeyparamMap(responseMap);
-            getTotalMatchedRecordsCount(delegateResponse, totalRecordsQuery);
+            getTotalMatchedRecordsCount(delegateResponse, totalRecordsQuery, rowMap.length);
             logger_.trace("{ responseMap: " + responseMap + " }");
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
@@ -354,20 +354,26 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
-    private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String totalRecordsQuery)
-            throws SystemException, QueryNotFoundException
+    private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String totalRecordsQuery, long totalRecords)
     {
         boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
         if (returnTotalRecordsCount)
         {
-            QueryContext queryContext = new QueryContextImpl(_query);
-            queryContext.setCustomQuery(totalRecordsQuery);
-            queryContext.setStartCount(0);
-            queryContext.setMaxCount(1);
-            List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-            long totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
-            delegateResponse.setValue("totalRecords", totalRecords);
+            try
+            {
+                QueryContext queryContext = new QueryContextImpl(_query);
+                queryContext.setCustomQuery(totalRecordsQuery);
+                queryContext.setStartCount(0);
+                queryContext.setMaxCount(1);
+                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+            }
+            catch (SystemException | QueryNotFoundException e)
+            {
+                logger_.warn("Failed to get total records count :" + e.getMessage());
+            }
         }
+        delegateResponse.setValue("totalRecords", totalRecords);
     }
 
 

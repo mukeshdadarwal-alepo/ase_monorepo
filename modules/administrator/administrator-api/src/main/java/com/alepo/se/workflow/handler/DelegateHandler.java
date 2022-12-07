@@ -37,6 +37,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.util.PropsValues;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -291,7 +292,7 @@ public class DelegateHandler implements DelegateHandlerService
             // Checking if the pipeline cache is empty. If it empty then reinitialize.
             // Pipeline cache might can be empty as a result of pipeline re-intialization
             // on the other node in the cluster
-            if (clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
+            if (PropsValues.CLUSTER_LINK_ENABLED && clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
             {
                 delegateHandlerSingleTon.delegateOperationMap.clear();
                 initializePipeline();
