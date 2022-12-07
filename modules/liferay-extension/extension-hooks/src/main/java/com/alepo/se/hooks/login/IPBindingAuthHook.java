@@ -73,9 +73,9 @@ public class IPBindingAuthHook implements Authenticator
         User user = null;
         try
         {
-            _log.info("Before getUserByEmailAddress");
+            _log.debug("Before getUserByEmailAddress");
             user = UserLocalServiceUtil.getUserByEmailAddress(companyId, emailAddress);
-            _log.info("After getUserByEmailAddress");
+            _log.debug("After getUserByEmailAddress");
         }
         catch (PortalException e)
         {
@@ -123,7 +123,9 @@ public class IPBindingAuthHook implements Authenticator
         _log.debug("finding user By Screen name:-- " + screenName);
         try
         {
+            _log.debug("Before getUserByScreenName");
             user = UserLocalServiceUtil.getUserByScreenName(companyId, screenName);
+            _log.debug("After getUserByScreenName");
         }
         catch (PortalException e)
         {
@@ -161,7 +163,9 @@ public class IPBindingAuthHook implements Authenticator
         _log.debug("finding  user by user Index " + userId);
         try
         {
+            _log.debug("Before getUser");
             user = UserLocalServiceUtil.getUser(userId);
+            _log.debug("After getUser");
         }
         catch (PortalException e)
         {
