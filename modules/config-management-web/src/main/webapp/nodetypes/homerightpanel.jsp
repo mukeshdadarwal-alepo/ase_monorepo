@@ -48,7 +48,7 @@
 							<%=nodetype.getTypeName() %>
 						</a>
 				</div>
-				<div id="collapse-<%=nodetype.getTypeName() %>" class="collapse" data-parent="#alepo-users-accordion">
+				<div id="collapse-<%=nodetype.getTypeName() %>" class="collapse show" data-parent="#alepo-users-accordion">
 					<div class="card-body">
 						<div class="row">
 							<%
