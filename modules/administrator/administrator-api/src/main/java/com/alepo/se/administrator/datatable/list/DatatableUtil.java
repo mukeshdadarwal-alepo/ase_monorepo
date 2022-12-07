@@ -65,13 +65,10 @@ public class DatatableUtil
         {
             resultQuery = resultQuery.split("GROUP BY")[0];
         }
-        if (resultQuery.contains(" from "))
+        resultQuery.replace(" from ", " FROM ");
+        if (resultQuery.contains(" FROM "))
         {
-            resultQuery = "select count(*) from " + resultQuery.split("from")[1];
-        }
-        else if (resultQuery.contains(" FROM "))
-        {
-            resultQuery = "select count(*) from " + resultQuery.split(" FROM ")[1];
+            resultQuery = "SELECT count(*) FROM " + resultQuery.substring(resultQuery.indexOf(" FROM ") + 6, resultQuery.length());
         }
         resultQuery = resultQuery.replaceFirst("SELECT_CLAUSE", "1");
         return resultQuery.trim();

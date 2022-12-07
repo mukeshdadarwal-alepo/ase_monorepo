@@ -597,9 +597,8 @@ public final class LicenseValidator implements Runnable
             licensePublicKey = ConfUtil.get("license.key", licensePublicKey);
             validator = new Validator(license_, licensePublicKey);
             validator.setCheckClockTurnback(false);
-            logger.info("License details are validated ");
-            logger.trace("License details : " + license_);
             validator.validate();
+            logger.debug("License details are validated ");
         }
         catch (ValidatorException ex)
         {
