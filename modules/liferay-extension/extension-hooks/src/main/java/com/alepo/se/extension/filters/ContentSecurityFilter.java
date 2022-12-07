@@ -1,6 +1,8 @@
 package com.alepo.se.extension.filters;
 
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.IOException;
 import java.util.Map;
@@ -38,6 +40,7 @@ public class ContentSecurityFilter implements Filter
 {
 
     private volatile FilterConfiguration filterConfiguration;
+    private static Log _logger = LogFactoryUtil.getLog(ContentSecurityFilter.class);
 
 
     @Activate
@@ -56,6 +59,7 @@ public class ContentSecurityFilter implements Filter
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
+        _logger.trace("In doFilter method of ContentSecurityFilter");
         HttpServletResponse httpServletResponse = (HttpServletResponse) servletResponse;
         if (StringUtils.isNotBlank(filterConfiguration.contentSecurityPolicy()))
         {
