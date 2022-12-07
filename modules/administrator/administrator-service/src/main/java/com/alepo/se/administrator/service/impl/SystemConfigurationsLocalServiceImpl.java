@@ -19,6 +19,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.util.PropsValues;
 
 import java.util.List;
 import java.util.Map;
@@ -117,7 +118,7 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
         // SystemConfigurations update
         // on the other node in the same cluster
         if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId) || cacheValues.get(configGroup_SystemId).size() == 0
-                || clusteredCacheManager.isCacheRefreshed(SystemConfigurations.class.getName()))
+                || (PropsValues.CLUSTER_LINK_ENABLED && clusteredCacheManager.isCacheRefreshed(SystemConfigurations.class.getName())))
         {
             synchronized (cacheValues)
             {
@@ -141,7 +142,11 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
                     }
                 }
                 cacheValues.put(configGroup_SystemId, values);
-                clusteredCacheManager.put(SystemConfigurations.class.getName(), SystemConfigurations.class.getName());
+                // If cluster is enabled then only change cache.
+                if (PropsValues.CLUSTER_LINK_ENABLED)
+                {
+                    clusteredCacheManager.put(SystemConfigurations.class.getName(), SystemConfigurations.class.getName());
+                }
             }
         }
         else
