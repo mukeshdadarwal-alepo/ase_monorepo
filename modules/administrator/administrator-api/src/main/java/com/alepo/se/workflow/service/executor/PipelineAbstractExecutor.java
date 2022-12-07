@@ -34,7 +34,6 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
      */
     protected List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName) throws Exception
     {
-        _logger.info("Initializing pipeline on request !");
         return initializeProcessors(processors, operationName, false);
     }
 
