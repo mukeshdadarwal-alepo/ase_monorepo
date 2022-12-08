@@ -348,7 +348,7 @@ public class RestResponse
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
         repObjKeyParam.put("errorCode", getErrorCode());
         repObjKeyParam.put("errorMessage", getErrorMessage());
-        _log.info(" Request Ended !");
+        _log.debug("Rest request ended, returning response !");
         return Response.status(statusCode).entity(repObjKeyParam.toString()).build();
     }
 }
