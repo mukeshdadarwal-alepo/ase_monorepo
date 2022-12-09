@@ -6,6 +6,7 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 echo "* Current directory  : ${pwd}"
 echo "* Current repository : ${REMOTE} "
 echo "* Current branch     : ${BRANCH} "
+git status
 git push origin $BRANCH
 cd modules/
 pwd
