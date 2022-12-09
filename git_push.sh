@@ -2,8 +2,11 @@
 pwd
 echo "---------- Push Of all modules starts ---------------------- "
 REMOTE=$(git config --get remote.origin.url)
-echo "* Current directory  : ${pwd} ------------------------- "
-echo "* Current repository : ${REMOTE} ---------------------- "
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+echo "* Current directory  : ${pwd}"
+echo "* Current repository : ${REMOTE} "
+echo "* Current branch     : ${BRANCH} "
+git push origin $BRANCH
 cd modules/
 pwd
 for directory in *; do
@@ -13,9 +16,9 @@ for directory in *; do
 		REMOTE=$(git config --get remote.origin.url)
 		BRANCH=$(git rev-parse --abbrev-ref HEAD)
 		echo "-------------------------- STATUS -------------------------- "
-		echo "* Current directory  : ${directory} ------------------------- "
-		echo "* Current repository : ${REMOTE} ---------------------------- "
-		echo "* Current branch     : ${BRANCH} ---------------------------- "
+		echo "* Current directory  : ${directory}"
+		echo "* Current repository : ${REMOTE}"
+		echo "* Current branch     : ${BRANCH}"
 		git status
 		echo "---------- Pushing committed changes to remote repos -------- "
 		git push origin $BRANCH
