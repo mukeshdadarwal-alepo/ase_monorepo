@@ -39,7 +39,7 @@ else
 fi
 ####
 if [ -z "$MAX_MEMORY" ]; then
-  echo "Make sure MAX_MEMORY environment variable is set to the required max java memory value. The default value in MB is 4096"
+  echo "Make sure MAX_MEMORY environment variable is set to the required max java memory value. The default value in MB is 8192"
   echo "Exiting .... Please set env variable"
   exit 1
 else
