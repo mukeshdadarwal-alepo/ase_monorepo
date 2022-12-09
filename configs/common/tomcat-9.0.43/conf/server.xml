@@ -96,9 +96,11 @@
          APR (HTTP/AJP) Connector: /docs/apr.html
          Define a non-SSL/TLS HTTP/1.1 Connector on port 8080
     -->
-    <Connector port="8080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               redirectPort="8443" URIEncoding="UTF-8" relaxedQueryChars="[ ]"/>
+    <Connector port="8080" protocol="HTTP/1.1" maxHttpHeaderSize="8192"
+               maxThreads="450" minSpareThreads="75"
+               enableLookups="false" acceptCount="100"
+               connectionTimeout="20000" disableUploadTimeout="true"
+               redirectPort="8443" URIEncoding="UTF-8" server="alepo.com" relaxedQueryChars="[ ]"/>
     <!-- A "Connector" using the shared thread pool-->
     <!--
     <Connector executor="tomcatThreadPool"
