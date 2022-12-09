@@ -411,6 +411,13 @@ public class DelegateContext
     }
 
 
+    public DelegateContext deepClone()
+    {
+        Cloner cloner = new Cloner();
+        return cloner.deepClone(this);
+    }
+
+
     /**
      * Sets the last logged key parameter map.
      */

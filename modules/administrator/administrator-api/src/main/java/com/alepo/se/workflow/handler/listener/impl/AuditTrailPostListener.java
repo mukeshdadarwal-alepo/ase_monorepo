@@ -15,10 +15,8 @@ import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriter
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.alepo.se.workflow.helper.MDCHelper;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
