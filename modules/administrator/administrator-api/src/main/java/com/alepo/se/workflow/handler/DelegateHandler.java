@@ -312,17 +312,19 @@ public class DelegateHandler implements DelegateHandlerService
         }
         catch (LicenseValidationException ex)
         {
-            _logger.error("LicenseValidationException :" + ex.getMessage());
+            _logger.error("Failed to perform operation :" + ex.getMessage());
             _logger.trace(ex);
             response.setStatusKey(operation, BasicErrorCodes.KEY_LICENSE_EXPIRED, ex.getMessage());
         }
         catch (ErrorCodeProcessorException ae)
         {
             response.setStatus(ae);
+            _logger.error("Failed to perform operation :" + ae.getMessage());
         }
         catch (AlepoRollBackException ae)
         {
             response.setStatus(ae);
+            _logger.error("Failed to perform operation :" + ae.getMessage());
         }
         catch (Exception e)
         {
@@ -340,6 +342,7 @@ public class DelegateHandler implements DelegateHandlerService
             {
                 response.setStatusKey(operation, BasicErrorCodes.KEY_UNKNOWN_ERROR);
             }
+            _logger.error("Failed to perform operation :" + e.getMessage());
         }
         finally
         {
@@ -348,6 +351,7 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
+            _logger.info("Operation completed successfully!");
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
@@ -583,7 +587,6 @@ public class DelegateHandler implements DelegateHandlerService
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
-    // TODO : Duplicate method in PipelineWorkflowUtil
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
         User user = null;
