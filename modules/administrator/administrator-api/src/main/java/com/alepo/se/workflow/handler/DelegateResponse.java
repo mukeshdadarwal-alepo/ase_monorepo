@@ -12,6 +12,7 @@ import com.alepo.se.workflow.pojo.Response;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
+import com.rits.cloning.Cloner;
 
 import java.util.Arrays;
 import java.util.HashSet;
@@ -215,6 +216,13 @@ public class DelegateResponse implements DelegateResponseIntf
         response.statusMessage = this.statusMessage;
         response.statusKey = this.statusKey;
         return response;
+    }
+
+
+    public DelegateResponse deepClone()
+    {
+        Cloner cloner = new Cloner();
+        return cloner.deepClone(this);
     }
 
 
