@@ -4,7 +4,6 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
-import com.alepo.se.workflow.handler.DelegateHandler;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -35,13 +34,13 @@ public class SystemUserImportHelper
         {
             List<LogWriterVO> listLogWriterVO = new ArrayList<LogWriterVO>();
             // code added to fetch compulsory services
-            logger.info("File Location defined in catalina.base : " + fileLocation);
+            logger.debug("File Location defined in catalina.base : " + fileLocation);
             File f = new File(fileLocation);
             if (f.exists())
             {
                 List<String> dataFileContent = FileUtils.readContents(f);
                 int dataSize = dataFileContent.size();
-                logger.info("dataSize====" + dataSize);
+                logger.debug("dataSize====" + dataSize);
                 if (dataSize > 1)
                 {
                     String columnListString = dataFileContent.get(0);
@@ -56,9 +55,9 @@ public class SystemUserImportHelper
                     }
                     Set<String> columnsSet = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
                     columnsSet.addAll(columnList);
-                    String[] mandatoryFieldarr = DelegateHandler.getInstance().getProperty("addSystemUserMandatoryCheck").split(",");
+                    String[] mandatoryFieldarr = getSystemUserImportColumnArray();
                     List<String> mandatoryFields = Arrays.asList(mandatoryFieldarr);
-                    logger.info("mandatoryFields ====" + mandatoryFields);
+                    logger.debug("mandatoryFields ====" + mandatoryFields);
                     for (String mandatoryColumn : mandatoryFields)
                     {
                         if (!columnsSet.contains(mandatoryColumn))
@@ -73,9 +72,10 @@ public class SystemUserImportHelper
                     {
                         String dataString = dataFileContent.get(i);
                         String[] data = dataString.split("\\|", -1);
-                        logger.info("columns====" + dataString);
+                        logger.debug("columns====" + dataString);
                         if (columnsSet.size() != data.length)
                         {
+                            logger.debug("In If");
                             LogWriterVO logWriterVO = new LogWriterVO();
                             logWriterVO.setErrorCode("999");
                             logWriterVO.setErrorMessage("Template column size does not match with template data size.");
@@ -84,6 +84,7 @@ public class SystemUserImportHelper
                         }
                         else
                         {
+                            logger.debug("In ELSE");
                             User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
                             LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
                                     CompanyThreadLocal.getCompanyId());
@@ -120,7 +121,7 @@ public class SystemUserImportHelper
                         try
                         {
                             complete_path = LogWriterVO.writeLogFile(listLogWriterVO);
-                            logger.info("adding errorlogs to log file, log file written at :" + complete_path);
+                            logger.debug("adding errorlogs to log file, log file written at :" + complete_path);
                         }
                         catch (Exception e)
                         {
@@ -153,6 +154,29 @@ public class SystemUserImportHelper
             return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
         }
         return new ActionResponseClass(99999, "Unknown Error");
+    }
+
+
+    private String[] getSystemUserImportColumnArray()
+    {
+        try
+        {
+            logger.debug("Trying to get system user column");
+            String columnConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PipelineConfig",
+                    "addSystemUserMandatoryCheck");
+            String[] array = columnConfig.split(",");
+            logger.debug("System user columns : " + array);
+            return array;
+        }
+        catch (Exception e)
+        {
+            logger.warn("Failed to get system user column");
+            String columnConfig = GetterUtil.getString(PropsUtil.get("system.user.import.column"),
+                    "screenname,password,rolename,firstname,lastname,email,userActive,mobile");
+            String[] array = columnConfig.split(",");
+            logger.debug("System user columns : " + array);
+            return array;
+        }
     }
 
     private static final Log logger = LogFactoryUtil.getLog(SystemUserImportHelper.class);

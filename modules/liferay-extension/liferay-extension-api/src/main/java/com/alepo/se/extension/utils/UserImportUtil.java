@@ -3,7 +3,7 @@ package com.alepo.se.extension.utils;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.extension.model.SystemUserExtended;
-import com.alepo.se.extension.service.SystemUserExtendedLocalService;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -65,10 +65,6 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
-import org.osgi.framework.Bundle;
-import org.osgi.framework.BundleContext;
-import org.osgi.framework.FrameworkUtil;
-import org.osgi.util.tracker.ServiceTracker;
 
 
 public class UserImportUtil
@@ -80,8 +76,6 @@ public class UserImportUtil
     private static Log logger = LogFactoryUtil.getLog(UserImportUtil.class);
     /** The name literal. */
     private final String NAME_LITERAL = "name";
-    //
-    SystemUserExtendedLocalService systemUserExtendedLocalService;
 
 
     /**
@@ -89,19 +83,6 @@ public class UserImportUtil
      */
     private UserImportUtil()
     {
-        try
-        {
-            Bundle bundle = FrameworkUtil.getBundle(UserImportUtil.class);
-            BundleContext bundleContext = bundle.getBundleContext();
-            ServiceTracker<SystemUserExtendedLocalService, SystemUserExtendedLocalService> serviceTracker = new ServiceTracker(bundleContext,
-                    SystemUserExtendedLocalService.class, null);
-            serviceTracker.open();
-            systemUserExtendedLocalService = serviceTracker.waitForService(500);
-        }
-        catch (InterruptedException e)
-        {
-            logger.error("Failed to instantiate the KeycloakService!");
-        }
     }
 
 
@@ -112,6 +93,7 @@ public class UserImportUtil
      */
     public static UserImportUtil getInstance()
     {
+        logger.debug("UserImportUtil getInstance");
         return instance;
     }
 
@@ -141,6 +123,7 @@ public class UserImportUtil
      */
     public LogWriterVO importUser(String[] columns, String[] data, long creatorUser, long companyId)
     {
+        logger.debug("LogWriterVO importUser");
         LogWriterVO logWriterVO = new LogWriterVO();
         try
         {
@@ -227,6 +210,7 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
+        logger.debug("addUser(");
         boolean sendEmail = true;
         boolean autoScreenName = false;
         boolean male = true;
@@ -268,14 +252,16 @@ public class UserImportUtil
         try
         {
             extendedUser = (SystemUserExtended) UIHelper.getObject(dataMap, UIHelper.returnEntityIMPL(SystemUserExtended.class));
+            logger.debug("extendedUser  : " + extendedUser);
         }
         catch (ClassNotFoundException e)
         {
         }
         User user = null;
+        logger.debug("serviceContext : " + serviceContext);
         if (serviceContext != null)
         {
-            user = systemUserExtendedLocalService.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
+            user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,
                     emailAddress, openId, LocaleUtil.getDefault(), languageId, timeZoneId, firstName, middleName, lastName, prefixId, suffixId, male,
                     birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, addresses,
                     emailAddresses, phones, websites, announcementsDeliveries, serviceContext, passwordPolicy, extendedUser);
@@ -294,7 +280,7 @@ public class UserImportUtil
                     Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, null);
             extendedUser.setUserId(user.getUserId());
-            systemUserExtendedLocalService.addSystemUserExtended(extendedUser);
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
         }
         boolean userActiveFlag = getBoolean(dataMap, "userActive");
         int status = userActiveFlag ? 0 : 5;
