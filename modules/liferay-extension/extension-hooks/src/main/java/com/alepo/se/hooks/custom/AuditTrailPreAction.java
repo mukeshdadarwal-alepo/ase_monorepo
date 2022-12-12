@@ -37,14 +37,13 @@ public class AuditTrailPreAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        _log.debug("AuditTrailPreAction");
         Set<Entry<String, String[]>> entrySet = lifecycleEvent.getRequest().getParameterMap().entrySet();
         for (Entry<String, String[]> entry : entrySet)
         {
             _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
         } ;
         ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
-        _log.info("ThemeDisplay IsSignedIn :" + themeDisplay.isSignedIn());
+        _log.trace("ThemeDisplay IsSignedIn :" + themeDisplay.isSignedIn());
         try
         {
             User user = PortalUtil.getUser(lifecycleEvent.getRequest());
@@ -52,16 +51,6 @@ public class AuditTrailPreAction implements LifecycleAction
             serviceContext.setUserId(user.getUserId());
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
-            // If this is guest site redirect to admin site
-            /*if (themeDisplay.getSiteGroup().getGroupKey().equalsIgnoreCase("guest") && themeDisplay.isSignedIn()
-                    && !lifecycleEvent.getRequest().getRequestURI().equalsIgnoreCase("/c/portal/logout")
-                    && !user.getScreenName().equalsIgnoreCase("master"))
-            {
-                List<Group> groupList = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
-                        .filter(grp -> "admin".equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
-                if (groupList.size() > 0)
-                    lifecycleEvent.getResponse().sendRedirect(PropsValues.DEFAULT_LANDING_PAGE_PATH);
-            }*/
         }
         catch (Exception e)
         {

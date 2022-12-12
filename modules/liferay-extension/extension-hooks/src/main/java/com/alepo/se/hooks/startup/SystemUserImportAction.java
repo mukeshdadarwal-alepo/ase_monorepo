@@ -19,36 +19,50 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
+@Component(property = {"key=application.startup.events", "service.ranking:Integer=99"}, service = LifecycleAction.class)
 public class SystemUserImportAction implements LifecycleAction
 {
 
     @Activate
     public void activate()
     {
-        if (_log.isInfoEnabled())
-        {
-            _log.info("activate");
-        }
+        _log.info("activate");
     }
 
 
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-    	String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
-        SystemUserImportHelper helper = new SystemUserImportHelper();
-        try {
-			helper.importSystemUser(fileLocation);
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-        _log.info("processLifecycleEvent");
+        try
+        {
+            Long companyId = CompanyThreadLocal.getCompanyId();
+            Runnable thread1 = () -> {
+                SystemUserImportHelper helper = new SystemUserImportHelper();
+                try
+                {
+                    _log.info("Waiting for 10 seconds before system user import " + companyId);
+                    Thread.sleep(10000);
+                    CompanyThreadLocal.setCompanyId(companyId);
+                    String fileLocation = System.getProperty("catalina.base") + "/conf/ase/TPL/systemusers_ext.properties";
+                    helper.importSystemUser(fileLocation);
+                }
+                catch (Exception e)
+                {
+                    _log.error("Failed to import system users " + e.getMessage());
+                }
+            };
+            new Thread(thread1).start();
+        }
+        catch (Exception e2)
+        {
+            _log.error("Failed to initiate the thread !" + e2.getMessage());
+        }
     }
 
     private static final Log _log = LogFactoryUtil.getLog(SystemUserImportAction.class);

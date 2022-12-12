@@ -66,7 +66,9 @@ public class CheckConcurrentLogin implements Authenticator
         User user = null;
         try
         {
+            _log.debug("Before getUserByEmailAddress");
             user = UserLocalServiceUtil.getUserByEmailAddress(companyId, emailAddress);
+            _log.debug("After getUserByEmailAddress");
         }
         catch (Exception e)
         {
@@ -91,7 +93,9 @@ public class CheckConcurrentLogin implements Authenticator
         User user = null;
         try
         {
+            _log.debug("Before getUserByScreenName");
             user = UserLocalServiceUtil.getUserByScreenName(companyId, screenName);
+            _log.debug("After getUserByScreenName");
         }
         catch (Exception e)
         {
@@ -100,7 +104,9 @@ public class CheckConcurrentLogin implements Authenticator
             addUnknownUserLoginHistory(screenName, headerMap);
             return Authenticator.FAILURE;
         }
-        return checkLogedUser(user, companyId, headerMap);
+        int checkLogedUser = checkLogedUser(user, companyId, headerMap);
+        _log.debug("After checkLogedUser");
+        return checkLogedUser;
     }
 
 
@@ -116,7 +122,9 @@ public class CheckConcurrentLogin implements Authenticator
         User user = null;
         try
         {
+            _log.debug("Before getUser");
             user = UserLocalServiceUtil.getUser(userId);
+            _log.debug("After getUser");
         }
         catch (Exception e)
         {
@@ -125,7 +133,9 @@ public class CheckConcurrentLogin implements Authenticator
             addUnknownUserLoginHistory(String.valueOf(userId), headerMap);
             return Authenticator.FAILURE;
         }
-        return checkLogedUser(user, companyId, headerMap);
+        int checkLogedUser = checkLogedUser(user, companyId, headerMap);
+        _log.debug("After checkLogedUser");
+        return checkLogedUser;
     }
 
 
@@ -188,7 +198,7 @@ public class CheckConcurrentLogin implements Authenticator
      */
     public void addLoginHistory(User user, Map<String, String[]> headerMap)
     {
-        _log.info("In LogoutFailureEventTracker");
+        _log.debug("In LogoutFailureEventTracker");
         if (user != null)
         {
             try
@@ -239,7 +249,7 @@ public class CheckConcurrentLogin implements Authenticator
             Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
             for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
             {
-                System.out.println("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
+                _log.trace("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
                 headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
             }
             loginTracker.setHost(headerMap.get("remote_ip")[0]);
