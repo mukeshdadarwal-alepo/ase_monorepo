@@ -56,7 +56,7 @@ import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
-@Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
+@Component(property = {"service.ranking:Integer=99"}, service = DelegateHandlerService.class)
 public class DelegateHandler implements DelegateHandlerService
 {
 
