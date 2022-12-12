@@ -13,7 +13,6 @@
  */
 package com.alepo.se.hooks.startup;
 
-import com.alepo.se.extension.service.SystemUserExtendedLocalService;
 import com.alepo.se.extension.utils.SystemUserImportHelper;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
@@ -24,7 +23,6 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
 
 
 @Component(property = {"key=application.startup.events", "service.ranking:Integer=99"}, service = LifecycleAction.class)
