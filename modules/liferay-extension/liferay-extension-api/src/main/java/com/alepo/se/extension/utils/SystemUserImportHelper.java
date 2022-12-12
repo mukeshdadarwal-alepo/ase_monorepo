@@ -1,5 +1,6 @@
 package com.alepo.se.extension.utils;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
@@ -10,7 +11,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -20,6 +23,7 @@ import java.util.Set;
 import java.util.TreeSet;
 
 import org.apache.commons.lang.StringEscapeUtils;
+
 
 public class SystemUserImportHelper
 {
@@ -125,8 +129,8 @@ public class SystemUserImportHelper
                         }
                         if (returnCode == 0)
                         {
-                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(dataSize + " records are not imported. \n Please see "
-                                    + complete_path + " for more detail."));
+                            return new ActionResponseClass(99999, StringEscapeUtils
+                                    .escapeHtml(dataSize + " records are not imported. \n Please see " + complete_path + " for more detail."));
                         }
                         else
                         {
@@ -148,7 +152,7 @@ public class SystemUserImportHelper
             logger.debug(e);
             return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
         }
-		return new ActionResponseClass(99999, "Unknown Error");
+        return new ActionResponseClass(99999, "Unknown Error");
     }
 
     private static final Log logger = LogFactoryUtil.getLog(SystemUserImportHelper.class);

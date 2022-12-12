@@ -23,7 +23,7 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-@Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
+//@Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class LarImportAction implements LifecycleAction
 {
 
