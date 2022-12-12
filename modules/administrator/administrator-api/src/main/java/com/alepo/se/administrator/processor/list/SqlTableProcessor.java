@@ -335,6 +335,11 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.debug(jSONException);
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY);
         }
+        catch (NoRecordFoundException noRecordFoundException)
+        {
+            logger_.error("No records found " + noRecordFoundException.getMessage());
+            delegateResponse.setStatus(noRecordFoundException);
+        }
         catch (AlepoCustomException alepoCustomException)
         {
             logger_.error(alepoCustomException.getMessage());
