@@ -619,7 +619,7 @@ public class PipelineWorkflowUtil
             }
             catch (Exception ex)
             {
-                logger.error("Error" + ex.getMessage() + processAddMap);
+                logger.error("Error :" + ex.getMessage() + processAddMap);
                 return new ActionResponseClass(9999, ex.getMessage(), new org.json.JSONObject(processAddMap));
             }
         }

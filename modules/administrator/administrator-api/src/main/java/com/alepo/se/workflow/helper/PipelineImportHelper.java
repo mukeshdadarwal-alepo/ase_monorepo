@@ -112,8 +112,11 @@ public class PipelineImportHelper
                     {
                         _log.fatal(srcFile.getName() + " file imported successfully!");
                     }
-                    FileUtil.move(srcFile, new File(
-                            importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
+                    if (response.getStatusCode() == 0)
+                    {
+                        FileUtil.move(srcFile, new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__"
+                                + dateFormat.format(new Date()) + ".txt"));
+                    }
                 }
                 else
                 {
