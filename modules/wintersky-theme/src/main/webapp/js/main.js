@@ -232,7 +232,6 @@ Liferay.on('allPortletsReady', function() {
     };
     $.fn.bootnavbar = function() {
         var screen_width = $(document).width();
-        console.log('evaluate condition ' + (screen_width >= defaults.lg));
         if(screen_width >= defaults.lg){
             $(this).find('.dropdown').hover(function() {
                 $(this).addClass('show');
