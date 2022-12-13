@@ -70,8 +70,8 @@ public class PipelineWorkflowOperationsUtil
             }
             catch (NullPointerException ex)
             {
-                logger.error("It seems, pipeline operation service is not initialized, it will not move files , so that they are re-attempted :"
-                        + ex.getMessage());
+                logger.error(
+                        "It seems, pipeline operation service is not initialized, pipeline files will not be removed. So that they are re-attempted!");
                 throw new SystemException("Pipeline operation service is not initialized");
             }
             catch (Exception ex)
