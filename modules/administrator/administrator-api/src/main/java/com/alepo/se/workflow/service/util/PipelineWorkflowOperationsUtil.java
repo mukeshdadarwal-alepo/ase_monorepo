@@ -31,7 +31,7 @@ public class PipelineWorkflowOperationsUtil
 {
 
     /** The logger. */
-    public static Log logger = LogFactoryUtil.getLog(PipelineWorkflowUtil.class);
+    public static Log logger = LogFactoryUtil.getLog(PipelineWorkflowOperationsUtil.class);
 
 
     public void importOperations(Map<String, JSONObject> operationsMap, Map<String, String> processAddMap)
@@ -70,8 +70,9 @@ public class PipelineWorkflowOperationsUtil
             }
             catch (NullPointerException ex)
             {
-                logger.info(ex.getMessage());
-                isAllSuccessfull = false;
+                logger.error("It seems, pipeline operation service is not initialized, it will not move files , so that they are re-attempted :"
+                        + ex.getMessage());
+                throw new SystemException("Pipeline operation service is not initialized");
             }
             catch (Exception ex)
             {
