@@ -164,4 +164,28 @@ public class SecurityHelper
             throw new Exception("Cannot create the TLS socket factory.", e);
         }
     }
+
+
+    public static SSLContext createSSLContext() throws Exception
+    {
+        // Creates a TLS socket factory with the given
+        // CA certificate file, client certificate, client key
+        // In this case, we are working without a client key password
+        final String clientKeyPassword = "alepo123";
+        try
+        {
+            Security.addProvider(new BouncyCastleProvider());
+            final KeyManager[] keyManagers = createKeyManagerFactory(clientKeyPassword).getKeyManagers();
+            final TrustManager[] trustManagers = createTrustManagerFactory().getTrustManagers();
+            // Create the TLS socket factory for the desired TLS version
+            final SSLContext context = SSLContext.getInstance(TLS_VERSION);
+            context.init(keyManagers, trustManagers, new SecureRandom());
+            // context.init(keyManagers, trustManagers, null);
+            return context;
+        }
+        catch (Exception e)
+        {
+            throw new Exception("Cannot create the TLS socket factory.", e);
+        }
+    }
 }

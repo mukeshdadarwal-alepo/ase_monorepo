@@ -8,8 +8,6 @@ import com.alepo.se.administrator.custom.exception.LicenseValidationException;
 import com.alepo.se.administrator.security.SecurityHelper;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -21,6 +19,12 @@ import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.NetworkInterface;
 import java.net.SocketException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.net.http.HttpResponse.BodyHandlers;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Enumeration;
@@ -28,16 +32,9 @@ import java.util.List;
 import java.util.TreeMap;
 import java.util.concurrent.TimeUnit;
 
-import javax.net.ssl.SSLSocketFactory;
+import javax.net.ssl.SSLContext;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.HttpClient;
-import org.apache.http.client.methods.HttpPut;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.entity.StringEntity;
-import org.apache.http.impl.client.HttpClients;
-import org.apache.http.util.EntityUtils;
+import org.json.JSONObject;
 
 import net.padlocksoftware.padlock.DefaultMacAddressProvider;
 import net.padlocksoftware.padlock.MacAddresses;
@@ -57,7 +54,8 @@ import net.padlocksoftware.padlock.validator.ValidatorException;
 public final class LicenseValidator implements Runnable
 {
 
-    private static boolean isExternalLicenseServer = false;
+    private boolean isExternalLicenseServer = false;
+    private JSONObject licenseobj = null;
     /** The total active users_. */
     private long totalActiveUsers_ = Long.MAX_VALUE;
     /** The downward compatibility mode. */
@@ -123,6 +121,15 @@ public final class LicenseValidator implements Runnable
             synchronized (MUTEX)
             {
                 validator_ = new LicenseValidator();
+                validator_.isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
+                try
+                {
+                    validator_.evaluateLicenseAndGetMaxUsers();
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
             }
         }
         return validator_;
@@ -219,7 +226,6 @@ public final class LicenseValidator implements Runnable
 
     private long evaluateLicenseAndGetMaxUsers() throws Exception
     {
-        isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
         return isExternalLicenseServer ? loadExternalLicense() : loadLocalLicense();
     }
 
@@ -252,11 +258,8 @@ public final class LicenseValidator implements Runnable
         logger.debug("License Server Url=" + licenseServerUrl);
         logger.debug("License Server Port=" + licenseServerPort);
         // Create SSL socket factory obj.
-        SSLSocketFactory socketFactory;
         String URL = licenseServerUrl + ":" + licenseServerPort;
-        socketFactory = SecurityHelper.createSocketFactory();
-        SSLConnectionSocketFactory sslsf = new SSLConnectionSocketFactory(socketFactory, null);
-        HttpClient client = HttpClients.custom().setSSLSocketFactory(sslsf).build();
+        SSLContext sslContext = SecurityHelper.createSSLContext();
         // SA-685: Changes Required in EMS related to AAA Server changes
         String emsIP = PropsUtil.get("ems.ip");
         boolean isEmsIpCorrect = false;
@@ -305,21 +308,25 @@ public final class LicenseValidator implements Runnable
             }
         }
         logger.debug("hostIP=" + hostIP);
-        HttpPut put = new HttpPut(URL);
-        JSONObject jsondata = JSONFactoryUtil.createJSONObject();
+        JSONObject jsondata = new JSONObject();
         jsondata.put("InstanceType", "AAAEMS");
         jsondata.put("Operation", "Register");
         jsondata.put("HostIp", hostIP);
-        StringEntity input = new StringEntity(jsondata.toString());
-        put.setEntity(input);
-        HttpResponse response = client.execute(put);
-        if (response.getStatusLine().getStatusCode() == 200)
+        //
+        HttpClient client = HttpClient.newBuilder().sslContext(sslContext).version(HttpClient.Version.HTTP_1_1).build();
+        //
+        HttpRequest request = HttpRequest.newBuilder(new URI(URL)).version(HttpClient.Version.HTTP_1_1)
+                .PUT(HttpRequest.BodyPublishers.ofString(jsondata.toString())).build();
+        HttpResponse<String> response = client.send(request, BodyHandlers.ofString());
+        //
+        if (response.statusCode() == 200)
         {
             logger.info("License details fetched successfully.");
-            HttpEntity entity = response.getEntity();
-            String responseString = EntityUtils.toString(entity, "UTF-8");
+            String responseString = response.body();
             String source = "";
-            JSONObject licenseobj = JSONFactoryUtil.createJSONObject(responseString);
+            logger.debug("responseString body:" + responseString);
+            licenseobj = new JSONObject(responseString);
+            logger.info("License details fetched successfully." + licenseobj);
             for (Object key : licenseobj.keySet())
             {
                 // based on you key types
@@ -338,6 +345,7 @@ public final class LicenseValidator implements Runnable
                     maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
             }
         }
+        logger.info("maxActiveUsers" + maxActiveUsers);
         return maxActiveUsers;
     }
 
@@ -366,7 +374,14 @@ public final class LicenseValidator implements Runnable
      */
     public void readDownwardCompatibilityMode()
     {
-        downwardCompatibilityMode = GetterUtil.getInteger(license_.getProperty("DownwardCompatibilityMode"), 0);
+        if (isExternalLicenseServer)
+        {
+            downwardCompatibilityMode = GetterUtil.getInteger(licenseobj.get("DownwardCompatibilityMode").toString());
+        }
+        else
+        {
+            downwardCompatibilityMode = GetterUtil.getInteger(license_.getProperty("DownwardCompatibilityMode"), 0);
+        }
         logger.info("Down word compatibality mode : " + downwardCompatibilityMode);
     }
 
@@ -383,6 +398,7 @@ public final class LicenseValidator implements Runnable
             synchronized (this)
             {
                 hitCountFlag = true;
+                // if (!isExternalLicenseServer)
                 notifyAll();
             }
         }
@@ -399,29 +415,125 @@ public final class LicenseValidator implements Runnable
      */
     public Long validateLicense() throws LicenseValidationException
     {
+        // reload();
+        logger.debug("Validating application License");
         LicenseState state;
+        Long allowedUsers = 0L;
+        Long lremainingTime = 0L;
+        Validator v = null;
+        Date expirationDate = null;
+        Date currentDate = new Date();
         try
         {
-            Validator validatorObj = getValidityStatus();
-            state = validatorObj.validate();
-            Long allowedUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
-            if (allowedUsers == 0)
+            if (isExternalLicenseServer)
             {
-                allowedUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
+                if (licenseobj != null)
+                {
+                    // Get License invalid test.
+                    if (licenseobj.has("LicenseValid"))
+                    {
+                        String islicenseValid = licenseobj.get("LicenseValid").toString();
+                        if (islicenseValid.equalsIgnoreCase("No"))
+                        {
+                            if (licenseobj.has("Message"))
+                            {
+                                String message = licenseobj.get("Message").toString();
+                                if (message.contains("Max instance count exceeded"))
+                                    throw new LicenseValidationException(message);
+                            }
+                            else
+                                throw new LicenseValidationException("License Invalid - The license is not valid");
+                        }
+                    }
+                }
+                else
+                {
+                    throw new LicenseValidationException("Unable to connect License Server");
+                }
+                // Get Expired License Test.
+                String str = licenseobj.get("expirationDate").toString();
+                if (str != null)
+                {
+                    SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+                    try
+                    {
+                        expirationDate = format.parse(str);
+                        expirationDate.setHours(23);
+                        expirationDate.setMinutes(59);
+                        expirationDate.setSeconds(59);
+                    }
+                    catch (Exception e)
+                    {
+                        e.printStackTrace();
+                    }
+                    if ((expirationDate != null) && (currentDate.after(expirationDate)))
+                    {
+                        logger.info("License Expired - The current date is after the license expiration date");
+                        throw new LicenseValidationException("License Expired - The current date is after the license expiration date");
+                    }
+                }
+                if (licenseobj.has("maxActiveUsers"))
+                {
+                    allowedUsers = GetterUtil.getLong(licenseobj.get("maxActiveUsers").toString());
+                    if (allowedUsers == 0 && licenseobj.has("active-users"))
+                    {
+                        allowedUsers = GetterUtil.getLong(licenseobj.get("active-users").toString());
+                    }
+                }
+            }
+            else
+            {
+                if (license_ == null)
+                {
+                    throw new ValidatorException(new LicenseState(new TestResult(LicenseConstants.NOTFOUND, false)));
+                }
+                String licensePublicKey = CommercialPublicKey;
+                if ("Alepo Development".equalsIgnoreCase(license_.getLicensedTo()))
+                {
+                    licensePublicKey = trialPublicKey;
+                    logger.info("Licensed to Alepo Development Trial License enabled...");
+                }
+                licensePublicKey = ConfUtil.get("license.key", licensePublicKey);
+                v = new Validator(license_, licensePublicKey);
+                v.setCheckClockTurnback(false);
+                logger.debug("License: " + license_);
+                state = v.validate();
+                allowedUsers = GetterUtil.getLong(license_.getProperty("maxActiveUsers"), 0);
+                if (allowedUsers == 0)
+                {
+                    allowedUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
+                }
             }
             if (getActiveSessionCount() >= allowedUsers)
             {
-                logger.error("License Validation Failed: allowedUsers = " + allowedUsers + ", getActiveSessionCount = " + totalActiveUsers_);
+                logger.error("License Validation Failed: allowedUsers=" + allowedUsers + ", getActiveSessionCount=" + totalActiveUsers_);
                 if (downwardCompatibilityMode == 1)
                 {
+                    if (!isExternalLicenseServer)
+                    {
+                        throw new LicenseValidationException("License Invalid - Total active users exceeds the allowed Limit");
+                    }
                     throw new ValidatorException(new LicenseState(new TestResult(LicenseConstants.ERROR_USERLIMIT, false)));
                 }
                 else
                 {
-                    throw new ValidatorException(new LicenseState(new TestResult(LicenseConstants.ERROR_TOTALUSERLIMIT, false)));
+                    if (!isExternalLicenseServer)
+                    {
+                        throw new LicenseValidationException("License Invalid - Total users exceeds the allowed Limit");
+                    }
+                    else
+                        throw new ValidatorException(new LicenseState(new TestResult(LicenseConstants.ERROR_TOTALUSERLIMIT, false)));
                 }
             }
-            return validatorObj.getTimeRemaining(new Date());
+            if (isExternalLicenseServer)
+            {
+                lremainingTime = expirationDate.getTime() - currentDate.getTime();
+                return lremainingTime;
+            }
+            else
+            {
+                return v.getTimeRemaining(new Date());
+            }
         }
         catch (ValidatorException ex)
         {
@@ -431,15 +543,16 @@ public final class LicenseValidator implements Runnable
                 logger.error(result.getTest().getName() + " - " + result.getResultDescription());
                 throw new LicenseValidationException(result.getResultDescription(), ex);
             }
-            logger.trace(ex);
         }
         catch (Exception e)
         {
-            logger.error("License Validation Failed: " + e.getMessage());
-            logger.trace(e);
-            throw new LicenseValidationException("License Validation Failed: " + e.getMessage(), e);
+            logger.error(e.getMessage());
+            if (!isExternalLicenseServer)
+                throw new LicenseValidationException(e.getMessage(), e);
+            else
+                throw new LicenseValidationException("License Validation Failed: " + e.getMessage(), e);
         }
-        return 0L;
+        return null;
     }
 
 
@@ -500,9 +613,24 @@ public final class LicenseValidator implements Runnable
         LicenseState state;
         try
         {
-            Validator validatorObj = getValidityStatus();
-            state = validatorObj.validate();
-            logger.trace("License state = " + state.isValid());
+            if (isExternalLicenseServer)
+            {
+                if (licenseobj.has("LicenseValid"))
+                {
+                    String islicenseValid = licenseobj.get("LicenseValid").toString();
+                    Date expirationDate = getExpirationDate();
+                    if (!islicenseValid.equalsIgnoreCase("Yes") || expirationDate.before(new Date()))
+                    {
+                        throw new LicenseValidationException("License Invalid - The license is not valid");
+                    }
+                }
+            }
+            else
+            {
+                Validator validatorObj = getValidityStatus();
+                state = validatorObj.validate();
+                logger.trace("License state = " + state.isValid());
+            }
         }
         catch (ValidatorException ex)
         {
@@ -567,7 +695,7 @@ public final class LicenseValidator implements Runnable
 
     private Date calaculateDate()
     {
-        Date expirationDate = license_.getExpirationDate();
+        Date expirationDate = getExpirationDate();
         Calendar c = Calendar.getInstance();
         c.setTime(expirationDate);
         c.add(Calendar.DATE, allowedDaysAfterExpiry);
@@ -621,6 +749,7 @@ public final class LicenseValidator implements Runnable
      * @return true, if successful
      * @throws ValidatorException the validator exception
      */
+    // This method is not used
     public boolean validateLicense(String licenseProperty) throws ValidatorException
     {
         if (license_ != null)
@@ -732,4 +861,34 @@ public final class LicenseValidator implements Runnable
 
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(LicenseValidator.class);
+
+
+    public Date getExpirationDate()
+    {
+        if (isExternalLicenseServer)
+        {
+            Date expirationDate = null;
+            String str = licenseobj.get("expirationDate").toString();
+            if (str != null)
+            {
+                SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
+                try
+                {
+                    expirationDate = format.parse(str);
+                    expirationDate.setHours(23);
+                    expirationDate.setMinutes(59);
+                    expirationDate.setSeconds(59);
+                }
+                catch (Exception e)
+                {
+                    e.printStackTrace();
+                }
+            }
+            return expirationDate;
+        }
+        else
+        {
+            return LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
+        }
+    }
 }

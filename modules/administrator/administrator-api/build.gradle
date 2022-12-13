@@ -78,9 +78,6 @@ dependencies {
 	compileInclude 'uk.com.robust-it:cloning:1.9.11'
 	// https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
-	// https://mvnrepository.com/artifact/org.apache.httpcomponents/httpclient
-	compileInclude group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.1'
-	
 	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"

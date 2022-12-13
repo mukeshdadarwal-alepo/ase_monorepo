@@ -31,41 +31,48 @@ public class LicenseUtil
         String afterLicenseExpirationMessage = LanguageUtil.get(CommonUtils.getUserLocale(), "AFTER_LICENSEEXPIRATION_MESSAGE");
         //
         String message = "";
-        Long days = 0L;
-        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-        Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
-        logger.trace("expirationDate: " + expirationDate);
-        String newExpiryDateString = dateFormat.format(calaculateDate(expirationDate));
-        String expirationDateString = dateFormat.format(expirationDate);
-        logger.trace("expirationDateString: " + expirationDateString);
-        logger.trace("newExpiryDateString: " + newExpiryDateString);
-        days = calaculateExpirationDays(expirationDate);
-        logger.debug("days Remaining: " + days);
-        if (days >= 0 && days <= 30)
+        try
         {
-            message = beforeLicenseExpirationMessage;
+            Long days = 0L;
+            SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+            Date expirationDate = LicenseValidator.getInstance().getExpirationDate();
+            logger.trace("expirationDate: " + expirationDate);
+            String newExpiryDateString = dateFormat.format(calaculateDate(expirationDate));
+            String expirationDateString = dateFormat.format(expirationDate);
+            logger.trace("expirationDateString: " + expirationDateString);
+            logger.trace("newExpiryDateString: " + newExpiryDateString);
+            days = calaculateExpirationDays(expirationDate);
+            logger.trace("days Remaining: " + days);
+            if (days >= 0 && days <= 30)
+            {
+                message = beforeLicenseExpirationMessage;
+            }
+            else if (days < 0)
+            {
+                days = days * -1;
+                if (days <= 30)
+                {
+                    message = graceLicenseExpirationMessage;
+                }
+                else
+                {
+                    message = afterLicenseExpirationMessage;
+                }
+            }
+            message = message.replace("[expiryDate]", expirationDateString);
+            message = message.replace("[newExpiryDate]", newExpiryDateString);
         }
-        else if (days < 0)
+        catch (Exception e)
         {
-            days = days * -1;
-            if (days <= 30)
-            {
-                message = graceLicenseExpirationMessage;
-            }
-            else
-            {
-                message = afterLicenseExpirationMessage;
-            }
+            logger.error("Failed to read license!" + e.getMessage());
         }
-        message = message.replace("[expiryDate]", expirationDateString);
-        message = message.replace("[newExpiryDate]", newExpiryDateString);
         return message;
     }
 
 
     public static Date getGraceExpiryDate()
     {
-        Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
+        Date expirationDate = LicenseValidator.getInstance().getExpirationDate();
         Calendar c = Calendar.getInstance();
         c.setTime(expirationDate);
         c.add(Calendar.DATE, 30);
