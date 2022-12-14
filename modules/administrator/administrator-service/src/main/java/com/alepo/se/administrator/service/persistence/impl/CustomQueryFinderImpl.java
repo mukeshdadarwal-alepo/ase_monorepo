@@ -295,22 +295,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         {
             if (session != null)
             {
-                try
-                {
-                    closeSession(session);
-                }
-                catch (Exception e2)
-                {
-                    logger.error("Failed to close session : " + e2.getMessage());
-                }
-                try
-                {
-                    session.close();
-                }
-                catch (Exception e2)
-                {
-                    logger.error("Failed to close session : " + e2.getMessage());
-                }
+                closeSession(session);
             }
         }
         return queryList;
