@@ -196,23 +196,8 @@ public class RestConverter
         keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         try
         {
-            User user = getUser(httpServletRequest);
-            if (user == null)
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "User not found!");
-            }
-            else if (!user.isActive())
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
-                        "System user account is not Active");
-            }
-            if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE,
-                        "Insufficient Role - API - [subsystemId=" + user.getUserId() + "]");
-            }
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
+            User user = UserLocalServiceUtil.getUser(serviceContext.getUserId());
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             context.setOperationCode(operation);
