@@ -255,10 +255,9 @@ public final class LicenseValidator implements Runnable
         String licenseServerPort = PropsUtil.get("license.server.port");
         long maxActiveUsers = 0;
         logger.info("External License server enabled");
-        logger.debug("License Server Url=" + licenseServerUrl);
-        logger.debug("License Server Port=" + licenseServerPort);
         // Create SSL socket factory obj.
         String URL = licenseServerUrl + ":" + licenseServerPort;
+        logger.debug("License Server URL =" + URL);
         SSLContext sslContext = SecurityHelper.createSSLContext();
         // SA-685: Changes Required in EMS related to AAA Server changes
         String emsIP = PropsUtil.get("ems.ip");
@@ -324,9 +323,7 @@ public final class LicenseValidator implements Runnable
             logger.info("License details fetched successfully.");
             String responseString = response.body();
             String source = "";
-            logger.debug("responseString body:" + responseString);
             licenseobj = new JSONObject(responseString);
-            logger.info("License details fetched successfully." + licenseobj);
             for (Object key : licenseobj.keySet())
             {
                 // based on you key types
@@ -345,7 +342,7 @@ public final class LicenseValidator implements Runnable
                     maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
             }
         }
-        logger.info("maxActiveUsers" + maxActiveUsers);
+        logger.trace("maxActiveUsers" + maxActiveUsers);
         return maxActiveUsers;
     }
 
