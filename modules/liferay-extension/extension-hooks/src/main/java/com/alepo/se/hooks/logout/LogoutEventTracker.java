@@ -30,7 +30,7 @@ import org.osgi.service.component.annotations.Component;
  * users.
  */
 @Component(immediate = true, property = { "key=logout.events.pre",
-		"service.ranking:Integer=1000" }, service = LifecycleAction.class)
+		"service.ranking:Integer=98" }, service = LifecycleAction.class)
 public class LogoutEventTracker implements LifecycleAction {
 
 	@Activate
@@ -78,7 +78,7 @@ public class LogoutEventTracker implements LifecycleAction {
 		} catch (Exception ex) {
 			_log.fatal(ex);
 		}
-		try {
+		/*try {
 			String className = "net.sourceforge.cobertura.coveragedata.ProjectData";
 			String methodName = "saveGlobalProjectData";
 			Class saveClass = Class.forName(className);
@@ -87,7 +87,7 @@ public class LogoutEventTracker implements LifecycleAction {
 		} catch (Throwable t) {
 			_log.debug("Failed to generated instrumented report because of " + t);
 			_log.trace(t);
-		}
+		}*/
 	}
 
 	private static final Log _log = LogFactoryUtil.getLog(LogoutEventTracker.class);
