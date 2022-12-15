@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONException;
@@ -172,10 +173,12 @@ public class KeycloakImpl implements KeycloakService
         catch (ProviderException e)
         {
             _log.error("Keycloak configuration could not be read !");
+            _log.trace(e);
         }
         catch (JSONException e)
         {
             _log.error("Keycloak configuration could not be read !");
+            _log.trace(e);
         }
     }
 
@@ -205,7 +208,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while deleting keycloak user status :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -234,6 +238,8 @@ public class KeycloakImpl implements KeycloakService
             catch (Exception ex)
             {
                 _log.error(ex);
+                _log.error("Error while changing keycloak user password :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -268,7 +274,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -293,7 +300,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user status :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -332,7 +340,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user, for other client :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -389,7 +398,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while adding keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -412,7 +422,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -446,7 +457,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak role :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -477,7 +489,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while adding keycloak role, It seems role already exist on keycloak. " + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -497,7 +510,8 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception ex)
         {
-            _log.error(ex);
+            _log.error("Error while getting affiliate details :" + ex.getMessage());
+            _log.trace(ex);
         }
         return StringPool.BLANK;
     }
@@ -575,6 +589,7 @@ public class KeycloakImpl implements KeycloakService
         catch (RuntimeException | MalformedURLException e)
         {
             _log.debug("Unable to find or parse file due to " + e.getMessage(), e);
+            _log.trace("Unable to find or parse file due to ", e);
             return null;
         }
     }
@@ -607,10 +622,14 @@ public class KeycloakImpl implements KeycloakService
                     OAuth2ErrorRepresentation errorRep = JsonSerialization.readValue(is, OAuth2ErrorRepresentation.class);
                     errorBuilder.append(", OAuth2 error. Error: " + errorRep.getError())
                             .append(", Error description: " + errorRep.getErrorDescription());
+                    if ("Account disabled".equalsIgnoreCase(errorRep.getErrorDescription()))
+                    {
+                        throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER);
+                    }
                 }
                 String error = errorBuilder.toString();
                 _log.warn(error);
-                throw new IOException(error);
+                throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
             }
             if (entity == null)
             {
@@ -620,9 +639,17 @@ public class KeycloakImpl implements KeycloakService
             AccessTokenResponse accessToken = JsonSerialization.readValue(is, AccessTokenResponse.class);
             return accessToken.getToken();
         }
+        catch (AlepoCustomException e)
+        {
+            throw e;
+        }
         catch (IOException e)
         {
-            throw new AlepoCustomException("Failed to " + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "Failed to authenticate");
         }
     }
 
