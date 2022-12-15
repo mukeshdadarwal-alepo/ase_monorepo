@@ -552,9 +552,8 @@ public class KeycloakImpl implements KeycloakService
     {
         try
         {
-            String location = System.getenv("EMS_HOME");
-            System.out.println("location :" + location);
-            File file = new File(location + File.separator + "conf");
+            File file = new File(System.getProperties().getProperty("catalina.base") + File.separator + "conf");
+            _log.debug("keycloak.json location :" + file.getAbsolutePath());
             URL[] urls = {file.toURI().toURL()};
             ClassLoader loader = new URLClassLoader(urls);
             InputStream configStream = loader.getResourceAsStream("keycloak.json");
