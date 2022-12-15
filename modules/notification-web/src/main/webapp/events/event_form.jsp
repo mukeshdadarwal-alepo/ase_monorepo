@@ -195,15 +195,25 @@
 	}
 </script>	 
 
+<div class="card">
 <form id="event-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<table class="taglib-search-iterator">
-		<tr>
-			<td width="165"><label><span class="eventnameLable"><liferay-ui:message key="EVENTNAME"/></span> <font color="red">*</font></label> </td>
-			<td><input type="text" name="<portlet:namespace/>eventname"  class="required" style="width: 672px;"></td>
-		</tr>		
-		<tr>
-				<td><label><span class="eventtypeLable"><liferay-ui:message key="EVENTTYPE"/></span> <font color="red">*</font></label> </td>
-				<td><select name="<portlet:namespace/>eventtype" id="eventtype" style="width: 679px;">
+  <h4 class="alepo-card-header generic-text-color">Event Configuration</h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><span class="eventnameLable"><liferay-ui:message key="EVENTNAME"/></span> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>eventname"  class="required" style="width: 92% !important;" >
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><span class="eventtypeLable"><liferay-ui:message key="EVENTTYPE"/></span> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>eventtype" id="eventtype" style="width: 92% !important;">
 					<%
 						List<EventType> list =EventTypeLocalServiceUtil.getEventTypes(0, EventTypeLocalServiceUtil.getEventTypesCount());
 						for (EventType type : list){
@@ -212,30 +222,34 @@
 					<%
 						}
 					%>
-				</select><span></span>
-				</td>
-				
-		</tr>
-		<%
+				</select>
+				</div>
+			</div>
+			<%
 		if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
 		{
 		%>
-        <tr id="isUpdatableByCustomer" style="display:none;">
-			<td></td>
-			<td><alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b> 
-			<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
-			</td>
-		</tr>
-		<tr id="displayName" style="display:none;" >
-			<td><label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label></td>
-			<td><input type="text" class="required" maxchars="20" name="<portlet:namespace/>displayName" style="width: 672px;">
-			<liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
-			</td>
-		</tr>
-		<tr id="eventCategoryRow" style="display:none;" >
-			<td><label><span class="eventCategoryLable"><liferay-ui:message key="EVENT_CATEGORY"/></span></label> </td>
-			<td>
-			    <select name="<portlet:namespace/>eventCategory" id="eventCategory" style="width: 679px;" >
+			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
+				<div class="row">
+					<alepo-core:check name="isUpdatableByCustomer" checked="false"/>&nbsp;<b class="isUpdatableByCustomerLable"><liferay-ui:message key="UPDATABALE_AT_CUSTOMER_LEVEL"/></b> 
+					<liferay-ui:icon-help message="Selecting this will give control to user for enabling/disabling this notification from front end (Selfcare, Customer 360)" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" id="displayName" style="display:none;" >
+				<div class="row">
+					<label><span class="displayNameLable"><liferay-ui:message key="DISPLAY_NAME"/></span> <font color="red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" class="required" maxchars="20" name="<portlet:namespace/>displayName">
+					<liferay-ui:icon-help message="Name entered here will be displayed on customer facing channels (Customer 360, Selfcare)" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" id="eventCategoryRow" style="display:none;" >
+				<div class="row">
+					<label><span class="eventCategoryLable"><liferay-ui:message key="EVENT_CATEGORY"/></span></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>eventCategory" id="eventCategory" >
 				  <%  Map<String, String> map = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
 					for (Entry<String, String> e : map.entrySet())
 					{                
@@ -243,84 +257,101 @@
 			      <option value="<%=e.getKey()%>"> <%=e.getValue()%></option>
 					<%}%>				  
 			    </select>
-			</td>
-		</tr>	
-		<%}%>
-		<tr id="fromField">
-			<td><label><span class="fromLable"><liferay-ui:message key="FROM"/></span></label> </td>
-			<td><input type="text" id="fromText" name="<portlet:namespace/>sentfrom" style="width: 672px;"></td>
-		</tr>
-		<tr id="subjectField">
-			<td><label><span class="subjectLable"><liferay-ui:message key="SUBJECT"/></span></label></td>
-			<td><input type="text" id="subjectText" name="<portlet:namespace/>subject" style="width: 672px;"></td>
-		</tr>
-		<tr id="contentsField">
-			<td><label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label></td>
-			<td>
-					<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" style="width:679px;"   ></textarea>
-					<%-- <br />
-					<select id="eventvariable">
-						<%
-							List<EventVariables> list1 =EventVariablesLocalServiceUtil.getEventVariableses(0, EventVariablesLocalServiceUtil.getEventVariablesesCount());
-							for (EventVariables type : list1){
-						%>
-						<option value="<%=type.getVariableName()%>"><%=type.getVariableName() %></option>
-						<%
-							}
-						%>
-					</select>				
-					<a href="##" id="aneventvar">Insert Into Contents</a>	 --%>	
-					
-			</td>
-		</tr>
-		<tr>
-			<td colspan="2">
-				<hr><a class="seperator"  href="#" onclick="return false;"><label>Additional Details</label></a>
-			</td>
-		</tr>
-		<tr id="shellField">
-			<td ><label><liferay-ui:message key="BEAN_SHELL_SCRIPT"/></label> </td>
-			<td>
-				<input type="hidden" name="<portlet:namespace/>beforesc" />	
-				<div style="display:none;width: 700px; padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>beforescdiv"></div>				
-				<input type="button" class="edit-button" id="<portlet:namespace/>beforesclnk" value="Edit"/>
-			</td>
-		</tr>
-		<tr>
-			<td ><label><liferay-ui:message key="AUDIT_SHELL_SCRIPT"/></label></td>
-			<td><input type="hidden" name="<portlet:namespace/>aftersc" />							
-				<div style="display:none;width: 700px;padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>afterscdiv"></div>		
-				<input type="button" class="edit-button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
-			</td>
-		</tr>
-		
-		<tr id="custom1Field">
-			<td ><label><span class="custom1Field"><liferay-ui:message key="CUSTOMFIELD1"/></span></label> </td>
-			<td><input type="text" id="custom1" name="<portlet:namespace/>custom1" style="width: 672px;" ></td>
-		</tr>
-		<tr id="custom2Field">
-			<td><label><span class="custom2Field"><liferay-ui:message key="CUSTOMFIELD2"/></span></label></td>
-			<td><input type="text" id="custom2" name="<portlet:namespace/>custom2" style="width: 672px;"></td>
-		</tr>
-		<tr id="custom3Field">
-			<td><label><span class="custom3Field"><liferay-ui:message key="CUSTOMFIELD3"/></span></label></td>
-			<td><input type="text" id="custom3" name="<portlet:namespace/>custom3" style="width: 672px;"></td>
-		</tr>
-		<tr id="custom4Field">
-			<td><label><span class="custom4Field"><liferay-ui:message key="CUSTOMFIELD4"/></span></label></td>
-			<td><input type="text" id="custom4" name="<portlet:namespace/>custom4" style="width: 672px;"></td>
-		</tr>
-	</table>
-		
-		
-		
-	<br/>
-	<hr/>
-	<br/>
-	<input type="submit" value="Save" id="save-button" onclick="CopyHTML();"/>
-	<input id="reset-button" type="button" onclick="resetEventForm()" value="Reset">	
-	<input type="hidden" name="<portlet:namespace/>CMD" value="addNotificationEvent"/>
+				</div>
+			</div>
+			<%}%>
+			<div class="col-md-6 pb-2" id="fromField" style="width: 92% !important;">
+				<div class="row">
+					<label><span class="fromLable"><liferay-ui:message key="FROM"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="fromText" name="<portlet:namespace/>sentfrom">
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" id="subjectField" style="width: 92% !important;" >
+				<div class="row">
+					<label><span class="subjectLable"><liferay-ui:message key="SUBJECT"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="subjectText" name="<portlet:namespace/>subject">
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" id="contentsField" >
+				<div class="row">
+					<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
+				</div>
+			</div>
+		</div>
+		<hr><a class="seperator"  href="#" onclick="return false;"><label>Additional Details</label></a>
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" id="shellField"  >
+				<div class="row">
+					<div class="col-md-4 pt-1 px-0">
+						<label><liferay-ui:message key="BEAN_SHELL_SCRIPT"/></label>
+					</div>
+					<div class="col-md-6 px-0">
+						<input type="hidden" name="<portlet:namespace/>beforesc" />	
+						<div style="display:none;width: 700px; padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>beforescdiv"></div>				
+						<input type="button" class="edit-button" id="<portlet:namespace/>beforesclnk" value="Edit"/>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2"  >
+				<div class="row">
+					<div class="col-md-4 pt-1 px-0">
+						<label><liferay-ui:message key="AUDIT_SHELL_SCRIPT"/></label>
+					</div>
+					<div class="col-md-6 px-0">
+						<input type="hidden" name="<portlet:namespace/>aftersc" />							
+						<div style="display:none;width: 700px;padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>afterscdiv"></div>		
+						<input type="button" class="edit-button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" id="custom1Field"  >
+				<div class="row">
+					<label><span class="custom1Field"><liferay-ui:message key="CUSTOMFIELD1"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="custom1" name="<portlet:namespace/>custom1" >
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" id="custom2Field"  >
+				<div class="row">
+					<label><span class="custom2Field"><liferay-ui:message key="CUSTOMFIELD2"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="custom2" name="<portlet:namespace/>custom2" >
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" id="custom3Field"  >
+				<div class="row">
+					<label><span class="custom3Field"><liferay-ui:message key="CUSTOMFIELD3"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="custom3" name="<portlet:namespace/>custom3">
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" id="custom4Field"  >
+				<div class="row">
+					<label><span class="custom4Field"><liferay-ui:message key="CUSTOMFIELD4"/></span></label>
+				</div>
+				<div class="row">
+					<input type="text" id="custom4" name="<portlet:namespace/>custom4">
+				</div>
+			</div>	
+		</div>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+			<input type="submit" value="Save" id="save-button" onclick="CopyHTML();"/>
+			<input id="reset-button" type="button" onclick="resetEventForm()" value="Reset">	
+			<input type="hidden" name="<portlet:namespace/>CMD" value="addNotificationEvent"/>
+	</div>
 </form>
+</div>
 
 <div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor">
 	<div style="width:95%;border:#ddd 1px solid;background:#FFF">

@@ -34,36 +34,50 @@
 		setTimeout(function(){location.reload()},1000);
 	}
 </script>
+
+<div class="card">
 <form id="event-fm" name="<portlet:namespace/>fm" action="" method="POST" class="crudform">
-<fieldset>
-	<legend><liferay-ui:message key="ACMQ_CONSUMER_INFO"/></legend>	
-	<Table class="taglib-search-iterator" width="100%">
-		<tr>
-			<td>
-				<Table class="taglib-search-iterator" width="100%">
-					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="ACMQ_URL"/></label></a></td>
-						<td><%=PropertiesUtil.getInstance().getString("activemq.url") %></td>
-					</tr>
-					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="ACMQ_SUBJECT"/></label></a></td>
-						<td><%=PropertiesUtil.getInstance().getString("activemq.queue.name") %></td>
-					</tr>
-					<tr>
-						<td width="5%"><a href="javascript:;;"><label><liferay-ui:message key="ACMQ_DISABLED_QUEUES"/></label></a></td>
-						<td><%=GetterUtil.getString(PropertiesUtil.getInstance().getString("notification.eventype.queues.disabled"),"-") %></td>
-					</tr>							
-				</table>
-			</td>			
-		</tr>
-	</Table>
-	<br />
-	<hr/>
-		<br />
-	<div class="actions" style="text-align:right;">
-		<input type="button" class="reset-button" onclick="reinitlizeAll();" value="<liferay-ui:message key="ACMQ_REINITIALIZE_ALL"/>" />
-	</div>
-	<br />
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="ACMQ_CONSUMER_INFO"/></h4>
+	<div class="alepo-card-body">
+		<div class="row px-2">
+			<div class="col-md-12 pb-2" >
+				<div class="row">
+					<div class="col-md-3" >
+						<a href="javascript:;;"><label><liferay-ui:message key="ACMQ_URL"/></label></a>
+					</div>
+					<div class="col-md-9" >
+						<%=PropertiesUtil.getInstance().getString("activemq.url") %>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" >
+				<div class="row">
+					<div class="col-md-3" >
+						<a href="javascript:;;"><label><liferay-ui:message key="ACMQ_SUBJECT"/></label></a>
+					</div>
+					<div class="col-md-9" >
+						<%=PropertiesUtil.getInstance().getString("activemq.queue.name") %>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2" >
+				<div class="row">
+					<div class="col-md-3" >
+						<a href="javascript:;;"><label><liferay-ui:message key="ACMQ_DISABLED_QUEUES"/></label></a>
+					</div>
+					<div class="col-md-9" >
+						<%=GetterUtil.getString(PropertiesUtil.getInstance().getString("notification.eventype.queues.disabled"),"-") %>
+					</div>
+				</div>
+			</div>
+			<br>
+		</div>
+		<div class="row px-2">
+			<div class="actions col-md-12" style="text-align:right;">
+				<input type="button" class="reset-button" onclick="reinitlizeAll();" value="<liferay-ui:message key="ACMQ_REINITIALIZE_ALL"/>" />
+			</div>
+			<br />
+	<div class="col-md-12">		
 	<table	id="versioninfo-table"	class="display">
 		<thead>
 			<tr class="portlet-section-header results-header">
@@ -105,5 +119,9 @@
 			 <% } %>
 		</tbody>
 	</table>
-</fieldset>
+	</div>
+		</div>
+	</div>
 </form>
+</div>
+	
