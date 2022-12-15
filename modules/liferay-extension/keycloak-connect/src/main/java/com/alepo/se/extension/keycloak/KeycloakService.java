@@ -1,5 +1,6 @@
 package com.alepo.se.extension.keycloak;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
@@ -51,4 +52,10 @@ public interface KeycloakService
 
 
     Keycloak getKeycloak();
+
+
+    String directGrantAuth(String username, String password) throws AlepoCustomException;
+
+
+    String authenticateBearerToken(String tokenString) throws AlepoCustomException;
 }
