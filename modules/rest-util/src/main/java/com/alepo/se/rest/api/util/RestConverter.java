@@ -204,7 +204,7 @@ public class RestConverter
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
             context.setPerformedBy(user.getUserId());
-            context.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
+            context.setSource(getSource(user));
         }
         catch (PortalException e)
         {
@@ -224,9 +224,17 @@ public class RestConverter
     }
 
 
-    private static User getUser(HttpServletRequest httpServletRequest) throws PortalException
+    private static String getSource(User user)
     {
-        User user = PortalUtil.getUser(httpServletRequest);
-        return user.isDefaultUser() ? null : user;
+        try
+        {
+            return user.getExpandoBridge().hasAttribute("source")
+                    ? GetterUtil.getString(user.getExpandoBridge().getAttribute("source"))
+                    : user.getFullName();
+        }
+        catch (Exception e)
+        {
+            return user.getFullName();
+        }
     }
 }
