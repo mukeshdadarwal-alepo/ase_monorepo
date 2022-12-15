@@ -648,11 +648,13 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (IOException e)
         {
+            _log.debug("Failed to authenticate" + e.getMessage());
             throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
         catch (Exception e)
         {
-            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "Failed to authenticate");
+            _log.debug("Failed to authenticate" + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
     }
 
@@ -668,7 +670,8 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (VerificationException e)
         {
-            throw new AlepoCustomException("Failed to authentivate" + e.getMessage());
+            _log.debug("Failed to authenticate" + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
         }
     }
 
