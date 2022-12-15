@@ -43,6 +43,7 @@ public class KeycloakUtil
             serviceTracker.open();
             _service = serviceTracker.waitForService(500);
             _service.initializeKeycloak();
+            _logger.info("KeycloakService initialized successfully!");
         }
         catch (InterruptedException e)
         {

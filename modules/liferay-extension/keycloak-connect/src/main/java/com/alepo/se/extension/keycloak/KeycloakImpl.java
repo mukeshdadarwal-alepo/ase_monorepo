@@ -143,6 +143,7 @@ public class KeycloakImpl implements KeycloakService
                     .password(ConfUtil.getInstance().getKeyValue("keycloak", "password", "")) //
                     .build();
             deployment = resolveDeployment();
+            _log.info("Keycloak client initialized successfully!");
         }
     }
 
@@ -167,6 +168,7 @@ public class KeycloakImpl implements KeycloakService
                 clientId = findOpenIdConnectProvider.getClientId();
                 clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
                 serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
+                _log.info("Keycloak client configuration read successfully!");
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL);
             }
         }
@@ -584,6 +586,7 @@ public class KeycloakImpl implements KeycloakService
             }
             HttpClient client = builder.build();
             kd.setClient(client);
+            _log.info("Keycloak deployment resolved successfully!");
             return kd;
         }
         catch (RuntimeException | MalformedURLException e)
