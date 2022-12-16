@@ -48,9 +48,8 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 	<span class="portlet-title"><%=nodeType.getTypeName()%></span>
 	<p style="padding-top: 10px"><%=nodeType.getDescription()%></p>
 </div>
-<br />
 <div id="customstatusdiv" style="display:none"></div>
-		<legend><a href="#"><liferay-ui:message key="NODETYPES_CONTROLS" /></a></legend>
+		<legend><label><liferay-ui:message key="NODETYPES_CONTROLS" /></label></legend>
 		<%-- <div class="conficon">
 			<a href="#" onClick="return modalPopup('Add Node','<%=addNodes%>',500,250)">
 				<img src="<%=ctxPath %>/images/icon.png" />
@@ -59,28 +58,28 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 		</div> --%>
 		<div class="conficon" <%=getDisplay("managenodes") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodes%>')">
-				<img src="<%=ctxPath %>/images/nodeicon.png" />
-					Manage Nodes
+				<img src="<%=ctxPath %>/images/managenode.png" />
+					<label>Manage Nodes</label>
 			</a>
 		</div>
 		<div class="conficon" <%=getDisplay("managelogs") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewLogs%>')">
-				<img src="<%=ctxPath %>/images/logfileicon.png" />
-					Manage Log Files
+				<img src="<%=ctxPath %>/images/managelogfile.png" />
+					<label>Manage Log Files</label>
 			</a>
 		</div>			
 		
 		<div class="conficon" <%=getDisplay("configmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewConfig%>')">
-				<img src="<%=ctxPath %>/images/configfileicon.png" />
-					Manage Config Files
+				<img src="<%=ctxPath %>/images/manageconf.png" />
+					<label>Manage Config Files</label>
 			</a>
 		</div>	
 		
 		<div class="conficon" <%=getDisplay("nodestatus") %>>
 			<a href="#" onClick="return loadNodeContents('<%=viewNodeStatus%>')">
-				<img src="<%=ctxPath %>/images/nodestatusicon.png" />
-					Nodes Status
+				<img src="<%=ctxPath %>/images/nodestatusimg.png" />
+					<label>Nodes Status</label>
 			</a>
 		</div>	
 		
@@ -88,20 +87,20 @@ viewNodeStatus.setParameter("mvcPath", "/nodetypes/nodesstatus.jsp");
 		
 		<div class="conficon" <%=getDisplay("operationmanage") %>>
 			<a href="#" onClick="return loadNodeContents('<%=manageOps%>')">
-				<img src="<%=ctxPath %>/images/operationicon.png" />
-					Manage Operations
+				<img src="<%=ctxPath %>/images/manageops.png" />
+					<label>Manage Operations</label>
 			</a>
 		</div>
 		<% if(nodeType.getTypeName().equals("AAACluster") || nodeType.getTypeName().equals("OCS Cluster")){ %>
 			<div class="conficon" <%=getDisplay("tracelog") %>>
 				<a href="#" onClick="return loadNodeContents('<%=traceLogs%>')">
-					<img src="<%=ctxPath %>/images/operationicon1.png" />
-						Trace Logs
+					<img src="<%=ctxPath %>/images/tracelogicon.png" />
+						<label>Trace Logs</label>
 				</a>
 			</div>
 	 		<%}%>
 	   <div style="clear:both"></div>
-
+<br>
 <div id="nodeInnerContents">
 </div>
 <script>

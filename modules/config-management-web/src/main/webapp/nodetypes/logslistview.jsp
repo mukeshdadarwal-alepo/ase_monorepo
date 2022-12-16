@@ -19,14 +19,15 @@ function loglistpushfunction(formId, data){
 }
 function showEditPopup(id){
 	var url = '<%=addLog%>';
-	modalPopup('Update Log File Info',url+"&recId="+id,500,350);
+	modalPopup('Update Log File Info',url+"&recId="+id,500,300);
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableLogsList"	
-	datatableColumns="table.LogPaths.recId,
+	datatableColumns="
+		checkBox,
+		table.LogPaths.recId,
 		table.LogPaths.pathName,
-		table.LogPaths.path_,
-		checkBox"
+		table.LogPaths.path_"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="LogPaths.list"
@@ -39,14 +40,14 @@ function showEditPopup(id){
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	beforecallbackfunction="loglistpushfunction"
-	linkColumnIndex="1"
+	linkColumnIndex="2"
+	deleteKeyColumnIndex="1"
 	popupWidthHeight="500,350">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['pathName']+' </a>';
-	              						return a;
+	        return a;
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="add-button" class="add-button" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
+    	<alepo-core:button id="add-button" class="add-button float-right" languageKey="NODETYPES_LOGFILELIST_ADD" onClick="addPopup();"/>
     </actionHTML>
 </alepo-datatable:datatable>
-Fix the Log update here

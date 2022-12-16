@@ -43,43 +43,48 @@
 	
 </script> 
 
+<div class="container-fluid">
 <form id="node-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-<%
-	if(cloning.equals("1")){	
-%>	
-	<div style="border:#333 1px dotted;padding:5px;margin-bottom:5px;">
-		<div style="font-weight:bold;color:green;padding-bottom:5px;"><label><liferay-ui:message key="NODETYPES_CLONING_HOST" /></label> <%=cloneNode.getHost() %></div>
-		<div style="padding-bottom:5px;">Cloning operation synchronizes the operation and configuration files from selected node.</div>
-	</div>
-	<input type="hidden" name="<portlet:namespace/>cloneNodeId" value="<%=cloneNode.getRecId() %>" />
-<%
-	}	
-%>	
-		
-	<table class="taglib-search-iterator" width="90%">
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_HOST_IDENTIFIER" /> <font color="red">*</font></label></td>
-			<td><input type="text" name="<portlet:namespace/>host" value ="<%=record.getHost() %>" size="40" class="required"></td>
-		</tr>	
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_HOST_ADDRESS" /><font color="red">*</font></label> </td>
-			<td><input type="text" name="<portlet:namespace/>hostAddress" value ="<%=record.getHostAddress() %>" size="40" class="required"></td>
-		</tr>
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_JMX_URL" /> <font color="red">*</font></label></td>
-			<td><input type="text" name="<portlet:namespace/>jmxUri" value ="<%=record.getJmxUri() %>" size="60"  class="required"></td>
-		</tr>
-		 <%-- <tr>
-			<td>JMX User</td>
-			<td><input type="text" name="<portlet:namespace/>jmxUser" value ="<%=record.getJmxUser()%>"></td>
-		</tr>
-		<tr>
-			<td>JMX Password</td>
-			<td><input type="text" name="<portlet:namespace/>jmxPassword" value ="<%=record.getJmxPassword() %>"></td>
-		</tr> --%> 
-		<tr>
-			<td>Is Master</td>
-			<td>			
+	<div class="row px-4 taglib-search-iterator">
+		<%
+			if(cloning.equals("1")){	
+		%>	<div class="row pb-2">
+				<div style="border:#333 1px dotted;padding:5px;margin-bottom:5px;">
+				<div style="font-weight:bold;color:green;padding-bottom:5px;"><label><liferay-ui:message key="NODETYPES_CLONING_HOST" /></label> <%=cloneNode.getHost() %></div>
+				<div style="padding-bottom:5px;">Cloning operation synchronizes the operation and configuration files from selected node.</div>
+			</div>
+			<input type="hidden" name="<portlet:namespace/>cloneNodeId" value="<%=cloneNode.getRecId() %>" />
+			</div>
+		<%
+			}	
+		%>	
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_HOST_IDENTIFIER" /> <font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>host" value ="<%=record.getHost() %>" size="40" class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_HOST_ADDRESS" /><font color="red">*</font></label> 
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>hostAddress" value ="<%=record.getHostAddress() %>" size="40" class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_JMX_URL" /> <font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>jmxUri" value ="<%=record.getJmxUri() %>" size="60"  class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>Is Master</label>
 				<% if(ls.size() > 0){
 					ConfNode node = (ConfNode)ls.get(0);
 				 %>
@@ -89,19 +94,23 @@
 				<input type="radio" name="<portlet:namespace/>isMaster" value ="1" <% if(record.getIsMaster()==1) {%>checked<%} %>> Yes  &nbsp;&nbsp;
 				<input type="radio" name="<portlet:namespace/>isMaster" value ="0" <% if(record.getIsMaster()==0) {%>checked<%} %>>  No
 				<% } %> 
-			</td>
-		</tr>	
-		<tr style="display:none">
-			<td>Administration Port <font color="red">*</font></td>
-			<td><input type="text" name="<portlet:namespace/>port" class="required digits" value ="<%=record.getPort()%>"></td>
-		</tr>	
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<input id="save-button" type="submit" value="Save" />
-	<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
-	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
-	<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
-	<input id="reset-button" type="reset" value="Reset">			
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" style="display:none">
+			<div class="row">
+				<label>Administration Port<font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>port" class="required digits" value ="<%=record.getPort()%>">
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+		<input id="save-button" type="submit" value="Save" />
+		<input id="reset-button" type="reset" value="Reset">
+		<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
+		<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
+		<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
+	</div>
 </form>
+</div>
