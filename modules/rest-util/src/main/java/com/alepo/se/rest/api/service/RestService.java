@@ -46,6 +46,7 @@ public interface RestService
 
     public default RestResponse get(MultivaluedMap<String, String> queryParams, HttpServletRequest httpServletRequest)
     {
+        _logger.debug("GET request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
@@ -62,6 +63,7 @@ public interface RestService
 
     public default RestResponse post(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
     {
+        _logger.debug("POST request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
@@ -78,6 +80,7 @@ public interface RestService
 
     public default RestResponse put(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
     {
+        _logger.debug("PUT request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
@@ -94,6 +97,7 @@ public interface RestService
 
     public default RestResponse delete(MultivaluedMap<String, String> formParams, HttpServletRequest httpServletRequest)
     {
+        _logger.debug("DELETE request started, returning response !");
         DelegateResponse delegateResponse = new DelegateResponse();
         try
         {
@@ -110,6 +114,7 @@ public interface RestService
 
     public default RestResponse importPipeline()
     {
+        _logger.debug("ImportPipeline request started, returning response !");
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey("importPipeline", BasicErrorCodes.KEY_SUCCESS);
         try

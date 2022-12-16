@@ -196,30 +196,15 @@ public class RestConverter
         keyparamMap.entrySet().removeIf(entry -> "operation".equalsIgnoreCase(entry.getKey()));
         try
         {
-            User user = getUser(httpServletRequest);
-            if (user == null)
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, "User not found!");
-            }
-            else if (!user.isActive())
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER,
-                        "System user account is not Active");
-            }
-            if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", user.getUserId(), true))
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INSUFFICIENT_ROLE,
-                        "Insufficient Role - API - [subsystemId=" + user.getUserId() + "]");
-            }
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
-            serviceContext.setUserId(user.getUserId());
+            User user = UserLocalServiceUtil.getUser(serviceContext.getUserId());
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             context.setOperationCode(operation);
             context.getKeyparamMap().putAll(keyparamMap);
             context.setUser(user);
             context.setPerformedBy(user.getUserId());
-            context.setSource(GetterUtil.getString(user.getExpandoBridge().getAttribute("source"), user.getFullName()));
+            context.setSource(getSource(user));
         }
         catch (PortalException e)
         {
@@ -239,9 +224,17 @@ public class RestConverter
     }
 
 
-    private static User getUser(HttpServletRequest httpServletRequest) throws PortalException
+    private static String getSource(User user)
     {
-        User user = PortalUtil.getUser(httpServletRequest);
-        return user.isDefaultUser() ? null : user;
+        try
+        {
+            return user.getExpandoBridge().hasAttribute("source")
+                    ? GetterUtil.getString(user.getExpandoBridge().getAttribute("source"))
+                    : user.getFullName();
+        }
+        catch (Exception e)
+        {
+            return user.getFullName();
+        }
     }
 }

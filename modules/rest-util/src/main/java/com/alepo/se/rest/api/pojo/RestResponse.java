@@ -7,6 +7,8 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
@@ -20,6 +22,7 @@ import javax.ws.rs.core.Response;
 public class RestResponse
 {
 
+    private final Log _log = LogFactoryUtil.getLog(this.getClass());
     /** The error code. */
     private String errorCode;
     /** The error message. */
@@ -326,14 +329,17 @@ public class RestResponse
 
     private Response httpResponse(int statusCode, boolean withErrorCode)
     {
+        Response response = null;
         if (withErrorCode)
         {
-            return Response.status(statusCode).entity(toStringWithErrorCode()).build();
+            response = Response.status(statusCode).entity(toStringWithErrorCode()).build();
         }
         else
         {
-            return Response.status(statusCode).entity(toStringWithoutErrorCode()).build();
+            response = Response.status(statusCode).entity(toStringWithoutErrorCode()).build();
         }
+        _log.debug("Rest request ended, returning response !");
+        return response;
     }
 
 
@@ -342,6 +348,7 @@ public class RestResponse
         JSONObject repObjKeyParam = JSONFactoryUtil.createJSONObject();
         repObjKeyParam.put("errorCode", getErrorCode());
         repObjKeyParam.put("errorMessage", getErrorMessage());
+        _log.debug("Rest request ended, returning response !");
         return Response.status(statusCode).entity(repObjKeyParam.toString()).build();
     }
 }
