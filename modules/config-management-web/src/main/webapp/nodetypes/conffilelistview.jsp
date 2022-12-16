@@ -12,7 +12,7 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 <script type="text/javascript">
 		function updateURL(recordId){
 			var url = '<%=addConfig%>' + '&' + '<%=plns%>' + 'recId='+ recordId;
-			modalPopup('Details', url,730,650,null);
+			modalPopup('Details', url,730,540,null);
 
 		}
 		function onSuccessExecute(data){
@@ -22,16 +22,17 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 			data['appFilter']='table.ConfFilePaths.nodeType:<%=request.getParameter("nodeType")%>,table.ConfFilePaths.isGlobal:<%=request.getParameter("global")%>';
 		}
 		function openAddButton(){
-		    modalPopup('Add Configuration File', '<%=addConfig.toString()%>',730,650);
+		    modalPopup('Add Configuration File', '<%=addConfig.toString()%>',730,540);
 		}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableConfFilePathsList"	
-	datatableColumns="table.ConfFilePaths.recId,
+	datatableColumns="
+		checkBox,
+		table.ConfFilePaths.recId,
 		table.ConfFilePaths.pathName,
 		table.ConfFilePaths.path_,
-		table.ConfFilePaths.isHidden,
-		checkBox"
+		table.ConfFilePaths.isHidden"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfFilePaths.list"
@@ -43,13 +44,14 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" 
 	addUpdateWithPopup="false"
+	deleteKeyColumnIndex="1"
 	beforecallbackfunction="confFileListPushfunction"
-	linkColumnIndex="1"
+	linkColumnIndex="2"
 	popupWidthHeight="880,750">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 			return '<a href="javascript: ;;" onclick="updateURL(' + row['recId'] + ');">' + row['pathName'] + '</a>';
 	</fnrender>
-	<fnrender columnIndex="3"> 
+	<fnrender columnIndex="4"> 
 		if (row['isHidden'] == '1' || row['isHidden'] == 'true')
 		{ 
 			return "Yes"; 
@@ -57,6 +59,6 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 		return "No"; 
 	</fnrender>
 	<actionHTML>
-        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Configuration File" onClick="openAddButton();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Configuration File" onClick="openAddButton();"/>
     </actionHTML>
 </alepo-datatable:datatable>

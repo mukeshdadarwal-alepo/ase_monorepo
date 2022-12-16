@@ -83,34 +83,35 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 	 	
 %>
 
+<div class="container-fluid">
 <form id="node-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		
-	<table class="taglib-search-iterator" width="90%">
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /> <font color="red">*</font></label></td>
-			<td> <%=(record.getIsSpecial()==1)?record.getPathName():"" %> <input type="<%=(record.getIsSpecial()==1)?"hidden":"text" %>" name="<portlet:namespace/>pathName" value ="<%=record.getPathName() %>" class="required">
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /> <font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<%=(record.getIsSpecial()==1)?record.getPathName():"" %> <input type="<%=(record.getIsSpecial()==1)?"hidden":"text" %>" name="<portlet:namespace/>pathName" value ="<%=record.getPathName() %>" class="required">
 				<%=(record.getIsSpecial()==1)?" (File Name modification not allowed)":"" %> 
-				
-			</td>
-		</tr>	
-		
-		<tr>
-			<td valign="top"><label><liferay-ui:message key="NODETYPES_PATH" /> <font color="red">*</font></label></td>
-			<td>
-			
-			<input type="text" name="<portlet:namespace/>path"  value ="<%=record.getPath() %>" size="80"  class="configFile">
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_PATH" /> <font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>path"  value ="<%=record.getPath() %>" size="80"  class="configFile">
 			<div style="padding-top:5px;font-weight:bold;color:#ff7d00"><liferay-ui:message key="NODETYPES_ALLOWED_EXT" /> <%=allowedExtensions %> </div>
-			<div style="padding-top:5px;font-weight:bold;color:#ff7d00"><liferay-ui:message key="NODETYPES_ALLOWED_FILENAME" /> <%=allowedFileNames %> </div>	
-				
-			</td>
-		</tr>	
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_OPERATIONS" /></label></td>
-			<td>
-			
-				<table><tr>
-				<td>
-				<select id="select1" size="7" multiple="multiple" style="width:200px;">					
+			<div style="padding-top:5px;font-weight:bold;color:#ff7d00"><liferay-ui:message key="NODETYPES_ALLOWED_FILENAME" /> <%=allowedFileNames %> </div>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_OPERATIONS" /></label>
+			</div>
+			<div class="row">
+				<div class="col-sm-5">
+					<select id="select1" size="7" multiple="multiple" class="mulsel-ht">					
 					<%
 						for(Object cmd :commands){ 
 						ConfOperations ops =(ConfOperations) cmd;
@@ -121,14 +122,13 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 					<% }%>
 					
 				</select>
-				</td>
-				<td>
-					<a href="javascript: addselect('select1','select2')"><img border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_right.png" vspace="2" width="16" /></a><br />					
-					
-					
-				</td>
-				<td>
-				<select multiple="multiple"  id="select2" size="7"  style="width:200px;">	
+				</div>
+				<div class="col-sm-1">
+					<br><br><br>
+					<a href="javascript: addselect('select1','select2')"><img border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_right.png" vspace="2" width="16" /></a><br />	
+				</div>
+				<div class="col-sm-5">
+					<select multiple="multiple"  id="select2" size="7" class="mulsel-ht">	
 								
 					<% 
 					String oplist = GetterUtil.getString(record.getOperationIds());
@@ -153,35 +153,34 @@ String allowedFileNames = ConfUtil.getInstance().getKeyValue("ConfigurationManag
 						<option value="-99" style="color:red;">Configuration Update</option>
 					<% } %>
 				</select>
-				
-				</td>
-				<td>						
-				<a href="javascript: upselect('select2')"><img border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_up.png" vspace="2" width="16" /></a><br />
-				<a href="javascript: downselect('select2')"><img style="margin-top:5px;"  border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_down.png" vspace="2" width="16" /></a><br />
-				<a href="javascript: removeselect('select1','select2')"><img style="margin-top:5px;"  border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_x.png" vspace="2" width="16" /></a><br />
-				</td>
-				</tr>
-				
-				</table>	
+				</div>
+				<div class="col-sm-1">
+					<br>
+					<a href="javascript: upselect('select2')"><img border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_up.png" vspace="2" width="16" /></a><br />
+					<a href="javascript: downselect('select2')"><img style="margin-top:5px;"  border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_down.png" vspace="2" width="16" /></a><br />
+					<a href="javascript: removeselect('select1','select2')"><img style="margin-top:5px;"  border="0" height="16" hspace="0" src="<%= themeDisplay.getPathThemeImages() %>/arrows/02_x.png" vspace="2" width="16" /></a><br />
+				</div>
+			</div>
+			<div class="row">
 				<div style="font-weight:bold;color:green">Add Operations To Right Side Box, Arrange Them In Execution Sequence. </div>
-			</td>
-		</tr>		
-		<tr>
-				<td><label><liferay-ui:message key="NODETYPES_ISHIDDEN" /></label></td>
-				<td>			
-					<input type="radio" value="1" name="<portlet:namespace/>isHidden" <%=(record.getIsHidden()==1)?"checked":"" %>/> Yes
-					<input type="radio" value="0" name="<portlet:namespace/>isHidden" <%=(record.getIsHidden()==0)?"checked":"" %>/> No
-				</td>
-			</tr>
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<input id="save-button" type="submit" value="Save" onClick="return updateOperations()"/>
-	<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
-	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
-	<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
-	<input type="hidden" name="<portlet:namespace/>operationIds" value="<%=record.getOperationIds() %>" />
-	<input type="hidden" name="<portlet:namespace/>isGlobal" value="<%=request.getParameter("global") %>" />
-	<input id="reset-button" type="reset" value="Reset">			
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_ISHIDDEN" /></label>
+				<input type="radio" value="1" name="<portlet:namespace/>isHidden" <%=(record.getIsHidden()==1)?"checked":"" %>/> <label>Yes</label>
+				<input type="radio" value="0" name="<portlet:namespace/>isHidden" <%=(record.getIsHidden()==0)?"checked":"" %>/> <label>No</label>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+		<input id="save-button" type="submit" value="Save" onClick="return updateOperations()"/>
+		<input id="reset-button" type="reset" value="Reset">
+		<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
+		<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
+		<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
+		<input type="hidden" name="<portlet:namespace/>operationIds" value="<%=record.getOperationIds() %>" />
+		<input type="hidden" name="<portlet:namespace/>isGlobal" value="<%=request.getParameter("global") %>" />
+	</div>
 </form>
+</div>

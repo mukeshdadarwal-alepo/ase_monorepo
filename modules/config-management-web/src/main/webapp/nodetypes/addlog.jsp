@@ -67,26 +67,32 @@
 	
 </script> 
 	
-
+<div class="container-fluid">
 <form id="node-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		
-	<table class="taglib-search-iterator" width="90%">
-		<tr>
-			<td><label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /> <font color="red">*</font></label></td>
-			<td><input type="text" name="<portlet:namespace/>pathName" style="width: 280px;" value ="<%=record.getPathName() %>" class="required"></td>
-		</tr>	
-		
-		<tr>
-			<td> <liferay-ui:message key="NODETYPES_PATH" /></label><font color="red">*</font><label></td>
-			<td><input type="text" name="<portlet:namespace/>path" value ="<%=record.getPath() %>" style="width: 280px;"  class="required"></td>
-		</tr>		
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<input id="save-button" type="submit" value="Save" />
-	<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
-	<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
-	<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
-	<input id="reset-button" type="reset" value="Reset">			
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="NODETYPES_PATH_IDENTIFIER" /> <font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>pathName" value ="<%=record.getPathName() %>" class="required">
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label> <liferay-ui:message key="NODETYPES_PATH" /></label><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>path" value ="<%=record.getPath() %>"  class="required">
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+		<input id="save-button" type="submit" value="Save" />
+		<input id="reset-button" type="reset" value="Reset">
+		<input id="cancel-button" type="button" value="Cancel"  onclick="javascript:  Liferay.Popup.close(this);" />
+		<input type="hidden" id="recid" name="<portlet:namespace/>recId" value="<%=record.getRecId() %>" />
+		<input type="hidden" name="<portlet:namespace/>nodeType" value="<%=request.getParameter("nodeType") %>" />
+	</div>
 </form>
+</div>

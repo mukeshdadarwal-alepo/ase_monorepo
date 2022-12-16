@@ -24,14 +24,15 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 		function editURL(row){
 			var popupURL = '<%=addOps%>';
 				popupURL = popupURL+'&recId='+row['recId'];
-			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 450)">'+row['operationName']+' </a>';
+			return '<a href="#" onclick="return modalPopup( \'Update Operation\',\''+popupURL+'\' , 650 , 380)">'+row['operationName']+' </a>';
 		}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
-	datatableColumns="table.ConfOperations.recId,
+	datatableColumns="
+		checkBox,
+		table.ConfOperations.recId,
 		table.ConfOperations.operationName,
-		table.ConfOperations.operationType,
-		checkBox"
+		table.ConfOperations.operationType"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfOperations.list"
@@ -41,13 +42,15 @@ String pushVariables = "appFilter=table.ConfOperations.nodeType:"+request.getPar
 	addMvcPath="/nodetypes/addoperation.jsp"
 	updateMvcPath="/nodetypes/addoperation.jsp"
 	pushVariables=""
+	deleteKeyColumnIndex="1"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
 	addUpdateWithPopup="true"
+
 	deleteCMD="opsdelete"
 	beforecallbackfunction="confOperationsPushfunction"
-	popupWidthHeight="650,450">
-	<fnrender columnIndex="1">
+	popupWidthHeight="650,380">
+	<fnrender columnIndex="2">
 		return editURL(row);                  						
 	</fnrender>
 	

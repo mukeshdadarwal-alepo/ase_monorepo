@@ -22,77 +22,71 @@
 	    
 	}
 %>
-<div style="padding: 10px">
-
-	<div id="treecontents" >					
-					<div style="min-height: 550px;">	
-						<h2 style="font-size:16px;margin:10px 0;float:left;">
-								 <liferay-ui:message key="NODETYPES_CONFIG_MANAGEMENT" />
-							</h2>
-						
-						<div class="addButton">	
-							<div style="display:none">							
-								<input type="button" id="add-button" onclick="return loadContents('<%=manageLicense%>')"value="Manage License"/>
-							</div>
-							</br>
-							<div>							
-								<input type="button" id="add-button"onclick="return loadContents('<%=manageNode%>')"value="Manage Clusters"/>
-							</div>
-						</div>
-						<div style="clear:both;"></div>
-						
-						<br />
-						<div>
-							<div class="statuspane">
-									<div class="accordion1">
-							<%
-								for(ConfNodeType nodetype : nodetypes){
+<div class="container-fluid">
+	<div class="px-0" id="treecontents">
+		<div class="addButton col-md-12">	
+			<div style="display:none">							
+				<input type="button" id="add-button" onclick="return loadContents('<%=manageLicense%>')" value="Manage License"/>
+			</div>
+			<div>							
+				<input type="button" id="add-button" onclick="return loadContents('<%=manageNode%>')" value="Manage Clusters"/>
+			</div>
+		</div>
+		<div style="clear:both;"></div>
+		<div class="statuspane col-md-12">
+		<div class="accordion" id="alepo-users-accordion">
+			<%
+				for(ConfNodeType nodetype : nodetypes){
 								    
-								 // get Nodes
-									DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
-									List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);										
-							%>	
-								
-										<h5 class="portlet-msg-accordian">
-											<a href="#"><%=nodetype.getTypeName() %></a>
-										</h5>
-										<div class="ui-accordion ui-accordion-content ui-widget-content">	
-									
-											<%
-											if(nodes.size() >0){
-												for(Object o : nodes){
-												    ConfNode node = (ConfNode) o;
-											%>
-												<div class="nodestatus">
-													<div class="statusicon">&nbsp;</div>
-														<div class="statusdata">								
-																<div style="padding-bottom:5px;"><b><%=node.getHost() %></b></div>
-																<div id="statuscont<%=node.getRecId() %>"></div>
-															
-														</div>
-												</div>
-												<script>
-												jQuery(document).ready(function() {
-													getStatus(<%=node.getRecId()%>);												
-												});
-												</script>
-											<% } }else{ %>
-												<label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
-											<% } %>
-											<div style="clear:both"></div>
-									</div>
-													
-							<% } %>
-							</div>		
+				// get Nodes
+				DynamicQuery query = ConfNodeLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("nodeType").eq(nodetype.getRecId()));
+				List nodes = ConfNodeLocalServiceUtil.dynamicQuery(query);										
+			%>	
+			<div class="card" >
+				<div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapse-<%=nodetype.getTypeName() %>" aria-expanded="true">     
+						<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapse-<%=nodetype.getTypeName() %>">
+							<%=nodetype.getTypeName() %>
+						</a>
+				</div>
+				<div id="collapse-<%=nodetype.getTypeName() %>" class="collapse show" data-parent="#alepo-users-accordion">
+					<div class="card-body">
+						<div class="row">
+							<%
+								if(nodes.size() >0){
+									for(Object o : nodes){
+										ConfNode node = (ConfNode) o;
+							%>
+							<div class="nodestatus">
+								<div class="statusicon">&nbsp;</div>
+								<div class="statusdata">								
+									<div style="padding-bottom:5px;"><b><%=node.getHost() %></b></div>
+									<div id="statuscont<%=node.getRecId() %>"></div>				
 								</div>
-							<div style="clear:both"></div>
+								<script>
+									jQuery(document).ready(function() {
+									getStatus(<%=node.getRecId()%>);												
+									});
+								</script>
+								<% } }else{ %>
+								<label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
+								<% } %>
+								<div style="clear:both"></div>
+							</div>
 						</div>
 					</div>
-			
+				</div>
+			</div>
+			<% } %>
+		</div>
+		</div>
+		<div style="clear:both"></div>
 	</div>
-	
 </div>
-
+<style>
+.card, .card-horizontal {
+    margin-bottom:10px !important;
+}
+</style>
 <script>
 	var timerArray = new Array();
 	var timerArrayIndex = 0;
@@ -150,7 +144,7 @@
 	}
 	
 	div .addButton {
-	    padding-top: 50px;
+	    padding-top: 30px;
 	    padding-right: 20px;
 	    padding-bottom: 5px;
 	    padding-left: 0px;

@@ -40,22 +40,23 @@ function openAddButton(){
 }
 function cloneNodeData(id){
 	var url = '<%=cloneNode%>'+ '&' + 'recId='+ id;	
-	modalPopup('Clone Node', url, 550,400);
+	modalPopup('Clone Node', url, 550,510);
 	return false;
 }
 
 function showEditPopup(id){
 	var url = '<%=addNode%>';
-	modalPopup('Update Node',url+"&recId="+id,550,450);
+	modalPopup('Update Node',url+"&recId="+id,550,400);
 	return false;
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableNodeList"
-	datatableColumns="table.ConfNodes.recId,
+	datatableColumns="
+		checkBox,
+		table.ConfNodes.recId,
 		table.ConfNodes.host,
 		table.ConfNodes.port,
-		clone,
-		checkBox"
+		clone"
 	sDom="<\\'alptabletop\\'lf>r<\\'alptablewrapper\\'t>ip<\\'alptablebottom\\'>"
 	sAjaxSource="<%=resourceURL.toString() %>"
 	queryId="ConfNodes.list"
@@ -64,24 +65,23 @@ function showEditPopup(id){
 	addVisible="false"
 	addMvcPath="/nodetypes/addnode.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="false" showUpdateLink="true"
+	deleteVisible="false" showUpdateLink="false"
 	beforecallbackfunction="confNodepushfunction"
+	deleteKeyColumnIndex="1"
 	addUpdateWithPopup="true"
 	popupWidthHeight="550,450">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 		var a =  '<a href="#" onclick="return showEditPopup('+row['recId']+')">'+row['host']+' </a>';
-	              						return a;
+	    return a;
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		var b =  '<input type="button" class="clone-button btn btn-outline-primary btn-sm" onclick="return cloneNodeData('+row['recId']+')" value="Clone" />';
 	    return b;
-		
 	</fnrender>
 	
      <actionHTML>
-        <alepo-core:button id="add-button" class="add-button add-button" languageKey="Add Node" onClick="openAddButton();"/>
-        <input type="button" class="delete-button" id="oTableNodeList_delete-button" style="display: none"
-						value='Delete'
-						onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();"/>
+        <alepo-core:button id="add-button" class="add-button float-right" languageKey="Add Node" onClick="openAddButton();"/>
+        <input type="button" class="delete-button float-right" id="oTableNodeList_delete-button" style="display: none"
+			value='Delete' onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableNodeList,'oTableNodeList-list','','json');loadTreeView();"/>
     </actionHTML>
 	</alepo-datatable:datatable>

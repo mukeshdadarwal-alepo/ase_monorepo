@@ -157,7 +157,7 @@
 </script>
 <style>
 	.treeselected{
-		background:#647380;
+		background:#f3212126;
 		color:#FFF;
 	}
 .scroll-pane
