@@ -29,10 +29,10 @@ function getEditUrl(pKey)
 
 <alepo-datatable:datatable tableIdentifier="oTableUserGroup"	
 	datatableColumns="
+		checkBox,
 		table.usergroup.userGroupId,
 		table.usergroup.name,
-		table.usergroupextended.Email,
-		checkBox"
+		table.usergroupextended.Email"
 	searchColumns="
 		table.usergroup.name"
 	queryId="usergroup.list" 	
@@ -40,18 +40,19 @@ function getEditUrl(pKey)
 	languageKeyPrefix= "USERGROUPLIST"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="0"
-	sortedColumnIndex="1"
+	hidddenColumnsIndex="1"
+	sortedColumnIndex="2"
 	addVisible="true"
-	addMvcPath="/usergroup/usergroup_form.jsp"
-	updateMvcPath="/usergroup/usergroup_form.jsp"
-	aaSorting="[[ 1, 'asc' ]]"
+	addMvcPath="/usergroup/usergroup_form.jsp?renderAjaxForm=false"
+	updateMvcPath="/usergroup/usergroup_form.jsp?renderAjaxForm=false"
+	aaSorting="[[ 2, 'asc' ]]"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deleteUserGroups"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") >'+row['name']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['userGroupId'] + '"' + ' onClick="checkAllRev();" />';
 	</fnrender>
 </alepo-datatable:datatable>	

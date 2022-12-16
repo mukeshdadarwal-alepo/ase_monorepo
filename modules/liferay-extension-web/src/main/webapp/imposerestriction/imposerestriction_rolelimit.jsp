@@ -67,6 +67,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableOperationLimits"	
 	datatableColumns="
+		checkbox,
 		table.ol.operationLimitIndex,
 		table.ol.operationsEventIndex,
 		table.ol.applyLimitFor,
@@ -77,25 +78,25 @@
 		table.ol.limitConfiguration@LimitForWeek,
 		table.ol.limitConfiguration@LimitForMonth,
 		table.ol.limitConfiguration@LimitForYear,
-		table.ol.Description,
-		checkbox"
+		table.ol.Description"
 	searchColumns=""
 	queryId="OPERATIONLIMITS.LIST"
 	languageKeyPrefix="OperationLimits"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="${entityClassName}"
-	hidddenColumnsIndex="0,1,2,5" 
+	hidddenColumnsIndex="1,2,3,6" 
 	addVisible="false" 
 	deleteVisible="true"
-	deleteCMD="deleteRoleLimit" 
+	deleteCMD="deleteRoleLimit"
+	deleteKeyColumnIndex="1"
 	showUpdateLink="true" addUpdateWithPopup="true">
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		return createCustomerUpdateLink(row['operationLimitIndex'], row['applyLimitFor@UserType']);
 	</fnrender>
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="5">
 		return createRoleUpdateLink(row['operationLimitIndex'], row['name@RoleName']);
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="7">
 		if(row['limitType'] == '0') {
 			return "Not Allowed";
 		} 
@@ -110,7 +111,7 @@
 			}
 		}
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="8">
 		if(row['limitType'] == '0') {
 			return "Not Allowed";
 		} 
@@ -125,7 +126,7 @@
 			}
 		}
 	</fnrender>
-	<fnrender columnIndex="8">
+	<fnrender columnIndex="9">
 		if(row['limitType'] == '0') {
 			return "Not Allowed";
 		} 
@@ -140,7 +141,7 @@
 			}
 		}
 	</fnrender>
-	<fnrender columnIndex="9">
+	<fnrender columnIndex="10">
 		if(row['limitType'] == '0') {
 			return "Not Allowed";
 		} 
@@ -155,11 +156,11 @@
 			}
 		}
 	</fnrender>
-	<fnrender columnIndex="11"> 
+	<fnrender columnIndex="12"> 
 		var checkBox = '<input type="checkbox" name="deleteItem" value="'+ row['operationLimitIndex'] + '" onClick="checkAllRev(this);" />';
 		return checkBox;
 	</fnrender>
 	<actionHTML>
-    	<alepo-core:button id="addLimit-button" class="add-button" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
+    	<alepo-core:button id="addLimit-button" class="add-button float-right" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
     </actionHTML>
 </alepo-datatable:datatable>

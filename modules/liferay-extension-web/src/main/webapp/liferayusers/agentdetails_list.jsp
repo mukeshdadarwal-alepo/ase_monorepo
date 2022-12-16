@@ -166,7 +166,7 @@
 	}
 	
 	function openImportUsersPopup(){
-		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,260);
+		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,250);
 	}
 	jQuery(document).ready(function() {
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
@@ -177,6 +177,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableAgentDetails"	
 	datatableColumns="
+		checkbox,
 		table.user_.userId,
 		table.user_.screenName,
 		table.user_.status,
@@ -186,8 +187,7 @@
 		table.user_.firstName,
 		table.user_.lastName,
 		table.user_.emailAddress,
-		table.group_concat(ROLE_.name),		    
-		checkbox"
+		table.group_concat(ROLE_.name)"
 	searchColumns="
 		table.user_.screenName,
 		table.user_.firstName,
@@ -200,12 +200,13 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="0,3,4,5,7"
-	sortedColumnIndex="1,2"
+	hidddenColumnsIndex="1,4,5,6,7"
+	sortedColumnIndex="2,3"
 	addVisible="true"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/liferayusers/agentdetails_form.jsp"
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
-	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
+	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
 	deleteCMD="processDelete"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
@@ -216,14 +217,14 @@
 	<searchColumnValues columnName="table.user_.status">
 	=Select,1=Active,0=Inactive
 	</searchColumnValues>
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 	    return editURL(row['userId'], row['screenName']);
 	</fnrender>
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		if(row['status']== 5) return "Inactive";
 		else if(row['status']== 0)  return "Active";
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="4">
 		return (row['firstName']  + " " + row['lastName']);
 	</fnrender>
 	
@@ -232,7 +233,7 @@
 		<jsp:include page="updateassociation.jsp"></jsp:include>
     <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
-	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
+	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();" class="float-right"/>
 	    <%}%>
 	</actionHTML>
 	

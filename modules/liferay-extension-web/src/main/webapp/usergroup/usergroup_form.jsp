@@ -85,87 +85,56 @@
 		}
 	}
 </script>
-<style type="text/css">
-#alepo-usergroup-fm input[type="text"], input[type="password"] {
-	width: 185px;
-}
-
-#alepo-usergroup-fm textarea {
-	height: 30px;
-	width: 185px;
-	min-width: 80px;
-}
-
-#alepo-usergroup-fm select {
-	min-width: 192px;
-	width: 185px;
-	max-width: 192px;
-}
-
-#alepo-usergroup-fm td {
-	width: 25%;
-}
-</style>
-<fieldset>
-	<legend>
-		<liferay-ui:message key="USERGROUPINFORMATION" />
-	</legend>
-	<form id="alepo-usergroup-fm" name="<portlet:namespace/>fm"
-		action="<%=actionURL%>" method="POST">
-		<table class="taglib-search-iterator" style="width: 70%">
-			<tr <%=getDisplay("userGroupName")%>>
-				<td width="25%"><label><liferay-ui:message
-							key="USERGROUPNAME" /><%=getRequiredFont("userGroupName")%> <font
-						color="red">*</font> </label></td>
-				<td width="25%"><input type="text"
-					name="<portlet:namespace/>name" value="<%=group.getName()%>"
-					class="<%=getRequiredClass("userGroupName")%> required"
-					<%=getDisabled("userGroupName")%> /></td>
-				<td width="50%" colspan="2">&nbsp;</td>
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="USERGROUPEMAIL" /><%=getRequiredFont("userGroupEmail")%></label></td>
-				<td><input type="text" name="<portlet:namespace/>email"
-					value="<%=GetterUtil.getString(groupExtended.getEmail())%>"
-					class="<%=getRequiredClass("userGroupEmail")%> email"
-					<%=getDisabled("userGroupEmail")%> /></td>
-				<td colspan="2">&nbsp;</td>
-			</tr>
-			<tr>
-				<td <%=getDisplay("userGroupDescription")%>><label><liferay-ui:message
-							key="USERGROUPDESCRIPTION" /><%=getRequiredFont("userGroupDescription")%></label>
-				</td>
-				<td><textarea name="<portlet:namespace/>description"
-						maxchars="1024" maxlength="1024" style="width: 75%; height: 90px;"
-						class="<%=getRequiredClass("userGroupDescription")%>"
-						<%=getDisabled("userGroupDescription")%>><%=group.getDescription()%></textarea>
-				</td>
-				<td colspan="2">&nbsp;</td>
-			</tr>
-		</table>
-		<br />
-		<hr />
-		<br />
-		<div class="actions">
-			<input type="submit" id="save-button"
-				value="<liferay-ui:message key="SAVE"/>" /> <input type="button"
-				class="cancel-button "
-				onClick="location.href='<%=renderURL.toString()%>'"
-				value="<liferay-ui:message key="CANCEL"/>" />
-			<%
-			    if (recId != 0)
-			    {
-			%>
-			<input type="button" class="trash-button btn btn-outline-danger"
-				value="<liferay-ui:message key="DELETE"/>"
-				onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}" />
-			<%
-			    }
-			%>
+<div class="card">
+<form id="alepo-usergroup-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="USERGROUPINFORMATION" /></h4>
+  	<div class="alepo-card-body taglib-search-iterator">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" <%=getDisplay("userGroupName")%>>
+				<div class="row">
+					<label><liferay-ui:message key="USERGROUPNAME" /><%=getRequiredFont("userGroupName")%> <font color="red">*</font> </label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>name" value="<%=group.getName()%>" class="<%=getRequiredClass("userGroupName")%> required" <%=getDisabled("userGroupName")%> />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="USERGROUPEMAIL" /><%=getRequiredFont("userGroupEmail")%></label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>email" value="<%=GetterUtil.getString(groupExtended.getEmail())%>" class="<%=getRequiredClass("userGroupEmail")%> email" <%=getDisabled("userGroupEmail")%> />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" <%=getDisplay("userGroupDescription")%>>
+				<div class="row">
+					<label><liferay-ui:message key="USERGROUPDESCRIPTION" /><%=getRequiredFont("userGroupDescription")%></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>description" maxchars="1024" maxlength="1024" class="<%=getRequiredClass("userGroupDescription")%>" <%=getDisabled("userGroupDescription")%>><%=group.getDescription()%></textarea>
+				</div>
+			</div>
 		</div>
-		<br />
-	</form>
-</fieldset>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+	<input type="submit" id="save-button"
+		value="<liferay-ui:message key="SAVE"/>" /> <input type="button"
+		class="cancel-button "
+		onClick="location.href='<%=renderURL.toString()%>'"
+		value="<liferay-ui:message key="CANCEL"/>" />
+	<%
+		if (recId != 0)
+		{
+	%>
+	<input type="button" class="btn btn-outline-danger"
+		value="<liferay-ui:message key="DELETE"/>"
+		onclick="javascript: if(confirm('Are you sure you want to delete this record?')){submitAjaxAction('<%=deleteUrl%>','alepo-usergroup-fm',true);}" />
+	<%
+		}
+	%>
+	</div>
+</form>
+</div>
 <%
     if (recId != 0)
     {

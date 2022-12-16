@@ -22,18 +22,16 @@
 	portletURL2.setParameter("mvcPath","/usergroup/includes/usergroup_members.jsp");
 	
 %>
-<div class="customtabs">
-	<div id="tabs">
-		<ul>	        
-			<li><a id='tab-1' href="<%=portletURL1%>"><liferay-ui:message key="USERGROUPASSIGNMEMBERS"/></a></li>
-			<li><a id='tab-2' href="<%=portletURL2%>"><liferay-ui:message key="USERGROUPMEMBERS"/></a></li>
+	<div id="alepo-tabs">
+		<ul class="nav nav-pills">
+			<li><a data-toggle="pill" href="<%=portletURL1%>"><liferay-ui:message key="USERGROUPASSIGNMEMBERS"/></a></li>
+			<li><a data-toggle="pill" href="<%=portletURL2%>"><liferay-ui:message key="USERGROUPMEMBERS"/></a></li>
 		</ul>
 	</div>
-</div>
-
+	
 <script>
 jQuery(document).ready(function(){    
-	jQuery( "#tabs" ).tabs({
+	jQuery( "#alepo-tabs" ).tabs({
 	            cache: true,
 	            ajaxOptions: {
 	                error: function( xhr, status, index, anchor ) {
