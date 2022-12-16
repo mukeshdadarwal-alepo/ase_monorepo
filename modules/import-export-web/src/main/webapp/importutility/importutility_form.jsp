@@ -1,5 +1,6 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<script type="text/javascript" language="javascript" src="/o/import-export/js/formatting.js"></script>
 <%
    String mode=request.getParameter("CMD");
    PortletURL renderURL2 = renderResponse.createRenderURL();
@@ -7,6 +8,8 @@
    //actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("CMD", "import");
    
+  renderURL.setParameter("mvcPath", "/importutility/importutility_view.jsp");
+
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	renderURL2.setParameter("CMD", "viewtemplate");
@@ -43,77 +46,69 @@
    function viewStatusDummy(data){}
 </script>
 
-   <div class="uploadContentsDiv">
-      <form id="alepo-usersimport-form" class="crudform" enctype="multipart/form-data" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
-         <fieldset> 
-            <legend>
-               <liferay-ui:message key="IMPORT_DATA"/>
-            </legend>
-            <div class="flipbox">
-               <table class="taglib-search-iterator" width="90%">
-                  <tr>
-                     <td >
-                       <label><liferay-ui:message key="COMMAND_NAME"/> <font color="red">*</font></label>
-                     </td>
-                     <td align="LEFT">
-                        <select name="<portlet:namespace/>commandName" style="width: 210px;" class="required" >
-                         	  <option value=""><liferay-ui:message key="SELECT"/></option>
-                              <% 
-                              if(importOperations!=null){
-                             	 for (Map.Entry<String, String> entry : importOperations.entrySet())
-                              { %>
-                              		  <option value="<%=entry.getKey() %>"><%=entry.getValue() %></option>
-                              <% }} %>                           
-                        </select>
-                        <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none">View Template</a>
-                     </td>
-                  </tr>
-                <tr>
-                 <td width="250">
-                       <label> <liferay-ui:message key="DATA_FILE"/>
-                        <font color="red">*</font> (Only *.txt file)</label>
-                     </td>
-                     <td><input type="file" name="<portlet:namespace/>dataFile" class="required" accept="txt"></td>
-                  </tr>
-                  <tr>
-                     <td >
-                        <label><liferay-ui:message key="NUMBER_OF_THREADS"/></label>
-                     </td>
-                     <td align="LEFT">
-                        <select name="<portlet:namespace/>numberOfThreads" style="width: 50px;" class="required">
-                           <option value="1">1</option>
-                           <option value="10">10</option>
-                           <option value="20">20</option>
-                           <option value="30">30</option>
-                        </select>
-                     </td>
-                  </tr>
-                  <tr class="uploadProgressDiv" style="display:none">
-                  	<td>  			      
-	                    <label> <liferay-ui:message key="FILE_UPLOAD_STATUS"/></label>
-	                  </td>
-	                  <td >
-	                     <div class="progress">
-	                        <div class="bar"></div >
-	                        <div class="percent">0%</div >
-	                     </div>
-	                     <div id="status"></div>
-	                     <div style="clear:both"></div>				                
-                  	</td>
-                  </tr>
-               </table>
-               <br/>
-               <hr/>
-               <br/>
-               <div class="actions">
-                  <input type="submit" class="add-button" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
-                  <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
-                  <input id="cancel-button" type="button" class="back" onclick="obatchimporttable_cancelPage()" value="<liferay-ui:message key="CANCEL" />" /> 
-               </div>
+<div class="card uploadContentsDiv">
+<form id="alepo-usersimport-form" class="crudform" enctype="multipart/form-data" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
+  <h4 class="alepo-card-header generic-text-color"> <liferay-ui:message key="IMPORT_DATA"/></h4>
+  	  <div class="alepo-card-body taglib-search-iterator">
+		      <div class="row px-4 pb-2">
+            <div class="col-md-3">
+              <label><liferay-ui:message key="COMMAND_NAME"/> <font color="red">*</font></label>
             </div>
-         </fieldset>
-      </form>
-   </div>
-  
+            <div class="col-md-3">
+              <select name="<portlet:namespace/>commandName" class="required" >
+                <option value=""><liferay-ui:message key="SELECT"/></option>
+                <% 
+                if(importOperations!=null){
+                  for (Map.Entry<String, String> entry : importOperations.entrySet())
+                { %>
+                  <option value="<%=entry.getKey() %>"><%=entry.getValue() %></option>
+                  console.log("Key: " + <%=entry.getKey() %> + "value " + <%=entry.getValue() %>);
+                <% }} %>                           
+              </select>
+              
+              <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none">View Template</a>
+            </div>
+          </div>
+          <div class="row px-4 pb-2">
+            <div class="col-md-3">
+              <label> <liferay-ui:message key="DATA_FILE"/><font color="red">*</font> (Only *.txt file)</label>
+            </div>
+            <div class="col-md-3">
+              <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
+            </div>
+          </div>
+          <div class="row px-4 pb-4">
+            <div class="col-md-3">
+              <label><liferay-ui:message key="NUMBER_OF_THREADS"/></label>
+            </div>
+            <div class="col-md-3">
+              <select name="<portlet:namespace/>numberOfThreads" class="required">
+                <option value="1">1</option>
+                 <option value="10">10</option>
+                 <option value="20">20</option>
+                 <option value="30">30</option>
+              </select>
+            </div>
+          </div>
+          <div class="row px-4 pb-2 uploadProgressDiv" style="display:none">
+             <div class="col-md-3">
+              <label> <liferay-ui:message key="FILE_UPLOAD_STATUS"/></label>
+            </div>
+            <div class="col">
+              <div class="progress">
+	              <div class="bar"></div >
+	              <div class="percent">0%</div >
+	            </div>
+	            <div id="status"></div>
+	            <div style="clear:both"></div>
+            </div>
+          </div>
+      </div>
+      <div class="actions alepo-card-footer p-3 mx-2">
+        <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
+        <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
+        <input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/>
+      </div>
+</form>
+</div>
 <div id="importStatusDiv"></div>
-  

@@ -35,7 +35,7 @@
 		var url='<%=editURL%>';
 		url = url.replace("recIdValue",templateIndex);
 		//alert(url);
-		z=modalPopup('Update ExportTemplate',url,580,700);
+		z=modalPopup('Update ExportTemplate',url,650,530);
 	    return z;
 	}
 
@@ -51,23 +51,24 @@
 <alepo-datatable:datatable 
 	tableIdentifier="oTable"
 	datatableColumns="
+		checkBox,
 		table.exporttemplate.templateIndex,
 		table.exporttemplate.templateName,
 		table.exporttemplate.templateDescription,
 		table.exporttemplate.createdBy,
-		[d]table.exporttemplate.lastUpdatedOn,
-		checkBox"	
+		[d]table.exporttemplate.lastUpdatedOn"	
 	languageKeyPrefix="QUERY_BUILDER"
 	addUpdateWithPopup="false"
-	aaSorting="[[ 3, 'desc' ],[ 4, 'asc' ]]"
+	aaSorting="[[ 4, 'desc' ],[ 5, 'asc' ]]"
 	addVisible="true"
-	hidddenColumnsIndex="0"
+	hidddenColumnsIndex="1"
 	entityClass="<%=ExportTemplate.class.getName() %>"
+	deleteKeyColumnIndex="1"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	addMvcPath="/querybuilder/querybuilder_form.jsp"
 	queryId="exportTemplate.list"
 	showUpdateLink = "true">			
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 		return '<a href="javascript: ;;" onclick="createURL(' + row['templateIndex'] + ');">' + row['templateName'] + '</a>';	
 	</fnrender>
 </alepo-datatable:datatable>

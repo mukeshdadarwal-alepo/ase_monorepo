@@ -383,35 +383,44 @@ function onSuccessExecute(data){
 		}
 	}
 </script>
-<fieldset>
-		<legend><liferay-ui:message key="QUERY_BUILDER"/></legend>
-		
+
+<div class="card">
 <form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
-				<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
-	     </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
-	<input type="hidden" name="<portlet:namespace/>tplIndex" value="0"/>
-	<input type="hidden" id="templateIndex" name="templateIndex"/>
-				<select style="display:none;" name="tSelect" id="tSelect" >
-					<option value="-1">Define Template</option>
-				</select>
-	<table class="taglib-search-iterator" width="90%"><%String currDate = AjaxHelper.formatDate(new Date());%>
-				<input type="hidden" value="<%=PortalUtil.getUser(request).getUserId()%>" name="<portlet:namespace/>createdBy"/>
-				<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
-		<tr>
-			<td width="10%"><label><liferay-ui:message key="TEMPLATE_NAME"/><font style="color:red">*</font></label> </td>
-			<td width="10%"><input type="text" class="required" id="templateName" name="templateName"/></td>
-			<td width="10%"><label>	<liferay-ui:message key="TEMPLATE_DESC"/><font style="color:red">*</font></label></td>
-			<td width="10%">
-				<textarea name="templateDescription" id="templateDescription" class="required"> </textarea>
-			</td>
-			<td width="60%" colspan="3">
-			</td>
-		</tr>
-		<tr>
-			<td width="10%"><label><liferay-ui:message key="LIST_OF_TABLES"/></label></td>
-			<td width="10%">
-				<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 209px;" multiple="multiple">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="QUERY_BUILDER"/></h4>
+	<div class="alepo-card-body">
+		<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
+		<div><strong class="lead">Success:</strong><a id="downloadLink" target="_blank"> Download</a></div>
+	    </div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>
+		<input type="hidden" name="<portlet:namespace/>tplIndex" value="0"/>
+		<input type="hidden" id="templateIndex" name="templateIndex"/>	
+		<select style="display:none;" name="tSelect" id="tSelect" >
+			<option value="-1">Define Template</option>
+		</select>
+		<div class="row px-4"><%String currDate = AjaxHelper.formatDate(new Date());%>
+			<input type="hidden" value="<%=PortalUtil.getUser(request).getUserId()%>" name="<portlet:namespace/>createdBy"/>
+			<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
+			<div class="col-md-6 pb-2 taglib-search-iterator">
+				<div class="row">
+					<label><liferay-ui:message key="TEMPLATE_NAME"/><font style="color:red">*</font></label>
+				</div>
+				<div class="row">
+					<input type="text" class="required" id="templateName" name="templateName"/>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>	<liferay-ui:message key="TEMPLATE_DESC"/><font style="color:red">*</font></label>
+				</div>
+				<div class="row">
+					<textarea name="templateDescription" id="templateDescription" class="required"> </textarea>
+				</div>
+			</div>
+			<div class="col-md-3 pb-2">
+				<div class="row">
+					<label><liferay-ui:message key="LIST_OF_TABLES"/></label>
+				</div>
+				<div class="row">
+					<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 265px;height: 150px;" multiple="multiple">
 				<option value="">Select Table</option>
 				<%
 					for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
@@ -423,52 +432,64 @@ function onSuccessExecute(data){
 		            }
 				 %>
 				 </select>
-			</td>
-			<td width="10%"><label><liferay-ui:message key="LIST_OF_FIELDS"/></label></td>
-			<td width="10%">
-				<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 209px;" multiple="multiple">
+				</div>
+			</div>
+			<div class="col-md-3 pb-2">
+				<div class="row">
+					<label><liferay-ui:message key="LIST_OF_FIELDS"/></label>
+				</div>
+				<div class="row">
+					<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 265px;height: 150px;" multiple="multiple">
 				 </select>
-			</td>
- 			<td width="10%"><input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
- 			<input type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/>
- 			<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"></td> 
-			
-			<td width="10%"><b><liferay-ui:message key="SELECTED_FIELDS"/></b>
-			<br>
-				<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 209px;" multiple="multiple">
-				</select>
-			</td>
-			<td width="40%">
-				<img src="/o/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
-				<br/>
-				<br/>
-				<img src="/o/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
-			</td>
-		</tr>
-		<tr>
-			<td width="10%"><label><liferay-ui:message key="WHERE_CLAUSE"/></label></td>
-			<td colspan="6" width="90%">
-				<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
-			</td>
-		</tr>
-		<tr>
-			<td width="10%"> </td>
-			<td colspan="6">
+				</div>
+			</div>
+			<div class="col-md-2 pb-2">
+				<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><br/><br/>
+				<input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;&nbsp;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><br/>
+				<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
+			</div>
+			<div class="col-md-3 pb-2 pr-0">
+				<div class="row">
+					<b><liferay-ui:message key="SELECTED_FIELDS"/></b>
+				</div>
+				<div class="row">
+					<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 265px;height: 150px;" multiple="multiple">
+					</select>
+				</div>
+			</div>
+			<div class="col-md-1 px-0">
+					<br/>
+					<br/>
+					<br/>
+					<img src="/o/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
+					<br/>
+					<br/>
+					<img src="/o/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
+				</div>
+			<div class="col-md-12 pb-2">
+				<div class="row">
+					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2 px-0">
 				<input type="button" class="btn btn-outline-secondary" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
 				<input type="button" class="btn btn-outline-secondary" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
 				<input type="button" class="btn btn-outline-secondary" id="openbrace" value="(" name="openbrace"/>
 				<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
 				<input type="button" class="reset-button btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
-			</td>
-			
-		</tr>
-		<tr id="showColumns" style="display: none;">
-			<td width="10%"> </td>
-			<td colspan="6">
-				<select name="<portlet:namespace/>leftColumnList" id="leftColumnList" style="width: 180px;">
+			</div>
+			<div class="col-md-12 pb-2 px-0"  id="showColumns" style="display: none;">
+				<div class="row">
+				<div class="col-md-3">
+					<select name="<portlet:namespace/>leftColumnList" id="leftColumnList">
 					<option></option>
-				</select>
-				<select name="<portlet:namespace/>columnConditon" id="columnConditon" style="width: 180px;" disabled="disabled">
+					</select>
+				</div>
+				<div class="col-md-3">
+					<select name="<portlet:namespace/>columnConditon" id="columnConditon" disabled="disabled">
 					<option value="" SELECTED="selected">
 						Choose Condition
 					</option>
@@ -500,19 +521,26 @@ function onSuccessExecute(data){
 						Is not Null
 					</option>
 				</select>
-				<select name="<portlet:namespace/>rightColumnList" id="rightColumnList" style="width: 180px;">
+				</div>
+				<div class="col-md-3">
+					<select name="<portlet:namespace/>rightColumnList" id="rightColumnList">
 					<option></option>
 				</select>
-				<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary addbuttonimg" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
-			</td>
-		</tr>
-		<tr>
-			<td width="10%"> </td>
-			<td colspan="6">
-				<select name="<portlet:namespace/>columnList" id="columnList">
-					<option></option>
-				</select>
-				<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
+				</div>
+				<div class="col-md-3">
+					<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+				</div>
+				</div>
+			</div>
+			<div class="col-md-12 pb-2 px-0">
+				<div class="row">
+				<div class="col-md-3">
+					<select name="<portlet:namespace/>columnList" id="columnList">
+						<option></option>
+					</select>
+				</div>
+				<div class="col-md-3">
+					<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
 					<option value="" SELECTED="selected">
 						Choose Condition
 					</option>
@@ -544,15 +572,21 @@ function onSuccessExecute(data){
 						Is not Null
 					</option>
 				</select>
-				<input type="text" id="value" style="width: 168px;" name="<portlet:namespace/>value" disabled="disabled"/>
-				<input type="button" class="btn btn-outline-secondary addbuttonimg" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
-			</td>
-		</tr>
-	</table>
-	
-	<br/>
-	<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
-	<input type="submit" class="save-button" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
-	<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 
+				</div>
+				<div class="col-md-3">
+					<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
+				</div>
+				<div class="col-md-3">
+					<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+				</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
+		<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
+		<input type="submit" id="export-button" value="<liferay-ui:message key="EXPORT" />" />
+		<input type="button" id="cancel-button"  value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/> 	
+	</div>
 </form>
-</fieldset>
+</div>
