@@ -61,48 +61,51 @@ renderURL2.setParameter("recordId", recordId);
 		});
 	});
 </script>
-<fieldset>
-	<legend><big><liferay-ui:message key="AUDIT_TRAIL_COMPARE"/> </big></legend>
-	
-
-	<table class="taglib-search-iterator" id="audit_trail_compare" width="90%" border="1">
-		<tr class="portlet-section-header results-header">
-			<th ><liferay-ui:message key="FIELD_NAME"/></th>
-			<th>
-				<table class="taglib-search-iterator" width="90%">
-					<tr><td><liferay-ui:message key="OPERATION_NAME"/>: <%=header1.getOperationName()%></td></tr>
-					<tr><td><liferay-ui:message key="PERFORMED_BY"/>: <%=header1.getPerformedBy() %></td></tr>
-					<tr><td><liferay-ui:message key="ACTION_TIME"/>: <%=header1.getActionTime() %></td></tr>
-				</table>
-			</th>
-			<th>
-				<table class="taglib-search-iterator" width="90%">
-					<tr><td><liferay-ui:message key="OPERATION_NAME"/>: <%=header2.getOperationName()%></td></tr>
-					<tr><td><liferay-ui:message key="PERFORMED_BY"/>: <%=header2.getPerformedBy() %></td></tr>
-					<tr><td><liferay-ui:message key="ACTION_TIME"/>: <%=header2.getActionTime() %></td></tr>
-				</table>
-			</th>
-		</tr>
-		<%for(String fieldName:columnNameMap.keySet()){
-		String classvalue="style=\"background-color: #EDF7D4;height: 25px;\"";
-		if(fieldName.equalsIgnoreCase("encryptedPassword")){
-			 continue;
-		}
-		String columnValue1 = record1.get(fieldName);
-		String columnValue2 = record2.get(fieldName);
-		if(columnValue1==null) columnValue1="";
-		if(columnValue2==null) columnValue2="";
-		if(!columnValue1.equals(columnValue2)) classvalue="style=\"background-color: #FFDDDD;height: 25px;\"";
-		%>
-		<tr>
-			<td <%=classvalue%>><%=fieldName%></td>
-			<td <%=classvalue%>><%=columnValue1%></td>
-			<td <%=classvalue%>><%=columnValue2%></td>
-		</tr>
-		<%} %>
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderURL2.toString()%>'" ></td>
-</fieldset>
+<div class="card">
+  <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="AUDIT_TRAIL_COMPARE"/></h4>
+  <div class="alepo-card-body">
+    <div class="row px-4">
+		<div class="col-md-12 pb-2">
+			<table class="taglib-search-iterator" id="audit_trail_compare" width="90%" border="1">
+				<tr class="portlet-section-header results-header">
+					<th ><liferay-ui:message key="FIELD_NAME"/></th>
+					<th>
+						<table class="taglib-search-iterator" width="90%">
+							<tr><td><liferay-ui:message key="OPERATION_NAME"/>: <%=header1.getOperationName()%></td></tr>
+							<tr><td><liferay-ui:message key="PERFORMED_BY"/>: <%=header1.getPerformedBy() %></td></tr>
+							<tr><td><liferay-ui:message key="ACTION_TIME"/>: <%=header1.getActionTime() %></td></tr>
+						</table>
+					</th>
+					<th>
+						<table class="taglib-search-iterator" width="90%">
+							<tr><td><liferay-ui:message key="OPERATION_NAME"/>: <%=header2.getOperationName()%></td></tr>
+							<tr><td><liferay-ui:message key="PERFORMED_BY"/>: <%=header2.getPerformedBy() %></td></tr>
+							<tr><td><liferay-ui:message key="ACTION_TIME"/>: <%=header2.getActionTime() %></td></tr>
+						</table>
+					</th>
+				</tr>
+				<%for(String fieldName:columnNameMap.keySet()){
+				String classvalue="style=\"background-color: #EDF7D4;height: 25px;\"";
+				if(fieldName.equalsIgnoreCase("encryptedPassword")){
+					continue;
+				}
+				String columnValue1 = record1.get(fieldName);
+				String columnValue2 = record2.get(fieldName);
+				if(columnValue1==null) columnValue1="";
+				if(columnValue2==null) columnValue2="";
+				if(!columnValue1.equals(columnValue2)) classvalue="style=\"background-color: #FFDDDD;height: 25px;\"";
+				%>
+				<tr>
+					<td <%=classvalue%>><%=fieldName%></td>
+					<td <%=classvalue%>><%=columnValue1%></td>
+					<td <%=classvalue%>><%=columnValue2%></td>
+				</tr>
+				<%} %>
+			</table>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onClick="location.href='<%=renderURL2.toString()%>'" >
+	</div>
+  </div>
+</div>

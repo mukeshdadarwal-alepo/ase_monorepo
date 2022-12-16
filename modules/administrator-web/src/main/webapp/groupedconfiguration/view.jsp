@@ -29,12 +29,11 @@ jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, false);
 });
 </script>
-<div class="container-fluid container-fluid-max-xl">
+<div class="card">
 <form id="alepo-systemconfiguration-form" action="<%= actionURL %>" method="POST">
-	<fieldset>
-		<legend><%=(!StringUtils.isEmpty(fieldset) )? fieldset : ""%></legend>
-		<table class="taglib-search-iterator" width="90%">
-<%
+  <h4 class="alepo-card-header generic-text-color"><%=(!StringUtils.isEmpty(fieldset) )? fieldset : ""%></h4>
+  	<div class="alepo-card-body">
+	<%
     for (String configGroup : groups)
     {
         DynamicQuery query = SystemConfigurationsLocalServiceUtil.dynamicQuery()
@@ -42,9 +41,9 @@ jQuery(document).ready(function() {
                 				        OrderFactoryUtil.asc("primaryKey.subSystemIndex"));
         List<Object> configs = SystemConfigurationsLocalServiceUtil.dynamicQuery(query);
         if(addSeperator){
-%>
-        <tr><td colspan="2" style="display:flex"><br/><hr><a class="seperator" style="top: -14px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/></td></tr>
-<%
+	%>
+	<br/><hr><a class="seperator" style="top: -14px;margin-left: -110px;" href="javascript: return false;"  ><label><liferay-ui:message key="<%=configGroup%>" /></label></a><br/>
+	<%
         }
         addSeperator = true;
         if(configs.size() > 0){
@@ -60,14 +59,14 @@ jQuery(document).ready(function() {
 			    {
 			        continue;
 			    }
-%>
-				
-				<tr>
-					<td width="5%">
-						<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
-					</td>
-					<td style="display:flex">
-						<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
+	%>
+    	<div class="row px-4">
+			<div class="col-md-12 pb-2" <%=getDisplay("aaaServerName")%>>
+				<div class="row">
+					<label><liferay-ui:message key="<%=systemConfiguration.getConfigKey()%>"/></label>
+				</div>
+				<div class="row">
+					<input type="hidden" name="subsystemIndex" value="<%=systemConfiguration.getSubSystemIndex() %>" >
 						<input type="hidden" name="configKey" value="<%=systemConfiguration.getConfigKey() %>" >
 						<input type="hidden" name="configGroup" value="<%=systemConfiguration.getConfigGroup() %>" >
 						<%if(systemConfiguration.getValueType().equalsIgnoreCase("list")){%>
@@ -87,22 +86,20 @@ jQuery(document).ready(function() {
 						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
 						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription() )%>" />
-						<%} %>					
-					</td>
-				</tr>	
-<%						    
-			}
-%>
-				
-<%
-        }
-    }
-%>
-		</table>
-		<br/><hr/><br/>
-		<div class="actions">
-			<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
+						<%} %>
+				</div>
+			</div>
 		</div>
-	</fieldset>
+		<%						    
+			}
+		%>
+		<%
+        	}
+    	}
+		%>
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+			<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE" />">
+	</div>
 </form>
 </div>

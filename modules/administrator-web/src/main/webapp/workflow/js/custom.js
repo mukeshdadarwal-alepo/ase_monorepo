@@ -566,7 +566,7 @@ function dropableEvent(idObj){
 }
 function getProcessorDiv(text){
 	var processorsOptions = '<option value="">Select Processor</option>'+$(".allprocessorsList").html();
-	 var obj = $('<h4 class="ui-widget-header processorPanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:2px;"><div style="float:left">Processor : <select style="width:250px" class="processorClass" onblur="changeProcessArguement(this);" onchange="changeProcessArguement(this)" title="Select">'+processorsOptions+'</select> <input type="text" size="30" class="argumentText" placeholder="Processor Arguments"/></div><a class="settingLink" href="#" style="display:none;float:left;padding:4px;" onclick="showSQLProcessorPopup(this);return false;"><span class="ui-icon ui-icon-circle-plus"></span></a><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	 var obj = $('<h4 class="ui-widget-header processorPanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:2px;"><div style="float:left">Processor : <select style="width:250px" class="processorClass" onblur="changeProcessArguement(this);" onchange="changeProcessArguement(this)" title="Select">'+processorsOptions+'</select> <input type="text" size="30" class="argumentText" placeholder="Processor Arguments"/></div><a class="settingLink" href="#" style="display:none;float:left;padding:4px;" onclick="showSQLProcessorPopup(this);return false;"><span class="ui-icon ui-icon-circle-plus"></span></a><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4>') ;
 	return obj;
 	
@@ -613,28 +613,28 @@ function showSQLProcessorPopup(obj){
 	return false;	
 }
 function getBeanShellProcessorDiv(text){
-	return $('<h4 class="ui-widget-header beanshellPanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:2px;">Bean Shell :<textarea style="display:none"></textarea>  <button class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icons" onclick="showDialog(this)"><span class="ui-button-icon-primary ui-icon ui-icon-gear"></span><span class="ui-button-text">Update</span></button></input><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	return $('<h4 class="ui-widget-header beanshellPanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:2px;">Bean Shell :<textarea style="display:none"></textarea>  <button class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icons" onclick="showDialog(this)"><span class="ui-button-icon-primary ui-icon ui-icon-gear"></span><span class="ui-button-text">Update</span></button></input><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4>') ;
 }
 
 function getLuaDiv(text){
-	return $('<h4 class="ui-widget-header luaPanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:2px;">Lua :<textarea style="display:none"></textarea>  <button class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icons" onclick="showDialog(this)"><span class="ui-button-icon-primary ui-icon ui-icon-gear"></span><span class="ui-button-text">Update</span></button></input><input type="text" class="ctxKeys" ></input><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	return $('<h4 class="ui-widget-header luaPanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:2px;">Lua :<textarea style="display:none"></textarea>  <button class="ui-button ui-widget ui-state-default ui-corner-all ui-button-text-icons" onclick="showDialog(this)"><span class="ui-button-icon-primary ui-icon ui-icon-gear"></span><span class="ui-button-text">Update</span></button></input><input type="text" class="ctxKeys" ></input><a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4>') ;
 }
 
 function getConditionDiv(text){
-	return $('<h4 class="ui-widget-header ifpanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:0px;">IF Error Code : <input type="text" class="errorCode" /> <input type="checkbox" value="true" class="returnExecution"/> Return execution after processing this condition<a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	return $('<h4 class="ui-widget-header ifpanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:0px;">IF Error Code : <input type="text" class="errorCode" /> <input type="checkbox" value="true" class="returnExecution"/> Return execution after processing this condition<a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4><div class="dropable ui-widget-content ifcontaintpanel" style="background:#FFF;color:#222222;padding:10px 10px;margin-bottom:2px;">	 <ol><li class="placeholder" style="padding:5px">Add your items here</li></ol></div>');
 }
 function getOperationProcessorDiv(text){
 	var processorsOptions = '<option value="">Select Operation</option>'+$(".allOperationsList").html();
-	 var obj = $('<h4 class="ui-widget-header operationPanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:2px;">Operation : <select style="width:40%" class="operationProcessorClass" title="Select">'+processorsOptions+'</select> <a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	 var obj = $('<h4 class="ui-widget-header operationPanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:2px;">Operation : <select style="width:40%" class="operationProcessorClass" title="Select">'+processorsOptions+'</select> <a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4>') ;
 	return obj;
 	
 }
 function getLoopDiv(text){
-	return $('<h4 class="ui-widget-header loopPanel" style="background:none repeat scroll 0 0 #E8F2F8;color:#336699;margin-bottom:0px;">Loop : <input type="text" class="iterator" value="java.lang.Iterable|loopObject" /> <input type="checkbox" value="true" class="breakLoopOnError"/> Break the Loop on error<a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
+	return $('<h4 class="ui-widget-header loopPanel" style="background:none repeat scroll 0 0 #cdd5da !important;color:#336699;margin-bottom:0px;">Loop : <input type="text" class="iterator" value="java.lang.Iterable|loopObject" /> <input type="checkbox" value="true" class="breakLoopOnError"/> Break the Loop on error<a href="#" style="float:right;padding-top:4px;" class="closeLink"  onclick="closeProcessor(this)"><span class="ui-icon ui-icon-closethick"></span></a>'+
 	'<div style="clear:both"></div></h4><div class="dropable ui-widget-content loopContaintpanel" style="background:#FFF;color:#222222;padding:10px 10px;margin-bottom:2px;">	 <ol><li class="placeholder" style="padding:5px">Add your items here</li></ol></div>');
 }
 

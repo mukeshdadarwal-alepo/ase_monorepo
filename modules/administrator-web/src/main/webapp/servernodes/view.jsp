@@ -4,6 +4,7 @@
 </p>
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
 	datatableColumns="
+		checkbox,
 		table.BANKTYPES.bankTypeIndex,
 		table.BANKTYPES.bankName,
 		table.BANKTYPES.bankDescription,
@@ -13,8 +14,7 @@
 		table.BANKTYPES.isSharedBank,
 		table.BANKTYPES.creditLimitTokenLabel,
 		table.BANKTYPES.usageMonitorKey,
-		table.BANKTYPES.glCodeForOverageUsage,
-		checkbox"
+		table.BANKTYPES.glCodeForOverageUsage"
 	searchColumns="
 		table.BANKTYPES.bankName,
 		table.BANKTYPES.isActive,
@@ -23,8 +23,9 @@
 	queryId="bankTypes.list"
 	languageKeyPrefix="BANKTYPES"
 	entityClass=""
-	hidddenColumnsIndex="0,7,8,9" 
+	hidddenColumnsIndex="1,8,9,10" 
 	addVisible="true"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deletePlan"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
@@ -51,14 +52,14 @@
 	 </searchColumnValues>
 	
 	
-		<fnrender columnIndex="5">
+		<fnrender columnIndex="6">
 		 	if(data['isActive'] == '1') {
 				return 'Yes';
 			} else {
 				return 'No';
 			}
 		</fnrender>
-		<fnrender columnIndex="6">
+		<fnrender columnIndex="7">
 		 if(data['isSharedBank'] == '1') {
 			return 'Yes';
 		 } else {
@@ -67,7 +68,7 @@
 		</fnrender>
 		
      <actionHTML>
-      <alepo-core:button id="activate-button" class="update-button" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
-	  <alepo-core:button id="deactivate-button"   class="update-button" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
+      <alepo-core:button id="activate-button" class="update-button float-right" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
+	  <alepo-core:button id="deactivate-button"   class="update-button float-right" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
     </actionHTML>
 </alepo-datatable:datatable>

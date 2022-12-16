@@ -62,9 +62,9 @@
 		var renderURL = '<%=cloneURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url
+		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
 				+ '\' ,450,700)"';
-		return "<a href='javascript:;;' "+return_url +">" + displayValue
+		return "<a href='javascript:;;' "+return_url +"><img src='/o/alepo-theme/images/ase/Clone.png' alt='Clone' width='18' height='18'>"
 				+ "</a>";
 	}
 	$(document).ready(function() {
@@ -113,7 +113,7 @@
 				+ '</tr>'
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_configValue" /></label>:</td>'
-				+ '<td> <div style="max-width:80%; word-wrap: break-word;">' + row['configValue'] + '</div> </td>'
+				+ '<td> <div style="max-width:600px; word-wrap: break-word;">' + row['configValue'] + '</div> </td>'
 				+ '</tr>'
 				+ '<tr>'
 				+ '<td><label><liferay-ui:message key="b_listValue" /></label>:</td>'
@@ -141,7 +141,7 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemConfiguration"	
 	datatableColumns="
-		null,
+		checkbox,
 		table.b.subSystemIndex,
 		table.b.configGroup,
 		table.b.configKey,
@@ -150,8 +150,8 @@
 		table.b.listValue,
 		table.b.description,
 		table.b.disabled,
-		clone,
-		checkbox"
+		Actions,
+		null"
 	searchColumns="
 		table.b.subSystemIndex,
 		table.b.configGroup,
@@ -169,13 +169,19 @@
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ],[ 8, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="true" 
-	popupWidthHeight = "450,660"> addUpdateWithPopup="true">
+	popupWidthHeight = "650,450"> addUpdateWithPopup="true">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>
 	 <searchColumnValues columnName="table.b.configGroup">
           =All<%=mapStringBuilder.toString()%>
 	 </searchColumnValues>
+	 <searchColumnCriterias columnName="table.b.subSystemIndex">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.b.configGroup">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
 	<fnrender columnIndex="1">
 		return returnRenderURL(data + ','+ row['configGroup'] + ','+ row['configKey'],subSystemsMap.get(data));
 	</fnrender>
@@ -196,6 +202,6 @@
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
 	</fnrender>
 	<rowGroupingJS columnName="configGroup">
-			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><liferay-ui:message key="UPDATE" /></a>' ;
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><img src="/o/alepo-theme/images/ase/Edit-ic.png" alt="Update" width="18" height="18"></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	

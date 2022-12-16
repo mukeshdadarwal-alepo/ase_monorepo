@@ -7,9 +7,8 @@
 .jiten .ui-widget-header{
 	padding: 5px;
 	margin: 0px;
-	border: 1px solid #4297d7;
-	background: #2191c0 url('/o/alepo-theme/css/images/ui-bg_gloss-wave_75_2191c0_500x100.png') 50% 50% repeat-x;
-	color: #eaf5f7;
+	background: #838383 !important;
+	color: #ffffff;
 	font-weight: bold;
 }
 table.responsetable td, th {
@@ -58,8 +57,8 @@ table.responsetable td, th {
 	text-decoration:none;
 }
 .jiten .operationsContainser  div.operation{
-	border:1px solid #A6C9E2;	
-	background:#E8F2F8;
+	border:1px solid #e2eaf0;	
+	background:#f5f6f6;
 	color:#336699;
 	font-weight:bold;
 	margin-bottom:5px;
@@ -98,15 +97,18 @@ table.responsetable td, th {
 }
 .jiten .draggable-control{
 	text-align:center;
-	margin:10px 0;
+	width: 80%;
+	margin:5px 20px;
+	padding: 15px 15px;
+	border: 2px solid #e2eaf0;
+	border-radius: 5px;
 }
+
 .jiten .fixed-controls{
-	width:50px;
-	right:10px;
-	top:37%;
+	width:100px;
+	right:5px;
+	top:10%;
 	position:fixed;
-	border:1px solid #A6C9E2;
-	background:none repeat scroll 0 0 #E8F2F8;
 }
 .jiten .dropable{
 	padding:5px 0px;
@@ -205,8 +207,8 @@ cursor:pointer;
     padding: 45px 3px;
     border-bottom-right-radius: 5px;
     border-top-right-radius: 5px;
-    background: none repeat scroll 0 0 #E8F2F8;
-    border: 1px solid #A6C9E2;
+    background: none repeat scroll 0 0 #f5f6f6;
+    border: 1px solid #e2eaf0;
     width: 20px;
     top: 40%;
     position: relative;
@@ -256,9 +258,13 @@ table.ui-styled-table tr * + th, table.ui-styled-table tr * + td  { border-left-
 { border-bottom-width: 1px !important; }
 
 .jiten .descriptionPanel{
-		border:1px solid #A6C9E2;
-		background:none repeat scroll 0 0 #E8F2F8;
+		border:2px solid #dde2e3;
+		background:none repeat scroll 0 0 #f5f6f6;
 		padding:2px 10px 10px;
 		border-radius:5px;
 		margin:3px 0;
+}
+
+.jiten .fixed-controls span{
+	color: #838383;
 }

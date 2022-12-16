@@ -23,7 +23,6 @@
 %>
 <alepo-datatable:datatable tableIdentifier="oTablehistoryLog"	
 	datatableColumns="
-		null,
 		table.operationserrorhistory.userId,		
 		table.operationserrorhistory.operationerrorcode,
 		table.operationserrorhistory.operationerrormessage,
@@ -35,7 +34,8 @@
 		table.operationserrorhistory.EVENTLOGINDEX,
 		[d]table.operationserrorhistory.eventdate,
 		table.operationserrorhistory.transactionID,
-		table.operationserrorhistory.instanceID"
+		table.operationserrorhistory.instanceID
+		null"
 	searchColumns="
 		[d]table.operationserrorhistory.eventdate,
 		table.operationserrorhistory.userid,
@@ -45,20 +45,20 @@
 	queryId="failure_operations_hisotry.list" 	
 	languageKeyPrefix="OPERATIONSERRORHISTORY"
 	entityClass="<%=OperationsErrorHistory.class.getName()%>"
-	hidddenColumnsIndex="8,9,11"
-	sortedColumnIndex="1,2,5,6,7,10" 
-	aaSorting="[[ 9, 'desc' ]]"
+	hidddenColumnsIndex="7,9,10"
+	sortedColumnIndex="0,1,4,5,6,9" 
+	aaSorting="[[ 8, 'desc' ]]"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	defaultDate="0"
 	dataColumnToAddDefaultDateSerach="table.operationserrorhistory.eventdate" >
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="3">
 		return '<div style="max-width:100px; word-wrap: break-word;">' + row['displayeventname'].replace(".0","") + '</div>';
 	</fnrender>
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="4">
 		return row['commandname']+' ['+row['SOURCE']+']';
 	</fnrender>
-	<fnrender columnIndex="9">
+	<fnrender columnIndex="8">
 		return '<div style="max-width:100px; word-wrap: break-word;">' + row['EVENTLOGINDEX'].replace(".0","") + '</div>';
 	</fnrender>
 	<searchColumnValues columnName="table.operationserrorhistory.operationsEventIndex">
