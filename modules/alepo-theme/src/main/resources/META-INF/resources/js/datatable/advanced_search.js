@@ -23,6 +23,10 @@ function getSearchCriteria(formId){
 			{
 				values = values + "[ip]" + $(this).val() + ",";
 			}
+			else if (($(this).hasClass('aipAddress')) && $.trim(this.value).length > 0)
+			{
+				values = values + "[aip]" + $(this).val() + ",";
+			}
 			else 
 			{
 				try

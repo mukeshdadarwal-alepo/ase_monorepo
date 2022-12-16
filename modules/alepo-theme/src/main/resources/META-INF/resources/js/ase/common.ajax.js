@@ -317,7 +317,7 @@ function showProgressAlert(formId, statusText) {
 	$(formId).find('.actions').find('input').each(function() {
 	  Liferay.Util.toggleDisabled(this,true);
 	});
-	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif" width="30" height="30">');
 }
 function resetProgressAlert(formId){
 	$(formId).find('.actions').find('input').each(function() {
@@ -388,7 +388,10 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 		conditions = ssearch['SEARCH_CONDITIONS'];
 	}
 	var output = new Object();
-	var updated_values = '';
+	//AAA-1097 - Incorrect query is executed on date search filter 
+	//The date parsing on line number 398 is causing the . 
+	//And it observerd that this back & forth conversion is not required, which is anyway causing issue. 
+	/*var updated_values = '';
 	var formatter = new SimpleDateFormat('dd-MMM-yyyy HH:mm:ss');
 	values.split(',').forEach(function(element) {
 	  if(element.indexOf('[d]') === 0) {
@@ -399,9 +402,9 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 		  element = '[d]' + formatter.format(date);
 	  }
 	  updated_values = updated_values + element + ',';
-	});
+	});*/
 	output['SEARCH_COLUMNS'] = columns;
-	output['SEARCH_VALUES'] = updated_values;
+	output['SEARCH_VALUES'] = values;
 	output['SEARCH_CONDITIONS'] = conditions;
 	return output;
 }
