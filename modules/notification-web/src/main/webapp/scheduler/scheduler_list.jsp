@@ -98,26 +98,28 @@
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableScheduler"
-	datatableColumns="jobName,
+	datatableColumns="
+	checkBox,
+	jobName,
 	eventId,
 	cronText,
 	startDate,
 	endDate,
 	lastFireDate,
 	nextFireDate,
-	state,
-	checkBox"
+	state"
 	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
-	sortedColumnIndex="0,1"
-	hidddenColumnsIndex="0" 
-	aaSorting="[[ 0, 'asc' ]]"
+	sortedColumnIndex="1,2"
+	hidddenColumnsIndex="1" 
+	aaSorting="[[ 1, 'asc' ]]"
+	deleteKeyColumnIndex="1"
 	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"
 	deleteVisible="false" 
 	addVisible="false"
 	entityClass="<%=Event.class.getName()%>">
 	
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="8">
 		var link ='';
 		var status = data;
 		if(status=="NORMAL"){
@@ -128,7 +130,7 @@
 		return link + "<a href='#' onclick='return executeNow(\""+data+"\")'>Trigger Now</a>";
 	</fnrender>
 	<actionHTML>
-		<input type="button" class="delete-button" id="oTableScheduler_delete-button" value='Delete'
+		<input type="button" class="delete-button float-right" id="oTableScheduler_delete-button" value='Delete'
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableScheduler,'oTableScheduler-list','','json');" 
 		 style="display: none">
 	</actionHTML> 

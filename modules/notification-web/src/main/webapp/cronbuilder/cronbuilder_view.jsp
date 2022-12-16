@@ -16,16 +16,16 @@
 <fieldset>
 	<legend></legend>	
 		<div id="messageBox"></div>
-		<div id="tabs">
+		<div id="alepo-tabs">
 		  <ul>
-		    	<li><a href="#tabs-1">Minutes</a></li>
-				<li><a href="#tabs-2">Hourly</a></li>
-				<li><a href="#tabs-3">Daily</a></li>
-				<li><a href="#tabs-4">Weekly</a></li>
-				<li><a href="#tabs-5">Monthly</a></li>
-				<li><a href="#tabs-6">Yearly</a></li>
+		    	<li><a href="#alepo-tabs-1">Minutes</a></li>
+				<li><a href="#alepo-tabs-2">Hourly</a></li>
+				<li><a href="#alepo-tabs-3">Daily</a></li>
+				<li><a href="#alepo-tabs-4">Weekly</a></li>
+				<li><a href="#alepo-tabs-5">Monthly</a></li>
+				<li><a href="#alepo-tabs-6">Yearly</a></li>
 		  </ul>
-		  <div id="tabs-1" title="day">
+		  <div id="alepo-tabs-1" title="day">
 				<p>
 					<form method="POST" class="cronform">
 						<table class='taglib-search-iterator' >
@@ -37,7 +37,7 @@
 					</form>
 				</p>
 			</div>
-			<div id="tabs-2" title="hour" class="cronbuilder_panel">
+			<div id="alepo-tabs-2" title="hour" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -104,7 +104,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-3" title="daily" class="cronbuilder_panel">
+			<div id="alepo-tabs-3" title="daily" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -171,7 +171,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-4" title="week" class="cronbuilder_panel">
+			<div id="alepo-tabs-4" title="week" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -303,7 +303,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-5" title="month" class="cronbuilder_panel">
+			<div id="alepo-tabs-5" title="month" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -391,7 +391,7 @@
 				</form>
 				</p>
 			</div>
-			<div id="tabs-6" title="year" class="cronbuilder_panel">
+			<div id="alepo-tabs-6" title="year" class="cronbuilder_panel">
 				<p>
 				<form method="POST" class="cronform">
 				<table class='taglib-search-iterator' style="width:auto">
@@ -559,7 +559,7 @@
 <script type="text/javascript">
 	$(document).ready(function(){
 		makeAjaxSubmit('cron-fm',true,true);
-		var $tabs = $( "#tabs" ).tabs(
+		var $tabs = $( "#alepo-tabs" ).tabs(
 				{
 					select: function( index ) {
 						$(".cronform").each(function(){
@@ -578,7 +578,7 @@
 					}
 				}
 		);		
-		var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
+		var $current_tab = $('#'+$('a',$("#alepo-tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 		var checkedRadio  = $("[type=radio]:checked",$current_tab);
 		if(checkedRadio.length> 0 ){
 			var classtomarkReq = $(checkedRadio).attr("name")+$(checkedRadio).val();
@@ -588,7 +588,7 @@
 		}
 
 		$("[type=radio]").click(function(){
-			var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
+			var $current_tab = $('#'+$('a',$("#alepo-tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 			$("#messageBox .error,.response").remove();
 			$(".cronbuilder_panel input.error,.cronbuilder_panel select.error").removeClass("error");
 			$(".cronbuilder_panel input[type=text].required").each(function(){
@@ -620,7 +620,7 @@
 	
 	function triggerGenerateExpression()
 	{		
-		var $current_tab = $('#'+$('a',$("#tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
+		var $current_tab = $('#'+$('a',$("#alepo-tabs ul li.ui-tabs-active")).attr('href').replace('#',''));
 		//var currentTabId = '#'+$('a',$("#tabs ul li.current")).attr('href').replace('#','');
 		//var $current_tab = $(currentTabId);
 		$("#messageBox .error,.response").remove();

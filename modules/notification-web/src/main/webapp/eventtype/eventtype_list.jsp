@@ -109,31 +109,33 @@ if (!Array.prototype.reduce)
 	
 
 <alepo-datatable:datatable tableIdentifier="oTableEventType"	
-	datatableColumns="table.eventtype.EVENTTYPEID,
+	datatableColumns="
+  checkbox,
+  table.eventtype.EVENTTYPEID,
 	table.eventtype.TYPENAME,
-	table.eventtype.CLASSNAME,
-	checkbox"
+	table.eventtype.CLASSNAME"
 	searchColumns="
 		table.eventtype.EVENTTYPEID,
 	table.eventtype.TYPENAME"
 	queryId="EventType.list"
 	languageKeyPrefix="EVENTTYPE"
-	sortedColumnIndex="1"
-	aaSorting="[[ 1, 'asc']]"
+	sortedColumnIndex="2"
+	aaSorting="[[ 2, 'asc']]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	deleteCMD="deleteNotificationEventType"
 	deleteVisible="true"
+  deleteKeyColumnIndex="1"
 	addVisible="false"
-	sortedColumnIndex="0,1,2"
-	aaSorting="[[ 1, 'asc' ]]"
+	sortedColumnIndex="1,2,3"
+	aaSorting="[[ 2, 'asc' ]]"
 	entityClass="<%=EventType.class.getName()%>"
-	hidddenColumnsIndex="0">
+	hidddenColumnsIndex="1">
 	
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 		var link ='<a href=\'#\' onclick=\'return editVariable("'+row['EVENTTYPEID']+'")\' >'+row['TYPENAME']+'</a>';
 		return link;
 	</fnrender>
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		var link =row['CLASSNAME'].substring(row['CLASSNAME'].lastIndexOf(".")+1);
 		return splitCamelCase(link);
 	</fnrender>

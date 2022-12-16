@@ -1,13 +1,6 @@
 <div id="main-content">
-	<fieldset>
-		<legend><label><liferay-ui:message key="SCHEDULE_EVENT"/></label> </legend>
-			<jsp:include page="scheduler_form.jsp"/>
-	</fieldset>
-	<fieldset>
-		<legend><label><liferay-ui:message key="SCHEDULE_EVENT_LIST"/></label> </legend>
-			<jsp:include page="scheduler_list.jsp"/>
-	</fieldset>
-	
+		<jsp:include page="scheduler_form.jsp"/>
+		<jsp:include page="scheduler_list.jsp"/>
 	<div id="dialog" title="Scheduler Help">	
 	    <div style="background:#FFF;border:#ddd 1px solid;width:95%;padding:10px;overflow:auto;height:440px;">
 			<jsp:include page="scheduler_help.jsp"/>
