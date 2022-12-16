@@ -1,7 +1,5 @@
 var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-fm' method='POST'>" +
-		"<br/>" +
 		"<div id='preferenesContainer'></div>"+
-		"<hr><br/>"+
 		"<div class='actions'>" +
 		//"<input type='button' class='save-button btn btn-outline-primary' onclick='return savePreferences();' value='"+Liferay.Language.get('SAVE_PREFERENCES')+"'/>" +
 		//"<input type='button' class='remove-button btn btn-outline-primary' onclick='return clearPreferences();' value='"+Liferay.Language.get('CLEAR_PREFERENCES')+"'/>" +
@@ -130,7 +128,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			buttons: [
 				{
 			      text: ''+Liferay.Language.get('SAVE_PREFERENCES'),
-			      icon: "ui-icon-disk",
 			      click: function() {
 			        savePreferences();
 			      },
@@ -138,7 +135,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			    },
 			    {
 			      text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
-			      icon: "ui-icon-refresh",
 			      click: function() {
 			    	  clearPreferences();
 			      },
@@ -146,7 +142,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			    },
 				{
 			      text: "Close",
-			      icon: "ui-icon-closethick",
 			      click: function() {
 			        $( this ).dialog( "close" );
 			      },

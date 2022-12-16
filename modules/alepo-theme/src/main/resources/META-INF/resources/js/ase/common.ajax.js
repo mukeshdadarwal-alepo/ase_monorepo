@@ -317,7 +317,7 @@ function showProgressAlert(formId, statusText) {
 	$(formId).find('.actions').find('input').each(function() {
 	  Liferay.Util.toggleDisabled(this,true);
 	});
-	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+	$(formId).find('.actions').append('<img class="'+$(formId).attr('id')+'_processing_img" src="/o/wintersky-theme/images/ajax/loader-small.gif" width="30" height="30">');
 }
 function resetProgressAlert(formId){
 	$(formId).find('.actions').find('input').each(function() {
