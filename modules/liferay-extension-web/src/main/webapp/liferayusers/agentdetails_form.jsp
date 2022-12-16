@@ -33,26 +33,6 @@
 <%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
 <%@ include file="../init.jsp" %>
 
-<style type="text/css">
-	#alepo-agentdetails-fm input[type="text"],input[type="password"] {
-		width: 185px;
-	}
-	#alepo-agentdetails-fm textarea 
-	{
-	    height: 30px;
-		width: 185px;
-	    min-width: 80px;
-	}
-	#alepo-agentdetails-fm select {
-	 min-width: 192px;
-	 width: 185px;
-	 max-width: 192px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;
-</style>
-
-
 <%	
 	String affiliateUser = ParamUtil.getString(renderRequest, "affiliateIndex");
 	String affiliateType = ParamUtil.getString(renderRequest, "affiliateType");
@@ -237,73 +217,74 @@
 %>
 
 
-
-<fieldset>
-   <legend>
-      <alepo-core:message key="SYSTEM_USER_LOGIN_DETAILS" />
-   </legend>
-   <form id="alepo-agentdetails-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-      <table class="taglib-search-iterator" width="100%">
-        <alepo-core:tr>
-            <alepo-core:td style="vertical-align: top" width="50%">
-               <table class="taglib-search-iterator">
-                 <alepo-core:tr>
-                     <alepo-core:td width="27%">
-                        <label> <alepo-core:message key="SYSUSERUSERID" /> <font color="red">*</font>  </label>
-                     </alepo-core:td>
-                     <alepo-core:td width="23%">
-                        <input type="text" id="systemUserScreenName"    name="<portlet:namespace/>screenName" <%=createUser?"":"readonly=readonly" %> value="<%=selectedUser.getScreenName() %>"  class="required" style="float: left;"   />
-                        <liferay-ui:icon-help message="screenname-help" />
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label><alepo-core:message key="SYSUSEREMAIL" /> <font color="red">*</font> </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="text" id="systemUserEmail"   name="<portlet:namespace/>email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    /></alepo-core:td>
-                 </alepo-core:tr>
-                  <% if(createUser){ %>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
+<div class="card">
+<form id="alepo-agentdetails-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+  <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SYSTEM_USER_LOGIN_DETAILS" /></h4>
+  	<div class="alepo-card-body">
+		<div class="row px-4">
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label> <alepo-core:message key="SYSUSERUSERID" /> <font color="red">*</font>  </label>
+				</div>
+				<div class="row">
+					<input type="text" id="systemUserScreenName"    name="<portlet:namespace/>screenName" <%=createUser?"":"readonly=readonly" %> value="<%=selectedUser.getScreenName() %>"  class="required" style="float: left;"   />
+                    <liferay-ui:icon-help message="screenname-help" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					 <label><alepo-core:message key="SYSUSEREMAIL" /> <font color="red">*</font> </label>
+				</div>
+				<div class="row">
+					<input type="text" id="systemUserEmail"   name="<portlet:namespace/>email" size="30" value="<%=selectedUser.getEmailAddress() %>"  class="email required"    />
+				</div>
+			</div>
+			 <% if(createUser){ %>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERPASSWORD" />
                            <font color="red">*</font>
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="password" id="nasSecretId" name="<portlet:namespace/>password" autocomplete="off"   id="passwordId"    class="required" /></alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
+                    </label>
+				</div>
+				<div class="row">
+					<input type="password" id="nasSecretId" name="<portlet:namespace/>password" autocomplete="off"   id="passwordId"    class="required" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERCONFIRMPASSWORD" />
                            <font color="red">*</font>
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required" /></alepo-core:td>
-                 </alepo-core:tr>
-                  <% }else{%>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
+                    </label>
+				</div>
+				<div class="row">
+					<input type="password"  equalTo="#nasSecretId" name="<portlet:namespace/>confirmPassword"   autocomplete="off"  id="confirmPasswordId"  class="required" />
+				</div>
+			</div>
+			<% }else{%>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
+				</div>
+				<div class="row">
+					 <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                  <% } %>
-                  <alepo-core:tr class="myaccount" >
-                     <%
-                        List<PasswordPolicy> passwordPolicies = PasswordPolicyLocalServiceUtil.getPasswordPolicies(0,PasswordPolicyLocalServiceUtil.getPasswordPoliciesCount());			
-                        %>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERPASSWORDPOLICY" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select  id="systemUserPasswordPolicy" name="<portlet:namespace/>passwordPolicy" class="" >
+				</div>
+			</div>
+			<% } %>
+			<div class="col-md-6 pb-2 myaccount">
+				<%
+                    List<PasswordPolicy> passwordPolicies = PasswordPolicyLocalServiceUtil.getPasswordPolicies(0,PasswordPolicyLocalServiceUtil.getPasswordPoliciesCount());			
+                %>
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERPASSWORDPOLICY" />
+                    </label>
+				</div>
+				<div class="row">
+					<select  id="systemUserPasswordPolicy" name="<portlet:namespace/>passwordPolicy" class="" >
                            <%for (PasswordPolicy policy : passwordPolicies) {				
                               String selected = "";
                               if(createUser){
@@ -319,10 +300,10 @@
                            <option <%=selected %> value="<%=policy.getPrimaryKey() %>"><%=policy.getName() %></option>
                            <%} %>
                         </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                  <alepo-core:tr class="myaccount departments">
-                     <%			
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 myaccount departments">
+				<%			
                         PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
                     	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
                         portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
@@ -334,13 +315,13 @@
                         List<UserGroup> userGroups  = UserGroupLocalServiceUtil.search(company.getCompanyId(), displayTerms.getName(), displayTerms.getDescription(), groupParamsGroup, false, searchContainerGroup.getStart(), searchContainerGroup.getEnd(), searchContainerGroup.getOrderByComparator());			
                         				
                         %>
-                     <alepo-core:td>
-                        <label>
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERGROUPS" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" >
+                    </label>
+				</div>
+				<div class="row input-group" style="max-width: 97%;">
+					<select name="<portlet:namespace/>userGroupsSearchContainerPrimaryKeys"  id="userGroupsSearchContainerPrimaryKeys" multiple="multiple" class="" style="max-width: 96%;" >
                            <%for (UserGroup group : userGroups) {	
                               String selected = "";
                               if(userDepartementSet.contains(group.getUserGroupId())){
@@ -349,11 +330,11 @@
                               %>
                            <option value="<%=group.getUserGroupId() %>" <%=selected %>><%=group.getName() %></option>
                            <%} %>
-                        </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                  <alepo-core:tr class="myaccount" style="display: none">
-                     <%			
+                    </select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 myaccount" style="display: none">
+				<%			
                         PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
                     	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
                         portletURL.setParameter("struts_action", "/enterprise_admin/select_community");
@@ -364,14 +345,14 @@
                         LinkedHashMap groupParams = new LinkedHashMap();
                         
                         List<Group> groups  = GroupLocalServiceUtil.search(company.getCompanyId(), searchTerms.getName(), searchTerms.getDescription(), groupParams, false, searchContainer.getStart(), searchContainer.getEnd(), searchContainer.getOrderByComparator());			
-                        %>
-                     <alepo-core:td>
-                        <label>
+                %>
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERCOMMUNITIES" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select  id="systemuserCommunities" name="<portlet:namespace/>communities" class="" >
+                    </label>
+				</div>
+				<div class="row">
+					<select  id="systemuserCommunities" name="<portlet:namespace/>communities" class="" >
                            <%for (Group group : groups) {
                               if(group.getCompanyId() != user.getCompanyId())
                               	continue;
@@ -385,17 +366,17 @@
                            <option value="<%=group.getPrimaryKey() %>" <%=selected %>><%=group.getName() %></option>
                            <%} %>
                         </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                  <alepo-core:tr class="myaccount roleIdWrapper" >
-                     <alepo-core:td>
-                        <label>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 myaccount roleIdWrapper">
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERLIFERAYROLEID" />
                            <font color="red">*</font>
                         </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <div class="roleIdWrapper">
+				</div>
+				<div class="row">
+					<div class="roleIdWrapper input-group" style="max-width: 93%;">
                            <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="multiple">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
@@ -409,116 +390,98 @@
 	                              <%	} %>
                            </select>
                         </div>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td colspan="2">
-                        <div id="otpmethodnotification"></div>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td colspan="2">
-                        <div id="ipbidningmethodnotification"></div>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr  dependson="firstName">
-                     <alepo-core:td width="27%">
-                        <label>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" dependson="firstName">
+				<div class="row">
+					<label>
                            <alepo-core:message key="FIRSTNAME"  dependson="firstName"/> <font color="red">*</font>
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td width="23%">
-                       	<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" />
-                      </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERMIDDLENAME" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="text" id="systemUserMiddleName" name="<portlet:namespace/>middleName" value="<%=selectedUser.getMiddleName() %>"/></alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr dependson="lastname">
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/> <font color="red">*</font>
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                    	 <alepo-core:input type="text"  name="lastName" value="<%=selectedUser.getLastName() %>" />
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 
-                   <alepo-core:tr dependson="phoneNumber3">
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                         <alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="required"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                  
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERPHONEHOME" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                     	<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
-                        <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
-                        <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERPHONEWORK" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                     	<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="" />
+                    </label>
+				</div>
+				<div class="row">
+					<alepo-core:input id="systemUserFirstName" name="firstName" value="<%=selectedUser.getFirstName() %>" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERMIDDLENAME" />
+                    </label>
+				</div>
+				<div class="row">
+					<input type="text" id="systemUserMiddleName" name="<portlet:namespace/>middleName" value="<%=selectedUser.getMiddleName() %>"/>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/> <font color="red">*</font>
+                    </label>
+				</div>
+				<div class="row">
+					<alepo-core:input type="text"  name="lastName" value="<%=selectedUser.getLastName() %>" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
+                    </label>
+				</div>
+				<div class="row">
+					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="required"/>
+                    <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
+                	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
+                    <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERPHONEHOME" />
+                    </label>
+				</div>
+				<div class="row">
+					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
+                    <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
+                    <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
+                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
+                    <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERPHONEWORK" />
+                    </label>
+				</div>
+				<div class="row">
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="" />
                         <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 
-               </table>
-            </alepo-core:td> 
-            <alepo-core:td style="vertical-align: top;" width="50%">
-               <table class="taglib-search-iterator">
-                 <alepo-core:tr>
-                 	<alepo-core:td width="27%">
-                 		 <label>
-                              <alepo-core:message key="SYSUSERUSERACTIVE" />
-                           </label>
-                 	</alepo-core:td>	
-                     <alepo-core:td width="23%">
-                        <div class="floatleftdiv" >
-                           <%
-                              String checked = "checked=checked";
-                              if(!createUser){
-                              	if(!selectedUser.isActive()){
-                              		checked = "";
-                              	}
-                              }					
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 pt-4">
+				<div class="row">
+					<div class="" >
+                        <%
+                            String checked = "checked=checked";
+                            if(!createUser){
+                            if(!selectedUser.isActive()){
+                              	checked = "";
+                            }
+                        }					
                               
-                              %>
-                           <input type="hidden" name="<portlet:namespace/>userActive" value="" />
-                          &nbsp; <input type="checkbox" id="<portlet:namespace/>userActive" value="true" <%=checked %> class="checkboxField"    />
-                          
-                        </div>
-                        <div class="floatleftdiv lockoutdiv" >
+                        %>
+                        <input type="hidden" name="<portlet:namespace/>userActive" value="" />
+                        <input type="checkbox" id="<portlet:namespace/>userActive" value="true" <%=checked %> class="checkboxField"    />
+                        <label>
+                        <alepo-core:message key="SYSUSERUSERACTIVE" />
+                    </label>
+                    </div>
+					<div class=" lockoutdiv" >
                            <% if(!createUser){ %>
 	                           <% if(selectedUser.isLockout()){ %>
 	                           <input type="hidden" name="<portlet:namespace/>userLockout" value="" />
@@ -528,18 +491,18 @@
 	                           </label>
 	                           <% } %>
                            <% } %>
-                        </div>
-                        <div style="clear:both"></div>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td width="27%" class="myaccountHide">
-						<label>
+                    </div>
+					<div style="clear:both"></div>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 myaccountHide">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="OTPSETTINGS" />
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%" class="myaccountHide">
-						<select  id="otpSettings"  class="">
+					</label>
+				</div>
+				<div class="row">
+					<select  id="otpSettings"  class="">
 						   <option value="0" <%=otpSettingValue.equals("0")?"selected=selected":"" %>>
 							  <liferay-ui:message key="OTPOVERRIDEGROUP"/>
 						   </option>
@@ -549,33 +512,33 @@
 						   <option value="2" <%=otpSettingValue.equals("2")?"selected=selected":"" %>>
 							  <liferay-ui:message key="ENABLED"/>
 						   </option>
-						</select>
-						<input type="hidden" name="<portlet:namespace/>otpEnabled" value="<%=extendedUser.getOtpEnabled()%>" />
-						<input type="hidden" name="<portlet:namespace/>otpOverrideGroup" value="<%=extendedUser.getOtpOverrideGroup()%>" />				
-					 </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-					 <alepo-core:td width="27%">
-						<label>
+					</select>
+					<input type="hidden" name="<portlet:namespace/>otpEnabled" value="<%=extendedUser.getOtpEnabled()%>" />
+					<input type="hidden" name="<portlet:namespace/>otpOverrideGroup" value="<%=extendedUser.getOtpOverrideGroup()%>" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="OTPMETHOD" />
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%">
-						<select  name="<portlet:namespace/>otpMethod" id="otpMethod"  >
+					</label>
+				</div>
+				<div class="row">
+					<select  name="<portlet:namespace/>otpMethod" id="otpMethod"  >
 						   <option value="SMS" <%=GetterUtil.getString(extendedUser.getOtpMethod()).equals("SMS")?"selected=selected":"" %>>SMS</option>
 						   <option value="EMAIL" <%=GetterUtil.getString(extendedUser.getOtpMethod()).equals("EMAIL")?"selected=selected":"" %>>EMAIL</option>
 						   <option value="BOTH" <%=GetterUtil.getString(extendedUser.getOtpMethod()).equals("BOTH")?"selected=selected":"" %>>BOTH (SMS & EMAIL)</option>
-						</select>
-					 </alepo-core:td>
-				 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td width="27%" class="myaccountHide">
-						<label>
-						   <alepo-core:message key="IPBINDINGSETTINGS" />
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%" class="myaccountHide">
-						<select  id="ipBindingSettings"   >
+					</select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2 class="myaccountHide"">
+				<div class="row">
+					<label>
+						<alepo-core:message key="IPBINDINGSETTINGS" />
+					</label>
+				</div>
+				<div class="row">
+					<select  id="ipBindingSettings"   >
 						   <option value="0" <%=ipBindingSettings.equals("0")?"selected=selected":"" %>>
 							  <liferay-ui:message key="IPBINDINGOVERRIDEGROUP"/>
 						   </option>
@@ -585,127 +548,135 @@
 						   <option value="2" <%=ipBindingSettings.equals("2")?"selected=selected":"" %>>
 							  <liferay-ui:message key="ENABLED"/>
 						   </option>
-						</select>
-						<input type="hidden" name="<portlet:namespace/>ipBindingOverrideGroup" value="<%=extendedUser.getIpBindingOverrideGroup()%>" />
-		 			</alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-					 <alepo-core:td width="27%">
-						<label>
+					</select>
+					<input type="hidden" name="<portlet:namespace/>ipBindingOverrideGroup" value="<%=extendedUser.getIpBindingOverrideGroup()%>" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="IPBINDINGTYPE" />
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%">
-						<select  id="ipcriteria" name="<portlet:namespace/>ipBindingType" class=" ipbidningfield">
+					</label>
+				</div>
+				<div class="row">
+					<select  id="ipcriteria" name="<portlet:namespace/>ipBindingType" class=" ipbidningfield">
 						   <option value="STATICIP" <%=GetterUtil.getString( extendedUser.getIpBindingType()).equals("STATICIP")?"selected=selected":"" %>>
 							  <liferay-ui:message key="STATICIP" />
 						   </option>
 						   <option value="IPRANGE" <%=GetterUtil.getString( extendedUser.getIpBindingType()).equals("IPRANGE")?"selected=selected":"" %>>
 							  <liferay-ui:message key="IPRANGE" />
 						   </option>
-						</select>
-					 </alepo-core:td>
-				 </alepo-core:tr>
-				 <alepo-core:tr id="ipstaticval">
-					 <alepo-core:td width="27%">
-						<label>
+					</select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2"  id="ipstaticval">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="IPBINDINGSTATICIPS" />
 						   <span id="staticIps"></span>
-						</label>
-						</alepo-core:td>
-						<alepo-core:td width="23%">
-						<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" style="width: 75%;height:70px;" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
-						</alepo-core:td>
-				 </alepo-core:tr>
-				 <alepo-core:tr id="ipfromval">
-					 <alepo-core:td width="27%">
-						<label>
+					</label>
+				</div>
+				<div class="row">
+					<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="IPBINDINGFROM" />
 						   <span id="ipBindingFrom"></span>
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%">
-						<input type="text"  name="<portlet:namespace/>ipBindingFromField" value="<%=extendedUser.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingFrom()) %>" class="ipAddress populateIpAddress ipbidningfield required"  id="<portlet:namespace/>ipBindingFrom"   />
-						<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />							
-					 </alepo-core:td>
-				 </alepo-core:tr>
-				  <alepo-core:tr id="iptoval">
-					 <alepo-core:td width="27%">
-						<label>
+					</label>
+				</div>
+				<div class="row">
+					<input type="text"  name="<portlet:namespace/>ipBindingFromField" value="<%=extendedUser.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingFrom()) %>" class="ipAddress populateIpAddress ipbidningfield required"  id="<portlet:namespace/>ipBindingFrom"   />
+					<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" id="iptoval">
+				<div class="row">
+					<label>
 						   <alepo-core:message key="IPBINDINGTO" />
 						   <span id="ipBindingTo"></span>
-						</label>
-					 </alepo-core:td>
-					 <alepo-core:td width="23%">							
-						<input type="text"  class="ipAddress populateIpAddress ipbidningfield required" name="<portlet:namespace/>ipBindingToIdField" value="<%=extendedUser.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
-						<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
-					 </alepo-core:td>
-				 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td width="27%" >
-                        <label>
+					</label>
+				</div>
+				<div class="row">
+					<input type="text"  class="ipAddress populateIpAddress ipbidningfield required" name="<portlet:namespace/>ipBindingToIdField" value="<%=extendedUser.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(extendedUser.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
+					<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
                           <alepo-core:message key="SYSUSERADDRESS1" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td width="23%"><input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/></alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
+                    </label>
+				</div>
+				<div class="row">
+					<input type="text" id="systemUserAddressStreet1" value="<%=selecteUserAddress.getStreet1() %>" name="<portlet:namespace/>addressStreet1_1"/>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
                           <alepo-core:message key="SYSUSERADDRESS2" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/></alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                            <alepo-core:message key="SYSUSERCOUNTRY" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select name="<portlet:namespace/>addressCountryId1" id="<portlet:namespace/>addressCountryId1">
+                    </label>
+				</div>
+				<div class="row">
+					<input type="text" id="systemUseraddressStreet2" value="<%=selecteUserAddress.getStreet2() %>" name="<portlet:namespace/>addressStreet2_1"/>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERCOUNTRY" />
+                    </label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>addressCountryId1" id="<portlet:namespace/>addressCountryId1">
                            <option value="">-- Select --</option>
-                        </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td  >
-                        <label>
-                           <alepo-core:message key="SYSUSERSTATE" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select id="<portlet:namespace/>addressRegionId1"   name="<portlet:namespace/>addressRegionId1"></select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERCITY" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>addressCity1"    /></alepo-core:td>
-                 </alepo-core:tr>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SYSUSERZIP" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td><input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>addressZip1" /></alepo-core:td>
-                 </alepo-core:tr>
-                  <%
-                     String[] locales = PropsValues.LOCALES;
-                  %>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
+                    </select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERSTATE" />
+                    </label>
+				</div>
+				<div class="row">
+					 <select id="<portlet:namespace/>addressRegionId1"   name="<portlet:namespace/>addressRegionId1"></select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERCITY" />
+                    </label>
+				</div>
+				<div class="row">
+					<input type="text" id="addressCity1" value="<%=selecteUserAddress.getCity() %>" name="<portlet:namespace/>addressCity1"    />
+				</div>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SYSUSERZIP" />
+                    </label>
+				</div>
+				<div class="row">
+					<input type="text" id="addressZip1" value="<%=selecteUserAddress.getZip() %>" name="<portlet:namespace/>addressZip1" />
+				</div>
+			</div>
+			<%
+                String[] locales = PropsValues.LOCALES;
+            %>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
                            <alepo-core:message key="SYSUSERLANGUAGE" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select id="systemUserLanguage" name="<portlet:namespace/>language">
+                    </label>
+				</div>
+				<div class="row">
+					<select id="systemUserLanguage" name="<portlet:namespace/>language">
                            <%for(String loc:locales){ 
                               String selected = "";
                               if(loc.equals(selectedUser.getLanguageId())){
@@ -714,46 +685,58 @@
                               %>
                            <option <%=selected %> value="<%=LocaleUtil.fromLanguageId(loc) %>"><%=LocaleUtil.fromLanguageId(loc).getDisplayLanguage() %></option>
                            <%} %>
-                        </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <% if(!defaultValues.isEmpty()) {%>
-                 <alepo-core:tr>
-                     <alepo-core:td>
-                        <label>
-                           <alepo-core:message key="SOURCE" />
-                        </label>
-                     </alepo-core:td>
-                     <alepo-core:td>
-                        <select id="sourceChannel" name="<portlet:namespace/>source">
+                    </select>
+				</div>
+			</div>
+			<% if(!defaultValues.isEmpty()) {%>
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label>
+                        <alepo-core:message key="SOURCE" />
+                    </label>
+				</div>
+				<div class="row">
+					<select id="sourceChannel" name="<portlet:namespace/>source">
                            <%
       		                for(String sourceOption: defaultValues){%>
                           <option value="<%=sourceOption%>" <%=source.equalsIgnoreCase(sourceOption)?"selected=selected":"" %> ><%=sourceOption %></option>	
                            <%} %>
-                        </select>
-                     </alepo-core:td>
-                 </alepo-core:tr>
-                 <%}%>
-                 </table>
-                <input type="hidden" value="1" name="<portlet:namespace/>addressesIndexes">			
-               <input type="hidden" value="true" name="<portlet:namespace/>addressMailing1">
-               <input type="hidden" value="<%=selecteUserAddress.getAddressId() %>" name="<portlet:namespace/>addressId1">
-               <input type="hidden" value="1,2,3" name="<portlet:namespace/>phonesIndexes">
-               <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
-               <%
+                    </select>
+				</div>
+			</div>
+			<%}%>
+			<input type="hidden" value="1" name="<portlet:namespace/>addressesIndexes">			
+            <input type="hidden" value="true" name="<portlet:namespace/>addressMailing1">
+            <input type="hidden" value="<%=selecteUserAddress.getAddressId() %>" name="<portlet:namespace/>addressId1">
+            <input type="hidden" value="1,2,3" name="<portlet:namespace/>phonesIndexes">
+            <input type="hidden" name="<portlet:namespace/>affiliateIndex"/>
+			<%
                   //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
            	      //Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
                   List<ListType> addressTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.address");
                   	for (ListType suffix : addressTypes) {
                   	if(suffix.getName().equalsIgnoreCase("business")){	
-                  %>
-               <input id="addressTypeId1" type="hidden" value="<%=suffix.getListTypeId() %>" name="<portlet:namespace/>addressTypeId1">
-               <% }} %>
-            </alepo-core:td>
-        </alepo-core:tr>
-    
-      </table>
-      <script type="text/javascript">
+            %>
+            <input id="addressTypeId1" type="hidden" value="<%=suffix.getListTypeId() %>" name="<portlet:namespace/>addressTypeId1">
+            <% }} %>
+		</div>
+        <customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
+	</div>
+	<div class="actions alepo-card-footer p-3 mx-2">
+			<%if(createUser){ %>
+	        <alepo-core:submit class="save-button" languageKey="SAVE" onclick="return saveCustomerForm();" dependson="save"/>
+	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->
+        <%}else{ %>
+          	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
+        <% }%>
+         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
+      </div>
+      <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
+	</div>
+</form>
+</div>
+		
+<script type="text/javascript">
          jQuery(
          	function () {
          		new Liferay.DynamicSelect(
@@ -776,24 +759,7 @@
          		);
          	}
          );
-      </script>
-      <div >
-         <customfields:customfields entity="SystemUserExtended" recordId="<%=String.valueOf(extendedUser.getUserId())%>" />
-      </div>
-      <hr>
-      <div class="actions">
-      	<%if(createUser){ %>
-	        <alepo-core:submit class="save-button" languageKey="SAVE" onclick="return saveCustomerForm();" dependson="save"/>
-	     <!--    <input class="reset-button" onclick="resetFormLater()" type="reset" value="<liferay-ui:message key="RESET" />">  -->
-        <%}else{ %>
-          	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
-        <% }%>
-         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
-      </div>
-      <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="<portlet:namespace/>p_u_i_d">
-   </form>
-</fieldset>
-
+</script>
 
 <script type="text/javascript">
 var isAffiliateLoggedIn='<%=isAffiliateLoggedIn %>';

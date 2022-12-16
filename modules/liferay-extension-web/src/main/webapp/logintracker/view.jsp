@@ -57,7 +57,6 @@
 <div class="container-fluid container-fluid-max-xl">
 <alepo-datatable:datatable tableIdentifier="oTableLoginTrackers"
 	datatableColumns="
-		null,
 		table.LOGINTRACKER.LOGINTRACKERINDEX,
 		table.LOGINTRACKER.USERID,
 		table.LOGINTRACKER.HOST,
@@ -65,7 +64,8 @@
 		[d]table.LOGINTRACKER.EVENTDATE,
 		table.LOGINTRACKER.COMMENTS,
 		table.B.FIRSTNAME,
-		table.B.LASTNAME"
+		table.B.LASTNAME,
+		null"
 	queryId="LOGINTRACKER.LIST"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix="LOGINTRACKER"
@@ -75,17 +75,19 @@
 					table.LOGINTRACKER.HOST,
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
-	hidddenColumnsIndex="1,6,7,8"
+	hidddenColumnsIndex="0,5,6,7"
 	defaultDate="0" dataColumnToAddDefaultDateSerach="table.LOGINTRACKER.EVENTDATE"
-	aaSorting="[[ 5, 'desc' ]]">
+	aaSorting="[[ 4, 'desc' ]]">
 	<searchColumnCriterias columnName="table.LOGINTRACKER.STATUS">
 		eq=Is,ne=Is Not
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.LOGINTRACKER.STATUS">
             =All,1=Login,2=Logout,4=FailedLogin[Password Incorrect],5=FailedLogin[Max Concurrent User Sesscion Exceeded]
 	</searchColumnValues>
-
-	<fnrender columnIndex="4">
+	<searchColumnCriterias columnName="table.LOGINTRACKER.HOST">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
+	<fnrender columnIndex="3">
 		return getLoginEvent(row['STATUS']) ;
 	</fnrender>
 	

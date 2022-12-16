@@ -14,11 +14,11 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableUserGroupAssign"	
 	datatableColumns="
+		checkBox,
 		table.user_.userId,
 		table.user_.screenName,
 		table.user_.firstName,
-		table.user_.lastName,
-		checkBox"
+		table.user_.lastName"
 	searchColumns="
 		table.user_.screenName,
 		table.user_.firstName,
@@ -28,14 +28,15 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="0"
-	sortedColumnIndex="1"
+	hidddenColumnsIndex="1"
+	sortedColumnIndex="2"
+	deleteKeyColumnIndex="1"
 	addVisible="false"
-	aaSorting="[[ 1, 'asc' ]]"
+	aaSorting="[[ 2, 'asc' ]]"
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
-	<actionHTML> <input id="add-button" type="Button" class="add-button"
+	<actionHTML> <input id="add-button" type="Button" class="add-button float-right"
 		value="<liferay-ui:message key="USERGROUP_ASSING_MEMBERS"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableUserGroupAssign,
 		'oTableUserGroupAssign-list','Are you sure you want to add selected user(s) to department as department member(s)?','json');" />

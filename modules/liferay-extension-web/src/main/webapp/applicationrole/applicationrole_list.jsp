@@ -50,28 +50,29 @@ function getEditUrl(pKey)
 
 <alepo-datatable:datatable tableIdentifier="oTableApplicationRole"	
 	datatableColumns="
+		checkBox,
 		table.a.roleid,
 		table.a.name,
-		table.b.parentrole,
-		checkBox"
+		table.b.parentrole"
 	queryId="applicationRole.list" 	
 	sAjaxSource="<%=resourceURL.toString() %>"
 	languageKeyPrefix= "APPLICATION_ROLE"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=RoleMapping.class.getName()%>"
-	hidddenColumnsIndex="0"
-	sortedColumnIndex="1,2"
+	hidddenColumnsIndex="1"
+	sortedColumnIndex="2,3"
 	addVisible="true"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/applicationrole/applicationrole_form.jsp"
 	updateMvcPath="/applicationrole/applicationrole_form.jsp"
-	aaSorting="[[ 1, 'asc' ],[ 2, 'asc' ]]"
+	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="true"
 	deleteCMD ="deleteRole" 
 	popupWidthHeight = "720,410">
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['roleid'] + '"' + ' onClick="checkAllRev(this);" />';
 	</fnrender>
 </alepo-datatable:datatable>	

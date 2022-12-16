@@ -1,25 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.model.Role"%>
 <%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
-<style type="text/css">
-	
-#alepo-applicationRole-fm input[type="text"]{
-		width: 150px;
-	}
-	
-#alepo-applicationRole-fm textarea 
-{
-    height: 30px;
-	width: 150px;
-    min-width: 80px;
-}
-
-#alepo-applicationRole-fm select {
- min-width: 158px;
- width: 158px;
- max-width: 10px;
-}
-</style>
 
 <%
 	
@@ -155,53 +136,52 @@ System.out.println("mode---" + mode);
 		 return true;
 	 }
 </script>
-<fieldset>
+
+<div class="container-fluid">
 <form id="alepo-applicationRole-fm"  name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
-	<table class="taglib-search-iterator" >
-		<tr>
-			<td>
-				<label><liferay-ui:message key="NAME" />
-				<font color="red">*</font></label>
-			</td>
+	<div class="row px-4 taglib-search-iterator">
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label><liferay-ui:message key="NAME" /><font color="red">*</font></label>
+			</div>
 			<%
 				if (mode.equals("form")) {
 			%>
-			
-			<td>
-				<input type="text" name="<portlet:namespace/>name" size="14"
-					maxlength="75" class="required" />
-			</td>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>name" size="14" maxlength="75" class="required" />
+			</div>
 			<%
 				} else if (mode.equals("edit")) {
 			%>
-			<td>
-				<input type="text" name="<portlet:namespace/>name" readonly="readonly"
-					value="<%=record.getName()%>" size="14" maxlength="75"
-					class="required" />
-			</td>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>name" readonly="readonly" value="<%=record.getName()%>" size="14" maxlength="75" class="required" />
+			</div>
 			<%
 				} else {
 			%>
-			<td>
-				<input type="text" name="<portlet:namespace/>name"
-					value="<%=record.getName()%>" size="14" maxlength="75"
-					class="required" disabled="disabled" />
-			</td>
+			<div class="row">
+				<input type="text" name="<portlet:namespace/>name" value="<%=record.getName()%>" size="14" maxlength="75" class="required" disabled="disabled" />
+			</div>
 			<%
 				}
 			%>
-			<td><label><liferay-ui:message key="IPBINDINGTYPE"/></label></td>
-			<td>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label><liferay-ui:message key="IPBINDINGTYPE"/></label>
+			</div>
+			<div class="row">
 				<select id="ipcriteria" name="<portlet:namespace/>ipBindingType" class="">
 					<option value="STATICIP" <%=GetterUtil.getString( recordMapping.getIpBindingType()).equals("STATICIP")?"selected=selected":"" %>><liferay-ui:message key="STATICIP" /></option>
 					<option value="IPRANGE" <%=GetterUtil.getString( recordMapping.getIpBindingType()).equals("IPRANGE")?"selected=selected":"" %>><liferay-ui:message key="IPRANGE" /></option>
 				</select> 
-			</td>
-		</tr>
-		<tr>
-			<td><label> <liferay-ui:message key="PARENT_ROLE" /><font class="parentRoleAlert" color="red">*</font></label></td>
-			<td>
-				
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2" >
+			<div class="row">
+				<label> <liferay-ui:message key="PARENT_ROLE" /><font class="parentRoleAlert" color="red">*</font></label>
+			</div>
+			<div class="row">
 				<select class="required"  <% if(mode.equals("detail")){%> disabled="disabled"<% }%> name="<portlet:namespace/>parentRole"  id="parentRoleSel">
 				<% if(mode.equals("form")){%>
 					<option value=""><liferay-ui:message key="SELECT" /></option>
@@ -243,49 +223,62 @@ System.out.println("mode---" + mode);
 						}
 				 }%>
 				</select>
-			</td>
-			<td class="ipstaticval"><label><liferay-ui:message key="IPBINDINGSTATICIPS"/></label></td>
-			<td class="ipstaticval">
-				<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" style="width: 75%;height:70px;" maxchars="500"><%=recordMapping.getStaticIps() %></textarea><br />		
-			</td>
-		</tr>
-		<tr >
-				<td >
-				<input type="hidden" name="<portlet:namespace/>otpEnabled" value="" />
-				<label><liferay-ui:message key="OTP Enabled"/> </label></td>
-				<td ><input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> style="margin-top: -4px !important;" class="checkboxField "/></td>
-				<td class="ipfromval"><label><liferay-ui:message key="IPBINDINGFROM"/></label></td>
-				<td class="ipfromval">
-					<input type="text" name="<portlet:namespace/>ipBindingFromField" value="<%=recordMapping.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingFrom()) %>" class=" ipAddress"  id="<portlet:namespace/>ipBindingFrom"   />
-					<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />							
-				</td>
-		</tr>				
-			<tr >			
-			<td><label><liferay-ui:message key="Send OTP Via"/></label></td>
-			<td>		
-				<select name="<portlet:namespace/>otpMethod"  class=""   >
+			</div>
+			</div>
+			<div class="col-sm-6 pb-2" >
+				<div class="row">
+					<label><liferay-ui:message key="Send OTP Via"/></label>
+				</div>
+				<div class="row">
+					<select name="<portlet:namespace/>otpMethod"  class=""   >
 					<option value=""><liferay-ui:message key="SELECT"/></option>
 					<option value="SMS" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("SMS")?"selected=selected":"" %>>SMS</option>
 					<option value="EMAIL" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("EMAIL")?"selected=selected":"" %>>EMAIL</option>
 					<option value="BOTH" <%=GetterUtil.getString(recordMapping.getOtpMethod()).equals("BOTH")?"selected=selected":"" %>>BOTH </option>
 				</select>
-			</td>
-			<td class="iptoval"><label><liferay-ui:message key="IPBINDINGTO"/></label></td>
-			<td class="iptoval">
-				<input type="text" class="ipAddress" name="<portlet:namespace/>ipBindingToIdField" value="<%=recordMapping.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
+				</div>
+			</div>
+			<div class="col-sm-6 pb-2 ipstaticval" >
+				<div class="row">
+					<label><liferay-ui:message key="IPBINDINGSTATICIPS"/></label>
+				</div>
+				<div class="row ">
+					<textarea class=" RegularExpression" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=recordMapping.getStaticIps() %></textarea>
+				</div>
+			</div>
+			<div class="col-sm-6 pb-2 ipfromval" >
+				<div class="row">
+					<label><liferay-ui:message key="IPBINDINGFROM"/></label>
+				</div>
+				<div class="row">
+					<input type="text" name="<portlet:namespace/>ipBindingFromField" value="<%=recordMapping.getIpBindingFrom()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingFrom()) %>" class=" ipAddress"  id="<portlet:namespace/>ipBindingFrom"   />
+					<input type="hidden" name="<portlet:namespace/>ipBindingFrom" value="" />
+				</div>
+			</div>
+			<div class="col-sm-6 pb-2 iptoval" >
+				<div class="row">
+					<label><liferay-ui:message key="IPBINDINGTO"/></label>
+				</div>
+				<div class="row">
+					<input type="text" class="ipAddress" name="<portlet:namespace/>ipBindingToIdField" value="<%=recordMapping.getIpBindingTo()==0?"":CommonUtils.getInstance().convertIpToString(recordMapping.getIpBindingTo()) %>" id="<portlet:namespace/>ipBindingTo"    />	 
 				<input type="hidden" name="<portlet:namespace/>ipBindingTo" value="" />
-			</td>						
-		</tr>
-			
-		
-	</table>
-	<hr/>
-	<div class="actions"> 
+				</div>
+			</div>
+			<div class="col-sm-6 pb-2 pt-4" >
+				<div class="row">
+					<input type="hidden" name="<portlet:namespace/>otpEnabled" value="" />
+					<input type="checkbox" id="<portlet:namespace/>otpEnabled" value="true" <%=recordMapping.getOtpEnabled()?"checked=checked":"" %> class="checkboxField "/>
+					<label><liferay-ui:message key="OTP Enabled"/> </label>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
 		<input type="submit"  id="save-button"  value="<liferay-ui:message key="SAVE"/>" onclick="return saveMappingForm()" />
 		<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
 	</div>
 </form>
-</fieldset>		
+</div>
 
 <script>
 $(document).ready(function(){
