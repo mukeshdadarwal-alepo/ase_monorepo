@@ -29,6 +29,9 @@
 		globalServerDateTime = '${globalServerDateTime}';
 		calendarDateFormat = '${calendarDateFormat}';
 	</#if>
+	$(document).ready(function(){
+	  $('[data-toggle="popover"]').popover();
+	});
 </script>
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu>
@@ -38,11 +41,11 @@
 	<div class="d-flex flex-column flex-fill" id="wrapper">
 		<#if show_header>
 			<header id="banner">
-				<div class="navbar navbar-classic navbar-top py-3">
-					<div class="container-fluid container-fluid-max-xl user-personal-bar">
+				<div class="navbar navbar-classic navbar-top py-3 px-0" id="header-wrapper">
+					<div class="container-fluid user-personal-bar nav_ht">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-								<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
+								<img alt="${logo_description}" class="mr-2" height="40" src="${site_logo}" />
 
 								<#if show_site_name>
 									<h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
@@ -52,37 +55,28 @@
 							<#assign preferences = freeMarkerPortletPreferences.getPreferences({"portletSetupPortletDecoratorId": "barebone", "destination": "/search"}) />
 
 							<div class="autofit-col autofit-col-expand">
-								<#if show_header_search>
-									<div class="justify-content-md-end mr-4 navbar-form" role="search">
-										<@liferay.search_bar default_preferences="${preferences}" />
-									</div>
-								</#if>
+								
 							</div>
-							
-							<#if is_signed_in>
-							<div class="autofit-col autofit-col-expand">
-									<div class="justify-content-md-end mr-4 navbar-form">
-										<label class="user-info-name" >${user_name}</label>
-									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
-									<label class="user-info-role">${user_roles}</label>
-									</div>
-									<div class="justify-content-md-end mr-4 navbar-form">
-									 <label class="server-date-time"><@liferay.language key="last.login.time" />: ${last_login_time}</label> 
-									</div>
+							<div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
+								<@liferay_portlet["runtime"]
+												defaultPreferences=default_preferences
+												portletProviderAction=portletProviderAction.VIEW
+												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
 							</div>
-							</#if>
-
-							<div class="autofit-col">
+							<div class="autofit-col pl-1">
 								<@liferay.user_personal_bar />
 							</div>
-							
+							<div class="autofit-col pl-1">
+								<a title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
+								<label>${user_name}</label>
+								</a>
+							</div>
 						</div>
 					</div>
 				</div>
 
-				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3">
-					<div class="container-fluid container-fluid-max-xl">
+				<div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper" >
+					<div class="container-fluid px-0">
 						<a class="${logo_css_class} align-items-center d-inline-flex d-md-none logo-xs" href="${site_default_url}" rel="nofollow">
 							<img alt="${logo_description}" class="mr-2" height="56" src="${site_logo}" />
 
@@ -116,14 +110,14 @@
 		<#if show_footer>
 			<footer id="footer" role="contentinfo">
 				<div class="container">
-					<div class="row">
-						<div class="col-md-4 text-center text-md-left">
-							<@liferay.language key="footer.powered-by" />
-							<a class="text-white" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;&nbsp;
-							<a class="text-white" href="/o/alepo-theme/html/agreement.html" target="popup" 
+					<div class="row px-2">
+						<div class="col-md-5 text-center text-md-left">
+							<@liferay.language key="footer-copyright" />
+							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
+							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
   									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
 						</div>
-						<div class="col-md-8 text-center text-md-left">
+						<div class="col-md-7 text-center text-md-left">
 						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
 						</div>
 					</div>

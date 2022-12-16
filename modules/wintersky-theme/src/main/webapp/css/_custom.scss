@@ -15,6 +15,7 @@
 @import "ase/crudform";
 @import "ase/alp-custom";
 @import "ase/form-validation";
+@import "color_schemes/default";
 @import "color_schemes/dark";
 @import "color_schemes/light";
 
@@ -92,17 +93,13 @@ body {
 		}
 	}
 
-	.search-button {
-		background: url(/o/alepo-theme/images/ase/Find.png) no-repeat scroll 5px 50%;
-		padding-left: 25px !important;
-	}
-
 	.ui-datepicker-trigger {
 		width: 30px;
 		height: 30px;
 		margin-top: 5px;
 	}
 }
+
 
 .btn-group+.info-panel {
 	@include media-breakpoint-up(sm) {
@@ -112,8 +109,7 @@ body {
 
 #footer {
 	background-color: $complementary-color;
-	color: #fff;
-	margin-top: 1rem;
+	color: #272833;;
 
 	>.container {
 		padding-bottom: 3rem;
@@ -126,9 +122,9 @@ body {
 }
 
 .yui3-widget-hd.modal-header {
-	color: var(--btn-outline-primary-color);
-	border-color: var(--btn-outline-primary-border-color);
-	background: url(/o/alepo-theme/images/ase/common/banner_bg.png);
+	color: #424242;
+    border-color: #d9dddf;
+	background: var(--alepo-btn-primary-color);
     background-position-x: -1px;
 }
 
@@ -154,13 +150,6 @@ body {
 
 .resetbuttonimg {
 	background: url("/o/alepo-theme/images/ase/Sync.png") 5px 50% no-repeat scroll;
-	padding-right: 15px;
-	padding-left: 25px !important;
-}
-
-.delete-button,
-#delete-button {
-	background: url("/o/alepo-theme/images/ase/Trash.png") 5px 50% no-repeat scroll;
 	padding-right: 15px;
 	padding-left: 25px !important;
 }
@@ -217,29 +206,9 @@ body {
 /**  Color scheme specific css  starts here */
 
 .pb-3 .container-fluid {
-	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
-}
-
-#navigationCollapse a {
-	color: #efefef;
-}
-
-ul .dropdown-menu {
-	background-color: #4A5C6A;
-}
-
-.pb-3 li .dropdown-item {
-	background-image: url("/o/alepo-theme/images/ase/custom/navigation_bg_grey.gif");
-	margin-bottom: 5px;
-}
-
-.user-personal-bar {
-	background-image: url('/o/alepo-theme/images/ase/common/banner_bg.png');
-	padding: 12px;
-}
-
-.py-3 {
-	background-image: url(/o/alepo-theme/images/ase/custom/body_bg.png) center top repeat-y rgb(88, 126, 149);
+	background-color: #212f3c;
+    padding-left: 15px;
+    margin-bottom: 5px;
 }
 
 /* for background
@@ -262,10 +231,12 @@ ul .dropdown-menu {
 /***************************************************************************/
 .aleposewrapper fieldset {
 	padding: 10px;
-	border: 1px solid #678;
+	border: 2px solid #eaeced;
 	display: block;
 	position: relative;
-	margin: 0px !important;
+	margin-bottom: 15px;
+    margin-top: 10px;
+    margin-left: 0px;
 	margin-inline-start: 2px;
 	margin-inline-end: 2px;
 	padding-block-start: 0.35em;
@@ -273,13 +244,13 @@ ul .dropdown-menu {
 	padding-inline-end: 0.75em;
 	padding-block-end: 0.625em;
 	min-inline-size: min-content;
-	border-radius: 5px;
+	border-radius: 0px;
 }
 
 .aleposewrapper legend {
 	cursor: pointer;
 	text-align: left;
-	color: #036;
+	color: #474747;
 	display: block;
 	padding-inline-start: 2px;
 	padding-inline-end: 2px;
@@ -290,14 +261,6 @@ ul .dropdown-menu {
 	width: auto;
 	font-size: 14pt;
 }
-.emssearch input[type="text"] {
-	width: 250px
-}
-
-.emssearch select {
-	width: 250px
-}
-
 //For sticky Menu at the top  to attch to pb-3
 .sticky {
 	position: fixed;
@@ -306,15 +269,6 @@ ul .dropdown-menu {
 	max-height: 50px;
 	height: 50px;
 	z-index: 1000
-}
-
-.navbar-classic.navbar-light {
-	border-bottom: 0px;
-}
-
-ul.child-menu {
-	margin-top: 0px;
-	border: 0px;
 }
 
 .dataTables_paginate .btn {
@@ -332,11 +286,11 @@ ul.child-menu {
 .portlet-breadcrumb .portlet {
 	margin-bottom: 0px !important;
 }
-
-.navbar-classic .nav-link {
-    color: #6b6c7e;
-    font-size: 1.2rem;
-    font-weight: 600;
+.emssearch input[type='text']{
+	width: 100%;
+}
+.emssearch select{
+	width: 100%;
 }
 table.dataTable thead th {
     background-color: #dce7fe;
@@ -349,13 +303,15 @@ table.dataTable thead th {
 }
 
 #footer {
-    background-color: #446780;
+    background-color: #ffffff;
+    box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);
 }
 .license_expiration_message{
 	font-weight: 500;
+	color: #272833;
 }
 input.dateTime  {
-    text-align: center;
+    text-align: left !important;
     background-image: url("/o/alepo-theme/images/ase/calendar.png");
     background-position: right center;
     background-repeat: no-repeat;
@@ -363,3 +319,18 @@ input.dateTime  {
     background-size: 25px 25px;
     cursor: pointer;
   }
+
+.layout-content{ 
+	background-color: #f2f4f5 !important;
+}
+
+.emssearch .btn:focus, .btn.focus {
+    box-shadow: none;
+   }
+.footer-text-color{
+	color: #272833;
+}
+#footer a:hover{
+	color: #e2364d;
+    text-decoration: none;
+}

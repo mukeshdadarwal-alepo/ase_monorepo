@@ -45,44 +45,33 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper textarea').addClass('form-control');
 	jQuery('.aleposewrapper .multiSelect').addClass('form-control');
 	//
-	jQuery('.aleposewrapper #add-button').addClass('btn').addClass('btn-outline-primary').addClass('addbuttonimg');
-	jQuery('.aleposewrapper .add-button').addClass('btn').addClass('btn-outline-primary').addClass('addbuttonimg');
-	jQuery('.aleposewrapper #save-button').addClass('btn').addClass('btn-outline-primary').addClass('savebuttonimg');
-	jQuery('.aleposewrapper .save-button').addClass('btn').addClass('btn-outline-primary').addClass('savebuttonimg');
-	jQuery('.aleposewrapper #edit-button').addClass('btn').addClass('btn-outline-primary').addClass('editbuttonimg');
-	jQuery('.aleposewrapper .edit-button').addClass('btn').addClass('btn-outline-primary').addClass('editbuttonimg');
-	jQuery('.aleposewrapper #update-button').addClass('btn').addClass('btn-outline-primary').addClass('updatebuttonimg');
-	jQuery('.aleposewrapper .update-button').addClass('btn').addClass('btn-outline-primary').addClass('updatebuttonimg');
-	jQuery('.aleposewrapper #reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancel-buttonimg');
-	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancel-buttonimg');
-	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-outline-primary').addClass('searchbuttonimg');
-	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-outline-primary');
-	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-outline-danger');
-	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary').addClass('import-exportbuttonimg');
-	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
-	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
-	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary').addClass('view-buttonimg');
-	
-	//
-	jQuery('.aleposewrapper .crudform textarea').css("width", "200px");
-	jQuery('.aleposewrapper .crudform input[type="text"]').css("width", "200px");
-	jQuery('.aleposewrapper .crudform input[type="password"]').css("width", "200px");
-	jQuery('.aleposewrapper .crudform select').css("width", "200px");
-	//
-	jQuery('.aleposewrapper .searchForm textarea').css("width", "200px");
-	jQuery('.aleposewrapper .searchForm input[type="text"]').css("width", "200px");
-	jQuery('.aleposewrapper .searchForm select').css("width", "200px");
-	jQuery('.aleposewrapper .search-condition-select').css("width", "80px");
+	jQuery('.aleposewrapper #add-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .add-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #update-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .update-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.aleposewrapper .import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #import-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper #export-button').addClass('btn').addClass('btn-outline-primary');
+	jQuery('.aleposewrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
+	jQuery('.aleposewrapper #refresh-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .refresh-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper #view-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.aleposewrapper .view-button').addClass('btn').addClass('btn-outline-secondary');
 	// Notification module css
 	jQuery('.notificationwrapper select').addClass('form-control');
 	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
@@ -90,24 +79,35 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper textarea').addClass('form-control');
 	jQuery('.notificationwrapper .multiSelect').addClass('form-control');
 	//
-	jQuery('.notificationwrapper #save-button').addClass('btn').addClass('btn-outline-primary').addClass('savebuttonimg');
-	jQuery('.notificationwrapper .save-button').addClass('btn').addClass('btn-outline-primary').addClass('savebuttonimg');
-	jQuery('.notificationwrapper #edit-button').addClass('btn').addClass('btn-outline-primary').addClass('editbuttonimg');
-	jQuery('.notificationwrapper .edit-button').addClass('btn').addClass('btn-outline-primary').addClass('editbuttonimg');
-	jQuery('.notificationwrapper #reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.notificationwrapper .reset-button').addClass('btn').addClass('btn-outline-secondary').addClass('resetbuttonimg');
-	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancelbuttonimg');
-	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-danger').addClass('cancelbuttonimg');
-	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-outline-primary');
-	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-outline-primary');
-	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-outline-danger').addClass('deletebuttonimg');
-	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-outline-danger').addClass('deletebuttonimg');
-	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary').addClass('hide-searchbuttonimg');
-	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .save-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .edit-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .reset-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .cancel-button').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper #search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .search-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper .delete-button').addClass('btn').addClass('btn-primary');
+	jQuery('.notificationwrapper #hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
+	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
 	
 	jQuery('.notificationwrapper #event-fm .form-control').width(800)
 	jQuery('.notificationwrapper #event-fm #eventtype').width(780)
+	
+	//Generic Card classes
+	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
+	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body card-border-color');
+
+	jQuery('.notificationwrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
+	jQuery('.notificationwrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-card-body').addClass('card-body card-border-color');
 	//
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
@@ -221,3 +221,44 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.ui-datepicker-trigger').width(30).height(30);
 	jQuery('.ui-datepicker-trigger').css('margin-top','5px');
 });
+//Here follows navbar related js function
+(function($) {
+    var defaults={
+        sm : 540,
+        md : 720,
+        lg : 960,
+        xl : 1140,
+        navbar_expand: 'lg'
+    };
+    $.fn.bootnavbar = function() {
+        var screen_width = $(document).width();
+        if(screen_width >= defaults.lg){
+            $(this).find('.dropdown').hover(function() {
+                $(this).addClass('show');
+                $(this).find('.dropdown-menu').first().addClass('show').addClass('animated fadeIn').one('animationend oAnimationEnd mozAnimationEnd webkitAnimationEnd', function () {
+                    $(this).removeClass('animated fadeIn');
+                });
+            }, function() {
+                $(this).removeClass('show');
+                $(this).find('.dropdown-menu').first().removeClass('show');
+            });
+        }
+
+        $('.dropdown-menu a.dropdown-toggle').on('click', function(e) {
+          if (!$(this).next().hasClass('show')) {
+            $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
+          }
+          var $subMenu = $(this).next(".dropdown-menu");
+          $subMenu.toggleClass('show');
+
+          $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function(e) {
+            $('.dropdown-submenu .show').removeClass("show");
+          });
+
+          return false;
+        });
+    };
+})(jQuery);
+$(function () {
+    $('#main_navbar').bootnavbar();
+})
