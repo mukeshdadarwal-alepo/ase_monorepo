@@ -138,8 +138,8 @@ public class CustomFieldsTaglib extends TagSupport
                 PortletMapClass portletMapClass = FetchRoles.getPortletMapClass(plns1, request, user);
                 RoleBasedAccess roleBasedAccess = new RoleBasedAccess(portletMapClass);
                 JspWriter out = pageContext.getOut();
-                out.println("<table class=\"taglib-search-iterator\"><tr>");
-                out.println("<td width='50%' valign='top'><table class=\"taglib-search-iterator\">");
+                out.println("<div class=\"row px-4\">");
+                out.println("<div class=\"col-sm-6 pb-2\">");
                 // logger.debug(record.toString());
                 int i = 1;
                 for (Object fieldObj : items)
@@ -152,29 +152,29 @@ public class CustomFieldsTaglib extends TagSupport
                     Double itemOperation = (Math.ceil(value) / 2) + 10;
                     if ((i == 5) || (i > 11 && i == itemOperation.intValue()))
                     {
-                        out.println("</table></td><td width='50%' valign='top'><table class=\"taglib-search-iterator\">");
+                        out.println("</div><div class=\"col-sm-6 pb-2\">");
                     }
                     i++;
                     if (i == 11)
                     {
-                        out.println("</table></td></tr></table>");
+                        out.println("</div></div>");
                         out.println("<div id=\"showMoreDiv" + entityName
-                                + "\" style=\"margin:7px;\"> <a href=\"#\" id=\"showMoreLink\" onClick=\"showMoreRows" + entityName
+                                + "\" style=\"margin:5px 20px;\"> <a href=\"#\" id=\"showMoreLink\" onClick=\"showMoreRows" + entityName
                                 + "();return false;\" >Show More</a></div>");
-                        out.println("<table class=\"taglib-search-iterator\" id=\"showMoreTable" + entityName + "\" style=\"display:none\"><tr>");
-                        out.println("<td width='50%' valign='top'><table class=\"taglib-search-iterator\">");
+                        out.println("<div class=\"row px-4\"  id=\"showMoreTable" + entityName + "\" style=\"display:none\">");
+                        out.println("<div class=\"col-sm-6 pb-2 taglib-search-iterator\">");
                     }
                 }
-                out.println("</table></td></tr> </table>");
+                out.println("</div></div>");
                 out.println(
                         "<div id=\"showLessDiv" + entityName + "\" style=\"display:none\"> <a href=\"#\" id=\"showLessLink\" onClick=\"showLessRows"
                                 + entityName + "();return false;\" >Show Less</a></div>");
                 out.println("<script type=\"text/javascript\">" + "function showMoreRows" + entityName + "(){" + "$('#showMoreTable" + entityName
                         + "').removeAttr('style');" + "$('#showMoreDiv" + entityName + "').attr('style','display:none');" + "$('#showLessDiv"
-                        + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName + "').css('margin','7px');return false;" + "}" + ""
+                        + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName + "').css('margin','5px 20px');return false;" + "}" + ""
                         + "function showLessRows" + entityName + "(){" + "$('#showMoreTable" + entityName + "').attr('style','display:none');"
                         + "$('#showMoreDiv" + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName
-                        + "').attr('style','display:none');" + "$('#showMoreDiv" + entityName + "').css('margin','7px');"
+                        + "').attr('style','display:none');" + "$('#showMoreDiv" + entityName + "').css('margin','5px 20px');"
                         + "return false;}</script>");
             }
             else
@@ -340,9 +340,9 @@ public class CustomFieldsTaglib extends TagSupport
             returnElement += "<input type='text'  maxchars='" + fieldLenth + "' size='30' name='" + entity.getFieldName() + "' class='" + " "
                     + fieldClasses + "' " + " value='" + recordValue + "'" + expressionString + "/>";
         }
-        String returnString = "<tr><td width=\"27%\"><label>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
-                + " </label></td> ";
-        returnString += "<td width='23%'>" + returnElement + "</td></tr>";
+        String returnString = "<div class=\"row\"><label>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
+                + " </label></div> ";
+        returnString += "<div class=\"row pb-2\">" + returnElement + "</div>";
         return returnString;
     }
 }

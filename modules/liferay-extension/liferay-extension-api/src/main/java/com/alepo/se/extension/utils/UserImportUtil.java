@@ -93,6 +93,7 @@ public class UserImportUtil
      */
     public static UserImportUtil getInstance()
     {
+        logger.debug("UserImportUtil getInstance");
         return instance;
     }
 
@@ -122,6 +123,7 @@ public class UserImportUtil
      */
     public LogWriterVO importUser(String[] columns, String[] data, long creatorUser, long companyId)
     {
+        logger.debug("LogWriterVO importUser");
         LogWriterVO logWriterVO = new LogWriterVO();
         try
         {
@@ -208,6 +210,7 @@ public class UserImportUtil
     protected Object[] addUser(Map<String, Object> dataMap, long creatorUser, long companyId)
             throws SystemException, AlepoCustomException, PortalException
     {
+        logger.debug("addUser(");
         boolean sendEmail = true;
         boolean autoScreenName = false;
         boolean male = true;
@@ -249,11 +252,13 @@ public class UserImportUtil
         try
         {
             extendedUser = (SystemUserExtended) UIHelper.getObject(dataMap, UIHelper.returnEntityIMPL(SystemUserExtended.class));
+            logger.debug("extendedUser  : " + extendedUser);
         }
         catch (ClassNotFoundException e)
         {
         }
         User user = null;
+        logger.debug("serviceContext : " + serviceContext);
         if (serviceContext != null)
         {
             user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser, companyId, false, password1, password2, autoScreenName, screenName,

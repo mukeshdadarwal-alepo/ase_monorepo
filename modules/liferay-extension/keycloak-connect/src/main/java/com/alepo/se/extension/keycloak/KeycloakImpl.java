@@ -1,8 +1,11 @@
 package com.alepo.se.extension.keycloak;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -18,25 +21,59 @@ import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProvider;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectProviderRegistry;
 import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.MalformedURLException;
+import java.net.URI;
+import java.net.URL;
+import java.net.URLClassLoader;
+import java.security.KeyFactory;
+import java.security.NoSuchAlgorithmException;
+import java.security.PublicKey;
+import java.security.spec.InvalidKeySpecException;
+import java.security.spec.X509EncodedKeySpec;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
 
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpResponse;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.message.BasicNameValuePair;
 import org.jboss.resteasy.client.jaxrs.ResteasyClientBuilder;
+import org.keycloak.OAuth2Constants;
+import org.keycloak.RSATokenVerifier;
+import org.keycloak.adapters.HttpClientBuilder;
+import org.keycloak.adapters.KeycloakDeployment;
+import org.keycloak.adapters.KeycloakDeploymentBuilder;
+import org.keycloak.adapters.authentication.ClientCredentialsProviderUtils;
 import org.keycloak.admin.client.Keycloak;
 import org.keycloak.admin.client.KeycloakBuilder;
 import org.keycloak.admin.client.resource.RealmResource;
 import org.keycloak.admin.client.resource.UserResource;
 import org.keycloak.common.VerificationException;
+import org.keycloak.common.util.KeycloakUriBuilder;
+import org.keycloak.constants.ServiceUrlConstants;
+import org.keycloak.representations.AccessToken;
+import org.keycloak.representations.AccessTokenResponse;
+import org.keycloak.representations.adapters.config.AdapterConfig;
 import org.keycloak.representations.idm.CredentialRepresentation;
+import org.keycloak.representations.idm.OAuth2ErrorRepresentation;
 import org.keycloak.representations.idm.RoleRepresentation;
 import org.keycloak.representations.idm.UserRepresentation;
+import org.keycloak.util.JsonSerialization;
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -61,6 +98,8 @@ public class KeycloakImpl implements KeycloakService
     @Reference
     public OpenIdConnectProviderRegistry openIdConnectProviderRegistry;
     boolean isKeycloakSSOEnabled = false;
+    //
+    private KeycloakDeployment deployment;
 
 
     @SuppressWarnings({"rawtypes"})
@@ -103,6 +142,8 @@ public class KeycloakImpl implements KeycloakService
                     .username(ConfUtil.getInstance().getKeyValue("keycloak", "username", "")) //
                     .password(ConfUtil.getInstance().getKeyValue("keycloak", "password", "")) //
                     .build();
+            deployment = resolveDeployment();
+            _log.info("Keycloak client initialized successfully!");
         }
     }
 
@@ -127,16 +168,19 @@ public class KeycloakImpl implements KeycloakService
                 clientId = findOpenIdConnectProvider.getClientId();
                 clientRealm = issuerURL.substring(issuerURL.lastIndexOf('/') + 1);
                 serverURL = issuerURL.substring(0, issuerURL.lastIndexOf("auth") + 4);
+                _log.info("Keycloak client configuration read successfully!");
                 _log.debug("Keycloak clientId :" + clientId + ", clientRealm" + clientRealm + " serverURL :" + serverURL);
             }
         }
         catch (ProviderException e)
         {
             _log.error("Keycloak configuration could not be read !");
+            _log.trace(e);
         }
         catch (JSONException e)
         {
             _log.error("Keycloak configuration could not be read !");
+            _log.trace(e);
         }
     }
 
@@ -166,7 +210,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while deleting keycloak user status :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -195,6 +240,8 @@ public class KeycloakImpl implements KeycloakService
             catch (Exception ex)
             {
                 _log.error(ex);
+                _log.error("Error while changing keycloak user password :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -229,7 +276,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -254,7 +302,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user status :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -293,7 +342,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user, for other client :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -350,7 +400,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while adding keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -373,7 +424,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak user :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -407,7 +459,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while updating keycloak role :" + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -419,6 +472,7 @@ public class KeycloakImpl implements KeycloakService
         return keycloakUserResource.roles().realmLevel().listAll().stream().filter(roleRep -> systemRoles.contains(roleRep.getName()))
                 .collect(Collectors.toList());
     }
+
 
     @Override
     public void addKeycloakRole(String roleName, String description)
@@ -437,7 +491,8 @@ public class KeycloakImpl implements KeycloakService
             }
             catch (Exception ex)
             {
-                _log.error(ex);
+                _log.error("Error while adding keycloak role, It seems role already exist on keycloak. " + ex.getMessage());
+                _log.trace(ex);
             }
         }
     }
@@ -457,7 +512,8 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception ex)
         {
-            _log.error(ex);
+            _log.error("Error while getting affiliate details :" + ex.getMessage());
+            _log.trace(ex);
         }
         return StringPool.BLANK;
     }
@@ -505,5 +561,154 @@ public class KeycloakImpl implements KeycloakService
     public void setKeycloak(Keycloak keycloak)
     {
         this.keycloak = keycloak;
+    }
+
+
+    private KeycloakDeployment resolveDeployment()
+    {
+        try
+        {
+            File file = new File(System.getProperties().getProperty("catalina.base") + File.separator + "conf");
+            _log.debug("keycloak.json location :" + file.getAbsolutePath());
+            URL[] urls = {file.toURI().toURL()};
+            ClassLoader loader = new URLClassLoader(urls);
+            InputStream configStream = loader.getResourceAsStream("keycloak.json");
+            //
+            AdapterConfig adapterConfig = KeycloakDeploymentBuilder.loadAdapterConfig(configStream);
+            KeycloakDeployment kd = KeycloakDeploymentBuilder.build(adapterConfig);
+            //
+            HttpClientBuilder builder = new HttpClientBuilder();
+            builder.socketTimeout(3000, TimeUnit.MILLISECONDS);
+            builder.establishConnectionTimeout(3000, TimeUnit.MILLISECONDS);
+            if (adapterConfig.isDisableTrustManager())
+            {
+                builder.disableTrustManager();
+            }
+            HttpClient client = builder.build();
+            kd.setClient(client);
+            _log.info("Keycloak deployment resolved successfully!");
+            return kd;
+        }
+        catch (RuntimeException | MalformedURLException e)
+        {
+            _log.debug("Unable to find or parse file due to " + e.getMessage(), e);
+            _log.trace("Unable to find or parse file due to ", e);
+            return null;
+        }
+    }
+
+
+    public String directGrantAuth(String username, String password) throws AlepoCustomException
+    {
+        try
+        {
+            String authServerBaseUrl = deployment.getAuthServerBaseUrl();
+            URI directGrantUri = KeycloakUriBuilder.fromUri(authServerBaseUrl).path(ServiceUrlConstants.TOKEN_PATH).build(deployment.getRealm());
+            HttpPost post = new HttpPost(directGrantUri);
+            List<NameValuePair> formparams = new ArrayList<NameValuePair>();
+            formparams.add(new BasicNameValuePair(OAuth2Constants.GRANT_TYPE, OAuth2Constants.PASSWORD));
+            formparams.add(new BasicNameValuePair("username", username));
+            formparams.add(new BasicNameValuePair("password", password));
+            ClientCredentialsProviderUtils.setClientCredentials(deployment, post, formparams);
+            UrlEncodedFormEntity form = new UrlEncodedFormEntity(formparams, "UTF-8");
+            post.setEntity(form);
+            HttpClient client = deployment.getClient();
+            HttpResponse response = client.execute(post);
+            int status = response.getStatusLine().getStatusCode();
+            HttpEntity entity = response.getEntity();
+            if (status != 200)
+            {
+                StringBuilder errorBuilder = new StringBuilder("Login failed. Invalid status: " + status);
+                if (entity != null)
+                {
+                    InputStream is = entity.getContent();
+                    OAuth2ErrorRepresentation errorRep = JsonSerialization.readValue(is, OAuth2ErrorRepresentation.class);
+                    errorBuilder.append(", OAuth2 error. Error: " + errorRep.getError())
+                            .append(", Error description: " + errorRep.getErrorDescription());
+                    if ("Account disabled".equalsIgnoreCase(errorRep.getErrorDescription()))
+                    {
+                        throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE_INACTIVE_USER);
+                    }
+                }
+                String error = errorBuilder.toString();
+                _log.warn(error);
+                throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+            }
+            if (entity == null)
+            {
+                throw new IOException("No Entity");
+            }
+            InputStream is = entity.getContent();
+            AccessTokenResponse accessToken = JsonSerialization.readValue(is, AccessTokenResponse.class);
+            return accessToken.getToken();
+        }
+        catch (AlepoCustomException e)
+        {
+            throw e;
+        }
+        catch (IOException e)
+        {
+            _log.debug("Failed to authenticate" + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+        catch (Exception e)
+        {
+            _log.debug("Failed to authenticate" + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+    }
+
+
+    @Override
+    public String authenticateBearerToken(String tokenString) throws AlepoCustomException
+    {
+        try
+        {
+            PublicKey realmPublicKey = retrieveActivePublicKeyFromPublicRealmEndpoint(deployment.getRealmInfoUrl());
+            AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString, realmPublicKey, deployment.getRealmInfoUrl(), false, false);
+            return tokenParsed.getPreferredUsername();
+        }
+        catch (VerificationException e)
+        {
+            _log.debug("Failed to authenticate" + e.getMessage());
+            throw new AlepoCustomException(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE);
+        }
+    }
+
+
+    private PublicKey retrieveActivePublicKeyFromPublicRealmEndpoint(String url)
+    {
+        try
+        {
+            ObjectMapper om = new ObjectMapper();
+            @SuppressWarnings("unchecked")
+            Map<String, Object> realmInfo = om.readValue(new URL(url).openStream(), Map.class);
+            return toPublicKey((String) realmInfo.get("public_key"));
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+
+    public PublicKey toPublicKey(String publicKeyString)
+    {
+        try
+        {
+            byte[] publicBytes = Base64.getDecoder().decode(publicKeyString);
+            X509EncodedKeySpec keySpec = new X509EncodedKeySpec(publicBytes);
+            KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+            return keyFactory.generatePublic(keySpec);
+        }
+        catch (InvalidKeySpecException e)
+        {
+            return null;
+        }
+        catch (NoSuchAlgorithmException e)
+        {
+            return null;
+        }
     }
 }

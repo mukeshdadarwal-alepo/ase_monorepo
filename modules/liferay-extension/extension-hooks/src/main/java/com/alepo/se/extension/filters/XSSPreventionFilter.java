@@ -36,6 +36,9 @@ import org.osgi.service.component.annotations.Component;
 public class XSSPreventionFilter implements Filter
 {
 
+    private static Log _logger = LogFactoryUtil.getLog(XSSPreventionFilter.class);
+
+
     @Override
     public void init(FilterConfig filterConfig)
     {
@@ -45,6 +48,7 @@ public class XSSPreventionFilter implements Filter
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
+        _logger.trace("In filter method of content security filter");
         XSSRequestWrapper wrapper = new XSSRequestWrapper((HttpServletRequest) servletRequest);
         filterChain.doFilter(wrapper, servletResponse);
     }

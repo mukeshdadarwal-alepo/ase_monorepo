@@ -84,6 +84,10 @@ public class HostHeaderFilter implements Filter
             _logger.debug("HostHeaderFilter doFilter() - hostHeader:" + hostHeader + ", xfHostHeader:" + xfHostHeader);
             filterChain.doFilter(requestWrapper, servletResponse);
         }
+        else
+        {
+            _logger.trace("Skip check Host Header Filter as allowedHosts value is blank ");
+        }
         filterChain.doFilter(servletRequest, servletResponse);
     }
 

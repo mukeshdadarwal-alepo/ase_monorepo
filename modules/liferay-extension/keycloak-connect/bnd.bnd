@@ -8,6 +8,9 @@ Import-Package: !org.apache.avalon.*,\
 	!org.jboss.*,\
 	!org.keycloak.adapters.spi,\
 	*
+Export-Package: org.keycloak.representations,\
+	org.keycloak.common,\
+	com.alepo.se.extension.keycloak
 DynamicImport-Package: org.keycloak.admin.client.token
 -sources: true
 -fixupmessages: "Classes found in the wrong directory"; restrict:=error; is:=warning

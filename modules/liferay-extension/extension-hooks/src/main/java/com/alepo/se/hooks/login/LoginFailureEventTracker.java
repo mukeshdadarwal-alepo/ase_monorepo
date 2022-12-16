@@ -22,6 +22,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.AuthException;
 import com.liferay.portal.kernel.security.auth.AuthFailure;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -111,26 +113,20 @@ public class LoginFailureEventTracker implements AuthFailure
      */
     public void addLoginHistory(User user, Map<String, String[]> headerMap)
     {
-        logger_.info("In LogoutFailureEventTracker");
+        logger_.info("In LoginFailureEventTracker");
         if (user != null)
         {
             try
             {
+                ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
                 LoginTracker loginTracker = LoginTrackerLocalServiceUtil
                         .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
                 loginTracker.setHost(user.getLastLoginIP());
                 loginTracker.setUserId(user.getScreenName());
                 loginTracker.setEventDate(new Date());
                 loginTracker.setStatus(Integer.parseInt("4"));
-                Map<String, String> headerMapFinal = new LinkedHashMap<String, String>();
-                for (Map.Entry<String, String[]> headerMapEntry : headerMap.entrySet())
-                {
-                    System.out.println("Key = " + headerMapEntry.getKey() + ", Value = " + Arrays.toString(headerMapEntry.getValue()));
-                    headerMapFinal.put(headerMapEntry.getKey(), Arrays.toString(headerMapEntry.getValue()));
-                }
-                //TODO : capture remote ip
-                loginTracker.setHost(GetterUtil.getString(headerMap.get("host")[0], ""));
-                loginTracker.setComments(headerMapFinal.toString());
+                loginTracker.setHost(serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr()));
+                loginTracker.setComments(serviceContext.getHeaders().toString());
                 logger_.debug("User Info to log in LoginFailureEventTracker:" + loginTracker);
                 LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
             }
