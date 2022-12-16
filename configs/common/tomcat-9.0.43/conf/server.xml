@@ -44,30 +44,30 @@
               factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
               pathname="conf/tomcat-users.xml" />
     <Resource name="jdbc/ReadLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
-      maximumPoolSize="10"
+      maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
       dataSource.url="jdbc:mariadb://localhost:3306/lportal?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
       dataSource.user="root"
       dataSource.password="password" />
     <Resource name="jdbc/WriteLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
-      maximumPoolSize="10"
+      maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
       dataSource.url="jdbc:mariadb://localhost:3306/lportal?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
       dataSource.user="root"
       dataSource.password="password" />  
     <Resource name="jdbc/SecondaryLiferayPool" auth="Container" connectionTestQuery="Select 1"
-      factory="com.zaxxer.hikari.HikariJNDIFactory"
+      factory="com.alepo.se.security.AlepoJNDIFactory"
       type="javax.sql.DataSource"
       minimumIdle="0" 
-      maximumPoolSize="10"
+      maximumPoolSize="200"
       connectionTimeout="300000"
       dataSourceClassName="org.mariadb.jdbc.MariaDbDataSource"
       dataSource.url="jdbc:mariadb://localhost:3306/lportal?useUnicode=true&amp;characterEncoding=UTF-8&amp;useFastDateParsing=false&amp;zeroDateTimeBehavior=convertToNull&amp;useOldAliasMetadataBehavior=true"
@@ -96,9 +96,11 @@
          APR (HTTP/AJP) Connector: /docs/apr.html
          Define a non-SSL/TLS HTTP/1.1 Connector on port 8080
     -->
-    <Connector port="8080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               redirectPort="8443" URIEncoding="UTF-8" relaxedQueryChars="[ ]"/>
+    <Connector port="8080" protocol="HTTP/1.1" maxHttpHeaderSize="8192"
+               maxThreads="450" minSpareThreads="75"
+               enableLookups="false" acceptCount="100"
+               connectionTimeout="20000" disableUploadTimeout="true"
+               redirectPort="8443" URIEncoding="UTF-8" server="alepo.com" relaxedQueryChars="[ ]"/>
     <!-- A "Connector" using the shared thread pool-->
     <!--
     <Connector executor="tomcatThreadPool"

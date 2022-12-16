@@ -1,6 +1,7 @@
 . "$CATALINA_HOME"/bin/base_setenv.sh
 CATALINA_OPTS="$CATALINA_OPTS -Djava.locale.providers=JRE,COMPAT,CLDR -Djava.net.preferIPv4Stack=true -Dlog4j2.formatMsgNoLookups=true"
-CATALINA_OPTS="$CATALINA_OPTS -Xms1024m -XX:MaxNewSize=1024m -XX:MaxMetaspaceSize=768m -XX:MetaspaceSize=768m -XX:NewSize=256m"
+#### There is no need to change following properties. The Max memory can be set with environment variable JAVA_MAX_MEMORY
+CATALINA_OPTS="$CATALINA_OPTS -Xms2048m -XX:MaxNewSize=1024m -XX:MaxMetaspaceSize=1024m -XX:MetaspaceSize=768m -XX:NewSize=700m"
 ###   User defined inputs for following variable ####
 CATALINA_OPTS="$CATALINA_OPTS -Duser.timezone=${LIFERAY_COMPANY_PERIOD_DEFAULT_PERIOD_TIME_PERIOD_ZONE} -Xmx${JAVA_MAX_MEMORY}m"
 #### Cluster link related configuration 

@@ -6,14 +6,17 @@
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 		</Appender>
 
-		<Appender filePattern="$${sys:catalina.base}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" name="OUT_APPENDER" type="RollingFile">
+		<Appender name="OUT_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/out.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
 
 			<DirectWriteRolloverStrategy />
-		</Appender>
-		
+
+		</Appender>		
+		<Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="OUT_FILE_APPENDER"/>
+		</Async>
 		
 		<Appender name="ASE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
@@ -22,7 +25,10 @@
 
 			<DirectWriteRolloverStrategy />
 
-		</Appender>
+		</Appender>		
+		<Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="ASE_FILE_APPENDER"/>
+		</Async>
 		
 		<Appender name="NOTIFICATION_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/notification.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
@@ -30,7 +36,10 @@
 			<TimeBasedTriggeringPolicy />
 
 			<DirectWriteRolloverStrategy />
-		</Appender>
+		</Appender>	
+		<Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
+		</Async>
 		
 		<Appender name="PERFORMANCE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/performance.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
@@ -39,6 +48,9 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>
+		<Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
+		</Async>
 		
 		<Appender name="WEBSERVICE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/webesrvice.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
@@ -47,6 +59,10 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>
+		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
+		</Async>
+
 	</Appenders>
 
 	<Loggers>
@@ -587,31 +603,31 @@
 		<Logger level="DEBUG" name="com.alepo.aaa.ems" />
 
 		<logger name="com.alepo.se.notification" level="INFO" additivity="false">
-			<AppenderRef ref="NOTIFICATION_FILE_APPENDER" />
+			<AppenderRef ref="NOTIFICATION_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="com.alepo.product.ase.service.impl.NotificationServiceImpl" level="INFO" additivity="false">
-			<AppenderRef ref="NOTIFICATION_FILE_APPENDER" />
+			<AppenderRef ref="NOTIFICATION_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="org.apache.activemq" level="INFO" additivity="false">
-			<AppenderRef ref="NOTIFICATION_FILE_APPENDER" />
+			<AppenderRef ref="NOTIFICATION_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="com.alepo.se.utils.logger.PerformanceLogger" level="INFO" additivity="false">
-			<AppenderRef ref="PERFORMANCE_FILE_APPENDER" />
+			<AppenderRef ref="PERFORMANCE_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="com.alepo.product.ase.service.impl.FunctionalDomainServiceImpl" level="INFO" additivity="false">
-			<AppenderRef ref="WEBSERVICE_FILE_APPENDER" />
+			<AppenderRef ref="WEBSERVICE_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="OUT.LOG" level="INFO" additivity="false">
-			<AppenderRef ref="OUT_APPENDER" />
+			<AppenderRef ref="OUT_ASYNC_APPENDER" />
 		</logger>
 		
 		<Root level="INFO">
-			<AppenderRef ref="ASE_FILE_APPENDER" />
+			<AppenderRef ref="ASE_ASYNC_APPENDER" />
 			<AppenderRef ref="CONSOLE" />
 		</Root>
 	</Loggers>
