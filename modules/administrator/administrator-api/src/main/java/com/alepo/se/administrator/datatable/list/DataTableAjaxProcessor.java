@@ -519,7 +519,7 @@ public class DataTableAjaxProcessor
                 .filter(column -> (column.isOrderable() && StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
         for (int i = 0; i < sortableColumnList.size(); i++)
         {
-            logger.debug("DataTableRequest Columns : " + dataTableRequest.getOrder());
+            logger.trace("DataTableRequest Columns : " + dataTableRequest.getOrder());
             String column = sortableColumnList.get(i).getName();
             String sortDir = sortableColumnList.get(i).getSortDir();
             String entityAttr = column;
