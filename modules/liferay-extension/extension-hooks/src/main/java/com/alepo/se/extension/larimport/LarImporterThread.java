@@ -17,7 +17,6 @@ import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
 import java.io.Serializable;
@@ -25,15 +24,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpServletResponse;
-
 
 public class LarImporterThread implements Runnable
 {
 
     private static final Log _log = LogFactoryUtil.getLog(LarImporterThread.class);
     User user;
-    HttpServletResponse response;
+    File larFile;
 
 
     public LarImporterThread()
@@ -41,28 +38,17 @@ public class LarImporterThread implements Runnable
     }
 
 
-    public LarImporterThread(User user, HttpServletResponse response)
+    public LarImporterThread(User user, File larFile)
     {
         this.user = user;
-        this.response = response;
+        this.larFile = larFile;
     }
 
 
     @Override
     public void run()
     {
-        String communityLar = PropsUtil.get("default.group.admin.private.layouts.lar");
-        File larFile = new File(communityLar);
-        if (larFile.exists())
-        {
-            importAdminPrivateLar(larFile);
-        }
-        //
-        /*
-         * String guestLar = PropsUtil.get("default.group.Guest.private.layouts.lar");
-         * File guestLarFile = new File(guestLar); if (guestLarFile.exists()) {
-         * importGuestPublicLar(guestLarFile); }
-         */
+        importAdminPrivateLar(larFile);
     }
 
 
