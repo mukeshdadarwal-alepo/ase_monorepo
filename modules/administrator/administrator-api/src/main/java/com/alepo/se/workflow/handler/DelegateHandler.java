@@ -37,6 +37,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.util.PropsValues;
 
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -55,7 +56,7 @@ import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
 
-@Component(property = {"service.ranking:Integer=100"}, service = DelegateHandlerService.class)
+@Component(property = {"service.ranking:Integer=99"}, service = DelegateHandlerService.class)
 public class DelegateHandler implements DelegateHandlerService
 {
 
@@ -216,6 +217,7 @@ public class DelegateHandler implements DelegateHandlerService
      */
     public void initializePipeline()
     {
+        _logger.info("Initializing pipeline on request !");
         Map<String, PipelineOperationVO> allOperations = PipelineWorkflowUtil.getInstance().getAllOperations();
         // Importing file if not already imported
         if (allOperations.size() == 0)
@@ -291,7 +293,7 @@ public class DelegateHandler implements DelegateHandlerService
             // Checking if the pipeline cache is empty. If it empty then reinitialize.
             // Pipeline cache might can be empty as a result of pipeline re-intialization
             // on the other node in the cluster
-            if (clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
+            if (PropsValues.CLUSTER_LINK_ENABLED && clusteredCacheManager.isCacheRefreshed(PipelineOperations.class.getName()))
             {
                 delegateHandlerSingleTon.delegateOperationMap.clear();
                 initializePipeline();
@@ -310,17 +312,19 @@ public class DelegateHandler implements DelegateHandlerService
         }
         catch (LicenseValidationException ex)
         {
-            _logger.error("LicenseValidationException :" + ex.getMessage());
+            _logger.error("Failed to perform operation :" + ex.getMessage());
             _logger.trace(ex);
             response.setStatusKey(operation, BasicErrorCodes.KEY_LICENSE_EXPIRED, ex.getMessage());
         }
         catch (ErrorCodeProcessorException ae)
         {
             response.setStatus(ae);
+            _logger.error("Failed to perform operation :" + ae.getMessage());
         }
         catch (AlepoRollBackException ae)
         {
             response.setStatus(ae);
+            _logger.error("Failed to perform operation :" + ae.getMessage());
         }
         catch (Exception e)
         {
@@ -338,6 +342,7 @@ public class DelegateHandler implements DelegateHandlerService
             {
                 response.setStatusKey(operation, BasicErrorCodes.KEY_UNKNOWN_ERROR);
             }
+            _logger.error("Failed to perform operation :" + e.getMessage());
         }
         finally
         {
@@ -346,6 +351,7 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
+            _logger.info("Operation completed successfully!");
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
@@ -581,7 +587,6 @@ public class DelegateHandler implements DelegateHandlerService
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
-    // TODO : Duplicate method in PipelineWorkflowUtil
     private void addUserInContext(DelegateContext ctx) throws PortalException, SystemException
     {
         User user = null;

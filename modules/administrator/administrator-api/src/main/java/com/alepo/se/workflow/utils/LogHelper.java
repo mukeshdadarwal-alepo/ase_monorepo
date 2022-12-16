@@ -39,8 +39,8 @@ public class LogHelper
         logContext.put("operationCode", ctx.getOperationCode());
         logContext.put("source", ctx.getSource());
         //
-        JSONObject newValues = null;
-        JSONObject changedValues = null;
+        JSONObject newValues = JSONFactoryUtil.createJSONObject();
+        JSONObject changedValues = JSONFactoryUtil.createJSONObject();
         try
         {
             if (!lastLoggedKeyParamMap.isEmpty())

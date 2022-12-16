@@ -247,7 +247,7 @@ public class DataTableRequest
             {
                 Integer columnIndex = Integer.parseInt(request.getParameter("order[" + i + "][column]"));
                 String sortOrder = request.getParameter("order[" + i + "][dir]");
-                logger.info(" columnIndex :" + columnIndex + " sortOrder :" + sortOrder);
+                logger.trace(" columnIndex :" + columnIndex + " sortOrder :" + sortOrder);
                 mapOfSorts.put(columnIndex, sortOrder);
             }
         }

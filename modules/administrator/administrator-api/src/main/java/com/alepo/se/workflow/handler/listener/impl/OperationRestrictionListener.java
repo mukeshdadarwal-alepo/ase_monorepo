@@ -11,6 +11,8 @@ import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.helper.RestrictionUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import org.osgi.framework.BundleContext;
 import org.osgi.service.component.annotations.Activate;
@@ -61,6 +63,9 @@ public class OperationRestrictionListener implements DelegatePreOperationListene
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
-        RestrictionUtil.getInstance().isAllowed(ctx);
+        if (GetterUtil.getBoolean(PropsUtil.get("operation.restriction.enabled"), false))
+        {
+            RestrictionUtil.getInstance().isAllowed(ctx);
+        }
     }
 }

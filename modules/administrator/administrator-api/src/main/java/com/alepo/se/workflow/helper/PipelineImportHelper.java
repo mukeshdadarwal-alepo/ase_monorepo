@@ -103,17 +103,17 @@ public class PipelineImportHelper
                         logBuffer.append("OpertionName :" + operationName + " Status :" + status + "\n");
                     }
                     _log.fatal("Pipeline Import Logs :\n" + logBuffer.toString());
-                    if (logBuffer.toString().contains("Failed to load"))
+                    if (response.getStatusCode() == 0)
+                    {
+                        _log.fatal(srcFile.getName() + " file imported successfully!");
+                        FileUtil.move(srcFile, new File(importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__"
+                                + dateFormat.format(new Date()) + ".txt"));
+                    }
+                    else
                     {
                         _log.fatal("The pipeline import operation failed because one of the operation failed to import, please see above logs");
                         throw new AlepoCustomException("PipelineWorkflowImport", BasicErrorCodes.KEY_FAILED_TO_IMPORT_PIPELINE);
                     }
-                    else
-                    {
-                        _log.fatal(srcFile.getName() + " file imported successfully!");
-                    }
-                    FileUtil.move(srcFile, new File(
-                            importedpipeline + File.separator + srcFile.getName().split("\\.")[0] + "__" + dateFormat.format(new Date()) + ".txt"));
                 }
                 else
                 {

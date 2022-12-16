@@ -116,12 +116,26 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
 
     private Session getSecondarySessionIfConfigured(String hibernateSessionId)
     {
-        Session openSession = openSession();
+        Session openSession = null;
         try
         {
             if ("secondarySessionFactory".equalsIgnoreCase(hibernateSessionId))
             {
                 DataSource dataSource = DataSourceFactoryUtil.initDataSource(PropsUtil.getProperties("jdbc.secondary.", true));
+                ClassLoader classLoader = getClass().getClassLoader();
+                PortletHibernateConfiguration portletHibernateConfiguration = new PortletHibernateConfiguration(classLoader, dataSource);
+                SessionFactoryImplementor _sessionFactoryImplementor = (SessionFactoryImplementor) portletHibernateConfiguration
+                        .buildSessionFactory();
+                SessionFactoryImpl sessionFactoryImpl = new SessionFactoryImpl();
+                sessionFactoryImpl.setSessionFactoryClassLoader(classLoader);
+                sessionFactoryImpl.setSessionFactoryImplementor(_sessionFactoryImplementor);
+                SessionFactory sessionFactory = VerifySessionFactoryWrapper.createVerifySessionFactoryWrapper(sessionFactoryImpl);
+                setSessionFactory(sessionFactory);
+                openSession = sessionFactory.openSession();
+            }
+            else
+            {
+                DataSource dataSource = DataSourceFactoryUtil.initDataSource(PropsUtil.getProperties("jdbc.read.", true));
                 ClassLoader classLoader = getClass().getClassLoader();
                 PortletHibernateConfiguration portletHibernateConfiguration = new PortletHibernateConfiguration(classLoader, dataSource);
                 SessionFactoryImplementor _sessionFactoryImplementor = (SessionFactoryImplementor) portletHibernateConfiguration

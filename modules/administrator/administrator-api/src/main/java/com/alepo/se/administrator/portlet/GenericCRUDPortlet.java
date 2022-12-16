@@ -99,8 +99,8 @@ public class GenericCRUDPortlet extends GenericPortlet
     public ActionResponseClass processDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
         int deleteCount = 0;
-        String[] dependentEntities = UIHelper.getStringValues(req, "DEPENDENTENTITIES");
-        String[] dependentDeleteEntities = UIHelper.getStringValues(req, "DEPENDENTDELETEENTITIES");
+        String[] dependentEntities = req.getParameterValues("DEPENDENTENTITIES");
+        String[] dependentDeleteEntities = req.getParameterValues("DEPENDENTDELETEENTITIES");
         String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         try
@@ -122,27 +122,30 @@ public class GenericCRUDPortlet extends GenericPortlet
                                 methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
                         logger.debug("Deleting " + pKeys[i]);
                         delMethod.invoke(null, AjaxHelper.getValueByType(methods.get(StringPoolExt.PRIMARYKEY).getReturnType(), pKeys[i]));
-                        for (String entityVal : dependentDeleteEntities)
+                        if (dependentDeleteEntities != null && dependentDeleteEntities.length > 0)
                         {
-                            String[] tempData = entityVal.split(",");
-                            String entityName = tempData[0];
-                            String columnName = tempData[1];
-                            Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
-                            Class<?> entityClass = Class.forName(entityName);
-                            Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
-                            DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, this.getClass().getClassLoader())
-                                    .add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
-                            Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
-                            Object list = queryMethod.invoke(null, query);
-                            List listObj = (List) list;
-                            for (Object deleteObj : listObj)
+                            for (String entityVal : dependentDeleteEntities)
                             {
-                                Map<String, Method> depMethods = AjaxHelper.getGetterMethods(entityClass);
-                                Method depDelMethod = entityDependentUtilClass.getMethod(StringPoolExt.DELETE + entityClass.getSimpleName(),
-                                        depMethods.get(StringPoolExt.PRIMARYKEY).getReturnType());
-                                Object depDelValue = depMethods.get(StringPoolExt.PRIMARYKEY).invoke(deleteObj);
-                                depDelMethod.invoke(null, AjaxHelper.getValueByType(depMethods.get(StringPoolExt.PRIMARYKEY).getReturnType(),
-                                        String.valueOf(depDelValue)));
+                                String[] tempData = entityVal.split(",");
+                                String entityName = tempData[0];
+                                String columnName = tempData[1];
+                                Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
+                                Class<?> entityClass = Class.forName(entityName);
+                                Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
+                                DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityClass.getClassLoader())
+                                        .add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
+                                Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+                                Object list = queryMethod.invoke(null, query);
+                                List listObj = (List) list;
+                                for (Object deleteObj : listObj)
+                                {
+                                    Map<String, Method> depMethods = AjaxHelper.getGetterMethods(entityClass);
+                                    Method depDelMethod = entityDependentUtilClass.getMethod(StringPoolExt.DELETE + entityClass.getSimpleName(),
+                                            depMethods.get(StringPoolExt.PRIMARYKEY).getReturnType());
+                                    Object depDelValue = depMethods.get(StringPoolExt.PRIMARYKEY).invoke(deleteObj);
+                                    depDelMethod.invoke(null, AjaxHelper.getValueByType(depMethods.get(StringPoolExt.PRIMARYKEY).getReturnType(),
+                                            String.valueOf(depDelValue)));
+                                }
                             }
                         }
                         deleteCount++;
@@ -183,24 +186,27 @@ public class GenericCRUDPortlet extends GenericPortlet
             IllegalAccessException, InvocationTargetException, ClassNotFoundException, SecurityException, NoSuchMethodException
     {
         boolean deleteFlag = true;
-        for (String entityVal : dependentEntities)
+        if (dependentEntities != null && dependentEntities.length > 0)
         {
-            if (deleteFlag)
+            for (String entityVal : dependentEntities)
             {
-                String[] tempData = entityVal.split(",");
-                String entityName = tempData[0];
-                String columnName = tempData[1];
-                Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
-                Class<?> entityClass = Class.forName(entityName);
-                Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, this.getClass().getClassLoader())
-                        .add(PropertyFactoryUtil.forName(columnName).eq(columnValue)).setProjection(ProjectionFactoryUtil.max(columnName));
-                Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
-                Object list = queryMethod.invoke(null, query);
-                List listObj = (List) list;
-                if (!listObj.isEmpty() && GetterUtil.getInteger(String.valueOf(listObj.get(0))) > 0)
+                if (deleteFlag)
                 {
-                    deleteFlag = false;
+                    String[] tempData = entityVal.split(",");
+                    String entityName = tempData[0];
+                    String columnName = tempData[1];
+                    Object columnValue = methods.get(StringPoolExt.PRIMARYKEY).invoke(actualImplObj);
+                    Class<?> entityClass = Class.forName(entityName);
+                    Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
+                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityDependentUtilClass.getClassLoader())
+                            .add(PropertyFactoryUtil.forName(columnName).eq(columnValue)).setProjection(ProjectionFactoryUtil.max(columnName));
+                    Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+                    Object list = queryMethod.invoke(null, query);
+                    List listObj = (List) list;
+                    if (!listObj.isEmpty() && GetterUtil.getInteger(String.valueOf(listObj.get(0))) > 0)
+                    {
+                        deleteFlag = false;
+                    }
                 }
             }
         }

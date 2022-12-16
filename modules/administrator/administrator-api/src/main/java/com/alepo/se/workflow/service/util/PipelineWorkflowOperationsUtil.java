@@ -21,103 +21,136 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+
 /**
  * 
  * @author jitendra.jaware This class is exposed for two methods defined in the
  *         PipelineOperationsLocalServiceImpl for resolving the dependancies.
  */
-public class PipelineWorkflowOperationsUtil {
+public class PipelineWorkflowOperationsUtil
+{
 
-	/** The logger. */
-	public static Log logger = LogFactoryUtil.getLog(PipelineWorkflowUtil.class);
+    /** The logger. */
+    public static Log logger = LogFactoryUtil.getLog(PipelineWorkflowOperationsUtil.class);
 
-	public void importOperations(Map<String, JSONObject> operationsMap, Map<String, String> processAddMap) {
-		boolean isAllSuccessfull = true;
-		Map<Long, String> successfullOperations = new HashMap<Long, String>();
-		for (Map.Entry<String, JSONObject> entry : operationsMap.entrySet()) {
-			try {
-				JSONObject value = entry.getValue();
-				boolean addMode = false;
-				PipelineOperations operation = PipelineOperationsLocalServiceUtil.getPipelineOperation(entry.getKey());
-				PipelineOperations operationData = null;
-				if (operation == null) {
-					addMode = true;
-					operationData = PipelineOperationsLocalServiceUtil.createPipelineOperations(
-							CounterLocalServiceUtil.increment(PipelineOperations.class.getName()));
-					operationData.setOperationName(entry.getKey());
-					if (value.has("operationDescription")) {
-						operationData.setOperationDescription(value.getString("operationDescription"));
-					}
-				} else {
-					operationData = operation;
-				}
-				JSONObject obj = JSONFactoryUtil.createJSONObject();
-				obj.put("objectData", value.getJSONArray("processorData"));
-				PipelineOperations savePipelineOperations = PipelineOperationsLocalServiceUtil
-						.savePipelineOperations(operationData, addMode, obj, true);
-				processAddMap.put(entry.getKey(), "Saved Successfully");
-				successfullOperations.put(savePipelineOperations.getOperationIndex(),
-						savePipelineOperations.getOperationName());
-			} catch (Exception ex) {
-				logger.info(ex.getMessage());
-				logger.debug(ex);
-				isAllSuccessfull = false;
-				processAddMap.put(entry.getKey(), "Failed to import because of " + ex.getMessage());
-			}
-		}
-		if (isAllSuccessfull) {
-			Map<String, PipelineOperationExecutor> allDelegateMap = new HashMap<String, PipelineOperationExecutor>();
-			for (Map.Entry<Long, String> entry : successfullOperations.entrySet()) {
-				try {
-					PipelineOperationExecutor delegates = PipelineWorkflowUtil.getInstance()
-							.getDelegates(entry.getKey());
-					processAddMap.put(entry.getValue(), "Successful");
-					allDelegateMap.put(entry.getValue(), delegates);
-				} catch (Exception ex) {
-					isAllSuccessfull = false;
-					logger.info(ex.getMessage());
-					logger.debug(ex);
-					processAddMap.put(entry.getValue(), "Failed to load because of " + ex.getMessage());
-				}
-			}
-			if (isAllSuccessfull) {
-				for (Map.Entry<String, PipelineOperationExecutor> entry : allDelegateMap.entrySet()) {
-					DelegateHandler.getInstance().putDelegates(entry.getKey(), entry.getValue());
-				}
-			}
-		}
-		if (!isAllSuccessfull) {
-			throw new SystemException("Failed to import, see below table for more details");
-		}
-	}
 
-	/**
-	 * Cleans the pipeline operation data.
-	 * 
-	 * @param operationIndex the operation index
-	 * @throws SystemException the system exception
-	 */
-	public void cleanPipelineOperationsData(long operationIndex) throws SystemException {
-		try {
-			// clean opereations processors
-			DynamicQuery query = PipelineProcessorsLocalServiceUtil.dynamicQuery();
-			query.add(RestrictionsFactoryUtil.eq("operationIndex", operationIndex));
-			List<Object> prossorData = PipelineProcessorsLocalServiceUtil.dynamicQuery(query);
-			for (Object tmpProcessor : prossorData) {
-				PipelineProcessors proc = (PipelineProcessors) tmpProcessor;
-				if (proc.getProcessorType().equalsIgnoreCase("BeanShell")) {
-					PipelineBeanShellsLocalServiceUtil.deletePipelineBeanShells(proc.getProcessorIndex());
-				}
-				PipelineProcessorsLocalServiceUtil.deletePipelineProcessors(proc);
-			}
-		} catch (Throwable t) {
-			t.printStackTrace();
-			logger.error(t);
-			throw new SystemException(t);
-		}
-	}
+    public void importOperations(Map<String, JSONObject> operationsMap, Map<String, String> processAddMap)
+    {
+        boolean isAllSuccessfull = true;
+        Map<Long, String> successfullOperations = new HashMap<Long, String>();
+        for (Map.Entry<String, JSONObject> entry : operationsMap.entrySet())
+        {
+            try
+            {
+                JSONObject value = entry.getValue();
+                boolean addMode = false;
+                PipelineOperations operation = PipelineOperationsLocalServiceUtil.getPipelineOperation(entry.getKey());
+                PipelineOperations operationData = null;
+                if (operation == null)
+                {
+                    addMode = true;
+                    operationData = PipelineOperationsLocalServiceUtil
+                            .createPipelineOperations(CounterLocalServiceUtil.increment(PipelineOperations.class.getName()));
+                    operationData.setOperationName(entry.getKey());
+                    if (value.has("operationDescription"))
+                    {
+                        operationData.setOperationDescription(value.getString("operationDescription"));
+                    }
+                }
+                else
+                {
+                    operationData = operation;
+                }
+                JSONObject obj = JSONFactoryUtil.createJSONObject();
+                obj.put("objectData", value.getJSONArray("processorData"));
+                PipelineOperations savePipelineOperations = PipelineOperationsLocalServiceUtil.savePipelineOperations(operationData, addMode, obj,
+                        true);
+                processAddMap.put(entry.getKey(), "Saved Successfully");
+                successfullOperations.put(savePipelineOperations.getOperationIndex(), savePipelineOperations.getOperationName());
+            }
+            catch (NullPointerException ex)
+            {
+                logger.error(
+                        "It seems, pipeline operation service is not initialized, pipeline files will not be removed. So that they are re-attempted!");
+                throw new SystemException("Pipeline operation service is not initialized");
+            }
+            catch (Exception ex)
+            {
+                logger.info(ex.getMessage());
+                logger.debug(ex);
+                isAllSuccessfull = false;
+                processAddMap.put(entry.getKey(), "Failed to import because of " + ex.getMessage());
+            }
+        }
+        if (isAllSuccessfull)
+        {
+            Map<String, PipelineOperationExecutor> allDelegateMap = new HashMap<String, PipelineOperationExecutor>();
+            for (Map.Entry<Long, String> entry : successfullOperations.entrySet())
+            {
+                try
+                {
+                    PipelineOperationExecutor delegates = PipelineWorkflowUtil.getInstance().getDelegates(entry.getKey());
+                    processAddMap.put(entry.getValue(), "Successful");
+                    allDelegateMap.put(entry.getValue(), delegates);
+                }
+                catch (Exception ex)
+                {
+                    isAllSuccessfull = false;
+                    logger.info(ex.getMessage());
+                    logger.debug(ex);
+                    processAddMap.put(entry.getValue(), "Failed to load because of " + ex.getMessage());
+                }
+            }
+            if (isAllSuccessfull)
+            {
+                for (Map.Entry<String, PipelineOperationExecutor> entry : allDelegateMap.entrySet())
+                {
+                    DelegateHandler.getInstance().putDelegates(entry.getKey(), entry.getValue());
+                }
+            }
+        }
+        if (!isAllSuccessfull)
+        {
+            throw new SystemException("Failed to import, see below table for more details");
+        }
+    }
 
-	public static PipelineWorkflowOperationsUtil getInstance() {
-		return new PipelineWorkflowOperationsUtil();
-	}
+
+    /**
+     * Cleans the pipeline operation data.
+     * 
+     * @param operationIndex the operation index
+     * @throws SystemException the system exception
+     */
+    public void cleanPipelineOperationsData(long operationIndex) throws SystemException
+    {
+        try
+        {
+            // clean opereations processors
+            DynamicQuery query = PipelineProcessorsLocalServiceUtil.dynamicQuery();
+            query.add(RestrictionsFactoryUtil.eq("operationIndex", operationIndex));
+            List<Object> prossorData = PipelineProcessorsLocalServiceUtil.dynamicQuery(query);
+            for (Object tmpProcessor : prossorData)
+            {
+                PipelineProcessors proc = (PipelineProcessors) tmpProcessor;
+                if (proc.getProcessorType().equalsIgnoreCase("BeanShell"))
+                {
+                    PipelineBeanShellsLocalServiceUtil.deletePipelineBeanShells(proc.getProcessorIndex());
+                }
+                PipelineProcessorsLocalServiceUtil.deletePipelineProcessors(proc);
+            }
+        }
+        catch (Throwable t)
+        {
+            t.printStackTrace();
+            logger.error(t);
+            throw new SystemException(t);
+        }
+    }
+
+
+    public static PipelineWorkflowOperationsUtil getInstance()
+    {
+        return new PipelineWorkflowOperationsUtil();
+    }
 }
