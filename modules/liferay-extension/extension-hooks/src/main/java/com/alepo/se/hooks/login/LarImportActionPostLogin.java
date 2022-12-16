@@ -9,6 +9,9 @@ import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+
+import java.io.File;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -34,7 +37,12 @@ public class LarImportActionPostLogin implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        LarImportHelper.getInstance().runImportAction(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
+        String communityLar = PropsUtil.get("default.group.admin.private.layouts.lar");
+        File larFile = new File(communityLar);
+        if (larFile.exists())
+        {
+            LarImportHelper.getInstance().runImportAction(lifecycleEvent.getRequest(), larFile);
+        }
     }
 
     /** */

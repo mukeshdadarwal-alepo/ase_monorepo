@@ -17,6 +17,7 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
+import java.io.File;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -26,7 +27,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 
 
 public class LarImportHelper
@@ -54,7 +54,7 @@ public class LarImportHelper
     }
 
 
-    public void runImportAction(HttpServletRequest request, HttpServletResponse response)
+    public void runImportAction(HttpServletRequest request, File larFile)
     {
         try
         {
@@ -63,7 +63,7 @@ public class LarImportHelper
             String defaultScrenName = PropsUtil.get("default.admin.screen.name");
             if (defaultScrenName.equalsIgnoreCase(user.getScreenName()))
             {
-                importLar(user, response);
+                importLar(user, larFile);
             }
         }
         catch (RuntimeException | PortalException ex)
@@ -73,7 +73,7 @@ public class LarImportHelper
     }
 
 
-    public void importLar(User user, HttpServletResponse response)
+    public void importLar(User user, File larFile)
     {
         Thread thread = new Thread(() -> {
             try
@@ -84,7 +84,7 @@ public class LarImportHelper
             {
                 e.printStackTrace();
             }
-            Future<?> future = startImportTask(user, response);
+            Future<?> future = startImportTask(user, larFile);
             while (!future.isDone())
             {
                 _log.info("Import lar is in progress, please do not stop the server, next update in 5 seconds...");
@@ -150,10 +150,10 @@ public class LarImportHelper
     }
 
 
-    public Future<?> startImportTask(User user, HttpServletResponse response)
+    public Future<?> startImportTask(User user, File larFile)
     {
         createSiteGroup(user);
-        Runnable task = new Thread(new LarImporterThread(user, response));
+        Runnable task = new Thread(new LarImporterThread(user, larFile));
         return executor.submit(task);
     }
 }
