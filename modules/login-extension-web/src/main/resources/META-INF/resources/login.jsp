@@ -173,7 +173,7 @@
 						loginLabel = "id";
 					}
 					%>
-
+					<p class="login">Login</p>
 					<aui:input autoFocus="<%= windowState.equals(LiferayWindowState.EXCLUSIVE) || windowState.equals(WindowState.MAXIMIZED) %>" cssClass="clearable" label="<%= loginLabel %>" name="login" showRequiredLabel="<%= false %>" type="text" value="<%= login %>">
 						<aui:validator name="required" />
 					</aui:input>
@@ -181,20 +181,18 @@
 					<aui:input name="password" showRequiredLabel="<%= false %>" type="password" value="<%= password %>">
 						<aui:validator name="required" />
 					</aui:input>
-
-					<span id="<portlet:namespace />passwordCapsLockSpan" style="display: none;"><liferay-ui:message key="caps-lock-is-on" /></span>
+					<%@ include file="/navigation.jspf" %>
+					<span id="<portlet:namespace />passwordCapsLockSpan" style="display: none;color: #ff3d57;font-weight: 700;">*<liferay-ui:message key="caps-lock-is-on" /></span>
 
 					<c:if test="<%= company.isAutoLogin() && !PropsValues.SESSION_DISABLED %>">
-						<aui:input checked="<%= rememberMe %>" name="rememberMe" type="checkbox" />
+						<aui:input style="padding-top: 15px !important;" checked="<%= rememberMe %>" name="rememberMe" type="checkbox" />
 					</c:if>
 				</aui:fieldset>
 
 				<aui:button-row>
-					<aui:button type="submit" value="sign-in" />
+					<aui:button type="submit" style="width: 100% !important;" value="sign-in" />
 				</aui:button-row>
 			</aui:form>
-
-			<%@ include file="/navigation.jspf" %>
 		</div>
 
 		<aui:script sandbox="<%= true %>">
