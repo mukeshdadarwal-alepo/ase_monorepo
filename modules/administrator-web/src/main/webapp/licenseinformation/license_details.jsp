@@ -5,12 +5,22 @@
 <%@page import="net.padlocksoftware.padlock.license.License"%>
 <%@page import="net.padlocksoftware.padlock.license.LicenseImpl"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="org.json.JSONObject"%>
 
 <%
 String simpleDateFormat = ConfUtil.get("admin.date.format");
 SimpleDateFormat dateFormat = new SimpleDateFormat(simpleDateFormat);
-License license = LicenseValidator.getInstance().getLicenseObject();
-%>
+License license =  null;
+boolean isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
+JSONObject licenseobj = null;
+if (isExternalLicenseServer) {
+	licenseobj = LicenseValidator.getInstance().getExternalLicenseObject();
+} else {
+	license = LicenseValidator.getInstance().getLicenseObject();
+}
+
+   if(license!=null){
+%>		
 
 <div class="container-fluid taglib-search-iterator">
 	<div class="row px-4 ">
@@ -53,6 +63,26 @@ License license = LicenseValidator.getInstance().getLicenseObject();
 	<% 
 		}
 	%>
+<%}else if (licenseobj!=null){	 
+%>
+   <div class="container-fluid taglib-search-iterator">
+	<%
+			for(int i = 0; i<licenseobj.names().length(); i++){
+	%>
+	<div class="row px-4 ">
+		<div class="col-sm-6 pb-1" >
+			<label><liferay-ui:message key="<%=licenseobj.names().getString(i) %>"/></label>
+		</div>
+		<div class="col-sm-6 pb-1" >
+			<%=licenseobj.get(licenseobj.names().getString(i))%>
+		</div>
+	</div>
+	<% 
+		}
+	%>
+<% 
+		}
+	%>	
 	<div class="row px-4">
 		<div class="col-sm-12 pb-1" >
 			<%=LicenseValidator.getInstance().getLicenseState() %>
