@@ -253,5 +253,9 @@ fi
 backup
 install
 configure
+
+## Cleanup
+./remove_commerce_bundle_and_clean_osgi_state.sh
+
 echo  -en "Installation completed successfully..\n"
 
