@@ -255,7 +255,8 @@ install
 configure
 
 ## Cleanup
-./remove_commerce_bundle_and_clean_osgi_state.sh
+echo  -en "Cleaning up add-on liferay plugins..\n"
+sh $LIFERAY_HOME/scripts/remove_commerce_bundle_and_clean_osgi_state.sh
 
 echo  -en "Installation completed successfully..\n"
 
