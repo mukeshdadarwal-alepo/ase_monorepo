@@ -18,4 +18,5 @@
 
 <%
 boolean alepoStrangersAllowed = GetterUtil.getBoolean(PropsUtil.get("alepo.company.security.strangers"), false);
+boolean keycloakEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false);
 %>
