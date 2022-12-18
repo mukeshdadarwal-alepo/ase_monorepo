@@ -192,15 +192,17 @@
 				<aui:button-row>
 					<aui:button type="submit" style="width: 100% !important;" value="sign-in" />
 				</aui:button-row>
-				<aui:button-row>
-					<hr>
-					<div class="form-group form-inline or-sign-in-with-wrapper"> 
-						<label><liferay-ui:message key="or-sign-in-with" /></label>
-					</div>
-				</aui:button-row>
-				<aui:button-row>
-					<aui:button type="button" style="width: 100% !important;" value="sign-in-with-sso" onclick="location.href='/c/portal/login'" />
-				</aui:button-row>	
+				<c:if test="<%= keycloakEnabled %>">
+					<aui:button-row>
+						<hr>
+						<div class="form-group form-inline or-sign-in-with-wrapper"> 
+							<label><liferay-ui:message key="or-sign-in-with" /></label>
+						</div>
+					</aui:button-row>
+					<aui:button-row>
+						<aui:button type="button" style="width: 100% !important;" value="sign-in-with-sso" onclick="location.href='/c/portal/login'" />
+					</aui:button-row>	
+				</c:if>
 			</aui:form>
 		</div>
 
@@ -246,6 +248,9 @@
 </script>
 <style>
 .or-sign-in-with-wrapper{
-padding: 10px;
+	padding: 10px;
+	display: block;
+	text-align: center;
+	text-transform: uppercase;
 }
 </style>
