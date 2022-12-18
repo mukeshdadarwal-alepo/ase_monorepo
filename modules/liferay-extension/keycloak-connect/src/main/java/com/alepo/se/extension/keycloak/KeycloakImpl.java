@@ -1,9 +1,9 @@
 package com.alepo.se.extension.keycloak;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
@@ -139,11 +139,25 @@ public class KeycloakImpl implements KeycloakService
                     // .grantType(OAuth2Constants.PASSWORD) //
                     .clientId(masterClientId) //
                     // .clientSecret(clientSecret) //
-                    .username(ConfUtil.getInstance().getKeyValue("keycloak", "username", "")) //
-                    .password(ConfUtil.getInstance().getKeyValue("keycloak", "password", "")) //
+                    .username(GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.user"), StringPool.BLANK)) //
+                    .password(getDecryptedPassword()) //
                     .build();
             deployment = resolveDeployment();
             _log.info("Keycloak client initialized successfully!");
+        }
+    }
+
+
+    private String getDecryptedPassword()
+    {
+        try
+        {
+            String enykcPassword = GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.password"), StringPool.BLANK);
+            return EncryptDecrypt.getInstance().decryptedText(enykcPassword, true);
+        }
+        catch (Exception e)
+        {
+            return StringPool.BLANK;
         }
     }
 

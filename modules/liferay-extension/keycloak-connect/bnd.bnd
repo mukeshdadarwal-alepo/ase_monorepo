@@ -7,6 +7,12 @@ Import-Package: !org.apache.avalon.*,\
 	!org.eclipse.*,\
 	!org.jboss.*,\
 	!org.keycloak.adapters.spi,\
+	!com.zaxxer.*,\
+	!com.codahale.*,\
+	!io.micrometer.*,\
+	!io.prometheus.*,\
+	!javassist.*,\
+	!org.hibernate.*,\
 	*
 Export-Package: org.keycloak.representations,\
 	org.keycloak.common,\
