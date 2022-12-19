@@ -476,11 +476,11 @@
 }
 
 .font-size-label{
-font-size: 2.8rem;
+font-size: 2.1rem;
 }
 
 .padding-top-35px{
-padding-top: 35px;
+padding-top: 20px;
 }
 
 .vertical-row {
@@ -867,6 +867,54 @@ border-bottom: 2px solid #f3f3f3;
 
 .login-container .login{
     font-size: 30px;
-    font-weight: 650;
+    font-weight: 600;
     color: #0c0c0c;
 }
+
+//Pagination color change button Primary CSS
+
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-primary-color);
+  border-color: #838383;
+  background-color: #838383;
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: #838383;
+  background-color: #838383;
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):focus, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item).focus 
+ {
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: #838383;
+  background-color: #838383;
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):active
+{
+  color: var(--alepo-btn-primary-hover-color);
+  border-color: #838383;
+  background-color: #838383;
+}
+
+//Pagination Button outline Primary css
+
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item){
+  color: #838383;
+  border-color: #838383;
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
+  color: #838383;
+  border-color: #838383;
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):active {
+  color: #838383;
+  border-color: #838383;
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):disabled, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item).disabled{
+  color: #838383;
+  border-color: #838383;
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+
