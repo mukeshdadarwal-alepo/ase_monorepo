@@ -72,7 +72,6 @@ jQuery(document).ready(function() {
 			<input id="delete-button"  class="delete-button"  type="submit" value="<liferay-ui:message key="CLEAN_DATA" />" 
 				onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"/>
 			<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
 	</div>
 </form>
 </div>
