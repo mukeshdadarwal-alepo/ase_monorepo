@@ -79,4 +79,7 @@
 #navbar-wrapper .navbar-nav .nav-item,#navbar-wrapper .navbar-nav .nav-item .dropdown {
     background-color: #212f3c;
 }
+#navbar-wrapper.navbar-classic.navbar-light {
+    border-bottom: none !important;
+  }
 /**  Css for Navbar ends here */
