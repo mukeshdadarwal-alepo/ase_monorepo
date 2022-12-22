@@ -54,7 +54,7 @@ import net.padlocksoftware.padlock.validator.ValidatorException;
 public final class LicenseValidator implements Runnable
 {
 
-    private boolean isExternalLicenseServer = false;
+    private static boolean isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
     private JSONObject licenseobj = null;
     /** The total active users_. */
     private long totalActiveUsers_ = Long.MAX_VALUE;
@@ -121,15 +121,6 @@ public final class LicenseValidator implements Runnable
             synchronized (MUTEX)
             {
                 validator_ = new LicenseValidator();
-                validator_.isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
-                try
-                {
-                    validator_.evaluateLicenseAndGetMaxUsers();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
             }
         }
         return validator_;
@@ -160,12 +151,12 @@ public final class LicenseValidator implements Runnable
         {
             try
             {
+                long timeInSecs = 86400;// 1day(time in seconds)
                 synchronized (this)
                 {// AAA-777 : As a business user I should be able to configure AAA EMS
                  // to request license info from license server at a regular interval.
                     TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
                     String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
-                    long timeInSecs = 86400;// 1day(time in seconds)
                     if (LicenseReqFreq != null && !LicenseReqFreq.isEmpty() && CommonUtils.getInstance().isVallidNumber(LicenseReqFreq))
                         timeInSecs = Long.valueOf(LicenseReqFreq);
                     if (timeInSecs > 86400)
@@ -177,6 +168,7 @@ public final class LicenseValidator implements Runnable
                     wait(timeInSecs * 1000);
                 }
                 reload();
+                logger.info("Next scheduled license reload time is after " + timeInSecs + " seconds!");
             }
             catch (Throwable t)
             {
@@ -192,7 +184,16 @@ public final class LicenseValidator implements Runnable
     {
         try
         {
-            long maxActiveUsers = evaluateLicenseAndGetMaxUsers();
+            if (isExternalLicenseServer)
+            {
+                loadExternalLicense();
+            }
+            else
+            {
+                loadLocalLicense();
+            }
+            //
+            long maxActiveUsers = getMaxUsers();
             if (maxActiveUsers != 0)
             {
                 logger.trace("Querying Active Sessions For license Validation [hitCount = " + hitCount_ + ", currentTime = "
@@ -224,13 +225,32 @@ public final class LicenseValidator implements Runnable
     }
 
 
-    private long evaluateLicenseAndGetMaxUsers() throws Exception
+    private long getMaxUsers() throws Exception
     {
-        return isExternalLicenseServer ? loadExternalLicense() : loadLocalLicense();
+        long maxActiveUsers = 0;
+        if (isExternalLicenseServer)
+        {
+            licenseobj.put("creationDate", "2018-11-26");
+            if (licenseobj.has("LicenseValid"))
+            {
+                String islicenseValid = licenseobj.get("LicenseValid").toString();
+                if (islicenseValid.equalsIgnoreCase("Yes"))
+                    maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
+            }
+        }
+        else
+        {
+            maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
+            if (maxActiveUsers == 0)
+            {
+                maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
+            }
+        }
+        return maxActiveUsers;
     }
 
 
-    private long loadLocalLicense() throws ImportException, IOException
+    private void loadLocalLicense() throws ImportException, IOException
     {
         String licenseLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
                 + "Alepo-License.lic";
@@ -240,20 +260,13 @@ public final class LicenseValidator implements Runnable
         logger.debug("Allowing Virtual Machine's MAC address to be validated");
         MacAddresses.setMacAddressProvider(newProvider);
         license_ = LicenseIO.importLicense(new File(licenseLocation));
-        long maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
-        if (maxActiveUsers == 0)
-        {
-            maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
-        }
-        return maxActiveUsers;
     }
 
 
-    private long loadExternalLicense() throws Exception
+    private void loadExternalLicense() throws Exception
     {
         String licenseServerUrl = PropsUtil.get("license.server.url");
         String licenseServerPort = PropsUtil.get("license.server.port");
-        long maxActiveUsers = 0;
         logger.info("External License server enabled");
         // Create SSL socket factory obj.
         String URL = licenseServerUrl + ":" + licenseServerPort;
@@ -334,16 +347,11 @@ public final class LicenseValidator implements Runnable
                 else
                     source = key + "=" + keyvalue + "\n";
             }
-            licenseobj.put("creationDate", "2018-11-26");
-            if (licenseobj.has("LicenseValid"))
-            {
-                String islicenseValid = licenseobj.get("LicenseValid").toString();
-                if (islicenseValid.equalsIgnoreCase("Yes"))
-                    maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
-            }
         }
-        logger.trace("maxActiveUsers" + maxActiveUsers);
-        return maxActiveUsers;
+        else
+        {
+            logger.info("Failed to get license details :" + response.body());
+        }
     }
 
 
