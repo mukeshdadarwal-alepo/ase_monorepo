@@ -42,6 +42,51 @@ public interface SubSystemsPersistence extends BasePersistence<SubSystems> {
 	 */
 
 	/**
+	 * Returns the sub systems where subSystemId = &#63; or throws a <code>NoSuchSubSystemsException</code> if it could not be found.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems
+	 * @throws NoSuchSubSystemsException if a matching sub systems could not be found
+	 */
+	public SubSystems findBySubSystemId(String subSystemId)
+		throws NoSuchSubSystemsException;
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	public SubSystems fetchBySubSystemId(String subSystemId);
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	public SubSystems fetchBySubSystemId(
+		String subSystemId, boolean useFinderCache);
+
+	/**
+	 * Removes the sub systems where subSystemId = &#63; from the database.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the sub systems that was removed
+	 */
+	public SubSystems removeBySubSystemId(String subSystemId)
+		throws NoSuchSubSystemsException;
+
+	/**
+	 * Returns the number of sub systemses where subSystemId = &#63;.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the number of matching sub systemses
+	 */
+	public int countBySubSystemId(String subSystemId);
+
+	/**
 	 * Caches the sub systems in the entity cache if it is enabled.
 	 *
 	 * @param subSystems the sub systems
