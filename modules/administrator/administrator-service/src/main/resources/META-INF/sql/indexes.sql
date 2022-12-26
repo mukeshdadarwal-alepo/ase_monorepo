@@ -8,4 +8,6 @@ create index IX_F55289EE on pipelineoperations (operationName[$COLUMN_LENGTH:75$
 
 create index IX_B4C1E4E9 on sqlquery (databasetype[$COLUMN_LENGTH:75$]);
 
+create index IX_CC7F9F30 on subsystems (SubSystemId[$COLUMN_LENGTH:75$]);
+
 create index IX_FA8F83D2 on systemconfigurations (ConfigGroup[$COLUMN_LENGTH:75$], SubSystemIndex);

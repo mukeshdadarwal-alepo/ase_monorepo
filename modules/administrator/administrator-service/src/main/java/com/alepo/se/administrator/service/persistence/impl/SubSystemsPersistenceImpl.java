@@ -29,6 +29,7 @@ import com.liferay.portal.kernel.dao.orm.EntityCache;
 import com.liferay.portal.kernel.dao.orm.FinderCache;
 import com.liferay.portal.kernel.dao.orm.FinderPath;
 import com.liferay.portal.kernel.dao.orm.Query;
+import com.liferay.portal.kernel.dao.orm.QueryPos;
 import com.liferay.portal.kernel.dao.orm.QueryUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.dao.orm.SessionFactory;
@@ -39,13 +40,19 @@ import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
+import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
 
+import java.lang.reflect.InvocationHandler;
+
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -89,6 +96,247 @@ public class SubSystemsPersistenceImpl
 	private FinderPath _finderPathWithPaginationFindAll;
 	private FinderPath _finderPathWithoutPaginationFindAll;
 	private FinderPath _finderPathCountAll;
+	private FinderPath _finderPathFetchBySubSystemId;
+	private FinderPath _finderPathCountBySubSystemId;
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or throws a <code>NoSuchSubSystemsException</code> if it could not be found.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems
+	 * @throws NoSuchSubSystemsException if a matching sub systems could not be found
+	 */
+	@Override
+	public SubSystems findBySubSystemId(String subSystemId)
+		throws NoSuchSubSystemsException {
+
+		SubSystems subSystems = fetchBySubSystemId(subSystemId);
+
+		if (subSystems == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("subSystemId=");
+			sb.append(subSystemId);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchSubSystemsException(sb.toString());
+		}
+
+		return subSystems;
+	}
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	@Override
+	public SubSystems fetchBySubSystemId(String subSystemId) {
+		return fetchBySubSystemId(subSystemId, true);
+	}
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	@Override
+	public SubSystems fetchBySubSystemId(
+		String subSystemId, boolean useFinderCache) {
+
+		subSystemId = Objects.toString(subSystemId, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {subSystemId};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBySubSystemId, finderArgs);
+		}
+
+		if (result instanceof SubSystems) {
+			SubSystems subSystems = (SubSystems)result;
+
+			if (!Objects.equals(subSystemId, subSystems.getSubSystemId())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_SUBSYSTEMS_WHERE);
+
+			boolean bindSubSystemId = false;
+
+			if (subSystemId.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_3);
+			}
+			else {
+				bindSubSystemId = true;
+
+				sb.append(_FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubSystemId) {
+					queryPos.add(subSystemId);
+				}
+
+				List<SubSystems> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBySubSystemId, finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {subSystemId};
+							}
+
+							_log.warn(
+								"SubSystemsPersistenceImpl.fetchBySubSystemId(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					SubSystems subSystems = list.get(0);
+
+					result = subSystems;
+
+					cacheResult(subSystems);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (SubSystems)result;
+		}
+	}
+
+	/**
+	 * Removes the sub systems where subSystemId = &#63; from the database.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the sub systems that was removed
+	 */
+	@Override
+	public SubSystems removeBySubSystemId(String subSystemId)
+		throws NoSuchSubSystemsException {
+
+		SubSystems subSystems = findBySubSystemId(subSystemId);
+
+		return remove(subSystems);
+	}
+
+	/**
+	 * Returns the number of sub systemses where subSystemId = &#63;.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the number of matching sub systemses
+	 */
+	@Override
+	public int countBySubSystemId(String subSystemId) {
+		subSystemId = Objects.toString(subSystemId, "");
+
+		FinderPath finderPath = _finderPathCountBySubSystemId;
+
+		Object[] finderArgs = new Object[] {subSystemId};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_SUBSYSTEMS_WHERE);
+
+			boolean bindSubSystemId = false;
+
+			if (subSystemId.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_3);
+			}
+			else {
+				bindSubSystemId = true;
+
+				sb.append(_FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubSystemId) {
+					queryPos.add(subSystemId);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String _FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_2 =
+		"subSystems.subSystemId = ?";
+
+	private static final String _FINDER_COLUMN_SUBSYSTEMID_SUBSYSTEMID_3 =
+		"(subSystems.subSystemId IS NULL OR subSystems.subSystemId = '')";
 
 	public SubSystemsPersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
@@ -114,8 +362,12 @@ public class SubSystemsPersistenceImpl
 	 */
 	@Override
 	public void cacheResult(SubSystems subSystems) {
-		dummyEntityCache.putResult(
+		entityCache.putResult(
 			SubSystemsImpl.class, subSystems.getPrimaryKey(), subSystems);
+
+		finderCache.putResult(
+			_finderPathFetchBySubSystemId,
+			new Object[] {subSystems.getSubSystemId()}, subSystems);
 	}
 
 	/**
@@ -126,7 +378,7 @@ public class SubSystemsPersistenceImpl
 	@Override
 	public void cacheResult(List<SubSystems> subSystemses) {
 		for (SubSystems subSystems : subSystemses) {
-			if (dummyEntityCache.getResult(
+			if (entityCache.getResult(
 					SubSystemsImpl.class, subSystems.getPrimaryKey()) == null) {
 
 				cacheResult(subSystems);
@@ -143,9 +395,9 @@ public class SubSystemsPersistenceImpl
 	 */
 	@Override
 	public void clearCache() {
-		dummyEntityCache.clearCache(SubSystemsImpl.class);
+		entityCache.clearCache(SubSystemsImpl.class);
 
-		dummyFinderCache.clearCache(SubSystemsImpl.class);
+		finderCache.clearCache(SubSystemsImpl.class);
 	}
 
 	/**
@@ -157,23 +409,34 @@ public class SubSystemsPersistenceImpl
 	 */
 	@Override
 	public void clearCache(SubSystems subSystems) {
-		dummyEntityCache.removeResult(SubSystemsImpl.class, subSystems);
+		entityCache.removeResult(SubSystemsImpl.class, subSystems);
 	}
 
 	@Override
 	public void clearCache(List<SubSystems> subSystemses) {
 		for (SubSystems subSystems : subSystemses) {
-			dummyEntityCache.removeResult(SubSystemsImpl.class, subSystems);
+			entityCache.removeResult(SubSystemsImpl.class, subSystems);
 		}
 	}
 
 	@Override
 	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(SubSystemsImpl.class);
+		finderCache.clearCache(SubSystemsImpl.class);
 
 		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(SubSystemsImpl.class, primaryKey);
+			entityCache.removeResult(SubSystemsImpl.class, primaryKey);
 		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		SubSystemsModelImpl subSystemsModelImpl) {
+
+		Object[] args = new Object[] {subSystemsModelImpl.getSubSystemId()};
+
+		finderCache.putResult(
+			_finderPathCountBySubSystemId, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBySubSystemId, args, subSystemsModelImpl);
 	}
 
 	/**
@@ -281,6 +544,25 @@ public class SubSystemsPersistenceImpl
 	public SubSystems updateImpl(SubSystems subSystems) {
 		boolean isNew = subSystems.isNew();
 
+		if (!(subSystems instanceof SubSystemsModelImpl)) {
+			InvocationHandler invocationHandler = null;
+
+			if (ProxyUtil.isProxyClass(subSystems.getClass())) {
+				invocationHandler = ProxyUtil.getInvocationHandler(subSystems);
+
+				throw new IllegalArgumentException(
+					"Implement ModelWrapper in subSystems proxy " +
+						invocationHandler.getClass());
+			}
+
+			throw new IllegalArgumentException(
+				"Implement ModelWrapper in custom SubSystems implementation " +
+					subSystems.getClass());
+		}
+
+		SubSystemsModelImpl subSystemsModelImpl =
+			(SubSystemsModelImpl)subSystems;
+
 		Session session = null;
 
 		try {
@@ -300,8 +582,10 @@ public class SubSystemsPersistenceImpl
 			closeSession(session);
 		}
 
-		dummyEntityCache.putResult(
-			SubSystemsImpl.class, subSystems, false, true);
+		entityCache.putResult(
+			SubSystemsImpl.class, subSystemsModelImpl, false, true);
+
+		cacheUniqueFindersCache(subSystemsModelImpl);
 
 		if (isNew) {
 			subSystems.setNew(false);
@@ -444,7 +728,7 @@ public class SubSystemsPersistenceImpl
 		List<SubSystems> list = null;
 
 		if (useFinderCache) {
-			list = (List<SubSystems>)dummyFinderCache.getResult(
+			list = (List<SubSystems>)finderCache.getResult(
 				finderPath, finderArgs);
 		}
 
@@ -482,7 +766,7 @@ public class SubSystemsPersistenceImpl
 				cacheResult(list);
 
 				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
+					finderCache.putResult(finderPath, finderArgs, list);
 				}
 			}
 			catch (Exception exception) {
@@ -514,7 +798,7 @@ public class SubSystemsPersistenceImpl
 	 */
 	@Override
 	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
+		Long count = (Long)finderCache.getResult(
 			_finderPathCountAll, FINDER_ARGS_EMPTY);
 
 		if (count == null) {
@@ -527,7 +811,7 @@ public class SubSystemsPersistenceImpl
 
 				count = (Long)query.uniqueResult();
 
-				dummyFinderCache.putResult(
+				finderCache.putResult(
 					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
 			}
 			catch (Exception exception) {
@@ -548,7 +832,7 @@ public class SubSystemsPersistenceImpl
 
 	@Override
 	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
+		return entityCache;
 	}
 
 	@Override
@@ -588,11 +872,21 @@ public class SubSystemsPersistenceImpl
 		_finderPathCountAll = new FinderPath(
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
 			new String[0], new String[0], false);
+
+		_finderPathFetchBySubSystemId = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBySubSystemId",
+			new String[] {String.class.getName()}, new String[] {"SubSystemId"},
+			true);
+
+		_finderPathCountBySubSystemId = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubSystemId",
+			new String[] {String.class.getName()}, new String[] {"SubSystemId"},
+			false);
 	}
 
 	@Deactivate
 	public void deactivate() {
-		dummyEntityCache.removeCache(SubSystemsImpl.class.getName());
+		entityCache.removeCache(SubSystemsImpl.class.getName());
 
 		_argumentsResolverServiceRegistration.unregister();
 	}
@@ -625,16 +919,31 @@ public class SubSystemsPersistenceImpl
 
 	private BundleContext _bundleContext;
 
+	@Reference
+	protected EntityCache entityCache;
+
+	@Reference
+	protected FinderCache finderCache;
+
 	private static final String _SQL_SELECT_SUBSYSTEMS =
 		"SELECT subSystems FROM SubSystems subSystems";
 
+	private static final String _SQL_SELECT_SUBSYSTEMS_WHERE =
+		"SELECT subSystems FROM SubSystems subSystems WHERE ";
+
 	private static final String _SQL_COUNT_SUBSYSTEMS =
 		"SELECT COUNT(subSystems) FROM SubSystems subSystems";
+
+	private static final String _SQL_COUNT_SUBSYSTEMS_WHERE =
+		"SELECT COUNT(subSystems) FROM SubSystems subSystems WHERE ";
 
 	private static final String _ORDER_BY_ENTITY_ALIAS = "subSystems.";
 
 	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
 		"No SubSystems exists with the primary key ";
+
+	private static final String _NO_SUCH_ENTITY_WITH_KEY =
+		"No SubSystems exists with the key {";
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		SubSystemsPersistenceImpl.class);
@@ -644,7 +953,7 @@ public class SubSystemsPersistenceImpl
 
 	@Override
 	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
+		return finderCache;
 	}
 
 	private ServiceRegistration<ArgumentsResolver>

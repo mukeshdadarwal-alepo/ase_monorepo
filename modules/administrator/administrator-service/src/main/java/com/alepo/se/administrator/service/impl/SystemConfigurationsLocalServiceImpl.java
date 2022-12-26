@@ -12,6 +12,8 @@
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.cache.ClusteredCacheManager;
+import com.alepo.se.administrator.exception.NoSuchSubSystemsException;
+import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.service.base.SystemConfigurationsLocalServiceBaseImpl;
 import com.liferay.petra.string.StringPool;
@@ -53,12 +55,16 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
 {
 
     /** The Constant ADMIN. */
+    @Deprecated
     private static final long ADMIN = 1;
     /** The Constant WSRC. */
+    @Deprecated
     private static final long WSRC = 2;
     /** The Constant DUNNING. */
+    @Deprecated
     private static final long DUNNING = 3;
     /** The Constant BILLING. */
+    @Deprecated
     private static final long BILLING = 4;
     /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(SystemConfigurationsLocalServiceImpl.class);
@@ -209,14 +215,14 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
      */
     private long getSubSystemIndex(String subsystemId)
     {
-        // TODO: ruhi implement it dynamically
-        if (subsystemId.equalsIgnoreCase("admin"))
+        try
         {
-            return ADMIN;
+            SubSystems subSystemId = subSystemsPersistence.findBySubSystemId(subsystemId);
+            return subSystemId.getSubSystemIndex();
         }
-        else
+        catch (NoSuchSubSystemsException e)
         {
-            return WSRC;
+            return 0;
         }
     }
 

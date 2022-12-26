@@ -806,6 +806,10 @@ public final class LicenseValidator implements Runnable
         return license_;
     }
 
+    public JSONObject getExternalLicenseObject()
+    {
+        return licenseobj;
+    }
 
     /**
      * Returns the license state.
