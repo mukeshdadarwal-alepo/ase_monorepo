@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.IOException;
+import java.security.ProviderException;
 import java.util.Dictionary;
 import java.util.Hashtable;
 import java.util.Map;
@@ -70,14 +71,11 @@ public class KeycloakConfigAction implements LifecycleAction
                     configurationScopeDisplayContext.getScope(), configurationScopeDisplayContext.getScopePK());
             //
             ConfigurationModel configurationModel = configurationModels.get(factoryPid);
-            //
             Configuration configuration = createOrReturnFactoryConfiguration(factoryPid);
-            //
             configurationModel = new ConfigurationModel(configurationModel.getBundleLocation(), configurationModel.getBundleSymbolicName(),
                     configurationModel.getClassLoader(), configuration, configurationModel.getExtendedObjectClassDefinition(),
                     configurationModel.isFactory());
             _logger.info(" Configuration PID :" + configuration.getPid() + " FactoryPID:" + configuration.getFactoryPid());
-            //
             Dictionary<String, Object> configuredProperties = getConfigurationDictionary();
             configuredProperties.put(ConfigurationAdmin.SERVICE_FACTORYPID, factoryPid);
             configuredProperties.put(Constants.SERVICE_PID, configuration.getPid());
@@ -85,7 +83,6 @@ public class KeycloakConfigAction implements LifecycleAction
             {
                 configuredProperties.put("configuration.cleaner.ignore", "true");
             }
-            //
             configuration.update(configuredProperties);
             _logger.info(" OpenID connect configuration updated successfully !");
         }
@@ -127,10 +124,19 @@ public class KeycloakConfigAction implements LifecycleAction
         try
         {
             //
-            String issuerURL = PropsUtil.get("alepo.keycloak.issuerURL");
-            String openIdConnectClientId = PropsUtil.get("alepo.keycloak.openIdConnectClientId");
-            String openIdConnectClientSecret = PropsUtil.get("alepo.keycloak.openIdConnectClientSecret");
-            String providerName = PropsUtil.get("alepo.keycloak.providerName");
+            String issuerURL = GetterUtil.getString(PropsUtil.get("alepo.keycloak.issuerURL"), StringPool.BLANK);
+            String openIdConnectClientId = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientId"), StringPool.BLANK);
+            String openIdConnectClientSecret = GetterUtil.getString(PropsUtil.get("alepo.keycloak.openIdConnectClientSecret"), StringPool.BLANK);
+            String providerName = GetterUtil.getString(PropsUtil.get("alepo.keycloak.providerName"), StringPool.BLANK);
+            if (issuerURL.isBlank() || openIdConnectClientId.isBlank() || openIdConnectClientId.isBlank() || providerName.isBlank())
+            {
+                _logger.error("Please check the following configuration properties in portal-ext.properties");
+                _logger.error(" alepo.keycloak.issuerURL                 = " + issuerURL);
+                _logger.error(" alepo.keycloak.openIdConnectClientId     = " + openIdConnectClientId);
+                _logger.error(" alepo.keycloak.openIdConnectClientSecret = " + openIdConnectClientSecret);
+                _logger.error(" alepo.keycloak.providerName              = " + providerName);
+                throw new ProviderException("OpenId Connect provider information is not properly configured ! ");
+            }
             //
             dictionary.put("openIdConnectClientId", openIdConnectClientId);
             dictionary.put("openIdConnectClientSecret", openIdConnectClientSecret);
