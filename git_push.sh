@@ -9,26 +9,31 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 echo "* Current directory  : ${pwd}"
 echo "* Current repository : ${REMOTE} "
 echo "* Current branch     : ${BRANCH} "
-git status
-git push origin $BRANCH
+ASE_PUSH_STATUS=$(git push origin $BRANCH 2>&1)
+ASE_PR_LINK="$(echo $ASE_PUSH_STATUS | cut -d' ' -f9)"
+echo "* Module       :  ase "
+echo "* Pull Request :  ${ASE_PR_LINK} "
+python -mwebbrowser ${ASE_PR_LINK}
 cd modules/
 pwd
-echo $counter
+counter=1
 for directory in *; do
     if [ -d "$directory" ]; then
 		cd "$directory"
 		REMOTE=$(git config --get remote.origin.url)
 		BRANCH=$(git rev-parse --abbrev-ref HEAD)
 		PUSH_STATUS=$(git push origin $BRANCH 2>&1)
-		echo  $PUSH_STATUS
-		((counter++))
 		if [[ $PUSH_STATUS =~ "Everything up-to-date" ]];
 		then
 			printf "Status - ${GREEN} Everything up-to-date ${NC} ${directory} \n"
 		else
 			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
+			PR_LINK="$(echo $PUSH_STATUS | cut -d' ' -f9)"
+			counter=$(( counter + 1 ))
+			echo "* Module       :  ${directory} "
+			echo "* Pull Request :  ${PR_LINK} "
+			python -mwebbrowser ${PR_LINK}
 		fi
 		cd ..
     fi
 done
-echo ' Number of modules checked $counter'
