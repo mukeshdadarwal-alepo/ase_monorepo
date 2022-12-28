@@ -1,4 +1,7 @@
 #!/bin/bash
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+NC='\033[0m' # No Color
 pwd
 echo "---------- Push Of all modules starts ---------------------- "
 REMOTE=$(git config --get remote.origin.url)
@@ -11,15 +14,17 @@ cd modules/
 pwd
 for directory in *; do
     if [ -d "$directory" ]; then
-        echo "*****************************************************"
 		cd "$directory"
 		REMOTE=$(git config --get remote.origin.url)
 		BRANCH=$(git rev-parse --abbrev-ref HEAD)
-		echo "-------------------------- STATUS -------------------------- "
-		echo "* Current directory  : ${directory}"
-		echo "* Current repository : ${REMOTE}"
-		echo "* Current branch     : ${BRANCH}"
-		git status
+		STATUS=$(git status)
+		if [[ $STATUS =~ "nothing to commit" ]];
+		then
+			printf "Status - ${GREEN} Nothing To Commit ${NC} ${directory} \n"
+		else
+			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
+			git status
+		fi
 		echo "------------------------------------------------------------- "
 		cd ..
     fi
