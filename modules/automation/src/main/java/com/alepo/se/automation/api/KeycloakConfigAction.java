@@ -71,8 +71,6 @@ public class KeycloakConfigAction implements LifecycleAction
             String languageId = LanguageUtil.getLanguage().getLanguageId(company.getLocale());
             String factoryPid = "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
             //
-            filterDeleteConfiguration(factoryPid);
-            //
             ExtendedObjectClassDefinition.Scope scope = ExtendedObjectClassDefinition.Scope.SYSTEM;
             ConfigurationScopeDisplayContext configurationScopeDisplayContext = new ConfigurationScopeDisplayContext(scope, null);
             Map<String, ConfigurationModel> configurationModels = _configurationModelRetriever.getConfigurationModels(languageId,
@@ -83,13 +81,11 @@ public class KeycloakConfigAction implements LifecycleAction
             Configuration configuration = _configurationModelRetriever.getConfiguration(factoryPid, configurationScopeDisplayContext.getScope(),
                     configurationScopeDisplayContext.getScopePK());
             //
-            configuration = _configurationAdmin.createFactoryConfiguration(factoryPid, StringPool.QUESTION);
-            _logger.info(" _configurationAdmin : " + _configurationAdmin.getConfiguration(configurationModel.getID(), StringPool.QUESTION));
+            configuration = createOrReturnFactoryConfiguration(configuration, factoryPid);
             //
             configurationModel = new ConfigurationModel(configurationModel.getBundleLocation(), configurationModel.getBundleSymbolicName(),
                     configurationModel.getClassLoader(), configuration, configurationModel.getExtendedObjectClassDefinition(),
                     configurationModel.isFactory());
-            _logger.info(" Configuration object !" + configuration);
             _logger.info(" Configuration PID :" + configuration.getPid() + " FactoryPID:" + configuration.getFactoryPid());
             //
             Dictionary<String, Object> configuredProperties = getConfigurationDictionary();
@@ -110,22 +106,27 @@ public class KeycloakConfigAction implements LifecycleAction
     }
 
 
-    private void filterDeleteConfiguration(String factoryPid)
+    private Configuration createOrReturnFactoryConfiguration(Configuration configuration, String factoryPid)
     {
         try
         {
             Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
-            for (Configuration configuration : listConfigurations)
+            if (listConfigurations != null && listConfigurations.length > 0)
             {
-                _logger.info("Deleting configuration " + configuration + " ProviderName: " + configuration.getProperties().get("providerName")
-                        + " factoryPid" + configuration.getFactoryPid());
-                configuration.delete();
+                configuration = listConfigurations[0];
+                _logger.trace(" Got existing configuration : " + configuration);
+            }
+            else
+            {
+                configuration = _configurationAdmin.createFactoryConfiguration(factoryPid, StringPool.QUESTION);
+                _logger.trace("Created new factory configuration : " + configuration);
             }
         }
         catch (IOException | InvalidSyntaxException e)
         {
-            _logger.warn(" Error occurred deleting configuration :" + e.getMessage());
+            _logger.error(" Exception : " + e.getMessage());
         }
+        return configuration;
     }
 
 
