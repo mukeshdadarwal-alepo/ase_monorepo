@@ -1,5 +1,7 @@
 package com.alepo.se.automation.api;
 
+import com.liferay.portal.security.sso.openid.connect.OpenIdConnectServiceException.ProviderException;
+
 import org.osgi.annotation.versioning.ProviderType;
 
 
@@ -9,4 +11,6 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 public interface KeycloakAutomationService
 {
+
+    void createOpenIDConnectConfiguration() throws ProviderException;
 }
