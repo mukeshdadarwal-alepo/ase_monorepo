@@ -27,12 +27,11 @@ import org.osgi.framework.Constants;
 import org.osgi.framework.InvalidSyntaxException;
 import org.osgi.service.cm.Configuration;
 import org.osgi.service.cm.ConfigurationAdmin;
-import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
 public class KeycloakConfigAction implements LifecycleAction
 {
 
@@ -45,21 +44,15 @@ public class KeycloakConfigAction implements LifecycleAction
     private ConfigurationAdmin _configurationAdmin;
 
 
-    @Activate
-    public void activate()
-    {
-        _logger.info("KeycloakAutomationImplTest initialized !");
-        if (GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false))
-        {
-            createOpenIDConnectConfiguration();
-        }
-        _logger.info("createOpenIDConnectConfiguration called successfully !");
-    }
-
-
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
+        if (GetterUtil.getBoolean(PropsUtil.get("alepo.keycloak.sso.enabled"), false))
+        {
+            _logger.info("'alepo.keycloak.sso.enabled' is set to be true, will configure openID connect configuration ! ");
+            createOpenIDConnectConfiguration();
+            _logger.info("createOpenIDConnectConfiguration called successfully !");
+        }
     }
 
 
@@ -78,10 +71,7 @@ public class KeycloakConfigAction implements LifecycleAction
             //
             ConfigurationModel configurationModel = configurationModels.get(factoryPid);
             //
-            Configuration configuration = _configurationModelRetriever.getConfiguration(factoryPid, configurationScopeDisplayContext.getScope(),
-                    configurationScopeDisplayContext.getScopePK());
-            //
-            configuration = createOrReturnFactoryConfiguration(configuration, factoryPid);
+            Configuration configuration = createOrReturnFactoryConfiguration(factoryPid);
             //
             configurationModel = new ConfigurationModel(configurationModel.getBundleLocation(), configurationModel.getBundleSymbolicName(),
                     configurationModel.getClassLoader(), configuration, configurationModel.getExtendedObjectClassDefinition(),
@@ -97,7 +87,7 @@ public class KeycloakConfigAction implements LifecycleAction
             }
             //
             configuration.update(configuredProperties);
-            _logger.info(" Configuration updated successfully!");
+            _logger.info(" OpenID connect configuration updated successfully !");
         }
         catch (PortalException | IOException e)
         {
@@ -106,20 +96,21 @@ public class KeycloakConfigAction implements LifecycleAction
     }
 
 
-    private Configuration createOrReturnFactoryConfiguration(Configuration configuration, String factoryPid)
+    private Configuration createOrReturnFactoryConfiguration(String factoryPid)
     {
+        Configuration configuration = null;
         try
         {
             Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
             if (listConfigurations != null && listConfigurations.length > 0)
             {
                 configuration = listConfigurations[0];
-                _logger.trace(" Got existing configuration : " + configuration);
+                _logger.info(" Updating existing configuration : " + configuration);
             }
             else
             {
                 configuration = _configurationAdmin.createFactoryConfiguration(factoryPid, StringPool.QUESTION);
-                _logger.trace("Created new factory configuration : " + configuration);
+                _logger.trace("Created new configuration : " + configuration);
             }
         }
         catch (IOException | InvalidSyntaxException e)
