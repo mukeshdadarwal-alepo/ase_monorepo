@@ -25,12 +25,12 @@ for directory in *; do
 		PUSH_STATUS=$(git push origin $BRANCH 2>&1)
 		if [[ $PUSH_STATUS =~ "Everything up-to-date" ]];
 		then
-			printf "Status - ${GREEN} Everything up-to-date ${NC} ${directory} \n"
+			printf "Status - ${GREEN} Everything up-to-date ${NC} On Branch: ${BRANCH} Repository: ${directory} \n"
 		else
 			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
 			PR_LINK="$(echo $PUSH_STATUS | cut -d' ' -f9)"
 			counter=$(( counter + 1 ))
-			echo "* Module       :  ${directory} "
+			echo "* Module       :  ${directory}, On Branch: ${BRANCH} "
 			echo "* Pull Request :  ${PR_LINK} "
 			python -mwebbrowser ${PR_LINK}
 		fi
