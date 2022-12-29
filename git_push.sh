@@ -26,12 +26,12 @@ for directory in *; do
 		REMOTE=$(git config --get remote.origin.url)
 		BRANCH=$(git rev-parse --abbrev-ref HEAD)
 		if [[ $BRANCH == "develop" ]]; then
-			printf "Repository $i: ${directory} , On Branch: ${YELLOW} ${BRANCH} ${NC}. Pull Request can't be created! \n"
+			printf "Repository %2s: %30s, On Branch:  ${YELLOW} %10s ${NC}. Pull Request can't be created!\n" $i ${directory} ${BRANCH}
 		else
 			PUSH_STATUS=$(git push origin $BRANCH 2>&1)
 			if [[ $PUSH_STATUS =~ "Everything up-to-date" ]];
 			then
-				printf "* Repository $i:  ${directory}, On Branch: ${YELLOW} ${BRANCH} - ${GREEN} Everything up-to-date ${NC} \n"
+				printf "Repository %2s: %30s, On Branch:  ${YELLOW} %10s ${NC}. ${GREEN} Everything up-to-date ${NC}\n" $i ${directory} ${BRANCH}
 				$(git fetch)
 				git checkout develop
 				git branch -D ${BRANCH}
@@ -39,7 +39,7 @@ for directory in *; do
 				printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
 				PR_LINK="$(echo $PUSH_STATUS | cut -d' ' -f9)"
 				counter=$(( counter + 1 ))
-				printf "* Repository $i:  ${directory}, On Branch: ${YELLOW} ${BRANCH} ${NC} \n"
+				printf "Repository %2s: %30s, On Branch:  ${YELLOW} %10s ${NC} \n" $i ${directory} ${BRANCH}
 				printf "* Pull Request :  ${PR_LINK} \n"
 				python -mwebbrowser ${PR_LINK}
 			fi
