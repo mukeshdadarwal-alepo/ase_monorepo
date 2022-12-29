@@ -4,7 +4,7 @@ GREEN='\033[0;32m'
 YELLOW='\033[0;33m'
 NC='\033[0m' # No Color
 pwd
-printf "---------- Push Of all modules starts ---------------------- "
+echo "---------- Push Of all modules starts ---------------------- "
 REMOTE=$(git config --get remote.origin.url)
 BRANCH=$(git rev-parse --abbrev-ref HEAD)
 printf "* Current directory  : ${pwd} \n"
