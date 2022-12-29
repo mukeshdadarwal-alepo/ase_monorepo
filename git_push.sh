@@ -26,6 +26,10 @@ for directory in *; do
 		if [[ $PUSH_STATUS =~ "Everything up-to-date" ]];
 		then
 			printf "Status - ${GREEN} Everything up-to-date ${NC} On Branch: ${BRANCH} , Repository: ${directory} \n"
+			if [[ ${BRANCH} != "develop" ]]; then
+				git checkout develop
+				git branch -D ${BRANCH}
+			fi
 		else
 			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
 			PR_LINK="$(echo $PUSH_STATUS | cut -d' ' -f9)"

@@ -20,9 +20,9 @@ for directory in *; do
 		STATUS=$(git status)
 		if [[ $STATUS =~ "nothing to commit" ]];
 		then
-			printf "Status - ${GREEN} Nothing To Commit ${NC} ${directory} \n"
+			printf "Status - ${GREEN} Nothing To Commit ${NC} ${directory} , Current Branch: ${BRANCH}  \n"
 		else
-			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
+			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} , Current Branch: ${BRANCH}  \n"
 			git status
 		fi
 		echo "------------------------------------------------------------- "
