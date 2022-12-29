@@ -27,8 +27,10 @@ for directory in *; do
 		then
 			printf "Status - ${GREEN} Everything up-to-date ${NC} On Branch: ${BRANCH} , Repository: ${directory} \n"
 			if [[ ${BRANCH} != "develop" ]]; then
+				$(git fetch)
 				git checkout develop
 				git branch -D ${BRANCH}
+				git pull origin develop
 			fi
 		else
 			printf "Status - ${RED} NOT STAGGED ${NC} ${directory} \n"
