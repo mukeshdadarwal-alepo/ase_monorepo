@@ -134,7 +134,7 @@ public class LarImportHelper
     }
 
 
-    private void setPermissionChecker(User user) throws RuntimeException
+    public void setPermissionChecker(User user) throws RuntimeException
     {
         try
         {

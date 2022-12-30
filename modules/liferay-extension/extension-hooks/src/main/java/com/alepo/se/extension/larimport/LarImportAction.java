@@ -13,39 +13,186 @@
  */
 package com.alepo.se.extension.larimport;
 
-import com.liferay.portal.kernel.events.ActionException;
-import com.liferay.portal.kernel.events.LifecycleAction;
-import com.liferay.portal.kernel.events.LifecycleEvent;
+import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactory;
+import com.liferay.exportimport.kernel.configuration.ExportImportConfigurationSettingsMapFactoryUtil;
+import com.liferay.exportimport.kernel.configuration.constants.ExportImportConfigurationConstants;
+import com.liferay.exportimport.kernel.lar.PortletDataHandlerKeys;
+import com.liferay.exportimport.kernel.model.ExportImportConfiguration;
+import com.liferay.exportimport.kernel.service.ExportImportConfigurationLocalService;
+import com.liferay.exportimport.kernel.service.ExportImportService;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.model.Group;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.security.auth.PrincipalThreadLocal;
+import com.liferay.portal.kernel.security.permission.PermissionChecker;
+import com.liferay.portal.kernel.security.permission.PermissionCheckerFactoryUtil;
+import com.liferay.portal.kernel.security.permission.PermissionThreadLocal;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.FileUtil;
+import com.liferay.portal.kernel.util.HashMapBuilder;
+import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.PropsUtil;
 
-import org.osgi.service.component.annotations.Activate;
+import java.io.File;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
-//@Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
-public class LarImportAction implements LifecycleAction
+@Component(immediate = true, property = {"service.ranking:Integer=1"}, service = LarImportAction.class)
+public class LarImportAction
 {
 
-    @Activate
-    public void activate()
+    public void processGuestFile(File larFile)
     {
-        _log.info("LarImportAction activate");
+        Thread thread = new Thread(() -> {
+            try
+            {
+                Thread.sleep(60000);
+            }
+            catch (InterruptedException e)
+            {
+                e.printStackTrace();
+            }
+            _logger.info("Calling importGuestFile ");
+            importGuestFile(larFile);
+        });
+        thread.start();
     }
 
 
-    @Override
-    public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
+    public void importGuestFile(File larFile)
     {
-        _log.info("LarImportAction processLifecycleEvent");
-        /*String communityLar = PropsUtil.get("default.group.admin.private.layouts.lar");
-        File larFile = new File(communityLar);
-        if (larFile.exists())
+        try
         {
-            LarImportHelper helper = new LarImportHelper();
-            helper.importLar(larFile);
-        }*/
+            List<Group> groupList = groupLocalService.getGroups(0, GroupLocalServiceUtil.getGroupsCount()).stream()
+                    .filter(grp -> "Guest".equalsIgnoreCase(grp.getGroupKey())).collect(Collectors.toList());
+            _logger.info("Guest site found " + groupList.size());
+            if (groupList.size() > 0)
+            {
+                Group group = groupList.get(0);
+                Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+                User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
+                setPermissionChecker(user);
+                importGuestCommunityLar(user, group, larFile);
+            }
+        }
+        catch (Exception e)
+        {
+            _logger.error("Failed to import Lar with reason" + e.getMessage());
+        }
     }
 
-    private static final Log _log = LogFactoryUtil.getLog(LarImportAction.class);
+
+    public void setPermissionChecker(User user) throws RuntimeException
+    {
+        try
+        {
+            CompanyThreadLocal.setCompanyId(user.getCompanyId());
+            PrincipalThreadLocal.setName(user.getUserId());
+            PermissionChecker permissionChecker = PermissionCheckerFactoryUtil.create(user);
+            PermissionThreadLocal.setPermissionChecker(permissionChecker);
+        }
+        catch (Exception exception)
+        {
+            throw new RuntimeException(exception);
+        }
+    }
+
+
+    private void importGuestCommunityLar(User user, Group group, File larFile)
+    {
+        try
+        {
+            _logger.info("Importing guest lar file:" + larFile);
+            HashMap<String, String[]> parameterMap = HashMapBuilder
+                    //
+                    .put(PortletDataHandlerKeys.PERMISSIONS, new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_DATA, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put("groupId", new String[]{String.valueOf(group.getGroupId())})
+                    .put(PortletDataHandlerKeys.LOGO, new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.COMMENTS, new String[]{Boolean.TRUE.toString()})
+                    .put("mvcRenderCommandName", new String[]{"viewImport"})
+                    .put("checkboxNames",
+                            new String[]{"THEME_REFERENCE", "LOGO", "LAYOUT_SET_SETTINGS", "LAYOUT_SET_PROTOTYPE_SETTINGS", "DELETE_MISSING_LAYOUTS",
+                                    "PORTLET_DATA_com_liferay_document_library_web_portlet_DLAdminPortlet", "_document_library_documents",
+                                    "_document_library_previews-and-thumbnails", "_document_library_metadata", "COMMENTS", "RATINGS",
+                                    "DELETE_PORTLET_DATA", "DELETIONS", "PERMISSIONS", " THEME_REFERENCE", "LOGO", "LAYOUT_SET_SETTINGS",
+                                    "LAYOUT_SET_PROTOTYPE_SETTINGS", "DELETE_MISSING_LAYOUTS",
+                                    "PORTLET_DATA_com_liferay_document_library_web_portlet_DLAdminPortlet", "_document_library_documents",
+                                    "_document_library_previews-and-thumbnails", "_document_library_metadata", "COMMENTS", "RATINGS",
+                                    "DELETE_PORTLET_DATA", "DELETIONS", "PERMISSIONS"})
+                    .put(PortletDataHandlerKeys.PORTLET_ARCHIVED_SETUPS_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_CONFIGURATION_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DATA_STRATEGY,
+                            new String[]{PortletDataHandlerKeys.DATA_STRATEGY_MIRROR, PortletDataHandlerKeys.DATA_STRATEGY_MIRROR})
+                    .put("_document_library_documents", new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DELETE_MISSING_LAYOUTS, new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_SETTINGS, new String[]{Boolean.TRUE.toString()})
+                    .put("privateLayout", new String[]{Boolean.FALSE.toString(), Boolean.FALSE.toString()})
+                    .put("USER_ID_STRATEGY", new String[]{"CURRENT_USER_ID", "CURRENT_USER_ID"})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_PROTOTYPE_LINK_ENABLED, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_USER_PREFERENCES_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put("PORTLET_DATA_com_liferay_document_library_web_portlet_DLAdminPortlet", new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DELETIONS, new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_PROTOTYPE_SETTINGS, new String[]{Boolean.TRUE.toString()})
+                    //
+                    .build();
+            //
+            Map<String, Serializable> importLayoutSettingsMap = ExportImportConfigurationSettingsMapFactoryUtil.buildImportLayoutSettingsMap(
+                    user.getUserId(), group.getGroupId(), false, null, parameterMap, user.getLocale(), user.getTimeZone());
+            //
+            ExportImportConfiguration exportImportConfiguration = _exportImportConfigurationLocalService.addDraftExportImportConfiguration(
+                    user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
+            _exportImportService.importLayoutsInBackground(exportImportConfiguration, larFile);
+            _logger.info("Guest lar file imported successfully for group " + group.getGroupKey());
+            //
+            // Update group
+            group.setManualMembership(false);
+            GroupLocalServiceUtil.updateGroup(group);
+            _logger.info("Guest site update successfully!" + group);
+            _logger.info("Moving guest lar file to imported location !");
+            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
+            FileUtil.move(larFile, destination);
+        }
+        catch (PortalException e)
+        {
+            _logger.error("Failed to import Lar file for group :" + group.getGroupKey() + " with reason" + e.getMessage());
+        }
+    }
+
+
+    @Reference(unbind = "-")
+    protected void setExportImportConfigurationLocalService(ExportImportConfigurationLocalService exportImportConfigurationLocalService)
+    {
+        _exportImportConfigurationLocalService = exportImportConfigurationLocalService;
+    }
+
+    private ExportImportConfigurationLocalService _exportImportConfigurationLocalService;
+    @Reference
+    private ExportImportConfigurationSettingsMapFactory _exportImportConfigurationSettingsMapFactory;
+
+
+    @Reference(unbind = "-")
+    protected void setExportImportService(ExportImportService exportImportService)
+    {
+        _exportImportService = exportImportService;
+    }
+
+    @Reference
+    GroupLocalService groupLocalService;
+    private ExportImportService _exportImportService;
+    private static final Log _logger = LogFactoryUtil.getLog(LarImportAction.class);
 }
