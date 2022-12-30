@@ -187,12 +187,12 @@ public class LarImportAction
             ExportImportConfiguration exportImportConfiguration = _exportImportConfigurationLocalService.addDraftExportImportConfiguration(
                     user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
             _exportImportService.importLayoutsInBackground(exportImportConfiguration, larFile);
-            _logger.info("Guest lar file imported successfully for group " + group.getGroupKey());
+            _logger.info("Guest lar import process initiated successfully for group: " + group.getGroupKey());
             //
             // Update group
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
-            _logger.info("Guest site update successfully!" + group);
+            _logger.info("Guest site update successfully! " + group.getGroupKey());
             _logger.info("Moving guest lar file to imported location !");
             File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
             FileUtil.move(larFile, destination);
@@ -322,12 +322,12 @@ public class LarImportAction
             ExportImportConfiguration exportImportConfiguration = _exportImportConfigurationLocalService.addDraftExportImportConfiguration(
                     user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
             _exportImportService.importLayoutsInBackground(exportImportConfiguration, larFile);
-            _logger.info("Admin lar file imported successfully for group " + group.getGroupKey());
+            _logger.info("Admin lar import process initiated successfully for group: " + group.getGroupKey());
             //
             // Update group
             group.setManualMembership(false);
             GroupLocalServiceUtil.updateGroup(group);
-            _logger.info("Admin site update successfully!" + group.getGroupKey());
+            _logger.info("Admin site update successfully! " + group.getGroupKey());
             _logger.info("Moving admin lar file to imported location !");
             File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
             FileUtil.move(larFile, destination);
