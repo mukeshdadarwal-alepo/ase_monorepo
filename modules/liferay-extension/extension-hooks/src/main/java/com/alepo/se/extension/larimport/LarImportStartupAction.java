@@ -46,11 +46,24 @@ public class LarImportStartupAction implements LifecycleAction
         File guestLarFile = new File(guestLar);
         if (guestLarFile.exists())
         {
+            _logger.info("Lar file found for 'Guest' Site, importing - " + guestLar);
             larImportAction.processGuestFile(guestLarFile);
         }
         else
         {
             _logger.info("Guest lar file not found, skip proceesing file!");
+        }
+        //
+        String adminLar = PropsUtil.get("default.group.admin.private.layouts.lar");
+        File adminLarFile = new File(adminLar);
+        if (adminLarFile.exists())
+        {
+            _logger.info("Lar file found 'Admin' Site, importing - " + adminLar);
+            larImportAction.processAdminFile(adminLarFile);
+        }
+        else
+        {
+            _logger.info("Admin lar file not found, skip proceesing file!");
         }
     }
 

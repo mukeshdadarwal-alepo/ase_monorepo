@@ -25,6 +25,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Company;
 import com.liferay.portal.kernel.model.Group;
+import com.liferay.portal.kernel.model.GroupConstants;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.security.auth.PrincipalThreadLocal;
@@ -34,9 +35,11 @@ import com.liferay.portal.kernel.security.permission.PermissionThreadLocal;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalService;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.GroupServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.HashMapBuilder;
+import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
 import com.liferay.portal.kernel.util.PropsUtil;
 
@@ -44,8 +47,10 @@ import java.io.File;
 import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -54,6 +59,30 @@ import org.osgi.service.component.annotations.Reference;
 @Component(immediate = true, property = {"service.ranking:Integer=1"}, service = LarImportAction.class)
 public class LarImportAction
 {
+
+    @Reference(unbind = "-")
+    protected void setExportImportConfigurationLocalService(ExportImportConfigurationLocalService exportImportConfigurationLocalService)
+    {
+        _exportImportConfigurationLocalService = exportImportConfigurationLocalService;
+    }
+
+    private ExportImportConfigurationLocalService _exportImportConfigurationLocalService;
+    @Reference
+    private ExportImportConfigurationSettingsMapFactory _exportImportConfigurationSettingsMapFactory;
+
+
+    @Reference(unbind = "-")
+    protected void setExportImportService(ExportImportService exportImportService)
+    {
+        _exportImportService = exportImportService;
+    }
+
+    @Reference
+    GroupLocalService groupLocalService;
+    private ExportImportService _exportImportService;
+    private static final Log _logger = LogFactoryUtil.getLog(LarImportAction.class);
+    static final String ALEPO_DEFAULT_GROUP_NAME = "admin";
+
 
     public void processGuestFile(File larFile)
     {
@@ -137,12 +166,13 @@ public class LarImportAction
                     .put(PortletDataHandlerKeys.PORTLET_ARCHIVED_SETUPS_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
                     .put(PortletDataHandlerKeys.PORTLET_CONFIGURATION_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
                     .put(PortletDataHandlerKeys.DATA_STRATEGY,
-                            new String[]{PortletDataHandlerKeys.DATA_STRATEGY_MIRROR, PortletDataHandlerKeys.DATA_STRATEGY_MIRROR})
+                            new String[]{PortletDataHandlerKeys.DATA_STRATEGY_MIRROR_OVERWRITE,
+                                    PortletDataHandlerKeys.DATA_STRATEGY_MIRROR_OVERWRITE})
                     .put("_document_library_documents", new String[]{Boolean.TRUE.toString()})
                     .put(PortletDataHandlerKeys.DELETE_MISSING_LAYOUTS, new String[]{Boolean.FALSE.toString()})
                     .put(PortletDataHandlerKeys.LAYOUT_SET_SETTINGS, new String[]{Boolean.TRUE.toString()})
                     .put("privateLayout", new String[]{Boolean.FALSE.toString(), Boolean.FALSE.toString()})
-                    .put("USER_ID_STRATEGY", new String[]{"CURRENT_USER_ID", "CURRENT_USER_ID"})
+                    .put(PortletDataHandlerKeys.USER_ID_STRATEGY, new String[]{"CURRENT_USER_ID", "CURRENT_USER_ID"})
                     .put(PortletDataHandlerKeys.LAYOUT_SET_PROTOTYPE_LINK_ENABLED, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
                     .put(PortletDataHandlerKeys.PORTLET_USER_PREFERENCES_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
                     .put("PORTLET_DATA_com_liferay_document_library_web_portlet_DLAdminPortlet", new String[]{Boolean.TRUE.toString()})
@@ -174,25 +204,137 @@ public class LarImportAction
     }
 
 
-    @Reference(unbind = "-")
-    protected void setExportImportConfigurationLocalService(ExportImportConfigurationLocalService exportImportConfigurationLocalService)
+    public void processAdminFile(File adminLarFile)
     {
-        _exportImportConfigurationLocalService = exportImportConfigurationLocalService;
+        Thread thread = new Thread(() -> {
+            try
+            {
+                Thread.sleep(60000);
+            }
+            catch (InterruptedException e)
+            {
+                e.printStackTrace();
+            }
+            _logger.info("Calling importAdminFile ");
+            importAdminFile(adminLarFile);
+        });
+        thread.start();
     }
 
-    private ExportImportConfigurationLocalService _exportImportConfigurationLocalService;
-    @Reference
-    private ExportImportConfigurationSettingsMapFactory _exportImportConfigurationSettingsMapFactory;
 
-
-    @Reference(unbind = "-")
-    protected void setExportImportService(ExportImportService exportImportService)
+    public Group createSiteGroup(User user)
     {
-        _exportImportService = exportImportService;
+        Group group = null;
+        try
+        {
+            List<Group> adminGroupList = groupLocalService.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
+            List<Group> groupList = adminGroupList.stream().filter(_group -> _group.getGroupKey().equalsIgnoreCase(ALEPO_DEFAULT_GROUP_NAME))
+                    .collect(Collectors.toList());
+            if (groupList.size() == 0)
+            {
+                Map<Locale, String> nameMap = new HashMap<Locale, String>();
+                nameMap.put(LocaleUtil.getDefault(), ALEPO_DEFAULT_GROUP_NAME);
+                Map<Locale, String> descriptionMap = new HashMap<Locale, String>();
+                descriptionMap.put(LocaleUtil.getDefault(), "admin site");
+                group = GroupServiceUtil.addGroup(GroupConstants.DEFAULT_PARENT_GROUP_ID, GroupConstants.DEFAULT_LIVE_GROUP_ID, nameMap,
+                        descriptionMap, GroupConstants.TYPE_SITE_PRIVATE, false, GroupConstants.MEMBERSHIP_RESTRICTION_TO_PARENT_SITE_MEMBERS,
+                        "/admin", true, true, null);
+            }
+            else
+            {
+                group = groupList.get(0);
+            }
+        }
+        catch (RuntimeException | PortalException e)
+        {
+            _logger.error("Error occurred while creating group site  " + e.getMessage());
+            _logger.error(e);
+        }
+        return group;
     }
 
-    @Reference
-    GroupLocalService groupLocalService;
-    private ExportImportService _exportImportService;
-    private static final Log _logger = LogFactoryUtil.getLog(LarImportAction.class);
+
+    private void importAdminFile(File adminLarFile)
+    {
+        try
+        {
+            Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get(PropsKeys.COMPANY_DEFAULT_WEB_ID));
+            User user = UserLocalServiceUtil.fetchUserByScreenName(company.getCompanyId(), PropsUtil.get(PropsKeys.DEFAULT_ADMIN_SCREEN_NAME));
+            setPermissionChecker(user);
+            _logger.info("Creating site admin");
+            Group group = createSiteGroup(user);
+            _logger.info("Admin site created successfully!");
+            importAdminCommunityLar(user, group, adminLarFile);
+        }
+        catch (Exception e)
+        {
+            _logger.error("Failed to import Lar with reason" + e.getMessage());
+        }
+    }
+
+
+    private void importAdminCommunityLar(User user, Group group, File larFile)
+    {
+        try
+        {
+            _logger.info("Importing admin lar file:" + larFile);
+            HashMap<String, String[]> parameterMap = HashMapBuilder
+                    //
+                    .put(PortletDataHandlerKeys.PERMISSIONS, new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_DATA, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put("groupId", new String[]{String.valueOf(group.getGroupId())})
+                    .put("_page-templates_page-templates", new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.LOGO, new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.COMMENTS, new String[]{Boolean.TRUE.toString()})
+                    .put("mvcRenderCommandName", new String[]{"viewImport"})
+                    .put("checkboxNames", new String[]{"THEME_REFERENCE", "LOGO", "LAYOUT_SET_SETTINGS", "LAYOUT_SET_PROTOTYPE_SETTINGS",
+                            "DELETE_MISSING_LAYOUTS", "PORTLET_DATA_com_liferay_layout_admin_web_portlet_GroupPagesPortlet",
+                            "_page-templates_page-template-collections", "_page-templates_page-templates", "COMMENTS", "RATINGS",
+                            "DELETE_PORTLET_DATA", "DELETIONS", "PERMISSIONS", " THEME_REFERENCE", "LOGO", "LAYOUT_SET_SETTINGS",
+                            "LAYOUT_SET_PROTOTYPE_SETTINGS", "DELETE_MISSING_LAYOUTS",
+                            "PORTLET_DATA_com_liferay_layout_admin_web_portlet_GroupPagesPortlet", "_page-templates_page-template-collections",
+                            "_page-templates_page-templates", "COMMENTS", "RATINGS", "DELETE_PORTLET_DATA", "DELETIONS", "PERMISSIONS"})
+                    .put("PORTLET_DATA_com_liferay_layout_admin_web_portlet_GroupPagesPortlet", new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_ARCHIVED_SETUPS_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_CONFIGURATION_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DATA_STRATEGY,
+                            new String[]{PortletDataHandlerKeys.DATA_STRATEGY_COPY_AS_NEW, PortletDataHandlerKeys.DATA_STRATEGY_COPY_AS_NEW})
+                    .put(PortletDataHandlerKeys.DELETE_MISSING_LAYOUTS, new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_SETTINGS, new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DELETE_PORTLET_DATA, new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.THEME_REFERENCE, new String[]{Boolean.TRUE.toString()})
+                    .put("_page-templates_page-template-collections", new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_DATA_CONTROL_DEFAULT, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put("privateLayout", new String[]{Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.USER_ID_STRATEGY, new String[]{"CURRENT_USER_ID", "CURRENT_USER_ID"})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_PROTOTYPE_LINK_ENABLED, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.PORTLET_USER_PREFERENCES_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.RATINGS, new String[]{Boolean.TRUE.toString()}).put("cmd", new String[]{"import"})
+                    .put(PortletDataHandlerKeys.PORTLET_SETUP_ALL, new String[]{Boolean.TRUE.toString(), Boolean.TRUE.toString()})
+                    .put(PortletDataHandlerKeys.DELETIONS, new String[]{Boolean.FALSE.toString()})
+                    .put(PortletDataHandlerKeys.LAYOUT_SET_PROTOTYPE_SETTINGS, new String[]{Boolean.TRUE.toString()})
+                    //
+                    .build();
+            //
+            Map<String, Serializable> importLayoutSettingsMap = ExportImportConfigurationSettingsMapFactoryUtil.buildImportLayoutSettingsMap(
+                    user.getUserId(), group.getGroupId(), true, null, parameterMap, user.getLocale(), user.getTimeZone());
+            //
+            ExportImportConfiguration exportImportConfiguration = _exportImportConfigurationLocalService.addDraftExportImportConfiguration(
+                    user.getUserId(), ExportImportConfigurationConstants.TYPE_IMPORT_LAYOUT, importLayoutSettingsMap);
+            _exportImportService.importLayoutsInBackground(exportImportConfiguration, larFile);
+            _logger.info("Admin lar file imported successfully for group " + group.getGroupKey());
+            //
+            // Update group
+            group.setManualMembership(false);
+            GroupLocalServiceUtil.updateGroup(group);
+            _logger.info("Admin site update successfully!" + group.getGroupKey());
+            _logger.info("Moving admin lar file to imported location !");
+            File destination = new File(larFile.getParent() + File.separator + "imported" + File.separator + larFile.getName());
+            FileUtil.move(larFile, destination);
+        }
+        catch (PortalException e)
+        {
+            _logger.error("Failed to import Lar file for group :" + group.getGroupKey() + " with reason" + e.getMessage());
+        }
+    }
 }
