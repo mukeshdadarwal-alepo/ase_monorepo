@@ -165,7 +165,7 @@ public final class LicenseValidator implements Runnable
                                             // seconds = 86400 seconds.
                     if (timeInSecs < 300)
                         timeInSecs = 300; // minimum value is 5 minutes = 5*60 seconds =
-                    // 300 seconds.
+                                          // 300 seconds.
                     wait(timeInSecs * 1000);
                 }
                 reload();
