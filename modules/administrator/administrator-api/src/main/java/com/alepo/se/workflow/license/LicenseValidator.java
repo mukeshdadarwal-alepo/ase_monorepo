@@ -54,7 +54,7 @@ import net.padlocksoftware.padlock.validator.ValidatorException;
 public final class LicenseValidator implements Runnable
 {
 
-    private boolean isExternalLicenseServer = false;
+    private static boolean isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
     private JSONObject licenseobj = null;
     /** The total active users_. */
     private long totalActiveUsers_ = Long.MAX_VALUE;
@@ -121,15 +121,6 @@ public final class LicenseValidator implements Runnable
             synchronized (MUTEX)
             {
                 validator_ = new LicenseValidator();
-                validator_.isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
-                try
-                {
-                    validator_.evaluateLicenseAndGetMaxUsers();
-                }
-                catch (Exception e)
-                {
-                    e.printStackTrace();
-                }
             }
         }
         return validator_;
@@ -156,27 +147,30 @@ public final class LicenseValidator implements Runnable
     @Override
     public void run()
     {
+        logger.info("Scheduling license reload ");
         while (true)
         {
             try
             {
+                long timeInSecs = 86400;// 1day(time in seconds)
                 synchronized (this)
                 {// AAA-777 : As a business user I should be able to configure AAA EMS
                  // to request license info from license server at a regular interval.
                     TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
                     String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
-                    long timeInSecs = 86400;// 1day(time in seconds)
                     if (LicenseReqFreq != null && !LicenseReqFreq.isEmpty() && CommonUtils.getInstance().isVallidNumber(LicenseReqFreq))
                         timeInSecs = Long.valueOf(LicenseReqFreq);
                     if (timeInSecs > 86400)
                         timeInSecs = 86400; // maximum value is 1 day = 24hrs = 24*60*60
                                             // seconds = 86400 seconds.
                     if (timeInSecs < 300)
-                        timeInSecs = 86400; // minimum value is 5 minutes = 5*60 seconds =
-                                            // 300 seconds.
+                        timeInSecs = 300; // minimum value is 5 minutes = 5*60 seconds =
+                                          // 300 seconds.
                     wait(timeInSecs * 1000);
                 }
                 reload();
+                logger.info("Next scheduled license reload time is after " + timeInSecs + " seconds! Current Time"
+                        + Calendar.getInstance().get(Calendar.SECOND));
             }
             catch (Throwable t)
             {
@@ -192,27 +186,15 @@ public final class LicenseValidator implements Runnable
     {
         try
         {
-            long maxActiveUsers = evaluateLicenseAndGetMaxUsers();
-            if (maxActiveUsers != 0)
+            logger.info("Scheduled license reloading ");
+            if (isExternalLicenseServer)
             {
-                logger.trace("Querying Active Sessions For license Validation [hitCount = " + hitCount_ + ", currentTime = "
-                        + System.currentTimeMillis() + "]");
-                String usersQuery = getUsersCountQuery();
-                List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(usersQuery, null, null, null);
-                if (obj.size() > 0)
-                {
-                    totalActiveUsers_ = GetterUtil.getLong(String.valueOf(obj.get(0)), -1);
-                }
-                else
-                {
-                    totalActiveUsers_ = -1;
-                }
+                loadExternalLicense();
             }
             else
             {
-                totalActiveUsers_ = -1;
+                loadLocalLicense();
             }
-            hitCount_ = 0;
         }
         catch (Exception e)
         {
@@ -224,13 +206,39 @@ public final class LicenseValidator implements Runnable
     }
 
 
-    private long evaluateLicenseAndGetMaxUsers() throws Exception
+    private long getMaxUsers()
     {
-        return isExternalLicenseServer ? loadExternalLicense() : loadLocalLicense();
+        long maxActiveUsers = 0;
+        try
+        {
+            if (isExternalLicenseServer)
+            {
+                licenseobj.put("creationDate", "2018-11-26");
+                if (licenseobj.has("LicenseValid") && licenseobj.has("maxActiveUsers"))
+                {
+                    String islicenseValid = licenseobj.get("LicenseValid").toString();
+                    if (islicenseValid.equalsIgnoreCase("Yes"))
+                        maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
+                }
+            }
+            else
+            {
+                maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
+                if (maxActiveUsers == 0)
+                {
+                    maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Failed to getMaxUsers allowed");
+        }
+        return 5;
     }
 
 
-    private long loadLocalLicense() throws ImportException, IOException
+    private void loadLocalLicense() throws ImportException, IOException
     {
         String licenseLocation = System.getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator
                 + "Alepo-License.lic";
@@ -240,20 +248,13 @@ public final class LicenseValidator implements Runnable
         logger.debug("Allowing Virtual Machine's MAC address to be validated");
         MacAddresses.setMacAddressProvider(newProvider);
         license_ = LicenseIO.importLicense(new File(licenseLocation));
-        long maxActiveUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
-        if (maxActiveUsers == 0)
-        {
-            maxActiveUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
-        }
-        return maxActiveUsers;
     }
 
 
-    private long loadExternalLicense() throws Exception
+    private void loadExternalLicense() throws Exception
     {
         String licenseServerUrl = PropsUtil.get("license.server.url");
         String licenseServerPort = PropsUtil.get("license.server.port");
-        long maxActiveUsers = 0;
         logger.info("External License server enabled");
         // Create SSL socket factory obj.
         String URL = licenseServerUrl + ":" + licenseServerPort;
@@ -334,16 +335,11 @@ public final class LicenseValidator implements Runnable
                 else
                     source = key + "=" + keyvalue + "\n";
             }
-            licenseobj.put("creationDate", "2018-11-26");
-            if (licenseobj.has("LicenseValid"))
-            {
-                String islicenseValid = licenseobj.get("LicenseValid").toString();
-                if (islicenseValid.equalsIgnoreCase("Yes"))
-                    maxActiveUsers = GetterUtil.getLong(licenseobj.get(LicenseConstants.MAX_ACTIVEUSERS).toString());
-            }
         }
-        logger.trace("maxActiveUsers" + maxActiveUsers);
-        return maxActiveUsers;
+        else
+        {
+            logger.info("Failed to get license details :" + response.body());
+        }
     }
 
 
@@ -390,16 +386,28 @@ public final class LicenseValidator implements Runnable
      */
     private long getActiveSessionCount()
     {
-        if (hitCount_ % 50 == 0)
+        logger.info("hitCount_ 1 :" + hitCount_);
+        long maxActiveUsers = getMaxUsers();
+        if (maxActiveUsers != 0)
         {
-            synchronized (this)
+            logger.trace("Querying Active Sessions For license Validation [hitCount = " + hitCount_ + ", currentTime = " + System.currentTimeMillis()
+                    + "]");
+            String usersQuery = getUsersCountQuery();
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet(usersQuery, null, null, null);
+            if (obj.size() > 0)
             {
-                hitCountFlag = true;
-                // if (!isExternalLicenseServer)
-                notifyAll();
+                totalActiveUsers_ = GetterUtil.getLong(String.valueOf(obj.get(0)), -1);
+            }
+            else
+            {
+                totalActiveUsers_ = -1;
             }
         }
-        hitCount_++;
+        else
+        {
+            totalActiveUsers_ = -1;
+        }
+        logger.info("hitCount_ 2 :" + hitCount_);
         return totalActiveUsers_;
     }
 
@@ -469,14 +477,7 @@ public final class LicenseValidator implements Runnable
                         throw new LicenseValidationException("License Expired - The current date is after the license expiration date");
                     }
                 }
-                if (licenseobj.has("maxActiveUsers"))
-                {
-                    allowedUsers = GetterUtil.getLong(licenseobj.get("maxActiveUsers").toString());
-                    if (allowedUsers == 0 && licenseobj.has("active-users"))
-                    {
-                        allowedUsers = GetterUtil.getLong(licenseobj.get("active-users").toString());
-                    }
-                }
+                allowedUsers = getMaxUsers();
             }
             else
             {
@@ -495,11 +496,7 @@ public final class LicenseValidator implements Runnable
                 v.setCheckClockTurnback(false);
                 logger.debug("License: " + license_);
                 state = v.validate();
-                allowedUsers = GetterUtil.getLong(license_.getProperty("maxActiveUsers"), 0);
-                if (allowedUsers == 0)
-                {
-                    allowedUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
-                }
+                allowedUsers = getMaxUsers();
             }
             if (getActiveSessionCount() >= allowedUsers)
             {
@@ -566,11 +563,7 @@ public final class LicenseValidator implements Runnable
         {
             Validator validatorObj = getValidityStatus();
             state = validatorObj.validate();
-            Long allowedUsers = GetterUtil.getLong(license_.getProperty(LicenseConstants.MAX_ACTIVEUSERS), 0);
-            if (allowedUsers == 0)
-            {
-                allowedUsers = GetterUtil.getLong(license_.getProperty("active-users"), 0);
-            }
+            Long allowedUsers = getMaxUsers();
             if (downwardCompatibilityMode == 1)
             {
                 if (getActiveSessionCount() >= allowedUsers)
@@ -798,10 +791,12 @@ public final class LicenseValidator implements Runnable
         return license_;
     }
 
+
     public JSONObject getExternalLicenseObject()
     {
         return licenseobj;
     }
+
 
     /**
      * Returns the license state.
