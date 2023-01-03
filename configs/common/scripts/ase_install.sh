@@ -17,7 +17,7 @@ export ADMIN_DIST_HOME=$DIST_HOME/ase
 if [ $# != 1 ]
 then
 	echo "Invalid Command - No File to process"
-	echo "Usage: sh install.sh tar_file"
+	echo "Usage: sh ase_install.sh tar_file"
 	exit -1
 fi
 rm -rf $DIST_HOME
