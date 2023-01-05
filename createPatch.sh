@@ -126,6 +126,6 @@ for module in "${moduleList[@]}"; do
 	cd "$WORKSPACE"
 done
 cd $PATCH_PATH
-tar -cf $PATCH_FILE_NAME * 2>/dev/null
+tar -cf $PATCH_FILE_NAME --exclude=metadata * 2>/dev/null
 gzip $PATCH_FILE_NAME 2>/dev/null
 echo "Patch created successfully" 
