@@ -33,6 +33,7 @@ cloneRepos(){
       finalModuleName=$(echo $module | sed 's/_lbss//g')
       echo "Cloning $module"
       git clone --branch $branch https://bitbucket.org/alepolab/$module ./modules/$finalModuleName
+	   git fetch  
       ((COUNT=COUNT+1))
    done < "$input"
    echo "$COUNT modules cloned into modules folder, You are all set to start development!"
