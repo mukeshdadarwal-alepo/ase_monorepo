@@ -218,3 +218,7 @@ distBundle task depends on copyPipelineFile, copyLanguageAndErrorCodeFile, copyD
 gradlew sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
 gradlew :modules:utils:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
 gradlew :modules:aaaems:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
+
+### Build for environment
+gradlew distBundleTar -Pliferay.workspace.environment=prod
+gradlew distBundleTar -Pliferay.workspace.environment=prod -PskipCheck=true
