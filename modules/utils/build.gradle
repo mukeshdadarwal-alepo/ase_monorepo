@@ -55,10 +55,10 @@ publishing {
     }
     repositories {
         maven {
-            url = 'http://10.79.4.101:8081/repository/liferay-releases/'
+            url project.properties['nexus.release.url']
             credentials {
-                username = System.getenv("NEXUS_USERNAME")
-                password = System.getenv("NEXUS_PASSWORD")
+                username = project.properties['nexus.username']
+                password = project.properties['nexus.password']
             }
         }
     }
