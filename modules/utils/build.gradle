@@ -2,6 +2,7 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
+    id "maven-publish"
 }
 sonarqube {
     properties {
@@ -41,4 +42,24 @@ dependencies {
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
     compileOnly 'commons-io:commons-io:2.8.0'
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            groupId = 'com.alepo.se'
+            artifactId = 'utils'
+            version = '12.0.1'
+            from(components.java)
+        }
+    }
+    repositories {
+        maven {
+            url = 'http://10.79.4.101:8081/repository/liferay-releases/'
+            credentials {
+                username = System.getenv("NEXUS_USERNAME")
+                password = System.getenv("NEXUS_PASSWORD")
+            }
+        }
+    }
 }
