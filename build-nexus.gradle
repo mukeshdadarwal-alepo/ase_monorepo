@@ -1,0 +1,83 @@
+allprojects {
+	repositories {
+		maven {
+			url project.properties['nexus.public.url']
+		}
+	}
+}
+
+gradle.beforeProject {
+	Project project ->
+    println project.path + " xxx " + project.property('version')
+	// Skip projects with childs
+	if (!project.parent || project.childProjects) {
+		return
+	}
+
+    // Skip Plugins Web Modules
+	/*if (project.path.endsWith("web") || project.path.endsWith("wintersky-theme") || project.path.endsWith("alepo-theme")  ) {
+        println "Skipping web modules"
+		return
+	}*/
+	configure(project) {
+		task printProjectPath
+
+		printProjectPath {
+			doLast {
+				println project.path + " CCCC " + project.property('version')
+			}
+		}
+
+		// Add Nexus upload tasks (for binary and sources) and other
+		// useful elements or tasks
+        task releaseIncrementMajor() {
+				doLast {
+					_updateBndBundleVersion(project, false)
+				}
+			}
+	}
+
+}
+
+private void _updateBndBundleVersion(Project project, boolean minorMode) {
+	def bndFile = project.file("bnd.bnd")
+	println "WARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNINGWARNING: No bnd.bnd for ${project.path}"				
+	if (!bndFile.exists()) {
+			println "WARNING: No bnd.bnd for ${project.path}"
+	}
+	else {
+		def bndContent = bndFile as String[]
+						
+		def curVersions = project.property('version').tokenize(".")
+					   
+		if (curVersions.size() != 3) {
+			println "WARNING: Non standard version ${moduleVersion} for ${project.path}"
+		}
+						
+		def newMajor = curVersions[0].toInteger();
+		def newMinor = curVersions[1].toInteger();
+		
+		if (minorMode) {
+			newMinor++
+		}
+		else {
+			newMajor++
+			newMinor = 0
+		}
+		
+		def newVersion = "${newMajor}.${newMinor}.0"
+
+		bndFile.withWriter('UTF-8') { writer ->
+			bndContent.each { 
+				if (it.indexOf("Bundle-Version") == 0) {
+					writer.writeLine "Bundle-Version: ${newVersion}"
+				}
+				else {
+					writer.writeLine it 
+				}
+			} 
+		}
+		
+		println "${project.path} = ${project.property('version')} -> ${newVersion}"
+	}
+}
