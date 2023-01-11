@@ -3,15 +3,21 @@ sourceCompatibility = '11.0'
 targetCompatibility = '11.0'
 buildscript {
 	repositories {
+		mavenLocal()
+		mavenCentral()
 		maven {
 		  url "https://plugins.gradle.org/m2/"
 		}
 	}
 	dependencies {
 		classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
+		classpath "nu.studer:gradle-credentials-plugin:3.0"
+		classpath "org.ajoberstar.grgit:grgit-gradle:3.0.0"
 	}
 }
-apply from: "build-nexus.gradle"
+apply from: "gradle/nexus.gradle"
+//apply from: "gradle/git-status.gradle"
+apply from: "gradle/dist.gradle"
 allprojects {
 	apply plugin: "com.gorylenko.gradle-git-properties"
 }

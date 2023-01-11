@@ -1,0 +1,147 @@
+allprojects {
+    apply plugin: "net.saliman.properties"
+	apply plugin: "nu.studer.credentials"
+
+	repositories {
+		maven {
+			url project.properties['nexus.public.url']
+		}
+	}
+}
+
+
+gradle.beforeProject {
+	Project project ->
+
+	// Skip projects with childs
+	if (!project.parent || project.childProjects) {
+		return
+	}
+
+    // Skip Plugins Web Modules
+	/*if (project.path.endsWith("web") || project.path.endsWith("wintersky-theme") || project.path.endsWith("alepo-theme")  ) {
+        println "Skipping web modules"
+		return
+	}*/
+	configure(project) {
+		task printProjectPath {
+			doLast {
+				println " ${project}  CCCC  ${project.property('version')} ${project.defaultTask}"
+			}
+		}
+
+		// Add Nexus upload tasks (for binary and sources) and other
+		// useful elements or tasks
+        task updateBndBundleVersion() {
+				doLast {
+					_updateBndBundleVersion(project, false)
+				}
+			}
+	}
+
+}
+
+public void _updateBndBundleVersion(Project project, boolean minorMode) {
+    println "Git XXXXXXX ${grgit.branch.current().name} product.version ${project.property('product.version')}"
+	def bndFile = project.file("bnd.bnd")
+	if (!bndFile.exists()) {
+			println "WARNING: No bnd.bnd for ${project.path}"
+	}
+	else {
+		def bndContent = bndFile as String[]
+						
+		def curVersions = project.property('version').tokenize(".")
+
+		println "WARNING: curVersions ${curVersions}"
+					   
+		if (curVersions.size() != 3) {
+			println "WARNING: Non standard version ${moduleVersion} for ${project.path}"
+		}
+						
+		def newMajor = curVersions[0].toInteger();
+		def newMedium = curVersions[1].toInteger();
+		def newMinor = curVersions[2].toInteger();
+		
+		def newVersion = project.property('product.version')
+
+		bndFile.withWriter('UTF-8') { writer ->
+			bndContent.each { 
+				if (it.indexOf("Bundle-Version") == 0) {
+					writer.writeLine "Bundle-Version: ${newVersion}"
+				}
+				else {
+					writer.writeLine it 
+				}
+			} 
+		}
+		
+		println "${project.path} = ${project.property('version')} -> ${newVersion}"
+	}
+}
+
+apply plugin: "org.ajoberstar.grgit"
+
+if (grgit != null) {
+	logger.debug("Git ${grgit.branch.current().name}")
+	
+	ext.gitClone = true
+	ext.gitBranchName = grgit.branch.current().name
+
+	if (ext.gitBranchName.startsWith("poc")) {
+		ext.gitSnapshotsBranch = true
+		ext.registrySuffix = "poc-SNAPSHOT"
+	}else if (ext.gitBranchName.startsWith("release")) {
+		ext.gitSnapshotsBranch = false
+		ext.registrySuffix = ""
+	}
+	else if (ext.gitBranchName.startsWith("development")) {
+		ext.gitSnapshotsBranch = false
+		ext.registrySuffix = ""
+	}
+	else if ("main".equals(gitBranchName)) {
+		ext.gitSnapshotsBranch = false
+		ext.registrySuffix = ""
+	}
+	else {
+		ext.gitSnapshotsBranch = true
+		
+		def issueId = gitBranchName =~ /^(\d+)/
+
+		if (issueId.size() > 0) {
+			ext.gitIssueId = issueId[0][1]
+			ext.registrySuffix = "-${gitIssueId}-SNAPSHOT"
+		}
+		else if ("HEAD".equals(gitBranchName)) {
+			def lastTag = grgit.describe()
+			println "Git lastTag ${lastTag}"
+
+			if (lastTag.startsWith("rel_") || lastTag.startsWith("MP_v")) {
+				ext.gitSnapshotsBranch = false
+				ext.registrySuffix = ""
+			}
+			else {
+				ext.registrySuffix = "-SNAPSHOT"
+			}
+		}
+		else {
+			throw new GradleException("Unsupported branch name ${gitBranchName}. Manage it!!")
+		}
+	}
+
+	//println "${gitSnapshotsBranch} ${registrySuffix}"
+	logger.debug("${gitSnapshotsBranch} ${registrySuffix}")
+}
+else {
+	println "No Git"
+
+	ext.gitClone = false
+}
+
+if (!ext.gitClone) {	
+	if (project.properties['nexus.release.mode'] == "true") {
+		ext.registrySuffix = ""
+	}
+	else {
+		ext.registrySuffix = "-SNAPSHOT"
+	}
+}
