@@ -17,18 +17,6 @@ allprojects {
             _updateModuleBundleVersion(project,branchName,latestTag)
         }
     }
-    /*task printConfiguration {
-        doLast {
-            println "configurations:"+configurations
-            configurations.each { config ->
-                println config.name +" " +config.artifacts.getFiles()
-                config.artifacts.each { artifact ->
-                println "artifact: "+artifact
-
-                } 
-            } 
-        }
-    }*/
 }
 public void _updateModuleBundleVersion(Project project,String branchName,String latestTag) {
     if (!project.parent || project.childProjects) {
