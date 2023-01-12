@@ -1,5 +1,6 @@
 package com.alepo.se.theme;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
@@ -7,6 +8,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -23,12 +25,34 @@ import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
+import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 @Component(immediate = true, property = "type=" + TemplateContextContributor.TYPE_THEME, service = TemplateContextContributor.class)
 public class AlepoTemplateContextContributor implements TemplateContextContributor
 {
+
+    //
+    @Reference(target = ModuleServiceLifecycle.PORTAL_INITIALIZED)
+    private ModuleServiceLifecycle _portalInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.PORTLETS_INITIALIZED)
+    private ModuleServiceLifecycle _portletsInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.SYSTEM_CHECK)
+    private ModuleServiceLifecycle _systmeCheckInitialized;
+    @Reference
+    SystemConfigurationsLocalService systemConfigurationsLocalService;
+
+
+    @Activate
+    public void activate()
+    {
+        LOGGER.info(" activate() ");
+    }
+
 
     @Override
     public void prepare(Map<String, Object> contextObjects, HttpServletRequest httpServletRequest)
