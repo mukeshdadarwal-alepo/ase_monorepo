@@ -16,11 +16,7 @@ buildscript {
 	}
 }
 apply from: "gradle/nexus.gradle"
-//apply from: "gradle/git-status.gradle"
 apply from: "gradle/dist.gradle"
-allprojects {
-	apply plugin: "com.gorylenko.gradle-git-properties"
-}
 project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")

@@ -1,48 +1,24 @@
 allprojects {
-    apply plugin: "net.saliman.properties"
-	apply plugin: "nu.studer.credentials"
-
-	repositories {
+	apply plugin: "com.gorylenko.gradle-git-properties"
+    apply plugin: "maven-publish"
+    repositories {
 		maven {
 			url project.properties['nexus.public.url']
 		}
 	}
+    gitProperties {
+        extProperty = 'gitProps' // git properties will be put in a map at project.ext.gitProps
+    }
+    generateGitProperties.outputs.upToDateWhen { false } // make sure the generateGitProperties task always executes (even when git.properties is not changed)
+    task updateBundleVersion(dependsOn: 'generateGitProperties') { // make sure generateGitProperties task to execute before accessing generated properties
+        doLast {
+            def branchName = project.ext.gitProps['git.branch'];
+            def latestTag = project.ext.gitProps['git.closest.tag.name'];
+            _updateModuleBundleVersion(project,branchName,latestTag)
+        }
+    }
 }
-
-
-gradle.beforeProject {
-	Project project ->
-
-	// Skip projects with childs
-	if (!project.parent || project.childProjects) {
-		return
-	}
-
-    // Skip Plugins Web Modules
-	/*if (project.path.endsWith("web") || project.path.endsWith("wintersky-theme") || project.path.endsWith("alepo-theme")  ) {
-        println "Skipping web modules"
-		return
-	}*/
-	configure(project) {
-		task printProjectPath {
-			doLast {
-				println " ${project}  CCCC  ${project.property('version')} ${project.defaultTask}"
-			}
-		}
-
-		// Add Nexus upload tasks (for binary and sources) and other
-		// useful elements or tasks
-        task updateBndBundleVersion() {
-				doLast {
-					_updateBndBundleVersion(project, false)
-				}
-			}
-	}
-
-}
-
-public void _updateBndBundleVersion(Project project, boolean minorMode) {
-    println "Git XXXXXXX ${grgit.branch.current().name} product.version ${project.property('product.version')}"
+public void _updateModuleBundleVersion(Project project,String branchName,String latestTag) {
 	def bndFile = project.file("bnd.bnd")
 	if (!bndFile.exists()) {
 			println "WARNING: No bnd.bnd for ${project.path}"
@@ -57,13 +33,11 @@ public void _updateBndBundleVersion(Project project, boolean minorMode) {
 		if (curVersions.size() != 3) {
 			println "WARNING: Non standard version ${moduleVersion} for ${project.path}"
 		}
-						
-		def newMajor = curVersions[0].toInteger();
-		def newMedium = curVersions[1].toInteger();
-		def newMinor = curVersions[2].toInteger();
-		
-		def newVersion = project.property('product.version')
+        
+		def newVersion = getFinalVersion(branchName,latestTag);
 
+        def issueId = newVersion =~ /^(\d+)/
+        
 		bndFile.withWriter('UTF-8') { writer ->
 			bndContent.each { 
 				if (it.indexOf("Bundle-Version") == 0) {
@@ -79,69 +53,38 @@ public void _updateBndBundleVersion(Project project, boolean minorMode) {
 	}
 }
 
-apply plugin: "org.ajoberstar.grgit"
-
-if (grgit != null) {
-	logger.debug("Git ${grgit.branch.current().name}")
-	
-	ext.gitClone = true
-	ext.gitBranchName = grgit.branch.current().name
-
-	if (ext.gitBranchName.startsWith("poc")) {
-		ext.gitSnapshotsBranch = true
-		ext.registrySuffix = "poc-SNAPSHOT"
-	}else if (ext.gitBranchName.startsWith("release")) {
-		ext.gitSnapshotsBranch = false
-		ext.registrySuffix = ""
-	}
-	else if (ext.gitBranchName.startsWith("development")) {
-		ext.gitSnapshotsBranch = false
-		ext.registrySuffix = ""
-	}
-	else if ("main".equals(gitBranchName)) {
-		ext.gitSnapshotsBranch = false
-		ext.registrySuffix = ""
-	}
-	else {
-		ext.gitSnapshotsBranch = true
-		
-		def issueId = gitBranchName =~ /^(\d+)/
-
-		if (issueId.size() > 0) {
-			ext.gitIssueId = issueId[0][1]
-			ext.registrySuffix = "-${gitIssueId}-SNAPSHOT"
-		}
-		else if ("HEAD".equals(gitBranchName)) {
-			def lastTag = grgit.describe()
-			println "Git lastTag ${lastTag}"
-
-			if (lastTag.startsWith("rel_") || lastTag.startsWith("MP_v")) {
-				ext.gitSnapshotsBranch = false
-				ext.registrySuffix = ""
-			}
-			else {
-				ext.registrySuffix = "-SNAPSHOT"
-			}
-		}
-		else {
-			throw new GradleException("Unsupported branch name ${gitBranchName}. Manage it!!")
-		}
-	}
-
-	//println "${gitSnapshotsBranch} ${registrySuffix}"
-	logger.debug("${gitSnapshotsBranch} ${registrySuffix}")
-}
-else {
-	println "No Git"
-
-	ext.gitClone = false
+public String getFinalVersion(String branchName,String latestTag){
+    latestTag = latestTag.startsWith("v")?latestTag.substring(1):latestTag;
+    def gitSnapshotsBranch = false
+    def registrySuffix = ""
+    if (!(branchName.startsWith("release") || branchName.startsWith("development") || branchName.startsWith("main"))) {
+        gitSnapshotsBranch = true
+        //Handling for feature / bug specific branch - It will create the registrySuffix with the git branch name
+        def issueId = branchName.split("/")
+        if (issueId.size() > 1) {
+            registrySuffix = "-${issueId[1]}-SNAPSHOT"
+        }
+        else if ("HEAD".equals(branchName)) {
+            registrySuffix = "-SNAPSHOT"
+        }
+        else {
+            throw new GradleException("Unsupported branch name '${branchName}. Manage it!!")
+        }
+    }
+    String finalVersion = latestTag + registrySuffix;
+    return finalVersion;
 }
 
-if (!ext.gitClone) {	
-	if (project.properties['nexus.release.mode'] == "true") {
-		ext.registrySuffix = ""
+gradle.beforeProject {
+	Project project ->
+	// Skip projects with childs
+	if (!project.parent || project.childProjects) {
+		return
 	}
-	else {
-		ext.registrySuffix = "-SNAPSHOT"
-	}
+    
+    if (project.properties['nexus.release.mode'] == "true") {
+        ext.nexusURL = project.properties['nexus.release.url']    
+    }else{
+        ext.nexusURL = project.properties['nexus.snapshot.url']
+    }
 }
