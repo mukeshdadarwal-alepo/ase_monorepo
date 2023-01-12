@@ -13,14 +13,19 @@
  */
 package com.alepo.se.notification.hooks.startup;
 
+import com.alepo.se.administrator.model.SystemConfigurations;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
+import com.liferay.portal.kernel.service.GroupLocalService;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -31,9 +36,22 @@ import org.osgi.service.component.annotations.Component;
  *         for 10 minutes is also not justified. handling the initialization in the
  *         startup event was also causing it to create the same deadlock.
  */
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
 public class NotificationStartupAction implements LifecycleAction
 {
+
+    //
+    @Reference(target = ModuleServiceLifecycle.PORTAL_INITIALIZED)
+    private ModuleServiceLifecycle _portalInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.PORTLETS_INITIALIZED)
+    private ModuleServiceLifecycle _portletsInitialized;
+    // Liferay lifecycle service
+    @Reference(target = ModuleServiceLifecycle.SYSTEM_CHECK)
+    private ModuleServiceLifecycle _systmeCheckInitialized;
+    @Reference
+    SystemConfigurationsLocalService systemConfigurationsLocalService;
+
 
     @Activate
     public void activate()
