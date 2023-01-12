@@ -2,7 +2,6 @@ plugins {
     id 'pmd'
 	id 'checkstyle'
     id "org.sonarqube" version "3.4.0.2513"
-    id "maven-publish"
 }
 sonarqube {
     properties {
@@ -36,30 +35,11 @@ tasks.withType(Checkstyle) {
     }
 }
 group = "com.alepo.se"
+apply from: "../../gradle/publish.gradle" 
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
     compileOnly 'commons-io:commons-io:2.8.0'
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
-}
-
-publishing {
-    publications {
-        maven(MavenPublication) {
-            groupId = project.property('group')
-            artifactId = project.property('name')
-            version = project.property('version')
-            from(components.java)
-        }
-    }
-    repositories {
-        maven {
-            url project.properties['nexus.release.url']
-            credentials {
-                username = project.properties['nexus.username']
-                password = project.properties['nexus.password']
-            }
-        }
-    }
 }
