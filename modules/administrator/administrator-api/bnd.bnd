@@ -26,7 +26,8 @@ Export-Package: \
 	com.alepo.se.administrator.server.cachereload.*,\
 	com.alepo.se.administrator.cache,\
 	com.alepo.se.workflow.license,\
-	com.alepo.se.workflow.*
+	com.alepo.se.workflow.*,\
+	com.alepo.se.utils.*
 Import-Package: \
 	!com.thoughtworks.xstream.*,\
 	\
