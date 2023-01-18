@@ -31,7 +31,6 @@ public class RoleModelListener extends BaseModelListener<Role>
     @Override
     public void onBeforeCreate(Role userRole) throws ModelListenerException
     {
-        logger_.debug("onBeforeCreate");
         try
         {
             List<String> rolesList = Arrays.asList(PropsUtil.getArray("system.roles"));

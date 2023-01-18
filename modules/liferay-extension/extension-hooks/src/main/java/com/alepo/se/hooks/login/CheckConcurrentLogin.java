@@ -40,7 +40,7 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-@Component(immediate = true, property = {"key=auth.pipeline.pre"}, service = Authenticator.class)
+@Component(immediate = true, property = {"key=auth.pipeline.pre", "service.ranking:Integer=100"}, service = Authenticator.class)
 public class CheckConcurrentLogin implements Authenticator
 {
 

@@ -108,7 +108,6 @@ public class KeycloakImpl implements KeycloakService
 
     private void initializeKeycloakClient()
     {
-        _log.info("Keycloak configuration status, isSSOEnabled: " + isSSOEnabled);
         if (isSSOEnabled)
         {
             KeycloakBuilder resteasyClientBuilder = KeycloakBuilder.builder()
@@ -122,7 +121,7 @@ public class KeycloakImpl implements KeycloakService
                     .username(GetterUtil.get(PropsUtil.get("alepo.keycloak.adminstrator.user"), StringPool.BLANK)) //
                     .password(getDecryptedPassword()) //
                     .build();
-            _log.info("Keycloak client initialized successfully!");
+            _log.info("Keycloak SSO is enabled, client initialized successfully!");
         }
     }
 
