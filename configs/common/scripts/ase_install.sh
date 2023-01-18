@@ -17,7 +17,7 @@ export ADMIN_DIST_HOME=$DIST_HOME/ase
 if [ $# != 1 ]
 then
 	echo "Invalid Command - No File to process"
-	echo "Usage: sh install.sh tar_file"
+	echo "Usage: sh ase_install.sh tar_file"
 	exit -1
 fi
 rm -rf $DIST_HOME
@@ -53,6 +53,8 @@ case $WHATCOMPT in
   1) 
 		dos2unix ase/scripts/install.sh
 		sh ase/scripts/install.sh $DIST_HOME 
+		echo "Deleting $DIST_HOME after installation"
+		rm -rf $DIST_HOME
 		exit
 		;;
   2)	exit -1;;

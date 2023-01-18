@@ -1,0 +1,131 @@
+#!/bin/bash
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+NC='\033[0m' # No Color
+FROM_TAG=$1
+TO_TAG=$2
+ENVIRONMENT=$3
+if [ -z "$FROM_TAG" ];then
+   printf "Invalid input, Please specify the tag you want to build patch with!\n"
+   printf "Usage : sh createPatch.sh <FROM_TAG> [<TO_TAG>] \n"
+   printf "parametes :\n"
+   printf "FROM_TAG    - (Mandatory) :  Tag from which the patch is to be taken. Excluding the tag version.\n"
+   printf "TO_TAG      - (Optional ) :  Upto which tag the patch is to be taken. The default value is HEAD.\n"
+   printf "ENVIRONMENT - (Optional ) :  For which environment patch to be delivered. The default value is prod Allowed values [ prod, uat ].\n"   
+   exit 1
+fi
+if [ -z "$TO_TAG" ];then 
+	TO_TAG="HEAD"
+fi
+if [ -z "$ENVIRONMENT" ];then 
+	ENVIRONMENT="prod"
+fi
+TOMCAT_VERSION=tomcat-9.0.43
+WORKSPACE="/home/alepo/workspace/ase"
+MODULES="$WORKSPACE/modules"
+BUILD_DIST_PATH=$WORKSPACE/build/dist
+PATCH_PATH=$WORKSPACE/build/patch
+PATCH_PIPELINE=$WORKSPACE/build/patch/$TOMCAT_VERSION/conf/ase/pipeline/mysql
+PATCH_CONTENT=$WORKSPACE/build/patch/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content
+PATCH_FILE_NAME=ase-patch-${TO_TAG}.tar
+rm -rf $PATCH_PATH
+mkdir -p $PATCH_PATH/deploy
+mkdir -p $PATCH_PATH/metadata
+printf " Patch creation start \n"
+BRANCH=$(git rev-parse --abbrev-ref HEAD)
+DIFF=$(git diff --name-only ${FROM_TAG}..${TO_TAG} --oneline)
+printf "FROM_TAG: ${FROM_TAG}, TO_TAG: ${TO_TAG} \n"
+IFS=$'\n' read -d '' -r -a changedASEFileList <<<"$DIFF"
+echo "Scanning all ase & common directory for changes with ENVIRONMENT : ${ENVIRONMENT} "
+for changedASEFile in "${changedASEFileList[@]}"; do
+	#printf "###### File changed :${RED} $changedASEFile ${NC}\n"
+	if [[ $changedASEFile == *configs/common* && $changedASEFile != *portal-ext.properties && $changedASEFile != *server.xml* && $changedASEFile != *.sh ]] ;then
+		printf "File changed :${RED} $changedASEFile ${NC}\n"
+		prefix="configs/common/"
+		changedASEFile=${changedASEFile#"$prefix"}
+		#Creating directory if not exist
+		mkdir -p $PATCH_PATH/$(dirname "$changedASEFile")
+		#printf "copying files To   $PATCH_PATH/$changedASEFile \n"
+		#Copy file from dist bundle to patch location
+		cp $BUILD_DIST_PATH/$changedASEFile $PATCH_PATH/$changedASEFile
+		echo "$changedASEFile" >> $PATCH_PATH/backup-file-list.txt
+	fi
+	if [[ $changedASEFile == *configs/${ENVIRONMENT}* && $changedASEFile != *portal-ext.properties && $changedASEFile != *server.xml* && $changedASEFile != *.sh ]] ;then
+		printf "File changed :${RED} $changedASEFile ${NC}\n"
+		prefix="configs/${ENVIRONMENT}/"
+		changedASEFile=${changedASEFile#"$prefix"}
+		#printf "Creating directory if not exist: $PATCH_PATH/$(dirname "$changedASEFile") \n"
+		mkdir -p $PATCH_PATH/$(dirname "$changedASEFile")
+		#printf "copying files From $BUILD_DIST_PATH/$changedASEFile \n"
+		printf "copying files To   $PATCH_PATH/$changedASEFile \n"
+		cp $BUILD_DIST_PATH/$changedASEFile $PATCH_PATH/$changedASEFile
+		echo "$changedASEFile" >> $PATCH_PATH/backup-file-list.txt
+	fi
+done
+echo "Start patch creation for modules "
+### AAAEMS.module is the metadata for all modules deployed on the portal 
+### The format is <MODULEPATH>:<MODULENAME>:<ARTIFACT> The MODULEPATH is relative to ase/modules folder
+### e.g aaa-ems:aaa-ems:com.alepo.aaa.ems.rest.api*.jar
+### e.g aaa-server/aaa-server-api:aaa-server-api:com.alepo.aaa.ems.server.api*.jar - In this example the aaa-server-api module is inside the aaa-server thats why module path and module differs
+IFS=$'\n' read -d '' -r -a moduleList <$WORKSPACE/AAAEMS.module
+echo "Scanning all modules for changes"
+for module in "${moduleList[@]}"; do
+	IFS=$':' read -d '' -r -a moduleProps <<<"$module"
+	MODULEPATH=${moduleProps[0]}
+	MODULENAME=${moduleProps[1]}
+	ARTIFACT=${moduleProps[2]}
+	ARTIFACT=${ARTIFACT//[$'\t\r\n']}
+	printf "********************************************************************************** \n"
+	printf "MODULEPATH:${MODULEPATH} ,MODULENAME:${MODULENAME}, ARTIFACT:${ARTIFACT}\n"	
+	cd "$MODULES/$MODULEPATH"
+	REMOTE=$(git config --get remote.origin.url)
+	BRANCH=$(git rev-parse --abbrev-ref HEAD)
+	fileChanged=0
+	DIFF=$(git diff --name-only ${FROM_TAG}..${TO_TAG} --oneline)
+	IFS=$'\n' read -d '' -r -a changedFileList <<<"$DIFF"
+	for changedFile in "${changedFileList[@]}"; do
+		if [[ $changedFile != *.project ]] ;then
+			if [[ $MODULEPATH != $MODULENAME  ]];then
+				if [[ $changedFile == $MODULENAME* ]];then
+					echo "$changedFile" >> $PATCH_PATH/metadata/$MODULENAME.txt
+					((fileChanged=fileChanged+1))
+					### The following section is just to copy *operations*.txt or language resource files *.properties , jar and war are copied in the end of the loop lower 
+					if [[ $changedFile == *operations*.txt ]];then
+						mkdir -p $PATCH_PIPELINE
+						FILE_NAME=$(basename $changedFile)
+						echo "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/mysql/$FILE_NAME $PATCH_PIPELINE/ "
+						cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/mysql/$FILE_NAME $PATCH_PIPELINE/
+						echo "${TOMCAT_VERSION}/conf/ase/pipeline/mysql/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt	
+					elif [[ $changedFile == *.properties && $changedFile == *content*  ]];then
+						printf "prop file changed : $changedFile \n"
+						mkdir -p $PATCH_CONTENT
+						cp $MODULES/$MODULENAME/$changedFile $PATCH_CONTENT/
+						FILE_NAME=$(basename $changedFile)
+						echo "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME $PATCH_CONTENT/ "
+						cp $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME $PATCH_CONTENT/
+						echo "${TOMCAT_VERSION}/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+					fi
+				fi
+			else
+				echo "$MODULENAME/$changedFile" >> $PATCH_PATH/metadata/$MODULENAME.txt
+				((fileChanged=fileChanged+1))
+			fi
+		fi
+	done
+	printf "${RED}Number of file changed in module $MODULENAME : ${fileChanged} ${NC}  \n"
+	if [[ $fileChanged > 0 ]]; then 
+		printf "Copying ARTIFACT :${GREEN}$ARTIFACT${NC} \n"
+                if [[ $ARTIFACT == *.jar ]]; then
+		   cp $BUILD_DIST_PATH/osgi/modules/$ARTIFACT $PATCH_PATH/deploy
+		   echo "osgi/modules/$ARTIFACT" >> $PATCH_PATH/backup-file-list.txt		
+		elif [[ $ARTIFACT == *.war ]]; then
+		   cp $BUILD_DIST_PATH/osgi/war/$ARTIFACT $PATCH_PATH/deploy	
+		   echo "osgi/war/$ARTIFACT" >> $PATCH_PATH/backup-file-list.txt
+                fi
+	fi
+	cd "$WORKSPACE"
+done
+cd $PATCH_PATH
+tar -cf $PATCH_FILE_NAME --exclude=metadata * 2>/dev/null
+gzip $PATCH_FILE_NAME 2>/dev/null
+echo "Patch created successfully" 

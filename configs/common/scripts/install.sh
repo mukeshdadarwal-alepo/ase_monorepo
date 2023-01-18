@@ -38,12 +38,12 @@ else
   echo "LIFERAY_COMPANY_PERIOD_DEFAULT_PERIOD_TIME_PERIOD_ZONE: " $LIFERAY_COMPANY_PERIOD_DEFAULT_PERIOD_TIME_PERIOD_ZONE
 fi
 ####
-if [ -z "$MAX_MEMORY" ]; then
-  echo "Make sure MAX_MEMORY environment variable is set to the required max java memory value. The default value in MB is 8192"
+if [ -z "$JAVA_MAX_MEMORY" ]; then
+  echo "Make sure JAVA_MAX_MEMORY environment variable is set to the required max java memory value. The default value in MB is 8192"
   echo "Exiting .... Please set env variable"
   exit 1
 else
-  echo "MAX_MEMORY: " $MAX_MEMORY
+  echo "JAVA_MAX_MEMORY: " $JAVA_MAX_MEMORY
 fi
 ####
 if [ -z "$LIFERAY_CLUSTER_PERIOD_LINK_PERIOD_ENABLED" ]; then
@@ -257,6 +257,10 @@ configure
 ## Cleanup
 echo  -en "Cleaning up add-on liferay plugins..\n"
 sh $LIFERAY_HOME/scripts/remove_commerce_bundle_and_clean_osgi_state.sh
+
+echo  -en "Clean up for Log4j vulnerabilities ..\n"
+zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
+zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/net/JndiManager.class
 
 echo  -en "Installation completed successfully..\n"
 
