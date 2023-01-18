@@ -1185,7 +1185,7 @@ public class DataTableTag extends DataTableTagAttributes
         if (Boolean.valueOf(deleteVisible))
         {
             deleteButtonHTML = "<input id=\"" + tableIdentifier + "_delete-button\" class=\"delete-button float-right \" type=\"button\" value=\""
-                    + getLanguageValue("DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "'," + tableIdentifier
+                    + getLanguageValue(languageKeyPrefix + "_DELETE") + "\" onClick=\"javascript:confirmDelRecords('delmultiple','" + deleteURL + "'," + tableIdentifier
                     + ",'#" + formId + "','','json');\" style=\"display: none;\" />";
         }
 //        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))

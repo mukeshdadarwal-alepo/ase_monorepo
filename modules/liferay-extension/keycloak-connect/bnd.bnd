@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Keycloak Connect
 Bundle-SymbolicName: com.alepo.se.extension.keycloak
-Bundle-Version: 12.0.0
+Bundle-Version: 12.0.1
 Import-Package: !org.apache.avalon.*,\
 	!org.apache.http.*,\
 	!org.apache.log.*,\

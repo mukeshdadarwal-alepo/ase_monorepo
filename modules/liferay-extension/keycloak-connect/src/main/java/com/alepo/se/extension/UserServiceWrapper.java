@@ -52,7 +52,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.addUser() 1");
+            _logger.trace("UserServiceWrapper.addUser() 1");
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
                     firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
                     organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
@@ -78,7 +78,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.addUser() 2");
+            _logger.trace("UserServiceWrapper.addUser() 2");
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress,
                     facebookId, openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
@@ -99,7 +99,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.addUser() 3");
+            _logger.trace("UserServiceWrapper.addUser() 3");
             user = super.addUser(user);
             //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
             SystemUserExtended extendedUser = null;
@@ -122,7 +122,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.addUserWithWorkflow() 4");
+            _logger.trace("UserServiceWrapper.addUserWithWorkflow() 4");
             User user = super.addUserWithWorkflow(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName,
                     emailAddress, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
@@ -148,7 +148,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.updateUser() 1" + serviceContext.getExpandoBridgeAttributes());
+            _logger.trace("UserServiceWrapper.updateUser() 1" + serviceContext.getExpandoBridgeAttributes());
             User user = super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
                     screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName, middleName, lastName,
                     prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
@@ -175,7 +175,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.updateUser() 2" + serviceContext.getExpandoBridgeAttributes());
+            _logger.trace("UserServiceWrapper.updateUser() 2" + serviceContext.getExpandoBridgeAttributes());
             User user = super.updateUser(userId, oldPassword, newPassword1, newPassword2, passwordReset, reminderQueryQuestion, reminderQueryAnswer,
                     screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
@@ -196,7 +196,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.updatePassword ");
+            _logger.trace("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
             KeycloakUtil.getInstance().changePassword(user, password1, false);
             user = super.updatePassword(userId, password1, password2, passwordReset);
@@ -214,7 +214,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.deleteUser ");
+            _logger.trace("UserServiceWrapper.deleteUser ");
             User user = super.deleteUser(userId);
             KeycloakUtil.getInstance().deleteUser(user);
             return user;
@@ -231,7 +231,7 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
     {
         try
         {
-            _logger.info("UserServiceWrapper.deleteUser ");
+            _logger.trace("UserServiceWrapper.deleteUser ");
             user = super.deleteUser(user);
             KeycloakUtil.getInstance().deleteUser(user);
             return user;
