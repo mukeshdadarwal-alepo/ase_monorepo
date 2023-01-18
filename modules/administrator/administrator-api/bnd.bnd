@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
-Bundle-Version: 12.0.0
+Bundle-Version: 12.0.1
 Revision: HEAD
 Branch: main
 Export-Package: \
@@ -26,7 +26,8 @@ Export-Package: \
 	com.alepo.se.administrator.server.cachereload.*,\
 	com.alepo.se.administrator.cache,\
 	com.alepo.se.workflow.license,\
-	com.alepo.se.workflow.*
+	com.alepo.se.workflow.*,\
+	com.alepo.se.utils.*
 Import-Package: \
 	!com.thoughtworks.xstream.*,\
 	\

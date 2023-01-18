@@ -125,6 +125,64 @@ public class SubSystemsUtil {
 	}
 
 	/**
+	 * Returns the sub systems where subSystemId = &#63; or throws a <code>NoSuchSubSystemsException</code> if it could not be found.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems
+	 * @throws NoSuchSubSystemsException if a matching sub systems could not be found
+	 */
+	public static SubSystems findBySubSystemId(String subSystemId)
+		throws com.alepo.se.administrator.exception.NoSuchSubSystemsException {
+
+		return getPersistence().findBySubSystemId(subSystemId);
+	}
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	public static SubSystems fetchBySubSystemId(String subSystemId) {
+		return getPersistence().fetchBySubSystemId(subSystemId);
+	}
+
+	/**
+	 * Returns the sub systems where subSystemId = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching sub systems, or <code>null</code> if a matching sub systems could not be found
+	 */
+	public static SubSystems fetchBySubSystemId(
+		String subSystemId, boolean useFinderCache) {
+
+		return getPersistence().fetchBySubSystemId(subSystemId, useFinderCache);
+	}
+
+	/**
+	 * Removes the sub systems where subSystemId = &#63; from the database.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the sub systems that was removed
+	 */
+	public static SubSystems removeBySubSystemId(String subSystemId)
+		throws com.alepo.se.administrator.exception.NoSuchSubSystemsException {
+
+		return getPersistence().removeBySubSystemId(subSystemId);
+	}
+
+	/**
+	 * Returns the number of sub systemses where subSystemId = &#63;.
+	 *
+	 * @param subSystemId the sub system ID
+	 * @return the number of matching sub systemses
+	 */
+	public static int countBySubSystemId(String subSystemId) {
+		return getPersistence().countBySubSystemId(subSystemId);
+	}
+
+	/**
 	 * Caches the sub systems in the entity cache if it is enabled.
 	 *
 	 * @param subSystems the sub systems
