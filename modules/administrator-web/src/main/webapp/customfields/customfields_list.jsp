@@ -65,6 +65,9 @@
 	<searchColumnValues columnName="table.customFieldsEntity.entityName">
         =All<%=mapStringBuilder.toString() %>
 	</searchColumnValues>
+	<searchColumnCriterias columnName="table.customFieldsEntity.entityName">
+            [hidden]eq=Equals
+    </searchColumnCriterias>
 	<fnrender columnIndex="1">
 		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')">'+row['fieldName']+'</a>';
 	</fnrender>
