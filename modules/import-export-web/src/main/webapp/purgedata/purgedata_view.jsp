@@ -29,6 +29,7 @@ jQuery(document).ready(function() {
 <form id="purgeDataForm" action="<%= purgeUrl %>" method="POST">
   <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="PURGE_DATA" /></h4>
   	<div class="alepo-card-body">
+  	<br>
 		<div class="row px-4">
 			<div class="col-md-4 pb-2">
 				<div class="row">
@@ -67,12 +68,12 @@ jQuery(document).ready(function() {
 				</div>
 			</div>
 		</div>
+		<br>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<input id="delete-button"  class="delete-button"  type="submit" value="<liferay-ui:message key="CLEAN_DATA" />" 
 				onclick="return confirm('Are you sure, you want to delete records from selected table? \nThe action Cannot be reversed.');"/>
 			<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />"/>
-			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="history.back()">
 	</div>
 </form>
 </div>
