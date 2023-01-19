@@ -20,8 +20,14 @@ fi
 if [ -z "$ENVIRONMENT" ];then 
 	ENVIRONMENT="prod"
 fi
+if [ -z "$WORKSPACE" ];then 
+	echo "Make sure WORKSPACE environment variable is set, to workspace path"
+  	echo "Exiting .... Please set WORKSPACE env variable"
+  	exit 0
+fi
 TOMCAT_VERSION=tomcat-9.0.43
-WORKSPACE="/home/alepo/workspace/ase"
+#WORKSPACE="/home/alepo/workspace/ase"
+echo "WORKSPACE : $WORKSPACE "
 MODULES="$WORKSPACE/modules"
 BUILD_DIST_PATH=$WORKSPACE/build/dist
 PATCH_PATH=$WORKSPACE/build/patch
