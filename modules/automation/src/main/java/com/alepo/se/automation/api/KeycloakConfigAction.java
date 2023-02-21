@@ -32,7 +32,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-@Component(immediate = true, property = {"key=global.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
 public class KeycloakConfigAction implements LifecycleAction
 {
 
