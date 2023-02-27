@@ -49,10 +49,20 @@ public void _updateModuleBundleVersion(Project project,String branchName,String 
 		println "${project.path} = ${project.property('version')} -> ${newVersion}"
 	}else if (pluginPackageFile.exists()) {
         def bndContent = pluginPackageFile as String[]
-        def curVersions = project.property('version').tokenize(".")
-        println "WARNING: curVersions ${curVersions}"
+        def line, curVersions;
+        pluginPackageFile.withReader { reader ->
+            while ((line = reader.readLine()) != null) {
+                if (line.indexOf("Bundle-Version") == 0) {
+                    println "WARNING: curVersions ${line}"
+                    curVersions = line.split(":")[1].trim()
+                }
+            }
+        }
+        println "curVersions :${curVersions}"
+        //def curVersions = project.property('version').tokenize(".")
+        
         if (curVersions.size() != 3) {
-            println "WARNING: Non standard version ${project.property('version')} for ${project.path}"
+            println "WARNING: Non standard version ${curVersions} for ${project.path}"
         }
         def newVersion = getFinalVersion(branchName,latestTag);
         println "Project newVersion: ${newVersion} "
@@ -67,7 +77,7 @@ public void _updateModuleBundleVersion(Project project,String branchName,String 
                 }
             } 
         }
-        println "${project.path} = ${project.property('version')} -> ${newVersion}"
+        println "${project.path} = ${curVersions} -> ${newVersion}"
     }else{
         println "WARNING: No bnd.bnd or liferay-plugin-package.properties for ${project.path}"
     }
@@ -75,6 +85,10 @@ public void _updateModuleBundleVersion(Project project,String branchName,String 
 
 public String getFinalVersion(String branchName,String latestTag){
     def tempVersion = latestTag.startsWith("v")?latestTag.substring(1):latestTag;
+    if(project.property('product.version.force.update')=="true"){
+        //Create a tag with the 'product.version'
+        return project.property('product.version');
+    }
     //In case the following 'product.version.strictly.from.tag', it means the as per configuration the product version should be derived strictly from the tag. 
     //If configuration is disabled the it will allow the product version to be taken from the property 'product.version'
     if(!tempVersion.trim() && project.property('product.version.strictly.from.tag')=="true"){
@@ -100,7 +114,7 @@ public String getFinalVersion(String branchName,String latestTag){
             registrySuffix = "-${issueId[1]}-SNAPSHOT"
         }
         else if ("HEAD".equals(branchName)) {
-            registrySuffix = "-SNAPSHOT"
+            registrySuffix = ""
         }
         else {
             throw new GradleException("Unsupported branch name '${branchName}. Manage it!!")
