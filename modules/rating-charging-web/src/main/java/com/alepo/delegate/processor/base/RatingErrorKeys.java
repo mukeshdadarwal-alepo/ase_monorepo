@@ -10,7 +10,7 @@ package com.alepo.delegate.processor.base;
 /**
  * The class RatingErrorKeys provides information on rating error keys along with the error messages.
  */
-public class RatingErrorKeys extends BasicErrorCodes
+public interface RatingErrorKeys extends BasicErrorCodes
 {
 
     /** The Constant KEY_ACTIVATEBANK_FAILED. */

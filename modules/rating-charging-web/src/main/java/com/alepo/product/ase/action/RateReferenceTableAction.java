@@ -15,7 +15,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.struts.action.ActionForm;
 import org.apache.struts.action.ActionMapping;
 
-import com.alepo.action.GenericCRUDAction;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.ase.action.ActionResponseClass;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.processor.base.RatingErrorKeys;
@@ -32,13 +32,13 @@ import com.liferay.portal.util.PortalUtil;
 /**
  * The class RateReferenceTableAction is used to process the action request on rate reference table and display the response accordingly.
  */
-public class RateReferenceTableAction extends GenericCRUDAction
+public class RateReferenceTableAction extends GenericCRUDPortlet
 {
 
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericCRUDAction#processCreate(javax.portlet.ActionRequest,
+     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processCreate(javax.portlet.ActionRequest,
      * java.lang.Class)
      */
     @Override
@@ -92,7 +92,7 @@ public class RateReferenceTableAction extends GenericCRUDAction
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericCRUDAction#processDelete(javax.portlet.ActionRequest,
+     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(javax.portlet.ActionRequest,
      * java.lang.Class)
      */
     @Override
@@ -134,7 +134,7 @@ public class RateReferenceTableAction extends GenericCRUDAction
      * javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
      */
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+    public void serveResource( ResourceRequest actionRequest,
             ResourceResponse actionResponse) throws AlepoCustomException
     {
         PrintWriter out;

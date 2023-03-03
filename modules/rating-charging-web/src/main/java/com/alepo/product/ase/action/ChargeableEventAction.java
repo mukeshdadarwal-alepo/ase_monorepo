@@ -14,7 +14,7 @@ import java.util.Map;
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
-import com.alepo.action.GenericCRUDAction;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.ase.action.ActionResponseClass;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.processor.base.AdminErrorCodes;
@@ -40,7 +40,7 @@ import com.liferay.portal.kernel.util.StringPool;
 /**
  * The class ChargeableEventAction extends a generic action to identify the exact chargeable event to add, update or change.
  */
-public class ChargeableEventAction extends GenericCRUDAction
+public class ChargeableEventAction extends GenericCRUDPortlet
 {
 
     /** The logger. */
@@ -63,7 +63,7 @@ public class ChargeableEventAction extends GenericCRUDAction
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.action.GenericCRUDAction#processSpecific(javax.portlet.ActionRequest,
+     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processSpecific(javax.portlet.ActionRequest,
      * javax.portlet.PortletURL, java.lang.Class)
      */
     @Override
@@ -129,7 +129,7 @@ public class ChargeableEventAction extends GenericCRUDAction
 
 
     /* (non-Javadoc)
-     * @see com.alepo.action.GenericCRUDAction#processDelete(ActionRequest, Class)
+     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(ActionRequest, Class)
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {

@@ -37,7 +37,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringPool;
 import com.liferay.portal.struts.ActionConstants;
-import com.liferay.portal.struts.PortletAction;
+import com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet;
 import com.liferay.portal.util.PortalUtil;
 
 
@@ -45,7 +45,7 @@ import com.liferay.portal.util.PortalUtil;
 /**
  * The class AVPUtilAction is used to manage the key value pair of PCRF.
  */
-public class AVPUtilAction extends PortletAction
+public class AVPUtilAction extends MVCPortlet
 {
 
     /** The Constant logger. */
@@ -55,11 +55,11 @@ public class AVPUtilAction extends PortletAction
     /*
      * (non-Javadoc)
      * 
-     * @see com.liferay.portal.struts.PortletAction#processAction(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
+     * @see com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#processAction(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
      * javax.portlet.PortletConfig, javax.portlet.ActionRequest, javax.portlet.ActionResponse)
      */
     @Override
-    public void processAction(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ActionRequest req, ActionResponse res)
+    public void processAction( ActionRequest req, ActionResponse res)
             throws Exception
     {
         PortalUtil.getHttpServletResponse(res).setContentType("application/json");
@@ -199,11 +199,11 @@ public class AVPUtilAction extends PortletAction
     /*
      * (non-Javadoc)
      * 
-     * @see com.liferay.portal.struts.PortletAction#render(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
+     * @see com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#render(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
      * javax.portlet.PortletConfig, javax.portlet.RenderRequest, javax.portlet.RenderResponse)
      */
     @Override
-    public ActionForward render(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, RenderRequest req, RenderResponse renderResponse)
+    public ActionForward render( RenderRequest req, RenderResponse renderResponse)
             throws Exception
     {
         String cmd = req.getParameter("CMD");

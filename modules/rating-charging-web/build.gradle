@@ -57,4 +57,5 @@ dependencies {
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
+	compileInclude group: 'org.json', name: 'json', version: '20210307'
 }
