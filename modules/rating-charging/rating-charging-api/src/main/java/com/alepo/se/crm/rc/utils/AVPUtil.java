@@ -93,7 +93,7 @@ public final class AVPUtil
         List treeMap = new ArrayList();
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(MessageAttributes.class)
+            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
             List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
             Map childAttr = new HashMap();
@@ -126,7 +126,7 @@ public final class AVPUtil
         List treeMap = new ArrayList();
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(MessageAttributes.class)
+            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName))
                     .add(PropertyFactoryUtil.forName("formId").eq(formId));
             List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
@@ -159,7 +159,7 @@ public final class AVPUtil
     private List getChildMap(String vendorName, long parentIndex) throws SystemException
     {
         List treeMap = new ArrayList();
-        DynamicQuery query = DynamicQueryFactoryUtil.forClass(MessageAttributes.class)
+        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("parentAttributeId").eq(parentIndex)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
         List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
         Map childAttr = new HashMap();
@@ -183,7 +183,7 @@ public final class AVPUtil
     public JSONArray getVendorAttributeList() throws SystemException
     {
         JSONArray methodNameArray = JSONFactoryUtil.createJSONArray();
-        DynamicQuery querylist = DynamicQueryFactoryUtil.forClass(MessageAttributes.class).add(RestrictionsFactoryUtil.isNotNull(VENDORID))
+        DynamicQuery querylist = MessageAttributesLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.isNotNull(VENDORID))
                 .setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property(VENDORID)));
         List<Object> vendors = MessageAttributesLocalServiceUtil.dynamicQuery(querylist);
         for (Object vendor : vendors)
@@ -284,7 +284,7 @@ public final class AVPUtil
         if (fileType.equalsIgnoreCase("CHARGINGEVENT"))
         {
             com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("priority");
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ChargeableEvent.class).addOrder(defaultOrder);
+            DynamicQuery query = ChargeableEventLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
             List<Object> chargeableLua = ChargeableEventLocalServiceUtil.dynamicQuery(query);
             if (chargeableLua != null && !chargeableLua.isEmpty())
             {

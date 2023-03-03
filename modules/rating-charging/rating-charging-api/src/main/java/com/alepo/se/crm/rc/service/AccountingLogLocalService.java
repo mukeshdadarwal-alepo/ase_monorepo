@@ -16,7 +16,6 @@ package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.crm.rc.model.AccountingLog;
 import com.alepo.se.crm.rc.service.persistence.AccountingLogPK;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
@@ -33,7 +32,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;

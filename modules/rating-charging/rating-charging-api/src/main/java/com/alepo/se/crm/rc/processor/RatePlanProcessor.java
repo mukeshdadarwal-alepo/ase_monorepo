@@ -3,8 +3,8 @@
  */
 package com.alepo.se.crm.rc.processor;
 
-import static com.alepo.se.crm.rc.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.se.crm.rc.processor.base.BasicErrorCodes.KEY_UNKNOWN_ERROR;
+import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_UNKNOWN_ERROR;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -199,7 +199,7 @@ public class RatePlanProcessor extends GenericEntityProcessor
                 // case1 2: changing rating method from Nontimebased to none
                 // delete existing rate plan periods for this rate plan.
                 logger_.debug("deleting existing rate plan periods as Rating method changed from Time Band Based to other(None or Nontimebased)");
-                List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(RatePlanPeriod.class)
+                List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery()
                         .add(RestrictionsFactoryUtil.eq("primaryKey.ratePlanIndex", (int)ratePlanIndex)));
                 if (ratePlanPeriodList.size() != 0)
                 {

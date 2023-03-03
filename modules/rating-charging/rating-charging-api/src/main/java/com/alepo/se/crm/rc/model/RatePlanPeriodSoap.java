@@ -17,7 +17,6 @@ package com.alepo.se.crm.rc.model;
 import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 

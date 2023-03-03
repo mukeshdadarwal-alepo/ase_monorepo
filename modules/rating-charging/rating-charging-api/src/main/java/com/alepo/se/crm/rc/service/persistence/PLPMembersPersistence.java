@@ -16,7 +16,6 @@ package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.exception.NoSuchPLPMembersException;
 import com.alepo.se.crm.rc.model.PLPMembers;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;

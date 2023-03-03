@@ -17,7 +17,6 @@ package com.alepo.se.crm.rc.model;
 import com.alepo.se.crm.rc.service.persistence.PLPMembersPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;

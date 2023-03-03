@@ -3,9 +3,8 @@
  */
 package com.alepo.se.crm.rc.processor;
 
-import static com.alepo.se.crm.rc.processor.base.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
 
-import com.alepo.product.ase.model.impl.RatePlanPeriodImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
 import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
@@ -15,7 +14,6 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -63,10 +61,10 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         int holidayPolicyIndex = 0;
         int start = 0, end = 0;
         String ratePlanIndex = "";
-        RatePlanPeriod entityImpl = new RatePlanPeriodImpl();
+        RatePlanPeriod entityImpl = RatePlanPeriodLocalServiceUtil.createRatePlanPeriod(null);
         RatePlanPeriodPK objRatePlanPeriodPK = new RatePlanPeriodPK();
         boolean periodOverlapFlag = false;
-        DynamicQuery ratePlanPeriodQuery = DynamicQueryFactoryUtil.forClass(RatePlanPeriod.class);
+        DynamicQuery ratePlanPeriodQuery = RatePlanPeriodLocalServiceUtil.dynamicQuery();
         Double daysOfWeek = new Double(0.0);
         try
         {
@@ -431,7 +429,7 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         boolean isPeriodOverlap = false;
         try
         {
-            objRatePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(RatePlanPeriod.class).add(
+            objRatePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery().add(
                     PropertyFactoryUtil.forName("primaryKey.ratePlanIndex").eq(Integer.parseInt(ratePlanIndex))));
             if (objRatePlanPeriodList != null && !objRatePlanPeriodList.isEmpty())
             {
