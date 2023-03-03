@@ -18,7 +18,7 @@
 	actionURL1.setParameter("ENTITY", "com.alepo.product.ase.model.ChargeableEvent");
 	
 	List<ChargeableEvent> listChargeableEvent = new ArrayList<ChargeableEvent>();
-	DynamicQuery eventQuery = DynamicQueryFactoryUtil.forClass(ChargeableEvent.class).addOrder(OrderFactoryUtil.asc("eventName"));
+	DynamicQuery eventQuery = ChargeableEventLocalServiceUtil.dynamicQuery().addOrder(OrderFactoryUtil.asc("eventName"));
 	List results = ChargeableEventLocalServiceUtil.dynamicQuery(eventQuery, 0, ChargeableEventLocalServiceUtil.getChargeableEventsCount());
 	
 	for(Object obj:results)

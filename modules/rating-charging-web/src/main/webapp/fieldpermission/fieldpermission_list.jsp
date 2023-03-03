@@ -130,7 +130,7 @@ document.getElementById("text:"+id).style.display="none";
 	List<PortletFieldsTable> listPortletFields=new ArrayList<PortletFieldsTable>();
 	Map<Long, String> fieldTypeMap=new HashMap<Long, String>();
 	TreeMap<Long, String> fieldMap=new TreeMap<Long, String>();
-	DynamicQuery queryPortletFieldsTable=DynamicQueryFactoryUtil.forClass(PortletFieldsTable.class).
+	DynamicQuery queryPortletFieldsTable=PortletFieldsTableLocalServiceUtil.dynamicQuery().
 			add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar)).addOrder(OrderFactoryUtil.asc("controllType"));
 			List<Object> listPortletFieldsTable=new ArrayList<Object>();
 			listPortletFieldsTable=PortletFieldsTableLocalServiceUtil.dynamicQuery(queryPortletFieldsTable);
@@ -149,7 +149,7 @@ document.getElementById("text:"+id).style.display="none";
 	//System.out.println("field: "+entry2.getKey()+" value: "+entry2.getValue());
 	}
 	Map<String, String> fieldPermissionMap=new HashMap<String, String>();		
-	DynamicQuery queryPortletFieldsPermission=DynamicQueryFactoryUtil.forClass(PortletFieldsPermission.class).
+	DynamicQuery queryPortletFieldsPermission=PortletFieldsPermissionLocalServiceUtil.dynamicQuery().
 		add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar));
 		List<Object> listPortletFieldsPermission=new ArrayList<Object>();
 		listPortletFieldsPermission=PortletFieldsPermissionLocalServiceUtil.dynamicQuery(queryPortletFieldsPermission);

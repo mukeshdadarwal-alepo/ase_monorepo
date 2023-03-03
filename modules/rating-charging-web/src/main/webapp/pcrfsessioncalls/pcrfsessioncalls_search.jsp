@@ -139,4 +139,3 @@
 	<input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#pcrfSearchsessionCalls','#pcrfSessioncalls_list');" />
 </form>
 
-

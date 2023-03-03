@@ -19,7 +19,7 @@
 <%
 	Map<String, String> banksMap  = new HashMap<String, String>();
 	Map<String, String> banksCategoryMap1  = new HashMap<String, String>();
-	DynamicQuery Bankquery = DynamicQueryFactoryUtil.forClass(BankTypes.class);
+	DynamicQuery Bankquery = BankTypesLocalServiceUtil.dynamicQuery();
 	List<BankTypes> bankTypesList = (List) BankTypesLocalServiceUtil.dynamicQuery(Bankquery);
      for (BankTypes bankTypes : bankTypesList)
      	{

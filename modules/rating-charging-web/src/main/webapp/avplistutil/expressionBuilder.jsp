@@ -25,7 +25,7 @@ List<RequestType> lstRequestType = RequestTypeLocalServiceUtil.getRequestTypes(0
 
 	com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("bankTypeIndex");
 	Object[] bankCategoryArray = {new Integer(2), new Integer(3)};
-	DynamicQuery bankNameQuery = DynamicQueryFactoryUtil.forClass(BankTypes.class).add(PropertyFactoryUtil.forName("bankCategory").in(bankCategoryArray)).addOrder(defaultOrder);
+	DynamicQuery bankNameQuery = BankTypesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("bankCategory").in(bankCategoryArray)).addOrder(defaultOrder);
 	List<Object> bankTypesList1 = BankTypesLocalServiceUtil.dynamicQuery(bankNameQuery);
 	
 	Map<String,String> systemFunctionsObj = ConfUtil.getInstance().getKeyValues("SystemFunction", "admin.conf");

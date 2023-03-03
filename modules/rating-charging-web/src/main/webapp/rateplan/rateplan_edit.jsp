@@ -67,7 +67,7 @@
 	callRateURL.setParameter("struts_action", "/ase/voiceratenames_action");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(RatePlanPeriod.class)
+	List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery()
 	        .add(RestrictionsFactoryUtil.eq("primaryKey.ratePlanIndex", new Long(ratePlanIndex).intValue())));
 	
 	if(ratePlanPeriodList.size() != 0)

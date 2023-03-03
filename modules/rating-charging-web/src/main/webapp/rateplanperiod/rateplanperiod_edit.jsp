@@ -52,7 +52,7 @@
 	
 	
 	List<Object> rateplanperiodList = RatePlanPeriodLocalServiceUtil.dynamicQuery
-				(DynamicQueryFactoryUtil.forClass(RatePlanPeriod.class)
+				(RatePlanPeriodLocalServiceUtil.dynamicQuery()
 				.add(RestrictionsFactoryUtil.eq("primaryKey.ratePlanIndex", Integer.parseInt(ratePlanIndexRPP)))
 				.add(RestrictionsFactoryUtil.eq("primaryKey.startTime", Integer.parseInt(String.valueOf(starttime))))
 				.add(RestrictionsFactoryUtil.eq("primaryKey.daysInWeek", Integer.parseInt(String.valueOf(daysinweek))))

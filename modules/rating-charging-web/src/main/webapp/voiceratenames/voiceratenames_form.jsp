@@ -10,7 +10,7 @@
     String strutsPath = "/ase/voiceratenames_action";
     String mode = GetterUtil.getString(request.getParameter("mode"));
     long recId = GetterUtil.getLong(request.getParameter("recId"));
-    ZoneRateNames zoneRateNames = new ZoneRateNamesImpl();
+    ZoneRateNames zoneRateNames = ZoneRateNamesLocalServiceUtil.createZoneRateNames(null);
     zoneRateNames.setZoneRateID(0L);
     PortletURL createURL = null;
     createURL = renderResponse.createActionURL();

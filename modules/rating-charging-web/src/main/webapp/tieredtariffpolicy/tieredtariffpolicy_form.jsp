@@ -270,4 +270,3 @@
 		<jsp:include page="../tieredtariff/tieredtariff_list.jsp"></jsp:include>
 	</div>
 </fieldset>
-

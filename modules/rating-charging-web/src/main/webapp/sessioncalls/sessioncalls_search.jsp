@@ -176,4 +176,3 @@
     <input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchsessionCalls','#sessioncalls_list');" />
 </form>
 
-
