@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Rating-Charging">
+        <portlet id="sessions"/>
+        <portlet id="sessioncalls"/>
+        <portlet id="ocssessioncalls"/>
+        <portlet id="pcrfsessioncalls"/>
+        <portlet id="plpmember"/>
+        <portlet id="banktypes"/>
+        <portlet id="chargeableevent"/>
+        <portlet id="cug"/>
+        <portlet id="cugmember"/>
+        <portlet id="avputil"/>
+        <portlet id="tieredtariff"/>
+        <portlet id="tieredtariffpolicy"/>
+        <portlet id="rateplan"/>
+        <portlet id="rateplanperiod"/>
+        <portlet id="ratereferencetable"/>
+        <portlet id="voicerates"/>
+        <portlet id="voiceratenames"/>
+        <portlet id="publicholidays"/>
+        <portlet id="holidaypolicy"/>
+        <portlet id="subscription"/>
+    </category>
+</display>
