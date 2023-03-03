@@ -3,9 +3,6 @@
  */
 package com.alepo.product.ase.utils;
 
-import org.apache.log4j.Logger;
-
-
 // TODO: Auto-generated Javadoc
 /**
  * The class TimeConversionUtil converts time into different units. For example, hour into second or second into minute.

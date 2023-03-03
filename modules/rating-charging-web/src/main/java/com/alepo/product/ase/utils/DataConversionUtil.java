@@ -3,12 +3,9 @@
  */
 package com.alepo.product.ase.utils;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+
 import java.util.Map;
-
-import org.apache.log4j.Logger;
-
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 // TODO: Auto-generated Javadoc

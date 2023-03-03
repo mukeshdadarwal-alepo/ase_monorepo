@@ -3,9 +3,9 @@
  */
 package com.alepo.product.ase.utils;
 
-import java.util.Comparator;
-
 import com.alepo.product.ase.model.ChargeableEvent;
+
+import java.util.Comparator;
 
 
 // TODO: Auto-generated Javadoc

@@ -3,14 +3,12 @@
  */
 package com.alepo.product.ase.utils;
 
-import java.util.List;
-
-import org.apache.log4j.Logger;
-
 import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.List;
 
 
 // TODO: Auto-generated Javadoc

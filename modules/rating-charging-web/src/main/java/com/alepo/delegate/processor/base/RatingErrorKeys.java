@@ -3,8 +3,7 @@
  */
 package com.alepo.delegate.processor.base;
 
-
-
+import com.alepo.se.utils.constants.BasicErrorCodes;
 
 // TODO: Auto-generated Javadoc
 /**

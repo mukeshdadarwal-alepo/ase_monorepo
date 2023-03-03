@@ -1,10 +1,21 @@
 package com.alepo.product.ase.action;
 
+import com.alepo.delegate.processor.base.RatingErrorKeys;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.util.tools.ajax.RateReferenceTableSQLAjaxProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.io.IOException;
 import java.io.PrintWriter;
 
 import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
 import javax.portlet.PortletContext;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
@@ -12,20 +23,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionMapping;
-
-import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.util.tools.ajax.GenericAjaxProcessor;
-import com.alepo.util.tools.ajax.RateReferenceTableSQLAjaxProcessor;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.util.PortalUtil;
 
 
 // TODO: Auto-generated Javadoc
