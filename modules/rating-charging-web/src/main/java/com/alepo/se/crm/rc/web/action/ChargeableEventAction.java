@@ -16,6 +16,7 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -37,23 +38,20 @@ import javax.portlet.PortletURL;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ChargeableEventAction extends a generic action to identify the exact chargeable event to add, update or change.
+ * The class ChargeableEventAction extends a generic action to identify the exact
+ * chargeable event to add, update or change.
  */
 public class ChargeableEventAction extends GenericCRUDPortlet
 {
 
     /** The logger. */
     protected final static Log LOGGER = LogFactoryUtil.getLog(ChargeableEventAction.class);
-    
     /** The Constant CHARGINGEVENT. */
     private static final String CHARGINGEVENT = "CHARGINGEVENT";
-    
     /** The Constant CHARGINGLUAFILENAME. */
     private static final String CHARGINGLUAFILENAME = "CHARGINGLUAFILENAME";
-    
     /** The Constant OCSCLUSTERNAME. */
     private static final String OCSCLUSTERNAME = "ocsclustername";
-    
     /** The Constant LUA_FILE_WRITE_FAILED. */
     private static final String LUA_FILE_WRITE_FAILED = "Failed to write lua file :";
 
@@ -62,8 +60,8 @@ public class ChargeableEventAction extends GenericCRUDPortlet
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processSpecific(javax.portlet
+     * .ActionRequest, javax.portlet.PortletURL, java.lang.Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity)
@@ -127,8 +125,12 @@ public class ChargeableEventAction extends GenericCRUDPortlet
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(ActionRequest, Class)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(ActionRequest,
+     * Class)
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -172,8 +174,8 @@ public class ChargeableEventAction extends GenericCRUDPortlet
             }
             else
             {
-                ae = new AlepoCustomException("DELETE_" + entity.getSimpleName(), RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT, "Could not delete "
-                        + notDeletedRecords + " Records.");
+                ae = new AlepoCustomException("DELETE_" + entity.getSimpleName(), RatingErrorKeys.KEY_SERVICEOPTIONS_DEPENDENT,
+                        "Could not delete " + notDeletedRecords + " Records.");
             }
             return new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage());
         }
@@ -210,7 +212,10 @@ public class ChargeableEventAction extends GenericCRUDPortlet
                     {
                         int priority = Integer.parseInt(req.getParameter(parameterName));
                         chargeableEvent.setPriority(priority);
-                        ChargeableEventLocalServiceUtil.updateChargeableEvent(chargeableEvent, true);
+                        // TODO:CRM FEATURE_TEST
+                        // ChargeableEventLocalServiceUtil.updateChargeableEvent(chargeableEvent,
+                        // true);
+                        ChargeableEventLocalServiceUtil.updateChargeableEvent(chargeableEvent);
                     }
                 }
             }

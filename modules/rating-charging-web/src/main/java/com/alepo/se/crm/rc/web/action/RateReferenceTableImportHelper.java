@@ -4,10 +4,12 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.utils.io.FileUtils;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.tools.sql.DBUtil;
 
 import java.io.File;
 import java.io.IOException;
@@ -105,8 +107,8 @@ public class RateReferenceTableImportHelper
         }
         else if (importFail > 0 && importPass > 0)
         {
-            actionResposeClass.setStatusKey("ImportContentRate", RatingErrorKeys.KEY_CONTENT_RATE_IMPORT_FAILED_PASSED,
-                    importFail + StringPool.BLANK, importPass + StringPool.BLANK);
+            actionResposeClass.setStatusKey("ImportContentRate", RatingErrorKeys.KEY_CONTENT_RATE_IMPORT_FAILED_PASSED, importFail + StringPool.BLANK,
+                    importPass + StringPool.BLANK);
         }
         return actionResposeClass;
     }
@@ -120,18 +122,21 @@ public class RateReferenceTableImportHelper
      */
     public void createContentRateTable(String referenceTableName) throws SystemException
     {
-        if(DBUtil.getInstance().getType().equals("oracle")){
+        if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+        {
             logger.debug("creating oracel specific tables");
             createOracleContentRateTable(referenceTableName);
-        }else{
+        }
+        else
+        {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
-                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ," +
-                    "RATE2 DOUBLE NOT NULL ," + "RATE3 DOUBLE NOT NULL ," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
+                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ," + "RATE2 DOUBLE NOT NULL ,"
+                    + "RATE3 DOUBLE NOT NULL ," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
         }
-       
     }
+
 
     /**
      * Creates the content rate table for Oracle.
@@ -141,48 +146,41 @@ public class RateReferenceTableImportHelper
      */
     private void createOracleContentRateTable(String referenceTableName) throws SystemException
     {
-        try{
+        try
+        {
             String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL," + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
-                    + "CATEGORY VARCHAR2(100) NOT NULL," + "DESCRIPTION VARCHAR2(400)," + "RATE NUMBER ( 38, 6) NOT NULL," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
+                    + "CATEGORY VARCHAR2(100) NOT NULL," + "DESCRIPTION VARCHAR2(400)," + "RATE NUMBER ( 38, 6) NOT NULL,"
+                    + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " )";
             logger.debug("create table query : " + _createQuery);
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
             String sequenceIdentifier = referenceTableName + "_seq";
-            String sequenceQuery = "create sequence "  + sequenceIdentifier + " start with 1 increment by 1";
+            String sequenceQuery = "create sequence " + sequenceIdentifier + " start with 1 increment by 1";
             logger.debug("create secquence query : " + sequenceQuery);
             CustomQueryLocalServiceUtil.queryExecute(sequenceQuery, null);
             String triggerIdentifier = referenceTableName + "_trigger";
-            String triggerQuery = "CREATE TRIGGER " + triggerIdentifier +
-                        " BEFORE INSERT OR UPDATE ON " + referenceTableName + 
-                        " FOR EACH ROW " +
-                        " DECLARE " +
-                        "    iCounter "+referenceTableName +".SERVICECATEGORYINDEX%TYPE; " +
-                        "     cannot_change_counter EXCEPTION; " +
-                        " BEGIN " + 
-                        "     IF INSERTING THEN " +
-                        "         Select " +sequenceIdentifier + ".NEXTVAL INTO iCounter FROM Dual; " +
-                        "         :percentageParams iCounter;" +
-                        "     END IF;" +
-                        " EXCEPTION" +
-                        "      WHEN cannot_change_counter THEN" +
-                        "          raise_application_error(-20000, 'Cannot Change Counter Value');" +
-                        " END;";
-            
-           /* String triggerQuery =  "create or replace trigger " + triggerIdentifier +
-                                    " before insert on " +referenceTableName + " for each row " +
-                                    " when (new.SERVICECATEGORYINDEX is null)" + 
-                                    " begin " +
-                                    " select " + sequenceIdentifier + ".nextval into :new.SERVICECATEGORYINDEX from dual;"+
-                                    " end; ";*/
+            String triggerQuery = "CREATE TRIGGER " + triggerIdentifier + " BEFORE INSERT OR UPDATE ON " + referenceTableName + " FOR EACH ROW "
+                    + " DECLARE " + "    iCounter " + referenceTableName + ".SERVICECATEGORYINDEX%TYPE; " + "     cannot_change_counter EXCEPTION; "
+                    + " BEGIN " + "     IF INSERTING THEN " + "         Select " + sequenceIdentifier + ".NEXTVAL INTO iCounter FROM Dual; "
+                    + "         :percentageParams iCounter;" + "     END IF;" + " EXCEPTION" + "      WHEN cannot_change_counter THEN"
+                    + "          raise_application_error(-20000, 'Cannot Change Counter Value');" + " END;";
+            /*
+             * String triggerQuery = "create or replace trigger " + triggerIdentifier +
+             * " before insert on " +referenceTableName + " for each row " +
+             * " when (new.SERVICECATEGORYINDEX is null)" + " begin " + " select " +
+             * sequenceIdentifier + ".nextval into :new.SERVICECATEGORYINDEX from dual;"+
+             * " end; ";
+             */
             logger.debug("create trigger query : " + triggerQuery);
-            Map<String, Object> filters = new HashMap<String,Object>();
+            Map<String, Object> filters = new HashMap<String, Object>();
             filters.put("percentageParams", ":new.SERVICECATEGORYINDEX :=");
-            CustomQueryLocalServiceUtil.queryExecute(triggerQuery, filters );
+            CustomQueryLocalServiceUtil.queryExecute(triggerQuery, filters);
             CustomQueryLocalServiceUtil.queryExecute("commit;", null);
-        }catch(Exception e){
+        }
+        catch (Exception e)
+        {
             logger.error("Failed to create table/trigger -- " + e.getMessage());
             logger.trace(e);
         }
-        
     }
 }

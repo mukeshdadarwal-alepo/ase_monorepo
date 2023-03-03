@@ -17,6 +17,7 @@ import java.io.PrintWriter;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletContext;
+import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.servlet.http.HttpServletRequest;
@@ -27,7 +28,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class RateReferenceTableAction is used to process the action request on rate reference table and display the response accordingly.
+ * The class RateReferenceTableAction is used to process the action request on rate
+ * reference table and display the response accordingly.
  */
 public class RateReferenceTableAction extends GenericCRUDPortlet
 {
@@ -35,8 +37,9 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processCreate(javax.portlet.ActionRequest,
-     * java.lang.Class)
+     * @see
+     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processCreate(javax.portlet.
+     * ActionRequest, java.lang.Class)
      */
     @Override
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -89,8 +92,9 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(javax.portlet.ActionRequest,
-     * java.lang.Class)
+     * @see
+     * com.alepo.se.administrator.portlet.GenericCRUDPortlet#processDelete(javax.portlet.
+     * ActionRequest, java.lang.Class)
      */
     @Override
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -131,8 +135,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
      * javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
      */
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws AlepoCustomException
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
         PrintWriter out;
         try
@@ -157,13 +160,16 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 out.print(new GenericAjaxProcessor(request, Class.forName(request.getParameter("modelClass"))).processRequest());
             }
         }
+        //TODO:CRM Exception check
         catch (IOException e)
         {
-            throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            //throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
         catch (Exception e)
         {
-            throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            //throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
     }
 }

@@ -6,6 +6,7 @@ package com.alepo.se.crm.rc.web.action;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.rc.utils.AVPUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -31,6 +32,7 @@ import java.util.TreeMap;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.ActionResponse;
+import javax.portlet.PortletException;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
@@ -51,12 +53,14 @@ public class AVPUtilAction extends MVCPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#processAction(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.ActionRequest, javax.portlet.ActionResponse)
+     * @see
+     * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#processAction(org.apache.
+     * struts.action.ActionMapping, org.apache.struts.action.ActionForm,
+     * javax.portlet.PortletConfig, javax.portlet.ActionRequest,
+     * javax.portlet.ActionResponse)
      */
     @Override
-    public void processAction( ActionRequest req, ActionResponse res)
-            throws Exception
+    public void processAction(ActionRequest req, ActionResponse res) throws IOException, PortletException
     {
         PortalUtil.getHttpServletResponse(res).setContentType("application/json");
         PortalUtil.getHttpServletResponse(res).setHeader("Cache-Control", "no-store");
@@ -133,14 +137,14 @@ public class AVPUtilAction extends MVCPortlet
                 obj.put("statusText", systemException.getMessage());
             }
         }
-        if (StringUtils.isEmpty(forward))
+        /*if (StringUtils.isEmpty(forward))
         {
             setForward(req, ActionConstants.COMMON_NULL);
         }
         else
         {
             setForward(req, forward);
-        }
+        }*/
         pw.write(obj.toString());
         pw.close();
     }
@@ -192,15 +196,17 @@ public class AVPUtilAction extends MVCPortlet
     }
 
 
-    /*
+    /* TODO:CRM FEATURE_CHECK render method test
      * (non-Javadoc)
      * 
-     * @see com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#render(org.apache.struts.action.ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.RenderRequest, javax.portlet.RenderResponse)
-     */
+     * @see
+     * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#render(org.apache.struts.
+     * action.ActionMapping, org.apache.struts.action.ActionForm,
+     * javax.portlet.PortletConfig, javax.portlet.RenderRequest,
+     * javax.portlet.RenderResponse)
+     
     @Override
-    public ActionForward render( RenderRequest req, RenderResponse renderResponse)
-            throws Exception
+    public ActionForward render(RenderRequest req, RenderResponse renderResponse) throws Exception
     {
         String cmd = req.getParameter("CMD");
         if (!StringUtils.isEmpty(cmd))
@@ -209,5 +215,5 @@ public class AVPUtilAction extends MVCPortlet
         }
         else
             return mapping.findForward("ase.avputil" + ".view");
-    }
+    }*/
 }
