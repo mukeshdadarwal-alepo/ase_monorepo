@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.TieredTariffPolicy;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
@@ -35,7 +36,6 @@ import com.alepo.se.crm.rc.service.persistence.TieredTariffPersistence;
 import com.alepo.se.crm.rc.service.persistence.TieredTariffPolicyPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRateNamesPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRatesPersistence;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -62,9 +62,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Field;
-
 import java.util.List;
 
 import javax.sql.DataSource;

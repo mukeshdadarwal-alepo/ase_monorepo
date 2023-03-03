@@ -22,7 +22,6 @@ import com.alepo.se.crm.rc.model.impl.RatePlanPeriodModelImpl;
 import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
 import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPersistence;
 import com.alepo.se.crm.rc.service.persistence.impl.constants.ratingchargingPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -45,9 +44,7 @@ import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

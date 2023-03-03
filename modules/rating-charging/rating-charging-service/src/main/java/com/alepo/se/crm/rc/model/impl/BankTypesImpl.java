@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.model.impl;
 
+import com.alepo.se.crm.rc.processor.base.BankCategory;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 

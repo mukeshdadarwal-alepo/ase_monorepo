@@ -22,7 +22,6 @@ import com.alepo.se.crm.rc.model.impl.CUGMembersModelImpl;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
 import com.alepo.se.crm.rc.service.persistence.impl.constants.ratingchargingPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -43,7 +42,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

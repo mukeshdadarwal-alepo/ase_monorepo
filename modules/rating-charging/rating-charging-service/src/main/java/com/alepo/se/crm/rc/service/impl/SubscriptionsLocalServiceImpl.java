@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -22,6 +19,8 @@ import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.SubscriptionsLocalServiceBaseImpl;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -35,31 +34,33 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the subscriptions local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.SubscriptionsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.rc.service.SubscriptionsLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see SubscriptionsLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.Subscriptions",
-	service = AopService.class
-)
-public class SubscriptionsLocalServiceImpl
-	extends SubscriptionsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.Subscriptions", service = AopService.class)
+public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBaseImpl
+{
 
     /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(SubscriptionsLocalServiceImpl.class);
     /** The Constant SQL_QUERIES. */
-    private static final List<String> SQL_QUERIES = Collections.unmodifiableList(Arrays
-            .asList("INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*,[SYSTEM_DATE] AS HISTORYDATE FROM SUBSCRIPTIONS"
+    private static final List<String> SQL_QUERIES = Collections
+            .unmodifiableList(Arrays.asList("INSERT INTO SUBSCRIPTIONSHISTORY SELECT SUBSCRIPTIONS.*,[SYSTEM_DATE] AS HISTORYDATE FROM SUBSCRIPTIONS"
                     + " WHERE SUBSCRIPTIONINDEX = '[SUBSCRIPTIONINDEX]'"));
 
 
@@ -74,8 +75,8 @@ public class SubscriptionsLocalServiceImpl
     {
         try
         {
-            DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery().add(
-                    PropertyFactoryUtil.forName("subscriberId").eq(subscriberIndex + ""));
+            DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("subscriberId").eq(subscriberIndex + ""));
             List<Subscriptions> list = (List) SubscriptionsLocalServiceUtil.dynamicQuery(dynamicQuery, 0, 1);
             if (list != null && list.size() > 0)
             {
@@ -93,9 +94,8 @@ public class SubscriptionsLocalServiceImpl
     /*
      * (non-Javadoc)
      * 
-     * @see
-     * com.alepo.product.ase.service.base.SubscriptionsLocalServiceBaseImpl#addSubscriptions
-     * (com.alepo.product.ase.model.Subscriptions)
+     * @see com.alepo.product.ase.service.base.SubscriptionsLocalServiceBaseImpl#
+     * addSubscriptions (com.alepo.product.ase.model.Subscriptions)
      */
     @Override
     public Subscriptions addSubscriptions(Subscriptions subscriptions) throws SystemException, AlepoRollBackException
@@ -118,7 +118,8 @@ public class SubscriptionsLocalServiceImpl
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "MSISDN/IMSI/User_nai/Sip_uri");
         }
-        Subscriptions updateSubscriptions = super.updateSubscriptions(subscriptions, merge);
+        // TODO : FEATURE CHECK
+        Subscriptions updateSubscriptions = super.updateSubscriptions(subscriptions);
         return fetchFromDatabase(updateSubscriptions);
     }
 
@@ -161,7 +162,7 @@ public class SubscriptionsLocalServiceImpl
     {
         String updatedQuery = query;
         String dateSQL = "sysdate";
-        if (DBUtil.getInstance().getType().equalsIgnoreCase(DBUtil.TYPE_MYSQL))
+        if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB || DBManagerUtil.getDB().getDBType() == DBType.MYSQL)
         {
             dateSQL = "now()";
         }
@@ -190,22 +191,22 @@ public class SubscriptionsLocalServiceImpl
         DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery();
         if (StringUtils.isNotBlank(subscriptions.getMsisdn()))
         {
-            _logger.debug("Finding subscription with MSISDN : "+subscriptions.getMsisdn());
+            _logger.debug("Finding subscription with MSISDN : " + subscriptions.getMsisdn());
             dynamicQuery.add(PropertyFactoryUtil.forName("msisdn").eq(subscriptions.getMsisdn()));
         }
         if (StringUtils.isNotBlank(subscriptions.getImsi()))
         {
-            _logger.debug("Finding subscription with IMSI : "+subscriptions.getImsi());
+            _logger.debug("Finding subscription with IMSI : " + subscriptions.getImsi());
             dynamicQuery.add(PropertyFactoryUtil.forName("imsi").eq(subscriptions.getImsi()));
         }
         if (StringUtils.isNotBlank(subscriptions.getSip_uri()))
         {
-            _logger.debug("Finding subscription with SIP_URI : "+subscriptions.getSip_uri());
+            _logger.debug("Finding subscription with SIP_URI : " + subscriptions.getSip_uri());
             dynamicQuery.add(PropertyFactoryUtil.forName("sip_uri").eq(subscriptions.getSip_uri()));
         }
         if (StringUtils.isNotBlank(subscriptions.getUser_nai()))
         {
-            _logger.debug("Finding subscription with USER_NAI : "+subscriptions.getUser_nai());
+            _logger.debug("Finding subscription with USER_NAI : " + subscriptions.getUser_nai());
             dynamicQuery.add(PropertyFactoryUtil.forName("user_nai").eq(subscriptions.getUser_nai()));
         }
         dynamicQuery.add(PropertyFactoryUtil.forName("subscriberId").eq(subscriptions.getSubscriberId()));
@@ -225,25 +226,25 @@ public class SubscriptionsLocalServiceImpl
         boolean hasIdentifier = false;
         if (StringUtils.isNotBlank(subscriptions.getMsisdn()))
         {
-            _logger.debug("Finding subscription with MSISDN : "+subscriptions.getMsisdn());
+            _logger.debug("Finding subscription with MSISDN : " + subscriptions.getMsisdn());
             dynamicQuery.add(PropertyFactoryUtil.forName("msisdn").eq(subscriptions.getMsisdn()));
             hasIdentifier = true;
         }
         if (StringUtils.isNotBlank(subscriptions.getImsi()))
         {
-            _logger.debug("Finding subscription with IMSI : "+subscriptions.getImsi());
+            _logger.debug("Finding subscription with IMSI : " + subscriptions.getImsi());
             dynamicQuery.add(PropertyFactoryUtil.forName("imsi").eq(subscriptions.getImsi()));
             hasIdentifier = true;
         }
         if (StringUtils.isNotBlank(subscriptions.getSip_uri()))
         {
-            _logger.debug("Finding subscription with SIP_URI : "+subscriptions.getSip_uri());
+            _logger.debug("Finding subscription with SIP_URI : " + subscriptions.getSip_uri());
             dynamicQuery.add(PropertyFactoryUtil.forName("sip_uri").eq(subscriptions.getSip_uri()));
             hasIdentifier = true;
         }
         if (StringUtils.isNotBlank(subscriptions.getUser_nai()))
         {
-            _logger.debug("Finding subscription with USER_NAI : "+subscriptions.getUser_nai());
+            _logger.debug("Finding subscription with USER_NAI : " + subscriptions.getUser_nai());
             dynamicQuery.add(PropertyFactoryUtil.forName("user_nai").eq(subscriptions.getUser_nai()));
             hasIdentifier = true;
         }
@@ -264,14 +265,16 @@ public class SubscriptionsLocalServiceImpl
 
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public Subscriptions fetchSubscriptionUsingServiceIdentifier(String serviceIdentifierName, String serviceIdentifierValue) throws SystemException,
-            AlepoRollBackException
+    public Subscriptions fetchSubscriptionUsingServiceIdentifier(String serviceIdentifierName, String serviceIdentifierValue)
+            throws SystemException, AlepoRollBackException
     {
         String tableIdentifier = serviceIdentifierName;
-        if(tableIdentifier.equalsIgnoreCase("usernai")){
+        if (tableIdentifier.equalsIgnoreCase("usernai"))
+        {
             tableIdentifier = "user_nai";
-            
-        }else if(tableIdentifier.equalsIgnoreCase("sipuri")){
+        }
+        else if (tableIdentifier.equalsIgnoreCase("sipuri"))
+        {
             tableIdentifier = "sip_uri";
         }
         DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery();
@@ -286,4 +289,4 @@ public class SubscriptionsLocalServiceImpl
             throw new AlepoRollBackException(RatingErrorKeys.KEY_NO_SUBSCRIPTION_FOUND);
         }
     }
-}
+}

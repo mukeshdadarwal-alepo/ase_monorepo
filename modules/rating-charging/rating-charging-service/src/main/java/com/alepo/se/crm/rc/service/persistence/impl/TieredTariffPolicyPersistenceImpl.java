@@ -21,7 +21,6 @@ import com.alepo.se.crm.rc.model.impl.TieredTariffPolicyImpl;
 import com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl;
 import com.alepo.se.crm.rc.service.persistence.TieredTariffPolicyPersistence;
 import com.alepo.se.crm.rc.service.persistence.impl.constants.ratingchargingPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,7 +41,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

@@ -19,7 +19,8 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class RateReferenceTableSQLAjaxProcessor extends a SQL table AJAX processor class to maintain the information about rate reference table.
+ * The class RateReferenceTableSQLAjaxProcessor extends a SQL table AJAX processor class
+ * to maintain the information about rate reference table.
  */
 public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
 {
@@ -28,15 +29,9 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
     protected static final Map<String, RateReferenceTableSQLAjaxProcessor> processorMap = new ConcurrentHashMap<String, RateReferenceTableSQLAjaxProcessor>();
 
 
-    /**
-     * Instantiates a new rate reference table SQL AJAX processor.
-     *
-     * @param propertyFile the property file
-     * @throws Exception the exception
-     */
-    protected RateReferenceTableSQLAjaxProcessor(String propertyFile) throws Exception
+    protected RateReferenceTableSQLAjaxProcessor() throws Exception
     {
-        super(propertyFile);
+        super();
     }
 
 
@@ -55,14 +50,14 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
         RateReferenceTableSQLAjaxProcessor process = null;
         if (isDbType)
         {
-            process = new RateReferenceTableSQLAjaxProcessor(propertyFile, blockMode);
+            process = new RateReferenceTableSQLAjaxProcessor();
         }
         else
         {
             process = processorMap.get(propertyFile);
             if (process == null)
             {
-                process = new RateReferenceTableSQLAjaxProcessor(propertyFile, blockMode);
+                process = new RateReferenceTableSQLAjaxProcessor();
                 processorMap.put(propertyFile, process);
             }
         }
@@ -70,21 +65,11 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
     }
 
 
-    /**
-     * Instantiates a new rate reference table SQL AJAX processor.
-     *
-     * @param propertyFile the property file
-     * @param blockMode the block mode
-     * @throws Exception the exception
-     */
-    protected RateReferenceTableSQLAjaxProcessor(String propertyFile, boolean blockMode) throws Exception
-    {
-        super(propertyFile, blockMode);
-    }
-
-
-    /* Builds the query.
-     * @see com.alepo.util.tools.ajax.SQLTableAjaxProcessor#buildQuery(javax.servlet.http.HttpServletRequest, java.util.List, java.lang.String)
+    /*
+     * Builds the query.
+     * 
+     * @see com.alepo.util.tools.ajax.SQLTableAjaxProcessor#buildQuery(javax.servlet.http.
+     * HttpServletRequest, java.util.List, java.lang.String)
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query) throws AlepoCustomException
     {
