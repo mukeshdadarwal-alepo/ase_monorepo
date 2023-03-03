@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 <jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.utils.DataConversionUtil" />
+<jsp:directive.page import="com.alepo.se.crm.rc.utils.DataConversionUtil" />
 <jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
 <jsp:directive.page import="java.util.TreeMap" />
 <%

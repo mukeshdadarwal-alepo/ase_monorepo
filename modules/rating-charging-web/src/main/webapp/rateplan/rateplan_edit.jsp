@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.utils.RatingChargingUtils"%>
+<%@page import="com.alepo.se.crm.rc.utils.RatingChargingUtils"%>
 <jsp:directive.page isELIgnored="false"/>
 <%@include file="../init.jsp"%>
 

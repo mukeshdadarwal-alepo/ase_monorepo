@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.bankType;
+package com.alepo.se.crm.rc.processor;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;

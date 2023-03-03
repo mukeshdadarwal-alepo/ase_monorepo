@@ -1,8 +1,8 @@
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.rc.web.action;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;

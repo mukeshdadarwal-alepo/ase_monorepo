@@ -4,7 +4,7 @@
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@page import="com.alepo.product.ase.model.Sessions"%>
 

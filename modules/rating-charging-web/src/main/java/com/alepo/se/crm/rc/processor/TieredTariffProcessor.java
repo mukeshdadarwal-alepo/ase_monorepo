@@ -1,13 +1,13 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.rc.processor;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.model.TieredTariff;
-import com.alepo.product.ase.service.TieredTariffLocalServiceUtil;
-import com.alepo.product.ase.utils.RatingChargingUtils;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.model.TieredTariff;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.service.TieredTariffLocalServiceUtil;
+import com.alepo.se.crm.rc.utils.RatingChargingUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;

@@ -5,7 +5,7 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
 
 <%@page import="com.alepo.product.ase.service.ChargeableEventLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.utils.ChargeableEventComparator"%>
+<%@page import="com.alepo.se.crm.rc.utils.ChargeableEventComparator"%>
 <%@page import="com.alepo.product.ase.model.ChargeableEvent"%>
 
 

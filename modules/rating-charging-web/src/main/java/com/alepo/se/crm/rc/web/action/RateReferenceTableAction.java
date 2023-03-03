@@ -1,12 +1,12 @@
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.rc.web.action;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.util.tools.ajax.RateReferenceTableSQLAjaxProcessor;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;

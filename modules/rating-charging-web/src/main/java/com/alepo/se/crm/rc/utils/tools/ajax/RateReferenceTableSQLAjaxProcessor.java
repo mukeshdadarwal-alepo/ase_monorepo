@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.util.tools.ajax;
+package com.alepo.se.crm.rc.utils.tools.ajax;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;

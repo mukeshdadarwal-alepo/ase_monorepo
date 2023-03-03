@@ -1,17 +1,17 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.rc.web.action;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.model.ChargeableEvent;
-import com.alepo.product.ase.service.ChargeableEventLocalServiceUtil;
-import com.alepo.product.ase.utils.AVPUtil;
-import com.alepo.product.ase.utils.RatingChargingUtils;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.rc.model.ChargeableEvent;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil;
+import com.alepo.se.crm.rc.utils.AVPUtil;
+import com.alepo.se.crm.rc.utils.RatingChargingUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.utils.AjaxHelper;

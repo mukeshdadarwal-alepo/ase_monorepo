@@ -1,10 +1,10 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.utils;
+package com.alepo.se.crm.rc.utils;
 
-import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;

@@ -50,12 +50,11 @@ apply plugin: "com.liferay.css.builder"
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
-
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
-	
+	compile project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
-	compileInclude group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.json', name: 'json', version: '20210307'
 }

@@ -11,7 +11,7 @@
 <%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.util.tools.ajax.AjaxHelper"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.AjaxHelper"%>
 <%@page import="org.apache.commons.lang.StringEscapeUtils"%>
 <%@page import="java.lang.reflect.Field"%>
 <%@page import="java.util.Map"%>

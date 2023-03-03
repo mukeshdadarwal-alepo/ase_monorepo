@@ -4,8 +4,8 @@
 
 <%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.GenericAjaxProcessor"%>
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@page import="com.alepo.product.ase.model.BankTypes"%>
 

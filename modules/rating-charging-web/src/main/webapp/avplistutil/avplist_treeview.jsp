@@ -7,7 +7,7 @@
 
 
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.utils.AVPUtil"%>
+<%@page import="com.alepo.se.crm.rc.utils.AVPUtil"%>
 <%@page import="com.alepo.ase.utils.AseInfoLogger"%>
 
 <%@include file="tree_init.jsp"%>

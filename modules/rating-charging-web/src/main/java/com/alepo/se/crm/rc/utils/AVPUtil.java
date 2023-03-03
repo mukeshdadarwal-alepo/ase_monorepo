@@ -1,15 +1,15 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.utils;
+package com.alepo.se.crm.rc.utils;
 
-import com.alepo.product.ase.model.ChargeableEvent;
-import com.alepo.product.ase.model.MessageAttributes;
-import com.alepo.product.ase.service.ChargeableEventLocalServiceUtil;
-import com.alepo.product.ase.service.MessageAttributesLocalServiceUtil;
 import com.alepo.product.factory.CMProcessingFactory;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.model.ChargeableEvent;
+import com.alepo.se.crm.rc.model.MessageAttributes;
+import com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil;
+import com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;

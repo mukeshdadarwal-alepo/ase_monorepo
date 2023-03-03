@@ -1,19 +1,19 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.rc.processor;
 
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_UNKNOWN_ERROR;
+import static com.alepo.se.crm.rc.processor.base.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.rc.processor.base.BasicErrorCodes.KEY_UNKNOWN_ERROR;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.product.ase.model.RatePlan;
-import com.alepo.product.ase.model.RatePlanPeriod;
-import com.alepo.product.ase.service.RatePlanLocalServiceUtil;
-import com.alepo.product.ase.service.RatePlanPeriodLocalServiceUtil;
-import com.alepo.product.ase.service.persistence.RatePlanPeriodPK;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.model.RatePlan;
+import com.alepo.se.crm.rc.model.RatePlanPeriod;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
+import com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil;
+import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;

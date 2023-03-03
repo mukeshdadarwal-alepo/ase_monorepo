@@ -4,7 +4,7 @@
 <jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
 
 <jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"/>
 <jsp:directive.page import="com.alepo.product.ase.model.RatePlan"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "ratePlan.js.jsp"/>

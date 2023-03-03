@@ -4,7 +4,7 @@
 <jsp:directive.page import="java.util.List"/>
 <jsp:directive.page import="java.util.Iterator"/>
 <jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.utils.tools.ajax.GenericAjaxProcessor"/>
 <jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
 <jsp:directive.page import="com.alepo.product.ase.model.BankTypes"/>
 <jsp:directive.page import="javax.portlet.PortletURL"/>

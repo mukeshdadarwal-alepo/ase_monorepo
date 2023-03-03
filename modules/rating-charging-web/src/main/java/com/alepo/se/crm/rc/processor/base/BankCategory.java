@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.base;
+package com.alepo.se.crm.rc.processor.base;
 
 public interface BankCategory
 {

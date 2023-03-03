@@ -4,7 +4,7 @@
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.util.Map"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
 <%@include file="banktypes.js.jsp" %>
 <%
 	String sessionListDays = "10";

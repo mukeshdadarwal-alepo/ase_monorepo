@@ -1,5 +1,5 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.GenericAjaxProcessor"%>
 <%@page import="java.util.Map.Entry"%>
 <%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%@page import="java.util.Map"%>

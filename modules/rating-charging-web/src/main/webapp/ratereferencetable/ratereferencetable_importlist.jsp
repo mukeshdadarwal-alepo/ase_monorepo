@@ -1,4 +1,4 @@
-<%@page import="com.alepo.util.tools.ajax.RateReferenceTableSQLAjaxProcessor"%>
+<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor"%>
 <%@ include file="../init.jsp"%>
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>

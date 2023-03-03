@@ -1,10 +1,10 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.rc.web.action;
 
-import com.alepo.product.ase.utils.AVPUtil;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.rc.utils.AVPUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;

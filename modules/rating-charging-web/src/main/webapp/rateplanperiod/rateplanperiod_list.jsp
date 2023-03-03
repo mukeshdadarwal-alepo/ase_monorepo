@@ -2,7 +2,7 @@
 <jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
 <jsp:directive.include file="../init.jsp" />

@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.utils;
+package com.alepo.se.crm.rc.utils;
 
-import com.alepo.delegate.processor.base.RatingErrorKeys;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
