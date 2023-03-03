@@ -38,10 +38,13 @@ import org.osgi.service.component.annotations.Component;
 	service = AopService.class
 )
 public class SessionsLocalServiceImpl extends SessionsLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.SessionsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.SessionsLocalServiceUtil</code>.
-	 */
-}
+    
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.SessionsLocalService#getOnlineSessions()
+     */
+    public long getOnlineSessions()
+    {
+        
+        return 0l;
+    }
+}

@@ -40,9 +40,27 @@ import org.osgi.service.component.annotations.Component;
 public class ZoneRateNamesLocalServiceImpl
 	extends ZoneRateNamesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.ZoneRateNamesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.ZoneRateNamesLocalServiceUtil</code>.
-	 */
-}
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.ZoneRateNamesLocalServiceBaseImpl#deleteZoneRateNames(com.alepo.product.ase.model.ZoneRateNames)
+     */
+    @Override
+    public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames) throws PortalException, SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("zoneRateNames", String.valueOf(zoneRateNames.getZoneRateID()), zoneRateNames);
+        return super.deleteZoneRateNames(zoneRateNames);
+    }
+
+
+    /**
+     * Returns the zone rate name based on its name.
+     *
+     * @param zoneRateName the zone rate name
+     * @return object Of ZonerateNames
+     * @throws NoSuchZoneRateNamesException the no such zone rate names exception
+     * @throws SystemException the system exception
+     */
+    public ZoneRateNames getByZoneRateName(String zoneRateName) throws NoSuchZoneRateNamesException, SystemException
+    {
+        return zoneRateNamesPersistence.findByZoneRateName(zoneRateName);
+    }
+}

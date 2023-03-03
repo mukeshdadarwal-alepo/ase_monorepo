@@ -39,9 +39,178 @@ import org.osgi.service.component.annotations.Component;
 )
 public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.RatePlanLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil</code>.
-	 */
-}
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#addRatePlan(com.alepo.product.ase.model.RatePlan)
+     */
+    @Override
+    public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    {
+        RatePlan ratePlanObj = convertQuataValues(ratePlan);
+        processUniqueChecksOnTieredTariffPolicy("AddRatePlan", ratePlanObj.getName(), ratePlanObj.getServiceIdentifier(),
+                ratePlanObj.getRatingGroupIdentifier());
+        RatePlan ratePlanNewObj = super.addRatePlan(ratePlan);
+        return getRatePlan(ratePlanNewObj.getName());
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#updateRatePlan(com.alepo.product.ase.model.RatePlan)
+     */
+    @Override
+    public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    {
+        RatePlan ratePlanObj = convertQuataValues(ratePlan);
+        processUniqueChecksOnTieredTariffPolicy("UpdateRatePlan", ratePlanObj.getName(), ratePlanObj.getServiceIdentifier(),
+                ratePlanObj.getRatingGroupIdentifier());
+        return super.updateRatePlan(ratePlanObj);
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlan(java.lang.String)
+     */
+    public RatePlan getRatePlan(String name) throws SystemException
+    {
+        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(name));
+        List<RatePlan> ratePlan = (List) RatePlanLocalServiceUtil.dynamicQuery(query);
+        if (ratePlan.size() > 0)
+        {
+            return ratePlan.get(0);
+        }
+        else
+        {
+            return null;
+        }
+    }
+    
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#deleteRatePlan(com.alepo.product.ase.model.RatePlan)
+     */
+    @Override
+    public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("ratePlan", ratePlan.getName(), ratePlan);
+        RatingChargingUtils.validateServiceOptionDependencies(ratePlan.getName());
+        return super.deleteRatePlan(ratePlan);
+    }
+
+
+    /**
+     * Converts the rate plan quota value.
+     *
+     * @param ratePlan the rate plan
+     * @return the rate plan
+     */
+    private RatePlan convertQuataValues(RatePlan ratePlan)
+    {
+        double quota = 0;
+        int quotaUnit;
+        if (ratePlan.getQuota() != 0)
+        {
+            quotaUnit = ratePlan.getQuotaUnit();
+            quota = ratePlan.getQuota();
+            quota = RatingChargingUtils.convertQuota(quota, quotaUnit);
+        }
+        ratePlan.setQuota(quota);
+        double quotaThreshold = 0;
+        int quotaThresholdUnit;
+        if (ratePlan.getQuotaThreshold() != 0)
+        {
+            quotaThresholdUnit = ratePlan.getQuotaThresholdUnit();
+            quotaThreshold = ratePlan.getQuotaThreshold();
+            quotaThreshold = RatingChargingUtils.convertQuota(quotaThreshold, quotaThresholdUnit);
+        }
+        ratePlan.setQuotaThreshold(quotaThreshold);
+        return ratePlan;
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByServiceIdentifier(int)
+     */
+    public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException
+    {
+        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(
+                PropertyFactoryUtil.forName("serviceIdentifier").eq(serviceIdentifier));
+        return (List) RatePlanLocalServiceUtil.dynamicQuery(query);
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByRatingGroupIdentifier(int)
+     */
+    public List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
+    {
+        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(
+                PropertyFactoryUtil.forName("ratingGroupIdentifier").eq(ratingGroupIdentifier));
+        return (List) RatePlanLocalServiceUtil.dynamicQuery(query);
+    }
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByRatingGroupIdentifier(int)
+     */
+    public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException
+    {
+       return this.ratePlanPersistence.fetchByRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier);
+    }
+
+    /**
+     * Processes the unique checks on tiered tariff policy.
+     *
+     * @param operationName the operation name
+     * @param name the name
+     * @param serviceIdentifier the service identifier
+     * @param ratingGroupIdentifier the rating group identifier
+     * @throws AlepoRollBackException the alepo roll back exception
+     */
+    private void processUniqueChecksOnTieredTariffPolicy(String operationName, String name, Integer serviceIdentifier, Integer ratingGroupIdentifier)
+            throws AlepoRollBackException
+    {
+        TieredTariffPolicy tieredTariffPolicyObj = TieredTariffPolicyLocalServiceUtil.getTieredTariffPolicy(name);
+        if (null != tieredTariffPolicyObj && name.equalsIgnoreCase(tieredTariffPolicyObj.getName()))
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_DUPLICATE_NAME_IN_TIEREDTARIFF_POLICY);
+        }
+        List<TieredTariffPolicy> tieredTariffPolicyList = null;
+        try
+        {
+            if (null != serviceIdentifier)
+            {
+                tieredTariffPolicyList = TieredTariffPolicyLocalServiceUtil.getTieredTariffPolicyByServiceIdentifier(serviceIdentifier);
+            }
+        }
+        catch (NumberFormatException nfe)
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_INVALID_SERVICEIDENTIFIER_IN_RATE_PLAN, nfe);
+        }
+        catch (SystemException se)
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_INVALID_SERVICEIDENTIFIER_IN_RATE_PLAN);
+        }
+        if (tieredTariffPolicyList != null && !tieredTariffPolicyList.isEmpty())
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_DUPLICATE_SERVICEIDENTIFIER_IN_TIEREDTARIFF_POLICY);
+        }
+        tieredTariffPolicyList = null;
+        try
+        {
+            if (null != ratingGroupIdentifier)
+            {
+                tieredTariffPolicyList = TieredTariffPolicyLocalServiceUtil.getTieredTariffPolicyByRatingGroupIdentifier(ratingGroupIdentifier);
+            }
+        }
+        catch (NumberFormatException nfe)
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_INVALID_RATING_GROUP_IDENTIFIER_IN_RATE_PLAN);
+        }
+        catch (SystemException se)
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_INVALID_RATING_GROUP_IDENTIFIER_IN_RATE_PLAN);
+        }
+        if (tieredTariffPolicyList != null && !tieredTariffPolicyList.isEmpty())
+        {
+            throw new AlepoRollBackException(RatingErrorKeys.KEY_DUPLICATE_RATING_GROUP_IDENTIFIER_IN_TIEREDTARIFF_POLICY);
+        }
+    }
+}

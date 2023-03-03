@@ -39,10 +39,12 @@ import org.osgi.service.component.annotations.Component;
 )
 public class RatePlanPeriodLocalServiceImpl
 	extends RatePlanPeriodLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.RatePlanPeriodLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil</code>.
-	 */
-}
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.RatePlanPeriodLocalServiceImpl#findByRatePlanPeriodByRatePlanIndex(int)
+     */
+    public List<RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(int ratePlanIndex) throws PortalException, SystemException
+    {
+        return (List<RatePlanPeriod>) this.ratePlanPeriodPersistence.findByRatePlanPeriodByRatePlanIndex(ratePlanIndex);
+    }
+    
+}

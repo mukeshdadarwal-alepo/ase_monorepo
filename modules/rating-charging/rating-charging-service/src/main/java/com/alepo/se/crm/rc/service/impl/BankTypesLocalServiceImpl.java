@@ -39,9 +39,212 @@ import org.osgi.service.component.annotations.Component;
 )
 public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.BankTypesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil</code>.
-	 */
-}
+    /** The Constant logger_. */
+    private static final Log logger_ = LogFactoryUtil.getLog(BankTypesLocalServiceImpl.class);
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.base.BankTypesLocalServiceBaseImpl#addBankTypes(com. alepo.product.ase.model.BankTypes)
+     */
+    @Override
+    public BankTypes addBankTypes(BankTypes bankTypes) throws SystemException
+    {
+        BankTypes addBankTypes = super.addBankTypes(bankTypes);
+        try
+        {
+            return getBankType(addBankTypes.getBankName());
+        }
+        catch (NoSuchBankTypesException e)
+        {
+            throw new SystemException(e);
+        }
+    }
+
+
+    /**
+     * Returns the bank category index based on bank type.
+     *
+     * @param bankTypeIndex the bank type index
+     * @return bank category index
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    public int getBankCategory(Long bankTypeIndex) throws PortalException, SystemException
+    {
+        return this.bankTypesPersistence.findByBankCategory(bankTypeIndex).getBankCategory();
+    }
+
+
+    /**
+     * Checks whether the bank type contains bank category or not.
+     *
+     * @param bankIndex the bank index
+     * @param bankCategory the bank category
+     * @return true or false
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    public boolean iskBankTypeHasCategory(long bankIndex, int bankCategory) throws PortalException, SystemException
+    {
+        int banksCategory = getBankCategory(bankIndex);
+        if (banksCategory == bankCategory)
+        {
+            return true;
+        }
+        return false;
+    }
+
+
+    /**
+     * Returns the bank object via bank name. If no such bank exists, return null.
+     *
+     * @param bankName the bank name
+     * @return the bank type
+     * @throws NoSuchBankTypesException the no such bank types exception
+     * @throws SystemException the system exception
+     */
+    public BankTypes getBankType(String bankName) throws NoSuchBankTypesException, SystemException
+    {
+        BankTypes bank = null;
+        try
+        {
+            DynamicQuery query = BankTypesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("bankName").eq(bankName));
+            bank = (BankTypes) BankTypesLocalServiceUtil.dynamicQuery(query).get(0);
+            if (bank == null)
+            {
+                throw new NoSuchBankTypesException("'" + bankName + "' does not exist");
+            }
+            return bank;
+        }
+        catch (IndexOutOfBoundsException e)
+        {
+            throw new NoSuchBankTypesException("'" + bankName + "' does not exist");
+        }
+    }
+
+
+    /**
+     * Returns the list of active banks.
+     *
+     * @return the active banks
+     * @throws SystemException the system exception
+     */
+    public List<BankTypes> getActiveBanks() throws SystemException
+    {
+        List<BankTypes> bankTypesList = bankTypesPersistence.findByStatus(1);
+        return bankTypesList;
+    }
+
+
+    /**
+     * Activates the banks.
+     *
+     * @param bankIndex the bank index
+     * @return Delegate Response
+     * @throws SystemException the system exception
+     */
+    public boolean activateBanks(String bankIndex) throws SystemException
+    {
+        boolean flag = true;
+        try
+        {
+            logger_.info("Deactivate bank type index : " + bankIndex);
+            for (String bIndex : bankIndex.split(","))
+            {
+                BankTypes bankObj;
+                bankObj = BankTypesLocalServiceUtil.getBankTypes(Long.valueOf(bIndex));
+                bankObj.setIsActive(1);
+                BankTypes newB = BankTypesLocalServiceUtil.updateBankTypes(bankObj);
+                logger_.info("Bank type activated status : " + newB.getIsActive());
+            }
+        }
+        catch (NumberFormatException e)
+        {
+            logger_.error("error in deactivating bank: " + e);
+            flag = false;
+        }
+        catch (PortalException e)
+        {
+            logger_.error("error in deactivating bank: " + e);
+            flag = false;
+        }
+        catch (SystemException e)
+        {
+            logger_.error("error in deactivating bank: " + e);
+            flag = false;
+        }
+        return flag;
+    }
+
+
+    /**
+     * Checks the association of bank with Discount Policy, Rate Plan, Service Option and Credit Transfer Policy. If bank is not associated with any
+     * of these, it will not de-activate the bank.
+     *
+     * @param bankIndex the bank index
+     * @return Delegate Response
+     * @throws SystemException the system exception
+     */
+    public boolean deActivateBanks(String bankIndex) throws SystemException
+    {
+        boolean flag = true;
+        try
+        {
+            logger_.info("Activate bank type index : " + bankIndex);
+            BankTypes bankObj = BankTypesLocalServiceUtil.getBankTypes(Long.valueOf(bankIndex));
+            if (checkBankDependency(bankObj))
+            {
+                bankObj.setIsActive(0);
+                BankTypes newB = BankTypesLocalServiceUtil.updateBankTypes(bankObj);
+                logger_.info(newB.getIsActive());
+                flag = true;
+            }
+            else
+            {
+                flag = false;
+            }
+        }
+        catch (Exception e)
+        {
+            logger_.error("error in deactivating bank: " + e);
+            flag = false;
+        }
+        return flag;
+    }
+
+
+    /**
+     * Checks the bank dependency.
+     *
+     * @param bankObj the bank obj
+     * @return true, if successful
+     */
+    private boolean checkBankDependency(BankTypes bankObj)
+    {
+        boolean flag = true;
+        try
+        {
+            DependentCheckUtil.getInstance().validateDependencies("banktypes", bankObj.getBankName(), bankObj);
+        }
+        catch (AlepoRollBackException e)
+        {
+            AlepoCustomException ae = new AlepoCustomException(e);
+            logger_.error("Failed to deactivate bank : " + ae.getErrorCode() + " = " + ae.getErrorMessage());
+            flag = false;
+        }
+        return flag;
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.BankTypesLocalService#findByBankTypesByCategory(int)
+     */
+    public List<BankTypes> findByBankTypesByCategory(int bankCategory) throws PortalException, SystemException
+    {
+        return this.bankTypesPersistence.findByBankTypesByCategory(bankCategory);
+    }
+}

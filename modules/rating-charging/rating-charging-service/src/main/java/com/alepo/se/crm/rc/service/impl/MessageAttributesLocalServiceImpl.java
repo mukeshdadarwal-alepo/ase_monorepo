@@ -40,9 +40,25 @@ import org.osgi.service.component.annotations.Component;
 public class MessageAttributesLocalServiceImpl
 	extends MessageAttributesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.MessageAttributesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil</code>.
-	 */
-}
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.MessageAttributesLocalService#getDistinctVendorList()
+     */
+    public List<Object> getDistinctVendorList() throws SystemException
+    {
+        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery().setProjection(
+                ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("vendorId")));
+        return (List) MessageAttributesLocalServiceUtil.dynamicQuery(query);
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.MessageAttributesLocalService#getDistinctVendorListByFormId(int)
+     */
+    public List<Object> getDistinctVendorListByFormId(int formId) throws SystemException
+    {
+        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
+                .setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("vendorId")))
+                .add(RestrictionsFactoryUtil.eq("formId", formId));
+        return (List) MessageAttributesLocalServiceUtil.dynamicQuery(query);
+    }
+}

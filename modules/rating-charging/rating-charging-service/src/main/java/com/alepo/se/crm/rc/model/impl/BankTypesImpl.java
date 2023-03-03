@@ -25,12 +25,42 @@ package com.alepo.se.crm.rc.model.impl;
  */
 public class BankTypesImpl extends BankTypesBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a bank types model instance should use the {@link com.alepo.se.crm.rc.model.BankTypes} interface instead.
-	 */
-	public BankTypesImpl() {
-	}
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
 
-}
+    /**
+     * Checks whether the bank category is bonus bank or not.
+     * 
+     * @return true, if is bonus bank
+     */
+    public boolean isBonusBank()
+    {
+        return getBankCategory() == BankCategory.BONUS_BANK;
+    }
+
+
+    /**
+     * Checks whether the bank category is wallet bank or not.
+     * 
+     * @return true, if is wallet bank
+     */
+    public boolean isWalletBank()
+    {
+        return (getBankCategory() == BankCategory.WALLET_BANK);
+    }
+
+
+    public boolean isMainWallet() throws PortalException, SystemException
+    {
+        if (this.isWalletBank())
+        {
+            if (StringUtils.isNotBlank(this.getCreditLimitTokenLabel()) && this.getCreditLimitTokenLabel().equalsIgnoreCase("UBP"))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+}

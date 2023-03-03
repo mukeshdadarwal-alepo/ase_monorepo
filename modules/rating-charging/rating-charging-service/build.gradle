@@ -40,7 +40,7 @@ compileJava {
 	doLast {
 		ant.taskdef classpath: configurations.ajc.asPath, resource: "org/aspectj/tools/ant/taskdefs/aspectjTaskdefs.properties"
 
-		ant.iajc(classpath: compileJava.classpath.asPath, destDir: compileJava.destinationDir, source: compileJava.sourceCompatibility, target: compileJava.targetCompatibility, XlintFile: "src/main/resources/com/alepo/se/extension/aspectj/Xlint.properties") {
+		ant.iajc(classpath: compileJava.classpath.asPath, destDir: compileJava.destinationDir, source: compileJava.sourceCompatibility, target: compileJava.targetCompatibility, XlintFile: "src/main/resources/com/alepo/se/crm/rc/aspectj/Xlint.properties") {
 			sourceRoots {
 				sourceSets.main.java.srcDirs.each {
 					File dir ->

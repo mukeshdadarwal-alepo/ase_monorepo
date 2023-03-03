@@ -39,9 +39,26 @@ import org.osgi.service.component.annotations.Component;
 )
 public class CUGLocalServiceImpl extends CUGLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.CUGLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.CUGLocalServiceUtil</code>.
-	 */
-}
+    /**
+     * Returns the rate plan name based on cug Id or cug name.
+     *
+     * @param cugId the cug id
+     * @return the token
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    public String getToken(String cugId) throws PortalException, SystemException
+    {
+        return getCUG(cugId).getRatingIdentifier();
+    }
+
+
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.CUGLocalServiceBaseImpl#deleteCUG(com.alepo.product.ase.model.CUG)
+     */
+    public CUG deleteCUG(CUG cug) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("cug", cug.getCugId(), cug);
+        return super.deleteCUG(cug);
+    }
+}

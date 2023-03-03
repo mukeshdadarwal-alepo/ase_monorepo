@@ -40,9 +40,19 @@ import org.osgi.service.component.annotations.Component;
 public class HolidayPolicyLocalServiceImpl
 	extends HolidayPolicyLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.rc.service.HolidayPolicyLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.rc.service.HolidayPolicyLocalServiceUtil</code>.
-	 */
-}
+    /* (non-Javadoc)
+     * @see com.alepo.product.ase.service.base.HolidayPolicyLocalServiceBaseImpl#deleteHolidayPolicy(com.alepo.product.ase.model.HolidayPolicy)
+     */
+    /*
+     * Deletes the holiday policy with given holiday policy object if it's
+     * not associated with rate plan period.
+     * 
+     * @seecom.alepo.product.ase.service.base.HolidayPolicyLocalServiceBaseImpl#
+     * deleteHolidayPolicy(com.alepo.product.ase.model.HolidayPolicy)
+     */
+    public HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("holidayPolicy", holidayPolicy.getHolidayPolicyName(), holidayPolicy);
+        return super.deleteHolidayPolicy(holidayPolicy);
+    }
+}
