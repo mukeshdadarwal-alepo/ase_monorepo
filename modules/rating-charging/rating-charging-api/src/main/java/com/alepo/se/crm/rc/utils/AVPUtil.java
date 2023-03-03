@@ -3,13 +3,14 @@
  */
 package com.alepo.se.crm.rc.utils;
 
-import com.alepo.product.factory.CMProcessingFactory;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.config.management.factory.CMProcessingFactory;
 import com.alepo.se.crm.rc.model.ChargeableEvent;
 import com.alepo.se.crm.rc.model.MessageAttributes;
 import com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil;
 import com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
@@ -20,6 +21,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.BufferedWriter;
 import java.io.File;
@@ -46,16 +49,14 @@ public final class AVPUtil
 
     /** The Constant VENDORID. */
     private static final String VENDORID = "vendorId";
-    
     /** The Constant RAWTYPES. */
     private static final String RAWTYPES = "rawtypes";
-    
     /** The Constant LITERAL_TAB. */
     private static final String LITERAL_TAB = "\t \t \t";
     /** The instance. */
     private static AVPUtil instance = new AVPUtil();
     /** The _log. */
-    private final Logger _log = Logger.getLogger(AVPUtil.class);
+    private final Log _log = LogFactoryUtil.getLog(AVPUtil.class);
     /** The ase home. */
     private static String ASE_HOME = StringPool.BLANK;
 
@@ -339,7 +340,8 @@ public final class AVPUtil
                     else if (avpListObj.getGeneratedRequestScript() == null && avpListObj.getLastUpdatedOn() != null)
                     {
                         _log.info("getScriptUpdatedon is null so writing generated script in file");
-                        out.write(StringEscapeUtils.unescapeJava(avpListObj.getGeneratedRequestScript()).replaceAll(LITERAL_TAB, StringPool.NEW_LINE));
+                        out.write(
+                                StringEscapeUtils.unescapeJava(avpListObj.getGeneratedRequestScript()).replaceAll(LITERAL_TAB, StringPool.NEW_LINE));
                     }
                     else
                     {
@@ -387,8 +389,8 @@ public final class AVPUtil
         {
             _log.error("Error While creating lua file::" + ioException.getMessage());
             _log.trace(ioException);
-            throw new AlepoCustomException("createLuaFile", "Error While Createing Lua File::" + luaFilePath + System.getProperty("file.separator")
-                    + luaFileName);
+            throw new AlepoCustomException("createLuaFile",
+                    "Error While Createing Lua File::" + luaFilePath + System.getProperty("file.separator") + luaFileName);
         }
         return isLuaFileCreated;
     }

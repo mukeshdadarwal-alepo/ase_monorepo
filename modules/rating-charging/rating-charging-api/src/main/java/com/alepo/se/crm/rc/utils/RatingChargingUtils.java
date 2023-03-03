@@ -7,13 +7,16 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.List;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class RatingChargingUtils converts the data and time into bytes and seconds respectively and vice versa.
+ * The class RatingChargingUtils converts the data and time into bytes and seconds
+ * respectively and vice versa.
  *
  * @author alepo Kailas Chougule
  */
@@ -21,7 +24,7 @@ public final class RatingChargingUtils
 {
 
     /** The Constant _log. */
-    private final static Logger _log = Logger.getLogger(RatingChargingUtils.class);
+    private final static Log _log = LogFactoryUtil.getLog(RatingChargingUtils.class);
 
 
     /**
@@ -63,7 +66,8 @@ public final class RatingChargingUtils
 
 
     /**
-     * Checks and validates service option dependency. It also checks whether rate plan or chargeable event is configured in the service option.
+     * Checks and validates service option dependency. It also checks whether rate plan or
+     * chargeable event is configured in the service option.
      *
      * @param validateString the validate string
      * @throws AlepoRollBackException the alepo roll back exception

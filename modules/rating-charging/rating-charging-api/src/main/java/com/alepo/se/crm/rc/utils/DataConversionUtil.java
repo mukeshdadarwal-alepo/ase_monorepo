@@ -4,13 +4,17 @@
 package com.alepo.se.crm.rc.utils;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Map;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class DataConversionUtil converts data into different units. For example, GB to Bytes, Bytes to MB. 
+ * The class DataConversionUtil converts data into different units. For example, GB to
+ * Bytes, Bytes to MB.
  * 
  */
 public final class DataConversionUtil
@@ -18,15 +22,12 @@ public final class DataConversionUtil
 
     /** The Constant MISCGROUP. */
     private static final String MISCGROUP = "[Misc]";
-    
     /** The Constant KBIS1000. */
     private static final String KBIS1000 = "KbIs1000";
-    
     /** The Constant convertData. */
     private static final DataConversionUtil convertData = new DataConversionUtil();
-    
     /** The logger. */
-    private final Logger logger = Logger.getLogger(DataConversionUtil.class);
+    private final Log logger = LogFactoryUtil.getLog(DataConversionUtil.class);
 
 
     /**
