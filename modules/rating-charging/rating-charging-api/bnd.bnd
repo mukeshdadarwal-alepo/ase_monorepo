@@ -1,0 +1,10 @@
+Bundle-Name: rating-charging-api
+Bundle-SymbolicName: com.alepo.se.crm.rc.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.rc.exception,\
+	com.alepo.se.crm.rc.model,\
+	com.alepo.se.crm.rc.service,\
+	com.alepo.se.crm.rc.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../rating-charging-service/service.xml
