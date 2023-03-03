@@ -18,7 +18,6 @@ import com.alepo.se.crm.rc.model.CUGMembers;
 import com.alepo.se.crm.rc.model.CUGMembersModel;
 import com.alepo.se.crm.rc.model.CUGMembersSoap;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
@@ -28,12 +27,9 @@ import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
-
 import java.sql.Types;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

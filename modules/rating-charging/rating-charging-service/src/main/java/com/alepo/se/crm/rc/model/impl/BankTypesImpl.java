@@ -14,6 +14,11 @@
 
 package com.alepo.se.crm.rc.model.impl;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import org.apache.commons.lang.StringUtils;
+
 /**
  * The extended model implementation for the BankTypes service. Represents a row in the &quot;banktypes&quot; database table, with each column mapped to a property of this class.
  *

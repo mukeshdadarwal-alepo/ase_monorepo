@@ -15,7 +15,6 @@
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.crm.rc.service.base.CUGMembersLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

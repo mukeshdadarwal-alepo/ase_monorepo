@@ -14,9 +14,13 @@
 
 package com.alepo.se.crm.rc.service.impl;
 
+import com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.MessageAttributesLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
