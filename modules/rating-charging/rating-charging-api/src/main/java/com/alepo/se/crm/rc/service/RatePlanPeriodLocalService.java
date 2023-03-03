@@ -234,6 +234,11 @@ public interface RatePlanPeriodLocalService
 	public RatePlanPeriod getRatePlanPeriod(RatePlanPeriodPK ratePlanPeriodPK)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(
+			int ratePlanIndex)
+		throws PortalException, SystemException;
+
 	/**
 	 * Returns a range of all the rate plan periods.
 	 *

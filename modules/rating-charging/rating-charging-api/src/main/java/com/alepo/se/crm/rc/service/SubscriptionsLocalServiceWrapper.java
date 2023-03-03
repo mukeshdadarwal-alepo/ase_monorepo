@@ -42,10 +42,15 @@ public class SubscriptionsLocalServiceWrapper
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.Subscriptions addSubscriptions(
-		com.alepo.se.crm.rc.model.Subscriptions subscriptions) {
+			com.alepo.se.crm.rc.model.Subscriptions subscriptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriptionsLocalService.addSubscriptions(subscriptions);
 	}
@@ -115,10 +120,12 @@ public class SubscriptionsLocalServiceWrapper
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was removed
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.Subscriptions deleteSubscriptions(
-		com.alepo.se.crm.rc.model.Subscriptions subscriptions) {
+			com.alepo.se.crm.rc.model.Subscriptions subscriptions)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriptionsLocalService.deleteSubscriptions(subscriptions);
 	}
@@ -220,10 +227,43 @@ public class SubscriptionsLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.rc.model.Subscriptions fetchFromDatabase(
+			com.alepo.se.crm.rc.model.Subscriptions subscriptions)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _subscriptionsLocalService.fetchFromDatabase(subscriptions);
+	}
+
+	@Override
+	public com.alepo.se.crm.rc.model.Subscriptions
+			fetchSubscriptionByIdentifier(
+				com.alepo.se.crm.rc.model.Subscriptions subscriptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _subscriptionsLocalService.fetchSubscriptionByIdentifier(
+			subscriptions);
+	}
+
+	@Override
 	public com.alepo.se.crm.rc.model.Subscriptions fetchSubscriptions(
 		long subscriptionIndex) {
 
 		return _subscriptionsLocalService.fetchSubscriptions(subscriptionIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.rc.model.Subscriptions
+			fetchSubscriptionUsingServiceIdentifier(
+				String serviceIdentifierName, String serviceIdentifierValue)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _subscriptionsLocalService.
+			fetchSubscriptionUsingServiceIdentifier(
+				serviceIdentifierName, serviceIdentifierValue);
 	}
 
 	@Override
@@ -276,6 +316,14 @@ public class SubscriptionsLocalServiceWrapper
 		return _subscriptionsLocalService.getSubscriptions(subscriptionIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.rc.model.Subscriptions
+		getSubscriptionsBySubscriberIndex(String subscriberIndex) {
+
+		return _subscriptionsLocalService.getSubscriptionsBySubscriberIndex(
+			subscriberIndex);
+	}
+
 	/**
 	 * Returns a range of all the subscriptionses.
 	 *
@@ -319,6 +367,18 @@ public class SubscriptionsLocalServiceWrapper
 		com.alepo.se.crm.rc.model.Subscriptions subscriptions) {
 
 		return _subscriptionsLocalService.updateSubscriptions(subscriptions);
+	}
+
+	@Override
+	public com.alepo.se.crm.rc.model.Subscriptions updateSubscriptions(
+			com.alepo.se.crm.rc.model.Subscriptions subscriptions,
+			boolean merge)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _subscriptionsLocalService.updateSubscriptions(
+			subscriptions, merge);
 	}
 
 	@Override

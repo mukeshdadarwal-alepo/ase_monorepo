@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.TieredTariffPolicy;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -55,9 +56,14 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy addTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().addTieredTariffPolicy(tieredTariffPolicy);
 	}
@@ -121,9 +127,14 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy deleteTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteTieredTariffPolicy(tieredTariffPolicy);
 	}
@@ -286,6 +297,27 @@ public class TieredTariffPolicyLocalServiceUtil {
 		return getService().getTieredTariffPolicy(tieredTariffPolicyIndex);
 	}
 
+	public static TieredTariffPolicy getTieredTariffPolicy(String name) {
+		return getService().getTieredTariffPolicy(name);
+	}
+
+	public static List<TieredTariffPolicy>
+			getTieredTariffPolicyByRatingGroupIdentifier(
+				int ratingGroupIdentifier)
+		throws SystemException {
+
+		return getService().getTieredTariffPolicyByRatingGroupIdentifier(
+			ratingGroupIdentifier);
+	}
+
+	public static List<TieredTariffPolicy>
+			getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier)
+		throws SystemException {
+
+		return getService().getTieredTariffPolicyByServiceIdentifier(
+			serviceIdentifier);
+	}
+
 	/**
 	 * Updates the tiered tariff policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -295,9 +327,14 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy updateTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().updateTieredTariffPolicy(tieredTariffPolicy);
 	}

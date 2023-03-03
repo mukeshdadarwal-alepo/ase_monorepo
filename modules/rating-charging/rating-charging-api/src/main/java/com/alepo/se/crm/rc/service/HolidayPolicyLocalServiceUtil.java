@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.HolidayPolicy;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -89,9 +90,13 @@ public class HolidayPolicyLocalServiceUtil {
 	 *
 	 * @param holidayPolicy the holiday policy
 	 * @return the holiday policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static HolidayPolicy deleteHolidayPolicy(
-		HolidayPolicy holidayPolicy) {
+	public static HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteHolidayPolicy(holidayPolicy);
 	}

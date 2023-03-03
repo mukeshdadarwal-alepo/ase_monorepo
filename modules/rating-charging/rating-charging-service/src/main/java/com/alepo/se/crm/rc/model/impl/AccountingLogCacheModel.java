@@ -16,6 +16,7 @@ package com.alepo.se.crm.rc.model.impl;
 
 import com.alepo.se.crm.rc.model.AccountingLog;
 import com.alepo.se.crm.rc.service.persistence.AccountingLogPK;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;
@@ -24,6 +25,7 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
+
 import java.util.Date;
 
 /**

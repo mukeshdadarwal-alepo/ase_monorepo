@@ -102,10 +102,14 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public RatePlan addRatePlan(RatePlan ratePlan) {
+	public RatePlan addRatePlan(RatePlan ratePlan)
+		throws AlepoRollBackException, SystemException {
+
 		ratePlan.setNew(true);
 
 		return ratePlanPersistence.update(ratePlan);
@@ -149,10 +153,14 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public RatePlan deleteRatePlan(RatePlan ratePlan) {
+	public RatePlan deleteRatePlan(RatePlan ratePlan)
+		throws AlepoRollBackException, SystemException {
+
 		return ratePlanPersistence.remove(ratePlan);
 	}
 
@@ -377,10 +385,14 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public RatePlan updateRatePlan(RatePlan ratePlan) {
+	public RatePlan updateRatePlan(RatePlan ratePlan)
+		throws AlepoRollBackException, SystemException {
+
 		return ratePlanPersistence.update(ratePlan);
 	}
 

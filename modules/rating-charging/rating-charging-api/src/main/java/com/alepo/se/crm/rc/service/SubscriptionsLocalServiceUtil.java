@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.Subscriptions;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -55,8 +56,14 @@ public class SubscriptionsLocalServiceUtil {
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static Subscriptions addSubscriptions(Subscriptions subscriptions) {
+	public static Subscriptions addSubscriptions(Subscriptions subscriptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().addSubscriptions(subscriptions);
 	}
 
@@ -116,9 +123,10 @@ public class SubscriptionsLocalServiceUtil {
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was removed
+	 * @throws SystemException
 	 */
-	public static Subscriptions deleteSubscriptions(
-		Subscriptions subscriptions) {
+	public static Subscriptions deleteSubscriptions(Subscriptions subscriptions)
+		throws SystemException {
 
 		return getService().deleteSubscriptions(subscriptions);
 	}
@@ -204,8 +212,33 @@ public class SubscriptionsLocalServiceUtil {
 		return getService().dynamicQueryCount(dynamicQuery, projection);
 	}
 
+	public static Subscriptions fetchFromDatabase(Subscriptions subscriptions)
+		throws SystemException {
+
+		return getService().fetchFromDatabase(subscriptions);
+	}
+
+	public static Subscriptions fetchSubscriptionByIdentifier(
+			Subscriptions subscriptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().fetchSubscriptionByIdentifier(subscriptions);
+	}
+
 	public static Subscriptions fetchSubscriptions(long subscriptionIndex) {
 		return getService().fetchSubscriptions(subscriptionIndex);
+	}
+
+	public static Subscriptions fetchSubscriptionUsingServiceIdentifier(
+			String serviceIdentifierName, String serviceIdentifierValue)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().fetchSubscriptionUsingServiceIdentifier(
+			serviceIdentifierName, serviceIdentifierValue);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
@@ -252,6 +285,12 @@ public class SubscriptionsLocalServiceUtil {
 		return getService().getSubscriptions(subscriptionIndex);
 	}
 
+	public static Subscriptions getSubscriptionsBySubscriberIndex(
+		String subscriberIndex) {
+
+		return getService().getSubscriptionsBySubscriberIndex(subscriberIndex);
+	}
+
 	/**
 	 * Returns a range of all the subscriptionses.
 	 *
@@ -290,6 +329,15 @@ public class SubscriptionsLocalServiceUtil {
 		Subscriptions subscriptions) {
 
 		return getService().updateSubscriptions(subscriptions);
+	}
+
+	public static Subscriptions updateSubscriptions(
+			Subscriptions subscriptions, boolean merge)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().updateSubscriptions(subscriptions, merge);
 	}
 
 	public static SubscriptionsLocalService getService() {

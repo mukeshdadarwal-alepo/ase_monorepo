@@ -248,6 +248,16 @@ public class BankTypesWrapper
 	}
 
 	/**
+	 * Checks whether the bank category is bonus bank or not.
+	 *
+	 * @return true, if is bonus bank
+	 */
+	@Override
+	public boolean isBonusBank() {
+		return model.isBonusBank();
+	}
+
+	/**
 	 * Returns <code>true</code> if this bank types is is shared bank.
 	 *
 	 * @return <code>true</code> if this bank types is is shared bank; <code>false</code> otherwise
@@ -255,6 +265,24 @@ public class BankTypesWrapper
 	@Override
 	public boolean isIsSharedBank() {
 		return model.isIsSharedBank();
+	}
+
+	@Override
+	public boolean isMainWallet()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.isMainWallet();
+	}
+
+	/**
+	 * Checks whether the bank category is wallet bank or not.
+	 *
+	 * @return true, if is wallet bank
+	 */
+	@Override
+	public boolean isWalletBank() {
+		return model.isWalletBank();
 	}
 
 	@Override

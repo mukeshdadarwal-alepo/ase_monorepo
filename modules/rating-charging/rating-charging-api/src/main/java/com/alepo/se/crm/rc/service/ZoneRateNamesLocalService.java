@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException;
 import com.alepo.se.crm.rc.model.ZoneRateNames;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -122,9 +124,13 @@ public interface ZoneRateNamesLocalService
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames);
+	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames)
+		throws AlepoRollBackException, PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -200,6 +206,18 @@ public interface ZoneRateNamesLocalService
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	/**
+	 * Returns the zone rate name based on its name.
+	 *
+	 * @param zoneRateName the zone rate name
+	 * @return object Of ZonerateNames
+	 * @throws NoSuchZoneRateNamesException the no such zone rate names exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ZoneRateNames getByZoneRateName(String zoneRateName)
+		throws NoSuchZoneRateNamesException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();

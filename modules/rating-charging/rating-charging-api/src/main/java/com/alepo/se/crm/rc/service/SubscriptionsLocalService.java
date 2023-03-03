@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.Subscriptions;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -72,9 +73,12 @@ public interface SubscriptionsLocalService
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public Subscriptions addSubscriptions(Subscriptions subscriptions);
+	public Subscriptions addSubscriptions(Subscriptions subscriptions)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -122,9 +126,11 @@ public interface SubscriptionsLocalService
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public Subscriptions deleteSubscriptions(Subscriptions subscriptions);
+	public Subscriptions deleteSubscriptions(Subscriptions subscriptions)
+		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -196,7 +202,21 @@ public interface SubscriptionsLocalService
 		DynamicQuery dynamicQuery, Projection projection);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Subscriptions fetchFromDatabase(Subscriptions subscriptions)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Subscriptions fetchSubscriptionByIdentifier(
+			Subscriptions subscriptions)
+		throws AlepoRollBackException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Subscriptions fetchSubscriptions(long subscriptionIndex);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Subscriptions fetchSubscriptionUsingServiceIdentifier(
+			String serviceIdentifierName, String serviceIdentifierValue)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
@@ -229,6 +249,10 @@ public interface SubscriptionsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Subscriptions getSubscriptions(long subscriptionIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Subscriptions getSubscriptionsBySubscriberIndex(
+		String subscriberIndex);
 
 	/**
 	 * Returns a range of all the subscriptionses.
@@ -264,5 +288,9 @@ public interface SubscriptionsLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Subscriptions updateSubscriptions(Subscriptions subscriptions);
+
+	public Subscriptions updateSubscriptions(
+			Subscriptions subscriptions, boolean merge)
+		throws AlepoRollBackException, SystemException;
 
 }

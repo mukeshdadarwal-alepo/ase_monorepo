@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
 import com.alepo.se.crm.rc.model.BankTypes;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -64,6 +65,15 @@ public interface BankTypesLocalService
 	 */
 
 	/**
+	 * Activates the banks.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	public boolean activateBanks(String bankIndex) throws SystemException;
+
+	/**
 	 * Adds the bank types to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -72,9 +82,10 @@ public interface BankTypesLocalService
 	 *
 	 * @param bankTypes the bank types
 	 * @return the bank types that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public BankTypes addBankTypes(BankTypes bankTypes);
+	public BankTypes addBankTypes(BankTypes bankTypes) throws SystemException;
 
 	/**
 	 * Creates a new bank types with the primary key. Does not add the bank types to the database.
@@ -90,6 +101,16 @@ public interface BankTypesLocalService
 	 */
 	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Checks the association of bank with Discount Policy, Rate Plan, Service Option and Credit Transfer Policy. If bank is not associated with any
+	 * of these, it will not de-activate the bank.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	public boolean deActivateBanks(String bankIndex) throws SystemException;
 
 	/**
 	 * Deletes the bank types from the database. Also notifies the appropriate model listeners.
@@ -197,8 +218,44 @@ public interface BankTypesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public BankTypes fetchBankTypes(long bankTypeIndex);
 
+	public List<BankTypes> findByBankTypesByCategory(int bankCategory)
+		throws PortalException, SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	/**
+	 * Returns the list of active banks.
+	 *
+	 * @return the active banks
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<BankTypes> getActiveBanks() throws SystemException;
+
+	/**
+	 * Returns the bank category index based on bank type.
+	 *
+	 * @param bankTypeIndex the bank type index
+	 * @return bank category index
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getBankCategory(Long bankTypeIndex)
+		throws PortalException, SystemException;
+
+	/**
+	 * Returns the bank object via bank name. If no such bank exists, return null.
+	 *
+	 * @param bankName the bank name
+	 * @return the bank type
+	 * @throws NoSuchBankTypesException the no such bank types exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public BankTypes getBankType(String bankName)
+		throws NoSuchBankTypesException, SystemException;
 
 	/**
 	 * Returns the bank types with the primary key.
@@ -249,6 +306,19 @@ public interface BankTypesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Checks whether the bank type contains bank category or not.
+	 *
+	 * @param bankIndex the bank index
+	 * @param bankCategory the bank category
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean iskBankTypeHasCategory(long bankIndex, int bankCategory)
+		throws PortalException, SystemException;
 
 	/**
 	 * Updates the bank types in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

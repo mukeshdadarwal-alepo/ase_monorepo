@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.BankTypes;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -47,6 +48,19 @@ public class BankTypesLocalServiceUtil {
 	 */
 
 	/**
+	 * Activates the banks.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	public static boolean activateBanks(String bankIndex)
+		throws SystemException {
+
+		return getService().activateBanks(bankIndex);
+	}
+
+	/**
 	 * Adds the bank types to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -55,8 +69,11 @@ public class BankTypesLocalServiceUtil {
 	 *
 	 * @param bankTypes the bank types
 	 * @return the bank types that was added
+	 * @throws SystemException
 	 */
-	public static BankTypes addBankTypes(BankTypes bankTypes) {
+	public static BankTypes addBankTypes(BankTypes bankTypes)
+		throws SystemException {
+
 		return getService().addBankTypes(bankTypes);
 	}
 
@@ -78,6 +95,20 @@ public class BankTypesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().createPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Checks the association of bank with Discount Policy, Rate Plan, Service Option and Credit Transfer Policy. If bank is not associated with any
+	 * of these, it will not de-activate the bank.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	public static boolean deActivateBanks(String bankIndex)
+		throws SystemException {
+
+		return getService().deActivateBanks(bankIndex);
 	}
 
 	/**
@@ -206,10 +237,55 @@ public class BankTypesLocalServiceUtil {
 		return getService().fetchBankTypes(bankTypeIndex);
 	}
 
+	public static List<BankTypes> findByBankTypesByCategory(int bankCategory)
+		throws PortalException, SystemException {
+
+		return getService().findByBankTypesByCategory(bankCategory);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the list of active banks.
+	 *
+	 * @return the active banks
+	 * @throws SystemException the system exception
+	 */
+	public static List<BankTypes> getActiveBanks() throws SystemException {
+		return getService().getActiveBanks();
+	}
+
+	/**
+	 * Returns the bank category index based on bank type.
+	 *
+	 * @param bankTypeIndex the bank type index
+	 * @return bank category index
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static int getBankCategory(Long bankTypeIndex)
+		throws PortalException, SystemException {
+
+		return getService().getBankCategory(bankTypeIndex);
+	}
+
+	/**
+	 * Returns the bank object via bank name. If no such bank exists, return null.
+	 *
+	 * @param bankName the bank name
+	 * @return the bank type
+	 * @throws NoSuchBankTypesException the no such bank types exception
+	 * @throws SystemException the system exception
+	 */
+	public static BankTypes getBankType(String bankName)
+		throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
+			   SystemException {
+
+		return getService().getBankType(bankName);
 	}
 
 	/**
@@ -272,6 +348,22 @@ public class BankTypesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Checks whether the bank type contains bank category or not.
+	 *
+	 * @param bankIndex the bank index
+	 * @param bankCategory the bank category
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static boolean iskBankTypeHasCategory(
+			long bankIndex, int bankCategory)
+		throws PortalException, SystemException {
+
+		return getService().iskBankTypeHasCategory(bankIndex, bankCategory);
 	}
 
 	/**

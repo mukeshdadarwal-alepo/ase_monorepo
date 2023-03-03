@@ -113,10 +113,17 @@ public class ZoneRateNamesLocalServiceWrapper
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.ZoneRateNames deleteZoneRateNames(
-		com.alepo.se.crm.rc.model.ZoneRateNames zoneRateNames) {
+			com.alepo.se.crm.rc.model.ZoneRateNames zoneRateNames)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _zoneRateNamesLocalService.deleteZoneRateNames(zoneRateNames);
 	}
@@ -229,6 +236,23 @@ public class ZoneRateNamesLocalServiceWrapper
 		getActionableDynamicQuery() {
 
 		return _zoneRateNamesLocalService.getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the zone rate name based on its name.
+	 *
+	 * @param zoneRateName the zone rate name
+	 * @return object Of ZonerateNames
+	 * @throws NoSuchZoneRateNamesException the no such zone rate names exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.rc.model.ZoneRateNames getByZoneRateName(
+			String zoneRateName)
+		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _zoneRateNamesLocalService.getByZoneRateName(zoneRateName);
 	}
 
 	@Override

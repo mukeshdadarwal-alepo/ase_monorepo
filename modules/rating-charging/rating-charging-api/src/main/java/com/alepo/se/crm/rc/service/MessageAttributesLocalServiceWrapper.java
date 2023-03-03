@@ -239,6 +239,21 @@ public class MessageAttributesLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<Object> getDistinctVendorList()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _messageAttributesLocalService.getDistinctVendorList();
+	}
+
+	@Override
+	public java.util.List<Object> getDistinctVendorListByFormId(int formId)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _messageAttributesLocalService.getDistinctVendorListByFormId(
+			formId);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 

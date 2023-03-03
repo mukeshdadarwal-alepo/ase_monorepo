@@ -17,6 +17,7 @@ package com.alepo.se.crm.rc.service.impl;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.rc.model.Subscriptions;
+import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.SubscriptionsLocalServiceBaseImpl;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -24,11 +25,14 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**

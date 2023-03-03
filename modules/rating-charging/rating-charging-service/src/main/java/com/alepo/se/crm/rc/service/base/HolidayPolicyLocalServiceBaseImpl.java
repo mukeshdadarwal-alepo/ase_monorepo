@@ -151,10 +151,14 @@ public abstract class HolidayPolicyLocalServiceBaseImpl
 	 *
 	 * @param holidayPolicy the holiday policy
 	 * @return the holiday policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy) {
+	public HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy)
+		throws AlepoRollBackException, SystemException {
+
 		return holidayPolicyPersistence.remove(holidayPolicy);
 	}
 

@@ -103,11 +103,14 @@ public abstract class TieredTariffPolicyLocalServiceBaseImpl
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public TieredTariffPolicy addTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException {
 
 		tieredTariffPolicy.setNew(true);
 
@@ -157,11 +160,14 @@ public abstract class TieredTariffPolicyLocalServiceBaseImpl
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public TieredTariffPolicy deleteTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException {
 
 		return tieredTariffPolicyPersistence.remove(tieredTariffPolicy);
 	}
@@ -403,11 +409,14 @@ public abstract class TieredTariffPolicyLocalServiceBaseImpl
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public TieredTariffPolicy updateTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy) {
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException {
 
 		return tieredTariffPolicyPersistence.update(tieredTariffPolicy);
 	}

@@ -146,10 +146,14 @@ public abstract class CUGLocalServiceBaseImpl
 	 *
 	 * @param cug the cug
 	 * @return the cug that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public CUG deleteCUG(CUG cug) {
+	public CUG deleteCUG(CUG cug)
+		throws AlepoRollBackException, SystemException {
+
 		return cugPersistence.remove(cug);
 	}
 

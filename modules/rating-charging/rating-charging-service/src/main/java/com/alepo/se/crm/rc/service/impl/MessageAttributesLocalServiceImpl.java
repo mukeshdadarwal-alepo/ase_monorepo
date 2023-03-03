@@ -22,6 +22,8 @@ import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.List;
+
 import org.osgi.service.component.annotations.Component;
 
 /**

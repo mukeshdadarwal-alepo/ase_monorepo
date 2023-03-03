@@ -33,6 +33,20 @@ public class BankTypesLocalServiceWrapper
 	}
 
 	/**
+	 * Activates the banks.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean activateBanks(String bankIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.activateBanks(bankIndex);
+	}
+
+	/**
 	 * Adds the bank types to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -41,10 +55,12 @@ public class BankTypesLocalServiceWrapper
 	 *
 	 * @param bankTypes the bank types
 	 * @return the bank types that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.BankTypes addBankTypes(
-		com.alepo.se.crm.rc.model.BankTypes bankTypes) {
+			com.alepo.se.crm.rc.model.BankTypes bankTypes)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _bankTypesLocalService.addBankTypes(bankTypes);
 	}
@@ -71,6 +87,21 @@ public class BankTypesLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _bankTypesLocalService.createPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Checks the association of bank with Discount Policy, Rate Plan, Service Option and Credit Transfer Policy. If bank is not associated with any
+	 * of these, it will not de-activate the bank.
+	 *
+	 * @param bankIndex the bank index
+	 * @return Delegate Response
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean deActivateBanks(String bankIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.deActivateBanks(bankIndex);
 	}
 
 	/**
@@ -223,10 +254,64 @@ public class BankTypesLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.rc.model.BankTypes>
+			findByBankTypesByCategory(int bankCategory)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.findByBankTypesByCategory(bankCategory);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _bankTypesLocalService.getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the list of active banks.
+	 *
+	 * @return the active banks
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.rc.model.BankTypes> getActiveBanks()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.getActiveBanks();
+	}
+
+	/**
+	 * Returns the bank category index based on bank type.
+	 *
+	 * @param bankTypeIndex the bank type index
+	 * @return bank category index
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public int getBankCategory(Long bankTypeIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.getBankCategory(bankTypeIndex);
+	}
+
+	/**
+	 * Returns the bank object via bank name. If no such bank exists, return null.
+	 *
+	 * @param bankName the bank name
+	 * @return the bank type
+	 * @throws NoSuchBankTypesException the no such bank types exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.rc.model.BankTypes getBankType(String bankName)
+		throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.getBankType(bankName);
 	}
 
 	/**
@@ -297,6 +382,24 @@ public class BankTypesLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _bankTypesLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Checks whether the bank type contains bank category or not.
+	 *
+	 * @param bankIndex the bank index
+	 * @param bankCategory the bank category
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean iskBankTypeHasCategory(long bankIndex, int bankCategory)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _bankTypesLocalService.iskBankTypeHasCategory(
+			bankIndex, bankCategory);
 	}
 
 	/**

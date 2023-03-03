@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.ZoneRateNames;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -116,9 +117,14 @@ public class ZoneRateNamesLocalServiceUtil {
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
-	public static ZoneRateNames deleteZoneRateNames(
-		ZoneRateNames zoneRateNames) {
+	public static ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
 
 		return getService().deleteZoneRateNames(zoneRateNames);
 	}
@@ -212,6 +218,21 @@ public class ZoneRateNamesLocalServiceUtil {
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the zone rate name based on its name.
+	 *
+	 * @param zoneRateName the zone rate name
+	 * @return object Of ZonerateNames
+	 * @throws NoSuchZoneRateNamesException the no such zone rate names exception
+	 * @throws SystemException the system exception
+	 */
+	public static ZoneRateNames getByZoneRateName(String zoneRateName)
+		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException,
+			   SystemException {
+
+		return getService().getByZoneRateName(zoneRateName);
 	}
 
 	public static

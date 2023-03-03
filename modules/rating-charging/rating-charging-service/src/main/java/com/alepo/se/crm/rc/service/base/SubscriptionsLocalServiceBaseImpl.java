@@ -102,10 +102,14 @@ public abstract class SubscriptionsLocalServiceBaseImpl
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public Subscriptions addSubscriptions(Subscriptions subscriptions) {
+	public Subscriptions addSubscriptions(Subscriptions subscriptions)
+		throws AlepoRollBackException, SystemException {
+
 		subscriptions.setNew(true);
 
 		return subscriptionsPersistence.update(subscriptions);
@@ -151,10 +155,13 @@ public abstract class SubscriptionsLocalServiceBaseImpl
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public Subscriptions deleteSubscriptions(Subscriptions subscriptions) {
+	public Subscriptions deleteSubscriptions(Subscriptions subscriptions)
+		throws SystemException {
+
 		return subscriptionsPersistence.remove(subscriptions);
 	}
 

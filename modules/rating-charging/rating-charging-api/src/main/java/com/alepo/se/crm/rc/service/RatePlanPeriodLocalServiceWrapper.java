@@ -281,6 +281,16 @@ public class RatePlanPeriodLocalServiceWrapper
 		return _ratePlanPeriodLocalService.getRatePlanPeriod(ratePlanPeriodPK);
 	}
 
+	@Override
+	public java.util.List<com.alepo.se.crm.rc.model.RatePlanPeriod>
+			getRatePlanPeriodByRatePlanIndex(int ratePlanIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _ratePlanPeriodLocalService.getRatePlanPeriodByRatePlanIndex(
+			ratePlanIndex);
+	}
+
 	/**
 	 * Returns a range of all the rate plan periods.
 	 *

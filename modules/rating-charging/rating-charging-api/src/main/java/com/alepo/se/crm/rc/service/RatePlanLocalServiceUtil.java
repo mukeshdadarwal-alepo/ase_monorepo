@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.RatePlan;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -55,8 +56,14 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static RatePlan addRatePlan(RatePlan ratePlan) {
+	public static RatePlan addRatePlan(RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().addRatePlan(ratePlan);
 	}
 
@@ -116,8 +123,14 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static RatePlan deleteRatePlan(RatePlan ratePlan) {
+	public static RatePlan deleteRatePlan(RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().deleteRatePlan(ratePlan);
 	}
 
@@ -250,6 +263,33 @@ public class RatePlanLocalServiceUtil {
 		return getService().getRatePlan(ratePlanIndex);
 	}
 
+	public static RatePlan getRatePlan(String name) throws SystemException {
+		return getService().getRatePlan(name);
+	}
+
+	public static RatePlan getRatePlanByNameAndIdentifiers(
+			Integer ratingGroupIdentifier, Integer serviceIdentifier)
+		throws SystemException {
+
+		return getService().getRatePlanByNameAndIdentifiers(
+			ratingGroupIdentifier, serviceIdentifier);
+	}
+
+	public static List<RatePlan> getRatePlanByRatingGroupIdentifier(
+			int ratingGroupIdentifier)
+		throws SystemException {
+
+		return getService().getRatePlanByRatingGroupIdentifier(
+			ratingGroupIdentifier);
+	}
+
+	public static List<RatePlan> getRatePlanByServiceIdentifier(
+			int serviceIdentifier)
+		throws SystemException {
+
+		return getService().getRatePlanByServiceIdentifier(serviceIdentifier);
+	}
+
 	/**
 	 * Returns a range of all the rate plans.
 	 *
@@ -283,8 +323,14 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static RatePlan updateRatePlan(RatePlan ratePlan) {
+	public static RatePlan updateRatePlan(RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().updateRatePlan(ratePlan);
 	}
 

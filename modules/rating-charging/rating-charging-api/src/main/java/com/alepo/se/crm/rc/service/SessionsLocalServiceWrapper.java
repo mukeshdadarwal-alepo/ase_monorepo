@@ -217,6 +217,11 @@ public class SessionsLocalServiceWrapper
 		return _sessionsLocalService.fetchSessions(sessionId);
 	}
 
+	@Override
+	public long getOnlineSessions() {
+		return _sessionsLocalService.getOnlineSessions();
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

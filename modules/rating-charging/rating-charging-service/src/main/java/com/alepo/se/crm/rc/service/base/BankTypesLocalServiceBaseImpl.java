@@ -102,10 +102,11 @@ public abstract class BankTypesLocalServiceBaseImpl
 	 *
 	 * @param bankTypes the bank types
 	 * @return the bank types that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public BankTypes addBankTypes(BankTypes bankTypes) {
+	public BankTypes addBankTypes(BankTypes bankTypes) throws SystemException {
 		bankTypes.setNew(true);
 
 		return bankTypesPersistence.update(bankTypes);

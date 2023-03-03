@@ -195,6 +195,9 @@ public interface SessionsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Sessions fetchSessions(String sessionId);
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public long getOnlineSessions();
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

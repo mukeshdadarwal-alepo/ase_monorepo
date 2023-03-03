@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.RatePlanPeriod;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -262,6 +263,13 @@ public class RatePlanPeriodLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getRatePlanPeriod(ratePlanPeriodPK);
+	}
+
+	public static List<RatePlanPeriod> getRatePlanPeriodByRatePlanIndex(
+			int ratePlanIndex)
+		throws PortalException, SystemException {
+
+		return getService().getRatePlanPeriodByRatePlanIndex(ratePlanIndex);
 	}
 
 	/**

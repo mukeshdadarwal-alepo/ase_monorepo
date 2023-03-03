@@ -206,6 +206,10 @@ public class SessionsLocalServiceUtil {
 		return getService().fetchSessions(sessionId);
 	}
 
+	public static long getOnlineSessions() {
+		return getService().getOnlineSessions();
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *

@@ -19,6 +19,7 @@ import com.alepo.se.crm.rc.model.MessageAttributes;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -219,6 +220,16 @@ public class MessageAttributesLocalServiceUtil {
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static List<Object> getDistinctVendorList() throws SystemException {
+		return getService().getDistinctVendorList();
+	}
+
+	public static List<Object> getDistinctVendorListByFormId(int formId)
+		throws SystemException {
+
+		return getService().getDistinctVendorListByFormId(formId);
 	}
 
 	public static

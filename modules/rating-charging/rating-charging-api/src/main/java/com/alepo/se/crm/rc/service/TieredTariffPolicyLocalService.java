@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.TieredTariffPolicy;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -72,10 +73,13 @@ public interface TieredTariffPolicyLocalService
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public TieredTariffPolicy addTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy);
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -125,10 +129,13 @@ public interface TieredTariffPolicyLocalService
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public TieredTariffPolicy deleteTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy);
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -258,6 +265,20 @@ public interface TieredTariffPolicyLocalService
 			long tieredTariffPolicyIndex)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TieredTariffPolicy getTieredTariffPolicy(String name);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TieredTariffPolicy>
+			getTieredTariffPolicyByRatingGroupIdentifier(
+				int ratingGroupIdentifier)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TieredTariffPolicy> getTieredTariffPolicyByServiceIdentifier(
+			int serviceIdentifier)
+		throws SystemException;
+
 	/**
 	 * Updates the tiered tariff policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -267,9 +288,12 @@ public interface TieredTariffPolicyLocalService
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public TieredTariffPolicy updateTieredTariffPolicy(
-		TieredTariffPolicy tieredTariffPolicy);
+			TieredTariffPolicy tieredTariffPolicy)
+		throws AlepoRollBackException, SystemException;
 
 }

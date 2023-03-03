@@ -78,10 +78,15 @@ public class CUGLocalServiceWrapper
 	 *
 	 * @param cug the cug
 	 * @return the cug that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.CUG deleteCUG(
-		com.alepo.se.crm.rc.model.CUG cug) {
+			com.alepo.se.crm.rc.model.CUG cug)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _cugLocalService.deleteCUG(cug);
 	}
@@ -275,6 +280,22 @@ public class CUGLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _cugLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Returns the rate plan name based on cug Id or cug name.
+	 *
+	 * @param cugId the cug id
+	 * @return the token
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public String getToken(String cugId)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _cugLocalService.getToken(cugId);
 	}
 
 	/**

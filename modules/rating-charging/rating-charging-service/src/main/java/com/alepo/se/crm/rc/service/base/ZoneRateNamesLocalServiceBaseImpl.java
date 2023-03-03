@@ -151,10 +151,15 @@ public abstract class ZoneRateNamesLocalServiceBaseImpl
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames) {
+	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames)
+		throws AlepoRollBackException, PortalException, SystemException {
+
 		return zoneRateNamesPersistence.remove(zoneRateNames);
 	}
 

@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.CUG;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -98,9 +99,12 @@ public interface CUGLocalService
 	 *
 	 * @param cug the cug
 	 * @return the cug that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public CUG deleteCUG(CUG cug);
+	public CUG deleteCUG(CUG cug)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * Deletes the cug with the primary key from the database. Also notifies the appropriate model listeners.
@@ -241,6 +245,18 @@ public interface CUGLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Returns the rate plan name based on cug Id or cug name.
+	 *
+	 * @param cugId the cug id
+	 * @return the token
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getToken(String cugId)
+		throws PortalException, SystemException;
 
 	/**
 	 * Updates the cug in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

@@ -56,4 +56,22 @@ public interface BankTypes extends BankTypesModel, PersistedModel {
 
 		};
 
+	/**
+	 * Checks whether the bank category is bonus bank or not.
+	 *
+	 * @return true, if is bonus bank
+	 */
+	public boolean isBonusBank();
+
+	/**
+	 * Checks whether the bank category is wallet bank or not.
+	 *
+	 * @return true, if is wallet bank
+	 */
+	public boolean isWalletBank();
+
+	public boolean isMainWallet()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
 }

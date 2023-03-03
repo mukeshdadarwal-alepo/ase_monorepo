@@ -41,10 +41,15 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan addRatePlan(
-		com.alepo.se.crm.rc.model.RatePlan ratePlan) {
+			com.alepo.se.crm.rc.model.RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.addRatePlan(ratePlan);
 	}
@@ -111,10 +116,15 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan deleteRatePlan(
-		com.alepo.se.crm.rc.model.RatePlan ratePlan) {
+			com.alepo.se.crm.rc.model.RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.deleteRatePlan(ratePlan);
 	}
@@ -270,6 +280,40 @@ public class RatePlanLocalServiceWrapper
 		return _ratePlanLocalService.getRatePlan(ratePlanIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.rc.model.RatePlan getRatePlan(String name)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ratePlanLocalService.getRatePlan(name);
+	}
+
+	@Override
+	public com.alepo.se.crm.rc.model.RatePlan getRatePlanByNameAndIdentifiers(
+			Integer ratingGroupIdentifier, Integer serviceIdentifier)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ratePlanLocalService.getRatePlanByNameAndIdentifiers(
+			ratingGroupIdentifier, serviceIdentifier);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.rc.model.RatePlan>
+			getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ratePlanLocalService.getRatePlanByRatingGroupIdentifier(
+			ratingGroupIdentifier);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.rc.model.RatePlan>
+			getRatePlanByServiceIdentifier(int serviceIdentifier)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ratePlanLocalService.getRatePlanByServiceIdentifier(
+			serviceIdentifier);
+	}
+
 	/**
 	 * Returns a range of all the rate plans.
 	 *
@@ -307,10 +351,15 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan updateRatePlan(
-		com.alepo.se.crm.rc.model.RatePlan ratePlan) {
+			com.alepo.se.crm.rc.model.RatePlan ratePlan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.updateRatePlan(ratePlan);
 	}
