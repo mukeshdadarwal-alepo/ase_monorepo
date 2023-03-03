@@ -88,7 +88,7 @@
 	
 	<!-- PLPMembers -->
 	<entity name="PLPMembers" table="plpmembers" local-service="true" cache-enabled="false">
-		<column name="subscriptionIndex" type="Long" db-name="SubscriptionIndex" primary="true" />
+		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" primary="true" />
 		<column name="plpMember" type="String" db-name="plpMember"  />
 		<column name="plpMemberExpiry" type="Date" db-name="ExpiryDate"/>
 		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" primary="true"/>
@@ -97,7 +97,7 @@
 	<!-- rating-charging -->
 	<entity name="PublicHolidays" table="publicholidays"
 		local-service="true" cache-enabled="false">
-		<column name="publicHolidayIndex" type="Long" primary="true"
+		<column name="publicHolidayIndex" type="long" primary="true"
 			db-name="PublicHolidayIndex" />  <!--Not Null -->
 		<column name="holidayTitle" type="String" db-name="HolidayTitle" /> <!--Not Null -->
 		<column name="holidayDate" type="Date" db-name="HolidayDate" />
@@ -105,14 +105,14 @@
 	</entity>
 	<entity name="HolidayPolicy" table="holidaypolicy"
 		local-service="true" cache-enabled="false">
-		<column name="holidayPolicyIndex" type="Long" primary="true"
+		<column name="holidayPolicyIndex" type="long" primary="true"
 			db-name="HolidayPolicyIndex" />
 		<column name="holidayPolicyName" type="String" db-name="HolidayPolicyName" />
 		<column name="description" type="String" db-name="Description" />
 	</entity>
 	<entity name="ZoneRateNames" table="zoneratenames"
 		local-service="true" cache-enabled="false">
-		<column name="zoneRateID" type="Long" primary="true" db-name="ZoneRateID" />
+		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="zoneRateName" type="String" db-name="ZoneRateName" />
 		<column name="zoneRateDescription" type="String" db-name="ZoneRateDescription"
 			convert-null="false" />
@@ -124,7 +124,7 @@
 	</entity>
 	<entity name="ZoneRates" table="zonerates" local-service="true"
 		cache-enabled="false">
-		<column name="zoneRateID" type="Long" primary="true" db-name="ZoneRateID" />
+		<column name="zoneRateID" type="long" primary="true" db-name="ZoneRateID" />
 		<column name="numberPrefix" type="String" db-name="NumberPrefix"
 			primary="true" />
 		<column name="connectFee" type="float" db-name="ConnectFee" />
@@ -142,7 +142,7 @@
 	</entity>
 	<entity name="CUG" table="cug" local-service="true"
 		cache-enabled="false">
-		<column name="cugIndex" type="Long" db-name="CugIndex" />
+		<column name="cugIndex" type="long" db-name="CugIndex" />
 		<column name="cugId" type="String" primary="true" db-name="CugId" />
 		<column name="ratingIdentifier" type="String" db-name="RatingIdentifier" />
 		<column name="billingGroupId" type="Integer" db-name="BillingGroupId" />
@@ -163,7 +163,7 @@
 	</entity>
 	<entity name="ChargeableEvent" table="ChargeableEvent"
 		local-service="true" cache-enabled="false">
-		<column name="chargeableEventIndex" type="Long" primary="true"
+		<column name="chargeableEventIndex" type="long" primary="true"
 			db-name="ChargeableEventIndex" />
 		<column name="eventName" type="String" db-name="EventName" />
 		<column name="applicationInterface" type="int" db-name="ApplicationInterface" />
@@ -201,7 +201,7 @@
 		<column name="startDateTime" type="Date" />
 		<column name="lastUpdateTime" type="Date" />
 		<column name="policyName" type="String" />
-		<column name="subscriptionIndex" type="Long" />
+		<column name="subscriptionIndex" type="long" />
 		<column name="destinationRealm" type="String" />
 		<column name="chargeLabel" type="String" />
 		<column name="acculumulatedBanks" type="String" />
@@ -277,7 +277,7 @@
 
 	<entity name="TieredTariffPolicy" table="TieredTariffPolicy"
 		local-service="true" cache-enabled="false">
-		<column name="tieredTariffPolicyIndex" type="Long" primary="true"
+		<column name="tieredTariffPolicyIndex" type="long" primary="true"
 			db-name="TieredTariffPolicyIndex" />
 		<column name="name" type="String" db-name="Name" />
 		<column name="description" type="String" db-name="Description" />
@@ -295,7 +295,7 @@
 
 	<entity name="TieredTariff" table="TieredTariff" local-service="true"
 		cache-enabled="false">
-		<column name="tieredTariffIndex" type="Long" primary="true"
+		<column name="tieredTariffIndex" type="long" primary="true"
 			db-name="TieredTariffIndex" />
 		<column name="tieredTariffPolicyIndex" type="int"
 			db-name="TieredTariffPolicyIndex" />
@@ -309,7 +309,7 @@
 
 	<entity name="Subscriptions" table="subscriptions"
 		local-service="true" cache-enabled="false">
-		<column name="subscriptionIndex" type="Long" primary="true" />
+		<column name="subscriptionIndex" type="long" primary="true" />
 		<column name="msisdn" type="String" convert-null="false" />
 		<column name="imsi" type="String" convert-null="false" />
 		<column name="sip_uri" type="String" convert-null="false" />
@@ -363,7 +363,7 @@
 		<column name="valueInputControl" type="int" />
 	</entity>
 	<entity name="BankTypes" table="banktypes" local-service="true" cache-enabled="true">
-		<column name="bankTypeIndex" type="Long" primary="true" />
+		<column name="bankTypeIndex" type="long" primary="true" />
 		<column name="bankName" type="String" />
 		<column name="bankDescription" type="String" />
 		<column name="bankCategory" type="int" />
