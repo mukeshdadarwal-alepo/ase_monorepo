@@ -14,14 +14,14 @@
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<jsp:directive.page import="com.alepo.product.ase.service.persistence.RatePlanPeriodPK"/>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.RatePlanLocalServiceUtil"%>
+<jsp:directive.page import="com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK"/>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil"%>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.RatePlan"/>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<jsp:directive.page import= "com.alepo.se.crm.rc.model.RatePlan"/>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
 
 <%@include file="../js/bankstoDeductSelect.jsp"%>
 

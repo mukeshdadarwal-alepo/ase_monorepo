@@ -1,6 +1,6 @@
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%
 	String userId="";
@@ -175,4 +175,3 @@
     <input class="reset-button" type="button" value="<liferay-ui:message key="REFRESH_DATA"/>" onclick="oTableAccountingSummaryLog.fnDraw(true);oTableSummaryLogoTableSummaryLog.fnDraw(true);">
     <input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchsessionCalls','#sessioncalls_list');" />
 </form>
-

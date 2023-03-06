@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.model.Sessions"%>
+<%@page import="com.alepo.se.crm.rc.model.Sessions"%>
 
 <%
 String strutsPath = "/ase/sessions_action";

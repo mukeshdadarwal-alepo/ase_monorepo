@@ -5,8 +5,8 @@
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%@ include file="chargeableevent.js.jsp"%>
 

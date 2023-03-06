@@ -4,10 +4,10 @@
 
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.product.ase.service.ChargeableEventLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.ChargeableEvent"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.ChargeableEvent"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
 <%@include file="chargeableevent.js.jsp"%>
 

@@ -1,10 +1,10 @@
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.GenericAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"%>
 <%@page import="java.util.Map.Entry"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
 <%@page import="java.util.List"%>
 <%
  	List<BankTypes> objBankTypesList1=BankTypesLocalServiceUtil.getBankTypeses(0,BankTypesLocalServiceUtil.getBankTypesesCount());

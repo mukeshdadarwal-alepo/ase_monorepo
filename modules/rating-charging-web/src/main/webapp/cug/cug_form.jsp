@@ -2,7 +2,7 @@
 <jsp:directive.include file="../init.jsp"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.CUG"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.model.CUG"/>
 
 <%
     CUG cug = null;

@@ -7,11 +7,11 @@
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portlet.PortletURLImpl"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.AjaxHelper"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.ase.utils.AseInfoLogger"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="org.apache.commons.lang.StringEscapeUtils"%>
 <%@page import="java.lang.reflect.Field"%>
 <%@page import="java.util.Map"%>

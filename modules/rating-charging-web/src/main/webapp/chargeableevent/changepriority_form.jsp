@@ -4,9 +4,9 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.OrderFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
 
-<%@page import="com.alepo.product.ase.service.ChargeableEventLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil"%>
 <%@page import="com.alepo.se.crm.rc.utils.ChargeableEventComparator"%>
-<%@page import="com.alepo.product.ase.model.ChargeableEvent"%>
+<%@page import="com.alepo.se.crm.rc.model.ChargeableEvent"%>
 
 
 <%
@@ -15,7 +15,7 @@
 	PortletURL actionURL1 = renderResponse.createActionURL();
 	actionURL1.setParameter("struts_action", strutsActionPath);
 	actionURL1.setParameter("CMD", "changepriority");	
-	actionURL1.setParameter("ENTITY", "com.alepo.product.ase.model.ChargeableEvent");
+	actionURL1.setParameter("ENTITY", "com.alepo.se.crm.rc.model.ChargeableEvent");
 	
 	List<ChargeableEvent> listChargeableEvent = new ArrayList<ChargeableEvent>();
 	DynamicQuery eventQuery = ChargeableEventLocalServiceUtil.dynamicQuery().addOrder(OrderFactoryUtil.asc("eventName"));

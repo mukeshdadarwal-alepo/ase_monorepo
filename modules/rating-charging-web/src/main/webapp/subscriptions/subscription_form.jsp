@@ -1,9 +1,9 @@
-<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.util.PortalUtil"%>
 
-<%@page import="com.alepo.product.ase.service.SubscriptionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriptions"%>
+<%@page import="com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.Subscriptions"%>
 
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@include file="../init.jsp"%>

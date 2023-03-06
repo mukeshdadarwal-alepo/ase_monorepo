@@ -1,10 +1,10 @@
 <%@page import="org.apache.axis.utils.StringUtils"%>
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="java.util.Map"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
 <%@include file="banktypes.js.jsp" %>
 <%
 	String sessionListDays = "10";

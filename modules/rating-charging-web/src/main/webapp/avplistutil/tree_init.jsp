@@ -66,10 +66,10 @@
 <%@ page import="com.liferay.portal.service.UserGroupRoleLocalServiceUtil"%>
 <%@ page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
 
-<%@ page import="com.alepo.product.ase.model.PortletFieldsTable"%>
-<%@ page import="com.alepo.product.ase.model.PortletFieldsPermission"%>
-<%@ page import="com.alepo.product.ase.service.PortletFieldsTableLocalServiceUtil"%>
-<%@ page import="com.alepo.product.ase.service.PortletFieldsPermissionLocalServiceUtil"%>
+<%@ page import="com.alepo.se.crm.rc.model.PortletFieldsTable"%>
+<%@ page import="com.alepo.se.crm.rc.model.PortletFieldsPermission"%>
+<%@ page import="com.alepo.se.crm.rc.service.PortletFieldsTableLocalServiceUtil"%>
+<%@ page import="com.alepo.se.crm.rc.service.PortletFieldsPermissionLocalServiceUtil"%>
 
 <%@ taglib uri="http://displaytag.sf.net" prefix="display" %>
 

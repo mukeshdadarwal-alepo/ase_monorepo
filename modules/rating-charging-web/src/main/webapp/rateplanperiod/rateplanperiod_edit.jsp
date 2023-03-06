@@ -3,13 +3,13 @@
 <jsp:directive.page import="java.util.Map.Entry"/>
 <%@page import="java.math.MathContext"%>
 <%@page import="java.math.BigDecimal"%>
-<jsp:directive.page import="com.alepo.product.ase.service.persistence.RatePlanPeriodPK"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BankTypes"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
+<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
 <jsp:directive.include file="../init.jsp"/>

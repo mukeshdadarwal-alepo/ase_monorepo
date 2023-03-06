@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 <jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor" />
+<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.page import="com.liferay.portal.util.PortalUtil" />
 
 <%

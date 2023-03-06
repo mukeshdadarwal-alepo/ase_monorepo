@@ -9,7 +9,7 @@
 
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%
     String viewdbs = request.getParameter("fileName");

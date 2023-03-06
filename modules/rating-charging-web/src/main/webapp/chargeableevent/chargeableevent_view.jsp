@@ -12,4 +12,3 @@
 	</legend>
 	<jsp:include page="chargeableevent_list.jsp"></jsp:include>
 </fieldset>
-

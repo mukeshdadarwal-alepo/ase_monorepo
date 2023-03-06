@@ -4,9 +4,9 @@
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.Sessions"%>
+<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.Sessions"%>
 
 <%
 	Log logger = LogFactoryUtil.getLog(Sessions.class);

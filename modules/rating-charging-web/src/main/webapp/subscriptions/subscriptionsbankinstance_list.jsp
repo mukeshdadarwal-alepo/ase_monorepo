@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
+<%@page import="com.alepo.se.crm.rc.model.BankInstances"%>
 <%@include file="../banktypes/banktypes.js.jsp" %>
 
 <%

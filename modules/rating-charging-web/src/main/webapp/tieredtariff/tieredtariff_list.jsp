@@ -1,6 +1,6 @@
 <%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp"%>
 <%
 	String recordId = "", name = "";

@@ -6,7 +6,7 @@
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%@page import="com.alepo.se.crm.rc.utils.AVPUtil"%>
 <%@page import="com.alepo.ase.utils.AseInfoLogger"%>
 

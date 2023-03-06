@@ -1,10 +1,10 @@
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.utils.AjaxHelper" />
-<jsp:directive.page import="com.alepo.product.ase.model.PublicHolidays" />
-<jsp:directive.page import="com.alepo.product.ase.service.PublicHolidaysLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.HolidayPolicy" />
-<jsp:directive.page import="com.alepo.product.ase.service.HolidayPolicyLocalServiceUtil" />
+<jsp:directive.page import="com.alepo.se.workflow.utils.AjaxHelper" />
+<jsp:directive.page import="com.alepo.se.crm.rc.model.PublicHolidays" />
+<jsp:directive.page import="com.alepo.se.crm.rc.service.PublicHolidaysLocalServiceUtil" />
+<jsp:directive.page import="com.alepo.se.crm.rc.model.HolidayPolicy" />
+<jsp:directive.page import="com.alepo.se.crm.rc.service.HolidayPolicyLocalServiceUtil" />
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page import="com.liferay.portal.kernel.util.DateUtil" />
 <jsp:directive.page import="java.util.Date" />

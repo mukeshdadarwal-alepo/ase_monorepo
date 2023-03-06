@@ -5,9 +5,9 @@
 
 <%@include file="tree_init.jsp"%>
 
-<%@page import="com.alepo.product.ase.service.MessageAttributesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.MessageAttributes"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.MessageAttributes"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 
 <%
 	PortletURL portletURL = renderResponse.createRenderURL();
