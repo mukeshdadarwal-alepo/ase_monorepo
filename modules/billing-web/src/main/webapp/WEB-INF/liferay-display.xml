@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="BILLING">
+        <portlet id="viewFinancialStatements"/>
+        <portlet id="PcrfUserBankLog"/>
+        <portlet id="currencyexchangerates"/>
+        <portlet id="billingLogs"/>
+        <portlet id="viewinvoice"/>
+        <portlet id="ManualBilling"/>
+        <portlet id="customerview"/>
+        <portlet id="Payments"/>
+        <portlet id="useraccumulatedays"/>
+        <portlet id="billingallowancepromotion"/>
+        <portlet id="cashregister"/>
+        <portlet id="cashregisterledger"/>
+        <portlet id="cashregisteraudit"/>
+        <portlet id="billingstatistics"/>
+        <portlet id="transferredinvoices"/>
+    </category>
+</display>

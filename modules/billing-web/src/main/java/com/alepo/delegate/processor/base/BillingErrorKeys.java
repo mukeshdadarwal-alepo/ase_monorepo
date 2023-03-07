@@ -1,0 +1,23 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.base;
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class BillingErrorKeys provides information on error messages with a specified detail.
+ */
+public class BillingErrorKeys extends BasicErrorCodes
+{
+
+    /** The Constant KEY_INVALID_INVOICE_NO. */
+    public static final String KEY_INVALID_INVOICE_NO = "INVALID_INVOICE_NO";
+    /** The Constant KEY_FAILED_TO_FETCH_PROVISIONING_TRANSACTION. */
+    public static final String KEY_FAILED_TO_FETCH_PROVISIONING_TRANSACTION = "FAILED_TO_FETCH_PROVISIONING_TRANSACTION";
+    /** The Constant KEY_NO_EXCHANGERATES_DEFINED. */
+    public static final String KEY_NO_EXCHANGERATES_DEFINED = "NO_EXCHANGERATES_DEFINED";
+    /** The Constant KEY_PAYMENT_ALREADY_DONE_AGAINST_INVOICE. */
+    public static final String KEY_PAYMENT_ALREADY_DONE_AGAINST_INVOICE = "PAYMENT_ALREADY_DONE_AGAINST_INVOICE";
+    public static final String KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER = "PASS_ONLY_AMOUNT_OR_INVOICENUMBER";
+    public static final String KEY_SUBSCRIBER_HAS_OUTSTANDING_INVOCIES = "SUBSCRIBER_HAS_OUTSTANDING_INVOCIES";
+}
