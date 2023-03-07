@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:billing:billing-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../billing-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.billing"
