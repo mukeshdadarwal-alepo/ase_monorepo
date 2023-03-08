@@ -33,6 +33,31 @@ public class PaymentsLocalServiceWrapper
 	}
 
 	/**
+	 * This method persists payments into the db.
+	 *
+	 * @param amount
+	 * @param subscriberIndex
+	 * @param loginUserScreenName
+	 * @param description
+	 * @param transactionType
+	 * @param method
+	 * @throws SystemException
+	 */
+	@Override
+	public void addPayments(
+			double amount, long subscriberIndex, String loginUserScreenName,
+			String description, String transactionType, int method,
+			float transactionFee, double UnAllocatedAmount)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_paymentsLocalService.addPayments(
+			amount, subscriberIndex, loginUserScreenName, description,
+			transactionType, method, transactionFee, UnAllocatedAmount);
+	}
+
+	/**
 	 * Adds the payments to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -47,6 +72,35 @@ public class PaymentsLocalServiceWrapper
 		com.alepo.se.crm.billing.model.Payments payments) {
 
 		return _paymentsLocalService.addPayments(payments);
+	}
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param allocateedInvoiceAmountMap Map object
+	 * @param loginUserScreenName login screen name
+	 * @param description payment description
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws AlepoRollBackException the alepo rollback exception
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	@Override
+	public com.alepo.se.crm.billing.model.Payments agingPostPayment(
+			com.alepo.se.crm.billing.model.Payments payment,
+			java.util.Map<String, Double> allocateedInvoiceAmountMap,
+			String loginUserScreenName, String description,
+			String transactionType)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.agingPostPayment(
+			payment, allocateedInvoiceAmountMap, loginUserScreenName,
+			description, transactionType);
 	}
 
 	/**
@@ -236,6 +290,28 @@ public class PaymentsLocalServiceWrapper
 		return _paymentsLocalService.getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public com.alepo.se.crm.billing.model.Payments getLastPayment(
+		long subscriberIndex) {
+
+		return _paymentsLocalService.getLastPayment(subscriberIndex);
+	}
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.Payments>
+			getNegativeUnallocatedPayments(long subscriberIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.getNegativeUnallocatedPayments(
+			subscriberIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -298,6 +374,79 @@ public class PaymentsLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _paymentsLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.Payments>
+			getUnallocatedPayments(long subscriberIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.getUnallocatedPayments(subscriberIndex);
+	}
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param loginUserScreenName the login user screen name
+	 * @param description the description
+	 * @param voucherCardId the voucher card id
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	@Override
+	public com.alepo.se.crm.billing.model.Payments postPayment(
+			com.alepo.se.crm.billing.model.Payments payment,
+			String loginUserScreenName, String description,
+			String voucherCardId, String transactionType)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.postPayment(
+			payment, loginUserScreenName, description, voucherCardId,
+			transactionType);
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.Payments postPaymentByInvoice(
+			com.alepo.se.crm.billing.model.Payments payment, long invoiceNumber,
+			String loginUserScreenName, String description,
+			String transactionType, String paymentCurrency)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.postPaymentByInvoice(
+			payment, invoiceNumber, loginUserScreenName, description,
+			transactionType, paymentCurrency);
+	}
+
+	@Override
+	public double settleNegativeUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.settleNegativeUnallocatedPayment(
+			subscriberIndex, currentPaymentNumber, amount);
+	}
+
+	@Override
+	public double settlePostiveUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentsLocalService.settlePostiveUnallocatedPayment(
+			subscriberIndex, currentPaymentNumber, amount);
 	}
 
 	/**

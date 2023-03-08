@@ -56,4 +56,8 @@ public interface Bills extends BillsModel, PersistedModel {
 
 		};
 
+	public String getCreateDateString();
+
+	public String getTotalString();
+
 }

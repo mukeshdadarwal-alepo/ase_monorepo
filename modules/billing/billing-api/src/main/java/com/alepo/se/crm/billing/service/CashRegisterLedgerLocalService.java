@@ -254,6 +254,13 @@ public interface CashRegisterLedgerLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	public void logCashRegisterLedger(
+			Long cashRegisterIndex, double amount, String transactionType,
+			String remarks, String adjustmentType, String screenName,
+			String operation, Integer reference, int paymentMethod,
+			String number, double changeReturn)
+		throws PortalException, SystemException;
+
 	/**
 	 * Updates the cash register ledger in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

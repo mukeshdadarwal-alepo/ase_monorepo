@@ -83,10 +83,12 @@ public class CashRegisterLocalServiceWrapper
 	 *
 	 * @param cashRegister the cash register
 	 * @return the cash register that was removed
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.billing.model.CashRegister deleteCashRegister(
-		com.alepo.se.crm.billing.model.CashRegister cashRegister) {
+			com.alepo.se.crm.billing.model.CashRegister cashRegister)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _cashRegisterLocalService.deleteCashRegister(cashRegister);
 	}
@@ -243,6 +245,15 @@ public class CashRegisterLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _cashRegisterLocalService.getCashRegister(cashRegisterIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.CashRegister getCashRegisterAsignee(
+			String screenName)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _cashRegisterLocalService.getCashRegisterAsignee(screenName);
 	}
 
 	/**

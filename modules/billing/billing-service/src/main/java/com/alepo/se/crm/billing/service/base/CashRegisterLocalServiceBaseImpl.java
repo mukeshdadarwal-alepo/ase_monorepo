@@ -147,10 +147,13 @@ public abstract class CashRegisterLocalServiceBaseImpl
 	 *
 	 * @param cashRegister the cash register
 	 * @return the cash register that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public CashRegister deleteCashRegister(CashRegister cashRegister) {
+	public CashRegister deleteCashRegister(CashRegister cashRegister)
+		throws SystemException {
+
 		return cashRegisterPersistence.remove(cashRegister);
 	}
 

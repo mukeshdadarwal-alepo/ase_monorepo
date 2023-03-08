@@ -316,6 +316,32 @@ public class UserAccumulateDaysLocalServiceWrapper
 		return _userAccumulateDaysLocalService.getUserAccumulateDaysesCount();
 	}
 
+	@Override
+	public com.alepo.se.crm.billing.model.UserAccumulateDays
+			logSubscriberAccumulateDays(
+				Long subscriberIndex, String transactionType,
+				String durationOption, String duration,
+				java.util.List<Long> adjustServices, String serviceIndifers)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _userAccumulateDaysLocalService.logSubscriberAccumulateDays(
+			subscriberIndex, transactionType, durationOption, duration,
+			adjustServices, serviceIndifers);
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.UserAccumulateDays
+			logSubscriberAccumulateDays(
+				Long subscriberIndex, String transactionType,
+				String durationOption, String duration, String bankName)
+		throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _userAccumulateDaysLocalService.logSubscriberAccumulateDays(
+			subscriberIndex, transactionType, durationOption, duration,
+			bankName);
+	}
+
 	/**
 	 * Updates the user accumulate days in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

@@ -306,6 +306,11 @@ public class BillsWrapper
 		return model.getCreateDate();
 	}
 
+	@Override
+	public String getCreateDateString() {
+		return model.getCreateDateString();
+	}
+
 	/**
 	 * Returns the due date of this bills.
 	 *
@@ -504,6 +509,11 @@ public class BillsWrapper
 	@Override
 	public float getTotalForeignCurrencyCharge() {
 		return model.getTotalForeignCurrencyCharge();
+	}
+
+	@Override
+	public String getTotalString() {
+		return model.getTotalString();
 	}
 
 	/**

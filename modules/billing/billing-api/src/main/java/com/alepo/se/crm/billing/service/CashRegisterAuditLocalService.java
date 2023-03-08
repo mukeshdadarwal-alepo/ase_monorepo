@@ -203,6 +203,11 @@ public interface CashRegisterAuditLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public CashRegisterAudit getByCashRegisterIdAndStatus(
+			String cashRegisterId, int status)
+		throws SystemException;
+
 	/**
 	 * Returns the cash register audit with the primary key.
 	 *

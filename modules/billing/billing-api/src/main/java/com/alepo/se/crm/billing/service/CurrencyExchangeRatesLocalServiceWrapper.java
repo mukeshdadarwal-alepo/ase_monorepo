@@ -53,6 +53,26 @@ public class CurrencyExchangeRatesLocalServiceWrapper
 			currencyExchangeRates);
 	}
 
+	@Override
+	public com.liferay.portal.kernel.json.JSONObject convertCurrency(
+			double amount, String foreignCurrency)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return _currencyExchangeRatesLocalService.convertCurrency(
+			amount, foreignCurrency);
+	}
+
+	@Override
+	public com.liferay.portal.kernel.json.JSONObject convertCurrencyForBill(
+			long subscriberIndex, long invoiceNumber, String foreignCurrency)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return _currencyExchangeRatesLocalService.convertCurrencyForBill(
+			subscriberIndex, invoiceNumber, foreignCurrency);
+	}
+
 	/**
 	 * Creates a new currency exchange rates with the primary key. Does not add the currency exchange rates to the database.
 	 *
@@ -241,6 +261,17 @@ public class CurrencyExchangeRatesLocalServiceWrapper
 		getActionableDynamicQuery() {
 
 		return _currencyExchangeRatesLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.CurrencyExchangeRates
+			getCurrencyExchangeRate(String fromCurrency, String toCurrency)
+		throws com.alepo.se.crm.billing.exception.
+			NoSuchCurrencyExchangeRatesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _currencyExchangeRatesLocalService.getCurrencyExchangeRate(
+			fromCurrency, toCurrency);
 	}
 
 	/**

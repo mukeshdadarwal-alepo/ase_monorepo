@@ -100,9 +100,11 @@ public interface CashRegisterLocalService
 	 *
 	 * @param cashRegister the cash register
 	 * @return the cash register that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public CashRegister deleteCashRegister(CashRegister cashRegister);
+	public CashRegister deleteCashRegister(CashRegister cashRegister)
+		throws SystemException;
 
 	/**
 	 * Deletes the cash register with the primary key from the database. Also notifies the appropriate model listeners.
@@ -211,6 +213,10 @@ public interface CashRegisterLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public CashRegister getCashRegister(long cashRegisterIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public CashRegister getCashRegisterAsignee(String screenName)
+		throws PortalException, SystemException;
 
 	/**
 	 * Returns a range of all the cash registers.

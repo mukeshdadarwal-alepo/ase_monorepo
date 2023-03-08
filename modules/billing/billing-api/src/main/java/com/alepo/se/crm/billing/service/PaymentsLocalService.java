@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.Payments;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -36,6 +37,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import java.io.Serializable;
 
 import java.util.List;
+import java.util.Map;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -64,6 +66,23 @@ public interface PaymentsLocalService
 	 */
 
 	/**
+	 * This method persists payments into the db.
+	 *
+	 * @param amount
+	 * @param subscriberIndex
+	 * @param loginUserScreenName
+	 * @param description
+	 * @param transactionType
+	 * @param method
+	 * @throws SystemException
+	 */
+	public void addPayments(
+			double amount, long subscriberIndex, String loginUserScreenName,
+			String description, String transactionType, int method,
+			float transactionFee, double UnAllocatedAmount)
+		throws AlepoRollBackException, SystemException;
+
+	/**
 	 * Adds the payments to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -75,6 +94,25 @@ public interface PaymentsLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Payments addPayments(Payments payments);
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param allocateedInvoiceAmountMap Map object
+	 * @param loginUserScreenName login screen name
+	 * @param description payment description
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws AlepoRollBackException the alepo rollback exception
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	public Payments agingPostPayment(
+			Payments payment, Map<String, Double> allocateedInvoiceAmountMap,
+			String loginUserScreenName, String description,
+			String transactionType)
+		throws AlepoRollBackException, PortalException, SystemException;
 
 	/**
 	 * Creates a new payments with the primary key. Does not add the payments to the database.
@@ -203,6 +241,19 @@ public interface PaymentsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Payments getLastPayment(long subscriberIndex);
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Payments> getNegativeUnallocatedPayments(long subscriberIndex)
+		throws SystemException;
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -249,6 +300,46 @@ public interface PaymentsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Payments> getUnallocatedPayments(long subscriberIndex)
+		throws SystemException;
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param loginUserScreenName the login user screen name
+	 * @param description the description
+	 * @param voucherCardId the voucher card id
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	public Payments postPayment(
+			Payments payment, String loginUserScreenName, String description,
+			String voucherCardId, String transactionType)
+		throws AlepoRollBackException, PortalException, SystemException;
+
+	public Payments postPaymentByInvoice(
+			Payments payment, long invoiceNumber, String loginUserScreenName,
+			String description, String transactionType, String paymentCurrency)
+		throws AlepoRollBackException, SystemException;
+
+	public double settleNegativeUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws SystemException;
+
+	public double settlePostiveUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws SystemException;
 
 	/**
 	 * Updates the payments in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

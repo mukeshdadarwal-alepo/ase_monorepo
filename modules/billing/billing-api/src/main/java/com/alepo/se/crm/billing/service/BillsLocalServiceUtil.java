@@ -19,6 +19,7 @@ import com.alepo.se.crm.billing.model.Bills;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -58,6 +59,14 @@ public class BillsLocalServiceUtil {
 	 */
 	public static Bills addBills(Bills bills) {
 		return getService().addBills(bills);
+	}
+
+	public static void checkIfPaymentAlreadyProcessed(
+			Bills bill, long userIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		getService().checkIfPaymentAlreadyProcessed(bill, userIndex);
 	}
 
 	/**
@@ -204,10 +213,31 @@ public class BillsLocalServiceUtil {
 		return getService().fetchBills(billIndex);
 	}
 
+	public static List<Bills> fetchBillsBySubscriberIndex(long subscriberIndex)
+		throws PortalException, SystemException {
+
+		return getService().fetchBillsBySubscriberIndex(subscriberIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the bill amount.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bill amount
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static float getBillAmount(Long billIndex, long userIndex)
+		throws PortalException, SystemException {
+
+		return getService().getBillAmount(billIndex, userIndex);
 	}
 
 	/**
@@ -219,6 +249,21 @@ public class BillsLocalServiceUtil {
 	 */
 	public static Bills getBills(long billIndex) throws PortalException {
 		return getService().getBills(billIndex);
+	}
+
+	/**
+	 * Returns the bill object by bill index and user index.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static Bills getBills(Long billIndex, long userIndex)
+		throws PortalException, SystemException {
+
+		return getService().getBills(billIndex, userIndex);
 	}
 
 	/**
@@ -252,6 +297,10 @@ public class BillsLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static Bills getLastBill(long subscriberIndex) {
+		return getService().getLastBill(subscriberIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -262,12 +311,32 @@ public class BillsLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the outstanding invoice of a subscriber.
+	 *
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static List<Bills> getOutstandingInvociesOfSubscriber(long userIndex)
+		throws PortalException, SystemException {
+
+		return getService().getOutstandingInvociesOfSubscriber(userIndex);
+	}
+
+	/**
 	 * @throws PortalException
 	 */
 	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static List<Bills> getUnPaidBills(long subscriberIndex)
+		throws SystemException {
+
+		return getService().getUnPaidBills(subscriberIndex);
 	}
 
 	/**

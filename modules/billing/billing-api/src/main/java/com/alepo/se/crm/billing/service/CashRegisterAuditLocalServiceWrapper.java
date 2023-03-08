@@ -242,6 +242,15 @@ public class CashRegisterAuditLocalServiceWrapper
 		return _cashRegisterAuditLocalService.getActionableDynamicQuery();
 	}
 
+	@Override
+	public com.alepo.se.crm.billing.model.CashRegisterAudit
+			getByCashRegisterIdAndStatus(String cashRegisterId, int status)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _cashRegisterAuditLocalService.getByCashRegisterIdAndStatus(
+			cashRegisterId, status);
+	}
+
 	/**
 	 * Returns the cash register audit with the primary key.
 	 *

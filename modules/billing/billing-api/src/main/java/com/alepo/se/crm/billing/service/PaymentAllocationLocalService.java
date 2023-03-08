@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.PaymentAllocation;
+import com.alepo.se.crm.billing.model.Payments;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -23,6 +25,7 @@ import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
@@ -64,6 +67,30 @@ public interface PaymentAllocationLocalService
 	 */
 
 	/**
+	 * @param payment
+	 * @param bill
+	 * @param amountToAllocate
+	 * @return
+	 * @throws SystemException
+	 */
+	public PaymentAllocation addAgingPaymentAllocation(
+			Payments payment, Bills bill, double amountToAllocate)
+		throws SystemException;
+
+	/**
+	 * @param userIndex
+	 * @param paymentNumber
+	 * @param allocatedAmount
+	 * @param debitPaymentIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	public PaymentAllocation addForDebitedPaymentAllocation(
+			long userIndex, long paymentNumber, double allocatedAmount,
+			long debitPaymentIndex)
+		throws SystemException;
+
+	/**
 	 * Adds the payment allocation to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -76,6 +103,10 @@ public interface PaymentAllocationLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public PaymentAllocation addPaymentAllocation(
 		PaymentAllocation paymentAllocation);
+
+	public List<PaymentAllocation> addPaymentAllocationByNoOfRentals(
+			Payments payment, int noOfRentals, JSONObject json)
+		throws NumberFormatException, PortalException, SystemException;
 
 	/**
 	 * Creates a new payment allocation with the primary key. Does not add the payment allocation to the database.
@@ -205,6 +236,9 @@ public interface PaymentAllocationLocalService
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public double getAdvancePayment(Long subscriberIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();

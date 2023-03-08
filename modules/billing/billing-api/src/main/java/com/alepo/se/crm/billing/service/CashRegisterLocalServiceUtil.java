@@ -19,6 +19,7 @@ import com.alepo.se.crm.billing.model.CashRegister;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -89,8 +90,11 @@ public class CashRegisterLocalServiceUtil {
 	 *
 	 * @param cashRegister the cash register
 	 * @return the cash register that was removed
+	 * @throws SystemException
 	 */
-	public static CashRegister deleteCashRegister(CashRegister cashRegister) {
+	public static CashRegister deleteCashRegister(CashRegister cashRegister)
+		throws SystemException {
+
 		return getService().deleteCashRegister(cashRegister);
 	}
 
@@ -223,6 +227,12 @@ public class CashRegisterLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getCashRegister(cashRegisterIndex);
+	}
+
+	public static CashRegister getCashRegisterAsignee(String screenName)
+		throws PortalException, SystemException {
+
+		return getService().getCashRegisterAsignee(screenName);
 	}
 
 	/**

@@ -204,6 +204,12 @@ public interface InstalmentChargeLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<InstalmentCharge> getBalanceSetupFee(
+			long subscriberIndex, long productIndex, long serviceOptionIndex,
+			int chargeType)
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**

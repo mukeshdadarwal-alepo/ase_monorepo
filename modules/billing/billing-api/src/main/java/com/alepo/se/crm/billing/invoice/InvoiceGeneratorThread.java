@@ -82,7 +82,7 @@ public class InvoiceGeneratorThread extends Thread
         reportContext.setValue("billIndex", bills.getBillIndex());
         reportContext.setValue("design-file", getDesignFile(bills));
         reportContext.setValue("vatPercentage", ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties"));
-      //SER-5198:startInvoiceGenerations path for generating invoices is different
+        // SER-5198:startInvoiceGenerations path for generating invoices is different
         String invoicePath = InvoicePathUtil.getInvoicePath(bills.getCreateDate(), bills.getBillIndex() + "", "invoices");
         File invoiceFilePath = new File(invoicePath);
         reportContext.setValue("outputfileName", invoiceFilePath.getName());
@@ -136,7 +136,8 @@ public class InvoiceGeneratorThread extends Thread
         queryStr = queryStr.replace("[startIndex]", Long.toString(this.startIndex));
         queryStr = queryStr.replace("[endIndex]", Long.toString(this.endIndex));
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        classMap.put("bills", BillsImpl.class);
+        // TODO:CRM Fixed compilation Issue To be checked.
+        classMap.put("bills", Bills.class);
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);
         List<Bills> billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);

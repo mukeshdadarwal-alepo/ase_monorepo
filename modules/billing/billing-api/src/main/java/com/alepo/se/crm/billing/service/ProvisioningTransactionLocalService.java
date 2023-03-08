@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.ProvisioningTransaction;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -258,6 +259,20 @@ public interface ProvisioningTransactionLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getProvisioningTransactionsCount();
+
+	/**
+	 * Returns the list of provisioning transaction from provisioning transaction table on the basis of an invoice Number. Returns null if no provisioning
+	 * transactions exist against the invoice number.
+	 *
+	 * @param invoiceNo the invoice no
+	 * @return the provisioning transactions with bill index
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ProvisioningTransaction>
+			getProvisioningTransactionsWithBillIndex(Long invoiceNo)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * Updates the provisioning transaction in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

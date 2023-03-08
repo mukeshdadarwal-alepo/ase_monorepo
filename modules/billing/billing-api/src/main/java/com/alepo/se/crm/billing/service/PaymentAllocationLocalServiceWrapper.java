@@ -34,6 +34,44 @@ public class PaymentAllocationLocalServiceWrapper
 	}
 
 	/**
+	 * @param payment
+	 * @param bill
+	 * @param amountToAllocate
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.billing.model.PaymentAllocation
+			addAgingPaymentAllocation(
+				com.alepo.se.crm.billing.model.Payments payment,
+				com.alepo.se.crm.billing.model.Bills bill,
+				double amountToAllocate)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentAllocationLocalService.addAgingPaymentAllocation(
+			payment, bill, amountToAllocate);
+	}
+
+	/**
+	 * @param userIndex
+	 * @param paymentNumber
+	 * @param allocatedAmount
+	 * @param debitPaymentIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.billing.model.PaymentAllocation
+			addForDebitedPaymentAllocation(
+				long userIndex, long paymentNumber, double allocatedAmount,
+				long debitPaymentIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentAllocationLocalService.addForDebitedPaymentAllocation(
+			userIndex, paymentNumber, allocatedAmount, debitPaymentIndex);
+	}
+
+	/**
 	 * Adds the payment allocation to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -51,6 +89,19 @@ public class PaymentAllocationLocalServiceWrapper
 
 		return _paymentAllocationLocalService.addPaymentAllocation(
 			paymentAllocation);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.PaymentAllocation>
+			addPaymentAllocationByNoOfRentals(
+				com.alepo.se.crm.billing.model.Payments payment,
+				int noOfRentals, com.liferay.portal.kernel.json.JSONObject json)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException,
+			   NumberFormatException {
+
+		return _paymentAllocationLocalService.addPaymentAllocationByNoOfRentals(
+			payment, noOfRentals, json);
 	}
 
 	/**
@@ -240,6 +291,12 @@ public class PaymentAllocationLocalServiceWrapper
 		getActionableDynamicQuery() {
 
 		return _paymentAllocationLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public double getAdvancePayment(Long subscriberIndex) {
+		return _paymentAllocationLocalService.getAdvancePayment(
+			subscriberIndex);
 	}
 
 	@Override

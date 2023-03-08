@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -34,6 +31,7 @@ import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -42,27 +40,29 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.collections4.MapUtils;
-import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The implementation of the payments local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.PaymentsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.billing.service.PaymentsLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see PaymentsLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.Payments",
-	service = AopService.class
-)
-public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.Payments", service = AopService.class)
+public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
+{
 
     /**
      * Executes the post payment against the invoice.
@@ -95,7 +95,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
             payment.setPaymentCurrencyRate(exchangeRate);
             payment = postPayment(payment, loginUserScreenName, description, null, transactionType);
             // code added to store payment number in Bills table.
-            bill.setPaymentNumber(payment.getPaymentNumber().intValue());
+            bill.setPaymentNumber((int) payment.getPaymentNumber());
             BillsLocalServiceUtil.updateBills(bill);
         }
         catch (AlepoRollBackException aex)
@@ -133,9 +133,12 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
     {
         // change reverted to disallow post payment in case of open outstanding invocies.
         /*
-         * if(payment.getPaymentInfo2().isEmpty()){ List<Bills> bills = BillsLocalServiceUtil
-         * .getOutstandingInvociesOfSubscriber(payment.getUserIndex()); if(bills.size() > 0){ throw new
-         * AlepoRollBackException(BillingErrorKeys.KEY_SUBSCRIBER_HAS_OUTSTANDING_INVOCIES ); } }
+         * if(payment.getPaymentInfo2().isEmpty()){ List<Bills> bills =
+         * BillsLocalServiceUtil
+         * .getOutstandingInvociesOfSubscriber(payment.getUserIndex()); if(bills.size() >
+         * 0){ throw new
+         * AlepoRollBackException(BillingErrorKeys.KEY_SUBSCRIBER_HAS_OUTSTANDING_INVOCIES
+         * ); } }
          */
         payment.setRemark(description);
         payment.setCreateDate(new Date());
@@ -181,7 +184,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
                 {
                     Bills bill = BillsLocalServiceUtil.getBills(Long.valueOf(entry.getKey()), payment.getUserIndex());
                     // code added to store payment number in Bills table.
-                    bill.setPaymentNumber((int)payment.getPaymentNumber());
+                    bill.setPaymentNumber((int) payment.getPaymentNumber());
                     double unPaidAmount = bill.getUnpaidAmount() - entry.getValue();
                     Double amountToAllocate = entry.getValue();
                     bill.setUnpaidAmount(unPaidAmount);
@@ -230,8 +233,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
 
     public Payments getLastPayment(long subscriberIndex)
     {
-        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
+        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
         dynamicQuery.add(PropertyFactoryUtil.forName("amount").gt((double) 0));
         dynamicQuery.addOrder(OrderFactoryUtil.desc("createDate")).setLimit(0, 2);
         try

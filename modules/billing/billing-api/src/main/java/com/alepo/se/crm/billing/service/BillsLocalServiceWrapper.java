@@ -47,6 +47,15 @@ public class BillsLocalServiceWrapper
 		return _billsLocalService.addBills(bills);
 	}
 
+	@Override
+	public void checkIfPaymentAlreadyProcessed(
+			com.alepo.se.crm.billing.model.Bills bill, long userIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		_billsLocalService.checkIfPaymentAlreadyProcessed(bill, userIndex);
+	}
+
 	/**
 	 * Creates a new bills with the primary key. Does not add the bills to the database.
 	 *
@@ -215,10 +224,36 @@ public class BillsLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.Bills>
+			fetchBillsBySubscriberIndex(long subscriberIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billsLocalService.fetchBillsBySubscriberIndex(subscriberIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _billsLocalService.getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the bill amount.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bill amount
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public float getBillAmount(Long billIndex, long userIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billsLocalService.getBillAmount(billIndex, userIndex);
 	}
 
 	/**
@@ -233,6 +268,24 @@ public class BillsLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _billsLocalService.getBills(billIndex);
+	}
+
+	/**
+	 * Returns the bill object by bill index and user index.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.billing.model.Bills getBills(
+			Long billIndex, long userIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billsLocalService.getBills(billIndex, userIndex);
 	}
 
 	/**
@@ -270,6 +323,13 @@ public class BillsLocalServiceWrapper
 		return _billsLocalService.getIndexableActionableDynamicQuery();
 	}
 
+	@Override
+	public com.alepo.se.crm.billing.model.Bills getLastBill(
+		long subscriberIndex) {
+
+		return _billsLocalService.getLastBill(subscriberIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -281,6 +341,23 @@ public class BillsLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the outstanding invoice of a subscriber.
+	 *
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.Bills>
+			getOutstandingInvociesOfSubscriber(long userIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billsLocalService.getOutstandingInvociesOfSubscriber(userIndex);
+	}
+
+	/**
 	 * @throws PortalException
 	 */
 	@Override
@@ -289,6 +366,14 @@ public class BillsLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _billsLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.Bills> getUnPaidBills(
+			long subscriberIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _billsLocalService.getUnPaidBills(subscriberIndex);
 	}
 
 	/**
