@@ -14,9 +14,13 @@
 
 package com.alepo.se.crm.billing.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.model.CashRegister;
 import com.alepo.se.crm.billing.service.base.CashRegisterLocalServiceBaseImpl;
-
+import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -40,9 +44,16 @@ import org.osgi.service.component.annotations.Component;
 public class CashRegisterLocalServiceImpl
 	extends CashRegisterLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.CashRegisterLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil</code>.
-	 */
+    public CashRegister getCashRegisterAsignee(String screenName) throws PortalException, SystemException
+    {
+        return this.cashRegisterPersistence.findByAssignedTo(screenName);
+    }
+	
+   @Override 
+   public CashRegister deleteCashRegister(CashRegister cashRegister) throws  SystemException,AlepoRollBackException  {
+       DependentCheckUtil.getInstance().validateDependencies("cashRegister", cashRegister.getCashRegisterId(), cashRegister);
+		return super.deleteCashRegister(cashRegister);	    
+	}
+	
+
 }

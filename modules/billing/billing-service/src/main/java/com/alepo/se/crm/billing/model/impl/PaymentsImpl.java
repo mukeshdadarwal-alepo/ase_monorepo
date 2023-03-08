@@ -14,6 +14,12 @@
 
 package com.alepo.se.crm.billing.model.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+
+import java.text.DecimalFormat;
+import java.util.Map;
+
 /**
  * The extended model implementation for the Payments service. Represents a row in the &quot;payments&quot; database table, with each column mapped to a property of this class.
  *
@@ -25,12 +31,23 @@ package com.alepo.se.crm.billing.model.impl;
  */
 public class PaymentsImpl extends PaymentsBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a payments model instance should use the {@link com.alepo.se.crm.billing.model.Payments} interface instead.
-	 */
-	public PaymentsImpl() {
-	}
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    protected String currencySymbol = constantsMap.get("CurrencySymbol");
+    protected DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
 
+
+    public String getCreateDateString()
+    {
+        if (getCreateDate() != null)
+        {
+            return AjaxHelper.formatDate(getCreateDate());
+        }
+        return "";
+    }
+
+
+    public String getAmountString()
+    {
+        return currencySymbol + " " + df.format(super.getAmount());
+    }
 }

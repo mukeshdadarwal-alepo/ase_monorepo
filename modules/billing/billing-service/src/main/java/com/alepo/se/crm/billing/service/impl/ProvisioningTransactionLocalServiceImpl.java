@@ -14,9 +14,14 @@
 
 package com.alepo.se.crm.billing.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.model.ProvisioningTransaction;
 import com.alepo.se.crm.billing.service.base.ProvisioningTransactionLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -40,9 +45,57 @@ import org.osgi.service.component.annotations.Component;
 public class ProvisioningTransactionLocalServiceImpl
 	extends ProvisioningTransactionLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.ProvisioningTransactionLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.ProvisioningTransactionLocalServiceUtil</code>.
-	 */
+    /**
+     * Returns the list of provisioning transaction from provisioning transaction table on the basis of an invoice Number. Returns null if no provisioning
+     * transactions exist against the invoice number.
+     * 
+     * @param invoiceNo the invoice no
+     * @return the provisioning transactions with bill index
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     */
+    public List<ProvisioningTransaction> getProvisioningTransactionsWithBillIndex(Long invoiceNo) throws SystemException, AlepoRollBackException
+    {
+        List<ProvisioningTransaction> provisioningTransactions = provisioningTransactionPersistence.findByBillIndex(invoiceNo);
+        if (provisioningTransactions.isEmpty())
+        {
+            throw new AlepoRollBackException(BillingErrorKeys.KEY_FAILED_TO_FETCH_PROVISIONING_TRANSACTION, invoiceNo.toString());
+        }
+        provisioningTransactions = orderProvisiongTransctions(provisioningTransactions);
+        return provisioningTransactions;
+    }
+
+
+    /**
+     * Orders the provisioning transactions such that the cancel or expire requests are processed first.
+     * 
+     * @param provisioningTransactions
+     * @return
+     */
+    protected List<ProvisioningTransaction> orderProvisiongTransctions(List<ProvisioningTransaction> provisioningTransactions)
+    {
+        List<ProvisioningTransaction> cancelProvisioningTransactions = new ArrayList<ProvisioningTransaction>();
+        List<ProvisioningTransaction> purchaseProvisioningTransactions = new ArrayList<ProvisioningTransaction>();
+        List<ProvisioningTransaction> renewProvisioningTransactions = new ArrayList<ProvisioningTransaction>();
+        for (ProvisioningTransaction provisioningTransaction : provisioningTransactions)
+        {
+            if (provisioningTransaction.getOperationName().equalsIgnoreCase("expireSubscriberService")
+                    || provisioningTransaction.getOperationName().equalsIgnoreCase("cancelServiceEOP")
+                    || provisioningTransaction.getOperationName().equalsIgnoreCase("cancelFixedValidityService"))
+            {
+                cancelProvisioningTransactions.add(provisioningTransaction);
+            }
+            else if (provisioningTransaction.getOperationName().equalsIgnoreCase("RenewSubscriberService"))
+            {
+                renewProvisioningTransactions.add(provisioningTransaction);
+            }
+            else
+            {
+                purchaseProvisioningTransactions.add(provisioningTransaction);
+            }
+        }
+        cancelProvisioningTransactions.addAll(purchaseProvisioningTransactions);
+        cancelProvisioningTransactions.addAll(renewProvisioningTransactions);
+        return cancelProvisioningTransactions;
+    }
 }

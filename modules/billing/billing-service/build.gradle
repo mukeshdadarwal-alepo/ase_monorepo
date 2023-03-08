@@ -57,7 +57,9 @@ configurations {
 }
 dependencies {
 	compile project(":modules:billing:billing-api")
-	compile project(":modules:administrator:administrator-api")	
+	compile project(":modules:administrator:administrator-api")
+	compile project(":modules:rating-charging:rating-charging-api")
+	compile project(":modules:product-catalog:product-catalog-api")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'org.apache.commons:commons-collections4:4.2'
