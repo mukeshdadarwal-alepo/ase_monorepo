@@ -1,13 +1,13 @@
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
+<%@page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="com.alepo.product.ase.model.Affiliates"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+<jsp:directive.page import= "com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.alepo.action.GenericAction"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
+<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
 <alepo-core:help name="viewPayments-guide"/>
 
 <%

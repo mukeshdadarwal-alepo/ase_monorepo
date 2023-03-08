@@ -1,5 +1,5 @@
 <jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+<jsp:directive.page	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
 
 <%

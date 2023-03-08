@@ -1,5 +1,5 @@
 <jsp:directive. include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.SystemActionHistory"/>
+<jsp:directive.page import="com.alepo.se.crm.billing.model.SystemActionHistory"/>
 <alepo-core:help name="billRunLog-guide"/>
 <script type="text/javascript">
 	function renderAction(action)

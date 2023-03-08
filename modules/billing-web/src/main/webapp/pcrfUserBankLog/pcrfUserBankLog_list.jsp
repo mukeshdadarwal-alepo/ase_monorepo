@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
 <%@page import="com.liferay.portlet.PortletURLImpl"%>
 <%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../init.jsp" %>
 <%@page import="org.apache.commons.lang.StringEscapeUtils"%>
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBL"	

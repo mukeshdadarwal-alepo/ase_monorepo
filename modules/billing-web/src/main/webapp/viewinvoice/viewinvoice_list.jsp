@@ -3,26 +3,26 @@
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import="org.apache.commons.lang.StringEscapeUtils"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
+<jsp:directive.page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
 <jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="com.alepo.ase.utils.CommonUtils"/>
+<jsp:directive.page import="com.alepo.se.workflow.helpers.CommonUtils"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
-<jsp:directive.page import="com.alepo.product.ase.service.BillsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"/>
+<jsp:directive.page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper" />
+<jsp:directive.page import="com.alepo.se.crm.billing.service.BillsLocalServiceUtil"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
 <jsp:directive.page import="java.util.List"/>
 <jsp:directive.page import="java.util.Iterator"/>
 <jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BankTypes"/>
+<jsp:directive.page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes"/>
 <jsp:directive.page import="javax.portlet.PortletURL"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import="java.util.Map.Entry"/>
@@ -76,7 +76,7 @@
     Log logger = LogFactoryUtil.getLog(Bills.class);
     try
     {
-        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
+        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
         if (request.getParameter("userIndex") != null)
         {
             dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(request.getParameter("userIndex"))));

@@ -1,18 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.invoice;
+package com.alepo.se.crm.billing.invoice;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.File;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
-
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 // TODO: Auto-generated Javadoc

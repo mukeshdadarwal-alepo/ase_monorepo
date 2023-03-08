@@ -1,10 +1,10 @@
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.service.LayoutLocalServiceUtil"/>
+<jsp:directive.page import= "com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.UserAccumulateDays"/>
+<jsp:directive.page import= "com.alepo.se.crm.billing.model.UserAccumulateDays"/>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 
 <alepo-core:help name="validityAdjustment-guide"/>

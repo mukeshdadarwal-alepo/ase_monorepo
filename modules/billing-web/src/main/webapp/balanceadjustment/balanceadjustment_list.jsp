@@ -3,11 +3,11 @@
 <jsp:directive.page import= "com.alepo.product.ase.model.BankInstances"/>
 <jsp:directive.page import= "org.apache.commons.lang.StringEscapeUtils"/>
 <jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import= "com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.ManualBilling"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+<jsp:directive.page import= "com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
+<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import= "com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
+<jsp:directive.page import= "com.alepo.se.crm.billing.model.ManualBilling"/>
+<jsp:directive.page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper" />
 <alepo-core:help name="balanceAdjustment-guide"/>
 <%
     Map<String, String> glcodeMap = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");

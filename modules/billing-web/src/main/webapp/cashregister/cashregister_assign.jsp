@@ -1,5 +1,5 @@
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.utils.SqlQueriesUtil"%>
+<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
+<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
 <%@page import="com.alepo.product.ase.service.persistence.SqlQueryUtil"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
