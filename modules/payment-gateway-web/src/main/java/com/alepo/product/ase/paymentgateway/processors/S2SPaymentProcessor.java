@@ -1,0 +1,182 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.product.ase.paymentgateway.processors;
+
+import static com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_FAILED;
+import static com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_POST_PROCESSING_FAILED;
+
+import java.util.Map;
+import java.util.Map.Entry;
+
+import com.alepo.ase.utils.StatusCodeUtil;
+import com.alepo.constants.SubscriberState;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.PaymentGatewayConfig;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.model.WebPaymentLogs;
+import com.alepo.product.ase.model.WebPaymentResponseParams;
+import com.alepo.product.ase.paymentgateway.response.S2STransactionResponse;
+import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
+import com.alepo.product.ase.service.PaymentGatewayConfigLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.product.ase.service.WebPaymentResponseParamsLocalServiceUtil;
+import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+public class S2SPaymentProcessor extends RequestProcessor
+{
+
+    public S2SPaymentProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        // create payment log...
+        try
+        {
+            Map<String, String> processedKeyParams = PaymentGatewayUtil.getInstance().decryptMap(ctx.getKeyparamMap());
+            WebPaymentLogs paymentLog = WebPaymentLogsLocalServiceUtil
+                    .getWebPaymentLogs(GetterUtil.getLong(processedKeyParams.get("paymentLogIndex")));
+            // start processing beanshell...
+            long gatewayIndex = GetterUtil.getLong(processedKeyParams.get("gatewayIndex"));
+            PaymentGatewayConfig gatewayConfig = PaymentGatewayConfigLocalServiceUtil.getPaymentGatewayConfig(gatewayIndex);
+            Subscriber subscriberObj = null;
+            long userIndex = GetterUtil.getLong(processedKeyParams.get("subscriberIndex"));
+            if (userIndex == 0)
+            {
+                subscriberObj = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getString(processedKeyParams.get("subscriberId")));
+                userIndex = subscriberObj.getSubscriberIndex();
+            }
+            else
+            {
+                subscriberObj = SubscriberLocalServiceUtil.getSubscriber(userIndex);
+            }
+            SubscriberDetail SubscriberDetailObj = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
+            S2STransactionResponse paymentResponse = PaymentGatewayUtil.getInstance().processS2SPayment(paymentLog, gatewayConfig, processedKeyParams,
+                    subscriberObj, SubscriberDetailObj);
+            if (paymentResponse.getPaymentStatus() == S2STransactionResponse.PAYMENT_STATUS.APPROVED)
+            {
+                paymentLog.setPaymentStatus(paymentResponse.getPaymentStatus().getValue());
+                paymentLog.setPaymentGatewayCode("0");
+                paymentLog.setPaymentGatewayMessage("Payment Approved");
+                // initiate post payment here...
+                DelegateContext context = new DelegateContext();
+                context.setValue("paymentId", paymentLog.getPaymentLogIndex());
+                context.setValue("amount", paymentLog.getAmount() + "");
+                context.setValue("transactionFee", paymentLog.getTransactionFee() + "");
+                context.setOperationCode(gatewayConfig.getS2sPostAmountOperation());
+                context.setValue(Subscriber.class.getName(), subscriberObj);
+                context.setValue(SubscriberDetail.class.getName(), SubscriberDetailObj);
+                context.setValue("subscriberIndex", paymentLog.getUserIndex() + "");
+                context.setValue("subscriberId", processedKeyParams.get("subscriberId") + "");
+                context.setValue("transactionType", "Credit");
+                context.setValue("postType", "Total");
+                context.setValue("paymentMethod", "8");
+                context.setValue("paymentInfo10", gatewayConfig.getGatewayIndex());
+                context.setValue("paymentInfo9", gatewayConfig.getGatewayName());
+                context.setValue("paymentInfo8", paymentLog.getTxn_ref());
+                context.setValue("remark", "Online payment posted by customer throught payment gateway " + gatewayConfig.getGatewayName());
+                context.setValue("description", "Online payment posted by customer throught payment gateway " + gatewayConfig.getGatewayName());
+                context.setValue("gatewayConfig", gatewayConfig);
+                context.setValue("paymentLog", paymentLog);
+                context.setValue("operationComment", paymentLog.getPostAmountMessage());
+                setAdditionalInfo(context, paymentResponse.getResponseData());
+                logger_.debug("Adding operation comment to log operations history:: " + paymentLog.getPostAmountMessage());
+                DelegateResponse delegateResponse = DelegateHandler.getInstance().process(context, gatewayConfig.getS2sPostAmountOperation());
+                paymentLog.setPostAmountStatusCode(delegateResponse.getStatusCode() + "");
+                paymentLog.setPostAmountMessage(delegateResponse.getStatusMessage());
+                if (delegateResponse.getStatusCode().intValue() == StatusCodeUtil.getInstance().getStatusCode("", BasicErrorCodes.KEY_SUCCESS)
+                        .intValue())
+                {
+                    response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+                    response.putKeyparamMap(delegateResponse.getKeyparamMap());
+                    PaymentGatewayUtil.getInstance().setNotifications(gatewayConfig.getPaymentSuccessNotifications(), paymentLog, subscriberObj);
+                    if (subscriberObj.getState().equals(SubscriberState.PAYMENTPENDING) && subscriberObj.getUserPaymentBalance() >= 0)
+                    {
+                        subscriberObj.updatePaymentStatus();
+                        SubscriberLocalServiceUtil.updateSubscriber(subscriberObj);
+                    }
+                }
+                else
+                {
+                    paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.POSTPROCESSFAILED.getValue());
+                    if ("900100198".equals(String.valueOf(delegateResponse.getStatusCode())))
+                    {
+                        //response.setStatusKey(String.valueOf(delegateResponse.getStatusCode()), delegateResponse.getStatusMessage());
+                        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_PAYMENT_PROMOTION,
+                                String.valueOf(delegateResponse.getStatusCode()));
+                        
+                        paymentLog.setFailureReason(delegateResponse.getStatusMessage());
+                    }
+                    else
+                    {
+                        response.setStatusKey(ctx.getOperationCode(), CODE_PAYMENT_POST_PROCESSING_FAILED,
+                                delegateResponse.getStatusCode() + "::" + delegateResponse.getStatusMessage());
+                        paymentLog.setFailureReason(delegateResponse.getStatusMessage());
+                    }
+                    PaymentGatewayUtil.getInstance().setNotifications(gatewayConfig.getPaymentFailedNotifications(), paymentLog, subscriberObj);
+                }
+            }
+            else if (paymentResponse.getPaymentStatus() == S2STransactionResponse.PAYMENT_STATUS.DECLINED
+                    || paymentResponse.getPaymentStatus() == S2STransactionResponse.PAYMENT_STATUS.FAILED)
+            {
+                paymentLog.setPaymentStatus(paymentResponse.getPaymentStatus().getValue());
+                paymentLog.setPaymentGatewayCode(paymentResponse.getGatewayStatusCode());
+                paymentLog.setPaymentGatewayMessage(paymentResponse.getGatewayStatusMessage());
+                paymentLog.setFailureReason(paymentResponse.getGatewayStatusMessage());
+                response.setStatusKey(ctx.getOperationCode(), CODE_PAYMENT_FAILED,
+                        paymentResponse.getGatewayStatusCode() + "::" + paymentResponse.getGatewayStatusMessage());
+            }
+            WebPaymentLogsLocalServiceUtil.updateWebPaymentLogs(paymentLog);
+            if (!paymentResponse.getResponseData().isEmpty())
+            {
+                for (Entry<String, String> entry : paymentResponse.getResponseData().entrySet())
+                {
+                    WebPaymentResponseParams param = WebPaymentResponseParamsLocalServiceUtil
+                            .createWebPaymentResponseParams(CounterLocalServiceUtil.increment(WebPaymentResponseParams.class.getName()));
+                    param.setPaymentLogIndex(paymentLog.getPaymentLogIndex());
+                    param.setParameterName(entry.getKey());
+                    param.setParameterValue(entry.getValue());
+                    WebPaymentResponseParamsLocalServiceUtil.addWebPaymentResponseParams(param);
+                }
+            }
+        }
+        catch (RuntimeException ex)
+        {
+            logger_.debug(ex);
+            logger_.error(ex.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR, ex.getMessage());
+        }
+        catch (Exception ex)
+        {
+            logger_.debug(ex);
+            logger_.error(ex.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR, ex.getMessage());
+        }
+        return response;
+    }
+
+
+    private void setAdditionalInfo(DelegateContext context, Map<String, String> responseData)
+    {
+        for (Entry<String, String> entry : responseData.entrySet())
+        {
+            context.setValue(entry.getKey(), entry.getValue());
+        }
+    }
+}

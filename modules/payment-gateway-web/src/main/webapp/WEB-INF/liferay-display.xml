@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Payment Gateways">
+        <portlet id="paymentgateways"/>
+        <portlet id="paymentlogs"/>
+        <portlet id="directdebitlogs"/>
+    </category>
+</display>
