@@ -1,0 +1,146 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.product.ase.action;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+
+import java.util.List;
+
+import javax.portlet.ActionRequest;
+
+import com.alepo.action.GenericCRUDAction;
+import com.alepo.ase.action.ActionResponseClass;
+import com.alepo.ase.exception.AlepoCustomException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
+import com.alepo.product.ase.model.TroubleTicketCategory;
+import com.alepo.product.ase.model.TroubleTicketSubcategory;
+import com.alepo.product.ase.model.TroubleTickets;
+import com.alepo.product.ase.service.TroubleTicketCategoryLocalServiceUtil;
+import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.product.ase.utils.TroubleTicketUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+/**
+ * 
+ * The class TicketCategoryAction handles all the operations for trouble ticket category screens(add/update/delete/list).
+ * 
+ */
+public class TicketCategoryAction extends GenericCRUDAction
+{
+
+    private static Log logger = LogFactoryUtil.getLog(TicketCategoryAction.class);
+
+
+    /** Deletes the record from troubleticketcategory, troubleticketsubcategory and ttsubcategorydept table if the record is not pre-configured in trouble ticket or else 
+     * it deletes the non-configured categories and shows the message for failure records.
+	 *
+     * @param ActionRequest
+     * @param Class
+     * @return ActionResponseClass
+     * @throws Exception 
+     * 
+     */
+    public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
+    {
+        logger.info("Deleting Category and associated Subcategories.");
+        ActionResponseClass response = new ActionResponseClass();
+        long categoryIndex = 0;
+        boolean hasDependency = false;
+        TroubleTicketCategory categoryObj = null;
+        // Deleting record from troubleticketcategory table
+        try
+        {
+            String fKeys = GetterUtil.getString(req.getParameter("deleteCategory"));
+            if (!(fKeys.equals("")))
+            {
+                DynamicQuery getCategory = DynamicQueryFactoryUtil.forClass(TroubleTicketCategory.class)
+                        .add(PropertyFactoryUtil.forName("ttCategoryName").eq(fKeys));
+                List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(getCategory);
+                if (!categoryList.isEmpty())
+                {
+                    for (Object object : categoryList)
+                    {
+                        categoryObj = (TroubleTicketCategory) object;
+                        categoryIndex = categoryObj.getTtCategoryIndex();
+                    }
+                }
+                DynamicQuery getTTByCategoryIndex = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+                        .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(categoryIndex));
+                List<Object> dependentTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(getTTByCategoryIndex);
+                if (dependentTicketList.size() == 0)
+                {
+                    TroubleTicketCategoryLocalServiceUtil.deleteTroubleTicketCategory(TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(categoryIndex));
+                    TroubleTicketUtil.getInstance().deleteCategoryReferences(categoryIndex, "Category");
+                }
+                else
+                {
+                    logger.debug(
+                            "The category with index: " + categoryIndex + " is configured in trouble ticket. Hence could not delete");
+                    hasDependency = true;
+                }
+                if (hasDependency)
+                {
+                    response.setStatusKey("Delete_Category_", TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_CATEGORY);
+                }
+                else
+                {
+                    response.setStatusKey("Delete_Category", KEY_SUCCESS);
+                }
+            }
+            else
+            {
+                // Deleting record from troubleTicketSubCategory
+                String[] fKeysArray = req.getParameterValues("deleteItem");
+                for (int j = 0; j < fKeysArray.length; j++)
+                {
+                    long ttSubCategoryIndex = GetterUtil.getLong(fKeysArray[j]);
+                    DynamicQuery getTTBySubcategoryIndex = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+                            .add(PropertyFactoryUtil.forName("ttSubCategoryIndex").eq(ttSubCategoryIndex));
+                    List<Object> dependentTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(getTTBySubcategoryIndex);
+                    if (dependentTicketList.size() == 0)
+                    {
+                        TroubleTicketSubcategory actualObj = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(ttSubCategoryIndex);
+                        TroubleTicketUtil.getInstance().deleteCategoryReferences(GetterUtil.getLong(fKeysArray[j]), "Subcategory");
+                    }
+                    else
+                    {
+                        logger.debug("The category with index: " + GetterUtil.getLong(fKeysArray[j])
+                                + " is configured in trouble ticket. Hence could not delete");
+                        hasDependency = true;
+                    }
+                }
+                if (hasDependency)
+                {
+                    response.setStatusKey("Delete_Subcategory_", TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_SUBCATEGORY);
+                }
+                else
+                {
+                    response.setStatusKey("Delete_Subcategory", KEY_SUCCESS);
+                }
+            }
+        }
+        catch (RuntimeException e)
+        {
+            logger.error(e.getMessage());
+            logger.trace(e);
+            response.setStatusKey("Delete Category/SubCategory ", TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_CATEGORY_SUBCATEGORY);
+        }
+        catch (PortalException | SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.trace(e);
+            response.setStatusKey("Delete Category/SubCategory ", TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_CATEGORY_SUBCATEGORY);
+        }
+        return response;
+    }
+}

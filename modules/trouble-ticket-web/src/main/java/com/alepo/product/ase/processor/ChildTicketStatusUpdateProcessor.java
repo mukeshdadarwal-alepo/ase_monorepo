@@ -1,0 +1,154 @@
+package com.alepo.product.ase.processor;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.InventoryErrorKeys;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.product.ase.NoSuchTicketHierarchyException;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.model.TicketHierarchy;
+import com.alepo.product.ase.model.TroubleTickets;
+import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.product.ase.service.TicketHierarchyLocalServiceUtil;
+import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
+import com.alepo.utils.SqlQueriesUtil;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
+
+	private static Log logger = LogFactoryUtil.getLog(ChildTicketStatusUpdateProcessor.class);
+
+	public ChildTicketStatusUpdateProcessor() throws AlepoCustomException {
+		super(null, false);
+	}
+
+	@Override
+	protected DelegateResponse processRequest(DelegateContext ctx) {
+		DelegateResponse delegateResponse = new DelegateResponse();
+		delegateResponse.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_SUCCESS);
+		try {
+			if (ctx.containsKey("updateChildrenStatus") && "1".equals(ctx.getStringValue("updateChildrenStatus"))) {
+				if ("updateTroubleTicket".equals(ctx.getOperationCode())) {
+					processForUpdate(ctx, delegateResponse);
+				} else if ("bulkModifyTickets".equals(ctx.getOperationCode())) {
+					processForBulk(ctx, delegateResponse);
+				}
+			}
+		} catch (SystemException | NumberFormatException | PortalException e) {
+			logger.error("Error while updating child ticket status", e);
+		}
+		return delegateResponse;
+	}
+
+	private void processForBulk(DelegateContext ctx, DelegateResponse delegateResponse)
+			throws SystemException, NumberFormatException, PortalException {
+		if (ctx.containsKey("mbrTickets")) {
+			String[] mbrTickets = ctx.getStringValue("mbrTickets").split(",");
+			Integer status = Integer.valueOf(ctx.getStringValue("status"));
+			for (String mbrTicket : mbrTickets) {
+				String ticketQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
+				ticketQuery = ticketQuery.replace("SELECT_CLAUSE", "TROUBLETICKETINDEX");
+				String whereClause = "MASTERTICKETID = " + mbrTicket;
+				ticketQuery = ticketQuery.replace("WHERE_CLAUSE", whereClause);
+				List<Object> tickets = (List) CustomQueryLocalServiceUtil.queryResultSet(ticketQuery, 0, 10);
+				for (Object ticketId : tickets) {
+					TroubleTickets childTicket = TroubleTicketsLocalServiceUtil
+							.getTroubleTickets(Long.valueOf(String.valueOf(ticketId)));
+					childTicket.setStatus(status);
+					TroubleTicketsLocalServiceUtil.updateTroubleTickets(childTicket);
+				}
+			}
+		}
+	}
+
+	private void processForUpdate(DelegateContext ctx, DelegateResponse delegateResponse)
+			throws SystemException, NumberFormatException, PortalException {
+		String mbrTicket = ctx.getStringValue("troubleTicketIndex");
+		logger_.info("mbrTicket:"+mbrTicket);
+		Integer status = Integer.valueOf(ctx.getStringValue("status"));
+		
+		List<TroubleTickets> hierarchyList= getAllChildrenInHierarchy(mbrTicket);
+		logger_.info("hierarchyList:"+hierarchyList);
+		if (hierarchyList.size()==0) {
+			logger.info("Ticket entry not found in hierarchy");
+			return;
+		}
+		for (TroubleTickets ticket : hierarchyList) {
+			TroubleTickets childTicket = TroubleTicketsLocalServiceUtil
+					.getTroubleTickets(ticket.getTroubleTicketIndex());
+			childTicket.setStatus(status);
+			
+			DelegateContext Notificationctx = new DelegateContext();
+			Notificationctx.setValue("ticketID", childTicket.getTroubleTicketIndex());	
+			Map<String, String> ticketStatusMap = new HashMap<String, String>();
+			ticketStatusMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
+			Notificationctx.setValue("currentTicketStatus", ticketStatusMap.get(String.valueOf(childTicket.getStatus())));
+			Notificationctx.setValue("troubleTickets.category", childTicket.getCategory());
+			Notificationctx.setValue("troubleTickets.subCategory", childTicket.getSubCategory());
+			Notificationctx.setValue("troubleTickets.synopsis", childTicket.getSynopsis());
+			Notificationctx.setValue("troubleTickets.problemDescription", childTicket.getProblemDescription());
+			Notificationctx.setValue("troubleTickets.externalComments", childTicket.getExternalComments());
+			
+			Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(childTicket.getSubscriberIndex());
+			Notificationctx.setValue("customerID", subscriber.getSubscriberId());
+			SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(childTicket.getSubscriberIndex());
+			Notificationctx.setValue("firstName", subscriberDetail.getFirstName());
+			Notificationctx.setValue("lastName", subscriberDetail.getLastName());
+			Notificationctx.setValue("customerMail", subscriberDetail.getEmail());
+			Notificationctx.setValue("customerMobile", subscriberDetail.getMobile());
+					
+			Notificationctx.setOperationCode("sendNotificationForChildTicketStatusUpdate");
+			logger.info("----------sendNotificationForChildTicketStatusUpdate----------");
+			DelegateResponse response = DelegateHandler.getInstance().process(Notificationctx);
+			logger.debug("Response: " + response.getStatusCode() + " >> " + response.getStatusMessage());
+			
+			TroubleTicketsLocalServiceUtil.updateTroubleTickets(childTicket);
+		}
+	}
+	
+	public List<TroubleTickets> getAllChildrenInHierarchy(String ticket) {
+		List<TroubleTickets> ticketList = new ArrayList<TroubleTickets>();
+		
+		try {
+			TroubleTickets abc = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(ticket));
+			addChildren(abc, ticketList);
+		} catch (PortalException | SystemException e) {
+			logger.error("Error while fetching childern in hierarchy", e);
+		}
+		return ticketList;
+	}
+	
+	private void addChildren(TroubleTickets parent, List<TroubleTickets> children) throws PortalException, SystemException {
+		try {
+			TicketHierarchy hierarchy = TicketHierarchyLocalServiceUtil
+					.getTicketHierarchy(parent.getTroubleTicketIndex());
+			if (hierarchy.getIsParent() == 1) {
+				List<TicketHierarchy> childTicketHierarchyList = TicketHierarchyUtil
+						.findByParentTicketIndex(parent.getTroubleTicketIndex());
+				for (TicketHierarchy childTicketHierarchy : childTicketHierarchyList) {
+					TroubleTickets child = TroubleTicketsLocalServiceUtil.getTroubleTickets(childTicketHierarchy.getTicketIndex());
+					children.add(child);
+					addChildren(child, children);
+				}
+			}
+			logger.info("LIST:"+children);
+		} catch (NoSuchTicketHierarchyException e) {
+			logger.error("No ticketHierarchy exists with the primary key");
+		}
+	}
+}

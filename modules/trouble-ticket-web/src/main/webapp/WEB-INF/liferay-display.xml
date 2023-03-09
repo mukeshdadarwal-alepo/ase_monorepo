@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Trouble Ticket">
+        <portlet id="troubleticket"/>
+        <portlet id="ttstandardreply"/>
+        <portlet id="troubleticketsummary"/>
+        <portlet id="troubleticketcategory"/>
+        <portlet id="troubleticketsubcategory"/>
+        <portlet id="troubleticketescalationrule"/>
+        <portlet id="releasedtroubleticketreport"/>
+    </category>
+</display>
