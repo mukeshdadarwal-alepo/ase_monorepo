@@ -1,0 +1,10 @@
+Bundle-Name: provisioning-api
+Bundle-SymbolicName: com.alepo.se.crm.provisioning.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.provisioning.exception,\
+	com.alepo.se.crm.provisioning.model,\
+	com.alepo.se.crm.provisioning.service,\
+	com.alepo.se.crm.provisioning.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../provisioning-service/service.xml

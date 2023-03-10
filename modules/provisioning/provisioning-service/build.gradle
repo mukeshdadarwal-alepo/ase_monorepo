@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:provisioning:provisioning-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../provisioning-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.provisioning"
