@@ -1,8 +1,8 @@
 package com.alepo.se.crm.provisioning.executor.factory;
 
-import com.alepo.product.ase.provisioning.model.ProvisioningCommandVO;
-import com.alepo.product.ase.provisioning.model.ProvisioningList;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
+import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

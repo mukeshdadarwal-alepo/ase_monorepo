@@ -3,10 +3,10 @@
  */
 package com.alepo.se.crm.provisioning.processor;
 
-import com.alepo.product.ase.model.impl.CorrelationIdsImpl;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPK;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -26,6 +26,7 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
 
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ManageCorrelationIDProcessor.class);
+
 
     /**
      * Instantiates a new provisioning execute processor.
@@ -55,7 +56,9 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
     private DelegateResponse createCorrelationId(DelegateContext ctx)
     {
         DelegateResponse response = DelegateResponse.createResponse();
-        CorrelationIds correlationIds = new CorrelationIdsImpl();
+        CorrelationIdsPK correlationIdsPK = new CorrelationIdsPK();
+        // TODO:CRM -
+        CorrelationIds correlationIds = CorrelationIdsLocalServiceUtil.createCorrelationIds(correlationIdsPK);
         try
         {
             Long serviceTransactionIndex = GetterUtil.getLong(ctx.getStringValue("serviceTransactionIndex"));
@@ -71,7 +74,8 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
             }
             else
             {
-                CorrelationIdsLocalServiceUtil.updateCorrelationIds(correlationIds, true);
+                // TODO:CRM - to be tested
+                CorrelationIdsLocalServiceUtil.updateCorrelationIds(correlationIds);
             }
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
             logger.info("CorrelationId " + command + "ed successfully :" + correlationIds);

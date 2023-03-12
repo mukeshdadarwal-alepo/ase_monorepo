@@ -18,6 +18,7 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -40,6 +41,7 @@ public class FFMRestCallFacade
     private ProvisioningTargets provisioningTarget = null;
     private String operation = StringPool.BLANK;
 
+
     /**
      * 
      * @param configurationString
@@ -49,7 +51,7 @@ public class FFMRestCallFacade
     {
         try
         {
-            JSONObject obj = (JSONObject) new JSONObject(configurationString);
+            JSONObject obj = JSONFactoryUtil.createJSONObject(configurationString);
             jsonParameters = obj.getString("jsonParameters");
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(obj.getString("externalSystem"));
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTarget.getWebServiceEndPointUser(),
@@ -117,7 +119,7 @@ public class FFMRestCallFacade
      */
     private JSONObject getJSONObject(DelegateContext ctx, String jsonParameters)
     {
-        JSONObject jo = new JSONObject();
+        JSONObject jo = JSONFactoryUtil.createJSONObject();
         for (String jsonParameter : jsonParameters.split(";"))
         {
             if (jsonParameter.equalsIgnoreCase("transactionId") && !ctx.containsKey(jsonParameter))
@@ -130,7 +132,7 @@ public class FFMRestCallFacade
                 {
                     if (String.valueOf(ctx.getValue(jsonParameter)).startsWith("[") && String.valueOf(ctx.getValue(jsonParameter)).endsWith("]"))
                     {
-                        JSONArray jA = new JSONArray(String.valueOf(ctx.getValue(jsonParameter)));
+                        JSONArray jA = JSONFactoryUtil.createJSONArray(String.valueOf(ctx.getValue(jsonParameter)));
                         jo.put(jsonParameter, jA);
                     }
                     else

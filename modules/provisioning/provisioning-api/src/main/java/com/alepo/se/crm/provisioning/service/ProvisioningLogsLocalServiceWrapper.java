@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.provisioning.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -92,6 +91,16 @@ public class ProvisioningLogsLocalServiceWrapper
 
 		return _provisioningLogsLocalService.deletePersistedModel(
 			persistedModel);
+	}
+
+	@Override
+	public void deleteProvisioningLogs(
+			long provisioningLogIndex, long dateOfProvisioning)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_provisioningLogsLocalService.deleteProvisioningLogs(
+			provisioningLogIndex, dateOfProvisioning);
 	}
 
 	/**
@@ -250,6 +259,56 @@ public class ProvisioningLogsLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningLogs
+			getByProvisioningTransactionId(String provisioningTransactionId)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningLogsLocalService.getByProvisioningTransactionId(
+			provisioningTransactionId);
+	}
+
+	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningLogs
+			getByProvisioningTransactionIdAndUserIndex(
+				String provisioningTransactionId, long userIndex)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningLogsLocalService.
+			getByProvisioningTransactionIdAndUserIndex(
+				provisioningTransactionId, userIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningLogs
+			getByProvisioningTransactionIdAndUserIndexAndDate(
+				String provisioningTransactionId, long userIndex,
+				long dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningLogsLocalService.
+			getByProvisioningTransactionIdAndUserIndexAndDate(
+				provisioningTransactionId, userIndex, dateOfProvisioning);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningLogs>
+			getByUserIndexAndTransactionIndex(
+				long userindex, long serviceTransactionIndex)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningLogsLocalService.getByUserIndexAndTransactionIndex(
+			userindex, serviceTransactionIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -276,6 +335,19 @@ public class ProvisioningLogsLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _provisioningLogsLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningLogs
+			getProvisioningLogs(
+				long provisioningLogIndex, long dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningLogsLocalService.getProvisioningLogs(
+			provisioningLogIndex, dateOfProvisioning);
 	}
 
 	/**

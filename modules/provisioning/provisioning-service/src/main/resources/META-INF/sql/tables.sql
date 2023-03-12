@@ -8,7 +8,6 @@ create table ProvisioningLogs (
 	errorCode INTEGER,
 	errorMessage VARCHAR(75) null,
 	retryCount INTEGER,
-	dateOfProvisioning DATE null,
 	lastProvisionedDate DATE null,
 	commandName VARCHAR(75) null,
 	provisioningTargetIndex LONG,

@@ -6,7 +6,6 @@ package com.alepo.se.crm.provisioning.facade;
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.product.ase.model.impl.ProvisioningTargetsImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
@@ -17,6 +16,7 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -30,7 +30,8 @@ import java.util.Date;
 
 
 /**
- * The class ExternalAPIMethodCallFacade calls an external API method facade and interact with multiple interfaces and/or components.
+ * The class ExternalAPIMethodCallFacade calls an external API method facade and interact
+ * with multiple interfaces and/or components.
  * 
  */
 public class ExternalAPIMethodCallFacade
@@ -38,7 +39,7 @@ public class ExternalAPIMethodCallFacade
 
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
     private AlepoRESTClient alepoRest = null;
-    private ProvisioningTargets provisioningTargets = new ProvisioningTargetsImpl();
+    private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
 
     public ExternalAPIMethodCallFacade(String externalSystem) throws AlepoCustomException, NoSuchProvisioningTargetsException
@@ -232,8 +233,9 @@ public class ExternalAPIMethodCallFacade
 
 
     /**
-     * This API is used to send a request to terminate users current session. Alepo sends a Disconnect-Message request to the NAS to terminate the
-     * user session upon receiving this request
+     * This API is used to send a request to terminate users current session. Alepo sends
+     * a Disconnect-Message request to the NAS to terminate the user session upon
+     * receiving this request
      * 
      * @param ctx
      * @param provisioningTargets
@@ -280,9 +282,11 @@ public class ExternalAPIMethodCallFacade
             url = url + "aleposessionid/" + aleposessionid;
         }
         logger.debug("Updated Rest PCRF URL : " + url);
-		//As AAA EMS 11.0 uses post method for termination/deletion of session we have changed this to post method
-		//SER-8699 : Change the HTTP Method POST for Terminate Session
-		//NOTE : This will now work only with AAA 11.0 and will not be compatible with AAA 10.0
+        // As AAA EMS 11.0 uses post method for termination/deletion of session we have
+        // changed this to post method
+        // SER-8699 : Change the HTTP Method POST for Terminate Session
+        // NOTE : This will now work only with AAA 11.0 and will not be compatible with
+        // AAA 10.0
         RestResponse response = alepoRest.post(url);
         int statusCode = response.getStatusCode();
         String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
@@ -555,27 +559,34 @@ public class ExternalAPIMethodCallFacade
     /* updates parameter required for dunning action */
     public void dunningParameter(DelegateContext ctx)
     {
-        if (ctx.containsKey("source"))
+        try
         {
-            alepoRest.addParameter("source", ctx.getValue("source").toString());
+            if (ctx.containsKey("source"))
+            {
+                alepoRest.addParameter("source", ctx.getValue("source").toString());
+            }
+            if (ctx.containsKey("performedBy"))
+            {
+                alepoRest.addParameter("performedBy", ctx.getValue("performedBy").toString());
+            }
+            if (ctx.containsKey("subscriptionTags"))
+            {
+                alepoRest.addParameter("subscriptionTags", ctx.getValue("subscriptionTags").toString());
+            }
+            if (ctx.containsKey("suspendTillDate"))
+            {
+                Date suspendDate = AjaxHelper.convertStringToDate(ctx.getValue("suspendTillDate").toString());
+                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+                alepoRest.addParameter("suspendTillDate", dateFormat.format(suspendDate));
+            }
+            if (ctx.containsKey("operationComment"))
+            {
+                alepoRest.addParameter("comments", ctx.getValue("operationComment").toString());
+            }
         }
-        if (ctx.containsKey("performedBy"))
+        catch (Exception e)
         {
-            alepoRest.addParameter("performedBy", ctx.getValue("performedBy").toString());
-        }
-        if (ctx.containsKey("subscriptionTags"))
-        {
-            alepoRest.addParameter("subscriptionTags", ctx.getValue("subscriptionTags").toString());
-        }
-        if (ctx.containsKey("suspendTillDate"))
-        {
-            Date suspendDate = AjaxHelper.convertStringToDate(ctx.getValue("suspendTillDate").toString());
-            SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
-            alepoRest.addParameter("suspendTillDate", dateFormat.format(suspendDate));
-        }
-        if (ctx.containsKey("operationComment"))
-        {
-            alepoRest.addParameter("comments", ctx.getValue("operationComment").toString());
+            logger.error(e.getMessage());
         }
     }
 
@@ -766,7 +777,8 @@ public class ExternalAPIMethodCallFacade
         }
         return json;
     }
-    
+
+
     /* sends rest call to CM for finalize Subscriber action */
     public JSONObject finalizeSubscriber(DelegateContext ctx)
     {
@@ -789,6 +801,7 @@ public class ExternalAPIMethodCallFacade
         }
         return json;
     }
+
 
     /**
      * Send subscriber records to CM server.
@@ -817,7 +830,8 @@ public class ExternalAPIMethodCallFacade
         }
         return json;
     }
-    
+
+
     /**
      * Send request to CM server to execute policy on subscribers.
      * 

@@ -48,6 +48,7 @@ dependencies {
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
 	compileOnly group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")

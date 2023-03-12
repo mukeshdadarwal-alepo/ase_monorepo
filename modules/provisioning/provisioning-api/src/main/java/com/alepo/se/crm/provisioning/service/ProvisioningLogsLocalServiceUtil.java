@@ -15,13 +15,16 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -91,6 +94,14 @@ public class ProvisioningLogsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().deletePersistedModel(persistedModel);
+	}
+
+	public static void deleteProvisioningLogs(
+			long provisioningLogIndex, long dateOfProvisioning)
+		throws PortalException, SystemException {
+
+		getService().deleteProvisioningLogs(
+			provisioningLogIndex, dateOfProvisioning);
 	}
 
 	/**
@@ -222,6 +233,48 @@ public class ProvisioningLogsLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static ProvisioningLogs getByProvisioningTransactionId(
+			String provisioningTransactionId)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   SystemException {
+
+		return getService().getByProvisioningTransactionId(
+			provisioningTransactionId);
+	}
+
+	public static ProvisioningLogs getByProvisioningTransactionIdAndUserIndex(
+			String provisioningTransactionId, long userIndex)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   SystemException {
+
+		return getService().getByProvisioningTransactionIdAndUserIndex(
+			provisioningTransactionId, userIndex);
+	}
+
+	public static ProvisioningLogs
+			getByProvisioningTransactionIdAndUserIndexAndDate(
+				String provisioningTransactionId, long userIndex,
+				long dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   SystemException {
+
+		return getService().getByProvisioningTransactionIdAndUserIndexAndDate(
+			provisioningTransactionId, userIndex, dateOfProvisioning);
+	}
+
+	public static List<ProvisioningLogs> getByUserIndexAndTransactionIndex(
+			long userindex, long serviceTransactionIndex)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   SystemException {
+
+		return getService().getByUserIndexAndTransactionIndex(
+			userindex, serviceTransactionIndex);
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {
@@ -245,6 +298,16 @@ public class ProvisioningLogsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static ProvisioningLogs getProvisioningLogs(
+			long provisioningLogIndex, long dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException,
+			   PortalException, SystemException {
+
+		return getService().getProvisioningLogs(
+			provisioningLogIndex, dateOfProvisioning);
 	}
 
 	/**

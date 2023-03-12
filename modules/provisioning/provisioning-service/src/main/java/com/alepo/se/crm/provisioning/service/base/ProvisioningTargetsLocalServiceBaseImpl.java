@@ -147,14 +147,13 @@ public abstract class ProvisioningTargetsLocalServiceBaseImpl
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public ProvisioningTargets deleteProvisioningTargets(
 			ProvisioningTargets provisioningTargets)
-		throws AlepoRollBackException, SystemException {
+		throws SystemException {
 
 		return provisioningTargetsPersistence.remove(provisioningTargets);
 	}

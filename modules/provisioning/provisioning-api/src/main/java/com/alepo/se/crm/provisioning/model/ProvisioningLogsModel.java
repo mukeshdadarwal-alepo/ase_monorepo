@@ -15,6 +15,7 @@
 package com.alepo.se.crm.provisioning.model;
 
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
+
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 
@@ -185,20 +186,6 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	 * @param retryCount the retry count of this provisioning logs
 	 */
 	public void setRetryCount(int retryCount);
-
-	/**
-	 * Returns the date of provisioning of this provisioning logs.
-	 *
-	 * @return the date of provisioning of this provisioning logs
-	 */
-	public Date getDateOfProvisioning();
-
-	/**
-	 * Sets the date of provisioning of this provisioning logs.
-	 *
-	 * @param dateOfProvisioning the date of provisioning of this provisioning logs
-	 */
-	public void setDateOfProvisioning(Date dateOfProvisioning);
 
 	/**
 	 * Returns the last provisioned date of this provisioning logs.

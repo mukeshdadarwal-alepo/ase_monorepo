@@ -66,7 +66,7 @@ public class ProvisioningLogsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(33);
+		StringBundler sb = new StringBundler(31);
 
 		sb.append("{provisioningLogIndex=");
 		sb.append(provisioningLogIndex);
@@ -86,8 +86,6 @@ public class ProvisioningLogsCacheModel
 		sb.append(errorMessage);
 		sb.append(", retryCount=");
 		sb.append(retryCount);
-		sb.append(", dateOfProvisioning=");
-		sb.append(dateOfProvisioning);
 		sb.append(", lastProvisionedDate=");
 		sb.append(lastProvisionedDate);
 		sb.append(", commandName=");
@@ -148,14 +146,6 @@ public class ProvisioningLogsCacheModel
 
 		provisioningLogsImpl.setRetryCount(retryCount);
 
-		if (dateOfProvisioning == Long.MIN_VALUE) {
-			provisioningLogsImpl.setDateOfProvisioning(null);
-		}
-		else {
-			provisioningLogsImpl.setDateOfProvisioning(
-				new Date(dateOfProvisioning));
-		}
-
 		if (lastProvisionedDate == Long.MIN_VALUE) {
 			provisioningLogsImpl.setLastProvisionedDate(null);
 		}
@@ -210,7 +200,6 @@ public class ProvisioningLogsCacheModel
 		errorMessage = objectInput.readUTF();
 
 		retryCount = objectInput.readInt();
-		dateOfProvisioning = objectInput.readLong();
 		lastProvisionedDate = objectInput.readLong();
 		commandName = objectInput.readUTF();
 
@@ -263,7 +252,6 @@ public class ProvisioningLogsCacheModel
 		}
 
 		objectOutput.writeInt(retryCount);
-		objectOutput.writeLong(dateOfProvisioning);
 		objectOutput.writeLong(lastProvisionedDate);
 
 		if (commandName == null) {
@@ -301,7 +289,6 @@ public class ProvisioningLogsCacheModel
 	public int errorCode;
 	public String errorMessage;
 	public int retryCount;
-	public long dateOfProvisioning;
 	public long lastProvisionedDate;
 	public String commandName;
 	public long provisioningTargetIndex;

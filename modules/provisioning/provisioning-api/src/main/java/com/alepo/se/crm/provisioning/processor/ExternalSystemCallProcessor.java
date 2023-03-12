@@ -3,12 +3,11 @@
  */
 package com.alepo.se.crm.provisioning.processor;
 
-import static com.alepo.se.crm.provisioning.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -51,7 +50,7 @@ public class ExternalSystemCallProcessor extends RequestProcessorAbstract
         {
             ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem);
             response = methodCall.processMethodCall(ctx);
-            response.setStatusKey(operation, KEY_SUCCESS);
+            response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
         catch (NoSuchProvisioningTargetsException e)
         {
@@ -64,7 +63,6 @@ public class ExternalSystemCallProcessor extends RequestProcessorAbstract
             e.setOperation(operation);
             response.setStatus(e);
         }
-
         return response;
     }
 }

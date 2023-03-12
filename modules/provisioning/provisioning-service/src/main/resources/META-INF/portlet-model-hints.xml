@@ -27,7 +27,6 @@
 		<field name="errorCode" type="int" />
 		<field name="errorMessage" type="String" />
 		<field name="retryCount" type="int" />
-		<field name="dateOfProvisioning" type="Date" />
 		<field name="lastProvisionedDate" type="Date" />
 		<field name="commandName" type="String" />
 		<field name="provisioningTargetIndex" type="long" />

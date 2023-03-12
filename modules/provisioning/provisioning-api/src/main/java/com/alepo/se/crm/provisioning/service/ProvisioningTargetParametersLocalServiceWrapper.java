@@ -14,9 +14,6 @@
 
 package com.alepo.se.crm.provisioning.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -125,7 +122,6 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
@@ -133,9 +129,7 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 			deleteProvisioningTargetParameters(
 				com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters
 					provisioningTargetParameters)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _provisioningTargetParametersLocalService.
 			deleteProvisioningTargetParameters(provisioningTargetParameters);
@@ -282,7 +276,7 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	 *
 	 * @param provisioningTargetIndex the provisioning target index
 	 * @return the all parameters by provisioning target
-	 * @throws SystemException the system exception
+	 * @throws SystemException        the system exception
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	@Override

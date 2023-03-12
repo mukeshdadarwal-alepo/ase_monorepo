@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.provisioning.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
@@ -24,6 +23,7 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPersist
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningRetryLogsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetsPersistence;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -50,7 +50,9 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.Field;
+
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -146,7 +148,6 @@ public abstract class ProvisioningTargetParametersLocalServiceBaseImpl
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)

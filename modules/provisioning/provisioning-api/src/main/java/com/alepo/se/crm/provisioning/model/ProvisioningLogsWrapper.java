@@ -53,7 +53,6 @@ public class ProvisioningLogsWrapper
 		attributes.put("errorCode", getErrorCode());
 		attributes.put("errorMessage", getErrorMessage());
 		attributes.put("retryCount", getRetryCount());
-		attributes.put("dateOfProvisioning", getDateOfProvisioning());
 		attributes.put("lastProvisionedDate", getLastProvisionedDate());
 		attributes.put("commandName", getCommandName());
 		attributes.put("provisioningTargetIndex", getProvisioningTargetIndex());
@@ -123,12 +122,6 @@ public class ProvisioningLogsWrapper
 			setRetryCount(retryCount);
 		}
 
-		Date dateOfProvisioning = (Date)attributes.get("dateOfProvisioning");
-
-		if (dateOfProvisioning != null) {
-			setDateOfProvisioning(dateOfProvisioning);
-		}
-
 		Date lastProvisionedDate = (Date)attributes.get("lastProvisionedDate");
 
 		if (lastProvisionedDate != null) {
@@ -195,16 +188,6 @@ public class ProvisioningLogsWrapper
 	 */
 	@Override
 	public long getDateOfProvisioning() {
-		return model.getDateOfProvisioning();
-	}
-
-	/**
-	 * Returns the date of provisioning of this provisioning logs.
-	 *
-	 * @return the date of provisioning of this provisioning logs
-	 */
-	@Override
-	public Date getDateOfProvisioning() {
 		return model.getDateOfProvisioning();
 	}
 
@@ -363,16 +346,6 @@ public class ProvisioningLogsWrapper
 	@Override
 	public void setCommandName(String commandName) {
 		model.setCommandName(commandName);
-	}
-
-	/**
-	 * Sets the date of provisioning of this provisioning logs.
-	 *
-	 * @param dateOfProvisioning the date of provisioning of this provisioning logs
-	 */
-	@Override
-	public void setDateOfProvisioning(Date dateOfProvisioning) {
-		model.setDateOfProvisioning(dateOfProvisioning);
 	}
 
 	/**

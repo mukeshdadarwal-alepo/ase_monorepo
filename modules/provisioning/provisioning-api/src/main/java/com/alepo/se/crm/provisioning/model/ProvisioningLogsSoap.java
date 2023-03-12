@@ -17,6 +17,7 @@ package com.alepo.se.crm.provisioning.model;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -45,7 +46,6 @@ public class ProvisioningLogsSoap implements Serializable {
 		soapModel.setErrorCode(model.getErrorCode());
 		soapModel.setErrorMessage(model.getErrorMessage());
 		soapModel.setRetryCount(model.getRetryCount());
-		soapModel.setDateOfProvisioning(model.getDateOfProvisioning());
 		soapModel.setLastProvisionedDate(model.getLastProvisionedDate());
 		soapModel.setCommandName(model.getCommandName());
 		soapModel.setProvisioningTargetIndex(
@@ -189,14 +189,6 @@ public class ProvisioningLogsSoap implements Serializable {
 		_retryCount = retryCount;
 	}
 
-	public Date getDateOfProvisioning() {
-		return _dateOfProvisioning;
-	}
-
-	public void setDateOfProvisioning(Date dateOfProvisioning) {
-		_dateOfProvisioning = dateOfProvisioning;
-	}
-
 	public Date getLastProvisionedDate() {
 		return _lastProvisionedDate;
 	}
@@ -254,7 +246,6 @@ public class ProvisioningLogsSoap implements Serializable {
 	private int _errorCode;
 	private String _errorMessage;
 	private int _retryCount;
-	private Date _dateOfProvisioning;
 	private Date _lastProvisionedDate;
 	private String _commandName;
 	private long _provisioningTargetIndex;

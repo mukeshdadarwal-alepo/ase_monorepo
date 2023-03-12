@@ -20,7 +20,6 @@
 		<column name="errorCode" type="int" db-name="errorCode" />
 		<column name="errorMessage" type="String" db-name="errorMessage" />
 		<column name="retryCount" type="int" db-name="retryCount" />
-		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
 		<column name="lastProvisionedDate" type="Date" db-name="lastProvisionedDate" />
 		<column name="commandName" type="String" db-name="commandName" />
 		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />

@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.provisioning.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -124,15 +125,12 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static ProvisioningTargetParameters
 			deleteProvisioningTargetParameters(
 				ProvisioningTargetParameters provisioningTargetParameters)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().deleteProvisioningTargetParameters(
 			provisioningTargetParameters);
@@ -254,7 +252,7 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 	 *
 	 * @param provisioningTargetIndex the provisioning target index
 	 * @return the all parameters by provisioning target
-	 * @throws SystemException the system exception
+	 * @throws SystemException        the system exception
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	public static List<ProvisioningTargetParameters>

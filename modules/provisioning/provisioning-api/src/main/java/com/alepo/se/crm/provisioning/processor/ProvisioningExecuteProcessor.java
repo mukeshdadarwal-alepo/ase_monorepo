@@ -3,12 +3,12 @@
  */
 package com.alepo.se.crm.provisioning.processor;
 
-import com.alepo.product.ase.provisioning.model.ProvisioningCommandVO;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.executor.factory.ExecutorFactory;
 import com.alepo.se.crm.provisioning.executor.factory.IExecutor;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
@@ -17,12 +17,14 @@ import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.util.ProvisioningUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -31,6 +33,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.Instant;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -53,6 +56,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ProvisioningExecuteProcessor.class);
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+
 
     /**
      * Instantiates a new provisioning execute processor.
@@ -126,7 +130,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                                 Date dateOfProvisioning = simpleDateFormat.parse(provisioningDate);
                                 retryProvisioningLog(Long.parseLong(logIndex), dateOfProvisioning, new HashMap<>());
                             }
-                            catch (AlepoCustomException | PortalException | SystemException | RuntimeException | ParseException ex)
+                            catch (AlepoCustomException | PortalException | RuntimeException | ParseException ex)
                             {
                                 logger.error("Failed to process record because of :" + ex.getMessage());
                                 failedCount++;
@@ -142,7 +146,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             }
             response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS, String.valueOf(failedCount));
         }
-        catch (RuntimeException | SystemException e)
+        catch (RuntimeException e)
         {
             logger.error("Failed to trigger provisioning retry!");
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_RETRY_PROVISIONING, ctx.getStringValue("queryId"));
@@ -197,7 +201,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     private void retryProvisioningLog(long provisioningLogIndex, Date dateOfProvisioning, Map<String, String> httpRequestParameterMap)
             throws PortalException, SystemException, AlepoCustomException
     {
-        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning);
+        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning.getTime());
         //
         ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
@@ -251,7 +255,8 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 provisioningLog.getServiceTransactionIndex(), provisioningLog.getOperationName(), provisioningLog.getProvisioningTargetIndex(),
                 provisioningTarget.getProvisioningTargetName());
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
-        provisioningCommandVO.setDateOfProvisioning(provisioningLog.getDateOfProvisioning());
+        // TODO:CRM - to be tested
+        provisioningCommandVO.setDateOfProvisioning(Date.from(Instant.ofEpochMilli(provisioningLog.getDateOfProvisioning())));
         provisioningCommandVO.setProvisioningTransactionID(provisioningLog.getProvisioningTransactionId());
         provisioningCommandVO.setTargetServerUser(provisioningTarget.getWebServiceEndPointUser());
         provisioningCommandVO.setTargetServerPassword(provisioningTarget.getWebServiceEndPointPassword());

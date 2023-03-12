@@ -74,8 +74,7 @@ public class ProvisioningLogsModelImpl
 		{"provisioningTransactionId", Types.VARCHAR},
 		{"userIndex", Types.BIGINT}, {"command", Types.VARCHAR},
 		{"errorCode", Types.INTEGER}, {"errorMessage", Types.VARCHAR},
-		{"retryCount", Types.INTEGER}, {"dateOfProvisioning", Types.TIMESTAMP},
-		{"lastProvisionedDate", Types.TIMESTAMP},
+		{"retryCount", Types.INTEGER}, {"lastProvisionedDate", Types.TIMESTAMP},
 		{"commandName", Types.VARCHAR},
 		{"provisioningTargetIndex", Types.BIGINT},
 		{"ServiceTransactionIndex", Types.BIGINT},
@@ -95,7 +94,6 @@ public class ProvisioningLogsModelImpl
 		TABLE_COLUMNS_MAP.put("errorCode", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("errorMessage", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("retryCount", Types.INTEGER);
-		TABLE_COLUMNS_MAP.put("dateOfProvisioning", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("lastProvisionedDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("commandName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("provisioningTargetIndex", Types.BIGINT);
@@ -105,7 +103,7 @@ public class ProvisioningLogsModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table ProvisioningLogs (provisioningLogIndex LONG not null,dateOfProvisioning LONG not null,provisioningLogIdentifier VARCHAR(75) null,provisioningTransactionId VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,dateOfProvisioning DATE null,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,operationName VARCHAR(75) null,jobName VARCHAR(75) null,primary key (provisioningLogIndex, dateOfProvisioning))";
+		"create table ProvisioningLogs (provisioningLogIndex LONG not null,dateOfProvisioning LONG not null,provisioningLogIdentifier VARCHAR(75) null,provisioningTransactionId VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,operationName VARCHAR(75) null,jobName VARCHAR(75) null,primary key (provisioningLogIndex, dateOfProvisioning))";
 
 	public static final String TABLE_SQL_DROP = "drop table ProvisioningLogs";
 
@@ -192,7 +190,6 @@ public class ProvisioningLogsModelImpl
 		model.setErrorCode(soapModel.getErrorCode());
 		model.setErrorMessage(soapModel.getErrorMessage());
 		model.setRetryCount(soapModel.getRetryCount());
-		model.setDateOfProvisioning(soapModel.getDateOfProvisioning());
 		model.setLastProvisionedDate(soapModel.getLastProvisionedDate());
 		model.setCommandName(soapModel.getCommandName());
 		model.setProvisioningTargetIndex(
@@ -412,12 +409,6 @@ public class ProvisioningLogsModelImpl
 			"retryCount",
 			(BiConsumer<ProvisioningLogs, Integer>)
 				ProvisioningLogs::setRetryCount);
-		attributeGetterFunctions.put(
-			"dateOfProvisioning", ProvisioningLogs::getDateOfProvisioning);
-		attributeSetterBiConsumers.put(
-			"dateOfProvisioning",
-			(BiConsumer<ProvisioningLogs, Date>)
-				ProvisioningLogs::setDateOfProvisioning);
 		attributeGetterFunctions.put(
 			"lastProvisionedDate", ProvisioningLogs::getLastProvisionedDate);
 		attributeSetterBiConsumers.put(
@@ -647,21 +638,6 @@ public class ProvisioningLogsModelImpl
 
 	@JSON
 	@Override
-	public Date getDateOfProvisioning() {
-		return _dateOfProvisioning;
-	}
-
-	@Override
-	public void setDateOfProvisioning(Date dateOfProvisioning) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_dateOfProvisioning = dateOfProvisioning;
-	}
-
-	@JSON
-	@Override
 	public Date getLastProvisionedDate() {
 		return _lastProvisionedDate;
 	}
@@ -827,7 +803,6 @@ public class ProvisioningLogsModelImpl
 		provisioningLogsImpl.setErrorCode(getErrorCode());
 		provisioningLogsImpl.setErrorMessage(getErrorMessage());
 		provisioningLogsImpl.setRetryCount(getRetryCount());
-		provisioningLogsImpl.setDateOfProvisioning(getDateOfProvisioning());
 		provisioningLogsImpl.setLastProvisionedDate(getLastProvisionedDate());
 		provisioningLogsImpl.setCommandName(getCommandName());
 		provisioningLogsImpl.setProvisioningTargetIndex(
@@ -959,16 +934,6 @@ public class ProvisioningLogsModelImpl
 
 		provisioningLogsCacheModel.retryCount = getRetryCount();
 
-		Date dateOfProvisioning = getDateOfProvisioning();
-
-		if (dateOfProvisioning != null) {
-			provisioningLogsCacheModel.dateOfProvisioning =
-				dateOfProvisioning.getTime();
-		}
-		else {
-			provisioningLogsCacheModel.dateOfProvisioning = Long.MIN_VALUE;
-		}
-
 		Date lastProvisionedDate = getLastProvisionedDate();
 
 		if (lastProvisionedDate != null) {
@@ -1091,7 +1056,6 @@ public class ProvisioningLogsModelImpl
 	private int _errorCode;
 	private String _errorMessage;
 	private int _retryCount;
-	private Date _dateOfProvisioning;
 	private Date _lastProvisionedDate;
 	private String _commandName;
 	private long _provisioningTargetIndex;
@@ -1140,7 +1104,6 @@ public class ProvisioningLogsModelImpl
 		_columnOriginalValues.put("errorCode", _errorCode);
 		_columnOriginalValues.put("errorMessage", _errorMessage);
 		_columnOriginalValues.put("retryCount", _retryCount);
-		_columnOriginalValues.put("dateOfProvisioning", _dateOfProvisioning);
 		_columnOriginalValues.put("lastProvisionedDate", _lastProvisionedDate);
 		_columnOriginalValues.put("commandName", _commandName);
 		_columnOriginalValues.put(
@@ -1191,19 +1154,17 @@ public class ProvisioningLogsModelImpl
 
 		columnBitmasks.put("retryCount", 256L);
 
-		columnBitmasks.put("dateOfProvisioning", 512L);
+		columnBitmasks.put("lastProvisionedDate", 512L);
 
-		columnBitmasks.put("lastProvisionedDate", 1024L);
+		columnBitmasks.put("commandName", 1024L);
 
-		columnBitmasks.put("commandName", 2048L);
+		columnBitmasks.put("provisioningTargetIndex", 2048L);
 
-		columnBitmasks.put("provisioningTargetIndex", 4096L);
+		columnBitmasks.put("ServiceTransactionIndex", 4096L);
 
-		columnBitmasks.put("ServiceTransactionIndex", 8192L);
+		columnBitmasks.put("operationName", 8192L);
 
-		columnBitmasks.put("operationName", 16384L);
-
-		columnBitmasks.put("jobName", 32768L);
+		columnBitmasks.put("jobName", 16384L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -48,88 +48,97 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.ProvisioningTargets", service = AopService.class)
 public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLocalServiceBaseImpl {
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#getActiveProvisioningTargets()
-     */
-    public List<ProvisioningTargets> getActiveProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
-            IllegalArgumentException, IllegalAccessException, InvocationTargetException
-    {
-        return provisioningTargetsPersistence.findByStatus(true);
-    }
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
+	 * getActiveProvisioningTargets()
+	 */
+	public List<ProvisioningTargets> getActiveProvisioningTargets() throws SystemException, NoSuchMethodException,
+			ClassNotFoundException, IllegalArgumentException, IllegalAccessException, InvocationTargetException {
+		return provisioningTargetsPersistence.findByStatus(true);
+	}
 
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
+	 * getInActiveProvisioningTargets()
+	 */
+	public List<ProvisioningTargets> getInActiveProvisioningTargets() throws SystemException, NoSuchMethodException,
+			ClassNotFoundException, IllegalArgumentException, IllegalAccessException, InvocationTargetException {
+		return provisioningTargetsPersistence.findByStatus(false);
+	}
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#getInActiveProvisioningTargets()
-     */
-    public List<ProvisioningTargets> getInActiveProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
-            IllegalArgumentException, IllegalAccessException, InvocationTargetException
-    {
-        return provisioningTargetsPersistence.findByStatus(false);
-    }
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
+	 * getAsyncProvisioningTargets()
+	 */
+	public List<ProvisioningTargets> getAsyncProvisioningTargets() throws SystemException, NoSuchMethodException,
+			ClassNotFoundException, IllegalArgumentException, IllegalAccessException, InvocationTargetException {
+		return provisioningTargetsPersistence.findByIsAsync(true);
+	}
 
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
+	 * getSyncProvisioningTargets()
+	 */
+	public List<ProvisioningTargets> getSyncProvisioningTargets() throws SystemException, NoSuchMethodException,
+			ClassNotFoundException, IllegalArgumentException, IllegalAccessException, InvocationTargetException {
+		return provisioningTargetsPersistence.findByIsAsync(false);
+	}
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#getAsyncProvisioningTargets()
-     */
-    public List<ProvisioningTargets> getAsyncProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
-            IllegalArgumentException, IllegalAccessException, InvocationTargetException
-    {
-        return provisioningTargetsPersistence.findByIsAsync(true);
-    }
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * com.alepo.product.ase.service.base.ProvisioningTargetsLocalServiceBaseImpl#
+	 * addProvisioningTargets(com.alepo.product.ase.model.ProvisioningTargets)
+	 */
+	@Override
+	public ProvisioningTargets addProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException {
+		ProvisioningTargets addProvisioningTargets = super.addProvisioningTargets(provisioningTargets);
+		try {
+			return getProvisioningTargets(addProvisioningTargets.getProvisioningTargetName());
+		} catch (NoSuchProvisioningTargetsException nex) {
+			throw new SystemException(nex);
+		}
+	}
 
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
+	 * getProvisioningTargets(java.lang.String)
+	 */
+	public ProvisioningTargets getProvisioningTargets(String provisioningTargetsName)
+			throws SystemException, NoSuchProvisioningTargetsException {
+		return provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName);
+	}
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#getSyncProvisioningTargets()
-     */
-    public List<ProvisioningTargets> getSyncProvisioningTargets() throws SystemException, NoSuchMethodException, ClassNotFoundException,
-            IllegalArgumentException, IllegalAccessException, InvocationTargetException
-    {
-        return provisioningTargetsPersistence.findByIsAsync(false);
-    }
-
-
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.base.ProvisioningTargetsLocalServiceBaseImpl#addProvisioningTargets(com.alepo.product.ase.model.ProvisioningTargets)
-     */
-    @Override
-    public ProvisioningTargets addProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException
-    {
-        ProvisioningTargets addProvisioningTargets = super.addProvisioningTargets(provisioningTargets);
-        try
-        {
-            return getProvisioningTargets(addProvisioningTargets.getProvisioningTargetName());
-        }
-        catch (NoSuchProvisioningTargetsException nex)
-        {
-            throw new SystemException(nex);
-        }
-    }
-
-
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#getProvisioningTargets(java.lang.String)
-     */
-    public ProvisioningTargets getProvisioningTargets(String provisioningTargetsName) throws SystemException, NoSuchProvisioningTargetsException
-    {
-        return provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName);
-    }
-
-
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.base.ProvisioningTargetsLocalServiceBaseImpl#deleteProvisioningTargets(com.alepo.product.ase.model.ProvisioningTargets)
-     */
-    @Override
-    public ProvisioningTargets deleteProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException, AlepoRollBackException
-    {
-        return super.deleteProvisioningTargets(provisioningTargets);
-        List<ProvisioningTargetParameters> listProvisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil
-                .getAllParametersByProvisioningTarget(provisioningTargets.getProvisioningTargetIndex());
-        if (listProvisioningTargetParameters.size() > 0)
-        {
-            for (ProvisioningTargetParameters provisioningTargetParameters : listProvisioningTargetParameters)
-            {
-                ProvisioningTargetParametersLocalServiceUtil.deleteProvisioningTargetParameters(provisioningTargetParameters);
-            }
-        }
-    }
-}
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * com.alepo.product.ase.service.base.ProvisioningTargetsLocalServiceBaseImpl#
+	 * deleteProvisioningTargets(com.alepo.product.ase.model.ProvisioningTargets)
+	 */
+	@Override
+	public ProvisioningTargets deleteProvisioningTargets(ProvisioningTargets provisioningTargets)
+			throws SystemException {
+		ProvisioningTargets deleteProvisioningTargets = super.deleteProvisioningTargets(provisioningTargets);
+		List<ProvisioningTargetParameters> listProvisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil
+				.getAllParametersByProvisioningTarget(provisioningTargets.getProvisioningTargetIndex());
+		if (listProvisioningTargetParameters.size() > 0) {
+			for (ProvisioningTargetParameters provisioningTargetParameters : listProvisioningTargetParameters) {
+				ProvisioningTargetParametersLocalServiceUtil
+						.deleteProvisioningTargetParameters(provisioningTargetParameters);
+			}
+		}
+		return deleteProvisioningTargets;
+	}
+}

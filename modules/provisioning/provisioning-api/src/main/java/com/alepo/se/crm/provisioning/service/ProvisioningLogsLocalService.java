@@ -14,8 +14,10 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -34,6 +36,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -98,6 +101,10 @@ public interface ProvisioningLogsLocalService
 	@Override
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
 		throws PortalException;
+
+	public void deleteProvisioningLogs(
+			long provisioningLogIndex, long dateOfProvisioning)
+		throws PortalException, SystemException;
 
 	/**
 	 * Deletes the provisioning logs from the database. Also notifies the appropriate model listeners.
@@ -206,6 +213,27 @@ public interface ProvisioningLogsLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ProvisioningLogs getByProvisioningTransactionId(
+			String provisioningTransactionId)
+		throws NoSuchProvisioningLogsException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ProvisioningLogs getByProvisioningTransactionIdAndUserIndex(
+			String provisioningTransactionId, long userIndex)
+		throws NoSuchProvisioningLogsException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ProvisioningLogs getByProvisioningTransactionIdAndUserIndexAndDate(
+			String provisioningTransactionId, long userIndex,
+			long dateOfProvisioning)
+		throws NoSuchProvisioningLogsException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ProvisioningLogs> getByUserIndexAndTransactionIndex(
+			long userindex, long serviceTransactionIndex)
+		throws NoSuchProvisioningLogsException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -222,6 +250,12 @@ public interface ProvisioningLogsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ProvisioningLogs getProvisioningLogs(
+			long provisioningLogIndex, long dateOfProvisioning)
+		throws NoSuchProvisioningLogsException, PortalException,
+			   SystemException;
 
 	/**
 	 * Returns the provisioning logs with the primary key.

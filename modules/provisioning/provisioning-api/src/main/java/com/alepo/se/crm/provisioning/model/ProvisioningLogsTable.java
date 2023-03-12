@@ -18,6 +18,7 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
+
 import java.util.Date;
 
 /**
@@ -61,10 +62,6 @@ public class ProvisioningLogsTable extends BaseTable<ProvisioningLogsTable> {
 	public final Column<ProvisioningLogsTable, Integer> retryCount =
 		createColumn(
 			"retryCount", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-	public final Column<ProvisioningLogsTable, Date> dateOfProvisioning =
-		createColumn(
-			"dateOfProvisioning", Date.class, Types.TIMESTAMP,
-			Column.FLAG_DEFAULT);
 	public final Column<ProvisioningLogsTable, Date> lastProvisionedDate =
 		createColumn(
 			"lastProvisionedDate", Date.class, Types.TIMESTAMP,
