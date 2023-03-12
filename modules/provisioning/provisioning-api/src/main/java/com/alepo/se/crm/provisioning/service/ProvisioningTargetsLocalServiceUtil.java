@@ -14,16 +14,16 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 /**
@@ -55,9 +55,11 @@ public class ProvisioningTargetsLocalServiceUtil {
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was added
+	 * @throws SystemException
 	 */
 	public static ProvisioningTargets addProvisioningTargets(
-		ProvisioningTargets provisioningTargets) {
+			ProvisioningTargets provisioningTargets)
+		throws SystemException {
 
 		return getService().addProvisioningTargets(provisioningTargets);
 	}
@@ -121,9 +123,14 @@ public class ProvisioningTargetsLocalServiceUtil {
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ProvisioningTargets deleteProvisioningTargets(
-		ProvisioningTargets provisioningTargets) {
+			ProvisioningTargets provisioningTargets)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteProvisioningTargets(provisioningTargets);
 	}
@@ -221,6 +228,33 @@ public class ProvisioningTargetsLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static List<ProvisioningTargets> getActiveProvisioningTargets()
+		throws ClassNotFoundException, IllegalAccessException,
+			   IllegalArgumentException,
+			   java.lang.reflect.InvocationTargetException,
+			   NoSuchMethodException, SystemException {
+
+		return getService().getActiveProvisioningTargets();
+	}
+
+	public static List<ProvisioningTargets> getAsyncProvisioningTargets()
+		throws ClassNotFoundException, IllegalAccessException,
+			   IllegalArgumentException,
+			   java.lang.reflect.InvocationTargetException,
+			   NoSuchMethodException, SystemException {
+
+		return getService().getAsyncProvisioningTargets();
+	}
+
+	public static List<ProvisioningTargets> getInActiveProvisioningTargets()
+		throws ClassNotFoundException, IllegalAccessException,
+			   IllegalArgumentException,
+			   java.lang.reflect.InvocationTargetException,
+			   NoSuchMethodException, SystemException {
+
+		return getService().getInActiveProvisioningTargets();
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {
@@ -260,6 +294,15 @@ public class ProvisioningTargetsLocalServiceUtil {
 		return getService().getProvisioningTargets(provisioningTargetIndex);
 	}
 
+	public static ProvisioningTargets getProvisioningTargets(
+			String provisioningTargetsName)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningTargetsException,
+			   SystemException {
+
+		return getService().getProvisioningTargets(provisioningTargetsName);
+	}
+
 	/**
 	 * Returns a range of all the provisioning targetses.
 	 *
@@ -284,6 +327,15 @@ public class ProvisioningTargetsLocalServiceUtil {
 	 */
 	public static int getProvisioningTargetsesCount() {
 		return getService().getProvisioningTargetsesCount();
+	}
+
+	public static List<ProvisioningTargets> getSyncProvisioningTargets()
+		throws ClassNotFoundException, IllegalAccessException,
+			   IllegalArgumentException,
+			   java.lang.reflect.InvocationTargetException,
+			   NoSuchMethodException, SystemException {
+
+		return getService().getSyncProvisioningTargets();
 	}
 
 	/**

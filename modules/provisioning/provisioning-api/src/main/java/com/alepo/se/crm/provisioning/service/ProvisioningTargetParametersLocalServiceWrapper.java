@@ -14,6 +14,9 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -122,12 +125,17 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters
-		deleteProvisioningTargetParameters(
-			com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters
-				provisioningTargetParameters) {
+			deleteProvisioningTargetParameters(
+				com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters
+					provisioningTargetParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _provisioningTargetParametersLocalService.
 			deleteProvisioningTargetParameters(provisioningTargetParameters);
@@ -240,11 +248,54 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters
+			findByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningTargetParametersLocalService.
+			findByProvisioningTargetAndServiceParameter(
+				provisioningTargetIndex, serviceParameterIndex);
+	}
+
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters>
+				findByProvisioningTargetIndex(long provisioningTargetIndex)
+			throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningTargetParametersLocalService.
+			findByProvisioningTargetIndex(provisioningTargetIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _provisioningTargetParametersLocalService.
 			getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the target parameters based on the provisioning target index.
+	 *
+	 * @param provisioningTargetIndex the provisioning target index
+	 * @return the all parameters by provisioning target
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters>
+				getAllParametersByProvisioningTarget(
+					Long provisioningTargetIndex)
+			throws com.alepo.se.administrator.custom.exception.
+				AlepoRollBackException,
+				   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningTargetParametersLocalService.
+			getAllParametersByProvisioningTarget(provisioningTargetIndex);
 	}
 
 	@Override
@@ -253,6 +304,12 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 
 		return _provisioningTargetParametersLocalService.
 			getIndexableActionableDynamicQuery();
+	}
+
+	@Override
+	public Long getMaxTargetParameterIndex() {
+		return _provisioningTargetParametersLocalService.
+			getMaxTargetParameterIndex();
 	}
 
 	/**
@@ -264,6 +321,16 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	public String getOSGiServiceIdentifier() {
 		return _provisioningTargetParametersLocalService.
 			getOSGiServiceIdentifier();
+	}
+
+	@Override
+	public com.liferay.portal.kernel.json.JSONObject
+		getParameterMappingByProvisioningTargetAndServiceParameter(
+			String provisioningTargetName, long serviceOptionIndex) {
+
+		return _provisioningTargetParametersLocalService.
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				provisioningTargetName, serviceOptionIndex);
 	}
 
 	/**

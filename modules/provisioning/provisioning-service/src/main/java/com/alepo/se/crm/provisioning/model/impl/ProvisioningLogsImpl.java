@@ -15,10 +15,15 @@
 package com.alepo.se.crm.provisioning.model.impl;
 
 /**
- * The extended model implementation for the ProvisioningLogs service. Represents a row in the &quot;ProvisioningLogs&quot; database table, with each column mapped to a property of this class.
+ * The extended model implementation for the ProvisioningLogs service.
+ * Represents a row in the &quot;ProvisioningLogs&quot; database table, with
+ * each column mapped to a property of this class.
  *
  * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.provisioning.model.ProvisioningLogs</code> interface.
+ * Helper methods and all application logic should be put in this class.
+ * Whenever methods are added, rerun ServiceBuilder to copy their definitions
+ * into the <code>com.alepo.se.crm.provisioning.model.ProvisioningLogs</code>
+ * interface.
  * </p>
  *
  * @author Brian Wing Shun Chan
@@ -28,7 +33,9 @@ public class ProvisioningLogsImpl extends ProvisioningLogsBaseImpl {
 	/*
 	 * NOTE FOR DEVELOPERS:
 	 *
-	 * Never reference this class directly. All methods that expect a provisioning logs model instance should use the {@link com.alepo.se.crm.provisioning.model.ProvisioningLogs} interface instead.
+	 * Never reference this class directly. All methods that expect a provisioning
+	 * logs model instance should use the {@link
+	 * com.alepo.se.crm.provisioning.model.ProvisioningLogs} interface instead.
 	 */
 	public ProvisioningLogsImpl() {
 	}

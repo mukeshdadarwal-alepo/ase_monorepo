@@ -14,16 +14,16 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 /**
@@ -124,10 +124,15 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ProvisioningTargetParameters
-		deleteProvisioningTargetParameters(
-			ProvisioningTargetParameters provisioningTargetParameters) {
+			deleteProvisioningTargetParameters(
+				ProvisioningTargetParameters provisioningTargetParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteProvisioningTargetParameters(
 			provisioningTargetParameters);
@@ -221,10 +226,45 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 			targetParameterIndex);
 	}
 
+	public static ProvisioningTargetParameters
+			findByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws PortalException, SystemException {
+
+		return getService().findByProvisioningTargetAndServiceParameter(
+			provisioningTargetIndex, serviceParameterIndex);
+	}
+
+	public static List<ProvisioningTargetParameters>
+			findByProvisioningTargetIndex(long provisioningTargetIndex)
+		throws SystemException {
+
+		return getService().findByProvisioningTargetIndex(
+			provisioningTargetIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	/**
+	 * Returns the target parameters based on the provisioning target index.
+	 *
+	 * @param provisioningTargetIndex the provisioning target index
+	 * @return the all parameters by provisioning target
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	public static List<ProvisioningTargetParameters>
+			getAllParametersByProvisioningTarget(Long provisioningTargetIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().getAllParametersByProvisioningTarget(
+			provisioningTargetIndex);
 	}
 
 	public static
@@ -234,6 +274,10 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static Long getMaxTargetParameterIndex() {
+		return getService().getMaxTargetParameterIndex();
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -241,6 +285,15 @@ public class ProvisioningTargetParametersLocalServiceUtil {
 	 */
 	public static String getOSGiServiceIdentifier() {
 		return getService().getOSGiServiceIdentifier();
+	}
+
+	public static com.liferay.portal.kernel.json.JSONObject
+		getParameterMappingByProvisioningTargetAndServiceParameter(
+			String provisioningTargetName, long serviceOptionIndex) {
+
+		return getService().
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				provisioningTargetName, serviceOptionIndex);
 	}
 
 	/**

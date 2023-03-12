@@ -46,6 +46,8 @@ dependencies {
 	compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
 	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
+	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
+	compileOnly group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
 	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")
@@ -55,5 +57,6 @@ dependencies {
 	compileOnly project(":modules:reseller-management:reseller-management-api")
 	compileOnly project(":modules:import-export:import-export-api")
 	compileOnly project(":modules:notification:notification-api")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
 	compileOnly project(":modules:alepo-client")
 }

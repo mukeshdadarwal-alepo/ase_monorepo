@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -311,6 +313,15 @@ public class CorrelationIdsLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _correlationIdsLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public long getServiceTransactionIndex(long subscriptionIndex)
+		throws AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _correlationIdsLocalService.getServiceTransactionIndex(
+			subscriptionIndex);
 	}
 
 	/**

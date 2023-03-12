@@ -17,7 +17,6 @@ package com.alepo.se.crm.provisioning.model;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;

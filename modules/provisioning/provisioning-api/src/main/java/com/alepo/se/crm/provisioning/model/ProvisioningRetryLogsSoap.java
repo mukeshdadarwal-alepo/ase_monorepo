@@ -15,7 +15,6 @@
 package com.alepo.se.crm.provisioning.model;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;

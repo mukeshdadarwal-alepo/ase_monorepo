@@ -17,7 +17,6 @@ package com.alepo.se.crm.provisioning.model;
 import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 

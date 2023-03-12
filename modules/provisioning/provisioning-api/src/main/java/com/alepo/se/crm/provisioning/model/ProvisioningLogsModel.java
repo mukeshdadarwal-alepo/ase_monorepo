@@ -15,7 +15,6 @@
 package com.alepo.se.crm.provisioning.model;
 
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
-
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 

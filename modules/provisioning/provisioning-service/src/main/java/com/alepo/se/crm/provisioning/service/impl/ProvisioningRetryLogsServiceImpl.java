@@ -15,7 +15,6 @@
 package com.alepo.se.crm.provisioning.service.impl;
 
 import com.alepo.se.crm.provisioning.service.base.ProvisioningRetryLogsServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

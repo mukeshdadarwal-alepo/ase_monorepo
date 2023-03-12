@@ -91,11 +91,13 @@ public abstract class ProvisioningTargetsLocalServiceBaseImpl
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public ProvisioningTargets addProvisioningTargets(
-		ProvisioningTargets provisioningTargets) {
+			ProvisioningTargets provisioningTargets)
+		throws SystemException {
 
 		provisioningTargets.setNew(true);
 
@@ -145,11 +147,14 @@ public abstract class ProvisioningTargetsLocalServiceBaseImpl
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public ProvisioningTargets deleteProvisioningTargets(
-		ProvisioningTargets provisioningTargets) {
+			ProvisioningTargets provisioningTargets)
+		throws AlepoRollBackException, SystemException {
 
 		return provisioningTargetsPersistence.remove(provisioningTargets);
 	}

@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -23,6 +23,7 @@ import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
@@ -34,7 +35,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -125,10 +125,13 @@ public interface ProvisioningTargetParametersLocalService
 	 *
 	 * @param provisioningTargetParameters the provisioning target parameters
 	 * @return the provisioning target parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public ProvisioningTargetParameters deleteProvisioningTargetParameters(
-		ProvisioningTargetParameters provisioningTargetParameters);
+			ProvisioningTargetParameters provisioningTargetParameters)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -203,11 +206,36 @@ public interface ProvisioningTargetParametersLocalService
 	public ProvisioningTargetParameters fetchProvisioningTargetParameters(
 		long targetParameterIndex);
 
+	public ProvisioningTargetParameters
+			findByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws PortalException, SystemException;
+
+	public List<ProvisioningTargetParameters> findByProvisioningTargetIndex(
+			long provisioningTargetIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
+	/**
+	 * Returns the target parameters based on the provisioning target index.
+	 *
+	 * @param provisioningTargetIndex the provisioning target index
+	 * @return the all parameters by provisioning target
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ProvisioningTargetParameters>
+			getAllParametersByProvisioningTarget(Long provisioningTargetIndex)
+		throws AlepoRollBackException, SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Long getMaxTargetParameterIndex();
 
 	/**
 	 * Returns the OSGi service identifier.
@@ -215,6 +243,11 @@ public interface ProvisioningTargetParametersLocalService
 	 * @return the OSGi service identifier
 	 */
 	public String getOSGiServiceIdentifier();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public JSONObject
+		getParameterMappingByProvisioningTargetAndServiceParameter(
+			String provisioningTargetName, long serviceOptionIndex);
 
 	/**
 	 * @throws PortalException

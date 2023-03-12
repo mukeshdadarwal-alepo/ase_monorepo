@@ -16,7 +16,6 @@ package com.alepo.se.crm.provisioning.service.persistence;
 
 import com.alepo.se.crm.provisioning.exception.NoSuchCorrelationIdsException;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;

@@ -263,6 +263,11 @@ public class ProvisioningTargetsWrapper
 		return model.getWebServiceEndPoint();
 	}
 
+	@Override
+	public String getWebServiceEndPointPassword() {
+		return model.getWebServiceEndPointPassword();
+	}
+
 	/**
 	 * Returns the web service end point user of this provisioning targets.
 	 *
@@ -421,6 +426,11 @@ public class ProvisioningTargetsWrapper
 		model.setWebServiceEndPoint(webServiceEndPoint);
 	}
 
+	@Override
+	public void setWebServiceEndPointPassword(String password_) {
+		model.setWebServiceEndPointPassword(password_);
+	}
+
 	/**
 	 * Sets the web service end point user of this provisioning targets.
 	 *
@@ -429,6 +439,11 @@ public class ProvisioningTargetsWrapper
 	@Override
 	public void setWebServiceEndPointUser(String webServiceEndPointUser) {
 		model.setWebServiceEndPointUser(webServiceEndPointUser);
+	}
+
+	@Override
+	public String toString() {
+		return model.toString();
 	}
 
 	@Override

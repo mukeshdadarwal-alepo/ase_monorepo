@@ -14,23 +14,79 @@
 
 package com.alepo.se.crm.provisioning.model.impl;
 
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+
 /**
- * The extended model implementation for the ProvisioningTargets service. Represents a row in the &quot;ProvisioningTargets&quot; database table, with each column mapped to a property of this class.
+ * The extended model implementation for the ProvisioningTargets service.
+ * Represents a row in the &quot;ProvisioningTargets&quot; database table, with
+ * each column mapped to a property of this class.
  *
  * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.provisioning.model.ProvisioningTargets</code> interface.
+ * Helper methods and all application logic should be put in this class.
+ * Whenever methods are added, rerun ServiceBuilder to copy their definitions
+ * into the <code>com.alepo.se.crm.provisioning.model.ProvisioningTargets</code>
+ * interface.
  * </p>
  *
  * @author Brian Wing Shun Chan
  */
 public class ProvisioningTargetsImpl extends ProvisioningTargetsBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a provisioning targets model instance should use the {@link com.alepo.se.crm.provisioning.model.ProvisioningTargets} interface instead.
+	/**
+	 * Instantiates a new provisioning target impl.
 	 */
 	public ProvisioningTargetsImpl() {
 	}
 
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * com.alepo.product.ase.model.ProvisioningTargets#setWebServiceEndPointPassword
+	 * (java.lang.String)
+	 */
+	public void setWebServiceEndPointPassword(String password_) {
+		try {
+			EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+			String encryptedPassword = algo.encrypt(password_);
+			if (encryptedPassword != null && !encryptedPassword.equals(algo.getAlgoConstantString())) {
+				setEncryptedWebServiceEndPointPassword(encryptedPassword);
+				setPasswordEncryptionMethod(
+						Integer.parseInt(EncoderFactory.getEncryptionMethod(this.getClass().getName())));
+			}
+		} catch (Exception e) {
+			// _log.info("Error while setting the encrypted password"+e.getMessage());
+		}
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see
+	 * com.alepo.product.ase.model.ProvisioningTargets#getWebServiceEndPointPassword
+	 * ()
+	 */
+	public String getWebServiceEndPointPassword() {
+		try {
+			EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+			return algo.decrypt(getEncryptedWebServiceEndPointPassword());
+		} catch (Exception e) {
+			return null;
+		}
+	}
+
+	/*
+	 * (non-Javadoc)
+	 * 
+	 * @see com.alepo.product.ase.model.impl.ProvisioningTargetsModelImpl#toString()
+	 */
+	@Override
+	public String toString() {
+		return "{provisioningTargetIndex=" + this.getProvisioningTargetIndex() + ", provisioningTargetName="
+				+ this.getProvisioningTargetName() + ", provisioningTargetLabel=" + this.getProvisioningTargetLabel()
+				+ ", targetDescription=" + this.getTargetDescription() + ", executionOrder=" + this.getExecutionOrder()
+				+ ", webServiceEndPoint=" + this.getWebServiceEndPoint() + "" + ", webServiceEndPointUser="
+				+ this.getWebServiceEndPointUser() + ", active " + this.isActive() + ", async " + this.isAsync() + "}";
+	}
 }

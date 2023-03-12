@@ -60,4 +60,10 @@ public interface ProvisioningTargets
 
 			};
 
+	public void setWebServiceEndPointPassword(String password_);
+
+	public String getWebServiceEndPointPassword();
+
+	public String toString();
+
 }

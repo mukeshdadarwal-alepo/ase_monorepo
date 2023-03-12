@@ -14,9 +14,17 @@
 
 package com.alepo.se.crm.provisioning.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.provisioning.model.CorrelationIds;
+import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.base.CorrelationIdsLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -40,9 +48,19 @@ import org.osgi.service.component.annotations.Component;
 public class CorrelationIdsLocalServiceImpl
 	extends CorrelationIdsLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.provisioning.service.CorrelationIdsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil</code>.
-	 */
-}
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public long getServiceTransactionIndex(long subscriptionIndex) throws SystemException, AlepoRollBackException
+    {
+        DynamicQuery query = CorrelationIdsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("primaryKey.externalSystemName").eq("OCS"))
+                .add(PropertyFactoryUtil.forName("externalSystemId").eq(String.valueOf(subscriptionIndex)));
+        List<CorrelationIds> CorrelationIds = (List) CorrelationIdsLocalServiceUtil.dynamicQuery(query);
+        if (CorrelationIds.isEmpty())
+        {
+            throw new AlepoRollBackException(ProvisioningErrorKeys.KEY_NO_SERVICE_TRANSACTION_FOUND);
+        }
+        else
+        {
+            return CorrelationIds.get(0).getServiceTransactionIndex();
+        }
+    }
+}

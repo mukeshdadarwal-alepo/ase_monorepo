@@ -16,7 +16,6 @@ package com.alepo.se.crm.provisioning.service.persistence;
 
 import com.alepo.se.crm.provisioning.exception.NoSuchExternalTransactionLogException;
 import com.alepo.se.crm.provisioning.model.ExternalTransactionLog;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

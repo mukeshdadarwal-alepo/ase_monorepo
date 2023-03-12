@@ -14,6 +14,9 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -42,12 +45,14 @@ public class ProvisioningTargetsLocalServiceWrapper
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-		addProvisioningTargets(
-			com.alepo.se.crm.provisioning.model.ProvisioningTargets
-				provisioningTargets) {
+			addProvisioningTargets(
+				com.alepo.se.crm.provisioning.model.ProvisioningTargets
+					provisioningTargets)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _provisioningTargetsLocalService.addProvisioningTargets(
 			provisioningTargets);
@@ -120,12 +125,17 @@ public class ProvisioningTargetsLocalServiceWrapper
 	 *
 	 * @param provisioningTargets the provisioning targets
 	 * @return the provisioning targets that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-		deleteProvisioningTargets(
-			com.alepo.se.crm.provisioning.model.ProvisioningTargets
-				provisioningTargets) {
+			deleteProvisioningTargets(
+				com.alepo.se.crm.provisioning.model.ProvisioningTargets
+					provisioningTargets)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _provisioningTargetsLocalService.deleteProvisioningTargets(
 			provisioningTargets);
@@ -243,6 +253,46 @@ public class ProvisioningTargetsLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
+				getActiveProvisioningTargets()
+			throws ClassNotFoundException,
+				   com.liferay.portal.kernel.exception.SystemException,
+				   IllegalAccessException, IllegalArgumentException,
+				   java.lang.reflect.InvocationTargetException,
+				   NoSuchMethodException {
+
+		return _provisioningTargetsLocalService.getActiveProvisioningTargets();
+	}
+
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
+				getAsyncProvisioningTargets()
+			throws ClassNotFoundException,
+				   com.liferay.portal.kernel.exception.SystemException,
+				   IllegalAccessException, IllegalArgumentException,
+				   java.lang.reflect.InvocationTargetException,
+				   NoSuchMethodException {
+
+		return _provisioningTargetsLocalService.getAsyncProvisioningTargets();
+	}
+
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
+				getInActiveProvisioningTargets()
+			throws ClassNotFoundException,
+				   com.liferay.portal.kernel.exception.SystemException,
+				   IllegalAccessException, IllegalArgumentException,
+				   java.lang.reflect.InvocationTargetException,
+				   NoSuchMethodException {
+
+		return _provisioningTargetsLocalService.
+			getInActiveProvisioningTargets();
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -288,6 +338,17 @@ public class ProvisioningTargetsLocalServiceWrapper
 			provisioningTargetIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
+			getProvisioningTargets(String provisioningTargetsName)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningTargetsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningTargetsLocalService.getProvisioningTargets(
+			provisioningTargetsName);
+	}
+
 	/**
 	 * Returns a range of all the provisioning targetses.
 	 *
@@ -316,6 +377,19 @@ public class ProvisioningTargetsLocalServiceWrapper
 	@Override
 	public int getProvisioningTargetsesCount() {
 		return _provisioningTargetsLocalService.getProvisioningTargetsesCount();
+	}
+
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
+				getSyncProvisioningTargets()
+			throws ClassNotFoundException,
+				   com.liferay.portal.kernel.exception.SystemException,
+				   IllegalAccessException, IllegalArgumentException,
+				   java.lang.reflect.InvocationTargetException,
+				   NoSuchMethodException {
+
+		return _provisioningTargetsLocalService.getSyncProvisioningTargets();
 	}
 
 	/**
