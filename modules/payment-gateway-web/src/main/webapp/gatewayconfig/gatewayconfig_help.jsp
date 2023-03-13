@@ -1,16 +1,11 @@
-<%@page import="com.liferay.portal.kernel.util.StringPool"%>
 <%@ include file="../init.jsp" %>
 <%
 	String category = ParamUtil.getString(request,"category",StringPool.BLANK);
 	String helptype = ParamUtil.getString(request,"helptype",StringPool.BLANK);
-
 %>
-
 <div style="width:800px">	
 	<div style="padding: 10px 10px 0px;">		
 		<div style="padding:0 0 10px 0"><liferay-ui:message key="PaymentGatewayConfig_HelpPageMessage"/></div>
-	
-				
 				<!-- Table goes in the document BODY -->
 				<div style="max-height:500px;overflow:auto">
 					<table class="gridtable" width="100%">
@@ -55,11 +50,8 @@
 						<% } %>	
 					</table>
 					</div>
-
-					
 		</div>
 </div>
-
 <!-- CSS goes in the document HEAD or added to your external stylesheet -->
 <style type="text/css">
 table.gridtable {

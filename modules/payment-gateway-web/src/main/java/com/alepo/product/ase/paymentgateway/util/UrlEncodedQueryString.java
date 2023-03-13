@@ -25,7 +25,6 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.io.UnsupportedEncodingException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -39,9 +38,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.StringTokenizer;
-
-
-
 /**
  * Represents a www-form-urlencoded query string containing an (ordered) list of parameters.
  * <p>
@@ -112,7 +108,6 @@ import java.util.StringTokenizer;
  */
 public final class UrlEncodedQueryString
 {
-
     //
     // Public statics
     //
@@ -134,7 +129,6 @@ public final class UrlEncodedQueryString
          */
         AMPERSAND
         {
-
             /**
              * Returns a string representation of this separator.
              * <p>
@@ -153,7 +147,6 @@ public final class UrlEncodedQueryString
          */
         SEMICOLON
         {
-
             /**
              * Returns a string representation of this separator.
              * <p>
@@ -167,8 +160,6 @@ public final class UrlEncodedQueryString
             }
         };
     }
-
-
     /**
      * Creates an empty UrlEncodedQueryString.
      * <p>
@@ -178,8 +169,6 @@ public final class UrlEncodedQueryString
     {
         return new UrlEncodedQueryString();
     }
-
-
     /**
      * Creates a Url encoded query string from the given map.
      * <p>
@@ -197,8 +186,6 @@ public final class UrlEncodedQueryString
         }
         return queryString;
     }
-
-
     /**
      * Creates a Url encoded query string by parsing the given query string.
      * <p>
@@ -218,8 +205,6 @@ public final class UrlEncodedQueryString
         queryString.appendOrSet(query, true);
         return queryString;
     }
-
-
     /**
      * Creates a Url encoded query string by extracting and parsing the query component from the given URI.
      * <p>
@@ -237,7 +222,6 @@ public final class UrlEncodedQueryString
         // query parameters contain encoded ampersands (%26)
         return parse(uri.getRawQuery());
     }
-
     //
     // Private statics
     //
@@ -257,8 +241,6 @@ public final class UrlEncodedQueryString
     // Note: we initialize this Map upon object creation because, realistically, it
     // is always going to be needed (eg. there is little point lazy-initializing it)
     private final Map<String, List<String>> queryMap = new LinkedHashMap<String, List<String>>();
-
-
     //
     // Public methods
     //
@@ -285,8 +267,6 @@ public final class UrlEncodedQueryString
         }
         return parameters.get(0);
     }
-
-
     /**
      * Returns if the named parameter exists.
      * <p>
@@ -297,8 +277,6 @@ public final class UrlEncodedQueryString
     {
         return this.queryMap.containsKey(name);
     }
-
-
     /**
      * Returns an <code>Iterator</code> of <code>String</code> object containing the names of the parameters. If there are no parameters, the method
      * returns an empty iterator. For names with multiple values, only one copy of the name is returned.
@@ -310,8 +288,6 @@ public final class UrlEncodedQueryString
     {
         return this.queryMap.keySet().iterator();
     }
-
-
     /**
      * Returns a list of <code>String</code> object containing all values that the named parameter contains or <code>null</code> if the parameter does
      * not exist.
@@ -325,8 +301,6 @@ public final class UrlEncodedQueryString
     {
         return this.queryMap.get(name);
     }
-
-
     /**
      * Returns a mutable <code>Map</code> of the query parameters.
      * 
@@ -345,8 +319,6 @@ public final class UrlEncodedQueryString
         }
         return map;
     }
-
-
     /**
      * Sets a query parameter.
      * <p>
@@ -362,8 +334,6 @@ public final class UrlEncodedQueryString
         appendOrSet(name, value, false);
         return this;
     }
-
-
     /**
      * Sets a query parameter.
      * <p>
@@ -390,8 +360,6 @@ public final class UrlEncodedQueryString
         appendOrSet(name, value.toString(), false);
         return this;
     }
-
-
     /**
      * Sets the query parameter from <code>www-form-urlencoded</code> string.
      * <p>
@@ -410,8 +378,6 @@ public final class UrlEncodedQueryString
         appendOrSet(query, false);
         return this;
     }
-
-
     /**
      * Appends a query parameter.
      * <p>
@@ -427,8 +393,6 @@ public final class UrlEncodedQueryString
         appendOrSet(name, value, true);
         return this;
     }
-
-
     /**
      * Appends a query parameter.
      * <p>
@@ -450,8 +414,6 @@ public final class UrlEncodedQueryString
         appendOrSet(name, value.toString(), true);
         return this;
     }
-
-
     /**
      * Appends a query parameter from <code>www-form-urlencoded</code> string.
      * <p>
@@ -470,8 +432,6 @@ public final class UrlEncodedQueryString
         appendOrSet(query, true);
         return this;
     }
-
-
     /**
      * Returns the empty query string.
      * 
@@ -481,8 +441,6 @@ public final class UrlEncodedQueryString
     {
         return queryMap.isEmpty();
     }
-
-
     /**
      * Removes the named query parameter.
      * <p>
@@ -496,8 +454,6 @@ public final class UrlEncodedQueryString
         appendOrSet(name, null, false);
         return this;
     }
-
-
     /**
      * Applies the query string to the given URI.
      * <p>
@@ -511,8 +467,6 @@ public final class UrlEncodedQueryString
     {
         return apply(uri, Separator.AMPERSAND);
     }
-
-
     /**
      * Applies the query string to given URI using separators between the parameters.
      * <p>
@@ -579,8 +533,6 @@ public final class UrlEncodedQueryString
             throw new IllegalArgumentException(e);
         }
     }
-
-
     /**
      * Compares the specified object with the Url encoded query string for equality.
      * <p>
@@ -613,8 +565,6 @@ public final class UrlEncodedQueryString
         String thatQuery = ((UrlEncodedQueryString) obj).toString();
         return query.equals(thatQuery);
     }
-
-
     /**
      * Returns a hash code value for the Url encoded query string.
      * <p>
@@ -630,8 +580,6 @@ public final class UrlEncodedQueryString
     {
         return toString().hashCode();
     }
-
-
     /**
      * Returns a <code>www-form-urlencoded</code> string of the query parameters.
      * <p>
@@ -647,8 +595,6 @@ public final class UrlEncodedQueryString
     {
         return toString(Separator.AMPERSAND);
     }
-
-
     /**
      * Returns a <code>www-form-urlencoded</code> string of the query parameters using separators between the parameters.
      * 
@@ -693,8 +639,6 @@ public final class UrlEncodedQueryString
         }
         return builder.toString();
     }
-
-
     //
     // Private methods
     //
@@ -707,8 +651,6 @@ public final class UrlEncodedQueryString
     {
         // Can never be called
     }
-
-
     /**
      * Executes the helper method to append and set.
      * 
@@ -744,8 +686,6 @@ public final class UrlEncodedQueryString
             this.queryMap.put(name, listValues);
         }
     }
-
-
     /**
      * Executes the helper method to append and set.
      * 

@@ -25,7 +25,6 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
@@ -34,13 +33,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
-
 import org.apache.commons.httpclient.NameValuePair;
-
-
 public class URLEncodedUtils
 {
-
     private static final char QP_SEP_A = '&';
     private static final char QP_SEP_S = ';';
     private static final String NAME_VALUE_SEPARATOR = "=";
@@ -53,8 +48,6 @@ public class URLEncodedUtils
      * Query parameter separator pattern.
      */
     private static final String QP_SEP_PATTERN = "[" + new String(QP_SEPS) + "]";
-
-
     /**
      * Returns a list of {@link NameValuePair NameValuePairs} as built from the URI's
      * query portion. For example, a URI of http://example.org/path/to/file?a=1&b=2&c=3
@@ -84,8 +77,6 @@ public class URLEncodedUtils
         }
         return Collections.emptyList();
     }
-
-
     /**
      * Adds all parameters within the scanner to the list of <code>parameters</code> as
      * encoded by <code>encoding</code>. For example, a scanner containing the string
@@ -124,8 +115,6 @@ public class URLEncodedUtils
             parameters.add(new NameValuePair(name, value));
         }
     }
-
-
     /**
      * Decode/unescape the www-url-form-encoded content.
      * 
@@ -143,8 +132,6 @@ public class URLEncodedUtils
         }
         return urlDecode(content, charset != null ? Charset.forName(charset) : Charset.forName("UTF-8"), true);
     }
-
-
     /**
      * Decode/unescape the portion of a URL to use with the query part.
      * {@code plusAsBlank} is true.

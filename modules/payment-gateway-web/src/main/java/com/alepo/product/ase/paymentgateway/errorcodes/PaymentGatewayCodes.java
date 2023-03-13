@@ -2,10 +2,8 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.errorcodes;
-
 public class PaymentGatewayCodes
 {
-
     // payment gateway error codes..
     public static final String CODE_PAYMENTLOG_NOT_CREATED = "CODE_PAYMENTLOG_NOT_CREATED";
     public static final String CODE_PAYMENT_FAILED = "CODE_PAYMENT_FAILED";

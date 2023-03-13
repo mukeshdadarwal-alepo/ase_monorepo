@@ -2,18 +2,13 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-
 import org.apache.axis.utils.StringUtils;
 import org.apache.commons.codec.binary.Hex;
-
-
 public class EncryptUtil
 {
-
     public static String encryptValue(String hashMethod, String hashValue)
     {
         if (StringUtils.isEmpty(hashValue) || StringUtils.isEmpty(hashMethod))
@@ -40,8 +35,6 @@ public class EncryptUtil
         }
         return hashValue;
     }
-
-
     public static String encrypt(String algorithm, String encryptValue)
     {
         try

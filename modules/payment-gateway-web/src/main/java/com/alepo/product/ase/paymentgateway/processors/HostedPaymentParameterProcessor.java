@@ -2,48 +2,40 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.processors;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.product.ase.model.PaymentGatewayConfig;
-import com.alepo.product.ase.model.PaymentGatewayParameters;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.WebPaymentLogs;
-import com.alepo.product.ase.model.WebPaymentRequestParams;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.model.WebPaymentRequestParams;
 import com.alepo.product.ase.paymentgateway.util.GatewayParameterParser;
 import com.alepo.product.ase.paymentgateway.util.GatewayParameterVO;
 import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.product.ase.service.PaymentGatewayConfigLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentGatewayParametersLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentLogsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentRequestParamsLocalServiceUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
+import com.alepo.se.crm.pg.service.PaymentGatewayParametersLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalServiceUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 public class HostedPaymentParameterProcessor extends RequestProcessor
 {
-
     public HostedPaymentParameterProcessor() throws Exception
     {
         super(null, false);
     }
-
-
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

@@ -1,5 +1,4 @@
 package com.alepo.product.directdebit;
-
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -8,43 +7,35 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.product.ase.model.WebPaymentLogs;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
 import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.SqlQueriesUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-
 public class DirectDebitThread extends Thread
 {
-
     private long startIndex;
     private long endIndex;
     private static final Log logger = LogFactoryUtil.getLog(DirectDebitThread.class);
     private AtomicInteger filesGenerated = new AtomicInteger(0);
     private static final PaymentGatewayUtil paymentGatewayUtil = PaymentGatewayUtil.getInstance();
     private Date date;
-
     public DirectDebitThread(long startIndex, long endIndex, Date date)
     {
         this.startIndex = startIndex;
         this.endIndex = endIndex;
         this.date = date;
     }
-
-
     @Override
     public void run()
     {
@@ -66,8 +57,6 @@ public class DirectDebitThread extends Thread
             logger.error(e);
         }
     }
-
-
     @SuppressWarnings("unchecked")
     private List<Object> getRecordsToProcessDirectDebit() throws SystemException
     {
@@ -88,8 +77,6 @@ public class DirectDebitThread extends Thread
         List<Object> billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, 1000);
         return billList;
     }
-
-
     private void process(Object[] debitInvoice)
     {
         try
@@ -105,8 +92,6 @@ public class DirectDebitThread extends Thread
             logger.error(ex);
         }
     }
-
-
     private void logDebitTransaction(TransactionVo transactionVo) throws Exception
     {
         logger.debug("debitInvoice" + transactionVo);
@@ -133,8 +118,6 @@ public class DirectDebitThread extends Thread
         WebPaymentLogs logs = (WebPaymentLogs) response.getKeyparamMap().get("entity");
         transactionVo.setWebPaymentLongIndex(logs.getPaymentLogIndex());
     }
-
-
     private void processDebitTransaction(TransactionVo transactionVo) throws Exception
     {
         logger.debug("debitInvoice" + transactionVo);
@@ -156,8 +139,6 @@ public class DirectDebitThread extends Thread
             throw new AlepoCustomException("DirectDebit", BasicErrorCodes.KEY_DIRECT_DEBIT_FAILED, response.getStatusMessage());
         }
     }
-
-
     private void encryptTransactionMap(Map<String, Object> transactionMap)
     {
         for (Entry<String, Object> entry : transactionMap.entrySet())
@@ -172,15 +153,11 @@ public class DirectDebitThread extends Thread
             }
         }
     }
-
-
     private void putSubsciberAsMap(TransactionVo transactionVo, Map<String, Object> transactionMap) throws Exception
     {
         transactionMap.putAll(UIHelper.getObjectPropertiesAsMap(transactionVo.getSubscriber()));
         transactionMap.putAll(UIHelper.getObjectPropertiesAsMap(transactionVo.getSubscriberDetail()));
     }
-
-
     private void putTransactionParameter(TransactionVo transactionVo, Map<String, Object> transactionMap)
     {
         transactionMap.put("subscriberId", transactionVo.getSubscriberId());
@@ -200,8 +177,6 @@ public class DirectDebitThread extends Thread
         transactionMap.put("BranchCode", transactionVo.getSubscriberAccount().getBranchCode());
         transactionMap.put("AccountType", transactionVo.getSubscriberAccount().getAccountType());
     }
-
-
     @Override
     public String toString()
     {

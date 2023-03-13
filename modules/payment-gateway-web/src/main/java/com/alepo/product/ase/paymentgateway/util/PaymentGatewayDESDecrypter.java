@@ -2,23 +2,16 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
-
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
-
 import org.apache.commons.codec.binary.Hex;
-
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-
 public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
 {
-
     // private static Log _log = LogFactoryUtil.getLog(DES_Algo.class);
     private static final String UNICODE_FORMAT = "UTF-8";
     private byte[] keyPart1 =
@@ -26,8 +19,6 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
     private Cipher cipher;
     private SecretKey key;
     private static Log logger_ = LogFactoryUtil.getLog(PaymentGatewayDESDecrypter.class);
-
-
     public PaymentGatewayDESDecrypter(String encryptionKeyStr)
     {
         try
@@ -47,8 +38,6 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             logger_.error(exception);
         }
     }
-
-
     public String encrypt(String plainText)
     {
         if (plainText == null || plainText.trim().length() == 0)
@@ -69,8 +58,6 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             return plainText;
         }
     }
-
-
     public String decrypt(String encryptedString)
     {
         if (encryptedString == null || encryptedString.trim().length() == 0)
@@ -88,8 +75,6 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             return encryptedString;
         }
     }
-
-
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {
         try

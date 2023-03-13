@@ -1,5 +1,4 @@
 package com.alepo.product.directdebit;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -8,38 +7,29 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.SqlQueriesUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.StringPool;
-
 public class DirectDebitService
 {
-
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(DirectDebitService.class);
     /** The thread count. */
     private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
     private Date date;
-
-
     private DirectDebitService()
     {
         date=new Date();
     }
-
-
     public static DirectDebitService getInstance()
     {
         return new DirectDebitService();
     }
-
-
     public void startDebitProcess()
     {
         List<Object> directDebitStats = getDirectDebitStats();
@@ -61,8 +51,6 @@ public class DirectDebitService
             processDirectDebit(perThreadTransaction, minCount, maxCount);
         }
     }
-
-
     private void processDirectDebit(long perThreadInvoices, long minCount, long maxCount)
     {
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new DirectDebitThreadFactory());
@@ -75,22 +63,16 @@ public class DirectDebitService
         }
         executor.shutdown();
     }
-
-
     private long getMaxCountFromStats(List<Object> invoiceGenerationStats)
     {
         Object[] countObj = (Object[]) invoiceGenerationStats.get(0);
         return GetterUtil.getLong(String.valueOf(countObj[1]), 0);
     }
-
-
     private long getMinCountFromStats(List<Object> invoiceGenerationStats)
     {
         Object[] countObj = (Object[]) invoiceGenerationStats.get(0);
         return GetterUtil.getLong(String.valueOf(countObj[0]), 0);
     }
-
-
     private List<Object> getDirectDebitStats()
     {
         List<Object> billList = new ArrayList<Object>();
@@ -116,17 +98,13 @@ public class DirectDebitService
         }
         return billList;
     }
-
     /**
      * A factory for creating invoice thread objects.
      */
     private static class DirectDebitThreadFactory implements ThreadFactory
     {
-
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
-
-
         /**
          * Instantiates a new invoice thread factory.
          */
@@ -134,8 +112,6 @@ public class DirectDebitService
         {
             logger.info("Initialized DirectDebitThreadFactory Service with [" + threadCount + "] threads");
         }
-
-
         /*
          * (non-Javadoc)
          * 

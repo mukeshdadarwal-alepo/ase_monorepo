@@ -1,5 +1,4 @@
 <%@ include file="../init.jsp"%>
-<alepo-core:help name="webPaymentLogs-guide"/>
 <%
 	StringBuilder gatewayNames = new StringBuilder("=All");
 	List<PaymentGatewayConfig> gateways = PaymentGatewayConfigLocalServiceUtil.getPaymentGatewayConfigs(0, PaymentGatewayConfigLocalServiceUtil.getPaymentGatewayConfigsCount());
@@ -9,7 +8,6 @@
 		gatewayNames.append("=");
 		gatewayNames.append(gateway.getGatewayName());
 	}
-	
 	StringBuilder paymentStatusCodes = new StringBuilder();
 	paymentStatusCodes.append("=All,");
 	paymentStatusCodes.append("-1=Initiated,");
@@ -21,8 +19,6 @@
 	paymentStatusCodes.append("5=Pending,");
 	paymentStatusCodes.append("6=Post Processing Failed,");
 	paymentStatusCodes.append("7=Manually Processed");
-	
-	
    ResourceURL sysconfigURL = renderResponse.createResourceURL(); 
    sysconfigURL.setParameter("BLOCK_MODE","true");
    sysconfigURL.setParameter("sColumns","table.a.parameterName,table.a.parameterValue");
@@ -31,13 +27,10 @@
    sysconfigURL.setParameter("iDisplayStart","0");
    sysconfigURL.setParameter("iDisplayLength","1000");
    sysconfigURL.setParameter("iSortingCols","0");
-			   
    String strutsPath = "/ase/paymentgateway_action"; 
    actionURL.setParameter("struts_action",strutsPath);
    actionURL.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
    actionURL.setParameter("CMD", "postAmount");
-   
-   
    actionURL2.setParameter("struts_action",strutsPath);
    actionURL2.setParameter("ENTITY",PaymentGatewayConfig.class.getName());		   
    actionURL2.setParameter("CMD", "retryProcess");
@@ -95,7 +88,6 @@
 	<searchColumnCriterias columnName="table.WebPaymentLogs.postAmountStatusCode">
 		[hidden]eq=Equals,ne=Equals
 	</searchColumnCriterias>
-	
 	<fnrender columnIndex="7">
 		if((oObj.aData[7] == 0)) {
 			return "Success";	
@@ -149,9 +141,7 @@
 				$("#WEBPAYMENTLOGS_POSTAMOUNTSTATUSCODE").val("ne");	
 			}			
 		});
-		
 	});
-	
 	function details(id) 
 	{
 		var nTr = id.parentNode.parentNode;
@@ -169,8 +159,6 @@
            obatchpaymentlogs.fnOpen( nTr, fnFormatPaymentDetails(aData), 'details');
 		}
 	}
-
-	
 	function fnFormatPaymentDetails ( aData )
 	{
 		var paymentLogIndex = aData[0];
@@ -209,7 +197,6 @@
 			error: function(error, data){
 			}
 		});
-		
 		var sOut = '';
 		sOut += "<table class='taglib-search-iterator' width='100%'>";
 		sOut += "<tr>";
@@ -217,13 +204,11 @@
 			sOut += "<td width='50%' valign='top'>";	
 		sOut += "<fieldset><legend><liferay-ui:message key='PAYMENT_GATEWAY_REQUEST_PARAM' /></legend>";
 		sOut += "<table style=\"table-layout:fixed;\" class='taglib-search-iterator' width='100%'>";
-		
 			for(var i = 0; i < requestParams.length; i = i+1){
 				sOut += "<tr>";
 				sOut += "<td style='word-wrap: break-word; width: 50px;vertical-align:top' width='5%'><label>"+requestParams[i][0]+"</td><td style='word-wrap: break-word;vertical-align:top; width: 100px'>" + requestParams[i][1] + "</td>";			
 				sOut += "</tr>";	
 			}
-			
 		sOut += "</table>";
 		sOut += "</fieldset></td>";
 		}
@@ -236,7 +221,6 @@
 				sOut += "<td style='word-wrap: break-word; width: 50px;vertical-align:top' width='5%'><label>"+responseParams[i][0]+"</td><td style='word-wrap: break-word;vertical-align:top; width: 100px'>" + responseParams[i][1] + "</td>";			
 				sOut += "</tr>";	
 			}	
-		
 		sOut += "</table>";
 		sOut += "</fieldset>";
 		sOut += "</td>";
@@ -245,7 +229,6 @@
 		sOut += "</table>";
 		return sOut;
 	}	
-	
 	function retryPaymentQuery(obj, paymentLogIndex){
 		var url = '<%=actionURL2%>&paymentLogIndex='+paymentLogIndex;
 		submitAjaxActionGateway(obj,url,'obatchpaymentlogs-list');
@@ -277,7 +260,6 @@
 					$(obj).show();
 					$(".processing",$(obj).parent()).remove();
 				}	    	
-		    	
 			},
 			error: function(data)
 			{

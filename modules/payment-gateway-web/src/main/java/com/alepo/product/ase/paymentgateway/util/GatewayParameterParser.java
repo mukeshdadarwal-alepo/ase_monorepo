@@ -2,7 +2,6 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -11,22 +10,17 @@ import java.util.Map.Entry;
 import java.util.TreeMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import org.apache.axis.utils.StringUtils;
-
-import com.alepo.product.ase.model.PaymentGatewayConfig;
-import com.alepo.product.ase.model.PaymentGatewayParameters;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.WebPaymentLogs;
-import com.alepo.utils.UIHelper;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-
 public class GatewayParameterParser
 {
-
     private PaymentGatewayConfig gatewayConfig;
     private Map<String, String> requestParameters;
     private Subscriber userObj;
@@ -34,8 +28,6 @@ public class GatewayParameterParser
     private WebPaymentLogs paymentLog;
     private static Log logger_ = LogFactoryUtil.getLog(GatewayParameterParser.class);
     private Map<String, String> responseParameters;
-
-
     public GatewayParameterParser(PaymentGatewayConfig gatewayConfig, Map<String, String> requestParameters, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog)
     {
@@ -45,16 +37,12 @@ public class GatewayParameterParser
         this.SubscriberDetailObj = SubscriberDetailObj;
         this.paymentLog = paymentLog;
     }
-
-
     public GatewayParameterParser(PaymentGatewayConfig gatewayConfig, Map<String, String> requestParameters, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> responseParameters)
     {
         this(gatewayConfig, requestParameters, userObj, SubscriberDetailObj, paymentLog);
         this.responseParameters = responseParameters;
     }
-
-
     public GatewayParameterParser(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, WebPaymentLogs paymentLog,
             Map<String, String> requestMap)
     {
@@ -63,8 +51,6 @@ public class GatewayParameterParser
         this.paymentLog = paymentLog;
         this.requestParameters = requestMap;
     }
-
-
     public String parseParameterValue(String parameterValueRef)
     {
         String parameterValue = parameterValueRef;
@@ -159,8 +145,6 @@ public class GatewayParameterParser
         logger_.debug("parameterValue : " + parameterValue);
         return parameterValue;
     }
-
-
     public List<String> extractVariables(String contents)
     {
         List<String> variables = new ArrayList<String>();
@@ -168,8 +152,6 @@ public class GatewayParameterParser
         for (Matcher m = p.matcher(contents); m.find(); variables.add(m.group(1)));
         return variables;
     }
-
-
     public Map<String, GatewayParameterVO> processParameters(List<PaymentGatewayParameters> parameters)
     {
         Map<String, String> processedMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);

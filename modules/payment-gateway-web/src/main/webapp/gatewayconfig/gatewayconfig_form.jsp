@@ -1,21 +1,13 @@
 <%@ include file="../init.jsp" %>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%> 
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
 <%
     String portletId = "CronBuilder_WAR_notification5231";
     String systemconfiPortletId = "systemconfiguration_WAR_administrator5231";
     long plidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
-    
     String mode=request.getParameter("CMD");
     PortletURL renderURL2 = renderResponse.createRenderURL();
     String strutsPath = "/ase/paymentgateway_action"; 
     actionURL.setParameter("struts_action", strutsPath);
     actionURL.setParameter("ENTITY", PaymentGatewayConfig.class.getName());
-    
     boolean createMode = true;
     String recId = request.getParameter("recId");
     if(StringUtils.isEmpty(recId))
@@ -29,7 +21,6 @@
     	actionURL.setParameter("CMD", "updateGateway"); 
     	actionURL.setParameter("OPERATION", "edit");
     }
-    
     Map<String,String> operationsSupported = ConfUtil.getInstance().getKeyValues("PaymentGatewayOperations","");
     PaymentGatewayConfig pgconfig = null;
     List<PaymentGatewayParameters> pgParams = null;
@@ -44,7 +35,6 @@
     	pgParams = PaymentGatewayParametersLocalServiceUtil.findByGatewayIndex(GetterUtil.getLong(recId));
     }
     int parameterCounter = 1;
-    
     long plidVal1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), systemconfiPortletId);
     PortletURL sysconfigURL = PortletURLFactoryUtil.create(request ,systemconfiPortletId, plidVal1 ,PortletRequest.RESOURCE_PHASE);
     sysconfigURL.setParameter("queryId", "systemConguration.list");
@@ -55,22 +45,19 @@
     sysconfigURL.setParameter("iDisplayStart", "0");
     sysconfigURL.setParameter("iDisplayLength", "100");
     sysconfigURL.setParameter("iSortingCols", "0");
-     
     List eventNames = null;
-    DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(EventType.class).add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.eq("typename","EMAIL"),RestrictionsFactoryUtil.eq("typename","SMS")));
+    DynamicQuery query1 = EventTypeLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.or(RestrictionsFactoryUtil.eq("typename","EMAIL"),RestrictionsFactoryUtil.eq("typename","SMS")));
     List eventypes = EventTypeLocalServiceUtil.dynamicQuery(query1);
     if(eventypes != null && eventypes.size() > 0)
     {
     	int eventId = ((EventType)eventypes.get(0)).getEventtypeid();
-    	DynamicQuery query2 = DynamicQueryFactoryUtil.forClass(Event.class).add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
+    	DynamicQuery query2 = EventLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("eventtype").eq(eventId));
     	eventNames = EventLocalServiceUtil.dynamicQuery(query2.addOrder(OrderFactoryUtil.asc("eventname")));
     }
-    
     Set<String> gatewayFailedNotifications = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
     Set<String> gatewaySuccessNotifications = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
     Collections.addAll(gatewayFailedNotifications, StringUtils.split(pgconfig.getPaymentFailedNotifications(), ","));
     Collections.addAll(gatewaySuccessNotifications, StringUtils.split(pgconfig.getPaymentSuccessNotifications(), ","));
-    
     renderURL.setParameter("CMD", "popupInfo");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
     %>
@@ -1076,11 +1063,8 @@
     jQuery(document).ready(function() 
     {
     	makeAjaxSubmit('alepo-paymentgateway-form', <%=createMode?"true":"false"%>, <%=createMode?"true":"false"%>);  
-    	
     	$("select[multiple]").multiSelect({oneOrMoreSelected: '*', showTooltip:true});
-    	
     	makeGatewayForm('<portlet:namespace/>','<%=sysconfigURL%>'); 
-    	
     	$(document).ajaxComplete(function(e, jqXHR, options) {
 			editor1.refresh();
 			editor2.refresh();
@@ -1090,7 +1074,6 @@
 			$(e.currentTarget).unbind('ajaxComplete'); 
 		});  	
     });
-    
     function showHelp(category, type)
     {
     	var data = {"category":category, "helptype":type};

@@ -2,7 +2,6 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.util;
-
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -21,13 +20,11 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.TreeSet;
-
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.X509TrustManager;
-
 import org.apache.commons.httpclient.HttpClient;
 import org.apache.commons.httpclient.HttpException;
 import org.apache.commons.httpclient.HttpMethodBase;
@@ -36,66 +33,53 @@ import org.apache.commons.httpclient.NameValuePair;
 import org.apache.commons.httpclient.methods.GetMethod;
 import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.StatusCodeUtil;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.helpers.StatusCodeUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.PaymentGatewayConfig;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.SubscriptionIdentifier;
-import com.alepo.product.ase.model.WebPaymentLogs;
-import com.alepo.product.ase.model.WebPaymentRetryResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.model.WebPaymentRetryResponse;
 import com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes;
 import com.alepo.product.ase.paymentgateway.response.S2STransactionResponse;
 import com.alepo.product.ase.service.NotificationServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentLogsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentRetryResponseLocalServiceUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentRetryResponseLocalServiceUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
 import bsh.Interpreter;
-
-
 public class PaymentGatewayUtil
 {
-
     private static final Log logger_ = LogFactoryUtil.getLog(PaymentGatewayUtil.class);
-
-
     private PaymentGatewayUtil()
     {
     }
-
     private static class PaymentGatewayUtilSingletonHelper
     {
-
         private static final PaymentGatewayUtil INSTANCE = new PaymentGatewayUtil();
     }
-
-
     public static PaymentGatewayUtil getInstance()
     {
         return PaymentGatewayUtilSingletonHelper.INSTANCE;
     }
-
-
     public Map<String, String> decryptMap(Map<String, Object> data)
     {
         Map<String, String> processedMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
@@ -108,8 +92,6 @@ public class PaymentGatewayUtil
         }
         return processedMap;
     }
-
-
     public Map<String, String> fetchContextParams(Map<String, Object> data)
     {
         Map<String, String> processedMap = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
@@ -122,8 +104,6 @@ public class PaymentGatewayUtil
         }
         return processedMap;
     }
-
-
     public String decryptValue(String value)
     {
         logger_.debug("Decrypting value ::" + value);
@@ -131,8 +111,6 @@ public class PaymentGatewayUtil
         PaymentGatewayEncoder encoder = new PaymentGatewayDESDecrypter(encryptionKey);
         return encoder.decrypt(value);
     }
-
-
     public String encryptValue(String value)
     {
         logger_.debug("Encrypting value ::" + value);
@@ -140,8 +118,6 @@ public class PaymentGatewayUtil
         PaymentGatewayEncoder encoder = new PaymentGatewayDESDecrypter(encryptionKey);
         return encoder.encrypt(value);
     }
-
-
     public WebPaymentLogs createPaymentLog(Map<String, String> _processedKeyParams) throws AlepoCustomException
     {
         // parse parameters...
@@ -217,8 +193,6 @@ public class PaymentGatewayUtil
             throw new AlepoCustomException("", BasicErrorCodes.KEY_UNKNOWN_ERROR, ex, ex.getMessage());
         }
     }
-
-
     public Map<String, String> setSubscriberParameters(Map<String, String> processedKeyParams)
             throws NoSuchSubscriberException, SystemException, PortalException
     {
@@ -247,8 +221,6 @@ public class PaymentGatewayUtil
         }
         return processedKeyParams;
     }
-
-
     public void checkParametersPresentInContext(String[] parameters, Map processedKeyParams) throws AlepoCustomException
     {
         for (String parameterName : parameters)
@@ -259,8 +231,6 @@ public class PaymentGatewayUtil
             }
         }
     }
-
-
     public S2STransactionResponse processS2SPayment(WebPaymentLogs paymentLog, PaymentGatewayConfig gatewayConfig, Map<String, String> parameterMap,
             Subscriber userObj, SubscriberDetail SubscriberDetailObj)
     {
@@ -300,8 +270,6 @@ public class PaymentGatewayUtil
         }
         return response;
     }
-
-
     public Map<String, String> processPaymentParameters(WebPaymentLogs paymentLog, PaymentGatewayConfig gatewayConfig,
             Map<String, String> parameterMap, Subscriber userObj, SubscriberDetail SubscriberDetailObj)
     {
@@ -314,8 +282,6 @@ public class PaymentGatewayUtil
         processingData.put("GatewayConfig", gatewayConfig);
         return (Map<String, String>) processBeanshell(gatewayConfig.getParametersBeanshell(), "Params", processingData);
     }
-
-
     public Object processBeanshell(String beanShell, String returnParameter, Map<String, Object> processingData)
     {
         if (!StringUtils.isEmpty(beanShell))
@@ -340,8 +306,6 @@ public class PaymentGatewayUtil
         }
         return processingData.get(returnParameter);
     }
-
-
     public void validateResponse(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> requestMap) throws AlepoCustomException
     {
@@ -383,8 +347,6 @@ public class PaymentGatewayUtil
             }
         }
     }
-
-
     public void processResponse(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> requestMap) throws AlepoCustomException
     {
@@ -429,8 +391,6 @@ public class PaymentGatewayUtil
                 + " is empty.");
         throw new AlepoCustomException(PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Status key not received in payment response");
     }
-
-
     public String calculateRetryHash(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> requestMap) throws AlepoCustomException
     {
@@ -460,8 +420,6 @@ public class PaymentGatewayUtil
         }
         return hashValue;
     }
-
-
     public void processRetryPayment(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, Subscriber userObj,
             SubscriberDetail SubscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> requestMap) throws AlepoCustomException
     {
@@ -628,8 +586,6 @@ public class PaymentGatewayUtil
             throw new AlepoCustomException(PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Retry URL is empty.");
         }
     }
-
-
     public void savePaymentLog(WebPaymentLogs paymentLog) throws AlepoCustomException
     {
         try
@@ -641,8 +597,6 @@ public class PaymentGatewayUtil
             throw new AlepoCustomException(PaymentGatewayCodes.CODE_RESPONSE_PROCESSING, ex.getMessage(), ex);
         }
     }
-
-
     private void processPayment(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams, Subscriber userObj,
             SubscriberDetail subscriberDetailObj, WebPaymentLogs paymentLog, Map<String, String> requestMap) throws AlepoCustomException
     {
@@ -679,8 +633,6 @@ public class PaymentGatewayUtil
             }
         }
     }
-
-
     public void processManuallyPayment(PaymentGatewayConfig gatewayConfig, Subscriber userObj, SubscriberDetail subscriberDetailObj,
             WebPaymentLogs paymentLog) throws AlepoCustomException
     {
@@ -700,8 +652,6 @@ public class PaymentGatewayUtil
                     delegateResponse.getStatusCode() + "::" + delegateResponse.getStatusMessage());
         }
     }
-
-
     private DelegateContext getContext(WebPaymentLogs paymentLog, PaymentGatewayConfig gatewayConfig, Subscriber userObj,
             SubscriberDetail subscriberDetailObj)
     {
@@ -732,15 +682,12 @@ public class PaymentGatewayUtil
         context.setValue("paymentLog", paymentLog);
         return context;
     }
-
-
     private void trustEveryone()
     {
         try
         {
             HttpsURLConnection.setDefaultHostnameVerifier(new HostnameVerifier()
             {
-
                 public boolean verify(String hostname, SSLSession session)
                 {
                     return true;
@@ -749,17 +696,12 @@ public class PaymentGatewayUtil
             SSLContext context = SSLContext.getInstance("TLS");
             context.init(null, new X509TrustManager[]{new X509TrustManager()
             {
-
                 public void checkClientTrusted(X509Certificate[] chain, String authType) throws CertificateException
                 {
                 }
-
-
                 public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException
                 {
                 }
-
-
                 public X509Certificate[] getAcceptedIssuers()
                 {
                     return new X509Certificate[0];
@@ -772,8 +714,6 @@ public class PaymentGatewayUtil
             logger_.error(e);
         }
     }
-
-
     public void setNotifications(String notifications, WebPaymentLogs paymentLog, Subscriber userObj)
     {
         try
@@ -831,8 +771,6 @@ public class PaymentGatewayUtil
             logger_.debug(ex);
         }
     }
-
-
     /**
      * This method is invoked when response validation type is "Using Transaction URL".
      * 
@@ -857,8 +795,6 @@ public class PaymentGatewayUtil
             }
         }
     }
-
-
     /**
      * Before validating the transaction from payment gateway. First we need to check the actual transaction is success or not. If success code is 0
      * then only we validate the same transaction from payment gateway.
@@ -881,8 +817,6 @@ public class PaymentGatewayUtil
         }
         return false;
     }
-
-
     /**
      * This method validate the same transaction from payment gateway using validation URL.
      * 
@@ -942,8 +876,6 @@ public class PaymentGatewayUtil
         }
         return valid;
     }
-
-
     private void setAdditionalRequestProperty(HttpClient client, PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams,
             WebPaymentLogs paymentLog, Map<String, String> requestMap)
     {
@@ -970,8 +902,6 @@ public class PaymentGatewayUtil
             }
         }
     }
-
-
     private String getParsedTransactionURL(PaymentGatewayConfig gatewayConfig, Map<String, String> responseParams) throws AlepoCustomException
     {
         String parsedURL = "";

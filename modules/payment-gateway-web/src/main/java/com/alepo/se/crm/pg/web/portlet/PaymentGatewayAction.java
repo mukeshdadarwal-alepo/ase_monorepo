@@ -2,49 +2,40 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.actions;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
-
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
+import com.alepo.action.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.processor.base.AdminErrorCodes;
 import com.alepo.notification.processors.factory.NotificationSchedulerFactory;
-import com.alepo.product.ase.model.PaymentGatewayConfig;
-import com.alepo.product.ase.model.PaymentGatewayParameters;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.WebPaymentLogs;
-import com.alepo.product.ase.model.WebPaymentRequestParams;
-import com.alepo.product.ase.model.WebPaymentResponseParams;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.model.WebPaymentRequestParams;
+import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
 import com.alepo.product.ase.paymentgateway.cron.PendingPaymentProcessor;
 import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.product.ase.service.PaymentGatewayConfigLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentGatewayParametersLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentLogsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentRequestParamsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentResponseParamsLocalServiceUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
+import com.alepo.se.crm.pg.service.PaymentGatewayParametersLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringPool;
-
-
-public class PaymentGatewayAction extends GenericCRUDAction
+public class PaymentGatewayAction extends GenericCRUDPortlet
 {
-
     private static String GATEWAYGROUP = "PAYMENTGATEWAY_GROUP";
-
-
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
@@ -74,8 +65,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             return new ActionResponseClass(99999, "Invalid action");
         }
     }
-
-
     private ActionResponseClass retryProcess(ActionRequest req, PortletURL url, Class<?> entity)
     {
         long paymentLogIndex = ParamUtil.getLong(req, "paymentLogIndex");
@@ -112,8 +101,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             return new ActionResponseClass(9999, "Failed to process request");
         }
     }
-
-
     private ActionResponseClass postAmount(ActionRequest req, PortletURL url, Class<?> entity)
     {
         long paymentLogIndex = ParamUtil.getLong(req, "paymentLogIndex");
@@ -135,8 +122,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             return new ActionResponseClass(9999, "Failed to process request");
         }
     }
-
-
     @Override
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -163,8 +148,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             throw new AlepoCustomException("DELETE_" + entity.getSimpleName(), AdminErrorCodes.KEY_FAIELD_TO_DELETE, e, e.getMessage());
         }
     }
-
-
     private ActionResponseClass updateGateway(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         long gatewayIndex = ParamUtil.getLong(req, "gatewayIndex");
@@ -202,8 +185,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             return response;
         }
     }
-
-
     private void addRequestParameters(ActionResponseClass response, ActionRequest req) throws Exception
     {
         int paramCounter = ParamUtil.getInteger(req, "parameterCounter");
@@ -223,8 +204,6 @@ public class PaymentGatewayAction extends GenericCRUDAction
             }
         }
     }
-
-
     private ActionResponseClass createGateway(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
         ActionResponseClass response = processCreate(req, entity);
@@ -261,15 +240,11 @@ public class PaymentGatewayAction extends GenericCRUDAction
             return response;
         }
     }
-
-
     private void unregisterRequeryScheduler(String identifier) throws Exception
     {
         NotificationSchedulerFactory factory = NotificationSchedulerFactory.getInstance();
         factory.removeScheduledJob(identifier, PendingPaymentProcessor.class.getName());
     }
-
-
     private void registerRequeryScheduler(PaymentGatewayConfig entity) throws Exception
     {
         NotificationSchedulerFactory factory = NotificationSchedulerFactory.getInstance();

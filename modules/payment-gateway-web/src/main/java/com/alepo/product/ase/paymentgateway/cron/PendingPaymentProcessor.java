@@ -2,41 +2,34 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.paymentgateway.cron;
-
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.notification.processors.factory.ScheduledEventProcessor;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.PaymentGatewayConfig;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.WebPaymentLogs;
-import com.alepo.product.ase.model.WebPaymentRequestParams;
-import com.alepo.product.ase.model.WebPaymentResponseParams;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.model.WebPaymentRequestParams;
+import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
 import com.alepo.product.ase.paymentgateway.response.S2STransactionResponse;
 import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentGatewayConfigLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentLogsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentRequestParamsLocalServiceUtil;
-import com.alepo.product.ase.service.WebPaymentResponseParamsLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 public class PendingPaymentProcessor implements ScheduledEventProcessor
 {
-
     private static Log logger_ = LogFactoryUtil.getLog(PendingPaymentProcessor.class);
-
-
     @Override
     public void processScheduledEvent(String entityIndex, String jobName)
     {
