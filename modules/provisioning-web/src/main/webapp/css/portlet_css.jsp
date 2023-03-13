@@ -1,9 +1,7 @@
-
 <style type="text/css">
 a.morelink {
 	outline: none;
 }
-
 .morecontent span {
 	display: none;
 }
@@ -15,7 +13,6 @@ a.morelink {
 		height : 20px;
 		width : 700px;
 	}
-	
 	.targetDescription {
 		padding : 1px;
 		height : 50px;

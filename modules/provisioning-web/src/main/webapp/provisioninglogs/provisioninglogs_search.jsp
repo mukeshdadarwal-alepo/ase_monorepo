@@ -1,13 +1,4 @@
 <%@ include file="../init.jsp" %>
-
-<%@page import="com.liferay.portal.kernel.dao.orm.Order"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.OrderFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.ProvisioningTargets"%>
-<%@page import="com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil"%>
 <script type="text/javascript">
 jQuery(document).ready(function() {
 	if(<%=request.getParameter("from360")%> == true)
@@ -19,7 +10,6 @@ jQuery(document).ready(function() {
 		$("[name=table.userId]").attr('readonly', false);
 	}	
 });
-
 function setValues(){
     var data=$('#errorCodeVal').val();
     if(data.toLowerCase() === "pass") {
@@ -32,10 +22,8 @@ function setValues(){
             $('#errorCode').val('ne');
         }    
     }
-    
 }
 </script>
-
 <fieldset>
     <legend>
         <liferay-ui:message key="SEARCH" />
@@ -130,7 +118,6 @@ function setValues(){
                                     <option value="">All</option>
 								<%	
 									List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
-                                    
                                     	for(ProvisioningTargets provTargets : provisioningTargetsList) 
                                     	{ 
 								%>
@@ -153,4 +140,3 @@ function setValues(){
         <input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onclick="hideSearch('#searchProvisioningLog','#alepo-provisioninglog-fm');"/>
     </form>
 </fieldset>
-

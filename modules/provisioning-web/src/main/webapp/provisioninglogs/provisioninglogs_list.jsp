@@ -1,22 +1,10 @@
 <%@ include file="../init.jsp"%>
-
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-
 <%
     String strutsPath = "/ase/provisioninglogs_action";
     actionURL.setParameter("struts_action", strutsPath);
     actionURL.setParameter("CMD", "provisioningCommandExecute");
     actionURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
-    
 	PortletURL editURL = renderResponse.createRenderURL();
     editURL.setParameter("struts_action",strutsPath);
     editURL.setParameter("CMD","edit");
@@ -27,12 +15,9 @@
     editURL.setWindowState(LiferayWindowState.POP_UP);	
    int rowCount = 0;
    User u = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-   
    String logsListDays="10";
 %>
-<alepo-core:help name="provisioningLogs-guide"/>
-
-<%@page import="com.alepo.product.ase.model.ProvisioningLogs"%><fieldset><legend><liferay-ui:message key="PROVISIONING_LIST" /></legend>
+<fieldset><legend><liferay-ui:message key="PROVISIONING_LIST" /></legend>
 <script type="text/javascript">
 	function provisioningStatus(data)
 	{
@@ -50,12 +35,10 @@
 		}
 		return status;
 	}
-	
 	function onSuccessExecute(data){
 		console.log('data after operation : ',data);
 		oTableProvisioningLogs.fnDraw(true);
 	}
-	
 	function editURL(recordId,dateOfProvisioning,userIndex)
 	{
 		var url='<%=editURL%>';
@@ -67,7 +50,6 @@
 		modalPopup('Execute Provisioning',url);
 		return false;
 	}
-	
 	function details(obj,userIndex){
 		var nTr = obj.parentNode.parentNode;
        if ( obj.src.match('minus') )
@@ -84,7 +66,6 @@
            oTableProvisioningLogs.fnOpen( nTr, getTable(userIndex), 'details' );
 		   loadDataTable(userIndex);
        }
-	
 	}
 	function getTable(userIndex){
 		  var str ="";
@@ -127,9 +108,7 @@
        		$('#execute').css("display","none");
        		$('.execute').css("display","none");
        	}
-
 		return false;
-		
 	}
 	function loadDataTable(userIndex){
 		var oTableRetryLogTable;
@@ -180,15 +159,10 @@
 										return '<div style="width:700px;word-wrap:break-word">'+oObj.aData[2]+'</div>';
 									}
 								}
-								
 				     		]
 		});
-	
-		
-		
 		// code end to populate dataTable
 	}
-
 	var oTableProvisioningLogs;
 	jQuery(document).ready(function() {
 		TableToolsInit.sSwfPath = swfPath;
@@ -220,7 +194,6 @@
 							hideSearch('#searchProvisioningLog','#alepo-provisioninglog-fm');
 						}
 						fnCallback(json);
-						
 					} );
 				}
 			,
@@ -280,7 +253,6 @@
 		});
 		$(".ColVis").append($("#execute-button").html());
 	});
-	
 </script>
 <form id="alepo-provisioninglog-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
 	<div>

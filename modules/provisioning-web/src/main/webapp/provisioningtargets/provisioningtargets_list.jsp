@@ -1,15 +1,10 @@
 <jsp:directive.include file="../init.jsp"/>
-
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargets"/>
-<alepo-core:help name="provisioningTargets-guide"/>
 <%
 	String strutsPath = "/ase/provisioningtargets_action";
-	
 	PortletURL addURL = renderResponse.createRenderURL();
 	addURL.setParameter("struts_action", strutsPath);
 	addURL.setParameter("CMD", "form");
 %>
-
 <script type="text/javascript">
 	$().ready(function()
 	{
@@ -20,7 +15,6 @@
 	   });
 	});
 </script>
-
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningTargets"	
 	datatableColumns="
 		table.p.provisioningTargetIndex,

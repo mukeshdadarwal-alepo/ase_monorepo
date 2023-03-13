@@ -1,19 +1,7 @@
-
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
 <%@ page language="java" import="java.util.*" pageEncoding="ISO-8859-1"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.PortletFieldsTable"%>
-<%@page import="com.alepo.product.ase.service.PortletFieldsTableLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.PortletFieldsPermission"%>
-<%@page import="com.alepo.product.ase.service.PortletFieldsPermissionLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.Portlet"%>
-<%@page import="com.liferay.portal.service.PortletLocalServiceUtil"%>
 <%@ include file="../init.jsp" %>
 <%
 String path = request.getContextPath();
-
 String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.getServerPort()+path+"/";
 %>
 <script>
@@ -25,15 +13,10 @@ String basePath = request.getScheme()+"://"+request.getServerName()+":"+request.
 			"sDom": 'flCrRtip',
 			"sPaginationType": "full_numbers"
 		});
-		
 		makeAjaxSubmit('fieldPermission-fm',false, false);
 	});
 </script>
-
-
 <script type="text/javascript">
-
-
 function checkmandatoryfields(){
 var source=document.getElementById("source").value;
 var destination=document.getElementById("destination").value;
@@ -53,7 +36,6 @@ if((source=="" && destination=="") || (source!="" && destination!="")){
 		var flagrole=false;
 			for(var j=0;j<roleIds.length;j++){
 			var per=document.getElementById("permission:"+fieldIds[i].value+":"+roleIds[j].value).value;
-			
 			if(per=="E"){
 			flagrole=false;
 			break;
@@ -68,12 +50,9 @@ if((source=="" && destination=="") || (source!="" && destination!="")){
 		alert("Atleast one role should have update permission for following fields:"+errormsg+".");
 		return false;
 		}else{
-		
 		return true;
 		}
- 	
  }
- 
 }else{
 	if(source==""){
 	alert("please select source role.");
@@ -83,16 +62,12 @@ if((source=="" && destination=="") || (source!="" && destination!="")){
 	}
 	return false;
 }
-
-
 }
 function show(id){
 document.getElementById("select:"+id).style.display="block";
 document.getElementById("text:"+id).style.display="none";
 }
 </script>
-
-
 <%
 		actionURL.setParameter("struts_action", "/ase/fieldpermission_action");
 		actionURL.setParameter("CMD", "edit");
@@ -126,11 +101,10 @@ document.getElementById("text:"+id).style.display="none";
 	<br/>
 	<%
 	System.out.println("portletNameVar in field permission-----"+portletNameVar);
-	
 	List<PortletFieldsTable> listPortletFields=new ArrayList<PortletFieldsTable>();
 	Map<Long, String> fieldTypeMap=new HashMap<Long, String>();
 	TreeMap<Long, String> fieldMap=new TreeMap<Long, String>();
-	DynamicQuery queryPortletFieldsTable=DynamicQueryFactoryUtil.forClass(PortletFieldsTable.class).
+	DynamicQuery queryPortletFieldsTable=PortletFieldsTableLocalServiceUtil.dynamicQuery().
 			add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar)).addOrder(OrderFactoryUtil.asc("controllType"));
 			List<Object> listPortletFieldsTable=new ArrayList<Object>();
 			listPortletFieldsTable=PortletFieldsTableLocalServiceUtil.dynamicQuery(queryPortletFieldsTable);
@@ -144,12 +118,11 @@ document.getElementById("text:"+id).style.display="none";
 				fieldTypeMap.put(pd.getId(),pd.getControllType());
 				}
 			} 
-			
 	for(Map.Entry<Long,String> entry2 : fieldMap.entrySet()){
 	//System.out.println("field: "+entry2.getKey()+" value: "+entry2.getValue());
 	}
 	Map<String, String> fieldPermissionMap=new HashMap<String, String>();		
-	DynamicQuery queryPortletFieldsPermission=DynamicQueryFactoryUtil.forClass(PortletFieldsPermission.class).
+	DynamicQuery queryPortletFieldsPermission=PortletFieldsPermissionLocalServiceUtil.dynamicQuery().
 		add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar));
 		List<Object> listPortletFieldsPermission=new ArrayList<Object>();
 		listPortletFieldsPermission=PortletFieldsPermissionLocalServiceUtil.dynamicQuery(queryPortletFieldsPermission);
@@ -173,8 +146,6 @@ document.getElementById("text:"+id).style.display="none";
 	 %>
 	<table id="field-permission-table" class="display">
 	<thead>
-		
-	
 		   <tr class="portlet-section-header results-header">
 			<th><liferay-ui:message key="ROLES"/></th>
 		    <input type="hidden" name="portletName" value="<%=portletNameVar %>"/>
@@ -183,8 +154,6 @@ document.getElementById("text:"+id).style.display="none";
 			<th><%=entry1.getValue() %></th>
 			<%}%>
 		</tr>
-		
-		  
 	</thead>
 	<tbody>
 		   <%
@@ -195,11 +164,9 @@ document.getElementById("text:"+id).style.display="none";
 				long id=pdf.getId();
 				boolean mandatory=(pdf.getMandatory())?pdf.getMandatory():false;
 				boolean systemmandatory=(pdf.getSystemMandatory())?pdf.isSystemMandatory():false;
-				
 		   %>
 		   <tr >
 		   <td>
-		   
 		   <input type="hidden" name="fieldIds" value="<%=id %>"/>
 		   <input type="hidden" name="fieldNames" value="<%=pdf.getControllName() %>"/>
 		   <table><tr>
@@ -229,25 +196,18 @@ document.getElementById("text:"+id).style.display="none";
 			<%}else if(pdf.getControllType().equals("popup")){ %>
 			<img alt="DATE" src="/wintersky-theme/images/ase/html/View Source/View Source_24x24.png">
 			<%} %>
-			
 		   </td>
 		   <td nowrap="nowrap">
 		   <liferay-ui:message key="<%=pdf.getControllKey() %>"/>
 		   </td>
 		   </tr></table>
-			
-			
-			
 			</td>
 			<%
-			
 			for(Map.Entry<Long,String> entry3 : roleMap.entrySet()){ %>
 			<%
-			
 			String permissionValue=fieldPermissionMap.get(id+":"+entry3.getValue());
 			if(permissionValue==null)
 			permissionValue="E";
-			
 			 %>
 			 <input type="hidden" name="allaccess" value="<%=id+":"+entry3.getKey() %>"/>
 			<td>
@@ -268,6 +228,5 @@ document.getElementById("text:"+id).style.display="none";
 			</tr>
 			<%}%>
 		   </table> 
-			
  </form>
  </fieldset>

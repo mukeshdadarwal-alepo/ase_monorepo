@@ -1,35 +1,15 @@
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.impl.ProvisioningTargetParametersLocalServiceImpl"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetParametersLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.impl.ProvisioningTargetsLocalServiceImpl"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargetParameters"/>
-<jsp:directive.page import="com.alepo.product.ase.model.impl.ProvisioningTargetsImpl"/>
-<jsp:directive.page import="com.alepo.product.ase.model.impl.ParameterMappingImpl"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargets"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ParameterMapping"/>
-
-<jsp:directive.page import="org.apache.axis.utils.StringUtils"/>
-
 <%
 	String strutsPath = "/ase/provisioningtargets_action";
-
 	portlet:actionURL.setParameter("struts_action", strutsPath);
 	portlet:actionURL.setParameter("ENTITY", ProvisioningTargets.class.getName());
-	
 	portlet:actionURL2.setParameter("struts_action", strutsPath);
 	portlet:actionURL2.setParameter("ENTITY", ProvisioningTargetParameters.class.getName());
 	portlet:actionURL2.setParameter("CMD", "deleteProvisioningParameter");
-
 	String rowTemplateStr = "";
 	long tempParameterIndex = ProvisioningTargetParametersLocalServiceUtil.getMaxTargetParameterIndex();
-	
 	Long provisioningTargetIndex = GetterUtil.getLong(request.getParameter("recId"), 0);
-	
-	ProvisioningTargets provisioningTargets = new ProvisioningTargetsImpl();
+	ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(/* TODO: FIX PRIMARY KEY*/);
 	if(provisioningTargetIndex == 0L)
 	{
 	    portlet:actionURL.setParameter("CMD", "addProvisioningTarget");
@@ -59,11 +39,9 @@
 	request.setAttribute("provisioningTargets", provisioningTargets);
 	request.setAttribute("actionURL", actionURL);
 %>
-
 <script type="text/javascript">
 	var $errorLabel = '<label generated="true" class="error" style="display: inline;"><br>Duplicate value</label>';
 	var rowNumber = parseInt('<%= (tempParameterIndex + 1) %>');
-	
 	function addParameterRow()
 	{
 		var rowId = 'rowNumber' + rowNumber;
@@ -82,7 +60,6 @@
 		$("#targetParameterTableBody").append(rowTemplate);
 		rowNumber = rowNumber + 1;
 	}
-
 	function deleteParameterRow(rowNumber)
 	{
 		if($("#rowNumber"+rowNumber).hasClass('new'))
@@ -118,7 +95,6 @@
 			});
 		}
 	}
-
 	jQuery(document).ready(function()
 	{
 	<%	if(provisioningTargetIndex == 0L) { %>
@@ -145,14 +121,10 @@
 			"bSort": false
 		});
 	});
-	
-	
 	function onSuccessExecute(data)
 	{
 		$('#save-button').hide();
 	}
-	
-	
 	function validate() 
 	{
 	    var returnVal = true;

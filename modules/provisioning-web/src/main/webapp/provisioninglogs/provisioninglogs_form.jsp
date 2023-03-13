@@ -1,34 +1,17 @@
 <%@ include file="../init.jsp"%>
-
-<%@page import="org.apache.tools.ant.types.Commandline"%>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="org.apache.commons.collections.CollectionUtils"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.product.ase.service.persistence.ProvisioningLogsPK"%>
-
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.util.StringPool"%>
-<%@page import="com.liferay.portal.kernel.util.StringUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.fasterxml.jackson.databind.ObjectMapper"%>
-
 <%
-
 Log logger = LogFactoryUtil.getLog("PROVISIONINGLO.JSP");
 String strutsActionPath = "/ase/provisioninglogs_action";
 actionURL.setParameter("struts_action", strutsActionPath);
 actionURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
 actionURL.setParameter("CMD", "provisioningCommandExecute");
-
-
 ProvisioningLogs provisioningLog = null;
 long recordId = ParamUtil.getLong(request,"recId");
 long userIndex = ParamUtil.getLong(request,"userInd");
 String _dateOfProvisioning = ParamUtil.getString(request,"dateOfProvisioning");
 String provisioningTransactionId = "";
 if(userIndex!=0 && null !=_dateOfProvisioning){
-    provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(recordId, AjaxHelper.convertStringToDate(_dateOfProvisioning));
+    provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(recordId, AjaxHelper.convertStringToDate(_dateOfProvisioning).getTime());
 	provisioningTransactionId = provisioningLog.getProvisioningTransactionId();
 }else{
 	provisioningLog = ProvisioningLogsLocalServiceUtil.createProvisioningLogs(new ProvisioningLogsPK());
@@ -43,8 +26,6 @@ try{
 }catch(Exception e){
 	logger.info("mapCommand error:"+e);
 }
-
-
 %>
 <script>
 var oTableVariableTable;
@@ -59,30 +40,22 @@ var keyfieldindex = 0;
 			"sPaginationType": "full_numbers",
 			"iDisplayLength" : 100
 		});
-		
 		<% 
 		if(mapCommand!=null){
 		for (Map.Entry<String, String> entry : mapCommand.entrySet())
 		{ 
 			String key = entry.getKey(); 
 			String value = entry.getValue();
-			
 			%>
-				
 			addparameter('<%=key %>','<%=StringEscapeUtils.escapeJavaScript( value ) %>');
-		
 		<% }} %>
-		
 		jQuery.validator.addMethod("noSpace", function(value, element) { 
 			  return this.optional(element) || $.trim(value).indexOf(" ") < 0; 
 			}, "<br />Space is not allowed in key");
-		
 		jQuery.validator.addClassRules("noSpace", {
 			noSpace: true
 		});		
-		
 	});
-	
 	function addparameter(key,value){
 		if(key ==null){
 			key ="";
@@ -99,7 +72,6 @@ var keyfieldindex = 0;
 		thenode.setAttribute('id',keyfieldindex);
 		keyfieldindex++;
 	}
-	
 	function fnRemoveRow(idrow)
 	{                       
 		oTableVariableTable.fnDeleteRow($('#'+idrow)[0]);  
@@ -108,9 +80,7 @@ var keyfieldindex = 0;
 </script>
 <fieldset>
 	<form id="provisioninglog-form" action="<%= actionURL %>" method="POST">
-		
 		<table class="taglib-search-iterator" width="90%">
-			
 			<tr style="display:none">
 					<td><label><liferay-ui:message key="COMMAND" /> <font color="red">*</font></label></td>
 					<td>
@@ -132,7 +102,6 @@ var keyfieldindex = 0;
 					</td>
 			</tr>
 		</table>
-		
 		<div class="actions">
 			<input class="save-button" type="submit" onclick="return buildCommand();" value="Execute" />	
 			<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
@@ -144,4 +113,3 @@ var keyfieldindex = 0;
 		</div>
 	</form>
 </fieldset>
-
