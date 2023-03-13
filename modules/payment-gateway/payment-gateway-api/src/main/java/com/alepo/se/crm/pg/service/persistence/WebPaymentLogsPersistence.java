@@ -16,7 +16,6 @@ package com.alepo.se.crm.pg.service.persistence;
 
 import com.alepo.se.crm.pg.exception.NoSuchWebPaymentLogsException;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

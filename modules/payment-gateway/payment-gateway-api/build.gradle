@@ -43,6 +43,11 @@ dependencies {
 	compileOnly group: 'commons-beanutils', name: 'commons-beanutils', version: '1.9.4'
 	compileOnly group: 'com.google.guava', name: 'guava', version: '31.1-jre'
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
+	compileOnly group: 'org.beanshell', name: 'bsh', version: '2.0b5'
+	compile 'jakarta.activation:jakarta.activation-api:2.0.1'
+    compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
+	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
+	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")
@@ -50,4 +55,6 @@ dependencies {
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:billing:billing-api")
 	compileOnly project(":modules:reseller-management:reseller-management-api")
+	compileOnly project(":modules:notification:notification-api")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
 }
