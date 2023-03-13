@@ -215,6 +215,12 @@ public class PaymentGatewayConfigLocalServiceUtil {
 		return getService().fetchPaymentGatewayConfig(gatewayIndex);
 	}
 
+	public static PaymentGatewayConfig findByName(String name)
+		throws Exception {
+
+		return getService().findByName(name);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 

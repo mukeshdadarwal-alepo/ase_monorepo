@@ -237,6 +237,14 @@ public class PaymentGatewayConfigLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.pg.model.PaymentGatewayConfig findByName(
+			String name)
+		throws Exception {
+
+		return _paymentGatewayConfigLocalService.findByName(name);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 

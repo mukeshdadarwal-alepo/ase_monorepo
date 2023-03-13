@@ -217,6 +217,12 @@ public class WebPaymentResponseParamsLocalServiceUtil {
 		return getService().fetchWebPaymentResponseParams(parameterIndex);
 	}
 
+	public static List<WebPaymentResponseParams> findByPaymentLogIndex(
+		long paymentLogIndex) {
+
+		return getService().findByPaymentLogIndex(paymentLogIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 

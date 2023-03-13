@@ -203,6 +203,9 @@ public interface WebPaymentRequestParamsLocalService
 	public WebPaymentRequestParams fetchWebPaymentRequestParams(
 		long parameterIndex);
 
+	public List<WebPaymentRequestParams> findByPaymentLogIndex(
+		long paymentLogIndex);
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 

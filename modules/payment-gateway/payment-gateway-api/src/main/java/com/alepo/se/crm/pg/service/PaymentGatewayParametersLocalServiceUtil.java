@@ -85,6 +85,12 @@ public class PaymentGatewayParametersLocalServiceUtil {
 		return getService().createPersistedModel(primaryKeyObj);
 	}
 
+	public static void deleteByGatewayIndex(long gatewayIndex)
+		throws Exception {
+
+		getService().deleteByGatewayIndex(gatewayIndex);
+	}
+
 	/**
 	 * Deletes the payment gateway parameters with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
@@ -215,6 +221,12 @@ public class PaymentGatewayParametersLocalServiceUtil {
 		long parameterIndex) {
 
 		return getService().fetchPaymentGatewayParameters(parameterIndex);
+	}
+
+	public static List<PaymentGatewayParameters> findByGatewayIndex(
+		long gatewayIndex) {
+
+		return getService().findByGatewayIndex(gatewayIndex);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

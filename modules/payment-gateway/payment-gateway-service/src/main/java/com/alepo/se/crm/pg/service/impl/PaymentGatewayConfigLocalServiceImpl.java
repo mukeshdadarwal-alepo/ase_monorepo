@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.pg.service.impl;
 
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
 import com.alepo.se.crm.pg.service.base.PaymentGatewayConfigLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

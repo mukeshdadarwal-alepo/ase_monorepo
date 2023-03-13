@@ -93,6 +93,8 @@ public interface PaymentGatewayParametersLocalService
 	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	public void deleteByGatewayIndex(long gatewayIndex) throws Exception;
+
 	/**
 	 * Deletes the payment gateway parameters with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
@@ -202,6 +204,8 @@ public interface PaymentGatewayParametersLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PaymentGatewayParameters fetchPaymentGatewayParameters(
 		long parameterIndex);
+
+	public List<PaymentGatewayParameters> findByGatewayIndex(long gatewayIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();

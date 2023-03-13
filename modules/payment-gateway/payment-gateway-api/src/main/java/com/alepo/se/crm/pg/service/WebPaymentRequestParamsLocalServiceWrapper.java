@@ -239,6 +239,14 @@ public class WebPaymentRequestParamsLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.pg.model.WebPaymentRequestParams>
+		findByPaymentLogIndex(long paymentLogIndex) {
+
+		return _webPaymentRequestParamsLocalService.findByPaymentLogIndex(
+			paymentLogIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 

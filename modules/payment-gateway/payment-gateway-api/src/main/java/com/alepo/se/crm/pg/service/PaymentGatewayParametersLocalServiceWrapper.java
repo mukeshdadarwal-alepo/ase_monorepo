@@ -81,6 +81,12 @@ public class PaymentGatewayParametersLocalServiceWrapper
 			primaryKeyObj);
 	}
 
+	@Override
+	public void deleteByGatewayIndex(long gatewayIndex) throws Exception {
+		_paymentGatewayParametersLocalService.deleteByGatewayIndex(
+			gatewayIndex);
+	}
+
 	/**
 	 * Deletes the payment gateway parameters with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
@@ -236,6 +242,14 @@ public class PaymentGatewayParametersLocalServiceWrapper
 
 		return _paymentGatewayParametersLocalService.
 			fetchPaymentGatewayParameters(parameterIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pg.model.PaymentGatewayParameters>
+		findByGatewayIndex(long gatewayIndex) {
+
+		return _paymentGatewayParametersLocalService.findByGatewayIndex(
+			gatewayIndex);
 	}
 
 	@Override

@@ -14,9 +14,12 @@
 
 package com.alepo.se.crm.pg.service.impl;
 
+import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
 import com.alepo.se.crm.pg.service.base.PaymentGatewayParametersLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 

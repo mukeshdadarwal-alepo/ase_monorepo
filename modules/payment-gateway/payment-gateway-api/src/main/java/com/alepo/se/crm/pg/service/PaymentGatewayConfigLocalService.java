@@ -200,6 +200,8 @@ public interface PaymentGatewayConfigLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PaymentGatewayConfig fetchPaymentGatewayConfig(long gatewayIndex);
 
+	public PaymentGatewayConfig findByName(String name) throws Exception;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 

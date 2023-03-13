@@ -15,7 +15,6 @@
 package com.alepo.se.crm.pg.service.impl;
 
 import com.alepo.se.crm.pg.service.base.WebPaymentLogsLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;
