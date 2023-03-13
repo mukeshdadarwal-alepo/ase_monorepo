@@ -40,9 +40,8 @@ import org.osgi.service.component.annotations.Component;
 public class PaymentGatewayConfigLocalServiceImpl
 	extends PaymentGatewayConfigLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil</code>.
-	 */
+    public PaymentGatewayConfig findByName(String name) throws Exception
+    {
+        return paymentGatewayConfigPersistence.findByName(name);
+    }
 }

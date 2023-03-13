@@ -40,9 +40,15 @@ import org.osgi.service.component.annotations.Component;
 public class WebPaymentRequestParamsLocalServiceImpl
 	extends WebPaymentRequestParamsLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalServiceUtil</code>.
-	 */
+    public List<WebPaymentRequestParams> findByPaymentLogIndex(long paymentLogIndex)
+    {
+        try
+        {
+            return webPaymentRequestParamsPersistence.findByfetchByPaymentLogIndex(paymentLogIndex);
+        }
+        catch (Exception ex)
+        {
+            return new ArrayList<WebPaymentRequestParams>();
+        }
+    }
 }

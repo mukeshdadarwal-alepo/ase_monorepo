@@ -40,9 +40,27 @@ import org.osgi.service.component.annotations.Component;
 public class PaymentGatewayParametersLocalServiceImpl
 	extends PaymentGatewayParametersLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pg.service.PaymentGatewayParametersLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pg.service.PaymentGatewayParametersLocalServiceUtil</code>.
-	 */
+    public List<PaymentGatewayParameters> findByGatewayIndex(long gatewayIndex)
+    {
+        try
+        {
+            return paymentGatewayParametersPersistence.findByfetchByGatewayIndex(gatewayIndex);
+        }
+        catch (Exception ex)
+        {
+            return new ArrayList<PaymentGatewayParameters>();
+        }
+    }
+
+
+    public void deleteByGatewayIndex(long gatewayIndex) throws Exception
+    {
+        List<PaymentGatewayParameters> parameters = paymentGatewayParametersPersistence
+                .findByfetchByGatewayIndex(gatewayIndex);
+        for (PaymentGatewayParameters param : parameters)
+        {
+            paymentGatewayParametersPersistence.remove(param);
+        }
+    }
+
 }
