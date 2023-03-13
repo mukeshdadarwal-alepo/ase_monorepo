@@ -1,8 +1,9 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
 import java.io.Serializable;
+
 import org.apache.commons.lang.builder.ToStringBuilder;
 public class GatewayParameterVO implements Serializable
 {

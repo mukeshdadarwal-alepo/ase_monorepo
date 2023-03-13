@@ -1,7 +1,17 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
+
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -9,34 +19,40 @@ import java.nio.charset.Charset;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 import org.w3c.dom.NodeList;
 import org.xml.sax.SAXException;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+
 public class ResponseParserUtil
 {
+
     private static Log logger_ = LogFactoryUtil.getLog(ResponseParserUtil.class);
+
+
     private ResponseParserUtil()
     {
     }
+
     private static class ResponseParserUtilSingletonHelper
     {
+
         private static final ResponseParserUtil INSTANCE = new ResponseParserUtil();
     }
+
+
     public static ResponseParserUtil getInstance()
     {
         return ResponseParserUtilSingletonHelper.INSTANCE;
     }
+
+
     public Map<String, String> parseResponse(String retryResponseType, String response) throws AlepoCustomException
     {
         try
@@ -56,6 +72,8 @@ public class ResponseParserUtil
             throw new AlepoCustomException(PaymentGatewayCodes.CODE_PAYMENT_FAILED, "Failed to parse Response.", ex);
         }
     }
+
+
     public static Map<String, String> convertNodesFromXml(String xml) throws SAXException, IOException, ParserConfigurationException
     {
         try
@@ -80,6 +98,8 @@ public class ResponseParserUtil
             throw ex;
         }
     }
+
+
     public static Map<String, String> createMap(Node node, String parentNode)
     {
         Map<String, String> map = new HashMap<String, String>();
@@ -121,11 +141,15 @@ public class ResponseParserUtil
         }
         return map;
     }
+
+
     public static Map<String, String> jsonToMap(String response) throws JSONException
     {
-        JSONObject json = new JSONObject(response);
+        JSONObject json = JSONFactoryUtil.createJSONObject(response);
         return toMap(json, "");
     }
+
+
     public static Map<String, String> toMap(JSONObject object, String parentNode) throws JSONException
     {
         Map<String, String> map = new HashMap<String, String>();
@@ -157,6 +181,8 @@ public class ResponseParserUtil
         }
         return map;
     }
+
+
     public static Map<String, String> toList(JSONArray array, String parentKey) throws JSONException
     {
         Map<String, String> map = new HashMap<String, String>();

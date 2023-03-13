@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import org.apache.axis.utils.StringUtils;
+
 import org.apache.commons.codec.binary.Hex;
 public class EncryptUtil
 {

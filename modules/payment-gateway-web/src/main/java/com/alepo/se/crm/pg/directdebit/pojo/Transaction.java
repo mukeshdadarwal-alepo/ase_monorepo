@@ -1,4 +1,4 @@
-package com.alepo.product.directdebit.pojo;
+package com.alepo.se.crm.pg.directdebit.pojo;
 import javax.xml.bind.annotation.XmlElement;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlType;

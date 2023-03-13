@@ -1,27 +1,28 @@
-package com.alepo.product.directdebit;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Set;
-import java.util.concurrent.atomic.AtomicInteger;
-import org.apache.commons.lang.StringUtils;
+package com.alepo.se.crm.pg.directdebit;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.crm.pg.model.WebPaymentLogs;
-import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.concurrent.atomic.AtomicInteger;
+
+import org.apache.commons.lang.StringUtils;
 public class DirectDebitThread extends Thread
 {
     private long startIndex;

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
 public interface PaymentGatewayEncoder
 {
     String encrypt(String plainText);

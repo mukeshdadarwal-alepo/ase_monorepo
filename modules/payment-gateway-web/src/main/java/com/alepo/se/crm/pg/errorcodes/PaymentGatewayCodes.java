@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.errorcodes;
+package com.alepo.se.crm.pg.errorcodes;
 public class PaymentGatewayCodes
 {
     // payment gateway error codes..

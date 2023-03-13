@@ -1,33 +1,35 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.processors;
-import static com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_FAILED;
-import static com.alepo.product.ase.paymentgateway.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_POST_PROCESSING_FAILED;
-import java.util.Map;
-import java.util.Map.Entry;
-import com.alepo.se.workflow.helpers.StatusCodeUtil;
+package com.alepo.se.crm.pg.processors;
+import static com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_FAILED;
+import static com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_POST_PROCESSING_FAILED;
+
+import com.alepo.se.administrator.utils.StatusCodeUtil;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
+import com.alepo.se.crm.pg.response.S2STransactionResponse;
+import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
+import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
+import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberState;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.pg.model.WebPaymentLogs;
-import com.alepo.se.crm.pg.model.WebPaymentResponseParams;
-import com.alepo.product.ase.paymentgateway.response.S2STransactionResponse;
-import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
-import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
-import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.concurrent.Flow.Subscriber;
 public class S2SPaymentProcessor extends RequestProcessor
 {
     public S2SPaymentProcessor() throws Exception

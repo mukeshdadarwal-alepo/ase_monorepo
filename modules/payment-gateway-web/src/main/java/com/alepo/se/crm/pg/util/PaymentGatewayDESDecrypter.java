@@ -1,15 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
+
 import javax.crypto.Cipher;
 import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
+
 import org.apache.commons.codec.binary.Hex;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
 {
     // private static Log _log = LogFactoryUtil.getLog(DES_Algo.class);

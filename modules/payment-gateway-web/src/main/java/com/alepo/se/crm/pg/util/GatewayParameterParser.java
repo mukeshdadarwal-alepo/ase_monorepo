@@ -1,24 +1,26 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
+import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
+import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
+import java.util.concurrent.Flow.Subscriber;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import org.apache.axis.utils.StringUtils;
-import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
-import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.pg.model.WebPaymentLogs;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import org.apache.commons.lang.StringUtils;
 public class GatewayParameterParser
 {
     private PaymentGatewayConfig gatewayConfig;

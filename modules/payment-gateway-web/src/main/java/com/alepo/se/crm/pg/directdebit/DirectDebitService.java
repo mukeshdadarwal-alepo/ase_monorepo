@@ -1,4 +1,12 @@
-package com.alepo.product.directdebit;
+package com.alepo.se.crm.pg.directdebit;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -7,14 +15,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.workflow.utils.AjaxHelper;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
 public class DirectDebitService
 {
     /** The _log. */

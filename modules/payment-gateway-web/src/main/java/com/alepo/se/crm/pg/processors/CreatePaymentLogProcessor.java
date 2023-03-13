@@ -1,17 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.processors;
-import java.util.Map;
-import java.util.Map.Entry;
+package com.alepo.se.crm.pg.processors;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.pg.model.WebPaymentLogs;
+import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.crm.pg.model.WebPaymentLogs;
-import com.alepo.product.ase.paymentgateway.util.PaymentGatewayUtil;
 import com.alepo.se.workflow.utils.UIHelper;
+
+import java.util.Map;
+import java.util.Map.Entry;
 public class CreatePaymentLogProcessor extends RequestProcessor
 {
     public CreatePaymentLogProcessor() throws Exception

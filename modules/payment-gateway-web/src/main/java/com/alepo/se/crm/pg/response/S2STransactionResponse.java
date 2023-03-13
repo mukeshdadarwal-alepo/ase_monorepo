@@ -1,10 +1,9 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.paymentgateway.response;
+package com.alepo.se.crm.pg.response;
 import java.util.HashMap;
 import java.util.Map;
-import org.apache.axis.utils.StringUtils;
 public class S2STransactionResponse
 {
     public enum PAYMENT_STATUS {

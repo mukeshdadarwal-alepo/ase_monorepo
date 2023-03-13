@@ -24,7 +24,7 @@
 // ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-package com.alepo.product.ase.paymentgateway.util;
+package com.alepo.se.crm.pg.util;
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
@@ -33,7 +33,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
-import org.apache.commons.httpclient.NameValuePair;
+
+import org.aspectj.apache.bcel.classfile.annotation.NameValuePair;
 public class URLEncodedUtils
 {
     private static final char QP_SEP_A = '&';
