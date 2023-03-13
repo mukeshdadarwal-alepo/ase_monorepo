@@ -53,7 +53,6 @@ dependencies {
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
     compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
-	compileOnly group: 'org.beanshell', name: 'bsh', version: '2.0b5'
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:subscriber-management:subscriber-management-api")
