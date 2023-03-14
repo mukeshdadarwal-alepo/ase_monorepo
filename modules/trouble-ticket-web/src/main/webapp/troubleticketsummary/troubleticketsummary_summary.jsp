@@ -1,30 +1,15 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
 <%@ include file="../init.jsp"%>
 <%
-
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticketutils_WAR_troubleticket5231");
 	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
-
 	String strutsPath = "/ase/troubleticket_action";
 	PortletURL searchURL = new PortletURLImpl(request, "troubleticket_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
 	searchURL.setParameter("struts_action", strutsPath);
 	searchURL.setParameter("CMD", "view");
-	
 	ResourceURL resourceURL = renderResponse.createResourceURL();
 	resourceURL.setParameter("BLOCK_MODE", "true");
-	
-	
 %>
-<alepo-core:help name="ticketSummary-guide"/>
 <script type="text/javascript">
-	
 	var oTableTickets;
 	var searchColumns='';
 	var searchValues='';
@@ -121,7 +106,6 @@
 		});
 	});
 </script>
-
 	<fieldset>
 		<legend><liferay-ui:message key="TROUBLE_TICKET_SUMMARY" /></legend>
 		<table id="alepo-troubletickets-summary-table" class="display">
@@ -159,11 +143,8 @@
 			</tbody>
 		</table>
 	</fieldset>
-
-
 <style>
 .datetimepicker {
-
 }
 .taglib-search-iterator{
 width : 40%

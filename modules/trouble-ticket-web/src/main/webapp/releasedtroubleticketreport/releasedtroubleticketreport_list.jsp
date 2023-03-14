@@ -1,11 +1,4 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.TroubleTickets" />
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-
 <script type="text/javascript">
 	function returnRenderURL(dataValue)
 	{
@@ -22,7 +15,6 @@
 		return '<a name="TicketNum" href="javascript:displayPage(\'' + url + '\',\'ticketrelease-content-panel\');">' + dataValue + '</a>';
 	}
 </script>
-
 <alepo-datatable:datatable tableIdentifier="oTableReleasedTroubleTicketsReport" 
 		datatableColumns="
 				table.tt.troubleticketindex,
@@ -38,7 +30,6 @@
 		languageKeyPrefix="RELEASEDTROUBLETICKET"
 		showUpdateLink="false" 
 		addUpdateWithPopup="false">  
-		
 		<fnrender columnIndex="0"> 
 			return returnRenderURL(oObj.aData[0]);
 		</fnrender>

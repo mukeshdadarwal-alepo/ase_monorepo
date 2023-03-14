@@ -1,39 +1,20 @@
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="java.util.HashMap"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
 <%
 	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket5231"); 
 	long plidVal2=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketcategory_WAR_troubleticket5231");
-	
 	PortletURL addQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
 	PortletURL editQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
-	
 	String strutsPath = "/ase/troubleticketsubcategory_action";
 	addQyeryTypeURL.setParameter("struts_action", strutsPath);
 	addQyeryTypeURL.setParameter("CMD", "form");
 	addQyeryTypeURL.setWindowState(LiferayWindowState.POP_UP);
-	
 	editQyeryTypeURL.setParameter("struts_action", strutsPath);
 	editQyeryTypeURL.setParameter("CMD", "edit");
 	editQyeryTypeURL.setWindowState(LiferayWindowState.POP_UP);
-	
 	String strutsActionPath1 = "/ase/troubleticketcategory_action";
 	renderURL.setParameter("struts_action", strutsActionPath1);
 	renderURL.setParameter("ENTITY", TroubleTicketCategory.class.getName());	
 	renderURL.setParameter("CMD", "form");
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
-	
 	ResourceURL ttCategoryURL = renderResponse.createResourceURL();
     ttCategoryURL.setParameter("BLOCK_MODE", "true");
     Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
@@ -43,7 +24,6 @@
 		oTableCategory.fnDraw(false);
 	}
 </script>
-			
 <alepo-datatable:datatable tableIdentifier="oTableCategory"
 	datatableColumns="table.A.TTSUBCATEGORYINDEX,
 		table.A.TTSUBCATEGORYNAME,
@@ -73,7 +53,6 @@
 	<fnrender columnIndex="1"> 
 		return '<a href="javascript:;;" onclick="updateQueryType('+oObj.aData[0]+');">'+oObj.aData[1]+'</a>';
 	</fnrender>
-	
 	<fnrender columnIndex="7">
 	  return '<div style= "word-wrap: break-word; width: 100px">'+oObj.aData[7]+'</div>';
 	</fnrender>
@@ -89,7 +68,6 @@
 		<input id="add-querytype-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD_SUBCATEGORY"/>" onClick="popup('Add Subcategory','<%=addQyeryTypeURL.toString()%>');" />
 	</actionHTML>
 </alepo-datatable:datatable>
-
 <script language="javaScript">
 	function updateCategory(elem)
 	{
@@ -98,14 +76,12 @@
 		oTableCategory.fnDraw();
 		return false;
 	}
-	
 	function updateQueryType(id)
 	{
 		popup('Edit Sub Category','<%=editQyeryTypeURL%>&recId='+id);
 		oTableCategory.fnDraw();
 		return false;
 	}
-
 	function deleteCategory(elem)
 	{
 		if(!confirm("Are you sure that you want to delete this record ?.")){
@@ -136,9 +112,7 @@
 		}
 		oTableCategory.fnDraw();
 	}
-	
 	$().ready(function(){
 		oTableCategory.fnDraw();
 	});
-	
 </script>

@@ -1,14 +1,4 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
-
 	<%! 
 		String strutsActionPath = "/ase/troubleticketsubcategory_action";
 		Map<String,String> subcategoryDeptMap = new HashMap<String,String>();
@@ -18,7 +8,6 @@
 	input[type="text"] {
 		width: 145px;
 	}	
-	
 	select {
 	 width: 155px;
 	}
@@ -31,12 +20,9 @@
 	actionURL.setParameter("uniqueCheckColumns", "");
 	actionURL.setParameter("primaryCheckColumns", "");
 	actionURL.setParameter("CMD", "updateSubcategory");
-	
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	TroubleTicketSubcategory subcategoryObj = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(recId);	 
-    
-	
-	DynamicQuery updateDependent = DynamicQueryFactoryUtil.forClass(TTSubcategoryDept.class).add(
+	DynamicQuery updateDependent = TTSubcategoryDeptLocalServiceUtil.dynamicQuery().add(
             PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(subcategoryObj.getTtSubcategoryIndex()));
     List<Object> ttSubcategoryDeptList = TTSubcategoryDeptLocalServiceUtil.dynamicQuery(updateDependent);
     subcategoryDeptMap.clear();
@@ -54,34 +40,23 @@
     {
     	availableForSavedMap.put(key,"");
     }
-
-	
 	Map<Integer,String> applicableForRoleMap = new HashMap<Integer,String>();
-   
     List<String> allowedRoles = Arrays.asList(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "misc", "TroubleTicketCategoryApplicableFor").split(","));
-    
     for(int i =0;i<allowedRoles.size();i++){
     	applicableForRoleMap.put(i,allowedRoles.get(i));
-	
     }
      List<String> selectedUserRoles = Arrays.asList(subcategoryObj.getTtApplicableFor().split(","));
      Set<String> userRoleSet = new HashSet<String>();
 		  for(String userRole:selectedUserRoles){
         userRoleSet.add(userRole);
       }
-	
 	List<TroubleTicketCategory> queryCategoryList= TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0,TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
-	
 	com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("userGroupId");
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroup.class).addOrder(defaultOrder);
+	DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
 	List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
-	
 %>
-
-
 <script>
     var additionalDetails = []
-    
 	jQuery(document).ready(function() {
 		additionalDetails = '<%=subcategoryObj.getAdditionalDetails()%>';
 		if(additionalDetails!=''){
@@ -99,18 +74,15 @@
 				$('#Type').val(obj.type);
 				$('#isMandatory').attr('checked', (obj.isMandatory==true)?'checked':'');
 			}else{
-				
 				insRow();
 				$('#label'+i).val(obj.label);
 				$('#Type'+i).val(obj.type);
 				$('#isMandatory'+i).attr('checked',(obj.isMandatory==true)?'checked':'');
 			}
 		}		
-        
         fetchApplicableFor(document.getElementById("CategoryIndexId").value);
          $('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
 	});
-    
     function showContent() {
  		var additionalDetailTable = document.getElementById('additionalDetails');  
  		var rCount = additionalDetailTable.rows.length;
@@ -128,10 +100,7 @@
         if(additionalDetails.length>0){
         	$('[name="<portlet:namespace/>additionalDetails"]').val(JSON.stringify(additionalDetails));
         }
-            
   }
-
-
    function deleteRow(row) {
 	 var i = row.parentNode.parentNode.rowIndex;
 	 document.getElementById('additionalDetails').deleteRow(i);
@@ -152,12 +121,7 @@ function insRow() {
 	 inp3.checked =false;  
 	 tables.appendChild(new_row);
 }
-
-
-
-
 function fetchApplicableFor(categoryIndex){
-
         var url = window.location.href;
         url = url.split('/')[0] + "//" + url.split('/')[1] + url.split('/')[2] +"/rest-services/generic/getApplicableForInTicketCategory";
 				$.ajax({
@@ -173,18 +137,12 @@ function fetchApplicableFor(categoryIndex){
 				var value = data.response[0].APPLICABLEFOR;
         console.log("value:",value.toLowerCase());
 				if(value.toLowerCase() == 'affiliate,customer' || value.toLowerCase() == 'customer,affiliate' ){
-					
 		$('#ttApplicableFor').show();
-		
           $(".ApplicableForClass").attr('required',true);
-          
 				}else if(value.toLowerCase() == 'affiliate' || value.toLowerCase() == 'customer'){
-          
          console.log(value);
-        
          $('#ttApplicableFor').hide();
          $(".ApplicableForClass").val(value);
-        
 				}
 				},
 				error: function(data)
@@ -193,9 +151,7 @@ function fetchApplicableFor(categoryIndex){
 				}
 			});	
 		}
-
 </script>
-
 <fieldset>
 	<form id="alepo-troubletickettype-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="ttSubcategoryName" />
@@ -243,7 +199,6 @@ function fetchApplicableFor(categoryIndex){
 							%>
 						</select>
 					</td>
-					
 				</tr >
 				<tr <%=getDisplay("ttSubcategorySeverity")%>>
 					<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_SEVERITY"/><%=getRequiredFont("subcategorySeverity")%></label></span></td>
@@ -268,7 +223,6 @@ function fetchApplicableFor(categoryIndex){
 							%>
 						</select>
 					</td>
-							
 				</tr>
 				<tr <%=getDisplay("ttUserGroupIndices")%>>
 					<td><span class="ttUserGroupIndex"><label><liferay-ui:message key="DEPARTMENT"/><%=getRequiredFont("ttUserGroupIndex")%></label></span></td>
@@ -283,7 +237,6 @@ function fetchApplicableFor(categoryIndex){
 							    }
 							}
 							%>
-							
 						</select>
 					</td>
 				</tr>
@@ -295,17 +248,12 @@ function fetchApplicableFor(categoryIndex){
 					<td>
 						<alepo-core:check  id="assignToAffiliate" dependson="assignToAffiliate"  checked="<%=subcategoryObj.getAssignToAffiliate() == true?\"true\":\"false\"%>" name="assignToAffiliate" />																
 						<span style="vertical-align: top;">&nbsp;<liferay-ui:message key="ASSIGN_TO_AFFILIATE"/></span>
-												
 					</td>
 				</tr>
-				
-				
 				<tr id="ttApplicableFor"  <%=getDisplay("ttApplicableFor")%>>
-      
 					<td><label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("TTAPPLICABLEFOR")%><font color="red">*</font></label></td>
 					<td>
 						<select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass">
-									
 						 <%for(Integer role : applicableForRoleMap.keySet()){	
                                  String selected = "";
 	                                 	if(userRoleSet.contains(applicableForRoleMap.get(role)))
@@ -313,17 +261,11 @@ function fetchApplicableFor(categoryIndex){
 	                                 		selected = "selected = selected";
 	                                 	} 
 						 %>
-                                       
 							        <option style="text-align: left;" value="<%=applicableForRoleMap.get(role)%>" <%=selected %>><%=applicableForRoleMap.get(role)%></option>
 						 <%}%>
-							  
-							
 						</select>
 					</td>
 				</tr>
-				
-				
-				
 				<tr <%=getDisplay("estimatedHoursToClose")%>>
 					<td>
 						<span class="title">
@@ -334,7 +276,6 @@ function fetchApplicableFor(categoryIndex){
 						<input type="text" name="<portlet:namespace/>estimatedHoursToClose" size="20" maxchars="6" class="<%=getRequiredClass("estimatedHoursToClose")%> digits" value="<%=subcategoryObj.getEstimatedHoursToClose()%>">
 					</td>
 				</tr>
-				
 				<tr <%=getDisplay("availableFor")%> style="display:none">
 					<td><span class="availableFor"><label><liferay-ui:message key="AVAILABLE_FOR"/><font color="red">*</font></label></span></td>
 					<td>
@@ -347,7 +288,6 @@ function fetchApplicableFor(categoryIndex){
 							    {
 							        Map.Entry<String, String> availableForEntry = availableForIterator.next();
 							%>
-							
 							<option value="<%=availableForEntry.getKey()%>" <%=(availableForSavedMap.containsKey(availableForEntry.getKey())==true)?"selected='selected'":"" %> ><%=availableForEntry.getValue()%></option>
 							<%
 							    }
@@ -355,7 +295,6 @@ function fetchApplicableFor(categoryIndex){
 						</select>
 					</td>
 				</tr>  
-				
 			</table>
 			<span class="additionalDetails"><label style="text-align: inherit !important;"><liferay-ui:message key="ADDITIONAL_DETAILS"/><%=getRequiredFont("additionalDetails")%></label></span></td>
                    <input type="hidden" name="<portlet:namespace/>additionalDetails">    

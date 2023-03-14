@@ -1,14 +1,4 @@
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-<%@page import="com.liferay.counter.service.CounterLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-
 <%
 	String strutsActionPath = "/ase/troubleticketcategory_action";
 	actionURL.setParameter("struts_action", strutsActionPath);
@@ -22,9 +12,8 @@
             	for(int i =0;i<allowedRoles.size();i++){
             		applicableForRoleMap.put(i,allowedRoles.get(i));
             	}
-	
 	if(!categoryName.equals("")){
-	    DynamicQuery query = DynamicQueryFactoryUtil.forClass(TroubleTicketCategory.class).add(PropertyFactoryUtil.forName("ttCategoryName").eq(categoryName));
+	    DynamicQuery query = TroubleTicketCategoryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("ttCategoryName").eq(categoryName));
 	    List<Object> ttObj = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(query);
 	    for(Object ticketObj : ttObj){
 	        ticket = (TroubleTicketCategory)ticketObj;
@@ -39,23 +28,17 @@
 	    actionURL.setParameter("CMD", "process");
 	    isNew = true;
 	}
-
 	PortletURL deleteURL = renderResponse.createActionURL();
 	deleteURL.setParameter("struts_action", strutsActionPath);
 	deleteURL.setParameter("ENTITY", TroubleTicketCategory.class.getName());	
 	deleteURL.setParameter("CMD", "delete");
 	deleteURL.setParameter("deleteCategory", categoryIndex+"");
-	
  Set<String> userRoleSet = new HashSet<String>();
-
- 
  List<String> roles = Arrays.asList(ticket.getTtApplicableFor().split(","));	
  		for(String role :roles){
 			userRoleSet.add(role);
 		}
 %>
-
-
 <script>
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-troubleticketcategory-fm', <%=isNew%>, true);
@@ -94,16 +77,10 @@
 				<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSCATEGORY_DESCRIPTION"/><%=getRequiredFont("ttCategoryDescription")%></label></span></td>
 				<td><input type="text" name="<portlet:namespace/>ttCategoryDescription" size="30" maxchars="56" class="<%=getRequiredClass("ttCategoryDescription")%>"  value="<%=ticket.getTtCategoryDescription()%>" ></td>
 			</tr>
-			
-      
-      
-      
       <tr <%=getDisplay("ttApplicableFor")%>>
-      
 					<td><label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("ttApplicableFor")%><font color="red">*</font></label></td>
 					<td>
 						<select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor" value="<%=ticket.getTtApplicableFor()%>" multiple="multiple" class=required>
-									
 						 <%for(Integer role : applicableForRoleMap.keySet()){	
                                  String selected = "";
 	                                 	if(userRoleSet.contains(applicableForRoleMap.get(role)))
@@ -111,19 +88,11 @@
 	                                 		selected = "selected = selected";
 	                                 	} 
 						 %>
-                                       
 							        <option style="text-align: left;" value="<%=applicableForRoleMap.get(role)%>" <%=selected %>><%=applicableForRoleMap.get(role)%></option>
 						 <%}%>
-							  
-							
 						</select>
 					</td>
 				</tr>
-        
-        
-        
-        
-			                  
 		</table>
 		</br>
 		</br>
@@ -133,7 +102,6 @@
 			<%}else{ %>
 				<input class="save-button" type="submit"  value="<liferay-ui:message key='SAVE'/>" />
 			<%} %>
-			
 			<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>">	
 			<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
 		</div>

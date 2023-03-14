@@ -116,7 +116,6 @@
             <role-name>user</role-name>
         </security-role-ref>
     </portlet>
-    <portlet xsi:nil="true"/>
     <portlet>
         <portlet-name>troubleticketcategory</portlet-name>
         <display-name>Trouble Ticket Category</display-name>

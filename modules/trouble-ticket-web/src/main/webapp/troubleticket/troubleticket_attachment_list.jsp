@@ -1,10 +1,3 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
 <%@ include	file="../init.jsp"%>
 <%
     String strutsPath = "/ase/troubleticket_action";
@@ -13,28 +6,21 @@
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	String ticketIndex = request.getParameter("recId");
-	
 	ResourceURL downloadURL = renderResponse.createResourceURL();
 	downloadURL.setParameter("struts_action", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
-	
 	ResourceURL queryURL = renderResponse.createResourceURL();
 	queryURL.setParameter("struts_action", strutsPath);
 	queryURL.setParameter("queryId", "ticket.attachments");
 	queryURL.setParameter("appFilter", "table.ticketattachments.ticketIndex:" + ParamUtil.getString(request, "recId"));
 	queryURL.setParameter("BLOCK_MODE", "true");
-	
 	renderURL.setParameter("struts_action", strutsPath);
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
-	
 	boolean isAffiliateloggedIn = LiferayExtensionHelper.getLoggedInAffiliateIndex()>0?true:false;
-	 
-	
 %>
-
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%><script type="text/javascript">
+<script type="text/javascript">
 	var oTableAttachments;
 	jQuery(document).ready(function() {
 		TableToolsInit.sSwfPath = swfPath;
@@ -91,7 +77,6 @@
 				     		]
 		});
 	});
-
 	function attachmentDetails(obj){
 		var nTr = obj.parentNode.parentNode;
        if ( obj.src.match('minus') )
@@ -110,7 +95,6 @@
            oTableAttachments.fnOpen( nTr, sOut, 'details' );		   
        }
 	}
-		
 	function downloadFile(fileIndex){
 		window.open('<%=downloadURL%>&attachmentIndex='+fileIndex);
 		return false;

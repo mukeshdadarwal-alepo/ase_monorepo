@@ -2,61 +2,49 @@
  * 
  */
 package com.alepo.product.ase.processor;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-
 import org.apache.commons.lang.time.DateUtils;
-
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.product.ase.model.AppliedEscalationRule;
-import com.alepo.product.ase.model.EscalationJob;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.TroubleTicketEscalationRule;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.AppliedEscalationRuleLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.EscalationJobLocalServiceUtil;
+import com.alepo.se.crm.tt.model.AppliedEscalationRule;
+import com.alepo.se.crm.tt.model.EscalationJob;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.tt.model.TroubleTicketEscalationRule;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
 import com.alepo.product.ase.service.NotificationServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketEscalationRuleLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.product.ase.service.UserGroupExtendedLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.extension.service.UserGroupExtendedLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-
 /**
  * @author alepo
  *
  */
 public final class EscalateJobsProcessor
 {
-
     private static Log logger = LogFactoryUtil.getLog(EscalateJobsProcessor.class);
-
-
     private EscalateJobsProcessor()
     {
     }
-
-
     public static EscalateJobsProcessor getInstance()
     {
         return new EscalateJobsProcessor();
     }
-
-
     public void processEscalationJobs()
     {
         List<Object> listOfEscalationJob = null;
@@ -102,8 +90,6 @@ public final class EscalateJobsProcessor
             }
         }
     }
-
-
     private void addAppliedEscalationRules(long troubleTicketIndex, long troubleTicketEscalationRuleIndex) throws SystemException
     {
         long entityIndex = CounterLocalServiceUtil.increment(AppliedEscalationRule.class.getName());
@@ -113,8 +99,6 @@ public final class EscalateJobsProcessor
         AppliedEscalationRuleLocalServiceUtil.addAppliedEscalationRule(objAdd);
         logger.debug("Applied escalation added successfully : " + objAdd);
     }
-
-
     private void updateEscalationJobWithNextEscalationRule(EscalationJob escalationJob, TroubleTickets troubleTicketsDB)
             throws SystemException, PortalException
     {
@@ -140,8 +124,6 @@ public final class EscalateJobsProcessor
             }
         }
     }
-
-
     private boolean isGreaterEscalationTime(EscalationJob escalationJob, TroubleTicketEscalationRule rule) throws PortalException, SystemException
     {
         if (rule != null)
@@ -154,8 +136,6 @@ public final class EscalateJobsProcessor
         }
         return false;
     }
-
-
     /*
      * private List<String> getAppliedEscalationRuleArrayList(long troubleTicketIndex) throws SystemException { List<String> result = new
      * ArrayList<String>(); int appliedEscalationRuleCount = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(troubleTicketIndex);
@@ -234,8 +214,6 @@ public final class EscalateJobsProcessor
             logger.debug(e);
         }
     }
-
-
     private List<Object> getPendingEscalationJobsList()
     {
         List<Object> pendingEscalationJobsList = new ArrayList<Object>();

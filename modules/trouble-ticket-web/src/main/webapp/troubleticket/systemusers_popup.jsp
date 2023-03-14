@@ -1,11 +1,9 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
 <%@ include file="../init.jsp"%>
 <%
     String requestFrom=ParamUtil.getString(request, "openfrom"); 
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 	String pushVariables="";
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
-	
 %>
 <script type="text/javascript">
 var requestFrom="";	
@@ -17,8 +15,6 @@ function returnJavascript(userId, screenName)
 	}
 	$('.ui-dialog-titlebar-close').click();
 }
-
-
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%
@@ -26,9 +22,7 @@ jQuery(document).ready(function() {
 				pushVariables = "appFilter=table.ROLE_.SUBTYPE:System Admin,table.SYSTEMUSEREXTENDED.AFFILIATEINDEX:"+loggedInAffiliateIndex+":or";
             }
 		%>
-		
 });
-
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableSystemUsers"
 	datatableColumns="

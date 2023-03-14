@@ -1,29 +1,17 @@
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-
 <%
 ResourceURL standardReplyURL = renderResponse.createResourceURL();
 standardReplyURL.setParameter("BLOCK_MODE", "true");
 long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231");
 PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
-
 String strutsPath = "/ase/ttstandardreply_action";
 addReplay.setParameter("struts_action", strutsPath);
 addReplay.setParameter("CMD", "form");
 addReplay.setWindowState(LiferayWindowState.POP_UP);
 %>	
-
 <script>
 		function onSuccessExecute(data){
 			oTableKB.fnDraw(false);
 		}
-
 		function returnRenderURL(dataValue, displayVal)
 		{
 			var url = Liferay.PortletURL.createRenderURL();
@@ -31,12 +19,10 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 			url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231")%>');
 			url.setPortletId('ttstandardreply_WAR_troubleticket5231');
 			url.setParameter("CMD","edit");
-			
 			url.setParameter("recId",dataValue);
 			return '<a href="javascript:modalPopup(\'Update Reply\',\'' + url + '\');">' + displayVal + '</a>';
 		}
 </script>
-
 <alepo-datatable:datatable tableIdentifier="oTableKB"
 	datatableColumns="table.STANDARDREPLY.ttStandardReplyIndex,
 		table.STANDARDREPLY.title,
@@ -67,7 +53,6 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 			return "Inactive";
 		}
 	</fnrender>
-	
 	<fnrender columnIndex="3"> 
 		if(oObj.aData[3] ==1){
 			return "Internal comments";
@@ -77,11 +62,9 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		return "Both";
 		}
 	</fnrender>
-	
 	<fnrender columnIndex="4"> 
 	   return '<div style="word-wrap: break-word; width: 200px" >'+oObj.aData[4]+'</div>';
 	</fnrender>
-	
 	<searchColumnValues columnName="table.STANDARDREPLY.status">
 			 =All,1=Active,0=Inactive
 	</searchColumnValues>

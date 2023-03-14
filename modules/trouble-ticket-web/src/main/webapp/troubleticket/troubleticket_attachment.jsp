@@ -1,22 +1,16 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-
 <%
 	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
 	actionURL.setParameter("CMD","fileUpload");	
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	
 	actionURL.setParameter("recId", ParamUtil.getString(request, "recId"));
-	
 	Map<String,String> userDocumentsConfig = ConfUtil.getConfiguration("admin","","TroubleTickets");
 	String allowedFileExtensions = "";
 	if(userDocumentsConfig.containsKey("allowedFileExtensions")){
 		allowedFileExtensions = GetterUtil.getString(userDocumentsConfig.get("allowedFileExtensions"));
 	}
 %>
-
-
 <script type="text/javascript">
  jQuery(document).ready(function() {
 	 	makeAjaxSubmit("alepo-ticketattachments-fm",true,true);
@@ -24,11 +18,9 @@
 			var param1 = '<%=allowedFileExtensions%>'.replace(/,/g, '|');
 			return this.optional(element) || value.match(new RegExp("(.(" + param1 + "))$", "i"));				
 		 }, "<br />Incorrect File Type");
-
 		jQuery.validator.addClassRules("documentFile", {
 			documentFile: true
 		});
-		
 	 });
  function attachmentUploaded(data){
 	$('#alepo-ticketattachments-fm > .actions > .save-button').remove();

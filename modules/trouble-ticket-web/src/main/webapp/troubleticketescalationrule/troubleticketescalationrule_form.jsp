@@ -1,30 +1,13 @@
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-
 <%! Log logger = LogFactoryUtil.getLog("troubleticketescalationrule_form_jsp"); %>
-
 <%
 	String strutsActionPath = "/ase/troubleticketescalationrule_action";
-	
 	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketEscalationRule.class.getName());
-	
 	TroubleTicketEscalationRule troubleTicketEscalationRule = null;
-	
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
 	List<TroubleTicketSubcategory> ttSubCategoryList = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategories(0, TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategoriesCount());
-	
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
-	
 	if(recordId == 0L)
 	{
 		actionURL.setParameter("CMD", "addTroubleTicketEscalationRule");
@@ -38,24 +21,18 @@
 	    actionURL.setParameter("CMD", "updateTroubleTicketEscalationRule");
 	    troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.getTroubleTicketEscalationRule(recordId);
 	}
-	
 	PortletURL getSubCagegoryURL = renderResponse.createActionURL();
 	getSubCagegoryURL.setParameter("struts_action", strutsActionPath);
 	getSubCagegoryURL.setParameter("CMD", "GetTroubleTicketSubCategory");
-	
 	PortletURL getSubCagegoryDetailURL = renderResponse.createActionURL();
 	getSubCagegoryDetailURL.setParameter("struts_action", strutsActionPath);
 	getSubCagegoryDetailURL.setParameter("CMD", "GetTroubleTicketSubCategoryDetail");
-	
 	request.setAttribute("recordId", recordId);
     request.setAttribute("ttCategoryList", ttCategoryList);
     request.setAttribute("ttSubCategoryList", ttSubCategoryList);
 %>
-
 <script type="text/javascript">	
-
 	jQuery(document).ready(function() {
-		
 		var recordId = "${recordId}";
 		if (recordId!=0) {
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', false, true);
@@ -67,7 +44,6 @@
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', true, true);
 		}
 	});
-	
 	function onSuccessExecute(data){
 		$('#subCategoryIndex').html('');
 		$('#autoAssignTo').html('');
@@ -79,7 +55,6 @@
 		$("#userRoles").val("");
 		$('.submitbutton').hide();
 	}
-	
 	function changeCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -133,7 +108,6 @@
 			$('#subCategoryIndex').html('');
 		}
 	}
-	
 	function changeSubCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -195,7 +169,6 @@
 			});
 		}
 	}
-	
 	function setUserRoles()
 	{
 		var autoAssignTo = $("#autoAssignTo").val();
@@ -207,7 +180,6 @@
 			$("#userRoles").val(roleJSON[autoAssignTo]);
 		}
 	}
-	
 	function getRoleData(roleData)
 	{
 		if(roleData !== "")
@@ -224,7 +196,6 @@
 		}
 	}
 </script>
-
 <div id="troubleTicketEscalationRule">		
 	<form id="troubleTicketEscalationRule-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<fieldset>
@@ -267,7 +238,6 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="subCategoryIndex">
 								<alepo-core:td>
 									<alepo-core:span class="subCategoryIndex">
@@ -291,7 +261,6 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="ttSubcategoryPriority">
 								<alepo-core:td>
 									<alepo-core:span class="ttSubcategoryPriority">
@@ -302,7 +271,6 @@
 									<label for="ttSubcategoryPriority" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="ttSubcategorySeverity">
 								<alepo-core:td>
 									<alepo-core:span class="ttSubcategorySeverity">
@@ -313,7 +281,6 @@
 									<label for="ttSubcategorySeverity" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="userGroup">
 								<alepo-core:td>
 									<alepo-core:span class="userGroup">
@@ -324,7 +291,6 @@
 									<label for="userGroup" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="escalationTime">
 								<alepo-core:td>
 									<alepo-core:span class="escalationTime">
@@ -342,7 +308,6 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="autoAssignTo">
 								<alepo-core:td>
 									<alepo-core:span class="autoAssignTo">
@@ -363,7 +328,6 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 							<alepo-core:tr dependson="autoAssignTo">
 								<alepo-core:td>
 									<alepo-core:span>
@@ -374,7 +338,6 @@
 									<label for="userRoles" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
-							
 						</table>
 					</alepo-core:td>
 					<td width="50%">
@@ -400,7 +363,6 @@
 	</form>
 </div>
 <script type="text/javascript">	
-
 	jQuery(document).ready(function() {
 		$("select[multiple]").each(function(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");

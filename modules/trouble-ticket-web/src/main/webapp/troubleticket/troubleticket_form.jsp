@@ -1,34 +1,11 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/portlet_js.jsp" %>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.impl.TroubleTicketsImpl"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.persistence.RoleUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="org.hibernate.criterion.Order"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.alepo.utils.SqlQueriesUtil"%>
-
 <%
     Long recId = ParamUtil.getLong(request, "recId");
     int userIndex = ParamUtil.getInteger(request, "userIndex");
     long affiliateIndex = ParamUtil.getInteger(request, "affiliateIndex");
     String affiliateName=ParamUtil.getString(request, "affiliateName");
-    TroubleTickets ticketObj = new TroubleTicketsImpl();
+    TroubleTickets ticketObj = TroubleTicketsLocalServiceUtil.createTroubleTickets(/* TODO: FIX PRIMARY KEY*/);
     ticketObj.setSubscriberIndex(userIndex);
     ticketObj.setAffiliateIndex(affiliateIndex);
     ticketObj.setCreatedBy(user.getScreenName());
@@ -47,7 +24,6 @@
 		    newTicket = false;
 		    escalationLevel = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(ticketObj.getTroubleTicketIndex());
 			orgStatus = ticketObj.getStatus();
-			
 			String ticketCountQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
 			ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)");
 			String whereClause = "MASTERTICKETID = " + recId;
@@ -71,7 +47,7 @@
     TTStandardReply troubleTicketReplyList = null;
     List<Object> ttObj = null;
 	com.liferay.portal.kernel.dao.orm.Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
-	DynamicQuery queryCategory = DynamicQueryFactoryUtil.forClass(TroubleTicketCategory.class).addOrder(defaultOrderCategory);
+	DynamicQuery queryCategory = TroubleTicketCategoryLocalServiceUtil.dynamicQuery().addOrder(defaultOrderCategory);
 	List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(queryCategory);
     long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
     long customerDetailsPlidVal = plidVal;
@@ -81,36 +57,28 @@
     if(!templateMap.isEmpty()){
         select = templateMap.get("USERTEMPLATE").split(",");
     }
-	
-	    
     PortletURL ticketHierarchyURL = renderResponse.createRenderURL();
     ticketHierarchyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     ticketHierarchyURL.setParameter("struts_action","/ase/troubleticket_action");
  	ticketHierarchyURL.setParameter("CMD","ticketHierarchy");
 	ticketHierarchyURL.setParameter("troubleTicketIndex","ticketIndex");
-    
-	
     PortletURL lockDetailsURL = renderResponse.createActionURL();
     lockDetailsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     lockDetailsURL.setParameter("struts_action","/ase/troubleticket_action");
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",recId+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
-	
 	renderURL.setParameter("struts_action","/ase/troubleticket_action"); 
 	renderURL.setParameter("CMD","user");
 	renderURL.setParameter("ENABLE_MBQ_QUERY","false");
 	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	
 	PortletURL renderAffiliateURL = renderResponse.createRenderURL();
 	renderAffiliateURL.setParameter("struts_action","/ase/troubleticket_action"); 
 	renderAffiliateURL.setParameter("CMD","affiliates");
 	renderAffiliateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	
 	String userIdFrom=request.getParameter("userID");
 	SubscriberDetail subscriberDetail=null;
 	String values[]=new String[5];
-	
 	String userId360=null;
 	if( userIdFrom !=null && !userIdFrom.equals("")){
 		Subscriber user360 = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIdFrom));
@@ -121,7 +89,6 @@
 		 values[2]=subscriberDetail.getPhoneHome()!=null?subscriberDetail.getPhoneHome():"";
 		 values[3]=subscriberDetail.getPhoneWork()!=null?subscriberDetail.getPhoneWork():"";
 		 values[4]=subscriberDetail.getEmail()!=null?subscriberDetail.getEmail():"";
-		
 	}
 	PortletURL createURL = renderResponse.createRenderURL();
 	createURL.setParameter("struts_action","/ase/troubleticket_action");
@@ -141,7 +108,6 @@
 	   if(!isShowable("externalnotes"))
 	   {selectedTab = "INTERNAL_NOTES";}
 	   String userId = "";
-		
 		try
 		{
 		    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) ticketObj.getSubscriberIndex());
@@ -158,7 +124,6 @@
   display: inline-block;
   border-bottom: 1px dotted black;
 }
-
 .tooltip .tooltiptext {
   visibility: hidden;
   width: 120px;
@@ -176,7 +141,6 @@
    word-wrap: break-word;
   transition: opacity 0.3s;
 }
-
 .tooltip .tooltiptext::after {
   content: "";
   position: absolute;
@@ -187,7 +151,6 @@
   border-style: solid;
   border-color: #555 transparent transparent transparent;
 }
-
 .tooltip:hover .tooltiptext {
   visibility: visible;
   opacity: 1;
@@ -202,12 +165,10 @@
 		   var index = $("select[name=_troubleticket_WAR_troubleticket5231_ttCategoryIndex]").val();
            var dataToshow =  Dept_Map.get(index);
 		  deptInfoTooltip=dataToshow;
-		 
 		  $('.tooltip').append("<span class='tooltiptext'>"+dataToshow+"</span>");
 		}
 	var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 	jQuery(document).ready(function() {
-		
 			<%if (!newTicket){%>
 	 var externalNotesVisibility =	document.getElementById("EXTERNAL_NOTES").style.display;
 	 var internalNotesVisibility = document.getElementById("INTERNAL_NOTES").style.display;
@@ -238,7 +199,6 @@
 			var tRaisedFor = "Customer";
   			setCategory(troubleTicketPlid,ttType,null,null,tRaisedFor);
   		<%}else{%>
-		
   			setCategory(troubleTicketPlid,'<%=ticketObj.getTroubleTicketType()%>','<%=ticketObj.getTtCategoryIndex()%>','<%=TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(ticketObj.getTtCategoryIndex()).getTtCategoryName()%>','<%=ticketObj.getRaisedFor()%>');
   			JSONObject = setSubcategory(troubleTicketPlid,true,'<%=ticketObj.getTtCategoryIndex()%>','<%=ticketObj.getAdditionalDetails()%>','<%=ticketObj.getRaisedFor()%>');
   		 <%}%>
@@ -278,21 +238,13 @@
 			$('[name=<portlet:namespace/>externalComments]').val(currentText);
 			$('#selectExternal').val("");
 		});
-		
 	});
-	
-	
 	function raisedForFn(raisedForValue){
-		
 	}
-	
 	function updateHistoryList(data){
 		$('.response').remove();
 		reload(troubleTicketPlid ,'<%=from360%>');
 	}
-
-	
-	
 	function setUser(userIndex, userId){
 		$('[name=<portlet:namespace/>subscriberIndex]').val(userIndex);
 		$('[name=<portlet:namespace/>customerName]').val(userId);
@@ -312,9 +264,7 @@
 		var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 		var userId360="<%=userId360%>";
 		var userindex360="<%=userIdFrom%>";
-		
 	    	if(userId360!="" && userId360 !='null'){
-			
 	    		$(".demo").hide();
 				$("[name=<portlet:namespace/>subscriberIndex]").val(userindex360);
 	    	}else{
@@ -323,7 +273,6 @@
 	    	}
 	    	setUserDetails(troubleTicketPlid);
 	});
-	
 	function renderURLfun() {	
 		var url = "";
 		if("<%=from360%>" == "true")
@@ -358,11 +307,9 @@
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
 	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
 	        afPUsersURL.setParameter("CMD", "form");
-	        
 	        %>
 	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
 	        }  
-	        
 		}
 		else
 		{
@@ -376,11 +323,8 @@
 		}else{
 		   renderURLfun();	
 		}
-
  	}
-	
 	$('#makeIndividualTicket').click(function(){
-
     if($(this).is(':checked')){
         //disable the submit button.
         $('#search-button').attr("disabled", true);
@@ -390,14 +334,9 @@ document.getElementById("uniqueId").style.visibility="hidden";
         //If it is not checked, Enable the button.
         $('#search-button').attr("disabled", false);
 		document.getElementById("masterTid").value="";
-
     }
 });
-
-
-
 $('#showHierarchy').click(function(){
-
     if($(this).is(':checked')){
        if("" != document.getElementById("masterTid").value && document.getElementById("masterTid").value >= 0){
 		document.getElementById("uniqueId").style.visibility="visible";
@@ -408,15 +347,12 @@ $('#showHierarchy').click(function(){
 		}
     } else {
 	if("" != document.getElementById("masterTid").value && document.getElementById("masterTid").value >= 0){
-     
 	document.getElementById("uniqueId").style.visibility="visible";
-	
     }else{
 	document.getElementById("uniqueId").style.visibility="hidden";
 }
 }
 });
-
 function onclickFunction()
 {
 	var ticketHierarchyURL='<%=ticketHierarchyURL%>';
@@ -426,15 +362,12 @@ function onclickFunction()
 		ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', '<%=ticketObj.getTroubleTicketIndex()%>');
 	modalPopup('View Hierarchy', ticketHierarchyURL);	
 }
-
-
 function showViewHierarchyForNewTicket(){
 	if(document.getElementById("masterTid").value =="0"){
 	document.getElementById("uniqueId").style.visibility="visible";
  document.getElementById("makeIndividualTicket").checked = false;
 }
 }
-
 function showViewHierarchyForIndividualTicket(){
 	if(document.getElementById("masterTid").value =="0"){
 	document.getElementById("uniqueId").style.visibility="visible";
@@ -445,11 +378,9 @@ function clearcheckbox(){
 	document.getElementById("showHierarchy").checked=false;
 	document.getElementById("uniqueId").style.visibility="hidden";
 }
-
 </script>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
-		
 			var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 			var categoryIndex= $('[name=<portlet:namespace/>ttCategoryIndex]').val()
 			var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
@@ -478,7 +409,6 @@ function clearcheckbox(){
 				setCategory(troubleTicketPlid,ttType,null,null,$('[name=<portlet:namespace/>raisedFor]').val());
 				setSubcategory(troubleTicketPlid,true,categoryIndex,null,$('[name=<portlet:namespace/>raisedFor]').val());
 	        <%}%>
-			
 		<%}else{if(ticketObj.getRaisedFor().equals("Customer")){%>
 		 $(".affilaiteSelection").css("display","none");
 		 $(".leadSelection").hide();
@@ -491,21 +421,16 @@ function clearcheckbox(){
 			$(".raisedForSelction").css("display","none");
 			$(".raisedForSelction").attr("disabled","true");
 		<%}}%>
-			
-		  
 		makeAjaxSubmit('alepo-troubleticket-fm', false, true);
-		
 		$('.customfieldstable td').each(function(){
 			$(this).removeAttr("width");
 		});
 		$('.customfieldstable label').each(function () { 
 			$(this).parents("tr:first").attr("width","53%");
 			$(this).parents("td:first").attr("width","26%");
-			
 		});
 		$('.customfieldstable table').each(function () { 
 			$(this).parents("td:first").attr("width","50%");
-			
 		});
 		$('[name=<portlet:namespace/>raisedFor]').change(function(){
 			var selectedValue =$(this).val();
@@ -523,8 +448,6 @@ function clearcheckbox(){
 				$('[name=<portlet:namespace/>mobile]').val("");
 				$(".leadSelection").hide();
 				setCategory(troubleTicketPlid,ttType,null,null,selectedValue);
-				
-			   
 			}else if(selectedValue=="Customer"){
 				$("#user-search").show();
 				$("[name=<portlet:namespace/>customerName]").show();
@@ -539,7 +462,6 @@ function clearcheckbox(){
 				setCategory(troubleTicketPlid,ttType,null,null,selectedValue);
 			}
 		})
-		
 		$('input[type=radio][name=<portlet:namespace/>assignedTo]').change(function(){
 			var selectedValue =$(this).val();
 			if(selectedValue=="Affiliate"){
@@ -549,7 +471,6 @@ function clearcheckbox(){
 			    	$('#affiliate-assign-search').show();
 			    	$('[name=<portlet:namespace/>assignedAffiliateName]').addClass("required");
 			    	$('[name=<portlet:namespace/>userGroupIndex]').removeClass("required");
-			    
 			}else{
 				$('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', false);	
 				$('[name=<portlet:namespace/>userGroupIndex]').addClass("required");
@@ -558,10 +479,8 @@ function clearcheckbox(){
 				$('[name=<portlet:namespace/>assignedAffiliateName]').val("");
 				$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",true)
 				$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
-				
 			}
 		})
-		
 	  $('[name=<portlet:namespace/>troubleTicketType]').change(function(){
 		   var ttType =$(this).val();
 		   $(".subcategoryaddtionals").hide();
@@ -569,24 +488,19 @@ function clearcheckbox(){
 	       $("#subcateoryfields_1 tr").remove();
 		   setCategory(troubleTicketPlid,ttType,null,null,$('[name=<portlet:namespace/>raisedFor]').val());
 	  })
-	  
 	  $('[name=<portlet:namespace/>status]').change(function(){
 		  <%if (!newTicket) {%>
 			viewConfirmationPopup();
 		  <%}%>
 		});
-		
-
 		<%if (!newTicket) {%>
 			showViewHierarchyForIndividualTicket();
 	   <%}%>
-	   
 	   <%if (newTicket) {%>
 	   showViewHierarchyForNewTicket();
 	    <%}%>
 	  document.getElementById("uniqueId").style.visibility="hidden";
 	});
-	
 	function viewConfirmationPopup(){
 		var orgStatus = <%=orgStatus%>;
 		var curStatus = $('[name=<portlet:namespace/>status]').val(); 
@@ -602,9 +516,7 @@ function clearcheckbox(){
 				</liferay-portlet:renderURL >');
 		}
 	}
-	
 	function subAdditonalFields(){	
-	
 		var updateChild = $('[name=<portlet:namespace/>updateChild]').val();
 		if(updateChild == "true") {
 			$('[name=<portlet:namespace/>updateChildrenStatus]').val("1");
@@ -613,7 +525,6 @@ function clearcheckbox(){
 		} else if (updateChild == "0") {
 			$('[name=<portlet:namespace/>status]').val(<%=orgStatus%>); 
 		}
-	
 		var subcateoryfields0 = document.getElementById('subcateoryfields_0');  
  		var rCount0 = subcateoryfields0.rows.length;
         var additionalDetails = [] 
@@ -641,7 +552,6 @@ function clearcheckbox(){
 			document.getElementById("IsMbr").value = "1";
 		}
 	}
-	
 </script>
 <%for(int i=0;i<categoryList.size();i++){
 	TroubleTicketCategory category = (TroubleTicketCategory)categoryList.get(i);
@@ -654,7 +564,6 @@ function clearcheckbox(){
 		 Object[] columns = (Object[]) item;
 		 keySet.add(String.valueOf(columns[0]));
 	 }   
-										
 %>									
 <script type="text/javascript">								
 	 Dept_Map.set('<%=category.getTtCategoryIndex()%>','<%=keySet%>');
@@ -780,10 +689,8 @@ function clearcheckbox(){
 								<%
 							    	}}
 								%>
-						   
 							</select>
 						   </td>
-						  
 						</tr>
 						<tr>
 							<td width="13%" <%=getDisplay("customerUid")%> class="customerSelection">
@@ -804,7 +711,6 @@ function clearcheckbox(){
 							</td>
 					<%}else {%>
 						<tr>
-						   
 						</tr>
 						<tr>
 						  <%if(ticketObj.getRaisedFor().equalsIgnoreCase("Customer")){ %>
@@ -828,7 +734,6 @@ function clearcheckbox(){
 							<td width="37%" <%=getDisplay("leadUid")%> class="leadSelection">
 							  <%=ticketObj.getMobile()%>
 							</td>
-							
 						<%}}%>
 							<td width="13%" <%=getDisplay("masterTicketId")%>>
 								<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
@@ -845,9 +750,6 @@ function clearcheckbox(){
 									<portlet:param name="TroubleTicketIndex" value= "<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
 									</portlet:renderURL>');">
 							</td>
-
-							
-							                                                        
               <td>
 						    <alepo-core:span>            
 									<a id="uniqueId"  style="color:#0080C0" onClick="javascript:onclickFunction();">
@@ -855,7 +757,6 @@ function clearcheckbox(){
 									</a>                             
 								</alepo-core:span>               
              </td>              
-                                                     
 						</tr>
             <tr>
             <td></td>
@@ -873,7 +774,6 @@ function clearcheckbox(){
 										<input type=checkbox id="showHierarchy" value =1 />
 									</td>
 							</tr>
-
 						<tr>
 									<td></td>
 									<td></td>
@@ -886,9 +786,7 @@ function clearcheckbox(){
 										<input type=checkbox id="makeIndividualTicket" value =1 />
 									</td>
 							</tr>
-
 							<tr>
-						
 					<%	if (!newTicket) {	
 							if(escalationLevel > 0) {%>	
 								<tr <%=getDisplay("escalationLevel")%>>
@@ -912,7 +810,6 @@ function clearcheckbox(){
 			</tr>
 		</table>
 		<br/>
-		
 <%
    if (!newTicket)
     {%>
@@ -993,7 +890,6 @@ function clearcheckbox(){
 									        if(Integer.parseInt(statusEntry1.getKey())==ticketObj.getStatus()){
 									%>
 									<%=statusEntry1.getValue()%>
-									
 									<%
 									    }}
 									%>
@@ -1024,7 +920,6 @@ function clearcheckbox(){
 				</td>
 		</table>
 		<br/>
-		
 	<%} %>
 		<hr><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ISSUE_SUMMARY" /></label></a>
 		<br/>
@@ -1065,9 +960,7 @@ function clearcheckbox(){
 								<tr>
 									<td  >
 										<select id="selectExternal">
-											
 										</select>
-									
 										<input type="checkbox" checked="checked" id="appendExternal" style="width: 50px;"><liferay-ui:message key="APPEND" />
 										<a name="ExternalHistory" href="javascript:;;" onclick="viewNotes('<%=troubleTicketPlidVal%>', 'EXTERNAL_NOTES');">(View History)</a>
 									</td>
@@ -1086,9 +979,7 @@ function clearcheckbox(){
 							<tr>
 								<td width="13%">
 									<select id="selectInternal">
-										
 									</select>
-								
 									<input type="checkbox" id="appendInternal" style="width: 50px;"><liferay-ui:message key="APPEND" />
 									<a name="InternalHistory" href="javascript:;;" onclick="viewNotes('<%=troubleTicketPlidVal%>', 'INTERNAL_NOTES');">(View History)</a>
 								</td>
@@ -1129,7 +1020,6 @@ function clearcheckbox(){
 								<div onmouseover="showdata(this);" class="tooltip"><liferay-ui:message key="_DEPARTMENT" />
 									  <span class="tooltiptext"></span>
 								</div>
-								
 							</td>
 						</tr>
 						<tr <%=getDisplay("ttSubCategoryIndex")%>>
@@ -1209,7 +1099,6 @@ function clearcheckbox(){
 								       <input type="radio" name="<portlet:namespace/>assignedTo"  value="Affiliate" style="float:right">
 								</td>
 								<td width="9%">
-
 									<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
 								</td>
 								<td width="37%">
@@ -1278,7 +1167,6 @@ function clearcheckbox(){
 									%>
 									<option value="<%=statusEntry.getKey()%>" <%= Integer.parseInt(statusEntry.getKey())==ticketObj.getStatus() ? "selected" : ""%>>
 									<%=statusEntry.getValue()%></option>
-									
 									<%
 									    }
 									%>
@@ -1295,23 +1183,19 @@ function clearcheckbox(){
 		    <tr>
 		    	<td width="50%">
 		    		<table class="taglib-search-iterator" id="subcateoryfields_0">
-		    		   
 		    		</table>
 		    	<td>
 		    	<td width="50%">
 		    		<table class="taglib-search-iterator" id="subcateoryfields_1">
-		    		   
 		    		</table>
 		    	<td>
 		    </tr>
 		</table>
 		<br/><hr><a class="seperator" href="javascript: return false;"  ><label><liferay-ui:message key="ADDITIONAL_DETAILS"/></label></a>
-		
 		<table class="taglib-search-iterator customfieldstable" width="100%">
 			<tr><td >
 					<customfields:customfields entity="TroubleTickets" recordId="<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
 				</td>
-				
 			</tr>
 		</table>
 		<br/>

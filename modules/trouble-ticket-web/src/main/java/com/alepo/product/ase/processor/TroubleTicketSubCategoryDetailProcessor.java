@@ -2,50 +2,42 @@
  * 
  */
 package com.alepo.product.ase.processor;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.TTSubcategoryDept;
-import com.alepo.product.ase.model.TroubleTicketSubcategory;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.TTSubcategoryDeptLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.tt.model.TTSubcategoryDept;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.model.Role;
-import com.liferay.portal.model.UserGroup;
-import com.liferay.portal.service.RoleLocalServiceUtil;
-import com.liferay.portal.service.UserGroupLocalServiceUtil;
-
-
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.UserGroup;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 /**
  * @author alepo
  *
  */
 public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbstract
 {
-
     private static Log logger = LogFactoryUtil.getLog(TroubleTicketSubCategoryDetailProcessor.class);
-
-
     /**
      * @throws AlepoCustomException
      */
@@ -53,12 +45,10 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
     {
         super(null, false);
     }
-
-
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo.se.workflow.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -128,8 +118,6 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return response;
     }
-
-
     private JSONObject getUserRoles(Object jsonObject) throws NumberFormatException, SystemException
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -152,8 +140,6 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return json;
     }
-
-
     private JSONObject getSelectedDepartmentMember(List<String> departmentIndexList)
     {
         List<String> newList = new ArrayList<String>(new HashSet<String>(departmentIndexList));

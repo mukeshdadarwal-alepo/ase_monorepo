@@ -1,10 +1,8 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.model.TroubleTicketsHistory"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
 <%
 Long troubleTicketIndex = Long.parseLong(request.getParameter("recId"));
 String noteType = request.getParameter("noteType");
-DynamicQuery ticketHistory = DynamicQueryFactoryUtil.forClass(TroubleTicketsHistory.class).
+DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
 	add(PropertyFactoryUtil.forName("primaryKey.troubleTicketIndex").eq(troubleTicketIndex));
 List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);
 %>
@@ -15,7 +13,7 @@ List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQu
     word-break:break-all;
 }
 </style>
-<%@page import="org.apache.axis.utils.StringUtils"%><FIELDSET>
+<FIELDSET>
 	<div style="max-height:500px;overflow-y:auto;margin-bottom:10px;padding-right: 25px;">
 	<table class="taglib-search-iterator" style="width:700px;">
 	<% 

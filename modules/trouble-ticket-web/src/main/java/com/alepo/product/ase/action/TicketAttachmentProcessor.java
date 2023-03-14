@@ -2,51 +2,41 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.action;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-
+import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
 import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
-
 import javax.xml.bind.DatatypeConverter;
-
 import org.apache.commons.io.FileUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.TicketAttachments;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.TicketAttachmentsLocalServiceUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.tt.model.TicketAttachments;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.model.User;
-import com.liferay.portal.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.util.PortalUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
-
-
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
-
     public TicketAttachmentProcessor() throws Exception
     {
         super(null, false);
     }
-
-
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -80,8 +70,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-
-
     public DelegateResponse addTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -102,8 +90,8 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             {
                 troubleTicketIndex = Long.parseLong(ctx.getValue("troubleTicketIndex").toString());
             }
-            TroubleTickets entityImpl = ctx.containsKey("com.alepo.product.ase.model.TroubleTickets")
-                    ? (TroubleTickets) ctx.getValue("com.alepo.product.ase.model.TroubleTickets")
+            TroubleTickets entityImpl = ctx.containsKey("com.alepo.se.crm.tt.model.TroubleTickets")
+                    ? (TroubleTickets) ctx.getValue("com.alepo.se.crm.tt.model.TroubleTickets")
                     : null;
             if (entityImpl == null && troubleTicketIndex == 0)
             {
@@ -118,7 +106,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             {
                 entityImpl = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
             }
-            
             ctx.setValue("subscriberIndex", entityImpl.getSubscriberIndex());
             String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "");
             outputfilePath += "/Ticket_Attachments/" + tempUploadPath;
@@ -196,8 +183,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-
-
     // This method is used to check duplicate file name
     private void checkDuplicateFile(String fileName, long ticketIndex) throws AlepoCustomException
     {
@@ -217,14 +202,12 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             e.printStackTrace();
         }
     }
-
-
     public DelegateResponse deleteTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
         {
-            TroubleTickets entityImpl = (TroubleTickets) ctx.getValue("com.alepo.product.ase.model.TroubleTickets");
-            DynamicQuery deleteQuery = DynamicQueryFactoryUtil.forClass(TicketAttachments.class)
+            TroubleTickets entityImpl = (TroubleTickets) ctx.getValue("com.alepo.se.crm.tt.model.TroubleTickets");
+            DynamicQuery deleteQuery = TicketAttachmentsLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("ticketIndex").eq(entityImpl.getTroubleTicketIndex()));
             List<Object> list = TicketAttachmentsLocalServiceUtil.dynamicQuery(deleteQuery);
             for (Iterator iterator = list.iterator(); iterator.hasNext();)
@@ -242,8 +225,6 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-
-
     public DelegateResponse readTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -305,14 +286,10 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-
-
     public String toHexString(byte[] array)
     {
         return DatatypeConverter.printHexBinary(array);
     }
-
-
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);

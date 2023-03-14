@@ -22,7 +22,6 @@
 	if(!"op-permission".equalsIgnoreCase(sourcePage)){
 	    portletNameVar = portletResource + "5231";
 	}
-
 	portletMapClass = FetchRoles.getPortletMapClass(portletNameVar, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
 %>
@@ -33,8 +32,6 @@
         else
             return true;
     }
-
-
     public String getDisplay(String fldName)
     {
         fldName += "display";
@@ -44,8 +41,6 @@
         else
             return "";
     }
-
-
     public String getDisabled(String fldName)
     {
         fldName += "disabled";
@@ -55,8 +50,6 @@
         else
             return "";
     }
-
-
     public String getReadonly(String fldName)
     {
         fldName += "readonly";
@@ -66,8 +59,6 @@
         else
             return "";
     }
-
-
     public String getRequiredClass(String fldName)
     {
         Map<String, String> portletFieldMandatoryMap = portletMapClass.getPortletFieldMandatoryMap();
@@ -76,8 +67,6 @@
         else
             return "";
     }
-
-
     public String getRequiredFont(String fldName)
     {
         Map<String, String> portletFieldMandatoryMap = portletMapClass.getPortletFieldMandatoryMap();
@@ -86,5 +75,3 @@
         else
             return "";
     }%>
-
-

@@ -2,49 +2,40 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.action;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-
+import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
-
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
+import com.alepo.action.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
 import com.alepo.product.ase.NoSuchTroubleTicketSubcategoryException;
-import com.alepo.product.ase.model.TTSubcategoryDept;
-import com.alepo.product.ase.model.TroubleTicketSubcategory;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.TTSubcategoryDeptLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.model.TTSubcategoryDept;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.TroubleTicketSubcategoryUtil;
 import com.alepo.product.ase.utils.TroubleTicketUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 /**
  * 
  * The class TicketSubcategoryAction handles all the operations for trouble ticket subcategory screens(add/update/delete). 
  */
-public class TicketSubcategoryAction extends GenericCRUDAction
+public class TicketSubcategoryAction extends GenericCRUDPortlet
 {
-
 	private static final String DUPLICATE_ENTRY = "Duplicate entry found";
     private static Log logger = LogFactoryUtil.getLog(TicketSubcategoryAction.class);
-
-
     /** The process specific method is used because the subcategory component deals with more than one entity operation, those entities are troubleticketsubcategory & ttsubcategoryDept.
 	 *
      * @param ActionRequest
@@ -70,8 +61,6 @@ public class TicketSubcategoryAction extends GenericCRUDAction
         }
         return response;
     }
-
-
     /** Adds a record into trouble ticket subcategory table and the corresponding reference record in ttsubcategorydept with selected or more user group indexes.
 	 *
      * @param ActionRequest
@@ -86,12 +75,9 @@ public class TicketSubcategoryAction extends GenericCRUDAction
         logger.info("Adding Subcategory");
         ActionResponseClass response = new ActionResponseClass();
         validateAddUpdateSubCategory(response,req,editSubCategory);
-             
         if(response.getStatusText().equalsIgnoreCase(DUPLICATE_ENTRY)) {
         	return response;
         }
-
-        
         // Adding record to troubleticketsubcategory table
         try
         {
@@ -105,7 +91,6 @@ public class TicketSubcategoryAction extends GenericCRUDAction
                 logger.debug("index to add " + subcategoryObj.getTtSubcategoryIndex());
                 // Below for loop adds the corresponding records in ttsubcategorydept
                 // table
-               
                     for (int i = 0; i < userGroupIndex.length; i++)
                     {
                         long recId = CounterLocalServiceUtil.increment(TTSubcategoryDept.class.getName());
@@ -127,57 +112,42 @@ public class TicketSubcategoryAction extends GenericCRUDAction
         }
         return response;
     }
-
 	private ActionResponseClass validateAddUpdateSubCategory(ActionResponseClass response, ActionRequest req, boolean editSubCategory) {
 		logger.info("Validating add TTSubCategory with name:" + req.getParameter("ttSubcategoryName"));
-		
 		String currentSubCategoryIndex = req.getParameter("ttSubcategoryIndex");	
 		String name = req.getParameter("ttSubcategoryName");
 		String categoryIdx = req.getParameter("ttCategoryIndex");
-
 		String query = SqlQueriesUtil.getInstance().getQuery("FetchAllSubCategories.list");
 		query = query.replace("[SELECT_CLAUSE]", "TTSUBCATEGORYINDEX");
 		query = query.replace("[WHERE_CLAUSE]",
 				"TTSUBCATEGORYNAME = " + '"' + name + '"' + " AND " + "TTCATEGORYINDEX = " + categoryIdx);
 		logger.info("Query:" + query);
-
 		try {
 			List<Object[]> dataList = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 0,
 					TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategoriesCount());
-			
 			boolean isDuplicateEntry = false;
-			
 			// add
 			if (!editSubCategory && dataList.size() > 0) {
 				isDuplicateEntry = true;
 			}
-			
 			// edit
 			if (editSubCategory && dataList.size() > 1) {
 				isDuplicateEntry = true;
 			}
-
 			if (editSubCategory && dataList.size() == 1) {
 				String existingSubCategoryIndex = String.valueOf(dataList.get(0));
 				if (!(existingSubCategoryIndex.equals(currentSubCategoryIndex))) {
 					isDuplicateEntry = true;
 				}
 			}
-
 			if (isDuplicateEntry) {
 				response.setStatusKey("Create_SubCategory", TroubleTicketErrorKeys.KEY_DUPLICATE_ENTRY);
 			}
-			
 		} catch (SystemException e) {
-
 			e.printStackTrace();
 		}
-
 		return response;
-
 	}
-
-
     /** Updates the trouble ticket sub category records and the dependent records.
      * 
      * @param ActionRequest
@@ -193,11 +163,9 @@ public class TicketSubcategoryAction extends GenericCRUDAction
         ActionResponseClass response = new ActionResponseClass();
         // Updating record from troubleticketsubcategory table
         validateAddUpdateSubCategory(response,req,editSubCategory);
-
         if(response.getStatusText().equalsIgnoreCase(DUPLICATE_ENTRY)) {
         	return response;
         }
-        
         try
         {
             response = processUpdate(req, TroubleTicketSubcategory.class);
@@ -212,7 +180,7 @@ public class TicketSubcategoryAction extends GenericCRUDAction
                 // table
                 try
                 {
-                    DynamicQuery updateDependent = DynamicQueryFactoryUtil.forClass(TTSubcategoryDept.class)
+                    DynamicQuery updateDependent = TTSubcategoryDeptLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(ttSubcategoryIndex));
                     List<Object> ttSubcategoryDeptList = TTSubcategoryDeptLocalServiceUtil.dynamicQuery(updateDependent);
                     if (!ttSubcategoryDeptList.isEmpty())

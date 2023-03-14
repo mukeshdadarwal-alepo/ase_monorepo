@@ -1,19 +1,3 @@
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.persistence.RoleUtil"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="org.hibernate.criterion.Order"%>
 <%@ include file="../init.jsp"%>
 	<%! 
 		String strutsActionPath = "/ase/ttstandardreply_action";
@@ -23,11 +7,9 @@
 	input[type="text"] {
 		width: 145px;
 	}	
-	
 	select {
 	 width: 155px;
 	}
-		
 	.multiSelectOptions LABEL {
     text-align: left;
 </style>
@@ -36,10 +18,8 @@
 	actionURL.setParameter("ENTITY", TTStandardReply.class.getName());	
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateReply");
-	
 	TTStandardReply replyObj = TTStandardReplyLocalServiceUtil.getTTStandardReply(recId);
-	
-	DynamicQuery updateDependent = DynamicQueryFactoryUtil.forClass(TTReplyDept.class).add(
+	DynamicQuery updateDependent = TTReplyDeptLocalServiceUtil.dynamicQuery().add(
             PropertyFactoryUtil.forName("ttStandardReplyIndex").eq(replyObj.getTtStandardReplyIndex()));
     List<Object> ttReplyDeptList = TTReplyDeptLocalServiceUtil.dynamicQuery(updateDependent);
     replyDeptMap.clear();
@@ -51,24 +31,17 @@
             replyDeptMap.put(GetterUtil.getString(replyDeptObj.getUserGroupIndex()+"",""),"selectedIndex");
         }
     }
-    
 	com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("name");
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroup.class).addOrder(defaultOrder);
+	DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
 	List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
 %>
-
-
 <script>
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-troubleticketkb-fm', false, true);
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		$('#titleKey').val('<%=replyObj.getTitle()%>');
 	});
-	
-	
-	
 </script>
-
 <form id="alepo-troubleticketkb-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" onsuccess="onSuccessReplyList">
 	<input type="hidden" id="replyListIndex" name="<portlet:namespace/>ttStandardReplyIndex" value="<%=replyObj.getTtStandardReplyIndex() %>" />
 	<fieldset>
@@ -84,7 +57,6 @@
 					<input type="radio" name="status" value="1" <%if(replyObj.getStatus()==1){%>checked="checked" <%} %>>&nbsp;&nbsp;&nbsp;
 					<span class="status"><liferay-ui:message key="INACTIVE"/></span>&nbsp;
 					<input type="radio"  name="status" value="0" <%if(replyObj.getStatus()==0){%>checked="checked" <%} %>>
-					
 				</td>
 			</tr>
 			<tr <%=getDisplay("visibility")%>>
@@ -128,4 +100,3 @@
 		</div>
 	</fieldset>
 </form>
-

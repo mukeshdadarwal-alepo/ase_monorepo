@@ -2,25 +2,21 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.action;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-
+import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
 import java.util.List;
-
 import javax.portlet.ActionRequest;
-
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.model.TroubleTicketCategory;
-import com.alepo.product.ase.model.TroubleTicketSubcategory;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.TroubleTicketCategoryLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.action.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TroubleTicketCategory;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.product.ase.utils.TroubleTicketUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
@@ -28,19 +24,14 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 /**
  * 
  * The class TicketCategoryAction handles all the operations for trouble ticket category screens(add/update/delete/list).
  * 
  */
-public class TicketCategoryAction extends GenericCRUDAction
+public class TicketCategoryAction extends GenericCRUDPortlet
 {
-
     private static Log logger = LogFactoryUtil.getLog(TicketCategoryAction.class);
-
-
     /** Deletes the record from troubleticketcategory, troubleticketsubcategory and ttsubcategorydept table if the record is not pre-configured in trouble ticket or else 
      * it deletes the non-configured categories and shows the message for failure records.
 	 *
@@ -63,7 +54,7 @@ public class TicketCategoryAction extends GenericCRUDAction
             String fKeys = GetterUtil.getString(req.getParameter("deleteCategory"));
             if (!(fKeys.equals("")))
             {
-                DynamicQuery getCategory = DynamicQueryFactoryUtil.forClass(TroubleTicketCategory.class)
+                DynamicQuery getCategory = TroubleTicketCategoryLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttCategoryName").eq(fKeys));
                 List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(getCategory);
                 if (!categoryList.isEmpty())
@@ -74,7 +65,7 @@ public class TicketCategoryAction extends GenericCRUDAction
                         categoryIndex = categoryObj.getTtCategoryIndex();
                     }
                 }
-                DynamicQuery getTTByCategoryIndex = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+                DynamicQuery getTTByCategoryIndex = TroubleTicketsLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(categoryIndex));
                 List<Object> dependentTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(getTTByCategoryIndex);
                 if (dependentTicketList.size() == 0)
@@ -104,7 +95,7 @@ public class TicketCategoryAction extends GenericCRUDAction
                 for (int j = 0; j < fKeysArray.length; j++)
                 {
                     long ttSubCategoryIndex = GetterUtil.getLong(fKeysArray[j]);
-                    DynamicQuery getTTBySubcategoryIndex = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+                    DynamicQuery getTTBySubcategoryIndex = TroubleTicketsLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("ttSubCategoryIndex").eq(ttSubCategoryIndex));
                     List<Object> dependentTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(getTTBySubcategoryIndex);
                     if (dependentTicketList.size() == 0)

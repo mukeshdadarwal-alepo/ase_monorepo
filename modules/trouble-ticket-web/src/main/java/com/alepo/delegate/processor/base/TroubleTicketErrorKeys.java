@@ -1,9 +1,8 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.base;
-
-public class TroubleTicketErrorKeys extends BasicErrorCodes
+package com.alepo.se.workflow.processor.base;
+public interface TroubleTicketErrorKeys extends BasicErrorCodes
 {
     public static final String KEY_FAILED_TO_ADD_REPLY = "FAIL_TO_ADD_REPLY";
     public static final String KEY_FAILED_TO_UPDATE_REPLY = "FAIL_TO_UPDATE_REPLY";

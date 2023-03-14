@@ -1,20 +1,3 @@
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.alepo.product.ase.model.TTReplyDept"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.persistence.RoleUtil"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="org.hibernate.criterion.Order"%>
 <%@ include file="../init.jsp"%>
 <%
     String strutsActionPath = "/ase/ttstandardreply_action";
@@ -26,20 +9,17 @@
     actionURL.setParameter("uniqueCheckColumns", "");
     actionURL.setParameter("primaryCheckColumns", "");
     com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("userGroupId");
-    DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroup.class).addOrder(defaultOrder);
+    DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
     List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
     PortletURL addURL = renderResponse.createRenderURL();
 %>
-
 <style type="text/css">
 	input[type="text"] {
 		width: 145px;
 	}	
-	
 	select {
 	 width: 155px;
 	}
-	
 	.multiSelectOptions LABEL {
     text-align: left;
 }
@@ -49,18 +29,15 @@
 		makeAjaxSubmit('alepo-standardreply-fm', true, true);
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
-
 	function doTheseBeforeSubmit(){
 		$("#alepo-standardreply-fm").submit();
 	}
 </script>
-
 <form id="alepo-standardreply-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>status" id="status"/>
 	<input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="title" />
 	<input type="hidden" id="replyListIndex" name="<portlet:namespace/>ttStandardReplyIndex" />
 	<fieldset>
-		
 		<table class="taglib-search-iterator" width="90%">
 			<tr <%=getDisplay("title")%>>
 				<td><span class="title"><label><liferay-ui:message key="TITLE"/><%=getRequiredFont("title")%></label></span></td>
@@ -115,12 +92,9 @@
 		</div>
 	</fieldset>
 </form>
-
 <script type="text/javascript" >
 	var status = '';
-
 	jQuery(document).ready(function(){
-		
 		if($("#active:checked").length == 1) {
 			$("#offline").removeAttr("checked");
 			$("#status").val("1");
@@ -129,9 +103,7 @@
 			$("#active").removeAttr("checked");
 			$("#status").val("0");
 		}
-		
 	});
-
 	$("#active").change(function (){
 		$("#offline").removeAttr("checked");
 		$("#status").val("1");
@@ -140,5 +112,4 @@
 		$("#active").removeAttr("checked");
 		$("#status").val("0");
 	});
-	
 </script>

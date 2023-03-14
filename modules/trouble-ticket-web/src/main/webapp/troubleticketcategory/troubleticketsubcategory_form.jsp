@@ -1,62 +1,36 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
-
 <%! 
 	String strutsActionPath = "/ase/troubleticketsubcategory_action";
 %>
-
 <style type="text/css">
 	input[type="text"] {
 		width: 145px;
 	}	
-	
 	select {
 	 width: 155px;
 	}
 	.multiSelectOptions LABEL {
     text-align: left;
 </style>
-
 <%
 	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());	
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("CMD", "createSubcategory");
- 
-
-
 PortletURL getAffiliateList = renderResponse.createActionURL();
-
-
-
     Map<Integer,String> applicableForRoleMap = new HashMap<Integer,String>();
     Set<String> userRoleSet = new HashSet<String>();
     List<String> allowedRoles = Arrays.asList(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "misc", "TroubleTicketCategoryApplicableFor").split(","));
-    
     for(int i =0;i<allowedRoles.size();i++){
     	applicableForRoleMap.put(i,allowedRoles.get(i));
      userRoleSet.add(allowedRoles.get(i));
     }
-
-
 	List<TroubleTicketCategory> queryCategoryList= TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0,TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
-	
 	com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("userGroupId");
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(UserGroup.class).addOrder(defaultOrder);
+	DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
 	List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
 %>
-
-
 <script type="text/javascript">
-       
 	jQuery(document).ready(function() {
 	   makeAjaxSubmit('alepo-troubletickettype-fm', true, true);
 	   $.validator.messages.noRepeatValue="<br />Label has to be unique";			
@@ -64,9 +38,7 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 	   $('#availableFor').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
        fetchApplicableFor(document.getElementById("categoryName").value);
 		$('#ttApplicableFor1').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	  
-          
 	});
-	
        function showContent() {
      		var additionalDetailTable = document.getElementById('additionalDetails');  
      		var rCount = additionalDetailTable.rows.length;
@@ -84,11 +56,7 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
               if(additionalDetails.length>0){  
             	$('[name="<portlet:namespace/>additionalDetails"]').val(JSON.stringify(additionalDetails));
               }
-              
-                 
       }
-       
- 
        function deleteRow(row) {
   	 	var i = row.parentNode.parentNode.rowIndex;
   	 	document.getElementById('additionalDetails').deleteRow(i);
@@ -109,9 +77,7 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
   	 inp3.checked =false;  
   	 tables.appendChild(new_row);
 	}
-	
 			function fetchApplicableFor(categoryIndex){
-
         var url = window.location.href;
         url = url.split('/')[0] + "//" + url.split('/')[1] + url.split('/')[2] +"/rest-services/generic/getApplicableForInTicketCategory";
 				$.ajax({
@@ -124,21 +90,15 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 				},
 				success: function(data)
 				{
-        
 			var value = data.response[0].APPLICABLEFOR;
 			console.log("value:",value.toLowerCase());
 				if(value.toLowerCase() == 'affiliate,customer' || value.toLowerCase() == 'customer,affiliate' ){
-					
           $('#ttApplicableFor').show();
           $(".ApplicableForClass").attr('required',true);
-          
 				}else if(value.toLowerCase() == 'affiliate' || value.toLowerCase() == 'customer'){
-          
          console.log(value);
-        
          $('#ttApplicableFor').hide();
          $(".ApplicableForClass").val(value);
-        
 				}
 				},
 				error: function(data)
@@ -147,14 +107,10 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 				}
 			});	
 		}
-	
 </script>
-
 <fieldset>
 	<form id="alepo-troubletickettype-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-
 		<input type="hidden" id="ttSubcategoryIndex" name="<portlet:namespace/>ttSubcategoryIndex"/>
-
 			<table class="taglib-search-iterator" width="90%">
 				<tr <%=getDisplay("ttSubcategoryName")%>>
 					<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_NAME"/><%=getRequiredFont("ttSubcategoryName")%></label></span></td>
@@ -164,8 +120,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 					<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_DESCRIPTION"/><%=getRequiredFont("ttSubcategoryDescription")%></label></span></td>
 					<td><textarea  name="<portlet:namespace/>ttSubcategoryDescription" maxchars="256" class="<%=getRequiredClass("ttSubcategoryDescription")%>"  style="height:30px"  ></textarea></td>
 				</tr>
-				
-				
 				<tr <%=getDisplay("ttCategoryIndex")%>>
 					<td><span class="title"><label><liferay-ui:message key="CATEGORY"/><%=getRequiredFont("ttCategoryIndex")%></label></span></td>
 					<td>
@@ -178,8 +132,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 						</select>
 					</td>
 				</tr>
-				
-				
 				<tr <%=getDisplay("ttSubcategoryPriority")%>>
 					<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_PRIORITY"/><%=getRequiredFont("ttSubcategoryPriority")%></label></span></td>
 					<td >
@@ -198,7 +150,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 							%>
 						</select>
 					</td>
-					
 				</tr >
 				<tr <%=getDisplay("ttSubcategorySeverity")%>>
 					<td><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_SEVERITY"/><%=getRequiredFont("subcategorySeverity")%></label></span></td>
@@ -220,7 +171,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 							%>
 						</select>
 					</td>
-							
 				</tr>
 				<tr <%=getDisplay("ttUserGroupIndex")%>>
 					<td><span class="ttUserGroupIndex"><label><liferay-ui:message key="DEPARTMENT"/><%=getRequiredFont("ttUserGroupIndex")%></label></span></td>
@@ -251,30 +201,18 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 						<span style="vertical-align: top;">&nbsp;<liferay-ui:message key="ASSIGN_TO_AFFILIATE"/></span>	
 					</td>
 				</tr>
-				
-				
-				
-				
-				
 				<tr id="ttApplicableFor"  <%=getDisplay("ttApplicableFor")%>>
-      
 					<td><label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("TTAPPLICABLEFOR")%><font color="red">*</font></label></td>
 					<td>
 						<select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass">
-									
 						 <%for(Integer role : applicableForRoleMap.keySet()){	
                                  String selected = "";
-	                                 	
 						 %>
-                                       
 							        <option style="text-align: left;" value="<%=applicableForRoleMap.get(role)%>" <%=selected %>><%=applicableForRoleMap.get(role)%></option>
 						 <%}%>
-							  
-							
 						</select>
 					</td>
 				</tr>
-	
 				<tr <%=getDisplay("estimatedHoursToClose")%>>
 					<td>
 						<span class="title">
@@ -285,7 +223,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 						<input type="text" name="<portlet:namespace/>estimatedHoursToClose" size="20" maxchars="6" class="<%=getRequiredClass("estimatedHoursToClose")%> digits">
 					</td>
 				</tr>
-				
 				<tr <%=getDisplay("availableFor")%> style="display:none">
 					<td><span class="availableFor"><label><liferay-ui:message key="AVAILABLE_FOR"/><font color="red">*</font></label></span></td>
 					<td>
@@ -305,7 +242,6 @@ PortletURL getAffiliateList = renderResponse.createActionURL();
 						</select>
 					</td>
 				</tr>  
-				
 			</table>
 			  <span class="additionalDetails"><label style="text-align: inherit !important;"><liferay-ui:message key="ADDITIONAL_DETAILS"/><%=getRequiredFont("additionalDetails")%></label></span></td>
                    <input type="hidden" name="<portlet:namespace/>additionalDetails">    

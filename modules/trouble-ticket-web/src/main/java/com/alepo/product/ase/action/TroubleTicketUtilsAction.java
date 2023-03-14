@@ -2,7 +2,6 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.action;
-
 import java.lang.reflect.Method;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -11,55 +10,52 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 import javax.servlet.http.HttpSession;
-
 import org.apache.axis.utils.StringUtils;
-
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
+import com.alepo.action.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
 import com.alepo.product.ase.NoSuchEscalationJobException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.constant.RoleBasedAccessConstants;
-import com.alepo.product.ase.model.AppliedEscalationRule;
-import com.alepo.product.ase.model.EntityLocks;
-import com.alepo.product.ase.model.EscalationJob;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.crm.tt.model.AppliedEscalationRule;
+import com.alepo.se.crm.tt.model.EntityLocks;
+import com.alepo.se.crm.tt.model.EscalationJob;
 import com.alepo.product.ase.model.InventoryRepository;
 import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.TTReplyDept;
-import com.alepo.product.ase.model.TTStandardReply;
-import com.alepo.product.ase.model.TTSubcategoryDept;
-import com.alepo.product.ase.model.TicketAttachments;
-import com.alepo.product.ase.model.TroubleTicketSubcategory;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.model.TroubleTicketsHistory;
-import com.alepo.product.ase.service.ActionLogLocalServiceUtil;
-import com.alepo.product.ase.service.AppliedEscalationRuleLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.EntityLocksLocalServiceUtil;
-import com.alepo.product.ase.service.EscalationJobLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.tt.model.TTReplyDept;
+import com.alepo.se.crm.tt.model.TTStandardReply;
+import com.alepo.se.crm.tt.model.TTSubcategoryDept;
+import com.alepo.se.crm.tt.model.TicketAttachments;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
+import com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.EntityLocksLocalServiceUtil;
+import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
 import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.TTStandardReplyLocalServiceUtil;
-import com.alepo.product.ase.service.TTSubcategoryDeptLocalServiceUtil;
-import com.alepo.product.ase.service.TicketAttachmentsLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsHistoryLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.SqlQueriesUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -70,16 +66,13 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.model.UserGroup;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
+import com.liferay.portal.kernel.model.UserGroup;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.liferay.portal.security.auth.UserThreadObject;
-import com.liferay.portal.service.UserGroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 import com.liferay.portal.util.PortalUtil;
-
-public class TroubleTicketUtilsAction extends GenericCRUDAction {
-
+public class TroubleTicketUtilsAction extends GenericCRUDPortlet {
 	protected static final Log logger = LogFactoryUtil.getLog(TroubleTicketUtilsAction.class);
-
 	// code to check Acquire lockout time if elapsed
 	@Override
 	public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws AlepoCustomException {
@@ -110,7 +103,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 			return new ActionResponseClass(999, "Ticket Update failed : Acquire lock time expired.");
 		}
 	}
-
 	/**
 	 * Handles all the AJAX calls like getUserTemplate,getSubcategory,getLockDetails
 	 * and getGroupMembers.
@@ -157,7 +149,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return actionResponseClass;
 	}
-
 	public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException {
 		HttpSession session = PortalUtil.getHttpServletRequest(req).getSession();
 		String timeout = "";
@@ -240,7 +231,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return response;
 	}
-
 	private void deleteAppliedEscalation(long troubleTicketIndex) {
 		List<AppliedEscalationRule> appliedEscalationRuleList;
 		try {
@@ -256,7 +246,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 			logger.trace(e);
 		}
 	}
-
 	private void deleteEscalationJob(long troubleTicketIndex) {
 		EscalationJob escalationJob;
 		try {
@@ -270,7 +259,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 			logger.trace(e);
 		}
 	}
-
 	/**
 	 * Returns the ticket count based on the ticket status grouped via department.
 	 * 
@@ -346,7 +334,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		obj.put("overdueCount", GetterUtil.getInteger(overdueCount));
 		return obj;
 	}
-
 	/**
 	 * Returns the subscriber details as shown in the trouble ticket form on
 	 * selecting an user id. The fields are configured in system configuration group
@@ -360,7 +347,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		JSONObject obj = JSONFactoryUtil.createJSONObject();
 		String userIndex = GetterUtil.getString(req.getParameter("userIndex"));
 		try {
-			DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(InventoryRepository.class)
+			DynamicQuery dynamicQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery()
 					.add(PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
 			List<Object> inventoryList = InventoryRepositoryLocalServiceUtil.dynamicQuery(dynamicQuery);
 			StringBuffer inventories = new StringBuffer();
@@ -394,7 +381,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return obj;
 	}
-
 	/**
 	 * Returns the sub category and corresponding details which populates on
 	 * selection of a sub category.
@@ -408,7 +394,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		long categoryIndex = GetterUtil.getLong(req.getParameter("category"));
 		String raisedFor=GetterUtil.getString(req.getParameter("raisedFor"));
 		try {
-			DynamicQuery subcategoryQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketSubcategory.class)
+			DynamicQuery subcategoryQuery = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
 					.add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(categoryIndex));
 			List<Object> subcategoryList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(subcategoryQuery);
 			logger.info("categoryIndex "+categoryIndex+" raisedFor "+raisedFor +" subcategoryList.size() "+subcategoryList.size());
@@ -422,7 +408,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 				subCategoryJSON.put("sla", subCategory.getEstimatedHoursToClose());
 				subCategoryJSON.put("additionalDetails", subCategory.getAdditionalDetails());
 				subCategoryJSON.put("applicableFor", subCategory.getTtApplicableFor());
-				DynamicQuery query = DynamicQueryFactoryUtil.forClass(TTSubcategoryDept.class)
+				DynamicQuery query = TTSubcategoryDeptLocalServiceUtil.dynamicQuery()
 						.add(PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(subCategory.getTtSubcategoryIndex()));
 				List<Object> departments = TTSubcategoryDeptLocalServiceUtil.dynamicQuery(query);
 				JSONObject subCategoryDepartmentJSON = JSONFactoryUtil.createJSONObject();
@@ -454,7 +440,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return obj;
 	}
-
 	/**
 	 * Returns the group members for the given user group index.
 	 * 
@@ -491,9 +476,9 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 			logger.trace(e);
 		}
 		try {
-			DynamicQuery query = DynamicQueryFactoryUtil.forClass(TTStandardReply.class)
+			DynamicQuery query = TTStandardReplyLocalServiceUtil.dynamicQuery()
 					.add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
-							.in(DynamicQueryFactoryUtil.forClass(TTReplyDept.class)
+							.in(TTReplyDeptLocalServiceUtil.dynamicQuery()
 									.add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
 									.setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
 			List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
@@ -509,7 +494,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return obj;
 	}
-
 	/**
 	 * Returns the lock status for the requested trouble ticket index.
 	 * 
@@ -579,7 +563,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 		}
 		return obj;
 	}
-
 	private boolean calculateTimeout(String timeout, Date lockTime) {
 		String timeArray[];
 		Calendar cal = Calendar.getInstance();
@@ -606,7 +589,6 @@ public class TroubleTicketUtilsAction extends GenericCRUDAction {
 			return false;
 		}
 	}
-
 	public ActionResponseClass processDeleteAttachment(ActionRequest req) throws AlepoCustomException {
 		HttpSession session = PortalUtil.getHttpServletRequest(req).getSession();
 		String timeout = "";

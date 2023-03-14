@@ -1,31 +1,24 @@
 package com.alepo.product.ase.processor;
-
 import java.util.List;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 public class ValidateChildTicketStatus extends RequestProcessorAbstract
 {
-
     public ValidateChildTicketStatus() throws AlepoCustomException
     {
         super(null, false);
     }
-
-
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -39,7 +32,7 @@ public class ValidateChildTicketStatus extends RequestProcessorAbstract
             try
             {
                 // checking child ticket status if any.
-                DynamicQuery childTicketQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+                DynamicQuery childTicketQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("masterTicketId").eq(ttIndex));
                 List<Object> childTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(childTicketQuery);
                 if (childTicketList.size() > 0)

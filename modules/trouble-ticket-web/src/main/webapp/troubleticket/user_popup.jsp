@@ -1,19 +1,5 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.model.Affiliates" %>
-
 <script type="text/javascript">
-
 <%
 	String pushVariables="";
 	boolean enableParentQuery = GetterUtil.getBoolean(request.getParameter("ENABLE_MBQ_QUERY"), true);
@@ -42,9 +28,7 @@
 		setUser(userIndex , userName );
 		$('.ui-dialog-titlebar-close').click();
 	}
-
 </script>
-
 <alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
 	datatableColumns="
 	   table.users.userIndex,

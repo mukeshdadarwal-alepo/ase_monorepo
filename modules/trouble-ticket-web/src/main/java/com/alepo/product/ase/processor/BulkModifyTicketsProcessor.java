@@ -1,50 +1,43 @@
 package com.alepo.product.ase.processor;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.SystemUserExtended;
-import com.alepo.product.ase.model.TicketHierarchy;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil;
-import com.alepo.product.ase.service.TicketHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.InventoryErrorKeys;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.crm.tt.model.TicketHierarchy;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.service.UserLocalServiceUtil;
-
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
 import org.apache.commons.lang.StringUtils;
-
 public class BulkModifyTicketsProcessor extends RequestProcessor {
-
 	private static Log logger = LogFactoryUtil.getLog(BulkModifyTicketsProcessor.class);
-
 	public BulkModifyTicketsProcessor() throws AlepoCustomException {
 		super(null, false);
 	}
-
 	@Override
 	protected DelegateResponse processRequest(DelegateContext ctx) {
 		DelegateResponse delegateResponse = new DelegateResponse();
@@ -53,7 +46,6 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 		updateTickets(ctx, delegateResponse);
 		return delegateResponse;
 	}
-
 	private void validateData(DelegateContext ctx, DelegateResponse delegateResponse) {
 		if (!StringUtils.isEmpty(ctx.getStringValue("troubleTicketType"))) {
 			if (StringUtils.isEmpty(ctx.getStringValue("ttCategoryIndex"))) {
@@ -80,7 +72,6 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 				}
 			}
 		}
-
 		if (!StringUtils.isEmpty(ctx.getStringValue("masterTicketId"))
 				&& !StringUtils.isEmpty(ctx.getStringValue("convertToInd"))) {
 			logger.error("Either select master ticket id or convert to individual");
@@ -88,25 +79,17 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 					"Either you can select a master ticket id or convert these tickets to individual tickets");
 		}
 	}
-
 	private void updateTickets(DelegateContext ctx, DelegateResponse delegateResponse) {
 		try {
 			String[] tickets = ctx.getStringValue("ticketIds").replace("[", "").replace("]", "").split(",");
 			Set<Long> ticketSet = new HashSet<>();
-			
-			
-			
 			for (String ticket1 : tickets) {
-				
 				if (!"undefined".equals(ticket1)) {
-					
 					UpdateHierarchyType(ticket1.trim(),ctx);
-					
 					ticketSet.add(Long.valueOf(ticket1.trim()));
 					TicketHierarchy ticketHierarchy = TicketHierarchyLocalServiceUtil
 							.getTicketHierarchy(Long.valueOf(ticket1.trim()));
 				if (ticketHierarchy.getIsRoot() == 1) {
-					
 					ticketSet.add(Long.valueOf(ticket1.trim()));
 					List<TicketHierarchy> childTicketHierarchyFromParentIndexList = TicketHierarchyUtil.findByParentTicketIndex(Long.valueOf(ticket1.trim()));
 					for(TicketHierarchy hierarchy:childTicketHierarchyFromParentIndexList) {
@@ -126,9 +109,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 				}
 			}
 			}
-			
 			for(Long ticket :ticketSet) {
-										
 					TroubleTickets troubleTicket = TroubleTicketsLocalServiceUtil
 							.getTroubleTickets(Long.valueOf(ticket));
 					troubleTicket.setLastModify(new Date());
@@ -204,13 +185,11 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 					sendBulkTicketUpdateNotification(troubleTicket);
 					TroubleTicketsLocalServiceUtil.updateTroubleTickets(troubleTicket);
 				}
-			
 		} catch (NumberFormatException | PortalException | SystemException e) {
 			logger.error("Error while bulk modifiying the tickets", e);
 			delegateResponse.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_FAILED_TO_UPDATE_TICKET);
 		}
 	}
-
 	private void sendBulkTicketUpdateNotification(TroubleTickets troubleTicket) {
 		try {
 			logger.info("ticket information for sendBulkTicketUpdateNotification ::" + troubleTicket);
@@ -237,7 +216,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 			ctx.setValue("ASSIGNEDAFFILIATEMAIL","");
 			ctx.setValue("ASSIGNEDAFFILIATEMOBILE","");
 			if (Long.parseLong(troubleTicket.getTicketOwner()) > 0) {
-				com.liferay.portal.model.User affUser = UserLocalServiceUtil.getUserById(Long.parseLong(troubleTicket.getTicketOwner()));
+				com.liferay.portal.kernel.model.User affUser = UserLocalServiceUtil.getUserById(Long.parseLong(troubleTicket.getTicketOwner()));
 				ctx.setValue("OWNER", affUser.getScreenName());
 				ctx.setValue("ASSIGNEDAFFILIATEMAIL", affUser.getEmailAddress());
 				SystemUserExtended systemUserExtended=SystemUserExtendedLocalServiceUtil.getSystemUserExtended(Long.parseLong(troubleTicket.getTicketOwner()));
@@ -251,67 +230,46 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 			logger.debug("Error sending the bulk notification !");
 			e.printStackTrace();
 		}
-
 	}
-	
 	private void UpdateHierarchyType(String TTIndex, DelegateContext ctx) {
-
 		logger.info("Updating the Hierarchy Type for Trouble Ticket index " + TTIndex);
-
 		try {
-
 			TroubleTickets troubleTicket = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.valueOf(TTIndex));
-
 			if (ctx.containsKey("convertToInd") && ctx.getStringValue("convertToInd").equalsIgnoreCase("on")) {
-
 				int cuurentType = troubleTicket.getHierarchyType();
 				if (cuurentType != 0) {
-
 					troubleTicket.setHierarchyType(0);
-
-					DynamicQuery checkChildQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+					DynamicQuery checkChildQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
 							.add(PropertyFactoryUtil.forName("masterTicketId").eq(Integer.valueOf(TTIndex)));
 					List<TroubleTickets> TTchilds = (List) TroubleTicketsLocalServiceUtil.dynamicQuery(checkChildQuery);
-
 					if (TTchilds.size() > 0) {
-
 						for (TroubleTickets TTchild : TTchilds) {
-
-							DynamicQuery childChildCountQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+							DynamicQuery childChildCountQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
 									.add(PropertyFactoryUtil.forName("masterTicketId")
 											.eq(Integer.valueOf((int) (TTchild.getTroubleTicketIndex()))));
 							int childChildCount = TroubleTicketsLocalServiceUtil.dynamicQuery(childChildCountQuery)
 									.size();
 							TTchild.setHierarchyType(childChildCount == 0 ? 0 : 1);
 							TTchild.setMasterTicketId(0);
-
 						}
 					}
-
 				}
 				if (cuurentType == 2) {
-
 					TroubleTickets masterticket = TroubleTicketsLocalServiceUtil
 							.getTroubleTickets(troubleTicket.getMasterTicketId());
-					DynamicQuery masterChildCountQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+					DynamicQuery masterChildCountQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
 							.add(PropertyFactoryUtil.forName("masterTicketId").eq(troubleTicket.getMasterTicketId()));
 					int masterChildCount = TroubleTicketsLocalServiceUtil.dynamicQuery(masterChildCountQuery).size();
 					masterticket.setHierarchyType(masterChildCount == 1 ? 0 : 1);
 					troubleTicket.setMasterTicketId(0);
-
 				}
-
 			}
-
 			else if (!StringUtils.isEmpty(ctx.getStringValue("masterTicketId"))) {
-
 				if (troubleTicket.getHierarchyType() == 2) {
 					TroubleTickets oldmasterticket = TroubleTicketsLocalServiceUtil
 							.getTroubleTickets(Long.valueOf(troubleTicket.getMasterTicketId()));
-
 					if (oldmasterticket.getHierarchyType() == 1) {
-
-						DynamicQuery oldmasterChildCountQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+						DynamicQuery oldmasterChildCountQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
 								.add(PropertyFactoryUtil.forName("masterTicketId")
 										.eq(troubleTicket.getMasterTicketId()));
 						int oldmasterChildCount = TroubleTicketsLocalServiceUtil.dynamicQuery(oldmasterChildCountQuery)
@@ -319,9 +277,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 						oldmasterticket.setHierarchyType(oldmasterChildCount == 1 ? 0 : 1);
 						troubleTicket.setMasterTicketId(Integer.valueOf(ctx.getStringValue("masterTicketId")));
 					}
-
 				}
-
 				TroubleTickets newmasterticket = TroubleTicketsLocalServiceUtil
 						.getTroubleTickets(Long.valueOf(ctx.getStringValue("masterTicketId")));
 				troubleTicket.setHierarchyType(2);
@@ -330,14 +286,11 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 					newmasterticket.setHierarchyType(1);
 				}
 			}
-
 		} catch (NumberFormatException | PortalException | SystemException e) {
 			logger.debug("Error while updating the Hierarchy Type !");
 			e.printStackTrace();
 		}
-
 	}
-
 	private Set<Long> fetchTicketHierarchy(Set<Long> ticketSet, TicketHierarchy ticketH) {
 	try {
 		int i = 0;
@@ -355,13 +308,6 @@ public class BulkModifyTicketsProcessor extends RequestProcessor {
 	} catch (SystemException e) {
 		logger.error(e.getStackTrace());
 	}
-
 	return ticketSet;
-
 }
-
 }
-
-
-
-

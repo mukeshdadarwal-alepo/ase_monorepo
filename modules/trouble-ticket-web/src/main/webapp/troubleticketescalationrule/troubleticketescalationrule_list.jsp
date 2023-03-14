@@ -1,17 +1,8 @@
-<%@page import="com.alepo.product.ase.service.persistence.TroubleTicketCategoryUtil"%>
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
-
 <%
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
 	List<TroubleTicketSubcategory> ttSubCategoryList = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategories(0, TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategoriesCount());
 %>
-
 <alepo-datatable:datatable tableIdentifier="oTableTroubleTicketEscalationRule"	
 	datatableColumns="
 		table.escalationRule.troubleTicketEscalationRuleIndex,
@@ -32,7 +23,6 @@
 	deleteCMD="deleteTroubleTicketEscalationRule"
 	addVisible="true" 
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
-	
 	<fnrender columnIndex="2">
 		if(oObj.aData[2] === '')
 		{
@@ -70,7 +60,6 @@
 	<searchColumnValues columnName="table.escalationRule.categoryIndex">
          	<%=SearchCriteriasHelper.getCriteriaByList(ttCategoryList, "ttCategoryIndex", "ttCategoryName") %>
 	</searchColumnValues>
-	
 	<searchColumnValues columnName="table.escalationRule.subCategoryIndex">
          <%=SearchCriteriasHelper.getCriteriaByList(ttSubCategoryList, "ttSubcategoryIndex", "ttSubcategoryName") %>
 	</searchColumnValues>

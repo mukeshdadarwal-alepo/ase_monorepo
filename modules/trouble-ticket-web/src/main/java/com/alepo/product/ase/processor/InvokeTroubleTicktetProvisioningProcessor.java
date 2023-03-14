@@ -1,46 +1,36 @@
 package com.alepo.product.ase.processor;
-
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
 import org.json.JSONObject;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.ProvisioningTargets;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.model.TroubleTickets;
+import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
+import com.alepo.se.crm.pc.model.ServicesTransactions;
+import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.StringPool;
-
-
 public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessor
 {
-
     private String configurationString = StringPool.BLANK;
-
-
     public InvokeTroubleTicktetProvisioningProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
         this.configurationString = configurationParam;
     }
-
-
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

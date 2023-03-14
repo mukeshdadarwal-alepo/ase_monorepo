@@ -1,29 +1,5 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/portlet_js.jsp" %>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.impl.TroubleTicketsImpl"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.persistence.RoleUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="org.hibernate.criterion.Order"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.alepo.utils.SqlQueriesUtil"%>
-<%@page import="java.util.StringJoiner"%>
-
 <%
 	List<String> tickets = null;	
 	StringJoiner mbrTickets = new StringJoiner(",");
@@ -31,7 +7,6 @@
     {
     	tickets = Arrays.asList(request.getParameter("ticketIndex").split(","));
     }
-
 	String ticketCountQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
 	ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)");
 	for(String ticket : tickets) {
@@ -46,7 +21,6 @@
 			}
 		}
 	}
-	
 	String from360 = null;
     if(request.getParameter("from360") != null)
     {
@@ -56,60 +30,45 @@
     if(request.getParameter("fromAffiliate360") != null) {
     	fromAffiliate360= request.getParameter("fromAffiliate360");
     }
-	
 	Map<String, String> disallowedStatusMap = ConfUtil.getInstance().getKeyValues("[TTBulkModifyDisallowedStatus]", "Message.properties");
 	String disallowedStatus = disallowedStatusMap.get("TTBulkModifyDisallowedStatus");
 	List<String> disallowedStatusArray = Arrays.asList(disallowedStatus.split(","));
-	
 	long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
-	
 	actionURL.setParameter("CMD", "bulkModifyTickets");
 	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
-	
 	PortletURL lockDetailsURL = renderResponse.createActionURL();
     lockDetailsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     lockDetailsURL.setParameter("struts_action","/ase/troubleticket_action");
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",1+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
-	
 	PortletURL createURL = renderResponse.createRenderURL();
 	createURL.setParameter("struts_action","/ase/troubleticket_action");
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
-	
 	String selectedTab = "EXTERNAL_NOTES";
 	if(!isShowable("externalnotes")) {
 		selectedTab = "INTERNAL_NOTES";
 	}
-	
 	String troubleTicketCategoryApplicableFor = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "TroubleTicketCategoryApplicableFor");
 %>
-
 <script type="text/javascript">
-
 	var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 	var JSONObject = null;
-	
 	jQuery(document).ready(function() {
-		
 		getval();
 		var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val()
-
 		$('#affiliate-assign-search').hide();
 		$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",true);
 		$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
-		
 		<%if(fromAffiliate360!=null) {%>
 	    	$("#affiliate-search").hide();
 		<%}%>
-		
 		$('[name=<portlet:namespace/>troubleTicketType]').change(function(){
 		   var ttType =$(this).val();
 		   var customer = "Customer";
 		   var affiliate = "Affiliate";
-		   
 		   if($("input[name='<portlet:namespace/>CategoryCustomerValue']").val() == customer && $("input[name='<portlet:namespace/>CategoryAffiliateValue']").val() != affiliate){
 				setCategory(troubleTicketPlid,ttType,null,null,customer);
 		   }
@@ -119,7 +78,6 @@
 		   else if($("input[name='<portlet:namespace/>CategoryCustomerValue']").val() == customer && $("input[name='<portlet:namespace/>CategoryAffiliateValue']").val() == affiliate){  
 				setCategoryForBothCustomerAndAffiliate(troubleTicketPlid,ttType,null,null);
 		   }
-		   
 		   if(ttType=='') {
 			   $('[name=<portlet:namespace/>ttCategoryIndex]').removeClass("required");
 			   $('[name=<portlet:namespace/>ttSubCategoryIndex]').removeClass("required");
@@ -133,7 +91,6 @@
 		   document.getElementById("errorMsgTtSubCategoryIndex").innerHTML = "";
 		   document.getElementById("errorMsgUserGroupIndex").innerHTML = "";
 		});
-		
 		$('[name=<portlet:namespace/>ttCategoryIndex]').change(function (){			
 			var customer = "Customer";
 			var affiliate = "Affiliate";
@@ -145,20 +102,17 @@
 		   }
 		   else if($("input[name='<portlet:namespace/>SubCategoryCustomerValue']").val() == customer && $("input[name='<portlet:namespace/>SubCategoryAffiliateValue']").val() == affiliate){
 			   JSONObject=setSubcategoryForBothCustomerAndAffiliate(troubleTicketPlid,false,null,null,'<%=troubleTicketCategoryApplicableFor%>');
-
 		   }
 			document.getElementById("errorMsgTtCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgTtSubCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgUserGroupIndex").innerHTML = "";
 		});
-		
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').change(function(){
 			subcategoryOnChange(troubleTicketPlid,JSONObject,false,null);
 			document.getElementById("errorMsgTtCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgTtSubCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgUserGroupIndex").innerHTML = "";
 		});
-		
 		$('input[type=radio][name=<portlet:namespace/>assignedTo]').change(function(){
 			var selectedValue =$(this).val();
 			if(selectedValue=="Affiliate"){
@@ -176,21 +130,17 @@
 				$('[name=<portlet:namespace/>assignedAffiliateName]').val("");
 				$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",true)
 				$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
-				
 			}
 		});
-		
 		$('[name=<portlet:namespace/>userGroupIndex]').change(function(){
 			getMembers(troubleTicketPlid, JSONObject);
 			document.getElementById("errorMsgTtCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgTtSubCategoryIndex").innerHTML = "";
 			document.getElementById("errorMsgUserGroupIndex").innerHTML = "";
 		});
-		
 		$('[name=<portlet:namespace/>status]').change(function(){
 			viewConfirmationPopup();
 		});
-		
 		$('#selectInternal').change(function(){
 			var currentText = "";
 			if ($('#appendInternal').is(':checked')){
@@ -200,7 +150,6 @@
 			$('[name=<portlet:namespace/>internalComments]').val(currentText );
 			$('#selectInternal').val("");
 		});
-		
 		$('#selectExternal').change(function(){
 			var currentText = "";
 			if ($('#appendExternal').is(':checked')){
@@ -210,15 +159,10 @@
 			$('[name=<portlet:namespace/>externalComments]').val(currentText);
 			$('#selectExternal').val("");
 		});
-		
 		makeAjaxSubmit('alepo-troubleticket-fm', false, true);
-		
 	});
-	
 	function getval(){
-		
         var url = window.location.href;
-
         url = url.split('/')[0] + "//" + url.split('/')[1] + url.split('/')[2] +"/rest-services/generic/getApplicableForValues";
 				$.ajax({
 				type: "POST",
@@ -230,11 +174,9 @@
 				},
 				success: function(data)
 				{
-					
 					var raisedForValue = data.response.raisedFor;
 					var customer = "Customer";
 					var affiliate = "Affiliate";
-					
 					if(raisedForValue == '<%=troubleTicketCategoryApplicableFor%>'){
 						$("input[name='<portlet:namespace/>CategoryCustomerValue']").val(customer);
 						$("input[name='<portlet:namespace/>CategoryAffiliateValue']").val(affiliate);
@@ -248,7 +190,6 @@
 						$("input[name='<portlet:namespace/>CategoryAffiliateValue']").val(raisedForValue);
 						$("input[name='<portlet:namespace/>SubCategoryAffiliateValue']").val(raisedForValue);
 					}
-
 				},
 				error: function(data)
 				{
@@ -256,13 +197,11 @@
 				}
 			});	
 	}
-	
 	function setAssignedAffiliate(affiliateIndex, affiliateName){
 		$('[name=<portlet:namespace/>assignedAffiliateIndex]').val(affiliateIndex);
 		$('[name=<portlet:namespace/>assignedAffiliateName]').val(affiliateName);
 		getMembers(troubleTicketPlid, JSONObject);
 	}
-	
 	function renderURLfun() {
 		var url = "";
 		if("<%=from360%>" == "true")
@@ -297,11 +236,9 @@
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
 	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
 	        afPUsersURL.setParameter("CMD", "form");
-	        
 	        %>
 	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
 	        }  
-	        
 		}
 		else
 		{
@@ -309,13 +246,10 @@
 		}	
 		return location.href=url
 	}
-	
 	function viewConfirmationPopup(){
 		var curStatus = $('[name=<portlet:namespace/>status]').val(); 
-		
 		<%if(!StringUtils.isEmpty(mbrTickets.toString())) {%>
 			if(curStatus != '') {
-				
 				popup('Update Ticket Status','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
 						portletName="troubleticket_WAR_troubleticket5231">
 						<liferay-portlet:param name="struts_action" value="/ase/troubleticket_action" />
@@ -326,11 +260,7 @@
 						</liferay-portlet:renderURL >');
 			}
 		<%}%>
-
 	}
-	
-	
-	
 	function validateOnSubmit() {
 		var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
 		if(ttType=='') {
@@ -365,7 +295,6 @@
 				}
 			}
 		}
-		
 		var updateChild = $('[name=<portlet:namespace/>updateChild]').val();
 		if(updateChild == "true") {
 			$('[name=<portlet:namespace/>updateChildrenStatus]').val("1");
@@ -376,13 +305,10 @@
 			$('[name=<portlet:namespace/>status]').val(''); 
 		}
 	}
-	
 	function onSuccessExecute(data) {
 		renderURLfun();
  	}
 </script>
-
-
 <div id="troubleTicketDiv" class="ui-dialog-container">
 	<div id="accordion">
 		<br/>
@@ -578,7 +504,6 @@
 												%>
 															<option value="<%=statusEntry.getKey()%>">
 															<%=statusEntry.getValue()%></option>
-												
 												<%
 														}
 													}
@@ -590,7 +515,6 @@
 							</td>
 						</tr>
 					</table>
-					
 					<table class="taglib-search-iterator" width="100%">
 						<tr>
 							<td colspan="2">
@@ -639,7 +563,6 @@
 							</td>
 						</tr>
 					</table>
-					
 					<br/><hr>
 					<a class="seperator" href="javascript: return false;">
 						<label><liferay-ui:message key="ADDITIONAL_DETAILS"/></label>
@@ -649,14 +572,12 @@
 							<customfields:customfields entity="TroubleTickets" recordId="" />
 						</td></tr>
 					</table>
-					
 					<br/><hr/><br/>
 					<div class="actions">
 						<input class="save-button" type="submit" value="<liferay-ui:message key='UPDATE' />" onclick="return validateOnSubmit();">
 						<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET' />">
 						<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL' />" onclick="renderURLfun();">
 					</div>
-					
 				</form>
 			</fieldset>
 		</div>

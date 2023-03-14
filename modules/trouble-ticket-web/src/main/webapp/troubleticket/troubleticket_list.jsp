@@ -1,34 +1,14 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="java.util.Map.Entry"%>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil" />
 <style type="text/css">
 	input[type="text"] {
 		width: 141px;
 	}	
-	
 	input[name="table.DEPARTMENT.NAME"]{
 		width: 78px;
 	}
-
 	select {
 	 width: 60px;
 	}
-	
 #departmentToshow{
 	text-align:center;
 	font-weight: bold; 
@@ -75,22 +55,16 @@
 			resourceURL.setParameter("appFilter", values);
 		} 
   }
-	
 	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticket_WAR_troubleticket5231");
 	String pNameADD = "troubleticket_WAR_troubleticket5231";
-	
 	PortletURL bulkmodifyURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	bulkmodifyURL.setWindowState(WindowState.NORMAL);
 	bulkmodifyURL.setParameter("struts_action", "/ase/troubleticket_action");
 	bulkmodifyURL.setParameter("CMD", "bulkmodify");
-	
-	
 	 Map<String, String> priorityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTpriority");
 	 Map<String, String> severityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTSeverity");
 	 Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTStatus");
 	 Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
-	 
-	 
 	//to get userid and userindex from request	 
 	 String _userIndex=null;
 	 String _userId = null;
@@ -107,18 +81,13 @@
 				currentState = subscriberObj.getState();
 			}
 	 }
-	 
-	 
 	 String _affiliateIndex=null;
 	 String _affiliateName = null;
-	 
 	 if(request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))){
 		 _fromAffiliate360 = request.getParameter("fromAffiliate360");
 		 _affiliateIndex = request.getParameter("affiliateIndex");
 		 _affiliateName = request.getParameter("affiliateName");
-		 
 	 }
-	 
 	  List<Object> troubleTicketList=new ArrayList<Object>();
 	 String troubleTicketQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
 			troubleTicketQuery= troubleTicketQuery.replace("SELECT_CLAUSE", "TROUBLETICKETINDEX,MASTERTICKETID");
@@ -136,7 +105,6 @@
 			}
 			request.setAttribute("selectedTroubleTicketList", selectedTroubleTicketList);
 %>
-
 <script type="text/javascript">
      var ttStatus =  new Object();
 	 <%for(Entry<String,String> entry:statusMap.entrySet()){%>
@@ -162,7 +130,6 @@
 		<%}%>
 	return '<a name="TicketNum" href="javascript:displayPage(\'' + url + '\',\'ticket-content-panel\');">' + dataValue + '</a>';
 	}
-
 	function addTicket()
 	{
 		var url = Liferay.PortletURL.createRenderURL();
@@ -187,7 +154,6 @@
 	    <%}%>
 		displayPage(url,'ticket-content-panel','showPageData','search-list-panel');
 	}
-	
 	jQuery(document).ready(function() {
     var  fromCustomer360="<%=_from360%>"
     var  fromAffiliate360="<%=_fromAffiliate360%>"
@@ -199,8 +165,6 @@
 		}
 		$("#status").css("display","none");
 		$("select[name=table.STATUS.CONFIGKEY]").css({"max-width":"256px","width":"150px"});
-
-		   
 	});
 	jQuery(document).change(function() {
 		$("input[searchcondition=assignedaffiliateindex]").val("");
@@ -217,7 +181,6 @@
 		   {	$("input[searchcondition=TICKETDUEDATEToCheck]").val(date); 
 				$("#status").val("ne");	   
 	       }
-	       
 		});
 	function setAffiliateSearchFor(affiliateIndex,affiliateName) {
 		$("input[name=table.ASSGINEDAFFILIATES.AFFILIATENAME]").val(affiliateName);
@@ -233,7 +196,6 @@
 		$("input[name=table.RAISEDFOR]").val(userid);
 		$("input[name=table.AFFILIATES.AFFILIATENAME]").val(userid);
 	}
-	
 	function checkDeleteAll() 
 	{
 		var items = document.getElementsByName("deleteItem");
@@ -254,23 +216,19 @@
        		$('.delete-button').css("display","none");
 			$("#bulkmodify-button-button").css('display', 'none');
        	}
-
 		return false;
 	}
-	
 	function checkAllRev() 
 	{
 		var items = document.getElementsByName("deleteItem");
 		size = items.length;
 		if(size == getCheckedCount()) {
 			document.getElementsByName("check")[0].checked = true;
-
 		} else {
 			document.getElementsByName("check")[0].checked = false;
 		}
 		checkDeleteAll();
 	}
-	
 	function bulkModify()
 	{
 		if(getCheckedCount()==0){
@@ -280,7 +238,6 @@
 		bulkModifyCall();
 		return false;		
 	}
-	
 	function bulkModifyCall(){  
 		var items = document.getElementsByName("deleteItem");
 		console.log('items ',items);
@@ -294,14 +251,12 @@
 				}
 	        }
 		}
-		
 		var bulkModifyUrls = Liferay.PortletURL.createRenderURL();
 		bulkModifyUrls.setWindowState('exclusive');
 		bulkModifyUrls.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231")%>');
 		bulkModifyUrls.setPortletId('troubleticket_WAR_troubleticket5231');
 		bulkModifyUrls.setParameter("CMD","bulkmodify");	
 		bulkModifyUrls.setParameter("ticketIndex",ticketIndex);
-		
 		<%if(_from360 !=null){%>
 		 	var from360="<%=_from360%>";		 	
 			bulkModifyUrls.setParameter("from360",from360);
@@ -316,7 +271,6 @@
 		   bulkModifyUrls.setParameter("affiliateIndex","<%=_affiliateIndex%>");
 		   bulkModifyUrls.setParameter("affiliateName","<%=_affiliateName%>");
 	    <%}%>
-		
 		displayPage(bulkModifyUrls,'ticket-content-panel','showPageData','search-list-panel');
 	}
 	function findMasterOrChild(valueofId){
@@ -331,9 +285,7 @@
 		%>
 		return "";
 	}
-	
 </script>
-
 <alepo-datatable:datatable tableIdentifier="oTroubleTicket"
 	datatableColumns="
 		table.TROUBLETICKETS.TROUBLETICKETINDEX@orig,
@@ -388,8 +340,6 @@
 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT" 
 	dataColumnToAddDefaultDateSerach="table.TROUBLETICKETS.LASTMODIFY"
 	addUpdateWithPopup="false">
- 
- 
  <searchFieldHTML columnName="table.TROUBLETICKETS.hierarchyType">
 					<select id="hierarchyType">
 					 <option value="eq">Is</option>
@@ -402,7 +352,6 @@
             <option value="2">Child Tickets</option>
 						</select>
 		</searchFieldHTML>
-      
   <searchColumnCriterias columnName="table.PRIORITY.CONFIGKEY">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.PRIORITY.CONFIGKEY">
@@ -417,7 +366,6 @@
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
 	</searchFieldHTML>
-	
     <searchFieldHTML columnName="table.ASSGINEDAFFILIATES.AFFILIATENAME">
         <input class="search "  name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text"  readOnly="true" searchcondition="assignedaffiliateindex">						
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
@@ -427,18 +375,15 @@
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">	
     </searchFieldHTML>
-    
 		 <searchFieldHTML columnName="table.TROUBLETICKETS.TICKETDUEDATE">
 					<select id="TICKETDUEDATEToCheck"  style="display:none;">
 					 <option value="le">less than</option>
 					 </select>
 					 <input type="text" class="toDate search sqlDate dateTime hasDatepicker datetimepicker" readonly="readonly" name="table.TROUBLETICKETS.TICKETDUEDATE" searchcondition="TICKETDUEDATEToCheck" size="20" id="dp1523859154894" style="display:none;">
 		</searchFieldHTML>
-		
 		<searchFieldHTML columnName="table.TROUBLETICKETS.TICKETOWNER">
 			<input type="text"	class="search " name="table.TROUBLETICKETS.TICKETOWNER" searchcondition="ticketowner" >
 		</searchFieldHTML>
-		
 	<searchFieldHTML columnName="table.RAISEDFOR">
 		<input name="table.RAISEDFOR"  type="text"  readOnly="true" />
 		<input type="text"	class="search " name="table.CUSTOMERS.USERID" searchcondition="userId" style="display:none">
@@ -450,15 +395,11 @@
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
 	</searchFieldHTML>
-    		
 	<searchColumnCriterias columnName="table.TROUBLETICKETS.TROUBLETICKETINDEX">
 	</searchColumnCriterias>
-	
-
 	<searchColumnValues columnName="table.STATUS.CONFIGKEY">
 			  <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>			
 	</searchColumnValues>
-	
 	<searchColumnCriterias columnName="table.SEVERITY.CONFIGVALUE">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.SEVERITY.CONFIGVALUE">
@@ -501,10 +442,8 @@
 			<input class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="addTicket();" />
 		</span>	
 	<%}%>
-	
    <span <%=getDisplay("bulkModify")%>>
 			<input type="button" class="lockbutton" id="bulkmodify-button-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
 		</span>
-  
 	</actionHTML>
 </alepo-datatable:datatable>

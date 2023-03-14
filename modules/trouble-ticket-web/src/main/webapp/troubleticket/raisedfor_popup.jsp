@@ -1,4 +1,3 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
 <%@ include file="../init.jsp"%>
 <%
     String requestFrom=ParamUtil.getString(request, "openfrom"); 
@@ -17,8 +16,6 @@
 		affiliates.deleteCharAt(affiliates.length()-1);
 		affiliates.append(")");
 	  }
-	
-	
 %>
 <script type="text/javascript">
 var requestFrom="";	
@@ -33,8 +30,6 @@ function returnJavascript(userindex, userid,affiliateIndex)
 	 }
 	 $('.ui-dialog-titlebar-close').click();
 }
-
-
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%
@@ -44,7 +39,6 @@ jQuery(document).ready(function() {
 		  }
 		%>
 });
-
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="

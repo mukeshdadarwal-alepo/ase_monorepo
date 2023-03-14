@@ -1,47 +1,36 @@
 package com.alepo.product.ase.processor;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.model.TicketHierarchy;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.ase.service.TicketHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.InventoryErrorKeys;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TicketHierarchy;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-
-
-
 public class BulkModifyApplicableForValueProcessor extends RequestProcessor{
-	
 	private static Log logger = LogFactoryUtil.getLog(BulkModifyApplicableForValueProcessor.class);
-
 	public BulkModifyApplicableForValueProcessor() throws AlepoCustomException {
 		super(null, false);
 	}
-
 	@Override
 	protected DelegateResponse processRequest(DelegateContext ctx) {
 		DelegateResponse delegateResponse = new DelegateResponse();
 		delegateResponse.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_SUCCESS);
-
 		return getApplicableForValueOfTicketRaisedFor(ctx,delegateResponse);
 	}
-	
-	
 	private Set<Long> fetchTicketHierarchy(Set<Long> ticketSet, TicketHierarchy ticketH) {
 	try {
 		int i = 0;
@@ -59,7 +48,6 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessor{
 	} catch (SystemException e) {
 		logger.error(e.getStackTrace());
 	}
-
 	return ticketSet;
 }
 	private DelegateResponse getApplicableForValueOfTicketRaisedFor(DelegateContext ctx, DelegateResponse delegateResponse) {
@@ -68,18 +56,14 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessor{
 		resultMap.put("subCategory", null);
 		try {
 			String[] tickets = ctx.getStringValue("ticketIds").replace("[", "").replace("]", "").split(",");
-			
 			String troubleTicketCategoryApplicableFor = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "TroubleTicketCategoryApplicableFor");
-			
 			Set<Long> ticketSet = new HashSet<>();
 			for (String ticket1 : tickets) {	
 				if (!"undefined".equals(ticket1)) {
-					
 					ticketSet.add(Long.valueOf(ticket1.trim()));
 					TicketHierarchy ticketHierarchy = TicketHierarchyLocalServiceUtil
 							.getTicketHierarchy(Long.valueOf(ticket1.trim()));
 				if (ticketHierarchy.getIsRoot() == 1) {
-					
 					ticketSet.add(Long.valueOf(ticket1.trim()));
 					List<TicketHierarchy> childTicketHierarchyFromParentIndexList = TicketHierarchyUtil.findByParentTicketIndex(Long.valueOf(ticket1.trim()));
 					for(TicketHierarchy hierarchy:childTicketHierarchyFromParentIndexList) {
@@ -101,9 +85,7 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessor{
 		}	
 			logger.info("Tickets: "+ticketSet);
 			for(Long ticket :ticketSet) {
-
 				TroubleTickets ticketObj =  TroubleTicketsLocalServiceUtil.getTroubleTickets(ticket);
-				
 				if(resultMap.get("raisedFor") == null) {
 					resultMap.put("raisedFor",ticketObj.getRaisedFor());
 				}else if(!resultMap.get("raisedFor").equalsIgnoreCase(ticketObj.getRaisedFor())) {
@@ -117,5 +99,4 @@ public class BulkModifyApplicableForValueProcessor extends RequestProcessor{
 		}
 		return delegateResponse;
 	}
-	
 }

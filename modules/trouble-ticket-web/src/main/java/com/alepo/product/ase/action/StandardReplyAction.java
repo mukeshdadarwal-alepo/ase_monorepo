@@ -2,44 +2,35 @@
  * Alepo Copyright
  */
 package com.alepo.product.ase.action;
-
-
 import java.util.List;
-
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
-
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.model.TTReplyDept;
-import com.alepo.product.ase.model.TTStandardReply;
+import com.alepo.action.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TTReplyDept;
+import com.alepo.se.crm.tt.model.TTStandardReply;
 import com.alepo.product.ase.model.impl.TTStandardReplyImpl;
 import com.alepo.product.ase.service.persistence.TTStandardReplyPersistenceImpl;
-import com.alepo.product.ase.service.TTReplyDeptLocalServiceUtil;
-import com.alepo.product.ase.service.TTStandardReplyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
 import com.alepo.product.ase.utils.TroubleTicketUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-
 /**
  * 
  * The class StandardReplyAction handles all the operations for standard reply screens(add/update/delete/list) and extends all the functionalities of Generic Action class.
  */
-public class StandardReplyAction extends GenericCRUDAction
+public class StandardReplyAction extends GenericCRUDPortlet
 {
-
     private static Log logger = LogFactoryUtil.getLog(StandardReplyAction.class);
-
-
     /** The process specific method is used because the standard reply component deals with more than one entity operations, those entities are TTStandardReply & TTReplyDept.
 	 * 
      * @param ActionRequest
@@ -69,8 +60,6 @@ public class StandardReplyAction extends GenericCRUDAction
         }
         return response;
     }
-
-
     /** Adds a record into TTStandardReply table and corresponding reference record in TTReplyDept with selected or more user group indexes.
 	 * 
      * @param ActionRequest
@@ -136,8 +125,6 @@ public class StandardReplyAction extends GenericCRUDAction
         }
         return response;
     }
-
-
     /** Updates the standard reply records and dependent records.
      * 
      * @param ActionRequest
@@ -164,7 +151,7 @@ public class StandardReplyAction extends GenericCRUDAction
                 // Below for loop updates the corresponding records in ttreplydept table
                 try
                 {
-                    DynamicQuery updateDependent = DynamicQueryFactoryUtil.forClass(TTReplyDept.class)
+                    DynamicQuery updateDependent = TTReplyDeptLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("ttStandardReplyIndex").eq(ttStandardReplyIndex));
                     List<Object> ttReplyDeptList = TTReplyDeptLocalServiceUtil.dynamicQuery(updateDependent);
                     if (!ttReplyDeptList.isEmpty())
@@ -209,8 +196,6 @@ public class StandardReplyAction extends GenericCRUDAction
         }
         return response;
     }
-
-
     /** Deletes the record from TTStandardReply table and corresponding dependent record in TTReplyDept with selected user group indexes.
      * 
      * @param ActionRequest

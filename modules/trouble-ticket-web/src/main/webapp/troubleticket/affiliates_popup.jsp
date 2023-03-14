@@ -1,8 +1,4 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
-<%@page import="java.util.StringJoiner"%>
 <%@ include file="../init.jsp"%>
-
-
 <%
     String requestFrom=ParamUtil.getString(request, "openfrom"); 
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
@@ -21,9 +17,7 @@
 				affiliates.append(")");
 		}		
 	  }
-	  	  
 	  StringJoiner appFilter = new StringJoiner(",");			   
-	
 %>
 <script type="text/javascript">
 var requestFrom="";	
@@ -39,8 +33,6 @@ function returnJavascript(affiliateIndex, affiliateName)
 	}
 	$('.ui-dialog-titlebar-close').click();
 }
-
-
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%		   
@@ -58,7 +50,6 @@ jQuery(document).ready(function() {
 	  		}
 		%>
 });
-
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="

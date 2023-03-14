@@ -1,13 +1,8 @@
-<%@page import="com.alepo.product.ase.model.TroubleTickets"%>
-
-
 <script type="text/javascript">
 	Date.prototype.addHours= function(h){
 	    this.setHours(this.getHours()+h);
 	    return this;
 	}
-	
-
 	function getMembers(plid, JSONObject){
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		var url = Liferay.PortletURL.createActionURL();
@@ -59,7 +54,6 @@
 									$('#selectExternal').append('<option value="' + key + '">' + value.Title + '</option>');
 								}
 							}
-					        
 						});
 						JSONObject['reply'] = json.additional.reply; 
 					} 
@@ -67,7 +61,6 @@
 			}
 		});
 	}
-
 	function subcategoryOnChange(plid, JSONObject,setFromObject, json,savedAdditionalFields,savedSubCategoryIndex){
 		var selectedSubcategory = $('[name=<portlet:namespace/>ttSubCategoryIndex]').val();
 		$('[name=<portlet:namespace/>userGroupIndex]').empty();
@@ -82,7 +75,6 @@
 			$.each(JSONObject[selectedSubcategory].availableDepartments, function(key,value){
 	        	$('[name=<portlet:namespace/>userGroupIndex]').append('<option value="' + key + '">' + value + '</option>');
 			}); */
-			
 			if (setFromObject){
 				var newCreateDateObject = new Date(parseInt($('[name=<portlet:namespace/>ticketDueDateSecond]').val())).addHours(JSONObject[selectedSubcategory].sla);			
 				$('#dueDateLabel').text(searchDateFormat.format(newCreateDateObject));
@@ -95,9 +87,7 @@
 		}
 		loadSubCategoryFields(JSONObject,savedAdditionalFields,savedSubCategoryIndex);
 		getMembers(plid, JSONObject);
-		
 	}
-	
 	function loadSubCategoryFields(JSONObject, additionalFields, savedSubCategoryIndex) 
 	{
 		var key = $('[name=<portlet:namespace/>ttSubCategoryIndex]').val();
@@ -163,7 +153,6 @@
 			$('[name=<portlet:namespace/>additionalDetails]').val("");
 		}
 	}
-
 	function setSubcategory(plid, setFromObject,categoryIndex,additionalFields,raisedFor){
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
@@ -190,10 +179,7 @@
 				var json = JSON.parse(data);
 				var subCategoryAdditionalDetails;
 				if (json.statusCode == '0'){
-     
 					$.each(json.additional, function(key,value){
-
-
 					if((value.applicableFor).includes(raisedFor)){
 						$('[name=<portlet:namespace/>ttSubCategoryIndex]').append('<option value="'+ key +'">' + value.name + '</option>');
 						JSONObject[key] = value;
@@ -222,7 +208,6 @@
 		});
 		return JSONObject;
 	}
-
 	function setSubcategoryForBothCustomerAndAffiliate(plid, setFromObject,categoryIndex,additionalFields){
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
@@ -239,7 +224,6 @@
 	 	}else{
 	 		url.setParameter("category",$('[name=<portlet:namespace/>ttCategoryIndex]').val());
 	 	}
-
 		$.ajax({
 			type: "POST",
 			url: url,
@@ -275,7 +259,6 @@
 		});
 		return JSONObject;
 	}
-	
 	function getAdditionalFieldsValue(keyLabel,additionalFields){
 		var data = jQuery.parseJSON(additionalFields);
 		var value;
@@ -306,9 +289,7 @@
 			success: function(data)
 			{
 				var json = JSON.parse(data);
-				
 				$.each(json.additional.rowMap, function(key,value){
-
 					if((value.ttApplicableFor).includes(tRaisedFor)){
 						$('[name=<portlet:namespace/>ttCategoryIndex]').append('<option value="'+ value.TTCATEGORYINDEX +'">' + value.TTCATEGORYNAME + '</option>');
 						JSONObject[key] = value;
@@ -321,10 +302,8 @@
 	 	});
 		return JSONObject;	
 	}
-	
 	function setCategoryForBothCustomerAndAffiliate(plid,ttType,ttCategoryIndex,ttCategoryName){
 		var JSONObject = new Object();
-   
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		$('[name=<portlet:namespace/>ttCategoryIndex]').empty();
 		$('[name=<portlet:namespace/>ttCategoryIndex]').append("<option value=''>-- Suggested Categories --</option>");
@@ -343,11 +322,9 @@
 			success: function(data)
 			{
 				var json = JSON.parse(data);
-				
 				$.each(json.additional.rowMap, function(key,value){
 						$('[name=<portlet:namespace/>ttCategoryIndex]').append('<option value="'+ value.TTCATEGORYINDEX +'">' + value.TTCATEGORYNAME + '</option>');
 						JSONObject[key] = value;
-	        
 				});
 				if(ttCategoryIndex){
 					$('[name=<portlet:namespace/>ttCategoryIndex]').val(ttCategoryIndex);
@@ -355,11 +332,7 @@
 			}
 	 	});
 		return JSONObject;
-		
 	}
-
-	
-	
 	function changingSlaTimeOnSubcategory(plid,selectedSubCategoryValue){
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
@@ -376,7 +349,6 @@
 			url: url,
 			success: function(data)
             {	
-			
 				var json = JSON.parse(data);
 				if (json.statusCode == '0'){
 					$.each(json.additional, function(key,value){
@@ -389,21 +361,16 @@
 				$('[name=<portlet:namespace/>ticketDueDate]').val($('#dueDateLabel').text()); 
 				subcategoryOnChange(troubleTicketPlid,JSONObject);
 	        }
-			  
 	        });
-			
 	}
-
 	function getUserList(lable,URL){
 		var url = URL;
 		var localizedLang = lable=='customer'?'<liferay-ui:message key="USER_INFORMATION" />':'<liferay-ui:message key="AFFILIATE_INFORMATION" />';
 		modalPopup(localizedLang, url.toString());
 	}
-
 	function setUserDetails(plid)
 	{
 		var userIndex = $('[name=<portlet:namespace/>subscriberIndex]').val();
-		
 	 	var userDetailsURL = Liferay.PortletURL.createActionURL();
 	 	userDetailsURL.setWindowState('exclusive');
 	 	userDetailsURL.setPlid(plid);
@@ -447,7 +414,6 @@
 			}
 		});
 	}
-
 	function viewNotes(plid , type){
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		var notesURL = Liferay.PortletURL.createRenderURL();
@@ -465,7 +431,6 @@
 		}
 		modalPopup(localizedLang, notesURL.toString());
 	}
-
 	function addAttachments(plid){
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		var url = Liferay.PortletURL.createRenderURL();
@@ -478,7 +443,6 @@
 		var localizedLang = '<liferay-ui:message key="UPLOAD_ATTACHMENT" />';
 		modalPopup(localizedLang, url.toString());
 	}
-
 	function reload(plid,from360){
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		var url = Liferay.PortletURL.createRenderURL();
@@ -491,7 +455,6 @@
 		url.setParameter("from360",from360); 
 		displayPage(url.toString(),'troubleTicketDiv','extendSuccessAction');
 	}
-
 	function getLockStatus(lockDetailsURL){
 		$.ajax({
 			type: "POST",
@@ -521,5 +484,4 @@
 			}
 		});
 	}
-		
 </script>

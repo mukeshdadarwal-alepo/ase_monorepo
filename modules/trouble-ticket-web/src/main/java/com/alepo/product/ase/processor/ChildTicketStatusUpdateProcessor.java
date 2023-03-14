@@ -1,42 +1,36 @@
 package com.alepo.product.ase.processor;
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.InventoryErrorKeys;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.product.ase.NoSuchTicketHierarchyException;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.TicketHierarchy;
-import com.alepo.product.ase.model.TroubleTickets;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.ase.service.TicketHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.tt.model.TicketHierarchy;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
 public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
-
 	private static Log logger = LogFactoryUtil.getLog(ChildTicketStatusUpdateProcessor.class);
-
 	public ChildTicketStatusUpdateProcessor() throws AlepoCustomException {
 		super(null, false);
 	}
-
 	@Override
 	protected DelegateResponse processRequest(DelegateContext ctx) {
 		DelegateResponse delegateResponse = new DelegateResponse();
@@ -54,7 +48,6 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 		}
 		return delegateResponse;
 	}
-
 	private void processForBulk(DelegateContext ctx, DelegateResponse delegateResponse)
 			throws SystemException, NumberFormatException, PortalException {
 		if (ctx.containsKey("mbrTickets")) {
@@ -75,13 +68,11 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 			}
 		}
 	}
-
 	private void processForUpdate(DelegateContext ctx, DelegateResponse delegateResponse)
 			throws SystemException, NumberFormatException, PortalException {
 		String mbrTicket = ctx.getStringValue("troubleTicketIndex");
 		logger_.info("mbrTicket:"+mbrTicket);
 		Integer status = Integer.valueOf(ctx.getStringValue("status"));
-		
 		List<TroubleTickets> hierarchyList= getAllChildrenInHierarchy(mbrTicket);
 		logger_.info("hierarchyList:"+hierarchyList);
 		if (hierarchyList.size()==0) {
@@ -92,7 +83,6 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 			TroubleTickets childTicket = TroubleTicketsLocalServiceUtil
 					.getTroubleTickets(ticket.getTroubleTicketIndex());
 			childTicket.setStatus(status);
-			
 			DelegateContext Notificationctx = new DelegateContext();
 			Notificationctx.setValue("ticketID", childTicket.getTroubleTicketIndex());	
 			Map<String, String> ticketStatusMap = new HashMap<String, String>();
@@ -103,7 +93,6 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 			Notificationctx.setValue("troubleTickets.synopsis", childTicket.getSynopsis());
 			Notificationctx.setValue("troubleTickets.problemDescription", childTicket.getProblemDescription());
 			Notificationctx.setValue("troubleTickets.externalComments", childTicket.getExternalComments());
-			
 			Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(childTicket.getSubscriberIndex());
 			Notificationctx.setValue("customerID", subscriber.getSubscriberId());
 			SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(childTicket.getSubscriberIndex());
@@ -111,19 +100,15 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 			Notificationctx.setValue("lastName", subscriberDetail.getLastName());
 			Notificationctx.setValue("customerMail", subscriberDetail.getEmail());
 			Notificationctx.setValue("customerMobile", subscriberDetail.getMobile());
-					
 			Notificationctx.setOperationCode("sendNotificationForChildTicketStatusUpdate");
 			logger.info("----------sendNotificationForChildTicketStatusUpdate----------");
 			DelegateResponse response = DelegateHandler.getInstance().process(Notificationctx);
 			logger.debug("Response: " + response.getStatusCode() + " >> " + response.getStatusMessage());
-			
 			TroubleTicketsLocalServiceUtil.updateTroubleTickets(childTicket);
 		}
 	}
-	
 	public List<TroubleTickets> getAllChildrenInHierarchy(String ticket) {
 		List<TroubleTickets> ticketList = new ArrayList<TroubleTickets>();
-		
 		try {
 			TroubleTickets abc = TroubleTicketsLocalServiceUtil.getTroubleTickets(Long.parseLong(ticket));
 			addChildren(abc, ticketList);
@@ -132,7 +117,6 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor {
 		}
 		return ticketList;
 	}
-	
 	private void addChildren(TroubleTickets parent, List<TroubleTickets> children) throws PortalException, SystemException {
 		try {
 			TicketHierarchy hierarchy = TicketHierarchyLocalServiceUtil
