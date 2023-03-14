@@ -1,7 +1,10 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.workflow.processor.base;
+package com.alepo.se.crm.tt.constants;
+
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 public interface TroubleTicketErrorKeys extends BasicErrorCodes
 {
     public static final String KEY_FAILED_TO_ADD_REPLY = "FAIL_TO_ADD_REPLY";

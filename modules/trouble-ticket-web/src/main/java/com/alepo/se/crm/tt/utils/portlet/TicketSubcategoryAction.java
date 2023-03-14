@@ -1,33 +1,30 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.tt.utils.portlet;
 import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
-import com.alepo.action.GenericCRUDPortlet;
+
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
-import com.alepo.product.ase.NoSuchTroubleTicketSubcategoryException;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.alepo.product.ase.service.persistence.TroubleTicketSubcategoryUtil;
-import com.alepo.product.ase.utils.TroubleTicketUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletURL;
 /**
  * 
  * The class TicketSubcategoryAction handles all the operations for trouble ticket subcategory screens(add/update/delete). 

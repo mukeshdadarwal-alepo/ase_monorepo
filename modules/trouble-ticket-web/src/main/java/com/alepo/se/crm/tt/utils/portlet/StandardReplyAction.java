@@ -1,29 +1,28 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
-import java.util.List;
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
-import com.alepo.action.GenericCRUDPortlet;
-import com.alepo.se.administrator.utils.ActionResponseClass;
+package com.alepo.se.crm.tt.utils.portlet;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.alepo.se.crm.tt.model.TTStandardReply;
-import com.alepo.product.ase.model.impl.TTStandardReplyImpl;
-import com.alepo.product.ase.service.persistence.TTStandardReplyPersistenceImpl;
 import com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
-import com.alepo.product.ase.utils.TroubleTicketUtil;
+import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletURL;
 /**
  * 
  * The class StandardReplyAction handles all the operations for standard reply screens(add/update/delete/list) and extends all the functionalities of Generic Action class.

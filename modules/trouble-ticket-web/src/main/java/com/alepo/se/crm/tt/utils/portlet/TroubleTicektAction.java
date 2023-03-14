@@ -1,41 +1,40 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
-import javax.servlet.http.HttpServletResponse;
-import javax.xml.bind.DatatypeConverter;
-import org.apache.commons.io.FileUtils;
-
-
-import org.compass.core.util.backport.java.util.Arrays;
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+package com.alepo.se.crm.tt.utils.portlet;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TicketAttachments;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
 import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.utils.io.FileUtils;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.util.PortalUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
+import javax.servlet.http.HttpServletResponse;
+import javax.xml.bind.DatatypeConverter;
 public class TroubleTicektAction extends TroubleTicketUtilsAction
 {
     protected static final Log logger = LogFactoryUtil.getLog(TroubleTicektAction.class);

@@ -1,33 +1,35 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.tt.utils.processor;
+import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TicketHierarchy;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+
 import org.apache.commons.collections.MapUtils;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-import org.json.simple.parser.JSONParser;
-import org.json.simple.parser.ParseException;
 import org.springframework.util.CollectionUtils;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
-import com.alepo.se.crm.tt.model.TicketHierarchy;
-import com.alepo.se.crm.tt.model.TroubleTickets;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
-import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.product.ase.service.persistence.TicketHierarchyUtil;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import jdk.nashorn.internal.parser.JSONParser;
 public class TicketHierarchyProcessor extends RequestProcessor {
 	private final static Log logger = LogFactoryUtil.getLog(TicketHierarchyProcessor.class);
 	private static final String GET_TICKET_HIERARCHY = "GETHIERARCHY";

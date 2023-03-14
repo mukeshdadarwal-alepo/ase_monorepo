@@ -1,29 +1,30 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.tt.utils.portlet;
 import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import java.util.List;
-import javax.portlet.ActionRequest;
-import com.alepo.action.GenericCRUDPortlet;
-import com.alepo.se.administrator.utils.ActionResponseClass;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTicketCategory;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
-import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.product.ase.utils.TroubleTicketUtil;
+import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
+
+import javax.portlet.ActionRequest;
 /**
  * 
  * The class TicketCategoryAction handles all the operations for trouble ticket category screens(add/update/delete/list).

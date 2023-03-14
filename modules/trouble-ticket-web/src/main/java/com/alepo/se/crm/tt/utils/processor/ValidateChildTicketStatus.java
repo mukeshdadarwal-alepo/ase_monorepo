@@ -1,18 +1,18 @@
-package com.alepo.product.ase.processor;
-import java.util.List;
+package com.alepo.se.crm.tt.utils.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
-import com.liferay.portal.kernel.exception.SystemException;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
 public class ValidateChildTicketStatus extends RequestProcessorAbstract
 {
     public ValidateChildTicketStatus() throws AlepoCustomException

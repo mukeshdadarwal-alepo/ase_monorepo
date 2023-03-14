@@ -1,36 +1,38 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.tt.utils.portlet;
 import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TicketAttachments;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
+
 import javax.xml.bind.DatatypeConverter;
-import org.apache.commons.io.FileUtils;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.alepo.se.workflow.processor.base.TroubleTicketErrorKeys;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.tt.model.TicketAttachments;
-import com.alepo.se.crm.tt.model.TroubleTickets;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
-import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.util.PortalUtil;
-import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
     public TicketAttachmentProcessor() throws Exception

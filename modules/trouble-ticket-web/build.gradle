@@ -52,9 +52,10 @@ dependencies {
 	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
-	
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
 	compileOnly project(":modules:utils")
     compileOnly project(":modules:administrator:administrator-api")
-    compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
+    compileOnly project(":modules:trouble-ticket:trouble-ticket-api")
+    
 }

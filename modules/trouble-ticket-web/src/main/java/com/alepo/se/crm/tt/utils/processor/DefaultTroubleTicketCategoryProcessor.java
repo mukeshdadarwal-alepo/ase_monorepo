@@ -1,34 +1,28 @@
 /**
  * 
  */
-package com.alepo.product.ase.processor;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
-import java.util.Map.Entry;
-import org.apache.commons.lang.StringUtils;
+package com.alepo.se.crm.tt.utils.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.tt.model.TroubleTicketCategory;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.AdminErrorCodes;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
-import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
-import org.json.JSONException;
-import org.json.JSONObject;
-import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
-import com.alepo.se.crm.tt.model.TroubleTicketCategory;
+
+import java.util.Iterator;
+import java.util.Map;
+import java.util.TreeMap;
 /**
  * @author alepo
  * The class DefaultTroubleTicketCategoryProcessor add the default value for createTroubleTicket operation with category and subcategory.

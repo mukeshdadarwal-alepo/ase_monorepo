@@ -1,24 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.utils;
+package com.alepo.se.crm.tt.utils;
 
-import java.util.List;
-
-import com.alepo.product.ase.model.TTReplyDept;
-import com.alepo.product.ase.model.TroubleTicketSubcategory;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.TTReplyDeptLocalServiceUtil;
-import com.alepo.product.ase.service.TTReplyDeptServiceUtil;
-import com.alepo.product.ase.service.TTStandardReplyLocalServiceUtil;
-import com.alepo.product.ase.service.TroubleTicketSubcategoryLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 
 public class TroubleTicketUtil
