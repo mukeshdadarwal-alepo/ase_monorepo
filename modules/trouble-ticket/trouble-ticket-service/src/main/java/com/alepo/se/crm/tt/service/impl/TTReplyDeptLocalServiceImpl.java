@@ -39,10 +39,7 @@ import org.osgi.service.component.annotations.Component;
 )
 public class TTReplyDeptLocalServiceImpl
 	extends TTReplyDeptLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TTReplyDeptLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil</code>.
-	 */
-}
+    public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex) throws SystemException {
+        return ttReplyDeptPersistence.findByttStandardReplyIndex(ttStandardReplyIndex);
+    }
+}

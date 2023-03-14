@@ -40,9 +40,56 @@ import org.osgi.service.component.annotations.Component;
 public class EntityLocksLocalServiceImpl
 	extends EntityLocksLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.EntityLocksLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.EntityLocksLocalServiceUtil</code>.
-	 */
-}
+    private static final Log logger = LogFactoryUtil.getLog(EntityLocksLocalServiceImpl.class);
+
+
+    public EntityLocks deleteEntityLocks(String entityName, long lockIndex) throws PortalException,SystemException
+    {
+        try
+        {
+            EntityLocks lockObj = EntityLocksLocalServiceUtil.createEntityLocks(/* TODO: FIX PRIMARY KEY*/);
+            DynamicQuery query = EntityLocksLocalServiceUtil.dynamicQuery().add(
+                    PropertyFactoryUtil.forName("lockID").eq(lockIndex)).add(
+                            PropertyFactoryUtil.forName("entity").eq(entityName));
+            List<Object> listEntiry = EntityLocksLocalServiceUtil.dynamicQuery(query);
+            if (!listEntiry.isEmpty())
+            {
+                for (Object object : listEntiry)
+                {
+                    lockObj = (EntityLocks) object;
+                }
+            }
+            logger.debug("deleting the EntityLocks record with ID: " + lockIndex);
+            return super.deleteEntityLocks(lockObj.getLockIndex());
+        }
+        catch (Exception e)
+        {
+            logger.error("Error while deleting the EntityLocks record with ID: " + lockIndex + " - " + e.getMessage());
+        }
+    }
+    
+    public EntityLocks getEntityLocks(String entityName, long lockIndex) throws PortalException,SystemException
+    {
+        EntityLocks lockObj = EntityLocksLocalServiceUtil.createEntityLocks(/* TODO: FIX PRIMARY KEY*/);
+        try
+        {
+            DynamicQuery query = EntityLocksLocalServiceUtil.dynamicQuery().add(
+                    PropertyFactoryUtil.forName("lockID").eq(lockIndex)).add(
+                            PropertyFactoryUtil.forName("entity").eq(entityName));
+            List<Object> listEntiry = EntityLocksLocalServiceUtil.dynamicQuery(query);
+            if (!listEntiry.isEmpty())
+            {
+                for (Object object : listEntiry)
+                {
+                    lockObj = (EntityLocks) object;
+                }
+            }
+            logger.debug("Reading the EntityLocks record with ID: " + lockIndex);
+        }
+        catch (Exception e)
+        {
+            logger.error("Error while getting the EntityLocks record with ID: " + lockIndex + " - " + e.getMessage());
+        }
+        return lockObj;
+    }
+}

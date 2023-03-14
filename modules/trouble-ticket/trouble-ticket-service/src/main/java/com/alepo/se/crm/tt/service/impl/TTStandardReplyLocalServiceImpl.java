@@ -40,9 +40,8 @@ import org.osgi.service.component.annotations.Component;
 public class TTStandardReplyLocalServiceImpl
 	extends TTStandardReplyLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TTStandardReplyLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil</code>.
-	 */
-}
+    public TTStandardReply getTTStandardReplyByTitle(String title) throws SystemException
+    {
+        return ttStandardReplyPersistence.fetchByTitle(title);
+    }
+}

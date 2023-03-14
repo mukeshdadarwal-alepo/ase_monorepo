@@ -40,9 +40,14 @@ import org.osgi.service.component.annotations.Component;
 public class TTSubcategoryDeptLocalServiceImpl
 	extends TTSubcategoryDeptLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TTSubcategoryDeptLocalServiceUtil</code>.
-	 */
-}
+    public List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex) throws SystemException
+    {
+        return this.ttSubcategoryDeptPersistence.findBySubCategoryDepartment(subcategoryIndex);
+    }
+
+
+    public List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex) throws SystemException
+    {
+        return this.ttSubcategoryDeptPersistence.findByCategoryDepartment(categoryIndex);
+    }
+}

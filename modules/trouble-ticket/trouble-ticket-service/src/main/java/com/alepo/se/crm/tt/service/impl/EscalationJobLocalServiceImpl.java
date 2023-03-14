@@ -40,9 +40,8 @@ import org.osgi.service.component.annotations.Component;
 public class EscalationJobLocalServiceImpl
 	extends EscalationJobLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.EscalationJobLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil</code>.
-	 */
-}
+    public EscalationJob findByTrroubleTicket(long troubleTicketIndex) throws NoSuchEscalationJobException, SystemException
+    {
+        return this.escalationJobPersistence.findByEscalationJobByTroubleTicket(troubleTicketIndex);
+    }
+}

@@ -39,10 +39,26 @@ import org.osgi.service.component.annotations.Component;
 )
 public class TroubleTicketCategoryLocalServiceImpl
 	extends TroubleTicketCategoryLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil</code>.
-	 */
-}
+    
+    
+    /**
+     * Returns the TroubleTicketCategory .
+     *
+     * @param ttCategoryName the TroubleTicketCategory name
+     * @return TroubleTicketCategory Object
+     * @throws SystemException the system exception
+     */
+    public TroubleTicketCategory getTroubleTicketCategory(String ttCategoryName) throws SystemException
+    {
+        try
+        {
+            DynamicQuery query = TroubleTicketCategoryLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("ttCategoryName").eq(ttCategoryName));
+            return (TroubleTicketCategory) TroubleTicketCategoryLocalServiceUtil.dynamicQuery(query).get(0);
+        }
+        catch (Exception ex)
+        {
+            return null;
+        }
+    }
+}

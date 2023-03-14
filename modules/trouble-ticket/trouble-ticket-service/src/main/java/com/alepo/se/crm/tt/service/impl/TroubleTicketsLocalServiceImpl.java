@@ -40,9 +40,349 @@ import org.osgi.service.component.annotations.Component;
 public class TroubleTicketsLocalServiceImpl
 	extends TroubleTicketsLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TroubleTicketsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil</code>.
-	 */
-}
+    private static final Log logger = LogFactoryUtil.getLog(TroubleTicketsLocalServiceImpl.class);
+
+
+    public TroubleTickets addTroubleTickets(TroubleTickets troubleTicket) throws SystemException
+    {
+        TroubleTickets ticket = null;
+        try
+        {
+            String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
+            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            {
+                try
+                {
+                    Subscriber u = SubscriberLocalServiceUtil.getSubscriber(troubleTicket.getSubscriberIndex());
+                    userId = u.getSubscriberId();
+                }
+                catch (Exception e)
+                {
+                    LogFactoryUtil.getLog(this.getClass()).error(e);
+                }
+            }
+            DynamicQuery subcategoryQuery = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(troubleTicket.getTtCategoryIndex()))
+                    .add(PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(troubleTicket.getTtSubCategoryIndex()));
+            List<Object> subcategoryList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(subcategoryQuery);
+            if (subcategoryList.size() > 0)
+            {
+                setAssignedAffiliate(troubleTicket, (TroubleTicketSubcategory) subcategoryList.get(0));
+                // Updating sub category index if 0
+                if (troubleTicket.getTtSubCategoryIndex() == 0)
+                {
+                    troubleTicket.setTtSubCategoryIndex(((TroubleTicketSubcategory) subcategoryList.get(0)).getTtSubcategoryIndex());
+                }
+                // Updating priority if 0
+                if (troubleTicket.getPriority() == 0)
+                {
+                    troubleTicket.setPriority(GetterUtil.getInteger(((TroubleTicketSubcategory) subcategoryList.get(0)).getTtSubcategoryPriority()));
+                }
+                // Updating TicketDueDate if null
+                if (troubleTicket.getTicketDueDate() == null)
+                {
+                    Calendar cal = Calendar.getInstance();
+                    cal.add(Calendar.HOUR, ((TroubleTicketSubcategory) subcategoryList.get(0)).getEstimatedHoursToClose());
+                    troubleTicket.setTicketDueDate(cal.getTime());
+                }
+                // Updating TicketDueDate if null
+                if (StringUtils.isEmpty(troubleTicket.getSeverity()))
+                {
+                    troubleTicket.setSeverity(((TroubleTicketSubcategory) subcategoryList.get(0)).getTtSubcategorySeverity());
+                }
+            }
+            else
+            {
+                LogFactoryUtil.getLog(this.getClass()).warn("It seems that there is no category with specified index.");
+            }
+            troubleTicket.setCreatedBy(userId);
+            troubleTicket.setCreateDate(new Date());
+            troubleTicket.setLastModify(new Date());
+            TroubleTicketsHistory history = getHistory(troubleTicket);
+            ticket = super.addTroubleTickets(troubleTicket);
+            TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history);
+            createEscalationJob(ticket);
+        }
+        catch (RuntimeException e)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(e);
+        }
+        catch (Exception e)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(e);
+        }
+        return ticket;
+    }
+
+
+    private void setAssignedAffiliate(TroubleTickets troubleTicket, TroubleTicketSubcategory troubleTicketSubcategory)
+            throws PortalException, SystemException
+    {
+        String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
+        if (troubleTicket.getTtSubCategoryIndex() != 0)
+        {
+            troubleTicketSubcategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(troubleTicket.getTtSubCategoryIndex());
+        }
+        if (!userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM) || !troubleTicketSubcategory.getAssignToAffiliate())
+        {
+            return;
+        }
+        long affIndex = SubscriberDetailLocalServiceUtil.getSubscriberDetail(troubleTicket.getSubscriberIndex()).getAffiliateIndex();
+        if (affIndex != 0l)
+        {
+            troubleTicket.setAssignedAffiliateIndex(affIndex);
+            troubleTicket.setUserGroupIndex(0);
+        }
+    }
+
+
+    private void createEscalationJob(TroubleTickets ticket) throws SystemException
+    {
+        long categoryIndex = ticket.getTtCategoryIndex();
+        long subCategoryIndex = ticket.getTtSubCategoryIndex();
+        List<TroubleTicketEscalationRule> listOfEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil
+                .getEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex);
+        if (listOfEscalationRule != null && !CollectionUtils.isEmpty(listOfEscalationRule))
+        {
+            TroubleTicketEscalationRule ruleObj = listOfEscalationRule.get(0);
+            EscalationJob escalationJob = EscalationJobLocalServiceUtil
+                    .createEscalationJob(CounterLocalServiceUtil.increment(EscalationJob.class.getName()));
+            escalationJob.setTroubleTicketIndex(ticket.getTroubleTicketIndex());
+            escalationJob.setCreateDate(ticket.getCreateDate());
+            escalationJob.setCreatedBy(ticket.getCreatedBy());
+            escalationJob.setUpdateDate(ticket.getCreateDate());
+            escalationJob.setEscalationDate(DateUtils.addHours(ticket.getCreateDate(), ruleObj.getEscalationTime()));
+            escalationJob.setTroubleTicketEscalationRuleIndex(ruleObj.getTroubleTicketEscalationRuleIndex());
+            EscalationJob escalationJobDB = EscalationJobLocalServiceUtil.addEscalationJob(escalationJob);
+            logger.info("Escalation Job : " + escalationJobDB);
+        }
+    }
+
+
+    private void updateEscalationJob(TroubleTickets ticket, TroubleTickets oldticketObj) throws SystemException
+    {
+        try
+        {
+            if (2 != ticket.getStatus() || 99 != ticket.getStatus())
+            {
+                updateJobByCategoryOrSubCategoryChange(ticket, oldticketObj);
+            }
+            if (2 == ticket.getStatus() || 99 == ticket.getStatus())
+            {
+                logger.info("Ticket status change to Resolved or Closed.");
+                EscalationJob escalationJob = EscalationJobLocalServiceUtil.findByTrroubleTicket(ticket.getTroubleTicketIndex());
+                if (escalationJob != null)
+                {
+                    logger.info("Remove Escalation Job on Ticket Resolved or Closed : " + escalationJob);
+                    EscalationJobLocalServiceUtil.deleteEscalationJob(escalationJob);
+                }
+            }
+        }
+        catch (NoSuchEscalationJobException nSExp)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(nSExp);
+        }
+        catch (NullPointerException e)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(e);
+        }
+    }
+
+
+    /**
+     * @param ticket
+     * @param oldticketObj
+     * @throws SystemException
+     * @throws NoSuchEscalationJobException
+     */
+    private void updateJobByCategoryOrSubCategoryChange(TroubleTickets ticket, TroubleTickets oldticketObj)
+            throws SystemException, NoSuchEscalationJobException
+    {
+        if (oldticketObj.getTtCategoryIndex() != ticket.getTtCategoryIndex()
+                || oldticketObj.getTtSubCategoryIndex() != ticket.getTtSubCategoryIndex())
+        {
+            List<TroubleTicketEscalationRule> listOfEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil
+                    .getEscalationRuleByCategoryAndSubCategory(ticket.getTtCategoryIndex(), ticket.getTtSubCategoryIndex());
+            if (listOfEscalationRule != null && !listOfEscalationRule.isEmpty())
+            {
+                logger.info("Update Escalation Job With Next Escalation Rule");
+                EscalationJob escalationJob = EscalationJobLocalServiceUtil.findByTrroubleTicket(ticket.getTroubleTicketIndex());
+                for (TroubleTicketEscalationRule rule : listOfEscalationRule)
+                {
+                    Date addHours = DateUtils.addHours(ticket.getCreateDate(), rule.getEscalationTime());
+                    logger.info("Add Hours : " + addHours);
+                    logger.info("New Date : " + new Date());
+                    if (addHours.after(new Date()))
+                    {
+                        logger.info("New Rule Found : " + rule.getTroubleTicketEscalationRuleIndex());
+                        escalationJob.setUpdateDate(new Date());
+                        escalationJob.setEscalationDate(addHours);
+                        escalationJob.setTroubleTicketEscalationRuleIndex(rule.getTroubleTicketEscalationRuleIndex());
+                        EscalationJob escalationJobDB = EscalationJobLocalServiceUtil.updateEscalationJob(escalationJob);
+                        logger.info("Updated Escalation Job : " + escalationJobDB);
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+
+    public TroubleTickets getTroubleTickets(long troubleTicketIndex) throws PortalException, SystemException
+    {
+        TroubleTickets ticket = super.getTroubleTickets(troubleTicketIndex);
+        try
+        {
+            DynamicQuery q = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("primaryKey.troubleTicketIndex").eq(troubleTicketIndex));
+            List<Object> historyList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(q, 0, 1);
+            if (historyList == null || historyList.size() == 0)
+            {
+                TroubleTicketsHistory history = getHistory(ticket);
+                history.setHistoryDate(ticket.getCreateDate());
+                history.setUpdatedBy(ticket.getCreatedBy());
+                // TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history);
+            }
+        }
+        catch (Exception e)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(e);
+        }
+        return ticket;
+    }
+
+
+    @Override
+    public TroubleTickets updateTroubleTickets(TroubleTickets troubleTicket) throws SystemException
+    {
+        if (troubleTicket.getOldStatus() != troubleTicket.getStatus())
+        {
+            LogFactoryUtil.getLog(this.getClass())
+                    .debug("Status is changes [ OldStatus: " + troubleTicket.getOldStatus() + ", newStatus: " + troubleTicket.getStatus());
+            troubleTicket.setLastStatusUpdateTime(new Date());
+        }
+        troubleTicket.setLastModify(new Date());
+        DynamicQuery ticketDynamicQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicket.getTroubleTicketIndex()));
+        List<TroubleTickets> oldTicketList = (List) TroubleTicketsLocalServiceUtil.dynamicQuery(ticketDynamicQuery);
+        TroubleTickets oldticketObj = (TroubleTickets) oldTicketList.get(0).clone();
+        TroubleTickets ticket = super.updateTroubleTickets(troubleTicket);
+        updateEscalationJob(ticket, oldticketObj);
+        TroubleTicketsHistory history = getHistory(ticket);
+        TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history);
+        try
+        {
+            EntityLocksLocalServiceUtil.deleteEntityLocks(TroubleTickets.class.getName(), troubleTicket.getTroubleTicketIndex());
+        }
+        catch (Exception e)
+        {
+            logger.warn("No lock present on the TroubleTickets entity for TroubleTicketIndex" + troubleTicket.getTroubleTicketIndex());
+        }
+        return ticket;
+    }
+
+
+    public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
+    {
+        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil.createTroubleTicketsHistory(/* TODO: FIX PRIMARY KEY*/);
+        try
+        {
+            Map<String, Method> ticketMethod = UIHelper.getGetterMethodsFromObject(troubleTicket);
+            Map<String, Method> ticketHistoryMethod = AjaxHelper.getSetterMethods(TroubleTicketsHistory.class);
+            for (Entry<String, Method> e : ticketMethod.entrySet())
+            {
+                try
+                {
+                    if (!e.getKey().equalsIgnoreCase("primaryKey") && ticketHistoryMethod.get(e.getKey()) != null)
+                    {
+                        history.getClass().getMethod(ticketHistoryMethod.get(e.getKey()).getName(), e.getValue().getReturnType()).invoke(history,
+                                e.getValue().invoke(troubleTicket));
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LogFactoryUtil.getLog(this.getClass()).debug("Failed to Invoke Method: " + e.getKey() + "[" + ex.getMessage() + "]");
+                }
+            }
+            String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
+            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            {
+                try
+                {
+                    Subscriber u = SubscriberLocalServiceUtil.getSubscriber(troubleTicket.getSubscriberIndex());
+                    userId = u.getSubscriberId();
+                }
+                catch (Exception e)
+                {
+                }
+            }
+            history.setHistoryDate(new Date());
+            history.setUpdatedBy(userId);
+        }
+        catch (Exception e)
+        {
+            LogFactoryUtil.getLog(this.getClass()).error(e);
+        }
+        return history;
+    }
+
+
+    public Integer getTroubleTicketCount(long subscriberIndex)
+    {
+        return getTroubleTicketCount(subscriberIndex, -1);
+    }
+
+
+    public Integer getTroubleTicketCount(long subscriberIndex, int status)
+    {
+        try
+        {
+            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
+            query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
+            if (status != -1)
+            {
+                query.add(PropertyFactoryUtil.forName("status").eq(status));
+            }
+            query.setProjection(ProjectionFactoryUtil.count("troubleTicketIndex"));
+            List<Object> list = TroubleTicketsLocalServiceUtil.dynamicQuery(query);
+            if (list != null)
+            {
+                return (Integer) list.get(0);
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.error(ex);
+        }
+        return 0;
+    }
+
+
+    /**
+     * This method return subscriber trouble ticket open count.
+     * 
+     * @param subscriberIndex
+     * @return
+     */
+    public Integer getOpenTroubleTicketCountOfSubscriber(long subscriberIndex)
+    {
+        try
+        {
+            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
+            query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
+            query.add(PropertyFactoryUtil.forName("status").ne(99));
+            query.setProjection(ProjectionFactoryUtil.count("troubleTicketIndex"));
+            List<Object> list = TroubleTicketsLocalServiceUtil.dynamicQuery(query);
+            if (list != null && !list.isEmpty())
+            {
+                return (Integer) list.get(0);
+            }
+        }
+        catch (SystemException sysExcp)
+        {
+            logger.debug(sysExcp.getCause());
+            logger.error("Unable to fetch trouble ticket open count : " + sysExcp);
+        }
+        return 0;
+    }
+}

@@ -40,9 +40,28 @@ import org.osgi.service.component.annotations.Component;
 public class AppliedEscalationRuleLocalServiceImpl
 	extends AppliedEscalationRuleLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalServiceUtil</code>.
-	 */
-}
+    public List<AppliedEscalationRule> findByTroubleTicket(long troubleTicketIndex) throws SystemException
+    {
+        return this.appliedEscalationRulePersistence.findByEscalationByTroubleTicket(troubleTicketIndex);
+    }
+
+
+    public int getAppliedEscalationRuleCount(long troubleTicketIndex)
+    {
+        int count = 0;
+        try
+        {
+            List<AppliedEscalationRule> list = findByTroubleTicket(troubleTicketIndex);
+            if (list != null && !list.isEmpty())
+            {
+                count = list.size();
+            }
+            return count;
+        }
+        catch (SystemException e)
+        {
+            count = 0;
+        }
+        return count;
+    }
+}

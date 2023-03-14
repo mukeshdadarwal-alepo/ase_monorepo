@@ -40,9 +40,29 @@ import org.osgi.service.component.annotations.Component;
 public class TroubleTicketEscalationRuleLocalServiceImpl
 	extends TroubleTicketEscalationRuleLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil</code>.
-	 */
-}
+    public List<TroubleTicketEscalationRule> findByEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
+            throws SystemException
+    {
+        return this.troubleTicketEscalationRulePersistence.findByEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex);
+    }
+
+
+    /**
+     * 
+     * @return Escalation rule with combination of Category & Sub category and Category & any.
+     * @throws SystemException
+     */
+    @SuppressWarnings({"rawtypes", "unchecked"})
+    @Override
+    public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
+            throws SystemException
+    {
+        DynamicQuery dynamicQuery = TroubleTicketEscalationRuleLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("categoryIndex").eq(categoryIndex)).add(RestrictionsFactoryUtil
+                        .or(RestrictionsFactoryUtil.eq("subCategoryIndex", subCategoryIndex), RestrictionsFactoryUtil.eq("subCategoryIndex", -1L)));
+        dynamicQuery.addOrder(OrderFactoryUtil.asc("escalationTime"));
+        List<TroubleTicketEscalationRule> troubleTicketEscalationRuleList = (List) TroubleTicketEscalationRuleLocalServiceUtil
+                .dynamicQuery(dynamicQuery);
+        return troubleTicketEscalationRuleList;
+    }
+}
