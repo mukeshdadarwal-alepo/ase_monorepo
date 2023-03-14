@@ -42,20 +42,14 @@ public class TroubleTicketsLocalServiceWrapper
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.tt.model.TroubleTickets addTroubleTickets(
-		com.alepo.se.crm.tt.model.TroubleTickets troubleTickets) {
-
-		return _troubleTicketsLocalService.addTroubleTickets(troubleTickets);
-	}
-
-	@Override
-	public com.alepo.se.crm.tt.model.TroubleTickets addTroubleTickets(
-			com.alepo.se.crm.tt.model.TroubleTickets troubleTicket)
+			com.alepo.se.crm.tt.model.TroubleTickets troubleTickets)
 		throws com.liferay.portal.kernel.exception.SystemException {
 
-		return _troubleTicketsLocalService.addTroubleTickets(troubleTicket);
+		return _troubleTicketsLocalService.addTroubleTickets(troubleTickets);
 	}
 
 	/**
@@ -243,7 +237,7 @@ public class TroubleTicketsLocalServiceWrapper
 	}
 
 	@Override
-	public TroubleTicketsHistory getHistory(
+	public com.alepo.se.crm.tt.model.TroubleTicketsHistory getHistory(
 		com.alepo.se.crm.tt.model.TroubleTickets troubleTicket) {
 
 		return _troubleTicketsLocalService.getHistory(troubleTicket);
@@ -319,16 +313,6 @@ public class TroubleTicketsLocalServiceWrapper
 			troubleTicketIndex);
 	}
 
-	@Override
-	public com.alepo.se.crm.tt.model.TroubleTickets getTroubleTickets(
-			long troubleTicketIndex)
-		throws com.liferay.portal.kernel.exception.PortalException,
-			   com.liferay.portal.kernel.exception.SystemException {
-
-		return _troubleTicketsLocalService.getTroubleTickets(
-			troubleTicketIndex);
-	}
-
 	/**
 	 * Returns a range of all the trouble ticketses.
 	 *
@@ -366,20 +350,14 @@ public class TroubleTicketsLocalServiceWrapper
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was updated
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.tt.model.TroubleTickets updateTroubleTickets(
-		com.alepo.se.crm.tt.model.TroubleTickets troubleTickets) {
-
-		return _troubleTicketsLocalService.updateTroubleTickets(troubleTickets);
-	}
-
-	@Override
-	public com.alepo.se.crm.tt.model.TroubleTickets updateTroubleTickets(
-			com.alepo.se.crm.tt.model.TroubleTickets troubleTicket)
+			com.alepo.se.crm.tt.model.TroubleTickets troubleTickets)
 		throws com.liferay.portal.kernel.exception.SystemException {
 
-		return _troubleTicketsLocalService.updateTroubleTickets(troubleTicket);
+		return _troubleTicketsLocalService.updateTroubleTickets(troubleTickets);
 	}
 
 	@Override

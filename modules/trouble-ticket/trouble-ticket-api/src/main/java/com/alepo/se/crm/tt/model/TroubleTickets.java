@@ -56,4 +56,20 @@ public interface TroubleTickets extends PersistedModel, TroubleTicketsModel {
 
 		};
 
+	public void setOldStatus(int oldStatus);
+
+	public int getOldStatus();
+
+	public String getDepartmentName();
+
+	public String getTicketPriority();
+
+	public String getTicketStatus();
+
+	public String getTicketOldStatus();
+
+	public String getCategory();
+
+	public String getSubCategory();
+
 }

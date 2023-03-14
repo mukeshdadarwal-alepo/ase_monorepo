@@ -433,6 +433,11 @@ public class TroubleTicketsWrapper
 		return model.getAssignedAffiliateIndex();
 	}
 
+	@Override
+	public String getCategory() {
+		return model.getCategory();
+	}
+
 	/**
 	 * Returns the create date of this trouble tickets.
 	 *
@@ -653,6 +658,11 @@ public class TroubleTicketsWrapper
 		return model.getCustomField9();
 	}
 
+	@Override
+	public String getDepartmentName() {
+		return model.getDepartmentName();
+	}
+
 	/**
 	 * Returns the external comments of this trouble tickets.
 	 *
@@ -743,6 +753,11 @@ public class TroubleTicketsWrapper
 		return model.getMobile();
 	}
 
+	@Override
+	public int getOldStatus() {
+		return model.getOldStatus();
+	}
+
 	/**
 	 * Returns the primary key of this trouble tickets.
 	 *
@@ -813,6 +828,11 @@ public class TroubleTicketsWrapper
 		return model.getStatus();
 	}
 
+	@Override
+	public String getSubCategory() {
+		return model.getSubCategory();
+	}
+
 	/**
 	 * Returns the subscriber index of this trouble tickets.
 	 *
@@ -843,6 +863,11 @@ public class TroubleTicketsWrapper
 		return model.getTicketDueDate();
 	}
 
+	@Override
+	public String getTicketOldStatus() {
+		return model.getTicketOldStatus();
+	}
+
 	/**
 	 * Returns the ticket owner of this trouble tickets.
 	 *
@@ -851,6 +876,16 @@ public class TroubleTicketsWrapper
 	@Override
 	public String getTicketOwner() {
 		return model.getTicketOwner();
+	}
+
+	@Override
+	public String getTicketPriority() {
+		return model.getTicketPriority();
+	}
+
+	@Override
+	public String getTicketStatus() {
+		return model.getTicketStatus();
 	}
 
 	/**
@@ -1266,6 +1301,11 @@ public class TroubleTicketsWrapper
 	@Override
 	public void setMobile(long mobile) {
 		model.setMobile(mobile);
+	}
+
+	@Override
+	public void setOldStatus(int oldStatus) {
+		model.setOldStatus(oldStatus);
 	}
 
 	/**

@@ -29,7 +29,6 @@ import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketsLocalServiceBaseImpl;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
-import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -321,8 +320,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
 
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
-        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil
-                .createTroubleTicketsHistory(0L);
+        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil.createTroubleTicketsHistory(0L);
         try
         {
             Map<String, Method> ticketMethod = UIHelper.getGetterMethodsFromObject(troubleTicket);
@@ -343,7 +341,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                 }
             }
             String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
-            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            if (userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
             {
                 try
                 {

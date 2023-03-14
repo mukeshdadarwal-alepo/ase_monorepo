@@ -56,17 +56,13 @@ public class TroubleTicketsLocalServiceUtil {
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was added
+	 * @throws SystemException
 	 */
 	public static TroubleTickets addTroubleTickets(
-		TroubleTickets troubleTickets) {
-
-		return getService().addTroubleTickets(troubleTickets);
-	}
-
-	public static TroubleTickets addTroubleTickets(TroubleTickets troubleTicket)
+			TroubleTickets troubleTickets)
 		throws SystemException {
 
-		return getService().addTroubleTickets(troubleTicket);
+		return getService().addTroubleTickets(troubleTickets);
 	}
 
 	/**
@@ -223,7 +219,7 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
-	public static TroubleTicketsHistory getHistory(
+	public static com.alepo.se.crm.tt.model.TroubleTicketsHistory getHistory(
 		TroubleTickets troubleTicket) {
 
 		return getService().getHistory(troubleTicket);
@@ -291,12 +287,6 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getTroubleTickets(troubleTicketIndex);
 	}
 
-	public static TroubleTickets getTroubleTickets(long troubleTicketIndex)
-		throws PortalException, SystemException {
-
-		return getService().getTroubleTickets(troubleTicketIndex);
-	}
-
 	/**
 	 * Returns a range of all the trouble ticketses.
 	 *
@@ -330,18 +320,13 @@ public class TroubleTicketsLocalServiceUtil {
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was updated
+	 * @throws SystemException
 	 */
 	public static TroubleTickets updateTroubleTickets(
-		TroubleTickets troubleTickets) {
-
-		return getService().updateTroubleTickets(troubleTickets);
-	}
-
-	public static TroubleTickets updateTroubleTickets(
-			TroubleTickets troubleTicket)
+			TroubleTickets troubleTickets)
 		throws SystemException {
 
-		return getService().updateTroubleTickets(troubleTicket);
+		return getService().updateTroubleTickets(troubleTickets);
 	}
 
 	public static TroubleTicketsLocalService getService() {

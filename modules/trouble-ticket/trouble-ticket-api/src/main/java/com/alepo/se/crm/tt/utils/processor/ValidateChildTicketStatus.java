@@ -1,0 +1,60 @@
+package com.alepo.se.crm.tt.utils.processor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.List;
+public class ValidateChildTicketStatus extends RequestProcessorAbstract
+{
+    public ValidateChildTicketStatus() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+        int ttIndex = GetterUtil.getInteger(ctx.getValue("troubleTicketIndex").toString(), 0);
+        int ttStatus = GetterUtil.getInteger(ctx.getStringValue("status"));
+        // ttStatus 99 == close
+        if (ttIndex != 0 && ttStatus == 99)
+        {
+            try
+            {
+                // checking child ticket status if any.
+                DynamicQuery childTicketQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("masterTicketId").eq(ttIndex));
+                List<Object> childTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(childTicketQuery);
+                if (childTicketList.size() > 0)
+                {
+                    for (Object object : childTicketList)
+                    {
+                        TroubleTickets ttObject = (TroubleTickets) object;
+                        if (ttObject.getStatus() != 99)
+                        {
+                            logger_.debug("Child Ticket Ticket number " + ttObject.getTroubleTicketIndex() + " status not closed.");
+                            response.setStatusKey(operation, TroubleTicketErrorKeys.KEY_FAILED_TO_UPDATE_TICKET_CHILD_STATUS);
+                            break;
+                        }
+                    }
+                }
+            }
+            catch (SystemException e)
+            {
+                logger_.error("Error is checking child ticket status " + e);
+                response.setStatusKey(operation, TroubleTicketErrorKeys.KEY_FAILED_TO_UPDATE_TICKET);
+            }
+        }
+        return response;
+    }
+}

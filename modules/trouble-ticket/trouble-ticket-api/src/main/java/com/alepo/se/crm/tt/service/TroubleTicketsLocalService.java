@@ -15,6 +15,7 @@
 package com.alepo.se.crm.tt.service;
 
 import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -72,11 +73,10 @@ public interface TroubleTicketsLocalService
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public TroubleTickets addTroubleTickets(TroubleTickets troubleTickets);
-
-	public TroubleTickets addTroubleTickets(TroubleTickets troubleTicket)
+	public TroubleTickets addTroubleTickets(TroubleTickets troubleTickets)
 		throws SystemException;
 
 	/**
@@ -252,10 +252,6 @@ public interface TroubleTicketsLocalService
 	public TroubleTickets getTroubleTickets(long troubleTicketIndex)
 		throws PortalException, SystemException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public TroubleTickets getTroubleTickets(long troubleTicketIndex)
-		throws PortalException, SystemException;
-
 	/**
 	 * Returns a range of all the trouble ticketses.
 	 *
@@ -287,11 +283,10 @@ public interface TroubleTicketsLocalService
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTickets);
-
-	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTicket)
+	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTickets)
 		throws SystemException;
 
 }

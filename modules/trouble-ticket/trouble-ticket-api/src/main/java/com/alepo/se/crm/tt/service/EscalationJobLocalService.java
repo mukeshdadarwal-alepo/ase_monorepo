@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
 import com.alepo.se.crm.tt.model.EscalationJob;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;

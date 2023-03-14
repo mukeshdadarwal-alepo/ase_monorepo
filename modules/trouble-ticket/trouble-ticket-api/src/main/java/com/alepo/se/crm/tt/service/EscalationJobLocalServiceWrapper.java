@@ -230,8 +230,8 @@ public class EscalationJobLocalServiceWrapper
 	@Override
 	public com.alepo.se.crm.tt.model.EscalationJob findByTrroubleTicket(
 			long troubleTicketIndex)
-		throws com.liferay.portal.kernel.exception.SystemException,
-			   NoSuchEscalationJobException {
+		throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _escalationJobLocalService.findByTrroubleTicket(
 			troubleTicketIndex);

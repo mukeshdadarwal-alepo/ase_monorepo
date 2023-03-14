@@ -97,10 +97,13 @@ public abstract class TroubleTicketsLocalServiceBaseImpl
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public TroubleTickets addTroubleTickets(TroubleTickets troubleTickets) {
+	public TroubleTickets addTroubleTickets(TroubleTickets troubleTickets)
+		throws SystemException {
+
 		troubleTickets.setNew(true);
 
 		return troubleTicketsPersistence.update(troubleTickets);
@@ -379,10 +382,13 @@ public abstract class TroubleTicketsLocalServiceBaseImpl
 	 *
 	 * @param troubleTickets the trouble tickets
 	 * @return the trouble tickets that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTickets) {
+	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTickets)
+		throws SystemException {
+
 		return troubleTicketsPersistence.update(troubleTickets);
 	}
 

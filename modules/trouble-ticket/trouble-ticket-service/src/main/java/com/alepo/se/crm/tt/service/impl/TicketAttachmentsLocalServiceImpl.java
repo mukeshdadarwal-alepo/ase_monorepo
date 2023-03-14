@@ -18,7 +18,10 @@ import com.alepo.se.crm.tt.model.TicketAttachments;
 import com.alepo.se.crm.tt.service.base.TicketAttachmentsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 

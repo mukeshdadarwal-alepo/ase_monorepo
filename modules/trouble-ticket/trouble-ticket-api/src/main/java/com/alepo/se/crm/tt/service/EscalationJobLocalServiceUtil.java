@@ -210,7 +210,8 @@ public class EscalationJobLocalServiceUtil {
 	}
 
 	public static EscalationJob findByTrroubleTicket(long troubleTicketIndex)
-		throws NoSuchEscalationJobException, SystemException {
+		throws com.alepo.se.crm.tt.exception.NoSuchEscalationJobException,
+			   SystemException {
 
 		return getService().findByTrroubleTicket(troubleTicketIndex);
 	}
