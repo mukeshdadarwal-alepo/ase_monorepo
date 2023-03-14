@@ -1,0 +1,10 @@
+Bundle-Name: trouble-ticket-api
+Bundle-SymbolicName: com.alepo.se.crm.tt.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.tt.exception,\
+	com.alepo.se.crm.tt.model,\
+	com.alepo.se.crm.tt.service,\
+	com.alepo.se.crm.tt.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../trouble-ticket-service/service.xml

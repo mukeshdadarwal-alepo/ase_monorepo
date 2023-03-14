@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:trouble-ticket:trouble-ticket-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../trouble-ticket-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.tt"
