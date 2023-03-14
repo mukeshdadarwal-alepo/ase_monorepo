@@ -53,6 +53,12 @@ dependencies {
 
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
 	compileOnly 'commons-lang:commons-lang:2.6'
+	compile 'jakarta.activation:jakarta.activation-api:2.0.1'
+    compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
+	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
+	compileOnly 'javax.xml:jaxrpc-api:1.1'
+	compileOnly 'org.apache.axis:axis:1.4'
+	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
 	compileOnly project(":modules:administrator:administrator-api")
     compileOnly project(":modules:subscriber-management:subscriber-management-api")

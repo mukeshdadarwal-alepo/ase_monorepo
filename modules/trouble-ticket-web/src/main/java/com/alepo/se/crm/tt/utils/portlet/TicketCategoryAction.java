@@ -2,7 +2,6 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.tt.utils.portlet;
-import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
@@ -14,6 +13,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -25,21 +25,30 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 import javax.portlet.ActionRequest;
+
+
 /**
  * 
- * The class TicketCategoryAction handles all the operations for trouble ticket category screens(add/update/delete/list).
+ * The class TicketCategoryAction handles all the operations for trouble ticket category
+ * screens(add/update/delete/list).
  * 
  */
 public class TicketCategoryAction extends GenericCRUDPortlet
 {
+
     private static Log logger = LogFactoryUtil.getLog(TicketCategoryAction.class);
-    /** Deletes the record from troubleticketcategory, troubleticketsubcategory and ttsubcategorydept table if the record is not pre-configured in trouble ticket or else 
-     * it deletes the non-configured categories and shows the message for failure records.
-	 *
+
+
+    /**
+     * Deletes the record from troubleticketcategory, troubleticketsubcategory and
+     * ttsubcategorydept table if the record is not pre-configured in trouble ticket or
+     * else it deletes the non-configured categories and shows the message for failure
+     * records.
+     *
      * @param ActionRequest
      * @param Class
      * @return ActionResponseClass
-     * @throws Exception 
+     * @throws Exception
      * 
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -71,13 +80,13 @@ public class TicketCategoryAction extends GenericCRUDPortlet
                 List<Object> dependentTicketList = TroubleTicketsLocalServiceUtil.dynamicQuery(getTTByCategoryIndex);
                 if (dependentTicketList.size() == 0)
                 {
-                    TroubleTicketCategoryLocalServiceUtil.deleteTroubleTicketCategory(TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(categoryIndex));
+                    TroubleTicketCategoryLocalServiceUtil
+                            .deleteTroubleTicketCategory(TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(categoryIndex));
                     TroubleTicketUtil.getInstance().deleteCategoryReferences(categoryIndex, "Category");
                 }
                 else
                 {
-                    logger.debug(
-                            "The category with index: " + categoryIndex + " is configured in trouble ticket. Hence could not delete");
+                    logger.debug("The category with index: " + categoryIndex + " is configured in trouble ticket. Hence could not delete");
                     hasDependency = true;
                 }
                 if (hasDependency)
@@ -86,7 +95,7 @@ public class TicketCategoryAction extends GenericCRUDPortlet
                 }
                 else
                 {
-                    response.setStatusKey("Delete_Category", KEY_SUCCESS);
+                    response.setStatusKey("Delete_Category", BasicErrorCodes.KEY_SUCCESS);
                 }
             }
             else
@@ -117,7 +126,7 @@ public class TicketCategoryAction extends GenericCRUDPortlet
                 }
                 else
                 {
-                    response.setStatusKey("Delete_Subcategory", KEY_SUCCESS);
+                    response.setStatusKey("Delete_Subcategory", BasicErrorCodes.KEY_SUCCESS);
                 }
             }
         }
@@ -127,7 +136,7 @@ public class TicketCategoryAction extends GenericCRUDPortlet
             logger.trace(e);
             response.setStatusKey("Delete Category/SubCategory ", TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_CATEGORY_SUBCATEGORY);
         }
-        catch (PortalException | SystemException e)
+        catch (PortalException e)
         {
             logger.error(e.getMessage());
             logger.trace(e);

@@ -2,6 +2,7 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.tt.utils.portlet;
+
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -12,8 +13,8 @@ import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
 import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.se.utils.io.FileUtils;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -24,6 +25,7 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -31,13 +33,21 @@ import java.util.List;
 import java.util.Map;
 
 import javax.portlet.ActionRequest;
+import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.servlet.http.HttpServletResponse;
 import javax.xml.bind.DatatypeConverter;
+
+import org.apache.commons.io.FileUtils;
+
+
 public class TroubleTicektAction extends TroubleTicketUtilsAction
 {
+
     protected static final Log logger = LogFactoryUtil.getLog(TroubleTicektAction.class);
+
+
     public ActionResponseClass fileUpload(ActionRequest req)
     {
         ActionResponseClass response = new ActionResponseClass();
@@ -72,8 +82,8 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
                 }
                 if (allowedFileContentLength > 0 && allowedFileContentLength < contentLength)
                 {
-                	float allowedLengthInKB = Long.valueOf(allowedFileContentLength)/1024;
-            		float actualLengthInKB = Long.valueOf(contentLength)/1024;
+                    float allowedLengthInKB = Long.valueOf(allowedFileContentLength) / 1024;
+                    float actualLengthInKB = Long.valueOf(contentLength) / 1024;
                     response.setStatusKey("File Upload ", TroubleTicketErrorKeys.KEY_INVALID_FILE_SIZE, String.valueOf(allowedLengthInKB),
                             String.valueOf(actualLengthInKB));
                     throw new Exception(TroubleTicketErrorKeys.KEY_INVALID_FILE_SIZE);
@@ -111,6 +121,8 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
         }
         return response;
     }
+
+
     /**
      * This method is used to check duplicate file name
      * 
@@ -136,44 +148,56 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
             e.printStackTrace();
         }
     }
+
+
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
-        HttpServletResponse response1 = PortalUtil.getHttpServletResponse(actionResponse);
-        String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
-        if (cmd.equals("downloadFile"))
+        try
         {
-            Long attachmentIndex = GetterUtil.getLong(actionRequest.getParameter("attachmentIndex"));
-            if (attachmentIndex != 0)
+            HttpServletResponse response1 = PortalUtil.getHttpServletResponse(actionResponse);
+            String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+            if (cmd.equals("downloadFile"))
             {
-                TicketAttachments file = TicketAttachmentsLocalServiceUtil.getTicketAttachments(attachmentIndex);
-                response1.setContentType("application/json");
-                String fileLocation = System.getProperty("CATALINA_HOME") + File.separator + "temp" + File.separator;
-                String folderLocation = file.getAttachmentIndex() + "_" + PortalUtil.getUserId(actionRequest);
-                File destination = new File(fileLocation + File.separator + folderLocation);
-                if (!destination.exists())
+                Long attachmentIndex = GetterUtil.getLong(actionRequest.getParameter("attachmentIndex"));
+                if (attachmentIndex != 0)
                 {
-                    boolean directoryCreated = destination.mkdir();
-                    if (!directoryCreated)
+                    TicketAttachments file = TicketAttachmentsLocalServiceUtil.getTicketAttachments(attachmentIndex);
+                    response1.setContentType("application/json");
+                    String fileLocation = System.getProperty("CATALINA_HOME") + File.separator + "temp" + File.separator;
+                    String folderLocation = file.getAttachmentIndex() + "_" + PortalUtil.getUserId(actionRequest);
+                    File destination = new File(fileLocation + File.separator + folderLocation);
+                    if (!destination.exists())
                     {
-                        logger.error("failed to create directory @" + destination.getAbsolutePath());
+                        boolean directoryCreated = destination.mkdir();
+                        if (!directoryCreated)
+                        {
+                            logger.error("failed to create directory @" + destination.getAbsolutePath());
+                        }
                     }
+                    File tempFile = new File(destination, file.getFilename());
+                    FileUtils.writeByteArrayToFile(tempFile, toByteArray(file.getContents()));
+                    super.downloadFile(actionResponse, tempFile.getAbsolutePath().replace("\\", "//"));
                 }
-                File tempFile = new File(destination, file.getFilename());
-                FileUtils.writeByteArrayToFile(tempFile, toByteArray(file.getContents()));
-                super.downloadFile(actionResponse, tempFile.getAbsolutePath().replace("\\", "//"));
+            }
+            else
+            {
+                super.serveResource(actionRequest, actionResponse);
             }
         }
-        else
+        catch (PortalException e)
         {
-            super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
+            logger.error("Failed to process request" + e.getMessage());
         }
     }
+
+
     public static String toHexString(byte[] array)
     {
         return DatatypeConverter.printHexBinary(array);
     }
+
+
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);

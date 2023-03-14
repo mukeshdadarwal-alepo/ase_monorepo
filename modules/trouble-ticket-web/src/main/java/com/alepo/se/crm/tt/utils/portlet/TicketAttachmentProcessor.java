@@ -2,7 +2,6 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.tt.utils.portlet;
-import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -13,7 +12,6 @@ import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TicketAttachmentsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
-import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -33,17 +31,24 @@ import java.util.Iterator;
 import java.util.List;
 
 import javax.xml.bind.DatatypeConverter;
+
+import org.apache.commons.io.FileUtils;
+
+
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
+
     public TicketAttachmentProcessor() throws Exception
     {
         super(null, false);
     }
+
+
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         String beanOperation_ = String.valueOf((ctx.getValue("command")));
         try
         {
@@ -72,6 +77,8 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
+
+
     public DelegateResponse addTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -83,10 +90,10 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             }
             else
             {
-                response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
                 return response;
             }
-            //SER-5893
+            // SER-5893
             long troubleTicketIndex = 0;
             if (ctx.containsKey("troubleTicketIndex"))
             {
@@ -113,59 +120,62 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             outputfilePath += "/Ticket_Attachments/" + tempUploadPath;
             File folder = new File(outputfilePath);
             File[] listOfFiles = folder.listFiles();
-            if (listOfFiles != null) {
-            for (int i = 0; i < listOfFiles.length; i++)
+            if (listOfFiles != null)
             {
-                File file = listOfFiles[i];
-                if (file.isFile())
+                for (int i = 0; i < listOfFiles.length; i++)
                 {
-                    long ticketIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("troubleTicketIndex")));
-                    checkDuplicateFile(file.getName(), ticketIndex);
-                    byte[] contents = FileUtils.readFileToByteArray(file);
-                    TicketAttachments attachment = TicketAttachmentsLocalServiceUtil
-                            .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
-                    attachment.setTicketIndex(entityImpl.getTroubleTicketIndex());
-                    ctx.setValue("TICKETINDEX", attachment.getTicketIndex());
-                    User sysUser = ctx.containsKey("performBy")
-                            ? UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), ctx.getValue("performBy").toString())
-                            : UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), "wsrc");
-                    /*
-                     * START ::new code is added here for tickets uploded from WSRC is not visible to ADMIN
-                     */
-                    if (ctx.getSource().equalsIgnoreCase("Selfcare Portal") || ctx.containsKey("performBy"))
+                    File file = listOfFiles[i];
+                    if (file.isFile())
                     {
-                        attachment.setCreatedBy(sysUser.getScreenName());
-                    }
-                    else
-                    {
-                        attachment.setCreatedBy(SubscriberLocalServiceUtil.getSubscriber(entityImpl.getSubscriberIndex()).getSubscriberId());
-                    }
-                    /*
-                     * END ::new code is added here for tickets uploded from WSRC is not visible to ADMIN
-                     */
-                    attachment.setCreatedDate(new Date());
-                    if (ctx.containsKey("attachmentDescription"))
-                    {
-                        attachment.setDescription(ctx.getValue("attachmentDescription").toString());
-                    }
-                    attachment.setContents(toHexString(contents));
-                    attachment.setFilename(file.getName());
-                    ctx.setValue("FILENAME", attachment.getFilename());
-                    if (ctx.containsKey("contentType"))
-                    {
-                        attachment.setContentType(ctx.getValue("contentType").toString());
-                    }
-                    attachment.setContentLength(contents.length);
-                    TicketAttachmentsLocalServiceUtil.addTicketAttachments(attachment);
-                    boolean isDeleted = file.delete();
-                    if (!isDeleted)
-                    {
-                        logger_.error("Failed to delete attachment file " + file.getAbsolutePath());
+                        long ticketIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("troubleTicketIndex")));
+                        checkDuplicateFile(file.getName(), ticketIndex);
+                        byte[] contents = FileUtils.readFileToByteArray(file);
+                        TicketAttachments attachment = TicketAttachmentsLocalServiceUtil
+                                .createTicketAttachments(CounterLocalServiceUtil.increment(TicketAttachments.class.getName()));
+                        attachment.setTicketIndex(entityImpl.getTroubleTicketIndex());
+                        ctx.setValue("TICKETINDEX", attachment.getTicketIndex());
+                        User sysUser = ctx.containsKey("performBy")
+                                ? UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), ctx.getValue("performBy").toString())
+                                : UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), "wsrc");
+                        /*
+                         * START ::new code is added here for tickets uploded from WSRC is
+                         * not visible to ADMIN
+                         */
+                        if (ctx.getSource().equalsIgnoreCase("Selfcare Portal") || ctx.containsKey("performBy"))
+                        {
+                            attachment.setCreatedBy(sysUser.getScreenName());
+                        }
+                        else
+                        {
+                            attachment.setCreatedBy(SubscriberLocalServiceUtil.getSubscriber(entityImpl.getSubscriberIndex()).getSubscriberId());
+                        }
+                        /*
+                         * END ::new code is added here for tickets uploded from WSRC is
+                         * not visible to ADMIN
+                         */
+                        attachment.setCreatedDate(new Date());
+                        if (ctx.containsKey("attachmentDescription"))
+                        {
+                            attachment.setDescription(ctx.getValue("attachmentDescription").toString());
+                        }
+                        attachment.setContents(toHexString(contents));
+                        attachment.setFilename(file.getName());
+                        ctx.setValue("FILENAME", attachment.getFilename());
+                        if (ctx.containsKey("contentType"))
+                        {
+                            attachment.setContentType(ctx.getValue("contentType").toString());
+                        }
+                        attachment.setContentLength(contents.length);
+                        TicketAttachmentsLocalServiceUtil.addTicketAttachments(attachment);
+                        boolean isDeleted = file.delete();
+                        if (!isDeleted)
+                        {
+                            logger_.error("Failed to delete attachment file " + file.getAbsolutePath());
+                        }
                     }
                 }
             }
-            }
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (AlepoCustomException e)
         {
@@ -185,6 +195,8 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
+
+
     // This method is used to check duplicate file name
     private void checkDuplicateFile(String fileName, long ticketIndex) throws AlepoCustomException
     {
@@ -204,6 +216,8 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             e.printStackTrace();
         }
     }
+
+
     public DelegateResponse deleteTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -217,7 +231,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
                 TicketAttachments ticketAttachments = (TicketAttachments) iterator.next();
                 TicketAttachmentsLocalServiceUtil.deleteTicketAttachments(ticketAttachments);
             }
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (Exception e)
         {
@@ -227,6 +241,8 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
+
+
     public DelegateResponse readTicketAttachment(DelegateContext ctx, DelegateResponse response)
     {
         try
@@ -278,7 +294,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
             {
                 response.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_FAILED_TO_FIND_MESSAGE_RECORD);
             }
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (Exception e)
         {
@@ -288,10 +304,14 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         return response;
     }
+
+
     public String toHexString(byte[] array)
     {
         return DatatypeConverter.printHexBinary(array);
     }
+
+
     public static byte[] toByteArray(String s)
     {
         return DatatypeConverter.parseHexBinary(s);
