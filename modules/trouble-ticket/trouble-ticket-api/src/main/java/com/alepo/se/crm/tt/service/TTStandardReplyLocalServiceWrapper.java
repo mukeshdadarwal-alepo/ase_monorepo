@@ -309,6 +309,14 @@ public class TTStandardReplyLocalServiceWrapper
 			ttStandardReplyIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.tt.model.TTStandardReply getTTStandardReplyByTitle(
+			String title)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ttStandardReplyLocalService.getTTStandardReplyByTitle(title);
+	}
+
 	/**
 	 * Updates the tt standard reply in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

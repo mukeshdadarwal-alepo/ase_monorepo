@@ -203,6 +203,9 @@ public interface TTSubcategoryDeptLocalService
 	public TTSubcategoryDept fetchTTSubcategoryDept(
 		long ttSubcategoryDeptIndex);
 
+	public List<TTSubcategoryDept> findByCategoryDepartment(long categoryIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
@@ -223,6 +226,10 @@ public interface TTSubcategoryDeptLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TTSubcategoryDept> getSubcategoryDept(long subcategoryIndex)
+		throws SystemException;
 
 	/**
 	 * Returns the tt subcategory dept with the primary key.

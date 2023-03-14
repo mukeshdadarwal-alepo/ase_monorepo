@@ -228,6 +228,16 @@ public class EscalationJobLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.tt.model.EscalationJob findByTrroubleTicket(
+			long troubleTicketIndex)
+		throws com.liferay.portal.kernel.exception.SystemException,
+			   NoSuchEscalationJobException {
+
+		return _escalationJobLocalService.findByTrroubleTicket(
+			troubleTicketIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 

@@ -259,6 +259,17 @@ public interface TroubleTicketCategoryLocalService
 		throws PortalException;
 
 	/**
+	 * Returns the TroubleTicketCategory .
+	 *
+	 * @param ttCategoryName the TroubleTicketCategory name
+	 * @return TroubleTicketCategory Object
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TroubleTicketCategory getTroubleTicketCategory(String ttCategoryName)
+		throws SystemException;
+
+	/**
 	 * Updates the trouble ticket category in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>

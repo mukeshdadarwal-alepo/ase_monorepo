@@ -230,6 +230,11 @@ public interface TTReplyDeptLocalService
 	public TTReplyDept getTTReplyDept(long ttReplyDeptIndex)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(
+			long ttStandardReplyIndex)
+		throws SystemException;
+
 	/**
 	 * Returns a range of all the tt reply depts.
 	 *

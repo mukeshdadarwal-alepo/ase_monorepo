@@ -232,6 +232,11 @@ public interface TicketAttachmentsLocalService
 	public TicketAttachments getTicketAttachments(long attachmentIndex)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TicketAttachments> getTicketAttachmentsByTicketIndex(
+			long ticketIndex)
+		throws SystemException;
+
 	/**
 	 * Returns a range of all the ticket attachmentses.
 	 *

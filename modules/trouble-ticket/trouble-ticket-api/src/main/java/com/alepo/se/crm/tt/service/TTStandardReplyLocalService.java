@@ -253,6 +253,10 @@ public interface TTStandardReplyLocalService
 	public TTStandardReply getTTStandardReply(long ttStandardReplyIndex)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TTStandardReply getTTStandardReplyByTitle(String title)
+		throws SystemException;
+
 	/**
 	 * Updates the tt standard reply in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

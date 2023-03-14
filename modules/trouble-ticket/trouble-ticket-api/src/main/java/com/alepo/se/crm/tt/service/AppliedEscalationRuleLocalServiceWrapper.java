@@ -237,6 +237,15 @@ public class AppliedEscalationRuleLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.AppliedEscalationRule>
+			findByTroubleTicket(long troubleTicketIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _appliedEscalationRuleLocalService.findByTroubleTicket(
+			troubleTicketIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -257,6 +266,12 @@ public class AppliedEscalationRuleLocalServiceWrapper
 
 		return _appliedEscalationRuleLocalService.getAppliedEscalationRule(
 			appliedEscalationRuleIndex);
+	}
+
+	@Override
+	public int getAppliedEscalationRuleCount(long troubleTicketIndex) {
+		return _appliedEscalationRuleLocalService.getAppliedEscalationRuleCount(
+			troubleTicketIndex);
 	}
 
 	/**

@@ -76,6 +76,9 @@ public interface TroubleTicketsLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public TroubleTickets addTroubleTickets(TroubleTickets troubleTickets);
 
+	public TroubleTickets addTroubleTickets(TroubleTickets troubleTicket)
+		throws SystemException;
+
 	/**
 	 * @throws PortalException
 	 */
@@ -202,7 +205,19 @@ public interface TroubleTicketsLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+	/**
+	 * This method return subscriber trouble ticket open count.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Integer getOpenTroubleTicketCountOfSubscriber(long subscriberIndex);
 
 	/**
 	 * Returns the OSGi service identifier.
@@ -219,16 +234,27 @@ public interface TroubleTicketsLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Integer getTroubleTicketCount(long subscriberIndex);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Integer getTroubleTicketCount(long subscriberIndex, int status);
+
 	/**
 	 * Returns the trouble tickets with the primary key.
 	 *
 	 * @param troubleTicketIndex the primary key of the trouble tickets
 	 * @return the trouble tickets
 	 * @throws PortalException if a trouble tickets with the primary key could not be found
+	 * @throws SystemException
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public TroubleTickets getTroubleTickets(long troubleTicketIndex)
-		throws PortalException;
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TroubleTickets getTroubleTickets(long troubleTicketIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * Returns a range of all the trouble ticketses.
@@ -264,5 +290,8 @@ public interface TroubleTicketsLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTickets);
+
+	public TroubleTickets updateTroubleTickets(TroubleTickets troubleTicket)
+		throws SystemException;
 
 }

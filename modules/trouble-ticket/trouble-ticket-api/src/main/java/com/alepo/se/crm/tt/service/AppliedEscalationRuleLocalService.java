@@ -203,6 +203,10 @@ public interface AppliedEscalationRuleLocalService
 	public AppliedEscalationRule fetchAppliedEscalationRule(
 		long appliedEscalationRuleIndex);
 
+	public List<AppliedEscalationRule> findByTroubleTicket(
+			long troubleTicketIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
@@ -217,6 +221,9 @@ public interface AppliedEscalationRuleLocalService
 	public AppliedEscalationRule getAppliedEscalationRule(
 			long appliedEscalationRuleIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getAppliedEscalationRuleCount(long troubleTicketIndex);
 
 	/**
 	 * Returns a range of all the applied escalation rules.

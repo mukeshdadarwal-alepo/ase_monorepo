@@ -1,44 +1,81 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.service.impl;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
+import com.alepo.se.crm.tt.model.EscalationJob;
+import com.alepo.se.crm.tt.model.TroubleTicketEscalationRule;
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
+import com.alepo.se.crm.tt.service.EntityLocksLocalServiceUtil;
+import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketsLocalServiceBaseImpl;
-
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.lang.reflect.Method;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The implementation of the trouble tickets local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.tt.service.TroubleTicketsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.tt.service.TroubleTicketsLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see TroubleTicketsLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.tt.model.TroubleTickets",
-	service = AopService.class
-)
-public class TroubleTicketsLocalServiceImpl
-	extends TroubleTicketsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.tt.model.TroubleTickets", service = AopService.class)
+public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBaseImpl
+{
 
     private static final Log logger = LogFactoryUtil.getLog(TroubleTicketsLocalServiceImpl.class);
 
@@ -49,7 +86,7 @@ public class TroubleTicketsLocalServiceImpl
         try
         {
             String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
-            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+            if (userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
             {
                 try
                 {
@@ -123,7 +160,7 @@ public class TroubleTicketsLocalServiceImpl
         {
             troubleTicketSubcategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(troubleTicket.getTtSubCategoryIndex());
         }
-        if (!userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM) || !troubleTicketSubcategory.getAssignToAffiliate())
+        if (!userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM) || !troubleTicketSubcategory.getAssignToAffiliate())
         {
             return;
         }
@@ -284,7 +321,8 @@ public class TroubleTicketsLocalServiceImpl
 
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
-        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil.createTroubleTicketsHistory(/* TODO: FIX PRIMARY KEY*/);
+        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil
+                .createTroubleTicketsHistory(0L);
         try
         {
             Map<String, Method> ticketMethod = UIHelper.getGetterMethodsFromObject(troubleTicket);
@@ -385,4 +423,4 @@ public class TroubleTicketsLocalServiceImpl
         }
         return 0;
     }
-}
+}

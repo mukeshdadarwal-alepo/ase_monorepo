@@ -232,6 +232,15 @@ public class TTSubcategoryDeptLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TTSubcategoryDept>
+			findByCategoryDepartment(long categoryIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ttSubcategoryDeptLocalService.findByCategoryDepartment(
+			categoryIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -265,6 +274,15 @@ public class TTSubcategoryDeptLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _ttSubcategoryDeptLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TTSubcategoryDept>
+			getSubcategoryDept(long subcategoryIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ttSubcategoryDeptLocalService.getSubcategoryDept(
+			subcategoryIndex);
 	}
 
 	/**

@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -248,6 +249,14 @@ public class TTReplyDeptLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getTTReplyDept(ttReplyDeptIndex);
+	}
+
+	public static List<TTReplyDept> getTTReplyDeptByStandardReplyIndex(
+			long ttStandardReplyIndex)
+		throws SystemException {
+
+		return getService().getTTReplyDeptByStandardReplyIndex(
+			ttStandardReplyIndex);
 	}
 
 	/**

@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -215,6 +216,13 @@ public class TTSubcategoryDeptLocalServiceUtil {
 		return getService().fetchTTSubcategoryDept(ttSubcategoryDeptIndex);
 	}
 
+	public static List<TTSubcategoryDept> findByCategoryDepartment(
+			long categoryIndex)
+		throws SystemException {
+
+		return getService().findByCategoryDepartment(categoryIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -244,6 +252,13 @@ public class TTSubcategoryDeptLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static List<TTSubcategoryDept> getSubcategoryDept(
+			long subcategoryIndex)
+		throws SystemException {
+
+		return getService().getSubcategoryDept(subcategoryIndex);
 	}
 
 	/**

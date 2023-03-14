@@ -323,6 +323,22 @@ public class TroubleTicketSubcategoryLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the TroubleTicketSubcategory .
+	 *
+	 * @param ttSubcategoryName the TroubleTicketSubcategory name
+	 * @return TroubleTicketSubcategory Object
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.tt.model.TroubleTicketSubcategory
+			getTroubleTicketSubcategory(String ttSubcategoryName)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketSubcategoryLocalService.
+			getTroubleTicketSubcategory(ttSubcategoryName);
+	}
+
+	/**
 	 * Updates the trouble ticket subcategory in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>

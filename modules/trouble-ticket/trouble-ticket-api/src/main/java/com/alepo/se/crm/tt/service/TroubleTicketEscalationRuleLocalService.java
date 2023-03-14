@@ -203,8 +203,23 @@ public interface TroubleTicketEscalationRuleLocalService
 	public TroubleTicketEscalationRule fetchTroubleTicketEscalationRule(
 		long troubleTicketEscalationRuleIndex);
 
+	public List<TroubleTicketEscalationRule>
+			findByEscalationRuleByCategoryAndSubCategory(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	/**
+	 * @return Escalation rule with combination of Category & Sub category and Category & any.
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategory(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();

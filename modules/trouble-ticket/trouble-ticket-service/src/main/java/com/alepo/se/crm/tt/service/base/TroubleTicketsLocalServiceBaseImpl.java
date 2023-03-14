@@ -256,10 +256,11 @@ public abstract class TroubleTicketsLocalServiceBaseImpl
 	 * @param troubleTicketIndex the primary key of the trouble tickets
 	 * @return the trouble tickets
 	 * @throws PortalException if a trouble tickets with the primary key could not be found
+	 * @throws SystemException
 	 */
 	@Override
 	public TroubleTickets getTroubleTickets(long troubleTicketIndex)
-		throws PortalException {
+		throws PortalException, SystemException {
 
 		return troubleTicketsPersistence.findByPrimaryKey(troubleTicketIndex);
 	}

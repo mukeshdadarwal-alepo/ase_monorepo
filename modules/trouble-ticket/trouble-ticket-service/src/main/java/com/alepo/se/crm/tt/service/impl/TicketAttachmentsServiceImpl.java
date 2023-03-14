@@ -15,7 +15,6 @@
 package com.alepo.se.crm.tt.service.impl;
 
 import com.alepo.se.crm.tt.service.base.TicketAttachmentsServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

@@ -14,9 +14,13 @@
 
 package com.alepo.se.crm.tt.service.impl;
 
+import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketSubcategoryLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 

@@ -118,6 +118,9 @@ public interface EntityLocksLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public EntityLocks deleteEntityLocks(long lockIndex) throws PortalException;
 
+	public EntityLocks deleteEntityLocks(String entityName, long lockIndex)
+		throws PortalException, SystemException;
+
 	/**
 	 * @throws PortalException
 	 */
@@ -209,6 +212,10 @@ public interface EntityLocksLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public EntityLocks getEntityLocks(long lockIndex) throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public EntityLocks getEntityLocks(String entityName, long lockIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * Returns a range of all the entity lockses.

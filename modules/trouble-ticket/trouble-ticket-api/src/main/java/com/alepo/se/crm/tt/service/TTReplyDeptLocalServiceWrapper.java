@@ -273,6 +273,15 @@ public class TTReplyDeptLocalServiceWrapper
 		return _ttReplyDeptLocalService.getTTReplyDept(ttReplyDeptIndex);
 	}
 
+	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TTReplyDept>
+			getTTReplyDeptByStandardReplyIndex(long ttStandardReplyIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ttReplyDeptLocalService.getTTReplyDeptByStandardReplyIndex(
+			ttStandardReplyIndex);
+	}
+
 	/**
 	 * Returns a range of all the tt reply depts.
 	 *

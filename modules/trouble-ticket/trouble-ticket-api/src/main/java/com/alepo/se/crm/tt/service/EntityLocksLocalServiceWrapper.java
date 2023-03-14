@@ -110,6 +110,16 @@ public class EntityLocksLocalServiceWrapper
 		return _entityLocksLocalService.deleteEntityLocks(lockIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.tt.model.EntityLocks deleteEntityLocks(
+			String entityName, long lockIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _entityLocksLocalService.deleteEntityLocks(
+			entityName, lockIndex);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -242,6 +252,15 @@ public class EntityLocksLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _entityLocksLocalService.getEntityLocks(lockIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.tt.model.EntityLocks getEntityLocks(
+			String entityName, long lockIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _entityLocksLocalService.getEntityLocks(entityName, lockIndex);
 	}
 
 	/**

@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.EntityLocks;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -109,6 +110,13 @@ public class EntityLocksLocalServiceUtil {
 		throws PortalException {
 
 		return getService().deleteEntityLocks(lockIndex);
+	}
+
+	public static EntityLocks deleteEntityLocks(
+			String entityName, long lockIndex)
+		throws PortalException, SystemException {
+
+		return getService().deleteEntityLocks(entityName, lockIndex);
 	}
 
 	/**
@@ -223,6 +231,12 @@ public class EntityLocksLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getEntityLocks(lockIndex);
+	}
+
+	public static EntityLocks getEntityLocks(String entityName, long lockIndex)
+		throws PortalException, SystemException {
+
+		return getService().getEntityLocks(entityName, lockIndex);
 	}
 
 	/**

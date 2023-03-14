@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TroubleTicketCategory;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -284,6 +285,20 @@ public class TroubleTicketCategoryLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getTroubleTicketCategory(ttCategoryIndex);
+	}
+
+	/**
+	 * Returns the TroubleTicketCategory .
+	 *
+	 * @param ttCategoryName the TroubleTicketCategory name
+	 * @return TroubleTicketCategory Object
+	 * @throws SystemException the system exception
+	 */
+	public static TroubleTicketCategory getTroubleTicketCategory(
+			String ttCategoryName)
+		throws SystemException {
+
+		return getService().getTroubleTicketCategory(ttCategoryName);
 	}
 
 	/**

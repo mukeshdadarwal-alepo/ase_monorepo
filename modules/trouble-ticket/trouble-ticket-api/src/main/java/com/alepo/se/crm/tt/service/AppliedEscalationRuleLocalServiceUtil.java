@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -218,6 +219,13 @@ public class AppliedEscalationRuleLocalServiceUtil {
 			appliedEscalationRuleIndex);
 	}
 
+	public static List<AppliedEscalationRule> findByTroubleTicket(
+			long troubleTicketIndex)
+		throws SystemException {
+
+		return getService().findByTroubleTicket(troubleTicketIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -237,6 +245,10 @@ public class AppliedEscalationRuleLocalServiceUtil {
 
 		return getService().getAppliedEscalationRule(
 			appliedEscalationRuleIndex);
+	}
+
+	public static int getAppliedEscalationRuleCount(long troubleTicketIndex) {
+		return getService().getAppliedEscalationRuleCount(troubleTicketIndex);
 	}
 
 	/**

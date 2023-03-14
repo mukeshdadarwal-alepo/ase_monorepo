@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -60,6 +61,12 @@ public class TroubleTicketsLocalServiceUtil {
 		TroubleTickets troubleTickets) {
 
 		return getService().addTroubleTickets(troubleTickets);
+	}
+
+	public static TroubleTickets addTroubleTickets(TroubleTickets troubleTicket)
+		throws SystemException {
+
+		return getService().addTroubleTickets(troubleTicket);
 	}
 
 	/**
@@ -216,11 +223,30 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static TroubleTicketsHistory getHistory(
+		TroubleTickets troubleTicket) {
+
+		return getService().getHistory(troubleTicket);
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {
 
 		return getService().getIndexableActionableDynamicQuery();
+	}
+
+	/**
+	 * This method return subscriber trouble ticket open count.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	public static Integer getOpenTroubleTicketCountOfSubscriber(
+		long subscriberIndex) {
+
+		return getService().getOpenTroubleTicketCountOfSubscriber(
+			subscriberIndex);
 	}
 
 	/**
@@ -241,15 +267,32 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static Integer getTroubleTicketCount(long subscriberIndex) {
+		return getService().getTroubleTicketCount(subscriberIndex);
+	}
+
+	public static Integer getTroubleTicketCount(
+		long subscriberIndex, int status) {
+
+		return getService().getTroubleTicketCount(subscriberIndex, status);
+	}
+
 	/**
 	 * Returns the trouble tickets with the primary key.
 	 *
 	 * @param troubleTicketIndex the primary key of the trouble tickets
 	 * @return the trouble tickets
 	 * @throws PortalException if a trouble tickets with the primary key could not be found
+	 * @throws SystemException
 	 */
 	public static TroubleTickets getTroubleTickets(long troubleTicketIndex)
-		throws PortalException {
+		throws PortalException, SystemException {
+
+		return getService().getTroubleTickets(troubleTicketIndex);
+	}
+
+	public static TroubleTickets getTroubleTickets(long troubleTicketIndex)
+		throws PortalException, SystemException {
 
 		return getService().getTroubleTickets(troubleTicketIndex);
 	}
@@ -292,6 +335,13 @@ public class TroubleTicketsLocalServiceUtil {
 		TroubleTickets troubleTickets) {
 
 		return getService().updateTroubleTickets(troubleTickets);
+	}
+
+	public static TroubleTickets updateTroubleTickets(
+			TroubleTickets troubleTicket)
+		throws SystemException {
+
+		return getService().updateTroubleTickets(troubleTicket);
 	}
 
 	public static TroubleTicketsLocalService getService() {

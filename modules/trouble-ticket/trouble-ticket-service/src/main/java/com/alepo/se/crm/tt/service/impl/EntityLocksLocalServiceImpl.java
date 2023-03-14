@@ -14,9 +14,15 @@
 
 package com.alepo.se.crm.tt.service.impl;
 
+import com.alepo.se.crm.tt.model.EntityLocks;
+import com.alepo.se.crm.tt.service.EntityLocksLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.EntityLocksLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
 

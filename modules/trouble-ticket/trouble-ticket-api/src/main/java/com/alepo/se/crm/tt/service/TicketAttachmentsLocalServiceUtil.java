@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TicketAttachments;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -257,6 +258,13 @@ public class TicketAttachmentsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getTicketAttachments(attachmentIndex);
+	}
+
+	public static List<TicketAttachments> getTicketAttachmentsByTicketIndex(
+			long ticketIndex)
+		throws SystemException {
+
+		return getService().getTicketAttachmentsByTicketIndex(ticketIndex);
 	}
 
 	/**

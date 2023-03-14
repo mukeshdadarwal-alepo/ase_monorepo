@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.TTStandardReply;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -283,6 +284,12 @@ public class TTStandardReplyLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getTTStandardReply(ttStandardReplyIndex);
+	}
+
+	public static TTStandardReply getTTStandardReplyByTitle(String title)
+		throws SystemException {
+
+		return getService().getTTStandardReplyByTitle(title);
 	}
 
 	/**

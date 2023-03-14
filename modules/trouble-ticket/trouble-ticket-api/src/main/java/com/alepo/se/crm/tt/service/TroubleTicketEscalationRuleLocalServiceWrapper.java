@@ -243,11 +243,37 @@ public class TroubleTicketEscalationRuleLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule>
+			findByEscalationRuleByCategoryAndSubCategory(
+				long categoryIndex, long subCategoryIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketEscalationRuleLocalService.
+			findByEscalationRuleByCategoryAndSubCategory(
+				categoryIndex, subCategoryIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _troubleTicketEscalationRuleLocalService.
 			getActionableDynamicQuery();
+	}
+
+	/**
+	 * @return Escalation rule with combination of Category & Sub category and Category & any.
+	 * @throws SystemException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategory(
+				long categoryIndex, long subCategoryIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketEscalationRuleLocalService.
+			getEscalationRuleByCategoryAndSubCategory(
+				categoryIndex, subCategoryIndex);
 	}
 
 	@Override

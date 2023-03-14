@@ -14,9 +14,10 @@
 
 package com.alepo.se.crm.tt.service.impl;
 
+import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.alepo.se.crm.tt.service.base.AppliedEscalationRuleLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 

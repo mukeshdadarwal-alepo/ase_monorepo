@@ -283,6 +283,15 @@ public class TicketAttachmentsLocalServiceWrapper
 			attachmentIndex);
 	}
 
+	@Override
+	public java.util.List<com.alepo.se.crm.tt.model.TicketAttachments>
+			getTicketAttachmentsByTicketIndex(long ticketIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _ticketAttachmentsLocalService.getTicketAttachmentsByTicketIndex(
+			ticketIndex);
+	}
+
 	/**
 	 * Returns a range of all the ticket attachmentses.
 	 *

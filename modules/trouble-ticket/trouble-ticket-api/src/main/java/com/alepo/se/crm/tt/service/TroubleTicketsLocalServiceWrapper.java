@@ -50,6 +50,14 @@ public class TroubleTicketsLocalServiceWrapper
 		return _troubleTicketsLocalService.addTroubleTickets(troubleTickets);
 	}
 
+	@Override
+	public com.alepo.se.crm.tt.model.TroubleTickets addTroubleTickets(
+			com.alepo.se.crm.tt.model.TroubleTickets troubleTicket)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketsLocalService.addTroubleTickets(troubleTicket);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -235,10 +243,29 @@ public class TroubleTicketsLocalServiceWrapper
 	}
 
 	@Override
+	public TroubleTicketsHistory getHistory(
+		com.alepo.se.crm.tt.model.TroubleTickets troubleTicket) {
+
+		return _troubleTicketsLocalService.getHistory(troubleTicket);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
 		return _troubleTicketsLocalService.getIndexableActionableDynamicQuery();
+	}
+
+	/**
+	 * This method return subscriber trouble ticket open count.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	@Override
+	public Integer getOpenTroubleTicketCountOfSubscriber(long subscriberIndex) {
+		return _troubleTicketsLocalService.
+			getOpenTroubleTicketCountOfSubscriber(subscriberIndex);
 	}
 
 	/**
@@ -262,17 +289,41 @@ public class TroubleTicketsLocalServiceWrapper
 		return _troubleTicketsLocalService.getPersistedModel(primaryKeyObj);
 	}
 
+	@Override
+	public Integer getTroubleTicketCount(long subscriberIndex) {
+		return _troubleTicketsLocalService.getTroubleTicketCount(
+			subscriberIndex);
+	}
+
+	@Override
+	public Integer getTroubleTicketCount(long subscriberIndex, int status) {
+		return _troubleTicketsLocalService.getTroubleTicketCount(
+			subscriberIndex, status);
+	}
+
 	/**
 	 * Returns the trouble tickets with the primary key.
 	 *
 	 * @param troubleTicketIndex the primary key of the trouble tickets
 	 * @return the trouble tickets
 	 * @throws PortalException if a trouble tickets with the primary key could not be found
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.tt.model.TroubleTickets getTroubleTickets(
 			long troubleTicketIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketsLocalService.getTroubleTickets(
+			troubleTicketIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.tt.model.TroubleTickets getTroubleTickets(
+			long troubleTicketIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _troubleTicketsLocalService.getTroubleTickets(
 			troubleTicketIndex);
@@ -321,6 +372,14 @@ public class TroubleTicketsLocalServiceWrapper
 		com.alepo.se.crm.tt.model.TroubleTickets troubleTickets) {
 
 		return _troubleTicketsLocalService.updateTroubleTickets(troubleTickets);
+	}
+
+	@Override
+	public com.alepo.se.crm.tt.model.TroubleTickets updateTroubleTickets(
+			com.alepo.se.crm.tt.model.TroubleTickets troubleTicket)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _troubleTicketsLocalService.updateTroubleTickets(troubleTicket);
 	}
 
 	@Override

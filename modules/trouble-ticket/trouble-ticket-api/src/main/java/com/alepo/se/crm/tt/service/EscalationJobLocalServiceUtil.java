@@ -19,6 +19,7 @@ import com.alepo.se.crm.tt.model.EscalationJob;
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
@@ -206,6 +207,12 @@ public class EscalationJobLocalServiceUtil {
 
 	public static EscalationJob fetchEscalationJob(long escalationJobIndex) {
 		return getService().fetchEscalationJob(escalationJobIndex);
+	}
+
+	public static EscalationJob findByTrroubleTicket(long troubleTicketIndex)
+		throws NoSuchEscalationJobException, SystemException {
+
+		return getService().findByTrroubleTicket(troubleTicketIndex);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

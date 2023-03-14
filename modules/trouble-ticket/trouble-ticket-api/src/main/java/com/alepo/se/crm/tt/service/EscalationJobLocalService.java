@@ -198,6 +198,9 @@ public interface EscalationJobLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public EscalationJob fetchEscalationJob(long escalationJobIndex);
 
+	public EscalationJob findByTrroubleTicket(long troubleTicketIndex)
+		throws NoSuchEscalationJobException, SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
