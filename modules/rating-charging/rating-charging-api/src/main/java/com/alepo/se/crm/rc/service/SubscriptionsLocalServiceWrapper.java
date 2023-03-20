@@ -14,9 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -45,15 +42,12 @@ public class SubscriptionsLocalServiceWrapper
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.Subscriptions addSubscriptions(
 			com.alepo.se.crm.rc.model.Subscriptions subscriptions)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriptionsLocalService.addSubscriptions(subscriptions);
 	}

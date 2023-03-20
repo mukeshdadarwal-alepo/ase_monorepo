@@ -13,8 +13,8 @@ package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.Subscriptions;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.SubscriptionsLocalServiceBaseImpl;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -98,7 +98,7 @@ public class SubscriptionsLocalServiceImpl extends SubscriptionsLocalServiceBase
      * addSubscriptions (com.alepo.product.ase.model.Subscriptions)
      */
     @Override
-    public Subscriptions addSubscriptions(Subscriptions subscriptions) throws SystemException, AlepoRollBackException
+    public Subscriptions addSubscriptions(Subscriptions subscriptions) throws SystemException
     {
         if (StringUtils.isEmpty(subscriptions.getMsisdn()) && StringUtils.isEmpty(subscriptions.getImsi())
                 && StringUtils.isEmpty(subscriptions.getUser_nai()) && StringUtils.isEmpty(subscriptions.getSip_uri()))

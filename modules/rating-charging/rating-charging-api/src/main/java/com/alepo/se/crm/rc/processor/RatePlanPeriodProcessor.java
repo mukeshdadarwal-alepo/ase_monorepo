@@ -6,13 +6,14 @@ package com.alepo.se.crm.rc.processor;
 import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil;
 import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -23,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -32,6 +34,7 @@ import org.apache.commons.lang.StringUtils;
  * 
  * @author alepo Kailas Chougule
  */
+@Component(service = RequestProcessorAbstract.class)
 public class RatePlanPeriodProcessor extends GenericEntityProcessor
 {
 
@@ -429,8 +432,8 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         boolean isPeriodOverlap = false;
         try
         {
-            objRatePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery().add(
-                    PropertyFactoryUtil.forName("primaryKey.ratePlanIndex").eq(Integer.parseInt(ratePlanIndex))));
+            objRatePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("primaryKey.ratePlanIndex").eq(Integer.parseInt(ratePlanIndex))));
             if (objRatePlanPeriodList != null && !objRatePlanPeriodList.isEmpty())
             {
                 // Setting selected Days based on DaysInWeek Value - current Record to be

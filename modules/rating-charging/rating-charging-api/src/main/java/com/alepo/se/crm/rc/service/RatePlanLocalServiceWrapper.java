@@ -14,9 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -44,15 +41,12 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan addRatePlan(
 			com.alepo.se.crm.rc.model.RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.addRatePlan(ratePlan);
 	}
@@ -119,15 +113,12 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan deleteRatePlan(
 			com.alepo.se.crm.rc.model.RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.deleteRatePlan(ratePlan);
 	}
@@ -354,15 +345,12 @@ public class RatePlanLocalServiceWrapper
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.RatePlan updateRatePlan(
 			com.alepo.se.crm.rc.model.RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _ratePlanLocalService.updateRatePlan(ratePlan);
 	}

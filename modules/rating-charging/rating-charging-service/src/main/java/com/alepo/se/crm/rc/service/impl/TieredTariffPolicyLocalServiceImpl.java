@@ -1,23 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.RatePlan;
 import com.alepo.se.crm.rc.model.TieredTariffPolicy;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.TieredTariffPolicyLocalServiceBaseImpl;
@@ -31,36 +28,38 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the tiered tariff policy local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see TieredTariffPolicyLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.TieredTariffPolicy",
-	service = AopService.class
-)
-public class TieredTariffPolicyLocalServiceImpl
-	extends TieredTariffPolicyLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.TieredTariffPolicy", service = AopService.class)
+public class TieredTariffPolicyLocalServiceImpl extends TieredTariffPolicyLocalServiceBaseImpl
+{
 
     /**
-     * Deletes the tiered tariff policy with given tiered tariff policy object
-     * if it's not associated with CUG.
+     * Deletes the tiered tariff policy with given tiered tariff policy object if it's not
+     * associated with CUG.
      * 
      * @param tieredTariffPolicy the tiered tariff policy
      * @throws SystemException the system exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
     @Override
-    public TieredTariffPolicy addTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException, AlepoRollBackException
+    public TieredTariffPolicy addTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
     {
         processUniqueChecksOnRatePlan("addTieredTariffPolicy", tieredTariffPolicy.getName(), tieredTariffPolicy.getServiceIdentifier(),
                 tieredTariffPolicy.getRatingGroupidentifier());
@@ -70,7 +69,7 @@ public class TieredTariffPolicyLocalServiceImpl
 
 
     @Override
-    public TieredTariffPolicy updateTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException, AlepoRollBackException
+    public TieredTariffPolicy updateTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
     {
         processUniqueChecksOnRatePlan("updateTieredTariffPolicy", tieredTariffPolicy.getName(), tieredTariffPolicy.getServiceIdentifier(),
                 tieredTariffPolicy.getRatingGroupidentifier());
@@ -78,7 +77,7 @@ public class TieredTariffPolicyLocalServiceImpl
     }
 
 
-    public TieredTariffPolicy deleteTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException, AlepoRollBackException
+    public TieredTariffPolicy deleteTieredTariffPolicy(TieredTariffPolicy tieredTariffPolicy) throws SystemException
     {
         DependentCheckUtil.getInstance().validateDependencies("tieredTariffPolicy", tieredTariffPolicy.getName(), tieredTariffPolicy);
         return super.deleteTieredTariffPolicy(tieredTariffPolicy);
@@ -120,8 +119,8 @@ public class TieredTariffPolicyLocalServiceImpl
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<TieredTariffPolicy> getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier) throws SystemException
     {
-        DynamicQuery query = TieredTariffPolicyLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("serviceIdentifier").eq(serviceIdentifier));
+        DynamicQuery query = TieredTariffPolicyLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("serviceIdentifier").eq(serviceIdentifier));
         return (List) TieredTariffPolicyLocalServiceUtil.dynamicQuery(query);
     }
 
@@ -135,8 +134,8 @@ public class TieredTariffPolicyLocalServiceImpl
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<TieredTariffPolicy> getTieredTariffPolicyByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
     {
-        DynamicQuery query = TieredTariffPolicyLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("ratingGroupidentifier").eq(ratingGroupIdentifier));
+        DynamicQuery query = TieredTariffPolicyLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("ratingGroupidentifier").eq(ratingGroupIdentifier));
         return (List) TieredTariffPolicyLocalServiceUtil.dynamicQuery(query);
     }
 
@@ -240,4 +239,4 @@ public class TieredTariffPolicyLocalServiceImpl
             }
         }
     }
-}
+}

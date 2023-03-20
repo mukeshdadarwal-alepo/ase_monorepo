@@ -21,6 +21,7 @@ import com.alepo.se.crm.rc.model.impl.MessageAttributesImpl;
 import com.alepo.se.crm.rc.model.impl.MessageAttributesModelImpl;
 import com.alepo.se.crm.rc.service.persistence.MessageAttributesPersistence;
 import com.alepo.se.crm.rc.service.persistence.impl.constants.ratingchargingPersistenceConstants;
+
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -40,6 +41,7 @@ import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

@@ -56,13 +56,10 @@ public class SubscriptionsLocalServiceUtil {
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static Subscriptions addSubscriptions(Subscriptions subscriptions)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().addSubscriptions(subscriptions);
 	}

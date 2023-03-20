@@ -5,7 +5,7 @@ package com.alepo.se.crm.rc.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

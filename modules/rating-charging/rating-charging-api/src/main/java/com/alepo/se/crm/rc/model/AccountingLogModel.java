@@ -15,6 +15,7 @@
 package com.alepo.se.crm.rc.model;
 
 import com.alepo.se.crm.rc.service.persistence.AccountingLogPK;
+
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 

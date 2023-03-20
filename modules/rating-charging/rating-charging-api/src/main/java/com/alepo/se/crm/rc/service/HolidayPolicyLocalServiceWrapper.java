@@ -84,15 +84,12 @@ public class HolidayPolicyLocalServiceWrapper
 	 *
 	 * @param holidayPolicy the holiday policy
 	 * @return the holiday policy that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.HolidayPolicy deleteHolidayPolicy(
 			com.alepo.se.crm.rc.model.HolidayPolicy holidayPolicy)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _holidayPolicyLocalService.deleteHolidayPolicy(holidayPolicy);
 	}

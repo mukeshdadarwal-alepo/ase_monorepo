@@ -15,9 +15,9 @@
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.RatePlan;
 import com.alepo.se.crm.rc.model.TieredTariffPolicy;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
 import com.alepo.se.crm.rc.service.base.RatePlanLocalServiceBaseImpl;
@@ -55,7 +55,7 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
      * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#addRatePlan(com.alepo.product.ase.model.RatePlan)
      */
     @Override
-    public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException
     {
         RatePlan ratePlanObj = convertQuataValues(ratePlan);
         processUniqueChecksOnTieredTariffPolicy("AddRatePlan", ratePlanObj.getName(), ratePlanObj.getServiceIdentifier(),
@@ -69,7 +69,7 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
      * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#updateRatePlan(com.alepo.product.ase.model.RatePlan)
      */
     @Override
-    public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException
     {
         RatePlan ratePlanObj = convertQuataValues(ratePlan);
         processUniqueChecksOnTieredTariffPolicy("UpdateRatePlan", ratePlanObj.getName(), ratePlanObj.getServiceIdentifier(),
@@ -100,7 +100,7 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
      * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#deleteRatePlan(com.alepo.product.ase.model.RatePlan)
      */
     @Override
-    public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException, AlepoRollBackException
+    public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException
     {
         DependentCheckUtil.getInstance().validateDependencies("ratePlan", ratePlan.getName(), ratePlan);
         RatingChargingUtils.validateServiceOptionDependencies(ratePlan.getName());

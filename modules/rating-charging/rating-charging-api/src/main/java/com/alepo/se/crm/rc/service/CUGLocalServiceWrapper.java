@@ -14,9 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -81,15 +78,12 @@ public class CUGLocalServiceWrapper
 	 *
 	 * @param cug the cug
 	 * @return the cug that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.CUG deleteCUG(
 			com.alepo.se.crm.rc.model.CUG cug)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _cugLocalService.deleteCUG(cug);
 	}

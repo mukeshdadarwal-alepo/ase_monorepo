@@ -8,6 +8,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.json.JSONArrayImpl;
 import com.liferay.portal.json.JSONObjectImpl;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -22,11 +23,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.osgi.service.component.annotations.Component;
 
+
+@Component(service = RequestProcessorAbstract.class)
 public class MediationEDRPostProcessor extends RequestProcessor
 {
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
+
 
     public MediationEDRPostProcessor() throws AlepoCustomException
     {
@@ -79,7 +84,7 @@ public class MediationEDRPostProcessor extends RequestProcessor
                             catch (NumberFormatException | PortalException | SystemException e)
                             {
                                 logger.warn("failed to parse the bank string:" + e.getMessage());
-                                //jsonArray.put(new JSONObjectImpl());
+                                // jsonArray.put(new JSONObjectImpl());
                             }
                         }
                         listMapper.put("BankDeducted", jsonArray.toString());

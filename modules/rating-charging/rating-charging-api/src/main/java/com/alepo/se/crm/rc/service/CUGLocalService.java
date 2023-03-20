@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.CUG;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -99,12 +98,10 @@ public interface CUGLocalService
 	 *
 	 * @param cug the cug
 	 * @return the cug that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public CUG deleteCUG(CUG cug)
-		throws AlepoRollBackException, SystemException;
+	public CUG deleteCUG(CUG cug) throws SystemException;
 
 	/**
 	 * Deletes the cug with the primary key from the database. Also notifies the appropriate model listeners.

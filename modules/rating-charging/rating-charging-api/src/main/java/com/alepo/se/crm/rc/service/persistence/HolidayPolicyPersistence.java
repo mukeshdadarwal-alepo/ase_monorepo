@@ -16,6 +16,7 @@ package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.exception.NoSuchHolidayPolicyException;
 import com.alepo.se.crm.rc.model.HolidayPolicy;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

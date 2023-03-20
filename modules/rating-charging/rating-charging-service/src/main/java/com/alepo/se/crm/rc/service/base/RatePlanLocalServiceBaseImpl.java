@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.RatePlan;
 import com.alepo.se.crm.rc.service.RatePlanLocalService;
 import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
@@ -36,6 +35,7 @@ import com.alepo.se.crm.rc.service.persistence.TieredTariffPersistence;
 import com.alepo.se.crm.rc.service.persistence.TieredTariffPolicyPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRateNamesPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRatesPersistence;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -62,7 +62,9 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.Field;
+
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -100,14 +102,11 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public RatePlan addRatePlan(RatePlan ratePlan)
-		throws AlepoRollBackException, SystemException {
-
+	public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException {
 		ratePlan.setNew(true);
 
 		return ratePlanPersistence.update(ratePlan);
@@ -151,14 +150,11 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public RatePlan deleteRatePlan(RatePlan ratePlan)
-		throws AlepoRollBackException, SystemException {
-
+	public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException {
 		return ratePlanPersistence.remove(ratePlan);
 	}
 
@@ -383,14 +379,11 @@ public abstract class RatePlanLocalServiceBaseImpl
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public RatePlan updateRatePlan(RatePlan ratePlan)
-		throws AlepoRollBackException, SystemException {
-
+	public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException {
 		return ratePlanPersistence.update(ratePlan);
 	}
 

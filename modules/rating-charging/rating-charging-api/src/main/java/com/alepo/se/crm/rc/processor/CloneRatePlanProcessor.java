@@ -2,9 +2,9 @@ package com.alepo.se.crm.rc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.RatePlan;
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
 import com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil;
 import com.alepo.se.crm.rc.utils.RatingChargingUtils;
@@ -18,8 +18,10 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class CloneRatePlanProcessor extends RequestProcessorAbstract
 {
 
@@ -87,8 +89,8 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
         cloneRatePlan.setServiceIdentifier(serviceIdentifier);
         cloneRatePlan.setRatePlanIndex(CounterLocalServiceUtil.increment(RatePlan.class.getName()));
         cloneRatePlan.setQuota(RatingChargingUtils.convertQuotaSmallUnitToBigUnit(oldRatePlanObj.getQuota(), oldRatePlanObj.getQuotaUnit()));
-        cloneRatePlan.setQuotaThreshold(RatingChargingUtils.convertQuotaSmallUnitToBigUnit(oldRatePlanObj.getQuotaThreshold(),
-                oldRatePlanObj.getQuotaUnit()));
+        cloneRatePlan.setQuotaThreshold(
+                RatingChargingUtils.convertQuotaSmallUnitToBigUnit(oldRatePlanObj.getQuotaThreshold(), oldRatePlanObj.getQuotaUnit()));
         RatePlanLocalServiceUtil.addRatePlan(cloneRatePlan);
     }
 

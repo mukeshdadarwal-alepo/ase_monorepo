@@ -8,9 +8,9 @@ import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_UNKNOWN_ERROR;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.RatePlan;
 import com.alepo.se.crm.rc.model.RatePlanPeriod;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
 import com.alepo.se.crm.rc.service.RatePlanPeriodLocalServiceUtil;
 import com.alepo.se.crm.rc.service.persistence.RatePlanPeriodPK;
@@ -18,20 +18,24 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class RatePlanProcessor extends a generic entity processor to define rate plans for an charging event.
+ * The class RatePlanProcessor extends a generic entity processor to define rate plans for
+ * an charging event.
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class RatePlanProcessor extends GenericEntityProcessor
 {
 
@@ -47,8 +51,12 @@ public class RatePlanProcessor extends GenericEntityProcessor
     }
 
 
-    /* Creates the rate plan process.
-     * @see com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.delegate.handler.DelegateContext, java.lang.Class)
+    /*
+     * Creates the rate plan process.
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
+     * delegate.handler.DelegateContext, java.lang.Class)
      */
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
@@ -102,8 +110,12 @@ public class RatePlanProcessor extends GenericEntityProcessor
     }
 
 
-    /* Creates the process of updating the rate plan.
-     * @see com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.delegate.handler.DelegateContext, java.lang.Class)
+    /*
+     * Creates the process of updating the rate plan.
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
+     * delegate.handler.DelegateContext, java.lang.Class)
      */
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass) throws AlepoCustomException
@@ -145,7 +157,7 @@ public class RatePlanProcessor extends GenericEntityProcessor
         {
             Object entityImplObj = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass));
             RatePlan ratePlanUIEntity = (RatePlan) entityImplObj;
-            RatePlan actualDBEntity =(RatePlan) RatePlanLocalServiceUtil.getRatePlan(ratePlanUIEntity.getName()).clone();
+            RatePlan actualDBEntity = (RatePlan) RatePlanLocalServiceUtil.getRatePlan(ratePlanUIEntity.getName()).clone();
             RatePlanLocalServiceUtil.updateRatePlan(ratePlanUIEntity);
             logger_.debug("Rate Plan update is success");
             response = processUpdateRatePlanPeriod(ctx, actualDBEntity, ratePlanUIEntity);
@@ -200,7 +212,7 @@ public class RatePlanProcessor extends GenericEntityProcessor
                 // delete existing rate plan periods for this rate plan.
                 logger_.debug("deleting existing rate plan periods as Rating method changed from Time Band Based to other(None or Nontimebased)");
                 List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery()
-                        .add(RestrictionsFactoryUtil.eq("primaryKey.ratePlanIndex", (int)ratePlanIndex)));
+                        .add(RestrictionsFactoryUtil.eq("primaryKey.ratePlanIndex", (int) ratePlanIndex)));
                 if (ratePlanPeriodList.size() != 0)
                 {
                     for (int index = 0; index < ratePlanPeriodList.size(); index++)

@@ -14,9 +14,9 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException;
 import com.alepo.se.crm.rc.model.ZoneRateNames;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -35,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -122,13 +123,12 @@ public interface ZoneRateNamesLocalService
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
-	 * @throws AlepoRollBackException
 	 * @throws PortalException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames)
-		throws AlepoRollBackException, PortalException, SystemException;
+		throws PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);

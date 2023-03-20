@@ -17,6 +17,7 @@ package com.alepo.se.crm.rc.model;
 import com.alepo.se.crm.rc.service.persistence.ZoneRatesPK;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.List;
 

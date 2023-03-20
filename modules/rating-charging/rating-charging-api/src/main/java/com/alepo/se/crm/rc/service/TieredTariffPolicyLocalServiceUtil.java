@@ -56,14 +56,11 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy addTieredTariffPolicy(
 			TieredTariffPolicy tieredTariffPolicy)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().addTieredTariffPolicy(tieredTariffPolicy);
 	}
@@ -127,14 +124,11 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy deleteTieredTariffPolicy(
 			TieredTariffPolicy tieredTariffPolicy)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().deleteTieredTariffPolicy(tieredTariffPolicy);
 	}
@@ -327,14 +321,11 @@ public class TieredTariffPolicyLocalServiceUtil {
 	 *
 	 * @param tieredTariffPolicy the tiered tariff policy
 	 * @return the tiered tariff policy that was updated
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static TieredTariffPolicy updateTieredTariffPolicy(
 			TieredTariffPolicy tieredTariffPolicy)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().updateTieredTariffPolicy(tieredTariffPolicy);
 	}

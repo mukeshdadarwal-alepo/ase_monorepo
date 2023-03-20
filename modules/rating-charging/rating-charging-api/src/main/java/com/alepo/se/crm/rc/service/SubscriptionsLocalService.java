@@ -73,12 +73,11 @@ public interface SubscriptionsLocalService
 	 *
 	 * @param subscriptions the subscriptions
 	 * @return the subscriptions that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Subscriptions addSubscriptions(Subscriptions subscriptions)
-		throws AlepoRollBackException, SystemException;
+		throws SystemException;
 
 	/**
 	 * @throws PortalException

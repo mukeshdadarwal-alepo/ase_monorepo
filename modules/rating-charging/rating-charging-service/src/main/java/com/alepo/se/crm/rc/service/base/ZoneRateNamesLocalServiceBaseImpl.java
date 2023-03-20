@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.ZoneRateNames;
 import com.alepo.se.crm.rc.service.ZoneRateNamesLocalService;
 import com.alepo.se.crm.rc.service.ZoneRateNamesLocalServiceUtil;
@@ -36,6 +35,7 @@ import com.alepo.se.crm.rc.service.persistence.TieredTariffPersistence;
 import com.alepo.se.crm.rc.service.persistence.TieredTariffPolicyPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRateNamesPersistence;
 import com.alepo.se.crm.rc.service.persistence.ZoneRatesPersistence;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -62,7 +62,9 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.Field;
+
 import java.util.List;
 
 import javax.sql.DataSource;
@@ -149,14 +151,13 @@ public abstract class ZoneRateNamesLocalServiceBaseImpl
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
-	 * @throws AlepoRollBackException
 	 * @throws PortalException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public ZoneRateNames deleteZoneRateNames(ZoneRateNames zoneRateNames)
-		throws AlepoRollBackException, PortalException, SystemException {
+		throws PortalException, SystemException {
 
 		return zoneRateNamesPersistence.remove(zoneRateNames);
 	}

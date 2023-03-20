@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.RatePlan;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -55,13 +56,10 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static RatePlan addRatePlan(RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().addRatePlan(ratePlan);
 	}
@@ -122,13 +120,10 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static RatePlan deleteRatePlan(RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().deleteRatePlan(ratePlan);
 	}
@@ -322,13 +317,10 @@ public class RatePlanLocalServiceUtil {
 	 *
 	 * @param ratePlan the rate plan
 	 * @return the rate plan that was updated
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static RatePlan updateRatePlan(RatePlan ratePlan)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().updateRatePlan(ratePlan);
 	}

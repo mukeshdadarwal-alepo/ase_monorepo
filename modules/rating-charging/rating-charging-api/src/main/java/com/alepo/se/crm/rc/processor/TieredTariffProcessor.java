@@ -4,23 +4,28 @@
 package com.alepo.se.crm.rc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.model.TieredTariff;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.TieredTariffLocalServiceUtil;
 import com.alepo.se.crm.rc.utils.RatingChargingUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class TieredTariffProcessor overrides add and update method to set conversion of data into lowest unit.
+ * The class TieredTariffProcessor overrides add and update method to set conversion of
+ * data into lowest unit.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class TieredTariffProcessor extends GenericEntityProcessor
 {
 

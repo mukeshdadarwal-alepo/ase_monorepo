@@ -4,7 +4,7 @@
 package com.alepo.se.crm.rc.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -16,18 +16,20 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ActivateDeActivateBankProcessor extends request processor abstract class to activate and/or de-activate the banks.
+ * The class ActivateDeActivateBankProcessor extends request processor abstract class to
+ * activate and/or de-activate the banks.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
 {
 
     /** The Constant ACTIVATEBANK. */
     public static final String ACTIVATEBANK = "activateBank";
-    
     /** The Constant DEACTIVATEBANK. */
     public static final String DEACTIVATEBANK = "deActivateBank";
 
@@ -44,8 +46,12 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
     }
 
 
-    /* Processes the request.
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * Processes the request.
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

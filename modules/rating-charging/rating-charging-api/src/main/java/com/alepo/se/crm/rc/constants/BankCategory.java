@@ -1,4 +1,4 @@
-package com.alepo.se.crm.rc.processor.base;
+package com.alepo.se.crm.rc.constants;
 
 public interface BankCategory
 {

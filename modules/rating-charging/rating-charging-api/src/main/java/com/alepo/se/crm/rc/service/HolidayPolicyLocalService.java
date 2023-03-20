@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.HolidayPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -34,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -99,12 +100,11 @@ public interface HolidayPolicyLocalService
 	 *
 	 * @param holidayPolicy the holiday policy
 	 * @return the holiday policy that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy)
-		throws AlepoRollBackException, SystemException;
+		throws SystemException;
 
 	/**
 	 * Deletes the holiday policy with the primary key from the database. Also notifies the appropriate model listeners.

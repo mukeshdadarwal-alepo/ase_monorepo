@@ -16,6 +16,7 @@ package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.exception.NoSuchAccountingLogException;
 import com.alepo.se.crm.rc.model.AccountingLog;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;

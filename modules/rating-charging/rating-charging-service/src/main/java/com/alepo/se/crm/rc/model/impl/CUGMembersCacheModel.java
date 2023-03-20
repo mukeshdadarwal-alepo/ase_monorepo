@@ -16,6 +16,7 @@ package com.alepo.se.crm.rc.model.impl;
 
 import com.alepo.se.crm.rc.model.CUGMembers;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;

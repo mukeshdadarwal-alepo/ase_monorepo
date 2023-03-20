@@ -14,9 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**

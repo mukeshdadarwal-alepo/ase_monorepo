@@ -14,10 +14,6 @@
 
 package com.alepo.se.crm.rc.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -117,16 +113,13 @@ public class ZoneRateNamesLocalServiceWrapper
 	 *
 	 * @param zoneRateNames the zone rate names
 	 * @return the zone rate names that was removed
-	 * @throws AlepoRollBackException
 	 * @throws PortalException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.rc.model.ZoneRateNames deleteZoneRateNames(
 			com.alepo.se.crm.rc.model.ZoneRateNames zoneRateNames)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.PortalException,
+		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _zoneRateNamesLocalService.deleteZoneRateNames(zoneRateNames);

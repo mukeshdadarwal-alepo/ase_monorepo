@@ -16,6 +16,7 @@ package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.exception.NoSuchZoneRatesException;
 import com.alepo.se.crm.rc.model.ZoneRates;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;
