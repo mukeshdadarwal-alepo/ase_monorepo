@@ -369,8 +369,9 @@ public class ExternalRestCall
             logger.debug("ExternalSystemId  : " + externalSystemId);
             try
             {
-                List<Object> list = CorrelationIdsLocalServiceUtil.dynamicQuery(
-                        DynamicQueryFactoryUtil.forClass(CorrelationIds.class).add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)));
+                // TODO:CRM - List result to be checked
+                List<Object> list = (List) CorrelationIdsLocalServiceUtil.dynamicQuery()
+                        .add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)).list();
                 logger.debug("list of correlations Id : " + list);
                 if (!list.isEmpty())
                 {

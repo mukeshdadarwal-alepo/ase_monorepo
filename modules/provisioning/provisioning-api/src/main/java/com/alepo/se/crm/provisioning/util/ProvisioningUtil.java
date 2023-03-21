@@ -37,7 +37,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -84,7 +83,7 @@ public class ProvisioningUtil
     {
         try
         {
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(CorrelationIds.class)
+            DynamicQuery dynamicQuery = CorrelationIdsLocalServiceUtil.dynamicQuery()
                     .add(RestrictionsFactoryUtil.eq("primaryKey.serviceTransactionIndex", serviceTransactionIndex))
                     .add(RestrictionsFactoryUtil.eq("primaryKey.externalSystemName", provisioningTargets.getProvisioningTargetName()));
             List<CorrelationIds> correllist = (List) CorrelationIdsLocalServiceUtil.dynamicQuery(dynamicQuery);
