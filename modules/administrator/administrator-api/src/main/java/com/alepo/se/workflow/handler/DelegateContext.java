@@ -4,6 +4,7 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.stateful.context.StateFullContext;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -23,9 +24,7 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class DelegateContext is used to add, read and update the user.
  */
-public class DelegateContext
-// TODO: Statefull library
-// implements StateFullContext
+public class DelegateContext implements StateFullContext
 {
 
     /** The keyparam map. */
