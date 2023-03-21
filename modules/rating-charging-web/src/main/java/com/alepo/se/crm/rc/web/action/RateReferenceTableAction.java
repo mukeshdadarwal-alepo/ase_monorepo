@@ -5,7 +5,7 @@ import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;

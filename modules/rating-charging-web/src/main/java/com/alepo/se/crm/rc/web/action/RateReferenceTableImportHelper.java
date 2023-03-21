@@ -2,7 +2,7 @@ package com.alepo.se.crm.rc.web.action;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.rc.processor.base.RatingErrorKeys;
+import com.alepo.se.crm.rc.constants.RatingErrorKeys;
 import com.alepo.se.utils.io.FileUtils;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
