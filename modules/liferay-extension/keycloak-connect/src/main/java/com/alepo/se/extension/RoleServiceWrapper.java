@@ -50,7 +50,6 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.addRole(userId, className, classPK, name, titleMap, descriptionMap, type, subtype, serviceContext);
             KeycloakUtil.getInstance().addKeycloakRole(name, getDescription(descriptionMap, serviceContext));
-            _logger.trace("Keycloak call in add mode");
         }
         catch (PortalException e)
         {
@@ -89,7 +88,6 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.addRole(role);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.trace("Keycloak call in add mode");
         }
         catch (RuntimeException e)
         {
@@ -109,7 +107,6 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.updateRole(roleId, name, titleMap, descriptionMap, subtype, serviceContext);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.trace("Keycloak call in updated mode");
         }
         catch (RuntimeException e)
         {
@@ -126,7 +123,6 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
             role = super.updateRole(role);
             KeycloakUtil.getInstance().addKeycloakRole(role.getName(), role.getDescription());
-            _logger.trace("Keycloak call in updated mode");
         }
         catch (RuntimeException e)
         {
@@ -134,10 +130,11 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         }
         return role;
     }
-    
+
+
     @Override
-    public Role deleteRole(Role role) {
-        
+    public Role deleteRole(Role role)
+    {
         try
         {
             role = super.deleteRole(role);
@@ -147,6 +144,5 @@ public class RoleServiceWrapper extends RoleLocalServiceWrapper
         {
         }
         return role;
-        
     }
 }
