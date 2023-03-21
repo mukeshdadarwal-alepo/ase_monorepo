@@ -38,7 +38,8 @@ public class TroubleTicketUtil
 
 
     /**
-     * Deletes the reference record from ttstandardreply table if insert operation fails on ttreplydept.
+     * Deletes the reference record from ttstandardreply table if insert operation fails
+     * on ttreplydept.
      * 
      * @param long ttStandardReplyIndex
      * @return void
@@ -65,7 +66,8 @@ public class TroubleTicketUtil
 
 
     /**
-     * Deletes the record from troubleticketcategory and reference record from troubleticketsubcategory.
+     * Deletes the record from troubleticketcategory and reference record from
+     * troubleticketsubcategory.
      *
      * @param long ttCategoryIndex
      * @return void
@@ -77,7 +79,7 @@ public class TroubleTicketUtil
             if (type.equalsIgnoreCase("Category"))
             {
                 logger.info("Deleting Category, Subcategory and subcategory department");
-                DynamicQuery getSubcategoryIndex = DynamicQueryFactoryUtil.forClass(TroubleTicketSubcategory.class)
+                DynamicQuery getSubcategoryIndex = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(ttCategorySubcategoryIndex));
                 List<Object> subcategoryObjList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(getSubcategoryIndex);
                 String deleteSubcategory = "delete from troubleticketsubcategory where ttCategoryIndex = '" + ttCategorySubcategoryIndex + "'";
