@@ -127,11 +127,14 @@ public class SystemUserExtendedTable
 			Column.FLAG_DEFAULT);
 	public final Column<SystemUserExtendedTable, String> pin = createColumn(
 		"Pin", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SystemUserExtendedTable, Integer> mobile = createColumn(
-		"Mobile", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<SystemUserExtendedTable, Long> mobile = createColumn(
+		"Mobile", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 	public final Column<SystemUserExtendedTable, String> deviceToken =
 		createColumn(
 			"DeviceToken", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SystemUserExtendedTable, String> keycloakId =
+		createColumn(
+			"keycloakId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private SystemUserExtendedTable() {
 		super("SystemUserExtended", SystemUserExtendedTable::new);

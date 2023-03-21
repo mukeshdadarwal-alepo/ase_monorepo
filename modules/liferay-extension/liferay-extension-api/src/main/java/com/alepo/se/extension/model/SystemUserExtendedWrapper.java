@@ -73,6 +73,7 @@ public class SystemUserExtendedWrapper
 		attributes.put("pin", getPin());
 		attributes.put("mobile", getMobile());
 		attributes.put("deviceToken", getDeviceToken());
+		attributes.put("keycloakId", getKeycloakId());
 
 		return attributes;
 	}
@@ -255,7 +256,7 @@ public class SystemUserExtendedWrapper
 			setPin(pin);
 		}
 
-		Integer mobile = (Integer)attributes.get("mobile");
+		Long mobile = (Long)attributes.get("mobile");
 
 		if (mobile != null) {
 			setMobile(mobile);
@@ -265,6 +266,12 @@ public class SystemUserExtendedWrapper
 
 		if (deviceToken != null) {
 			setDeviceToken(deviceToken);
+		}
+
+		String keycloakId = (String)attributes.get("keycloakId");
+
+		if (keycloakId != null) {
+			setKeycloakId(keycloakId);
 		}
 	}
 
@@ -479,12 +486,22 @@ public class SystemUserExtendedWrapper
 	}
 
 	/**
+	 * Returns the keycloak ID of this system user extended.
+	 *
+	 * @return the keycloak ID of this system user extended
+	 */
+	@Override
+	public String getKeycloakId() {
+		return model.getKeycloakId();
+	}
+
+	/**
 	 * Returns the mobile of this system user extended.
 	 *
 	 * @return the mobile of this system user extended
 	 */
 	@Override
-	public int getMobile() {
+	public long getMobile() {
 		return model.getMobile();
 	}
 
@@ -844,12 +861,22 @@ public class SystemUserExtendedWrapper
 	}
 
 	/**
+	 * Sets the keycloak ID of this system user extended.
+	 *
+	 * @param keycloakId the keycloak ID of this system user extended
+	 */
+	@Override
+	public void setKeycloakId(String keycloakId) {
+		model.setKeycloakId(keycloakId);
+	}
+
+	/**
 	 * Sets the mobile of this system user extended.
 	 *
 	 * @param mobile the mobile of this system user extended
 	 */
 	@Override
-	public void setMobile(int mobile) {
+	public void setMobile(long mobile) {
 		model.setMobile(mobile);
 	}
 

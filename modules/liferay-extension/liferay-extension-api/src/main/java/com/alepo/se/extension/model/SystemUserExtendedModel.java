@@ -517,14 +517,14 @@ public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended> {
 	 *
 	 * @return the mobile of this system user extended
 	 */
-	public int getMobile();
+	public long getMobile();
 
 	/**
 	 * Sets the mobile of this system user extended.
 	 *
 	 * @param mobile the mobile of this system user extended
 	 */
-	public void setMobile(int mobile);
+	public void setMobile(long mobile);
 
 	/**
 	 * Returns the device token of this system user extended.
@@ -540,5 +540,20 @@ public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended> {
 	 * @param deviceToken the device token of this system user extended
 	 */
 	public void setDeviceToken(String deviceToken);
+
+	/**
+	 * Returns the keycloak ID of this system user extended.
+	 *
+	 * @return the keycloak ID of this system user extended
+	 */
+	@AutoEscape
+	public String getKeycloakId();
+
+	/**
+	 * Sets the keycloak ID of this system user extended.
+	 *
+	 * @param keycloakId the keycloak ID of this system user extended
+	 */
+	public void setKeycloakId(String keycloakId);
 
 }

@@ -33,64 +33,45 @@
 		<column name="userGroupId" type="long" db-name="UserGroupId" />
 		<column name="userId" type="long" db-name="UserId" />
 	</entity>
-	<entity name="SystemUserExtended" table="SystemUserExtended"
+	<entity name="SystemUserExtended" table="SystemUserExtended" 
 		local-service="true" cache-enabled="true" remote-service="false">
-		<column name="userId" type="long" primary="true"
-			db-name="userId" />
+		<column name="userId" type="long" primary="true" db-name="userId" />
 		<column name="otpEnabled" type="boolean" db-name="otpEnabled" />
 		<column name="otpMethod" type="String" db-name="otpMethod" />
-		<column name="ipBindingOverrideGroup" type="boolean"
-			db-name="ipBindingOverrideGroup" />
-		<column name="otpOverrideGroup" type="boolean"
-			db-name="otpOverrideGroup" />
-		<column name="ipBindingType" type="String"
-			db-name="ipBindingType" />
-		<column name="ipBindingFrom" type="long"
-			db-name="ipBindingFrom" />
+		<column name="ipBindingOverrideGroup" type="boolean" db-name="ipBindingOverrideGroup" />
+		<column name="otpOverrideGroup" type="boolean" db-name="otpOverrideGroup" />
+		<column name="ipBindingType" type="String" db-name="ipBindingType" />
+		<column name="ipBindingFrom" type="long" db-name="ipBindingFrom" />
 		<column name="ipBindingTo" type="long" db-name="ipBindingTo" />
 		<column name="staticIps" type="String" db-name="staticIps" />
 		<column name="otp" type="String" db-name="otp" />
-		<column name="otpExpirationDate" type="Date"
-			db-name="OTPExpirationDate" />
-		<column name="customField1" type="String"
-			db-name="CustomField1" />
-		<column name="customField2" type="String"
-			db-name="CustomField2" />
-		<column name="customField3" type="String"
-			db-name="CustomField3" />
-		<column name="customField4" type="String"
-			db-name="CustomField4" />
-		<column name="customField5" type="String"
-			db-name="CustomField5" />
-		<column name="customField6" type="String"
-			db-name="CustomField6" />
-		<column name="customField7" type="String"
-			db-name="CustomField7" />
-		<column name="customField8" type="String"
-			db-name="CustomField8" />
-		<column name="customField9" type="String"
-			db-name="CustomField9" />
-		<column name="customField10" type="String"
-			db-name="CustomField10" />
-		<column name="customNumField1" type="int"
-			db-name="CustomNumField1" />
-		<column name="customNumField2" type="int"
-			db-name="CustomNumField2" />
-		<column name="customNumField3" type="int"
-			db-name="CustomNumField3" />
-		<column name="customNumField4" type="int"
-			db-name="CustomNumField4" />
-		<column name="customNumField5" type="int"
-			db-name="CustomNumField5" />
-		<column name="affiliateIndex" type="long"
-			db-name="AffiliateIndex" />
-		<column name="pushNotificationToken" type="String"
-			db-name="PushNotificationToken" />
+		<column name="otpExpirationDate" type="Date" db-name="OTPExpirationDate" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customField6" type="String" db-name="CustomField6" />
+		<column name="customField7" type="String" db-name="CustomField7" />
+		<column name="customField8" type="String" db-name="CustomField8" />
+		<column name="customField9" type="String" db-name="CustomField9" />
+		<column name="customField10" type="String" db-name="CustomField10" />
+		<column name="customNumField1" type="int" db-name="CustomNumField1" />
+		<column name="customNumField2" type="int" db-name="CustomNumField2" />
+		<column name="customNumField3" type="int" db-name="CustomNumField3" />
+		<column name="customNumField4" type="int" db-name="CustomNumField4" />
+		<column name="customNumField5" type="int" db-name="CustomNumField5" />
+		<column name="affiliateIndex" type="long" db-name="AffiliateIndex" />
+		<column name="pushNotificationToken" type="String" db-name="PushNotificationToken" />
 		<column name="pin" type="String" db-name="Pin" />
-		<column name="mobile" type="int" db-name="Mobile" />
+		<column name="mobile" type="long" db-name="Mobile" />
 		<column name="deviceToken" type="String" db-name="DeviceToken" />
+		<column name="keycloakId" type="String" db-name="keycloakId" />
 		<finder return-type="SystemUserExtended" name="DeviceToken">
 			<finder-column name="deviceToken" />
+		</finder>
+		<finder return-type="SystemUserExtended" name="MobileNumber">
+			<finder-column name="mobile" />
 		</finder>
 	</entity>
 	<!-- Portlet Fields Table -->

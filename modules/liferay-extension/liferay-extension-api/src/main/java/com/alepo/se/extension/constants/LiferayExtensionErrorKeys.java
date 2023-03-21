@@ -66,4 +66,8 @@ public interface LiferayExtensionErrorKeys extends BasicErrorCodes
     public static final String KEY_PIN_LENGTH_ERROR = "PIN_LENGTH_ERROR";
     /** The Constant KEY_WRONG_ROLE_ERROR. */
     public static final String KEY_WRONG_ROLE_ERROR = "WRONG_ROLE_ERROR";
+    
+    /** The Constant KEY_OLD_PASSWORD_DOESNT_MATCH_ERROR. */
+    public static final String KEY_OLD_PASSWORD_DOESNT_MATCH_ERROR = "OLD_PASSWORD_DOESNT_MATCH_ERROR";
+    public static final String KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR = "MOBILE_NUMBER_ALREADY_EXISTS"; 
 }

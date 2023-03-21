@@ -323,6 +323,24 @@ public class SystemUserExtendedLocalServiceUtil {
 		return getService().getSystemUserExtended(userId);
 	}
 
+	public static SystemUserExtended getSystemUserExtendedByDeviceToken(
+			String deviceToken)
+		throws com.alepo.se.extension.exception.
+			NoSuchSystemUserExtendedException,
+			   SystemException {
+
+		return getService().getSystemUserExtendedByDeviceToken(deviceToken);
+	}
+
+	public static SystemUserExtended getSystemUserExtendedByMobileNumber(
+			long mobileNumber)
+		throws com.alepo.se.extension.exception.
+			NoSuchSystemUserExtendedException,
+			   SystemException {
+
+		return getService().getSystemUserExtendedByMobileNumber(mobileNumber);
+	}
+
 	/**
 	 * Returns a range of all the system user extendeds.
 	 *

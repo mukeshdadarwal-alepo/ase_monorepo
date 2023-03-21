@@ -14,6 +14,7 @@
 
 package com.alepo.se.extension.service;
 
+import com.alepo.se.extension.exception.NoSuchSystemUserExtendedException;
 import com.alepo.se.extension.model.SystemUserExtended;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -275,6 +276,16 @@ public interface SystemUserExtendedLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public SystemUserExtended getSystemUserExtended(long userId)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public SystemUserExtended getSystemUserExtendedByDeviceToken(
+			String deviceToken)
+		throws NoSuchSystemUserExtendedException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public SystemUserExtended getSystemUserExtendedByMobileNumber(
+			long mobileNumber)
+		throws NoSuchSystemUserExtendedException, SystemException;
 
 	/**
 	 * Returns a range of all the system user extendeds.
