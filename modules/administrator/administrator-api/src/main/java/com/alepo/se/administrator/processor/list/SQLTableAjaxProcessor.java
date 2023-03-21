@@ -45,7 +45,7 @@ public class SQLTableAjaxProcessor
     /** The processor map. */
     protected static final Map<String, SQLTableAjaxProcessor> processorMap = new ConcurrentHashMap<String, SQLTableAjaxProcessor>();
     /** The is db type. */
-    static boolean isDbType = true;
+    protected static boolean isDbType = true;
 
 
     /**
