@@ -1,0 +1,4 @@
+Bundle-Name: alepo-client
+Bundle-SymbolicName: com.alepo.se.crm.web.client
+Bundle-Version: 1.0.0
+Export-Package: com.alepo.se.crm.web.client.api
