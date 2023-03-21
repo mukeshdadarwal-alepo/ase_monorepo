@@ -2,6 +2,7 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.pg.processors;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pg.model.PaymentGatewayConfig;
 import com.alepo.se.crm.pg.model.PaymentGatewayParameters;
@@ -14,6 +15,7 @@ import com.alepo.se.crm.pg.service.WebPaymentRequestParamsLocalServiceUtil;
 import com.alepo.se.crm.pg.util.GatewayParameterParser;
 import com.alepo.se.crm.pg.util.GatewayParameterVO;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -29,15 +31,19 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
-import java.util.concurrent.Flow.Subscriber;
 
 import org.apache.commons.lang.StringUtils;
+
+
 public class HostedPaymentParameterProcessor extends RequestProcessor
 {
+
     public HostedPaymentParameterProcessor() throws Exception
     {
         super(null, false);
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -56,9 +62,11 @@ public class HostedPaymentParameterProcessor extends RequestProcessor
             PaymentGatewayConfig gatewayConfig = PaymentGatewayConfigLocalServiceUtil.getPaymentGatewayConfig(gatewayIndex);
             if (StringUtils.isEmpty(processedKeyParams.get("subscriberIndex")))
             {
-                processedKeyParams =  PaymentGatewayUtil.getInstance().setSubscriberParameters(processedKeyParams);
+                processedKeyParams = PaymentGatewayUtil.getInstance().setSubscriberParameters(processedKeyParams);
                 userIndex = GetterUtil.getLong(processedKeyParams.get("subscriberIndex"));
-            }else{
+            }
+            else
+            {
                 userIndex = GetterUtil.getLong(processedKeyParams.get("subscriberIndex"));
             }
             ctx.setValue("subscriberIndex", userIndex);
@@ -74,8 +82,8 @@ public class HostedPaymentParameterProcessor extends RequestProcessor
                 {
                     processedMap.put(entry.getKey(), entry.getValue().getParameterValue());
                 }
-                WebPaymentRequestParams requestParma = WebPaymentRequestParamsLocalServiceUtil.createWebPaymentRequestParams(CounterLocalServiceUtil
-                        .increment(WebPaymentRequestParams.class.getName()));
+                WebPaymentRequestParams requestParma = WebPaymentRequestParamsLocalServiceUtil
+                        .createWebPaymentRequestParams(CounterLocalServiceUtil.increment(WebPaymentRequestParams.class.getName()));
                 requestParma.setPaymentLogIndex(paymentLog.getPaymentLogIndex());
                 requestParma.setParameterName(entry.getValue().getParameterName());
                 requestParma.setParameterValue(entry.getValue().getParameterValue());

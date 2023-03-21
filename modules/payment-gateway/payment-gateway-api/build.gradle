@@ -57,4 +57,5 @@ dependencies {
 	compileOnly project(":modules:reseller-management:reseller-management-api")
 	compileOnly project(":modules:notification:notification-api")
 	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly project(":modules:subscriber-activity")
 }

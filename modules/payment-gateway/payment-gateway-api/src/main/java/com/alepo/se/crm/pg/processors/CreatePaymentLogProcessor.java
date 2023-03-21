@@ -2,6 +2,7 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.pg.processors;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pg.model.WebPaymentLogs;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
@@ -13,12 +14,17 @@ import com.alepo.se.workflow.utils.UIHelper;
 
 import java.util.Map;
 import java.util.Map.Entry;
+
+
 public class CreatePaymentLogProcessor extends RequestProcessor
 {
+
     public CreatePaymentLogProcessor() throws Exception
     {
         super(null, false);
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {

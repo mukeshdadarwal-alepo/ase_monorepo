@@ -3,6 +3,7 @@ package com.alepo.se.crm.pg.directdebit;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberAccount;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberAccountLocalServiceUtil;
@@ -15,7 +16,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.math.BigInteger;
 import java.util.Date;
-import java.util.concurrent.Flow.Subscriber;
 
 
 public class TransactionVo

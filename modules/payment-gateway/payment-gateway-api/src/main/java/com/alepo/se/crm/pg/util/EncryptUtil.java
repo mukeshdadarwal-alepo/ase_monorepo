@@ -2,11 +2,14 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.pg.util;
+
 import java.nio.charset.Charset;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 import org.apache.commons.codec.binary.Hex;
+import org.apache.commons.lang.StringUtils;
+
 public class EncryptUtil
 {
     public static String encryptValue(String hashMethod, String hashValue)

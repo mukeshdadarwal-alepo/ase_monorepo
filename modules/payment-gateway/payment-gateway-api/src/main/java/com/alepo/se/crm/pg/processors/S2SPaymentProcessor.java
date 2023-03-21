@@ -2,6 +2,7 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.pg.processors;
+
 import static com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_FAILED;
 import static com.alepo.se.crm.pg.errorcodes.PaymentGatewayCodes.CODE_PAYMENT_POST_PROCESSING_FAILED;
 
@@ -14,7 +15,9 @@ import com.alepo.se.crm.pg.service.PaymentGatewayConfigLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.constants.SubscriberState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -23,19 +26,22 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.processor.base.SubscriberActivityErrorKeys;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.concurrent.Flow.Subscriber;
+
+
 public class S2SPaymentProcessor extends RequestProcessor
 {
+
     public S2SPaymentProcessor() throws Exception
     {
         super(null, false);
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -111,7 +117,8 @@ public class S2SPaymentProcessor extends RequestProcessor
                     paymentLog.setPaymentStatus(S2STransactionResponse.PAYMENT_STATUS.POSTPROCESSFAILED.getValue());
                     if ("900100198".equals(String.valueOf(delegateResponse.getStatusCode())))
                     {
-                        //response.setStatusKey(String.valueOf(delegateResponse.getStatusCode()), delegateResponse.getStatusMessage());
+                        // response.setStatusKey(String.valueOf(delegateResponse.getStatusCode()),
+                        // delegateResponse.getStatusMessage());
                         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_PROCESS_PAYMENT_PROMOTION,
                                 String.valueOf(delegateResponse.getStatusCode()));
                         paymentLog.setFailureReason(delegateResponse.getStatusMessage());
@@ -163,6 +170,8 @@ public class S2SPaymentProcessor extends RequestProcessor
         }
         return response;
     }
+
+
     private void setAdditionalInfo(DelegateContext context, Map<String, String> responseData)
     {
         for (Entry<String, String> entry : responseData.entrySet())

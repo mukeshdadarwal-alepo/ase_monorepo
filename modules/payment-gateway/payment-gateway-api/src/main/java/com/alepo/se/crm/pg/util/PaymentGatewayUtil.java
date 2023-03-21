@@ -16,6 +16,7 @@ import com.alepo.se.crm.pg.model.WebPaymentRetryResponse;
 import com.alepo.se.crm.pg.response.S2STransactionResponse;
 import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentRetryResponseLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
@@ -27,7 +28,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -469,7 +469,8 @@ public class PaymentGatewayUtil
             try
             {
                 trustEveryone();
-                HttpClient client = new HttpClient();
+                //HttpClient client = new HttpClient();
+                HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
                 URI uri = new URI(retryQueryURL);
                 String queryHashRequestKey = null;
                 String requestHashValue = null;
