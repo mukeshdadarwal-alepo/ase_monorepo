@@ -262,7 +262,7 @@ public interface TransactionHandlerLocalService
 	 * Processes the request.
 	 *
 	 * @param handlerObject the handler object
-	 * @throws AlepoRollBackException      the alepo roll back exception
+	 * @throws AlepoRollBackException the alepo roll back exception
 	 * @throws TransactionCommitExeception the transaction commit exeception
 	 * @throws ErrorCodeProcessorException the error code processor exception
 	 */

@@ -45,6 +45,7 @@ public class SystemConfigurationsSoap implements Serializable {
 		soapModel.setListValue(model.getListValue());
 		soapModel.setDisabled(model.isDisabled());
 		soapModel.setWhoCanUpdate(model.getWhoCanUpdate());
+		soapModel.setTags(model.getTags());
 
 		return soapModel;
 	}
@@ -186,6 +187,14 @@ public class SystemConfigurationsSoap implements Serializable {
 		_whoCanUpdate = whoCanUpdate;
 	}
 
+	public String getTags() {
+		return _tags;
+	}
+
+	public void setTags(String tags) {
+		_tags = tags;
+	}
+
 	private long _subSystemIndex;
 	private String _configGroup;
 	private String _configKey;
@@ -195,5 +204,6 @@ public class SystemConfigurationsSoap implements Serializable {
 	private String _listValue;
 	private boolean _disabled;
 	private int _whoCanUpdate;
+	private String _tags;
 
 }

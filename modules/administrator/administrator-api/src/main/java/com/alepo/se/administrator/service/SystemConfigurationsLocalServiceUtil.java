@@ -374,6 +374,12 @@ public class SystemConfigurationsLocalServiceUtil {
 		return getService().updateSystemConfigurations(systemConfigurations);
 	}
 
+	public static void updateSystemGlobalTags(String tags)
+		throws SystemException {
+
+		getService().updateSystemGlobalTags(tags);
+	}
+
 	public static SystemConfigurationsLocalService getService() {
 		return _service;
 	}

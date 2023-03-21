@@ -12,6 +12,7 @@ import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -141,7 +142,7 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
-    private ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
+    public ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
         pKeys = UIHelper.getStringValues(actionRequest, multipleParamName);
@@ -597,7 +598,7 @@ public class GenericPortlet extends MVCPortlet
      * @param fileName
      * @throws Exception
      */
-    public void downloadFile(ResourceResponse actionResponse, String fileName) throws Exception
+    public void downloadFile(ResourceResponse actionResponse, String fileName) throws AlepoCustomException
     {
         try
         {
@@ -617,10 +618,7 @@ public class GenericPortlet extends MVCPortlet
         catch (IOException e)
         {
             logger.info(" IOException : " + e.getMessage());
-        }
-        catch (Exception e)
-        {
-            logger.info(" Exception : " + e.getMessage());
+            throw new AlepoCustomException("downloadFile", AdminErrorCodes.KEY_FAILED_TO_DOWNLOAD, e.getMessage());
         }
     }
 

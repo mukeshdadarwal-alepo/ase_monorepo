@@ -15,6 +15,8 @@ import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.exception.NoSuchSubSystemsException;
 import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.model.SystemConfigurations;
+import com.alepo.se.administrator.model.impl.SystemConfigurationsImpl;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.SystemConfigurationsLocalServiceBaseImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
@@ -23,6 +25,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.util.PropsValues;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -273,5 +276,30 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
             value = defaultValue;
         }
         return value;
+    }
+
+
+    public void updateSystemGlobalTags(String tags) throws SystemException
+    {
+        Map<String, String> globalSubscriberTagsMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "SubscriberTags");
+        List<String> list = Arrays.asList(tags.split(","));
+        //
+        list.stream().filter(item -> !item.equalsIgnoreCase("")).filter(item -> !globalSubscriberTagsMap.values().contains(item)).map(item -> {
+            try
+            {
+                SystemConfigurations systemConfigurations = new SystemConfigurationsImpl();
+                systemConfigurations.setSubSystemIndex(1);
+                systemConfigurations.setConfigGroup("SubscriberTags");
+                systemConfigurations.setConfigKey(item);
+                systemConfigurations.setConfigValue(item);
+                systemConfigurations.setValueType("text");
+                SystemConfigurationsLocalServiceUtil.addSystemConfigurations(systemConfigurations);
+            }
+            catch (SystemException e)
+            {
+                logger.error("Failed to add global tag");
+            }
+            return item;
+        }).count();
     }
 }

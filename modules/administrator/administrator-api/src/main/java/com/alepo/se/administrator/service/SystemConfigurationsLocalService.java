@@ -330,4 +330,6 @@ public interface SystemConfigurationsLocalService
 			SystemConfigurations systemConfigurations)
 		throws SystemException;
 
+	public void updateSystemGlobalTags(String tags) throws SystemException;
+
 }

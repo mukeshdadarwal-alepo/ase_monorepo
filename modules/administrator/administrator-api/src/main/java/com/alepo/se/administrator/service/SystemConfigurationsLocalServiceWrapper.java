@@ -422,6 +422,13 @@ public class SystemConfigurationsLocalServiceWrapper
 	}
 
 	@Override
+	public void updateSystemGlobalTags(String tags)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_systemConfigurationsLocalService.updateSystemGlobalTags(tags);
+	}
+
+	@Override
 	public SystemConfigurationsLocalService getWrappedService() {
 		return _systemConfigurationsLocalService;
 	}
