@@ -207,7 +207,7 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Executes the delete request.
 	 *
-	 * @param tableName    the table name
+	 * @param tableName the table name
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -217,6 +217,35 @@ public class CustomQueryLocalServiceUtil {
 		throws SystemException {
 
 		return getService().executeDelete(tableName, filterClause);
+	}
+
+	/**
+	 * Executes the insert request.
+	 *
+	 * @param tableName the table name
+	 * @param columnList the column list
+	 * @param valueList the value list
+	 * @return the int
+	 */
+	public static int executeInsert(
+		String tableName, String columnList, String[] valueList) {
+
+		return getService().executeInsert(tableName, columnList, valueList);
+	}
+
+	/**
+	 * Executes the update request.
+	 *
+	 * @param tableName the table name
+	 * @param values the values
+	 * @param filterClause the filter clause
+	 * @return the int
+	 */
+	public static int executeUpdate(
+		String tableName, Map<String, Object> values,
+		Map<String, Object> filterClause) {
+
+		return getService().executeUpdate(tableName, values, filterClause);
 	}
 
 	public static CustomQuery fetchCustomQuery(long queryId) {
@@ -294,7 +323,7 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Executes the query batch.
 	 *
-	 * @param queryList    the query list
+	 * @param queryList the query list
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -309,7 +338,7 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Executes the query.
 	 *
-	 * @param customQuery  the custom query
+	 * @param customQuery the custom query
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -319,6 +348,21 @@ public class CustomQueryLocalServiceUtil {
 		throws SystemException {
 
 		return getService().queryExecute(customQuery, filterClause);
+	}
+
+	/**
+	 * Executes the query by id.
+	 *
+	 * @param queryId the query id
+	 * @param filterClause the filter clause
+	 * @return the int
+	 * @throws SystemException the system exception
+	 */
+	public static int queryExecuteById(
+			String queryId, Map<String, Object> filterClause)
+		throws SystemException {
+
+		return getService().queryExecuteById(queryId, filterClause);
 	}
 
 	/**
@@ -339,7 +383,7 @@ public class CustomQueryLocalServiceUtil {
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param maxResult   the max result
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -353,8 +397,8 @@ public class CustomQueryLocalServiceUtil {
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param startIndex  the start index
-	 * @param maxResult   the max result
+	 * @param startIndex the start index
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -368,9 +412,9 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
 	 * @return the list
 	 * @throws SystemException the system exception
@@ -387,11 +431,11 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param fetchSize    the fetch size
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -408,12 +452,12 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startIndex   the start index
-	 * @param fetchSize    the fetch size
+	 * @param startIndex the start index
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -431,12 +475,12 @@ public class CustomQueryLocalServiceUtil {
 	/**
 	 * Queries the result set iterator.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startCount   the start count
-	 * @param endCount     the end count
+	 * @param startCount the start count
+	 * @param endCount the end count
 	 * @return the iterator
 	 * @throws SystemException the system exception
 	 */
