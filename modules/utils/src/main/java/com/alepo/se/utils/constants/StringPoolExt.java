@@ -120,4 +120,24 @@ public class StringPoolExt extends StringPool
     public static final String GTE = "gte";
     public static final String LTE = "lte";
     public static final Object EMPTY = "";
+    /** The endcustomer. */
+    public static final String ENDCUSTOMER = "endcustomer";
+    /** The systemadmin. */
+    public static final String SYSTEMADMIN = "systemadmin";
+    /** The affiliateadmin. */
+    public static final String AFFILIATEADMIN = "affiliateadmin";
+    /** The admintype. */
+    public static final String ADMINTYPE = "adminType";
+    /** The affiliateindex. */
+    public static final String AFFILIATEINDEX = "affiliateIndex";
+    /** The loggedinuserid. */
+    public static final String LOGGEDINUSERID = "loggedInUserId";
+    /** The affiliateuserid. */
+    public static final String AFFILIATEUSERID = "affiliateUserId";
+    /** The userid. */
+    public static final String USERID = "userid";
+    /** The loggedinuser. */
+    public static final String LOGGEDINUSER = "loggedInUser";
+    /** The loggedinuserindex. */
+    public static final String LOGGEDINUSERINDEX = "loggedInUserIndex";
 }
