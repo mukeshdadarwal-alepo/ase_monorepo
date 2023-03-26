@@ -90,7 +90,7 @@ public final class AVPUtil
     @SuppressWarnings({RAWTYPES, "unchecked"})
     public List treeMap(String vendorName)
     {
-        List treeMap = new ArrayList();
+        List treeMap = new ArrayList<>();
         try
         {
             DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
@@ -123,7 +123,7 @@ public final class AVPUtil
     @SuppressWarnings({RAWTYPES, "unchecked"})
     public List treeMap(String vendorName, int formId)
     {
-        List treeMap = new ArrayList();
+        List treeMap = new ArrayList<>();
         try
         {
             DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
@@ -158,7 +158,7 @@ public final class AVPUtil
     @SuppressWarnings({RAWTYPES, "unchecked"})
     private List getChildMap(String vendorName, long parentIndex) throws SystemException
     {
-        List treeMap = new ArrayList();
+        List treeMap = new ArrayList<>();
         DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("parentAttributeId").eq(parentIndex)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
         List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
