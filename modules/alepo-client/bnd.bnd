@@ -1,4 +1,14 @@
-Bundle-Name: alepo-client
+Bundle-Name: Alepo Client
 Bundle-SymbolicName: com.alepo.se.crm.web.client
-Bundle-Version: 1.0.0
-Export-Package: com.alepo.se.crm.web.client.api
+Bundle-Version: 12.0.0
+Revision: HEAD
+Branch: main
+Export-Package: com.alepo.crm.provisioning.rest.client,\
+	com.alepo.crm.provisioning.client,\
+	com.alepo.websevice.generic,\
+	com.sun.jersey.api.container,\
+	com.sun.jersey.api.core,\
+	com.sun.jersey.api.model,\
+	com.sun.jersey.server.*
+Import-Package: \
+	!com.sun.jersey.server.impl.inject
