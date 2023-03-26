@@ -273,6 +273,14 @@ public class SystemConfigurationsLocalServiceUtil {
 		return getService().getConfiguration(subSystemId, configGroup);
 	}
 
+	public static Map<String, String> getConfiguration(
+			String subSystemId, String configGroup, String tags_input)
+		throws SystemException {
+
+		return getService().getConfiguration(
+			subSystemId, configGroup, tags_input);
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {

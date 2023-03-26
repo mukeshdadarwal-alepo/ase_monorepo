@@ -59,6 +59,7 @@ configurations {
 }
 dependencies {
 	compile project(":modules:utils")
+	compile project(":modules:alepo-fsm-library")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel"
 	compileOnly 'commons-lang:commons-lang:2.6'
@@ -76,7 +77,6 @@ dependencies {
 	compileOnly 'org.hibernate:hibernate-core:3.6.10.Final'
 	compileInclude group: 'com.google.guava', name: 'guava', version: '31.1-jre'
 	compileInclude 'uk.com.robust-it:cloning:1.9.11'
-	// https://mvnrepository.com/artifact/org.bouncycastle/bcprov-jdk15on
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
 	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
@@ -93,13 +93,13 @@ jar {
             configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
         }
 }
-task copyPipelineFileAdmin(type: Copy) {
+task copyAdminPipelineFile(type: Copy) {
      from ('src/main/resources') {
-        include '*export*.txt'
+        include '*operations*.txt'
      }
      into "${project.bundlePath}/conf/ase/pipeline/mysql"
 }
-task copyLanguageAndErrorCodeFileAdmin(type: Copy) {
+task copyAdminLanguageAndErrorCodeFile(type: Copy) {
 	from ('src/main/resources') {
 	exclude 'com'
 	include '**/*.properties'
@@ -108,4 +108,4 @@ task copyLanguageAndErrorCodeFileAdmin(type: Copy) {
 }
 
 deploy.dependsOn(clean)
-//.dependsOn(copyPipelineFileAdmin).dependsOn(copyLanguageAndErrorCodeFileAdmin)
+build.dependsOn(copyAdminPipelineFile).dependsOn(copyAdminLanguageAndErrorCodeFile)

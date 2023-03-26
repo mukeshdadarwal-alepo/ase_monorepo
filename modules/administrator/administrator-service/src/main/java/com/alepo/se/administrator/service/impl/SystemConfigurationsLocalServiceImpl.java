@@ -166,6 +166,61 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
+    public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
+    {
+        Map<String, String> values = null;
+        final String configGroup_SystemId_tags = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId).concat(StringPool.UNDERLINE)
+                .concat(tags_input);
+        logger.debug("Input Tags passed: " + tags_input);
+        if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId_tags))
+        {
+            synchronized (cacheValues)
+            {
+                values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+                long subSystemIndex = getSubSystemIndex(subSystemId);
+                List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                if (systemConfigurationsList.size() > 0)
+                {
+                    String[] tags_array = tags_input.split(",");
+                    boolean flag = true;
+                    for (SystemConfigurations systemConfigurations : systemConfigurationsList)
+                    {
+                        String tags_data = systemConfigurations.getTags();
+                        if (tags_data.length() > 0)
+                        {
+                            for (int i = 0; i < tags_array.length; i++)
+                            {
+                                if (!tags_data.contains(tags_array[i]))
+                                {
+                                    flag = false;
+                                    break;
+                                }
+                            }
+                            if (!systemConfigurations.isDisabled() && flag)
+                            {
+                                String configValue = systemConfigurations.getConfigValue();
+                                if (systemConfigurations.getConfigKey().toUpperCase().endsWith("PATH"))
+                                {
+                                    configValue = resolveEnvVars(configValue);
+                                }
+                                values.put(systemConfigurations.getConfigKey().trim(), configValue.trim());
+                            }
+                        }
+                        flag = true;
+                    }
+                    cacheValues.put(configGroup_SystemId_tags, values);
+                }
+            }
+        }
+        else
+        {
+            return cacheValues.get(configGroup_SystemId_tags);
+        }
+        return values;
+    }
+
+
     /*
      * Clears the configuration.
      * 
