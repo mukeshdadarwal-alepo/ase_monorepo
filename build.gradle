@@ -21,32 +21,6 @@ project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
 
-task copyPipelineFile(type: Copy) {
-     from ('modules/aaa-server/aaa-server-api/src/main/resources') {
-        include '*operations*.txt'
-     }
-	 from ('modules/administrator/administrator-api/src/main/resources') {
-        include '*operations*.txt'
-     }
-     into "${project.tomcatPath}/conf/ase/pipeline/mysql"
-}
-
-task copyLanguageAndErrorCodeFile(type: Copy) {
-	from ('modules/aaa-server/aaa-server-api/src/main/resources') {
-	exclude 'com'
-	include '**/*.properties'
-	}
-    //from ('modules/administrator/administrator-api/src/main/resources') {
-	//exclude 'com'
-	//include '**/*.properties'
-	//}
-	into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
-}
-
-task copyDatabase(type: Copy) {
-	from "modules/aaa_database/${project.dbvendor}"
-	into "${project.tomcatPath}/conf/ase/database"
-}
 task copyRootGitProperties(type: Copy) {
 	from ('build/resources/main') {
 	include '**/*.properties'
@@ -61,7 +35,6 @@ task copyWSDD(type: Copy) {
  	into "build/dist/osgi/modules/"
 }
 distBundle.finalizedBy copyWSDD
-distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile).dependsOn(copyDatabase)
 distBundle.finalizedBy generateGitProperties
 generateGitProperties.finalizedBy copyRootGitProperties
 
