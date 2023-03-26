@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.Charset;
@@ -569,7 +570,10 @@ public class ExportEntityProcessor extends GenericEntityRequest
             ImportExportHook planserviceOptionHook = null;
             try
             {
-                planserviceOptionHook = (ImportExportHook) Class.forName("com.alepo.delegate.processor.base.PlanServiceOptionHook").newInstance();
+                // TODO:CRM - check if the instance is getting initialized
+                Class<?> c = Class.forName("com.alepo.se.crm.subscriber.importhook.PlanServiceOptionHook");
+                Constructor<?> constructor = c.getConstructor();
+                planserviceOptionHook = (ImportExportHook) constructor.newInstance();
                 map = planserviceOptionHook.process(entity, object, map);
             }
             catch (InstantiationException e)
@@ -580,6 +584,10 @@ public class ExportEntityProcessor extends GenericEntityRequest
             catch (IllegalAccessException e)
             {
                 log.error(e);
+                e.printStackTrace();
+            }
+            catch (IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e)
+            {
                 e.printStackTrace();
             }
         }
