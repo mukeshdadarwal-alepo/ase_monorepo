@@ -48,6 +48,7 @@ dependencies {
     compileOnly 'jakarta.xml.ws:jakarta.xml.ws-api:2.3.3'
 	compileOnly 'com.sun.xml.ws:jaxws-rt:2.3.3'
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
+	compileInclude 'commons-httpclient:commons-httpclient:3.1'
 	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:administrator:administrator-api")

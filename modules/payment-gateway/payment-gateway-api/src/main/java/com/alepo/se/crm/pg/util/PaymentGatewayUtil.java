@@ -39,7 +39,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
-import java.net.http.HttpClient;
 import java.nio.charset.Charset;
 import java.security.SecureRandom;
 import java.security.cert.CertificateException;
@@ -62,8 +61,14 @@ import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.X509TrustManager;
 
+import org.apache.commons.httpclient.HttpClient;
+import org.apache.commons.httpclient.HttpException;
+import org.apache.commons.httpclient.HttpMethodBase;
+import org.apache.commons.httpclient.HttpStatus;
+import org.apache.commons.httpclient.NameValuePair;
+import org.apache.commons.httpclient.methods.GetMethod;
+import org.apache.commons.httpclient.methods.PostMethod;
 import org.apache.commons.lang.StringUtils;
-import org.aspectj.apache.bcel.classfile.annotation.NameValuePair;
 
 import bsh.Interpreter;
 
@@ -469,8 +474,7 @@ public class PaymentGatewayUtil
             try
             {
                 trustEveryone();
-                //HttpClient client = new HttpClient();
-                HttpClient client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).build();
+                HttpClient client = new HttpClient();
                 URI uri = new URI(retryQueryURL);
                 String queryHashRequestKey = null;
                 String requestHashValue = null;

@@ -34,7 +34,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Scanner;
 
-import org.aspectj.apache.bcel.classfile.annotation.NameValuePair;
+import org.apache.commons.httpclient.NameValuePair;
+
 public class URLEncodedUtils
 {
     private static final char QP_SEP_A = '&';
