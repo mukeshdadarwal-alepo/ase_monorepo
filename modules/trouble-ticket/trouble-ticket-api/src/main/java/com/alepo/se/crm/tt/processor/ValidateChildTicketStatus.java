@@ -1,4 +1,4 @@
-package com.alepo.se.crm.tt.utils.processor;
+package com.alepo.se.crm.tt.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTickets;

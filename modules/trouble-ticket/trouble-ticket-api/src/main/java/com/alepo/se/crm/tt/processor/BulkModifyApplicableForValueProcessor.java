@@ -1,8 +1,8 @@
-package com.alepo.se.crm.tt.utils.processor;
+package com.alepo.se.crm.tt.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.inventory.base.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TicketHierarchy;
 import com.alepo.se.crm.tt.model.TroubleTickets;

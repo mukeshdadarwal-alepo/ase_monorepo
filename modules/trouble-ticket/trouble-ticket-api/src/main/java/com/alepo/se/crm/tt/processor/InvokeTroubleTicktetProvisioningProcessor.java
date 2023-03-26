@@ -1,4 +1,4 @@
-package com.alepo.se.crm.tt.utils.processor;
+package com.alepo.se.crm.tt.processor;
 
 
 import com.alepo.se.administrator.conf.ConfUtil;

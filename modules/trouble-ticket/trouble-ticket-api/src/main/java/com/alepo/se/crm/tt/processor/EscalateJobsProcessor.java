@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.se.crm.tt.utils.processor;
+package com.alepo.se.crm.tt.processor;
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
