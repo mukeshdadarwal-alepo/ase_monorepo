@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.crm.billing.processor.base;
+package com.alepo.se.crm.billing.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 

@@ -16,11 +16,11 @@ package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.exception.NoSuchBillsException;
 import com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.CurrencyExchangeRates;
-import com.alepo.se.crm.billing.processor.base.BillingErrorKeys;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
 import com.alepo.se.crm.billing.service.base.CurrencyExchangeRatesLocalServiceBaseImpl;

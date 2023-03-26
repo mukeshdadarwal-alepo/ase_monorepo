@@ -15,6 +15,8 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.File;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -109,7 +111,9 @@ public class InvoiceGeneratorThread extends Thread
         String designFile = "";
         try
         {
-            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.product.invoice.InvoiceTemplate").newInstance();
+            Class<?> c = Class.forName("com.alepo.se.crm.subscriber.invoice.InvoiceTemplate");
+            Constructor<?> constructor = c.getConstructor();
+            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) constructor.newInstance();
             designFile = invoiceTemplateObj.getDesignFile(bills);
         }
         catch (InstantiationException e)
@@ -120,7 +124,7 @@ public class InvoiceGeneratorThread extends Thread
         {
             throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
         }
-        catch (ClassNotFoundException e)
+        catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalArgumentException | InvocationTargetException e)
         {
             throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
         }

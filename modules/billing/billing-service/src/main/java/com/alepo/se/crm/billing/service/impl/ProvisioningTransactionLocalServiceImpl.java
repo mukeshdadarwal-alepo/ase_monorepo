@@ -15,8 +15,8 @@
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.model.ProvisioningTransaction;
-import com.alepo.se.crm.billing.processor.base.BillingErrorKeys;
 import com.alepo.se.crm.billing.service.base.ProvisioningTransactionLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;

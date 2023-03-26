@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.crm.billing.processor.exchange;
+package com.alepo.se.crm.billing.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;

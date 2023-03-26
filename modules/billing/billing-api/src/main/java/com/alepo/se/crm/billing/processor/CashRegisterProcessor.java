@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.crm.billing.cashRegister;
+package com.alepo.se.crm.billing.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.model.CashRegister;
-import com.alepo.se.crm.billing.processor.base.BillingErrorKeys;
 import com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
