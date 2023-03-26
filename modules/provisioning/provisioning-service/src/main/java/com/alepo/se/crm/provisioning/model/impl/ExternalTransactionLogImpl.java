@@ -15,22 +15,7 @@
 package com.alepo.se.crm.provisioning.model.impl;
 
 /**
- * The extended model implementation for the ExternalTransactionLog service. Represents a row in the &quot;externaltransactionlog&quot; database table, with each column mapped to a property of this class.
- *
- * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.provisioning.model.ExternalTransactionLog</code> interface.
- * </p>
- *
  * @author Brian Wing Shun Chan
  */
 public class ExternalTransactionLogImpl extends ExternalTransactionLogBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a external transaction log model instance should use the {@link com.alepo.se.crm.provisioning.model.ExternalTransactionLog} interface instead.
-	 */
-	public ExternalTransactionLogImpl() {
-	}
-
 }

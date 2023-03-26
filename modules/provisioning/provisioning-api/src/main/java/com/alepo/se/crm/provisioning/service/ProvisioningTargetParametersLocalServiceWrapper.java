@@ -276,7 +276,7 @@ public class ProvisioningTargetParametersLocalServiceWrapper
 	 *
 	 * @param provisioningTargetIndex the provisioning target index
 	 * @return the all parameters by provisioning target
-	 * @throws SystemException        the system exception
+	 * @throws SystemException the system exception
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	@Override

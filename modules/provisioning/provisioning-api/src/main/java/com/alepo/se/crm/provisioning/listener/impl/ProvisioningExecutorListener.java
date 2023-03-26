@@ -11,6 +11,8 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ProvisioningExecutorListener provides information on provisioning
@@ -22,6 +24,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  * 
  * @see ProvisioningExecutorEvent
  */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class ProvisioningExecutorListener implements DelegatePostOperationListener {
 
 	/** The _log. */

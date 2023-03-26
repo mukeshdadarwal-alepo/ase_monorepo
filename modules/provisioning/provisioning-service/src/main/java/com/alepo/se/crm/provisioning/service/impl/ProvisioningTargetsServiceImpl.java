@@ -21,17 +21,7 @@ import com.liferay.portal.aop.AopService;
 import org.osgi.service.component.annotations.Component;
 
 /**
- * The implementation of the provisioning targets remote service.
- *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.provisioning.service.ProvisioningTargetsService</code> interface.
- *
- * <p>
- * This is a remote service. Methods of this service are expected to have security checks based on the propagated JAAS credentials because this service can be accessed remotely.
- * </p>
- *
  * @author Brian Wing Shun Chan
- * @see ProvisioningTargetsServiceBaseImpl
  */
 @Component(
 	property = {
@@ -42,10 +32,4 @@ import org.osgi.service.component.annotations.Component;
 )
 public class ProvisioningTargetsServiceImpl
 	extends ProvisioningTargetsServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Always use <code>com.alepo.se.crm.provisioning.service.ProvisioningTargetsServiceUtil</code> to access the provisioning targets remote service.
-	 */
 }
