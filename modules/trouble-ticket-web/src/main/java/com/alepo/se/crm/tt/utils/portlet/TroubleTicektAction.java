@@ -185,7 +185,7 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
                 super.serveResource(actionRequest, actionResponse);
             }
         }
-        catch (PortalException e)
+        catch (PortalException | AlepoCustomException e)
         {
             logger.error("Failed to process request" + e.getMessage());
         }
