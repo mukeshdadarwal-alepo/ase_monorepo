@@ -1,10 +1,10 @@
 
 <%@ include file="../init.jsp"%>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRateNames" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRates" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes" />
-<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
+
+
+
+
+
 <alepo-core:help name="voiceCallRate-guide"></alepo-core:help>
 <%
 	String strutsPathVoicerateNames = "/ase/voiceratenames_action";

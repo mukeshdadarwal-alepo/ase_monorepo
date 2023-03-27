@@ -1,12 +1,12 @@
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.Map"%>
 
-<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+
+
+
+
+
+
+
+
 
 <%
 	//read values from system configurations for Time, volume and Event

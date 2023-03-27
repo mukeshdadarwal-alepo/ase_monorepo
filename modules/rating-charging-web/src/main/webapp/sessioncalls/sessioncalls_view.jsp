@@ -10,4 +10,3 @@
 </fieldset>
 
 <jsp:include page="sessioncalls_list.jsp"></jsp:include>
-<alepo-core:help name="viewEDRs-guide"/>

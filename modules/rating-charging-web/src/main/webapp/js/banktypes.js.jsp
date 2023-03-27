@@ -1,9 +1,9 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+
 <%@include file="../init.jsp"%>
-<%@page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"%>
-<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
+
+
+
+
 <%
 	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	

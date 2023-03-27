@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRateNames" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRates" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes" />
+
+
+
+
 
 <%
 	String strutsPathVoicerateNames = "/ase/voiceratenames_action";

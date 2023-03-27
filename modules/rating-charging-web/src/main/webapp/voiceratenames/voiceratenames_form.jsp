@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@include file="../init.jsp"%>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
 
-<jsp:directive.page import="com.alepo.se.crm.rc.service.ZoneRateNamesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.impl.ZoneRateNamesImpl"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRateNames"/>
+<%@include file="../init.jsp"%>
+
+
+
+
+
 
 <%
     String strutsPath = "/ase/voiceratenames_action";

@@ -1,16 +1,16 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="java.util.Date"%>
 
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.alepo.se.crm.rc.model.ChargeableEvent"%>
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<%@page import="com.alepo.se.workflow.utils.UIHelper"%>
+
+
+
+
+
+
+
+
+
 
 <%@include file="chargeableevent.js.jsp"%>
 

@@ -1,12 +1,12 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
+
 <%
 	String strutsAction = "/ase/rateplanperiod_action";
 	String ratePlanIndex = request.getParameter("recId");

@@ -1,9 +1,9 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "banktypes.js.jsp"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.rc.model.BankTypes"/>
+
+
+
 
 
 <%

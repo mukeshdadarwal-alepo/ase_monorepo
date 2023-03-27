@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 
 <%
 	String mode=request.getParameter("CMD");

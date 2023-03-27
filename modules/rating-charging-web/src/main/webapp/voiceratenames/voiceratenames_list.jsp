@@ -1,5 +1,5 @@
 
-<jsp:directive.page import="com.alepo.se.crm.rc.model.ZoneRateNames" />
+
 <%@ include	file="../init.jsp"%>
 
 

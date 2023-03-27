@@ -1,6 +1,6 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+
 
 <%
 	String userId="";

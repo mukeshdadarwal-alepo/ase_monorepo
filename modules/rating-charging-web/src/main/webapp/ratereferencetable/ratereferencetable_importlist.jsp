@@ -1,7 +1,7 @@
-<%@page import="com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor"%>
+
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
 <%
 	String strutsPath = "/ase/ratereferencetable_view";
 	actionURL.setParameter("struts_action", strutsPath);

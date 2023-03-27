@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 <jsp:include page="../js/banktypes.js.jsp"></jsp:include>
-<alepo-core:help name="chargingSessions-guide"/>
+
 
 <div id="main-content">
 	<fieldset>

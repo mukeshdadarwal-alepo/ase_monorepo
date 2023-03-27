@@ -10,4 +10,3 @@
 
 <jsp:include page="pcrfsessioncalls_list.jsp"></jsp:include>
 
-<alepo-core:help name="viewCDRs-guide"/>

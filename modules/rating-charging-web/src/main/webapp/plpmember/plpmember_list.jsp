@@ -1,7 +1,7 @@
 
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.PLPMembers"/>
+
+
 <alepo-core:help name="plp-guide"></alepo-core:help>
 <alepo-datatable:datatable tableIdentifier="oTablePlpMember"	
 	datatableColumns="

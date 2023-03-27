@@ -1,7 +1,7 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.CUG"/>
+
+
 
 <%
 	String recId =  request.getParameter("recId");

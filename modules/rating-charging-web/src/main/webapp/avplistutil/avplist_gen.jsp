@@ -1,13 +1,13 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.*"%>
+
+
+
+
 
 <%@include file="tree_init.jsp"%>
 
-<%@page import="com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.rc.model.MessageAttributes"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+
+
+
 
 <%
 	PortletURL portletURL = renderResponse.createRenderURL();

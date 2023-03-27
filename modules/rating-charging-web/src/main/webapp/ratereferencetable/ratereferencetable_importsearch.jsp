@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.liferay.portal.util.PortalUtil" />
+
+
+
 
 <%
 	actionURL.setParameter("struts_action", "/ase/ratereferencetable_view");

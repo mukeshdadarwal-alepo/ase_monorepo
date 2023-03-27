@@ -9,4 +9,3 @@
 	<jsp:include page="ocssessioncalls_search.jsp"></jsp:include>
 </fieldset>
 <jsp:include page="ocssessioncalls_list.jsp"></jsp:include>
-<alepo-core:help name="viewEDRs-guide"/>

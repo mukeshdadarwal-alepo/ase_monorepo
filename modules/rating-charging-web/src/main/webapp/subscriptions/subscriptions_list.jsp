@@ -1,11 +1,11 @@
-<%@page import="com.alepo.se.crm.rc.model.Subscriptions"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 <%
 	Log logger=LogFactoryUtil.getLog(Subscriptions.class);

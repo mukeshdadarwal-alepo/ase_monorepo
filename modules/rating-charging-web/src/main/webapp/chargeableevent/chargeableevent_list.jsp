@@ -1,12 +1,12 @@
 <%@ include file="../init.jsp"%>
 
-<%@page import="org.json.JSONObject"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+
+
+
+
+
 
 <%@ include file="chargeableevent.js.jsp"%>
 

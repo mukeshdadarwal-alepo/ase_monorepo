@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.CUG"/>
+
 <alepo-core:help name="cug-guide"></alepo-core:help>
 <%
 	String showAddButton=ParamUtil.getString(request, "showAddButton","true");

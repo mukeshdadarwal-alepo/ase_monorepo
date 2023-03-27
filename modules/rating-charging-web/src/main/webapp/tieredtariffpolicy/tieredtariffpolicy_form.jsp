@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp" %>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import ="com.alepo.se.workflow.utils.UIHelper" />
-<jsp:directive.page import ="com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import ="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
-<jsp:directive.page import ="com.alepo.se.crm.rc.model.BankTypes"/>
+
+
+
+
+
 <jsp:include page="tieredTariffPolicy.js.jsp"></jsp:include>
 <%
     String mode = request.getParameter("CMD");

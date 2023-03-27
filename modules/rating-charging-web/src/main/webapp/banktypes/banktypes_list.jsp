@@ -1,11 +1,11 @@
-<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "banktypes.js.jsp"/>
 
 
-<alepo-core:help name="banktype-guide" />
+
 
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
 	datatableColumns="
@@ -82,7 +82,6 @@
 	  <alepo-core:button id="deactivate-button"   class="update-button" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
     </actionHTML>
 </alepo-datatable:datatable>
-
 
 
 

@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
 
-<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.RatePlan"/>
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "ratePlan.js.jsp"/>
 
@@ -46,7 +46,7 @@
 	}
 </script>
 
-<alepo-core:help name="rateplan-guide"/>
+
 
 <alepo-datatable:datatable tableIdentifier="oTableRatePlan"	
 	datatableColumns="

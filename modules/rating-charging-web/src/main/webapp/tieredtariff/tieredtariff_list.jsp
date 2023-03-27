@@ -1,6 +1,6 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
+
+
+
 <%@ include file="../init.jsp"%>
 <%
 	String recordId = "", name = "";
@@ -40,9 +40,9 @@
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 
-<%@page import="org.apache.commons.lang.StringUtils"%><script type="text/javascript">
+
+<script type="text/javascript">
    function returnRenderURL(recId,timeOnline, unit)
 	{
 		var tier;
@@ -164,7 +164,7 @@
 		
 	});
 </script>
-<alepo-core:help name="tieredTariffs-guide"/>
+
 <form id="alepo-tieredtariff-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
 	<table class="taglib-search-iterator">
 		<tr>

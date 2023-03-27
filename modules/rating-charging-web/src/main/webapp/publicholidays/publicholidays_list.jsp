@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
+
 
 <%
 	String strutsPath = "/ase/publicholidays_view";

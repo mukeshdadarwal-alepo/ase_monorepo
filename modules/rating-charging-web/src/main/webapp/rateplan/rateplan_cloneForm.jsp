@@ -1,4 +1,4 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/rateplan_action";

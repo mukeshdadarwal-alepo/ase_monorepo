@@ -1,9 +1,9 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.impl.HolidayPolicyImpl" />
-<jsp:directive.page import="com.alepo.se.crm.rc.model.HolidayPolicy" />
-<jsp:directive.page import="com.alepo.se.crm.rc.service.HolidayPolicyLocalServiceUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
+
+
+
+
 
 <%	
 	String strutsPath = "/ase/holidaypolicy_view";

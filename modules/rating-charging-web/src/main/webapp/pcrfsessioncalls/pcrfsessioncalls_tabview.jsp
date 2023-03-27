@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
+
 
 
 <%	

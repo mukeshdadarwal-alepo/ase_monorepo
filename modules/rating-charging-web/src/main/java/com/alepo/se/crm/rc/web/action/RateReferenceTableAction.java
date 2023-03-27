@@ -130,7 +130,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.action.GenericAction#serveResource(org.apache.struts.action.ActionMapping
+     * com.alepo.se.administrator.portlet.GenericPortlet#serveResource(org.apache.struts.action.ActionMapping
      * , org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
      * javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
      */

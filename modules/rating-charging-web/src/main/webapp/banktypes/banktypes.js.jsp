@@ -1,16 +1,16 @@
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<jsp:directive.page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="java.util.Map"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 	//read values from system configurations for Time, volume and Event

@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
+
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/codemirror.js"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/formatting.js"></script>
 <link href="<%=ctxPath%>/html/css/codemirror.css?21221222" rel="stylesheet">
