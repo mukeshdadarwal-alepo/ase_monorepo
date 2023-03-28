@@ -426,9 +426,14 @@ public class DelegateHandler implements DelegateHandlerService
     private void createOperationLockRecord(DelegateContext ctx)
     {
         /*
-         * CustomerOperationLockService lockService =
+         * Call implemented in DelegateHandler.createOperationLockRecord , is now moved to
+         * SubscriberRecordLockListener, to reduce the dependancy of the subscriber in
+         * administrator module /
+         * 
+         * /* CustomerOperationLockService lockService =
          * CustomerOperationLockService.getInstance(); lockService.createLockObject(ctx);
-         */}
+         */
+    }
 
 
     /**

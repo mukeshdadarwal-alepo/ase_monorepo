@@ -33,7 +33,7 @@ import org.osgi.service.component.annotations.Reference;
 public class OperationRestrictionListener implements DelegatePreOperationListener
 {
 
-    private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
+    private static Log _logger = LogFactoryUtil.getLog(OperationRestrictionListener.class);
 
 
     @Activate
