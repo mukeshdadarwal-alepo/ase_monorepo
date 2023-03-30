@@ -33,10 +33,12 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 /**
  * @author alepo
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbstract
 {
     private static Log logger = LogFactoryUtil.getLog(TroubleTicketSubCategoryDetailProcessor.class);
