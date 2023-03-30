@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp"%>
-<alepo-core:help name="chargeableEvent-guide"></alepo-core:help>
+
 <fieldset>
 	<legend>
 		<liferay-ui:message key="CHARGEABLEEVENT_SEARCH" />

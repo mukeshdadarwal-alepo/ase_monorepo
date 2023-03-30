@@ -5,7 +5,7 @@
 
 
 
-<alepo-core:help name="voiceCallRate-guide"></alepo-core:help>
+
 <%
 	String strutsPathVoicerateNames = "/ase/voiceratenames_action";
 	String strutsPathVoiceRate = "/ase/voicerates_action";

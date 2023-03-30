@@ -1,7 +1,7 @@
 
 <jsp:directive.include file="../init.jsp" />
 
-<alepo-core:help name="cug-guide"></alepo-core:help>
+
 <%
 	String showAddButton=ParamUtil.getString(request, "showAddButton","true");
 	String eleID=ParamUtil.getString(request, "eleID","");

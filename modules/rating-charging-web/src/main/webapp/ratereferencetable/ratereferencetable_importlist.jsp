@@ -13,7 +13,7 @@
 	url.setParameter("queryId","RATEREFERENCETABLE_IMPORT.LIST");
 	url.setParameter("BLOCK_MODE","true");
 %>
-<alepo-core:help name="contentRates-guide"></alepo-core:help>
+
 <script type="text/javascript">
 	function addtableName(param, url, oTable, resultId, message, type)
 	{
