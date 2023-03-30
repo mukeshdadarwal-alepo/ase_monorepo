@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -18,6 +19,7 @@ import org.apache.commons.lang.StringUtils;
  * The class SystemConfigurationProcessor helps to instantiate and view the system
  * configuration parameters.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class SystemConfigurationProcessor extends RequestProcessorAbstract
 {
 

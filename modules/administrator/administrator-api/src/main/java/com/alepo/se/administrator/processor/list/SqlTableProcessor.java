@@ -36,6 +36,7 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
@@ -44,6 +45,7 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
  * The class SqlTableProcessor processes and executes the Sql table queries from either
  * system or database.
  */
+@Component(service = RequestProcessorAbstract.class)
 public abstract class SqlTableProcessor extends RequestProcessorAbstract
 {
 
