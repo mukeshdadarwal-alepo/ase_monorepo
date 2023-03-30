@@ -66,7 +66,7 @@ public class ProvisioningLogsProcessor extends GenericEntityProcessor
             ctx.setValue("dateOfProvisioning", dateFormat.format(provisioningLogs.getDateOfProvisioning()));
             ctx.setValue(ProvisioningLogs.class.getName(), provisioningLogs);
             response = super.processUpdate(ctx, entity);
-            if (response.getStatusCode() != 0)
+            if (!response.isSucceeded())
             {
                 response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_FAILED_TO_UPDATE_PROVISIONINGLOG);
                 return response;

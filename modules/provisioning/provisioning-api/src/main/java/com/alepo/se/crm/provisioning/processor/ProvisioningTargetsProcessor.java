@@ -135,11 +135,11 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
             // Adding ProvisioningTarget
             response = super.processCreate(ctx, entity);
             logger_.debug("Provisioning target added : " + response);
-            if (response.getStatusCode() == 0)
+            if (response.isSucceeded())
             {
                 // Adding Provisioning Target Parameters
                 response = processProvisioningTargetParameters(ctx);
-                if (response.getStatusCode() == 0)
+                if (response.isSucceeded())
                 {
                     logger_.debug("Target parameter added : " + response);
                     response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
@@ -181,11 +181,11 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
         try
         {
             response = super.processUpdate(ctx, entity);
-            if (response.getStatusCode() == 0)
+            if (response.isSucceeded())
             {
                 logger_.debug("Provisioning target updated : " + response);
                 response = processProvisioningTargetParameters(ctx);
-                if (response.getStatusCode() == 0)
+                if (response.isSucceeded())
                 {
                     logger_.debug("Target parameter updated : " + response);
                     response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
