@@ -17,10 +17,13 @@ import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 
+import org.osgi.service.component.annotations.Component;
+
 /**
  * The class ExternalRestCallProcessor calls out to external systems.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ExternalRestCallProcessor extends RequestProcessorAbstract {
 	private String externalSystem;
 	private String resourceURL;
