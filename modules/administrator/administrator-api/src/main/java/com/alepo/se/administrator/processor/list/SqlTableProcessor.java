@@ -506,7 +506,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
 
     private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
     {
-        String apiMetaKeys = ConfUtil.get("APIMetaKeysToSkipForQuery");
+        //TODO: CRM - check the use of this configuration
+        String apiMetaKeys = GetterUtil.get(ConfUtil.get("APIMetaKeysToSkipForQuery"), StringPool.BLANK);
         List<String> apiMetaKeysList = Arrays.asList(apiMetaKeys.split(","));
         for (String key : apiMetaKeysList)
         {
