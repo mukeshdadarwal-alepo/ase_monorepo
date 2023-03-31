@@ -1,14 +1,9 @@
-
 <jsp:directive.include file="../init.jsp"/>
-
-
-
 
 <%
     CUG cug = null;
     String recId = request.getParameter("recId");
-    renderURL.setParameter("struts_action","/ase/cug_action");
-    actionURL.setParameter("struts_action", "/ase/cug_action");
+    renderURL.setParameter("mvcPath","/cug/cug_list.jsp");
     actionURL.setParameter("ENTITY", CUG.class.getName());	
     if(recId == null)
     {
