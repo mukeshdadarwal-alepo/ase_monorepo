@@ -1,26 +1,22 @@
-
 <jsp:directive.include file="../init.jsp" />
 
-
 <%
-	String strutsPath = "/ase/publicholidays_view";
 	String mode = request.getParameter("CMD");
 	
 	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+	addURL.setParameter("mvcPath", "/publicholidays/publicholidays_form.jsp");
 	addURL.setParameter("CMD", "publicHolidaysForm");
 	addURL.setParameter("ENTITY",PublicHolidays.class.getName());
 	addURL.setParameter("recordId", "recId_value");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL editURL = renderResponse.createRenderURL();
-	editURL.setParameter("struts_action", strutsPath);
+	editURL.setParameter("mvcPath", "/publicholidays/publicholidays_form.jsp");
 	editURL.setParameter("CMD","edit");
 	editURL.setParameter("ENTITY",PublicHolidays.class.getName());
 	editURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL deletePublicHolidaysURL = actionURL;
-	deletePublicHolidaysURL.setParameter("struts_action", strutsPath);
 	deletePublicHolidaysURL.setParameter("CMD", "deletePublicHolidays");
 	deletePublicHolidaysURL.setParameter("ENTITY",PublicHolidays.class.getName());
 %>
@@ -62,6 +58,7 @@
 	queryId="PUBLICHOLIDAYS.LIST" 	
 	languageKeyPrefix="PUBLICHOLIDAYS"
 	entityClass="<%=PublicHolidays.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteCMD="deletePublicHolidays"
 	hidddenColumnsIndex="0,3"
 	addVisible="false" 

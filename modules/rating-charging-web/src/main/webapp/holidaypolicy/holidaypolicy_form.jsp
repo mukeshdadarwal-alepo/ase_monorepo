@@ -1,23 +1,19 @@
-
 <jsp:directive.include file="../init.jsp" />
 
-
-
-
-
-<%	
-	String strutsPath = "/ase/holidaypolicy_view";
+<%	Log logger = LogFactoryUtil.getLog("holidaypolicy_form.jsp");
 	HolidayPolicy holidayPolicy = null ; 
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	
-	actionURL.setParameter("struts_action", strutsPath);
+	logger.info("RecordIDDDDDDDD" +recId);
+	
 	actionURL.setParameter("Entity", HolidayPolicy.class.getName());
-	renderURL.setParameter("struts_action", strutsPath);
+	renderURL.setParameter("mvcPath", "/holidaypolicy/holidaypolicy_list.jsp");
 	
 	if(recId == 0L)
 	{
 	    actionURL.setParameter("CMD", "addHolidayPolicy");
 		holidayPolicy = HolidayPolicyLocalServiceUtil.createHolidayPolicy(recId);
+		logger.debug("holidayPolicy is " +holidayPolicy);
 	}	
 	else
 	{
