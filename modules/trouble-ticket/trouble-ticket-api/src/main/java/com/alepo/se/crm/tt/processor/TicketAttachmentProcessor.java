@@ -33,8 +33,9 @@ import java.util.List;
 import javax.xml.bind.DatatypeConverter;
 
 import org.apache.commons.io.FileUtils;
+import org.osgi.service.component.annotations.Component;
 
-
+@Component(service = RequestProcessorAbstract.class)
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
 

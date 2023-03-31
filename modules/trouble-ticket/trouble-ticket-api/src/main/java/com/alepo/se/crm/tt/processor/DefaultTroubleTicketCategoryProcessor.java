@@ -25,11 +25,13 @@ import java.util.TreeMap;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 /**
  * @author alepo
  * The class DefaultTroubleTicketCategoryProcessor add the default value for createTroubleTicket operation with category and subcategory.
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstract
 {
     private static Log logger_ = LogFactoryUtil.getLog(DefaultTroubleTicketCategoryProcessor.class);
