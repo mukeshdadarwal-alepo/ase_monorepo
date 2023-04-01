@@ -1,19 +1,15 @@
-
 <jsp:directive.include file="../init.jsp" />
-
 
 <%
 	String showAddButton=ParamUtil.getString(request, "showAddButton","true");
 	String eleID=ParamUtil.getString(request, "eleID","");
-	String strutsPath = "/ase/cug_action";
 	PortletURL deleteCUG = actionURL;
-	deleteCUG.setParameter("struts_action", strutsPath);
 	deleteCUG.setParameter("CMD", "deleteCug");
 	deleteCUG.setParameter("ENTITY",CUG.class.getName());
 	
 %>
 
-<script src="${pageContext.request.contextPath}/html/js/cug_helper.js?t=<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/cug_helper.js?t=<%=new Date()%>"></script>
 <script>
 	function deleteCUG()
 	{
@@ -23,7 +19,6 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCug"	
 	datatableColumns="
-		table.cug.cugId@al,
 		table.cug.cugId,
 		table.cug.cugDescription,
 		checkbox"
@@ -32,10 +27,13 @@
 	queryId="CUGOCS.LIST" 	
 	languageKeyPrefix="CUG"
 	entityClass="<%=CUG.class.getName()%>"
-	hidddenColumnsIndex="0"
-	addVisible="<%=showAddButton%>" 
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hidddenColumnsIndex=""
+	addVisible="<%=showAddButton%>"
+	addMvcPath="/cug/cug_form.jsp"
+	updateMvcPath="/cug/cug_form.jsp"  
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false" >		
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="0"> 
 		return getUpdateLink(oObj,"<%=showAddButton%>","<%=eleID%>");
 	</fnrender>	
 	

@@ -1,7 +1,4 @@
-
 <jsp:directive.include file="../init.jsp"/>
-
-
 
 <%
 	String recId =  request.getParameter("recId");
@@ -10,14 +7,13 @@
 	String strutsPath = "/ase/cugmember_action";
 	
 	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+	addURL.setParameter("mvcPath","/cugmember/cugmember_form.jsp");
 	addURL.setParameter("CMD", "cugmemberform");
 	addURL.setParameter("ENTITY",CUGMembers.class.getName());
 	addURL.setParameter("cugId","cugId_value");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL deleteCugMembersURL = actionURL;
-	deleteCugMembersURL.setParameter("struts_action", strutsPath);
 	deleteCugMembersURL.setParameter("CMD", "deleteCUGMembers");
 	deleteCugMembersURL.setParameter("ENTITY",CUGMembers.class.getName());
 %>
@@ -51,6 +47,7 @@
 	queryId="cugmemberocs.list" 	
 	languageKeyPrefix="CUGMEMBER"
 	entityClass="<%=CUGMembers.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false" 
 	hidddenColumnsIndex="0" 
 	deleteVisible="false" >
