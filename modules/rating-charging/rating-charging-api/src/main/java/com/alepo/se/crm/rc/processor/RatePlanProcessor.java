@@ -79,7 +79,7 @@ public class RatePlanProcessor extends GenericEntityProcessor
             else
             {
                 response = processRatePlanPeriod(ctx);
-                if (response.getStatusCode() == 0)
+                if (response.isSucceeded())
                 {
                     logger_.debug("Rate Plan period added : " + response);
                     response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);

@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.rc.service.impl;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.rc.model.HolidayPolicy;
 import com.alepo.se.crm.rc.service.base.HolidayPolicyLocalServiceBaseImpl;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
