@@ -1,11 +1,6 @@
-
-
-
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "banktypes.js.jsp"/>
-
-
-
+<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
 	datatableColumns="
@@ -28,8 +23,11 @@
 	queryId="bankTypes.list" 	
 	languageKeyPrefix="BANKTYPES"
 	entityClass="<%=BankTypes.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0,7,8,9" 
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/banktypes/banktypes_form.jsp"
+	updateMvcPath="/banktypes/banktypes_form.jsp" 
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	
 	<searchColumnCriterias columnName="table.BANKTYPES.isActive">           

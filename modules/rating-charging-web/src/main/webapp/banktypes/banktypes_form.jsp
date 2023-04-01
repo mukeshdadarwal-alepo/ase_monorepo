@@ -1,17 +1,10 @@
-
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "banktypes.js.jsp"/>
-
-
-
-
 
 <%
 	String bankCategoryIndex = "";
 	String serviceUnitTypeIndex = "";
-	String strutsActionPath = "/ase/banktypes_action";
 	
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", BankTypes.class.getName());	
 	
 	BankTypes bankTypes = null;
@@ -27,7 +20,6 @@
 		bankTypes = BankTypesLocalServiceUtil.createBankTypes(recordId);
 		bankTypes.setGlCodeForOverageUsage(529);
 		bankTypes.setIsActive(1);
-		
 	}
 	else
 	{
