@@ -1,12 +1,4 @@
-
-
-
-
-
-
-
-
-
+<%@page import="java.util.Map.Entry"%>
 
 <%
 	//read values from system configurations for Time, volume and Event

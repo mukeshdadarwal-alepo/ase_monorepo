@@ -1,31 +1,17 @@
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "ratePlan.js.jsp"/>
+<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <% 
 	List<RatePlan> ratePlanList = RatePlanLocalServiceUtil.getRatePlans(0, RatePlanLocalServiceUtil.getRatePlansCount());
-
-	String strutsPath = "/ase/rateplan_action";
-	
-	renderURL.setParameter("struts_action", strutsPath);
-	renderURL.setParameter("CMD", "form");
-	renderURL.setParameter("recId","value");
-	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL deleteRatePlan = actionURL;
-	deleteRatePlan.setParameter("struts_action", strutsPath);
 	deleteRatePlan.setParameter("CMD", "deleteRatePlan");
 	deleteRatePlan.setParameter("ENTITY",RatePlan.class.getName());
 	
-	PortletURL cloneURL = renderResponse.createRenderURL();
-	cloneURL.setParameter("struts_action",strutsPath);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cloneURL.setParameter("mvcPath","/rateplan/rateplan_cloneForm.jsp");
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 %>
@@ -62,8 +48,11 @@
 	queryId="rateplan.list" 	
 	languageKeyPrefix="RATEPLAN"
 	entityClass="<%=RatePlan.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0" 
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/rateplan/rateplan_form.jsp"
+	updateMvcPath="/rateplan/rateplan_edit.jsp"  
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="5">
 		var ratingMethod = new Array("None.No usage rating", "Timeband based rate", "Non Timeband based rate");
