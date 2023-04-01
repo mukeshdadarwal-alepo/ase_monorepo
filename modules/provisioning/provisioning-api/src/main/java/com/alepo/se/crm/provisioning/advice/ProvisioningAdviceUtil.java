@@ -176,7 +176,36 @@ public class ProvisioningAdviceUtil
         }
         catch (Exception e)
         {
-            // TODO: handle exception
+            logger.debug("Error occurred while populateSubscriberData : " + e.getMessage());
+        }
+    }
+
+
+    public void serviceTransactionProvisioningAdviceWrapper(ServicesTransactions servicesTransactions, String provisioningCommand)
+            throws AlepoCustomException
+    {
+        try
+        {
+            // SER-4834:Provisioning failure on running purchaseService API on multi
+            // thread
+            // ServicesTransactions servicesTransactions = (ServicesTransactions)
+            // objectToLog;
+            logger.debug("Provisioning queue initiated :" + servicesTransactions);
+            // servicesTransactions =
+            // ServicesTransactionsLocalServiceUtil.getServiceTransactionFromDB(servicesTransactions);
+            //
+            Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
+            entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
+            List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
+            for (ProvisioningTargets provisioningTargets : provisioningTargetsList)
+            {
+                ProvisioningAdviceUtil.commonServiceHelper(provisioningTargets, servicesTransactions, provisioningCommand, entityMap);
+            }
+        }
+        catch (ClassNotFoundException | IllegalAccessException | InvocationTargetException | NoSuchMethodException | SystemException
+                | PortalException e)
+        {
+            logger.debug("Provisioning queue initiated :" + servicesTransactions);
         }
     }
 }
