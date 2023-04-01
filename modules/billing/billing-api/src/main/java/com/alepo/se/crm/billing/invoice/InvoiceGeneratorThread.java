@@ -92,7 +92,7 @@ public class InvoiceGeneratorThread extends Thread
         reportContext.setValue("outputfilePath", invoiceFilePath.getParent() + File.separator);
         // ReportUtil.getInstance().generateReport(reportContext);
         DelegateResponse response = DelegateHandler.getInstance().process(reportContext);
-        if (response.getStatusCode() == 0)
+        if (response.isSucceeded())
         {
             bills.setInvoicePath(invoicePath);
             BillsLocalServiceUtil.updateBills(bills);
