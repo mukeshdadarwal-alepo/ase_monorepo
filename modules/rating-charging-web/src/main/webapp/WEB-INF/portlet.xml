@@ -236,7 +236,7 @@
     <portlet>
         <portlet-name>chargeableevent</portlet-name>
         <display-name>Chargeable Event</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.rc.web.action.ChargeableEventAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
