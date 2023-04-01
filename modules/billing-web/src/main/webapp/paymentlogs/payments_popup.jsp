@@ -44,7 +44,7 @@
                 context.setValue("language",subscriberDetail.getLanguage());
                 if(!file.exists()){
                     delegateResponse = DelegateHandler.getInstance().process(context, "generateReport");
-                    if (delegateResponse.getStatusCode() != 0)
+                    if (delegateResponse.isSucceeded())
                     {
                         downloadFilePath=null;
                     }
