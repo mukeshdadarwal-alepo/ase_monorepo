@@ -18,6 +18,10 @@
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addURL.setParameter("mvcPath", "/tieredtariffpolicy/tieredtariffpolicy_form.jsp");
     addURL.setParameter("CMD", "form");
+    
+    ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+			themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+    resourceURL.setParameter("appFilter","table.tieredtariffpolicy.IsPCRF:0");
 %>
 <script type="text/javascript">
 	var serviceUnitType = new Map();
@@ -61,14 +65,15 @@
 	languageKeyPrefix="TIEREDTARIFFPOLICY"
 	entityClass="<%=TieredTariffPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=resourceURL.toString() %>"
 	hidddenColumnsIndex="0,4,5,6,7"
 	sortedColumnIndex="1,2"
 	aaSorting="[[ 1, 'asc' ]]"
-	addVisible="true"
+	addVisible="false"
 	updateMvcPath="/tieredtariffpolicy/tieredtariffpolicy_form.jsp" 
 	deleteVisible="false" 
 	showUpdateLink="true" 
-	addUpdateWithPopup="false" >
+	addUpdateWithPopup="false">
 	
 	<fnrender columnIndex="2">
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['description']+'</div>'
@@ -81,6 +86,7 @@
 	</fnrender>
 	
 	<actionHTML>
+    	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button" languageKey="TIEREDTARIFFPOLICY_ADD" dependson="add-tieredtariffpolicy-button"/>
 	    <alepo-core:button id="delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button" onClick="deleteTieredTariffPolicy();" style="display: none;" />
     </actionHTML>
 		
