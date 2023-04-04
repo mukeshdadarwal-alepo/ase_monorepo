@@ -1,28 +1,19 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
 <%@include file="chargeableevent.js.jsp"%>
 
 <%
-	PortletURL createURL = renderResponse.createActionURL();
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	createURL.setParameter("ENTITY", ChargeableEvent.class.getName());
 	createURL.setParameter("CMD", "processRequestType");
-	createURL.setParameter("struts_action","/ase/chargeableevent_action");
 	createURL.setParameter("generatePrimaryKey", String.valueOf(true));
 
-	renderURL.setParameter("struts_action", "/ase/chargeableevent_action");
+	renderURL.setParameter("mvcPath", "/chargeableevent/chargeableevent_list.jsp");
 	
 	
-	PortletURL reLaodURL = renderResponse.createRenderURL();
-	reLaodURL.setParameter("struts_action","/ase/chargeableevent_action");
+	PortletURL reLaodURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	reLaodURL.setParameter("mvcPath","/chargeableevent/chargeableevent_form.jsp");
 	reLaodURL.setWindowState(WindowState.NORMAL);
 	reLaodURL.setParameter("CMD","form");
 	reLaodURL.setParameter("formName", "chargeableEventForm");
