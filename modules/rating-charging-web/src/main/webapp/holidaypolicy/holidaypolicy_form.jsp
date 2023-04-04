@@ -105,6 +105,10 @@
 <input type="hidden" id="holidayPolicyIndexId" value="${holidayPolicy.holidayPolicyIndex}"/>
 <fieldset>
 	 <div class="colapse-section">
-	 	<jsp:include page="../publicholidays/publicholidays_list.jsp"></jsp:include>
+	 	//TODO:CRM - publicholidays/publicholidays_list.jsp portlet to be included
+		 <%
+		 holidayPolicy = HolidayPolicyLocalServiceUtil.getHolidayPolicy(1L);
+		 %>
+		 HolidayPolicyNameXXXZZZ : <%=holidayPolicy.getHolidayPolicyName() %>
 	 </div>
 </fieldset>

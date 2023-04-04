@@ -1,5 +1,40 @@
-<?xml version="1.0" encoding="UTF-8"?><portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
-    <portlet>
+<?xml version="1.0"?><portlet-app xmlns="http://xmlns.jcp.org/xml/ns/portlet" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="3.0" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/portlet http://xmlns.jcp.org/xml/ns/portlet/portlet-app_3_0.xsd">
+	<portlet>
+		<portlet-name>rating-charging-web-xxx</portlet-name>
+		<display-name>rating-charging-web-xxx</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/view.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+			<title>rating-charging-web-xxx</title>
+			<short-title>rating-charging-web-xxx</short-title>
+			<keywords>rating-charging-web-xxx</keywords>
+		</portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
+	<portlet>
         <portlet-name>sessions</portlet-name>
         <display-name>sessions</display-name>
         <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
@@ -236,14 +271,14 @@
     <portlet>
         <portlet-name>chargeableevent</portlet-name>
         <display-name>Chargeable Event</display-name>
-        <portlet-class>com.alepo.se.crm.rc.web.action.ChargeableEventAction</portlet-class>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/chargeableevent/chargeableevent_list.jsp</value>
+            <value>/chargeableevent/chargeableevent_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -399,7 +434,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/tieredtariff/tieredtariff_list.jsp</value>
+            <value>/tieredtariff/tieredtariff_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -438,7 +473,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/tieredtariffpolicy/tieredtariffpolicy_list.jsp</value>
+            <value>/tieredtariffpolicy/tieredtariffpolicy_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -477,7 +512,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/rateplan/rateplan_list.jsp</value>
+            <value>/rateplan/rateplan_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
