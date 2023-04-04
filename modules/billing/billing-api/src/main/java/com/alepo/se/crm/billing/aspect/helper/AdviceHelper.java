@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.crm.billing.aspect;
+package com.alepo.se.crm.billing.aspect.helper;
 
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

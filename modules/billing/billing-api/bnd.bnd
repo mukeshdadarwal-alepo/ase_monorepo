@@ -9,6 +9,7 @@ Export-Package:\
 	com.alepo.se.crm.billing.service,\
 	com.alepo.se.crm.billing.service.persistence,\
 	com.alepo.se.crm.billing.invoice,\
-	com.alepo.se.crm.billing.processor
+	com.alepo.se.crm.billing.processor,\
+	com.alepo.se.crm.billing.aspect.helper
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../billing-service/service.xml
