@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%
 	//read values from system configurations for Time, volume and Event
 	Log logger = LogFactoryUtil.getLog("banktypes.js.jsp");
