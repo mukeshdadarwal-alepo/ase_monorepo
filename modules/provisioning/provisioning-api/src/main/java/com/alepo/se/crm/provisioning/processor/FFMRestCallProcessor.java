@@ -11,11 +11,14 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class ExternalRestCallProcessor calls out to external systems.
  * 
  */
+@Component(service = RequestProcessorAbstract.class)
 public class FFMRestCallProcessor extends RequestProcessorAbstract
 {
 
