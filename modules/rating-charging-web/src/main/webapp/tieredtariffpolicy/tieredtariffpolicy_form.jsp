@@ -1,22 +1,10 @@
 <%@ include file="../init.jsp" %>
-
-
-
-
-
 <jsp:include page="tieredTariffPolicy.js.jsp"></jsp:include>
+
 <%
     String mode = request.getParameter("CMD");
-	String strutsPath = "/ase/tieredtariffpolicy_action";
-    actionURL.setParameter("struts_action", strutsPath);
-    
-    renderURL.setParameter("struts_action", strutsPath);
-    PortletURL editURL = renderResponse.createRenderURL();
-    
-    editURL.setParameter("struts_action", strutsPath);
-    editURL.setParameter("CMD", "edit");
-    editURL.setParameter("recId", "recId_value");
-    editURL.setParameter("ENTITY", TieredTariffPolicy.class.getName());
+
+    renderURL.setParameter("mvcPath", "/tieredtariffpolicy/tieredtariffpolicy_list.jsp");
     
     TieredTariffPolicy tieredTariffPolicy = null; 
     BankTypes bankType = null;
@@ -70,14 +58,6 @@
 		hideShowAllowance();
 	 	makeAjaxSubmit('alepo-tieredtariffpolicy-fm', false,true);
 	});
-
-	function getEditUrl(a)
-	{
-	    var b = "<%=editURL%>";
-	    b = b.replace("recId_value", a);
-	    window.location = b;
-	    return b;
-	}
 
 	function onSuccessExecute(a) 
 	{
