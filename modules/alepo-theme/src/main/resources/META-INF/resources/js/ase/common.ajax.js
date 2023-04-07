@@ -1217,3 +1217,15 @@ function currencyFormater(amount,decimalPlaces){
 function isSucceeded(statusCode){
 	return statusCode == 0 || statusCode == 200 
 }
+
+function setHiddenFiledValue(fieldName) {
+	var hiddenFieldName = fieldName + '_checkBox';
+
+	if ($("input[name='" + hiddenFieldName + "']").is(':checked')) {
+		$("input[name='" + fieldName + "']").val("true");
+	} else {
+		$("input[name='" + fieldName + "']").val("false");
+
+	}
+}
+
