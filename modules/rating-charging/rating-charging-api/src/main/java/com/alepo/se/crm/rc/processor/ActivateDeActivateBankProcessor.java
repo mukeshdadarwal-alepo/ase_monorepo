@@ -80,7 +80,7 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
     private DelegateResponse deActivateBanks(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
-        String[] pKeys = ((String) ctx.getValue("activateDeActiveBankTypeIndex")).split(",");
+        String[] pKeys = ((String) ctx.getValue("activateDeActiveBankTypeIndex[]")).split(",");
         int deletedRecords = 0;
         int notDeletedRecords = 0;
         Map<Integer, String> errorMap = new HashMap<Integer, String>();
@@ -135,7 +135,7 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_SUCCESS);
         try
         {
-            boolean flag = BankTypesLocalServiceUtil.activateBanks((String) ctx.getValue("activateDeActiveBankTypeIndex"));
+            boolean flag = BankTypesLocalServiceUtil.activateBanks((String) ctx.getValue("activateDeActiveBankTypeIndex[]"));
             if (flag)
             {
                 delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_SUCCESS);
