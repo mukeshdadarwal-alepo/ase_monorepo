@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.crm.provisioning.exception.*;
+
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.jsonwebservice.JSONWebService;

@@ -43,9 +43,9 @@ public final class TokensProvisioningUtil
         {
             String key = serviceTransaction.getServiceIndex() + "_" + serviceTransaction.getServiceOptionIndex();
             Map<String, ServicesTransactions> transactionMap = ServicesTransactionsLocalServiceUtil
-                    .getTransactionsForProvisioning(serviceTransaction);
-            if (serviceTransaction.getState() != ServiceState.CANCELLED.getIntValue().intValue()
-                    && serviceTransaction.getState() != ServiceState.EXPIRED.getIntValue().intValue())
+                    .getTransactionsForProvisioningToken(serviceTransaction);
+            if (serviceTransaction.getState() != ServiceState.CANCELLED.getIntValue()
+                    && serviceTransaction.getState() != ServiceState.EXPIRED.getIntValue())
             {
                 transactionMap.put(key, serviceTransaction);
             }

@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.provisioning.service;
 
+import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;

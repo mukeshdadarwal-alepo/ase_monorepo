@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.provisioning.service.base;
 
+import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ExternalTransactionLog;
 import com.alepo.se.crm.provisioning.service.ExternalTransactionLogService;
 import com.alepo.se.crm.provisioning.service.ExternalTransactionLogServiceUtil;
