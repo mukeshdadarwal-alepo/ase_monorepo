@@ -12,7 +12,6 @@ import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
-import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -535,7 +534,7 @@ public class GenericPortlet extends MVCPortlet
      * @throws Exception
      */
     public void generateAndDownloadFile(ResourceRequest actionRequest, ResourceResponse actionResponse, Map<String, Object> overriderRequest)
-            throws Exception
+            throws IOException
     {
         try
         {
@@ -585,7 +584,7 @@ public class GenericPortlet extends MVCPortlet
                 }
             }
         }
-        catch (Exception e)
+        catch (AlepoCustomException e)
         {
             logger.info(" Exception : " + e.getMessage());
         }
