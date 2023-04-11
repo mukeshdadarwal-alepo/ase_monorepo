@@ -833,6 +833,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    			
    		}else{
    			$("#"+buttonIdToHideShow).show();
+   			$("."+buttonIdToHideShow).show();
    			if($(".import-button").length!=0){
    				$(".import-button").show();
 	   			$(".export-button").hide();
@@ -846,6 +847,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    	   		
    		}else{
    			$("#"+buttonIdToHideShow).hide();
+   			$("."+buttonIdToHideShow).hide();
    		}
    		$(".export-button").hide();
    		$(".import-button").show();
