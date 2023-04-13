@@ -49,12 +49,11 @@ apply plugin: "com.liferay.css.builder"
 
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.0.2"
+	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
+
 	portalCommonCSS group: "com.liferay", name: "com.liferay.frontend.css.common"
-    compileOnly 'commons-lang:commons-lang:2.6'
-	compileOnly 'com.liferay.portal:com.liferay.portal.impl'
-	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
-	compile project(":modules:provisioning:provisioning-api")
+	//
+    compile project(":modules:provisioning:provisioning-api")
 	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:rating-charging:rating-charging-api")
 	compileOnly project(":modules:utils")
@@ -67,5 +66,9 @@ dependencies {
 	compileOnly project(":modules:notification:notification-api")
 	compileOnly project(":modules:alepo-client")
 	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	//
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly group: 'org.apache.logging.log4j', name: 'log4j-1.2-api', version: '2.14.1'
+	
 	
 }
