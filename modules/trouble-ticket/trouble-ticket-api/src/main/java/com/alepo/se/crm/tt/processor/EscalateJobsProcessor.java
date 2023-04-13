@@ -2,6 +2,7 @@
  * 
  */
 package com.alepo.se.crm.tt.processor;
+
 import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
@@ -16,7 +17,6 @@ import com.alepo.se.crm.tt.service.AppliedEscalationRuleLocalServiceUtil;
 import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
-import com.alepo.se.extension.service.UserGroupExtendedLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -33,20 +33,29 @@ import java.util.Map;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.time.DateUtils;
+
+
 /**
  * @author alepo
  *
  */
 public final class EscalateJobsProcessor
 {
+
     private static Log logger = LogFactoryUtil.getLog(EscalateJobsProcessor.class);
+
+
     private EscalateJobsProcessor()
     {
     }
+
+
     public static EscalateJobsProcessor getInstance()
     {
         return new EscalateJobsProcessor();
     }
+
+
     public void processEscalationJobs()
     {
         List<Object> listOfEscalationJob = null;
@@ -68,7 +77,8 @@ public final class EscalateJobsProcessor
                     TroubleTicketEscalationRule rule = TroubleTicketEscalationRuleLocalServiceUtil
                             .getTroubleTicketEscalationRule(escalationJob.getTroubleTicketEscalationRuleIndex());
                     TroubleTickets troubleTicketsDB = TroubleTicketsLocalServiceUtil.getTroubleTickets(escalationJob.getTroubleTicketIndex());
-                    // final TroubleTickets oldticketObj = (TroubleTickets) troubleTicketsDB.clone();
+                    // final TroubleTickets oldticketObj = (TroubleTickets)
+                    // troubleTicketsDB.clone();
                     troubleTicketsDB.setTicketOwner(rule.getAutoAssignTo());
                     troubleTicketsDB.setLastModify(new Date());
                     TroubleTickets ticket = TroubleTicketsLocalServiceUtil.updateTroubleTickets(troubleTicketsDB);
@@ -76,8 +86,10 @@ public final class EscalateJobsProcessor
                     addAppliedEscalationRules(ticket.getTroubleTicketIndex(), escalationJob.getTroubleTicketEscalationRuleIndex());
                     logger.info("Add escalation rule in Applied TT Escalation schema.");
                     /*
-                     * TroubleTicketsHistory history = TroubleTicketsLocalServiceUtil.getHistory(oldticketObj);
-                     * TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history); logger.debug("Ticket history logged.");
+                     * TroubleTicketsHistory history =
+                     * TroubleTicketsLocalServiceUtil.getHistory(oldticketObj);
+                     * TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(
+                     * history); logger.debug("Ticket history logged.");
                      */
                     sendNotification(ticket);
                     logger.debug("Escalation email process for ticket has been done.");
@@ -92,6 +104,8 @@ public final class EscalateJobsProcessor
             }
         }
     }
+
+
     private void addAppliedEscalationRules(long troubleTicketIndex, long troubleTicketEscalationRuleIndex) throws SystemException
     {
         long entityIndex = CounterLocalServiceUtil.increment(AppliedEscalationRule.class.getName());
@@ -101,6 +115,8 @@ public final class EscalateJobsProcessor
         AppliedEscalationRuleLocalServiceUtil.addAppliedEscalationRule(objAdd);
         logger.debug("Applied escalation added successfully : " + objAdd);
     }
+
+
     private void updateEscalationJobWithNextEscalationRule(EscalationJob escalationJob, TroubleTickets troubleTicketsDB)
             throws SystemException, PortalException
     {
@@ -126,6 +142,8 @@ public final class EscalateJobsProcessor
             }
         }
     }
+
+
     private boolean isGreaterEscalationTime(EscalationJob escalationJob, TroubleTicketEscalationRule rule) throws PortalException, SystemException
     {
         if (rule != null)
@@ -138,11 +156,17 @@ public final class EscalateJobsProcessor
         }
         return false;
     }
+
+
     /*
-     * private List<String> getAppliedEscalationRuleArrayList(long troubleTicketIndex) throws SystemException { List<String> result = new
-     * ArrayList<String>(); int appliedEscalationRuleCount = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(troubleTicketIndex);
-     * if (appliedEscalationRuleCount > 0) { List<AppliedEscalationRule> findByTroubleTicketList =
-     * AppliedEscalationRuleLocalServiceUtil.findByTroubleTicket(troubleTicketIndex); for (AppliedEscalationRule applied : findByTroubleTicketList) {
+     * private List<String> getAppliedEscalationRuleArrayList(long troubleTicketIndex)
+     * throws SystemException { List<String> result = new ArrayList<String>(); int
+     * appliedEscalationRuleCount =
+     * AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(
+     * troubleTicketIndex); if (appliedEscalationRuleCount > 0) {
+     * List<AppliedEscalationRule> findByTroubleTicketList =
+     * AppliedEscalationRuleLocalServiceUtil.findByTroubleTicket(troubleTicketIndex); for
+     * (AppliedEscalationRule applied : findByTroubleTicketList) {
      * result.add(String.valueOf(applied.getEscalationRuleIndex())); } } return result; }
      */
     private void sendNotification(TroubleTickets troubleTicketsDB)
@@ -158,8 +182,9 @@ public final class EscalateJobsProcessor
             {
                 keyparamMap.put("agentIndex", troubleTicketsDB.getTicketOwner());
             }
-            keyparamMap.put("departmentEmail",
-                    UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicketsDB.getUserGroupIndex()).getEmail());
+            // TODO:CRM - fix this mail issue
+            // keyparamMap.put("departmentEmail",
+            // UserGroupExtendedLocalServiceUtil.getUserGroupExtended(troubleTicketsDB.getUserGroupIndex()).getEmail());
             logger.info("Escalation Key Map : " + keyparamMap);
             try
             {
@@ -216,6 +241,8 @@ public final class EscalateJobsProcessor
             logger.debug(e);
         }
     }
+
+
     private List<Object> getPendingEscalationJobsList()
     {
         List<Object> pendingEscalationJobsList = new ArrayList<Object>();
