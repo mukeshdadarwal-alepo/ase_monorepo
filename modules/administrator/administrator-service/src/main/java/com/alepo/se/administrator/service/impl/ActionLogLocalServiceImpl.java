@@ -19,6 +19,9 @@ import com.alepo.se.administrator.model.impl.ActionLogImpl;
 import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.ActionLogLocalServiceBaseImpl;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -84,19 +87,14 @@ public class ActionLogLocalServiceImpl extends ActionLogLocalServiceBaseImpl {
 				Method method = obj.getClass().getMethod("getPrimaryKey");
 				recordId = method.invoke(obj).toString();
 			} else {
-				// TODO: resolve compilation
-				// recordId = UIHelper.invokeMethod(obj, columnName);
+				recordId = UIHelper.invokeMethod(obj, columnName);
 			}
 			actionLog.setRecordId(recordId);
-			// TODO: Compilation resolution
-			/*
-			 * if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp())) {
-			 * String ipAddress = UserObjectThreadLocal.getObject().getRemoteIp();
-			 * actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(ipAddress)
-			 * ); }
-			 * actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName
-			 * ());
-			 */
+			if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp())) {
+				String ipAddress = UserObjectThreadLocal.getObject().getRemoteIp();
+				actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
+			}
+			actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName());
 			return super.addActionLog(actionLog);
 		}
 		return null;
