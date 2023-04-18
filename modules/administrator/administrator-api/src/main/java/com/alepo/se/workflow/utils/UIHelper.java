@@ -735,10 +735,13 @@ public final class UIHelper
      */
     public static Map<String, Object> getObjectPropertiesAsMap(Object o) throws Exception
     {
+    	Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
         try
         {
+        	
             BaseModel<?> model = (BaseModel<?>) o;
-            return model.getModelAttributes();
+            modelMap.putAll(model.getModelAttributes());
+            return modelMap;
         }
         catch (Exception e)
         {
@@ -935,7 +938,7 @@ public final class UIHelper
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
-        return Arrays.stream(ParamUtil.getStringValues(request, param + "[]")).map(item -> item == null ? StringPool.BLANK : item)
+    	return Arrays.stream(ParamUtil.getStringValues(request, param + "[]")).map(item -> item == null ? StringPool.BLANK : item)
                 .toArray(String[]::new);
     }
 
