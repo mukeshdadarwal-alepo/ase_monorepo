@@ -1,20 +1,6 @@
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 
 <%
-	String strutsActionPath = "/ase/subscription_action";
-	PortletURL listURL = renderResponse.createRenderURL();
-	listURL.setParameter("struts_action",strutsActionPath);
-	listURL.setParameter("CMD","view");
-	listURL.setParameter("ENTITY",Subscriptions.class.getName());
-	
 	Subscriptions record = null;
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	if(recId != 0L)
@@ -29,7 +15,7 @@
 	}
 	String active="true";
 %>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js">
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js">
 	
 </script>
 
@@ -171,7 +157,9 @@
 				</td>
 			</tr>
 		</table>
+		<br />
 		<hr>
+		<br />
 		<table class="taglib-search-iterator">
 			<tr valign="top">
 				<td width="50%">
@@ -275,6 +263,6 @@
 			</tr>
 		</table>
 		<br>
-		<input id="cancel-button" type="button" value="Cancel"  onclick="location.href='<%=listURL.toString()%>'" />					
+		<input id="cancel-button" type="button" value="Cancel"  onclick="location.href='<%=renderURL.toString()%>'" />					
 	</fieldset>
 	<%@include file="subscriptionsbankinstance_list.jsp" %>
