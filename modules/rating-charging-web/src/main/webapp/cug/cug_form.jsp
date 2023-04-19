@@ -3,7 +3,6 @@
 <%
     CUG cug = null;
     String recId = request.getParameter("recId");
-    renderURL.setParameter("mvcPath","/cug/cug_list.jsp");
     actionURL.setParameter("ENTITY", CUG.class.getName());	
     if(recId == null)
     {
@@ -28,7 +27,7 @@
 		}
 		makeAjaxSubmit("alepo-cug-fm", false, true);
 	});
-
+	
 	function navigateToListPage()
 	{
 		location.href='<%=renderURL.toString()%>'
@@ -41,7 +40,7 @@
 		$("#cugIdAdded").val(data.entity.CugId);
 		jQuery("label[for='cug']").html($("#cug").val());
 		$("#cug").attr('readonly','readonly');
-		oTableCugMember.fnDraw(true);
+		oTableCugMember.draw(true);
 	}
 </script>
 <form id="alepo-cug-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
@@ -87,10 +86,21 @@
 		</div>
 	</fieldset>
 </form>
+<table class="taglib-search-iterator">
+	<alepo-core:tr>
+		<alepo-core:td>
+		<%if(recId != null){%>
+			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label><%=recId%></label>
+		<%}else{%>
+			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label for="cug"></label>
+		<%}%>
+		</alepo-core:td>
+	</alepo-core:tr>
+</table>
 <input type="hidden" id="cugIdAdded" value="${cug.cugId}"/>
 <fieldset>
 	 <div class="colapse-section">
-	 <jsp:include page="../cugmember/cugmember_list.jsp"></jsp:include>
+	 <jsp:include page="/cugmember/cugmember_list.jsp"></jsp:include>
 	 </div>
 </fieldset>
 <br />
