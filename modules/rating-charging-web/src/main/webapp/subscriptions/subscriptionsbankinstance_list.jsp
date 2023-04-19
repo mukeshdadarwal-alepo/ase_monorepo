@@ -1,8 +1,7 @@
-
 <%@include file="../banktypes/banktypes.js.jsp" %>
+<%@page import="com.alepo.se.crm.subscriber.model.BankInstances" %>
 
 <%
-    
 	String subscriptionId = request.getParameter("recId");
 %>
 	
@@ -17,10 +16,9 @@
 	}
 	
 	
-	function pushfunction(searchFormId,aoData){
-		   aoData.push({ 'name':'appFilter','value':'table.abs(bi.SUBSCRIPTIONINDEX):'+'<%=subscriptionId%>'});
-}
-
+	function pushfunction(formId, data){
+    	data['appFilter']="table.abs(bi.SUBSCRIPTIONINDEX):"+ <%=subscriptionId%>;
+	}
 	
 </script>
 
@@ -34,32 +32,32 @@
 	table.bt.isSharedBank"
 	queryId="SUBSCRIPTIONSBANKINSTANCES.LIST"
 	entityClass="<%=BankInstances.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addVisible="false"
 	languageKeyPrefix=""
 	beforecallbackfunction="pushfunction"
 	hidddenColumnsIndex="0,2">
+	
 	<fnrender columnIndex="3">
-	     if((oObj.aData[3] != null) && (oObj.aData[3] != "")){
-				return getSmallUnitToBigUnit(oObj.aData[2], parseFloat(oObj.aData[3]));}
+	     if((row['balance'] != null) && (row['balance'] != "")){
+				return getSmallUnitToBigUnit(row['bankCategory'], parseFloat(row['balance']));}
 		else{
 			return "";} 
 	
 	</fnrender>
     <fnrender columnIndex="4">
-	     if((oObj.aData[4] != null) && (oObj.aData[4] != "")){
-				return getSmallUnitToBigUnit(oObj.aData[2], parseFloat(oObj.aData[4]));}
+	     if((row['accumulatedUsage'] != null) && (row['accumulatedUsage'] != "")){
+				return getSmallUnitToBigUnit(row['bankCategory'], parseFloat(row['accumulatedUsage']));}
 			else{
 			   return "";}
 	</fnrender>
 	  <fnrender columnIndex="6">
-	  
-	     if(oObj.aData[6] == 1) {
-				return '<img src="<%=ctxPath%>/html/images/group.png" />';
+	     if(row['isSharedBank'] == 1) {
+				return '<img src="<%=ctxPath%>/images/group.png" />';
 		 } else {
 		   	return 'no';
 		}
 	  </fnrender>
 		
-	
-	
 </alepo-datatable:datatable>

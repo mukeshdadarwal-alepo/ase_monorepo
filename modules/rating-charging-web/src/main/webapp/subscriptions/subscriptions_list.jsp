@@ -1,36 +1,15 @@
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 <%
-	Log logger=LogFactoryUtil.getLog(Subscriptions.class);
-
-    String strutsPath = "/ase/subscription_action";
-    actionURL.setParameter("struts_action", strutsPath);
-    actionURL.setParameter("CMD", "delete");
-    actionURL.setParameter("ENTITY",Subscriptions.class.getName());
-	
-    
-	PortletURL editURL = renderResponse.createRenderURL();
-    editURL.setParameter("struts_action",strutsPath);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    editURL.setParameter("mvcPath","/subscriptions/subscription_form.jsp");
     editURL.setParameter("CMD","modify");
     editURL.setParameter("ENTITY",Subscriptions.class.getName());
 	
 	Map<String, String> UserCategoryMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
 	
 %>
-<style>
-select {
-	min-width: 80px;
-	max-width: 15px;
-}
-</style>
- <script type="text/javascript">
+<script type="text/javascript">
       var UserCategoryMap = new Object(); 
   <%  for(Map.Entry<String, String> entry :UserCategoryMap.entrySet())  
   {%>
@@ -75,7 +54,7 @@ select {
 		table.S.CUSTOMNUMFIELD10,
 		[d]table.S.EXPIRYDATE"	
 	searchColumns="
-		table.U.USERID=userId,
+		table.U.USERID,
 		table.S.MSISDN,
 		table.S.SUBSCRIPTIONCATEGORY,
 		table.S.IMSI,
@@ -86,12 +65,13 @@ select {
 		[d]table.S.EXPIRYDATE"
 	queryId="SUBSCRIPTIONS.LIST"
 	entityClass="<%=Subscriptions.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix=""
 	sortedColumnIndex="0,7,31"
 	hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
-	addVisible="false"		
-	>
-	<searchColumnCriterias columnName="table.S.SUBSCRIBERID">
+	addVisible="false"
+	usePostMethod="true">
+	<searchColumnCriterias columnName="table.U.USERID">
         eq=Is,like=Contains
 	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.S.MSISDN">
@@ -117,17 +97,16 @@ select {
 	<searchColumnCriterias columnName="table.S.SIP_URI">
         eq=Is,like=Contains
 	</searchColumnCriterias>
-
+	
 	<fnrender columnIndex="0"> 
-		var checkboxHtml =  '<a href="<%=editURL.toString()%>&recId='+oObj.aData[1]+'">'+oObj.aData[0]+' </a>';
-            return checkboxHtml;
+		var checkboxHtml ='<a href="<%=editURL.toString()%>&recId='+row['SUBSCRIPTIONINDEX']+'">'+row['USERID']+' </a>';
+        return checkboxHtml;
 	</fnrender>
-
 	<fnrender columnIndex="7"> 
-		return oObj.aData[7] === "1"?'True':'False';		
+		return row['SUBSCRIPTIONACTIVE'] === "1"?'True':'False';		
 	</fnrender>
 	
-	<fnrender columnIndex="8"> 
-		return oObj.aData[8] == ""?'':UserCategoryMap[oObj.aData[8]];
+	<fnrender columnIndex="8">
+		return row['SUBSCRIPTIONCATEGORY'] == ""?'':UserCategoryMap[row['SUBSCRIPTIONCATEGORY']];
 	</fnrender>
 </alepo-datatable:datatable>

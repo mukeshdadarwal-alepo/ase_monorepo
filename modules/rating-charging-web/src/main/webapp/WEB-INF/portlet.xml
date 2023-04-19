@@ -785,7 +785,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/subscriptions/view.jsp</value>
+            <value>/subscriptions/subscriptions_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
