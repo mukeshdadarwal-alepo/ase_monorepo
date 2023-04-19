@@ -1,19 +1,15 @@
 <jsp:directive.include file="../init.jsp" />
 
-<%	Log logger = LogFactoryUtil.getLog("holidaypolicy_form.jsp");
+<%	
 	HolidayPolicy holidayPolicy = null ; 
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	
-	logger.info("RecordIDDDDDDDD" +recId);
-	
 	actionURL.setParameter("Entity", HolidayPolicy.class.getName());
-	renderURL.setParameter("mvcPath", "/holidaypolicy/holidaypolicy_list.jsp");
 	
 	if(recId == 0L)
 	{
 	    actionURL.setParameter("CMD", "addHolidayPolicy");
 		holidayPolicy = HolidayPolicyLocalServiceUtil.createHolidayPolicy(recId);
-		logger.debug("holidayPolicy is " +holidayPolicy);
 	}	
 	else
 	{
@@ -61,7 +57,7 @@
 						<alepo-core:td >
 							<label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyName"/></label>
 						</alepo-core:td>
-						<alepo-core:td style="display: inline-block; margin-right: 72em;">
+						<alepo-core:td style="display: inline-block;margin-right: 50em;">
 							<alepo-core:input type="text" id="holidayPolicyName" name="holidayPolicyName"  size="39" value="${holidayPolicy.holidayPolicyName}" maxlength="32"  class=""/>
 						</alepo-core:td>
 					</alepo-core:tr>
@@ -69,7 +65,7 @@
 						<alepo-core:td>
 							<label><alepo-core:message key="HOLIDAY_POLICY_DESCRIPTION" dependson="description"/></label>
 						</alepo-core:td>
-						<alepo-core:td style="display: inline-block; margin-right: 72em;">
+						<alepo-core:td style="display: inline-block;">
 							<alepo-core:textarea name="description" maxlength="64" class="" >${holidayPolicy.description}</alepo-core:textarea>
 						</alepo-core:td>
 					</alepo-core:tr>
@@ -105,10 +101,6 @@
 <input type="hidden" id="holidayPolicyIndexId" value="${holidayPolicy.holidayPolicyIndex}"/>
 <fieldset>
 	 <div class="colapse-section">
-	 	//TODO:CRM - publicholidays/publicholidays_list.jsp portlet to be included
-		 <%
-		 holidayPolicy = HolidayPolicyLocalServiceUtil.getHolidayPolicy(1L);
-		 %>
-		 HolidayPolicyNameXXXZZZ : <%=holidayPolicy.getHolidayPolicyName() %>
+	 	<jsp:include page="/publicholidays/publicholidays_list.jsp"></jsp:include>
 	 </div>
 </fieldset>
