@@ -1,13 +1,4 @@
-
 <jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
-
-
 
 <% 	
 	String date = "";
@@ -15,7 +6,6 @@
 	long holidayPolicyIndex =0L;
 	HolidayPolicy holidayPolicy = null;
 	PublicHolidays publicHolidaysObj = null;
-	String strutsPath = "/ase/publicholidays_view";
 	
 	holidayPolicyIndex = GetterUtil.getLong(request.getParameter("recordId"));
 	holidayPolicy = HolidayPolicyLocalServiceUtil.getHolidayPolicy(holidayPolicyIndex);
@@ -23,7 +13,6 @@
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
 
 	actionURL.setParameter("ENTITY", PublicHolidays.class.getName());
-	actionURL.setParameter("struts_action", strutsPath);
 	
 	if(recordId == 0L)
 	{
@@ -43,7 +32,6 @@
 	request.setAttribute("publicHolidaysObj", publicHolidaysObj);
 	request.setAttribute("actionURL", actionURL);
 	request.setAttribute("date", date);
-	
 %>
 <script>
 	jQuery(document).ready(function()
