@@ -79,6 +79,16 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
                 addActionLog(entry.getKey(), entry.getValue());
             }
         }
+        // cleaning up resources
+        this.actionLogList = null;
+        this.operation = null;
+        this.subscriberIndex = null;
+        this.subscriberId = null;
+        this.requestId = null;
+        this.userThreadObject = null;
+        this.defaultSkipTableNames = null;
+        this.skipTableList = null;
+        this.defaultSkipOperationName = null;
     }
 
 
@@ -111,19 +121,6 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         {
             logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
             logger.debug("With error : " + e.getMessage());
-        }
-        finally
-        {
-            // cleaning up resources
-            this.actionLogList = null;
-            this.operation = null;
-            this.subscriberIndex = null;
-            this.subscriberId = null;
-            this.requestId = null;
-            this.userThreadObject = null;
-            this.defaultSkipTableNames = null;
-            this.skipTableList = null;
-            this.defaultSkipOperationName = null;
         }
     }
 
