@@ -1517,5 +1517,17 @@ $.validator.addMethod( "ipAddress", function( value, element ) {
 	return this.optional( element ) || /^(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)\.(25[0-5]|2[0-4]\d|[01]?\d\d?)$/i.test( value );
 }, "Please enter a valid IP v4 address." );
 
+$.validator.addMethod("notPastDate", function(value, element) {	
+	 if(value!=""){
+		 var date = $.datepicker.parseDate('d-M-yy', value.split(" ")[0]);	
+		 var timestamp = (value.split(" ")[1]).split(":");	
+		 var hour = timestamp[0];
+		 var min = timestamp[1];
+		 var sec = timestamp[2];
+		 date.setHours(hour,min,sec,'00');	
+	 }
+	  return this.optional(element) || (new Date().getTime() - date.getTime()) < 0;
+}, "Date should not be in past");		
+
 return $;
 }));
