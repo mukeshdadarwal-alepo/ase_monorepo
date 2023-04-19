@@ -833,6 +833,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    			
    		}else{
    			$("#"+buttonIdToHideShow).show();
+   			$("."+buttonIdToHideShow).show();
    			if($(".import-button").length!=0){
    				$(".import-button").show();
 	   			$(".export-button").hide();
@@ -846,6 +847,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    	   		
    		}else{
    			$("#"+buttonIdToHideShow).hide();
+   			$("."+buttonIdToHideShow).hide();
    		}
    		$(".export-button").hide();
    		$(".import-button").show();
@@ -1217,3 +1219,15 @@ function currencyFormater(amount,decimalPlaces){
 function isSucceeded(statusCode){
 	return statusCode == 0 || statusCode == 200 
 }
+
+function setHiddenFiledValue(fieldName) {
+	var hiddenFieldName = fieldName + '_checkBox';
+
+	if ($("input[name='" + hiddenFieldName + "']").is(':checked')) {
+		$("input[name='" + fieldName + "']").val("true");
+	} else {
+		$("input[name='" + fieldName + "']").val("false");
+
+	}
+}
+
