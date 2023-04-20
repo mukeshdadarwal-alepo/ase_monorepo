@@ -12,8 +12,8 @@
 	Map<String, String> eventCallerTuneObjMap = ConfUtil.getInstance().getKeyValues("[CallerTune]", "admin.conf");
 	Map<String, String> eventBonusPointsObjMap = ConfUtil.getInstance().getKeyValues("[BonusPointsBankCategory]", "admin.conf");
 	
-	PortletURL activateDeActivateBankURL = renderResponse.createActionURL();
-	activateDeActivateBankURL.setParameter("struts_action", "/ase/banktypes_action");
+	PortletURL activateDeActivateBankURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	activateDeActivateBankURL.setParameter("ENTITY", BankTypes.class.getName());
 	activateDeActivateBankURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
@@ -666,7 +666,7 @@
 						if(data.statusCode == 0)
 						{
 							$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-							oTableBankTypes.fnDraw(true);
+							oTableBankTypes.draw(true);
 						}
 						else
 						{

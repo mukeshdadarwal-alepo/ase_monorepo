@@ -20,7 +20,6 @@
 		table.holidaypolicy.holidayPolicyName,
 		table.holidaypolicy.description,
 		checkbox"
-	searchColumns=""	
 	queryId="HOLIDAYPOLICY.LIST" 	
 	languageKeyPrefix="HOLIDAYPOLICY"
 	entityClass="<%=HolidayPolicy.class.getName()%>"
@@ -34,6 +33,6 @@
 	addUpdateWithPopup="false" >
 		
 	<actionHTML>
-		 <input class="delete-button" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
+		 <input id="oTableHolidayPolicy_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
 	</actionHTML>
 </alepo-datatable:datatable>

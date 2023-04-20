@@ -1,8 +1,8 @@
-function getUpdateLink(oObj, updateFlag,eleID){
+function getUpdateLink(row, updateFlag,eleID,editURL){
 	if(updateFlag == "true"){
-		return '<a onclick="javascript:return cug_WAR_ratingcharging5231updateRecord(\''+oObj.aData[1]+'\');" href="#">'+oObj.aData[1]+'</a>';
+		return '<a href="' + editURL.replace('recId_value',row['cugId'])+ '">'+row['cugId']+'</a>';
 	}else{
-		return '<a onclick="fillServiceParameterValue(\''+oObj.aData[1]+'\',\''+eleID+'\');" href="#">'+oObj.aData[1]+'</a>';	
+		return '<a onclick="fillServiceParameterValue(\''+row['cugId']+'\',\''+eleID+'\');" href="#">'+row['cugId']+'</a>';	
 	}
 }
 
@@ -14,11 +14,3 @@ function fillServiceParameterValue(reatingId,eleID){
 }
 
 
-
-function getUpdateLinkForPLP(oObj,updateFlag){
-	if(updateFlag=="false"){
-		return '<a onclick="fillServiceParameterValue(\''+oObj.aData[1]+'\');" href="#">'+oObj.aData[1]+'</a>';	
-	}else{
-		return '<a onclick="javascript:return plp_WAR_ratingcharging5231updateRecord(\''+oObj.aData[1]+'\');" href="#">'+oObj.aData[1]+'</a>';
-	}
-}
