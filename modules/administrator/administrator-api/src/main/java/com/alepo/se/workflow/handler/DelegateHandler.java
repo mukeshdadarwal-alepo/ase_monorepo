@@ -45,7 +45,9 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Optional;
+import java.util.Set;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -73,6 +75,8 @@ public class DelegateHandler implements DelegateHandlerService
     /** Clustered Cache Manager **/
     @Reference
     ClusteredCacheManager clusteredCacheManager;
+    //
+    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
 
 
     // Following dependancy is required for initializing the module and initializing the
@@ -129,6 +133,8 @@ public class DelegateHandler implements DelegateHandlerService
                 }
             }
         }
+        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
         return delegateHandlerSingleTon;
     }
 
@@ -383,6 +389,7 @@ public class DelegateHandler implements DelegateHandlerService
     private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
+        processBackwardCompatibility(ctx);
         // Setting operation event in context
         addOperationEventInContext(ctx);
         setDataStampInContext(ctx);
@@ -395,6 +402,19 @@ public class DelegateHandler implements DelegateHandlerService
         createOperationLockRecord(ctx);
         // increment operation recurrence
         incrementRecurrence();
+    }
+
+
+    private void processBackwardCompatibility(DelegateContext ctx)
+    {
+        for (Entry<String, String> entry : BACKWORD_COMPATIBILITY_KEYMAPPING.entrySet())
+        {
+            if (ctx.getKeyparamMap().containsKey(entry.getKey()))
+            {
+                ctx.getKeyparamMap().put(entry.getValue(), ctx.getKeyparamMap().get(entry.getKey()));
+                // ctx.getKeyparamMap().remove(entry.getKey());
+            }
+        }
     }
 
 

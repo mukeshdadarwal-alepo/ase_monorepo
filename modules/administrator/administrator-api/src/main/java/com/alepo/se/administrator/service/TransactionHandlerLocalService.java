@@ -56,7 +56,7 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class}
 )
 public interface TransactionHandlerLocalService
 	extends BaseLocalService, PersistedModelLocalService {

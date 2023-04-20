@@ -62,6 +62,7 @@ public class AjaxHelper
     private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"));
     //
     public static final String MARIADB_DATE_FORMAT = "%Y-%m-%d %H:%i:%s";
+    public static final String ORACLE_DATE_FORMAT = "YYYY-MM-dd HH24:MI:SS";
 
 
     /**
@@ -469,11 +470,11 @@ public class AjaxHelper
         {
             if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
             {
-                ret = "STR_TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', '%Y-%m-%d %H:%i:%s')";
+                ret = "STR_TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', '" + MARIADB_DATE_FORMAT + "')";
             }
             else if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
             {
-                ret = "TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', 'YYYY-Month-DD HH24:MI:SS')";
+                ret = "TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', '" + ORACLE_DATE_FORMAT + "')";
             }
             else
             {

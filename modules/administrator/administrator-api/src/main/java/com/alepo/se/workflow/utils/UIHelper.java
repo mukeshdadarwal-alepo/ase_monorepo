@@ -1028,4 +1028,13 @@ public final class UIHelper
             return new String[0];
         }
     }
+
+
+    public static Class returnEntityModelIMPL(Class<?> entity) throws ClassNotFoundException
+    {
+        String implClass = entity.getPackage().getName() + ".impl." + entity.getSimpleName() + "ModelImpl";
+        Bundle appBundle = FrameworkUtil.getBundle(UIHelper.class);
+        Class<?> appClass = appBundle.loadClass(implClass);
+        return appClass;
+    }
 }
