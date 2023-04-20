@@ -6,22 +6,11 @@
     actionURL.setParameter("CMD", "deleteTieredTariffPolicy");
     actionURL.setParameter("ENTITY", TieredTariffPolicy.class.getName());
     
-    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editURL.setParameter("mvcPath", "/tieredtariffpolicy/tieredtariffpolicy_form.jsp");
-    editURL.setParameter("CMD", "edit");
-    editURL.setParameter("recId", "recId_value");
-    editURL.setParameter("ENTITY", TieredTariffPolicy.class.getName());
-    editURL.setWindowState(WindowState.NORMAL);
-    
     PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addURL.setParameter("mvcPath", "/tieredtariffpolicy/tieredtariffpolicy_form.jsp");
     addURL.setParameter("CMD", "form");
     
-    ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-			themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-    resourceURL.setParameter("appFilter","table.tieredtariffpolicy.IsPCRF:0");
 %>
 <script type="text/javascript">
 	var serviceUnitType = new Map();
@@ -29,14 +18,6 @@
 			serviceUnitType.set('<%=key%>','<%= serviceUnitTypeValue.get(key)%>');
 	<% } %>
 	
-	function getEditUrl(pKey)
-	{
-		var url = "<%=editURL%>";
-		url = url.replace('recId_value',pKey);
-		window.location=url;
-		return url;
-	}
-
 	function navigateToAddPage()
 	{
 		location.href='<%=addURL.toString()%>';
@@ -47,6 +28,9 @@
 		javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableTieredTariffPolicy,'#alepo-tieredtariffpolicy-list','Deleting this records will Delete associated Tiered Tariff Periods!! Are you sure you want to delete records?','json');
 	}
 	
+	function getAppFilter(formId, data){
+		data['appFilter']="table.tieredtariffpolicy.IsPCRF:"+ 0;
+ 	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariffPolicy"	
@@ -65,7 +49,7 @@
 	languageKeyPrefix="TIEREDTARIFFPOLICY"
 	entityClass="<%=TieredTariffPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	sAjaxSource="<%=resourceURL.toString() %>"
+	beforecallbackfunction="getAppFilter"
 	hidddenColumnsIndex="0,4,5,6,7"
 	sortedColumnIndex="1,2"
 	aaSorting="[[ 1, 'asc' ]]"
