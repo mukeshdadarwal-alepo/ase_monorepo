@@ -83,7 +83,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/sessioncalls/sessioncalls_tabview.jsp</value>
+            <value>/sessioncalls/sessioncalls_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

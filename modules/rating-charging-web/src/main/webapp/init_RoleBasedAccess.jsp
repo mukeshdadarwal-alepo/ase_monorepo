@@ -1,3 +1,6 @@
+<%@page import="com.alepo.se.taglib.util.FetchRoles"%>
+<%@page import="java.util.concurrent.ConcurrentHashMap"%>
+<%@page import="com.alepo.se.taglib.util.PortletMapClass"%>
 <%!
 	PortletMapClass portletMapClass = null;
     Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();%>
