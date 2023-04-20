@@ -4,9 +4,9 @@
 	String recId =  request.getParameter("recId");
 	String cugId = "";
 	String mode = request.getParameter("CMD");
-	String strutsPath = "/ase/cugmember_action";
 	
-	PortletURL addURL = renderResponse.createRenderURL();
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath","/cugmember/cugmember_form.jsp");
 	addURL.setParameter("CMD", "cugmemberform");
 	addURL.setParameter("ENTITY",CUGMembers.class.getName());
@@ -24,23 +24,22 @@
 		var url = "<%= addURL%>";
 		var cugId = document.getElementById('cug').value
 		url = url.replace("cugId_value",cugId);
-		popup('Add CUG Member',url,350,200);
-		
+		modalPopup('<liferay-ui:message key="Add_CUG_Member" />', url,'390','330');
 	}
-	function deleteCugMembers()
-	{
-		confirmDelRecords("delmultiple","<%=deleteCugMembersURL.toString()%>",oTableCugMember,"","","json");
-	}
+	
 	function getCugId()
 	{
 		var val = $("#cugIdAdded").val()==""?-1:$("#cugIdAdded").val();
 		return val;
 	}
+	
+	function getAppFilter(formId, data){
+		data['appFilter']="table.cugmember.cugId:"+ getCugId();
+ 	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableCugMember"	
 	datatableColumns="
-		deleteParams,
 		table.cugmember.cugId,
 		table.cugmember.msisdnNumber,
 		checkbox"	
@@ -48,30 +47,17 @@
 	languageKeyPrefix="CUGMEMBER"
 	entityClass="<%=CUGMembers.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	beforecallbackfunction="getAppFilter"	
 	addVisible="false" 
-	hidddenColumnsIndex="0" 
 	deleteVisible="false" >
 	
-	<fnrender columnIndex="0"> 
-		return "cugId="+oObj.aData[1]+",msisdnNumber="+oObj.aData[2]; 
+	<fnrender columnIndex="2"> 
+		return "<input type='checkbox' name='deleteItem1'" +  " value='cugId="+row['cugId']+",msisdnNumber="+row['msisdnNumber']+"'"+"
+		onClick=\"checkAllRev('deleteItem1','check','delete-button','oTableCugMember-table');\" />"
 	</fnrender>
-	
-	<fnrender columnIndex="3"> 
-		return "<input type='checkbox' name='deleteItem1'" +  " value='"+ oObj.aData[0] + "'" + " onClick=\"checkAllRev('deleteItem1');\" />"
-	</fnrender>
-	
-	<fnServerDataAdditionalJS>
-		{ 'name': 'appFilter',      'value': 'table.cugmember.cugId:'+getCugId()},	
-	</fnServerDataAdditionalJS>	
 	
 	<actionHTML>
-		<%if(recId != null){%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>&nbsp;<label><%=recId%></label>
-		<%}else{%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>&nbsp;<label for="cug"></label>
-		<%}%>
-		<br/>
-		<br/>
 		<% if(mode.equals("form")){%>		
 		 	<alepo-core:button id="add-button" class="add-button" languageKey="CUGMEMBER_ADD_CUGMEMBER" onClick="addNameToUrl();"  disabled="disabled" dependson="add-cugmember-button"></alepo-core:button>
 		<%}else{%>
