@@ -66,4 +66,3 @@
 		plns = renderResponse.getNamespace();
 	}
 %>
-<script type="text/javascript" language="javascript" src="/o/alepo-theme/js/ase/common.ajax.js?t=<%=request.getSession().getCreationTime()%>"></script>
