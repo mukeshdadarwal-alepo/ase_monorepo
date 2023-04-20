@@ -22,13 +22,6 @@
 		javascript:confirmDelRecords('delmultiple', '<%=deleteCUG.toString()%>',
 				oTableCug,'','Deleting this records will Delete associated Cug Members!! Are you sure you want to delete records?','json');
 	}
-	
-	function getEditUrl(pKey,url)
-	{
-		url = url.replace('recId_value',pKey);
-		window.location=url;
-		return url;
-	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableCug"	
