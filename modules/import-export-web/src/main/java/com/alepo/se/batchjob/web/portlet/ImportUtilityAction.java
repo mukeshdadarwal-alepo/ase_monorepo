@@ -199,13 +199,14 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             FileUtil.move(sourceUploaded, source);
             logger.info("Import file copied to  " + source.getAbsolutePath());
             User user = PortalUtil.getUser(req);
-            BatchImportData importData = (BatchImportData) UIHelper.getObject(req, BatchImportData.class);
+            BatchImportData importData = (BatchImportData) UIHelper.getObject(req, UIHelper.returnEntityIMPL(BatchImportData.class));
             importData.setFileName(fileName);
-            if (importData.getCommandName().split(",").length > 0) {
-            	String names = importData.getCommandName().toString();
-            	String[] namesList = names.split(",");
-            	String name1 = namesList [0];
-            	importData.setCommandName(name1);
+            if (importData.getCommandName().split(",").length > 0)
+            {
+                String names = importData.getCommandName().toString();
+                String[] namesList = names.split(",");
+                String name1 = namesList[0];
+                importData.setCommandName(name1);
             }
             importData.setImportFile(source);
             importData.setImportedByUserId(user.getScreenName());
