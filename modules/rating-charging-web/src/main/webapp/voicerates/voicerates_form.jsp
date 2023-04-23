@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%@include file="../js/bankstoDeductSelect.jsp"%>
 <%
@@ -16,21 +6,16 @@
     String zoneRateName = "";
     String requestComingFrom=request.getParameter("mode");
     String voiceRateFromVname = request.getParameter("zonerateName");
-    PortletURL createURL = renderResponse.createActionURL();
+    PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     createURL.setParameter("CMD", "addVoiceRate");
-    createURL.setParameter("struts_action", "/ase/voicerates_action");
     createURL.setParameter("ENTITY", ZoneRates.class.getName());
     if(StringUtils.isNotBlank(requestComingFrom) && requestComingFrom.equals("VoiceRatenamePage"))
     {
-        renderURL.setParameter("struts_action", "/ase/voiceratenames_action");
+        renderURL.setParameter("mvcPath", "/voiceratenames/voiceratenames_form.jsp");
         renderURL.setParameter("CMD","edit");
         renderURL.setParameter("recId",String.valueOf(ZoneRateNamesLocalServiceUtil.getByZoneRateName(voiceRateFromVname).getZoneRateID()));
     }
-    else
-    {
-        renderURL.setParameter("struts_action", "/ase/voicerates_action");
-    }
-    
     ZoneRateNames zoneratenames = null;
     if (zoneRateNameIndex != null)
     {
@@ -68,7 +53,11 @@
 	    });
 	}
 	function goToAddVoiceRatesPage(){
-	location.href='<%=renderURL.toString()%>';
+		location.href='<%=renderURL.toString()%>';
+	}
+	function onSuccessExecute(data) 
+	{
+		parent.oTableZoneRates.draw(true);
 	}
 
 </script>
@@ -239,10 +228,10 @@
 						<alepo-core:select id="destinationBanks" name="destinationBanks" class="banksToDeductAdd" size="8" style="width: 280px; height: 120px;" multiple="multiple"/>
 	               </alepo-core:td>
 				   <alepo-core:td>
-						<img src="<%=ctxPath%>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
+						<img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks"/>
 					   <br/>
 					   <br/>
-					   <img src="<%=ctxPath%>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>
+					   <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks"/>
 	               </alepo-core:td>
 				</alepo-core:tr>
 			</table>			

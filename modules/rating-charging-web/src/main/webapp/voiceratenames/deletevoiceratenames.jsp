@@ -1,9 +1,5 @@
 <%@ include file="../init.jsp" %>
 
-<%
-renderURL.setParameter("struts_action","/ase/voicerates_action");
-%>
-
 <script>
 	
 function  goToVoiceRatePage(){
@@ -15,8 +11,8 @@ function  goToVoiceRatePage(){
 	<fieldset>
 			<legend></legend>
 		<alepo-core:div>
-			<jsp:include page="../voiceratenames/voiceratenames_list.jsp"></jsp:include>
-			<alepo-core:button id="class-button" class="class-button" languageKey="CANCEL" onclick="goToVoiceRatePage()"/>
+			<jsp:include page="/voiceratenames/voiceratenames_list.jsp"></jsp:include>
+			<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goToVoiceRatePage()"/>
 		</alepo-core:div>
 	</fieldset>
 </form>	
