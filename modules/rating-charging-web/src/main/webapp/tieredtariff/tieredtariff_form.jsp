@@ -1,15 +1,12 @@
 <%@ include file="../init.jsp"%>
-
-
-
+<jsp:directive.page import="com.alepo.se.crm.rc.utils.DataConversionUtil" />
+<jsp:directive.page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" />
 
 <%
 	TieredTariff tieredTariff = null;
 	TieredTariffPolicy tieredTariffpolicy = null;
 	String serviceUnitType = "";
 	String tieredTariffPolicyIndex = "";
-	String strutsPath = "/ase/tieredtariff_action";
-	actionURL.setParameter("struts_action", strutsPath);
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
 	tieredTariffPolicyIndex = request.getParameter("tieredTariffPolicyIndex");
 	
@@ -72,9 +69,8 @@
 			// $(boundary).before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
 		// }
 		$('.response').fadeOut(3000);
-		oTableTieredTariff.fnDraw(true);
+		parent.oTableTieredTariff.draw(true);
 	    $("#cancel-button").click();
-	    
 	}
 </script>
 

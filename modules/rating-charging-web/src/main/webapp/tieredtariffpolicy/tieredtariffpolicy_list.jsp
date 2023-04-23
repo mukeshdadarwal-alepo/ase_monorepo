@@ -28,7 +28,7 @@
 		javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableTieredTariffPolicy,'#alepo-tieredtariffpolicy-list','Deleting this records will Delete associated Tiered Tariff Periods!! Are you sure you want to delete records?','json');
 	}
 	
-	function getAppFilter(formId, data){
+	function getAppFilterForTieredTariffPolicy(formId, data){
 		data['appFilter']="table.tieredtariffpolicy.IsPCRF:"+ 0;
  	}
 </script>
@@ -49,7 +49,7 @@
 	languageKeyPrefix="TIEREDTARIFFPOLICY"
 	entityClass="<%=TieredTariffPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	beforecallbackfunction="getAppFilter"
+	beforecallbackfunction="getAppFilterForTieredTariffPolicy"
 	hidddenColumnsIndex="0,4,5,6,7"
 	sortedColumnIndex="1,2"
 	aaSorting="[[ 1, 'asc' ]]"
@@ -58,6 +58,14 @@
 	deleteVisible="false" 
 	showUpdateLink="true" 
 	addUpdateWithPopup="false">
+	
+	<searchColumnCriterias columnName="table.tieredtariffpolicy.accumulation">
+		eq=Is,ne=Is Not           
+	</searchColumnCriterias>
+	
+	<searchColumnValues columnName="table.tieredtariffpolicy.accumulation">
+    	=All,1=Session Based,0=Period Based
+	</searchColumnValues>
 	
 	<fnrender columnIndex="2">
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['description']+'</div>'
@@ -71,7 +79,7 @@
 	
 	<actionHTML>
     	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button" languageKey="TIEREDTARIFFPOLICY_ADD" dependson="add-tieredtariffpolicy-button"/>
-	    <alepo-core:button id="delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button" onClick="deleteTieredTariffPolicy();" style="display: none;" />
+	    <alepo-core:button id="oTableTieredTariffPolicy_delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button" onClick="deleteTieredTariffPolicy();" style="display: none;" />
     </actionHTML>
 		
 </alepo-datatable:datatable>
