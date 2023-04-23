@@ -12,6 +12,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -24,7 +25,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -373,7 +373,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 queryContext.setStartCount(0);
                 queryContext.setMaxCount(1);
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+                totalRecords = ((Number) queryResultSet.get(0)).longValue();
             }
             catch (SystemException | QueryNotFoundException e)
             {
@@ -506,10 +506,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * This method is added to remove APIMetaKeys from the inputMap which are not required
+     * for the sql query processing e.g. process_datestamp
+     *
+     * @param inputMap
+     */
     private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
     {
-        //TODO: CRM - check the use of this configuration
-        String apiMetaKeys = GetterUtil.get(ConfUtil.get("APIMetaKeysToSkipForQuery"), StringPool.BLANK);
+        String apiMetaKeys = GetterUtil.get(ConfUtil.get("APIMetaKeysToSkipForQuery"), StringPoolExt.DEFAULT_API_META_KEYS);
         List<String> apiMetaKeysList = Arrays.asList(apiMetaKeys.split(","));
         for (String key : apiMetaKeysList)
         {
