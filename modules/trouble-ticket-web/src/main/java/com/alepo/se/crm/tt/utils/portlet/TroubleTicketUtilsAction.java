@@ -85,7 +85,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
     @Override
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
-        Map<String, String> templateMap = ConfUtil.getInstance().getConfiguration("admin", "", "TroubleTickets");
+        Map<String, String> templateMap = ConfUtil.getConfiguration("admin", "", "TroubleTickets");
         String timeout = "";
         boolean isLocked = false;
         try
