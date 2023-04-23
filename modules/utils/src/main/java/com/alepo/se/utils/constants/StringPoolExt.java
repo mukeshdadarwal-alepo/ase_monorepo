@@ -140,4 +140,5 @@ public class StringPoolExt extends StringPool
     public static final String LOGGEDINUSER = "loggedInUser";
     /** The loggedinuserindex. */
     public static final String LOGGEDINUSERINDEX = "loggedInUserIndex";
+    public static final String DEFAULT_API_META_KEYS = "apiversion,operation,listName,process_dateStamp,performBy";
 }
