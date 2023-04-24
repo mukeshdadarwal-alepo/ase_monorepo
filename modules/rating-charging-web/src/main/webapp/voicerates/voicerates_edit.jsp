@@ -1,46 +1,30 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%@ include file="../js/bankstoDeductSelect.jsp"%>
-
 
 <%
     String zoneRateId = "";
     String numberPrefix = request.getParameter("recId");
     zoneRateId = GetterUtil.getString(request.getParameter("zonerateIndex"));
-    String zoneRateIndex = "";
     String zoneRateName = "";
     ZoneRates zoneRates = null;
     ZoneRatesPK zoneRatesPk = null;
     ZoneRateNames zoneRateNames = null;
     String mode = request.getParameter("CMD");
-    PortletURL renderURL2 = renderResponse.createRenderURL();
     if (request.getParameter("zonerateId") != null)
     {	
         zoneRateNames = ZoneRateNamesLocalServiceUtil.getZoneRateNames(GetterUtil.getLong(zoneRateId));
         zoneRateName = zoneRateNames.getZoneRateName();
     }
-    zoneRateIndex = request.getParameter("zonerateIndex");
     zoneRatesPk = new ZoneRatesPK();
     zoneRatesPk.setZoneRateID(GetterUtil.getLong(zoneRateId));
     zoneRatesPk.setNumberPrefix(numberPrefix);
     zoneRates = ZoneRatesLocalServiceUtil.getZoneRates(zoneRatesPk);
     
-    PortletURL updateURL = renderResponse.createActionURL();
+    PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateURL.setParameter("ENTITY", ZoneRates.class.getName());
     updateURL.setParameter("CMD", "updateVoiceRate");
     updateURL.setParameter("recId", numberPrefix);
-    updateURL.setParameter("struts_action", "/ase/voicerates_action");
     
     request.setAttribute("zoneRates", zoneRates);
     request.setAttribute("zoneRateName", zoneRateName);
@@ -77,9 +61,10 @@
        			$(this).attr('selected', 'selected');       		 
    		});
 		}
-		
-		
-       	
+	}
+	function onSuccessExecute(data) 
+	{
+		parent.oTableZoneRates.draw(true);
 	}
 </script>
 <form id="alepo-zonerate-updatefm" name="<portlet:namespace/>updatefm" action="<%=updateURL%>" method="POST" style="width: 750px">
@@ -258,10 +243,10 @@
 						</alepo-core:select>
                 </alepo-core:td>
                 <alepo-core:td align="center" width="5%">
-                    <img src="<%=ctxPath%>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks" />
+                    <img src="<%=ctxPath%>/images/Up.png" class="btn-up" to="<portlet:namespace/>destinationBanks" />
                     <br/>
                     <br/>
-                    <img src="<%=ctxPath%>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks" />
+                    <img src="<%=ctxPath%>/images/Down.png" class="btn-down" to="<portlet:namespace/>destinationBanks" />
                 </alepo-core:td>
             </alepo-core:tr>
         </table>
