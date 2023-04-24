@@ -32,13 +32,6 @@
 	request.setAttribute("listZoneRateNames", listZoneRateNames);
 	
 %>
-<style type="text/css">
-	.highlight{
-		background-color:#C0CFE3;
-		display:inline-block;
-		width: 1000px;
-	}
-</style>
 <script type="text/javascript">
 
 	jQuery(document).ready(function() 
@@ -106,7 +99,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID option:selected").val());
-		modalPopup('Call Rate', url,'800','800');
+		modalPopup('Call Rate', url,'1200','800');
 	}
 	
 	function hideView(obj) 

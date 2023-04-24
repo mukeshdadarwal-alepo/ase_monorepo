@@ -1,15 +1,13 @@
-
 <%@ include file="../init.jsp"%>
 <%
-String strutsPath = "/ase/rateplan_action";
-PortletURL editURL = renderResponse.createRenderURL();
+PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 editURL.setWindowState(LiferayWindowState.NORMAL);
-editURL.setParameter("struts_action",strutsPath);
+editURL.setParameter("mvcPath","/rateplan/rateplan_edit.jsp");
 editURL.setParameter("CMD","edit");
 editURL.setParameter("recId","recId_value");
 editURL.setParameter("ENTITY",RatePlan.class.getName());
 
-actionURL2.setParameter("struts_action",strutsPath);
 actionURL2.setParameter("ENTITY",RatePlan.class.getName());
 actionURL2.setParameter("CMD","cloneRatePlan");
 %>
@@ -24,7 +22,7 @@ function onSuccessExecute(data)
 	{
 		var url="<%= editURL %>";
 		url=url.replace('recId_value',data.entity.RatePlanIndex);
-		window.open(url,"_self");
+		window.open(url,"_parent");
 	}
 }
 </script>

@@ -101,13 +101,6 @@
 	request.setAttribute("listZoneRateNamesList", listZoneRateNamesList);
 	request.setAttribute("zoneRateIndex", zoneRateIndex);
 %>
-<style type="text/css">
-	.highlight {
-		background-color:#C0CFE3;
-		display:inline-block;
-		width: 1000px;
-	}
-</style>
 <script type="text/javascript">
 
 	jQuery(document).ready(function() 
@@ -846,7 +839,7 @@
 			<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" />
 		<%}else{ %>
 			<alepo-core:submit id="update-button" onclick="return chkSelectedBanks();" languageKey="UPDATE" dependson="update"/>
-			 <input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="RATEPLAN_CLONE" />','<%=cloneRatePlan%>');"/>
+			 <input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="RATEPLAN_CLONE" />','<%=cloneRatePlan%>', '500','500');"/>
 			<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goRatePlanListPage()" />
 		<%} %> 
 		</div>

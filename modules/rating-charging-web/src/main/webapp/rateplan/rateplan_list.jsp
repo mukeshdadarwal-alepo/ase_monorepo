@@ -11,7 +11,7 @@
 	
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cloneURL.setParameter("mvcPath","/rateplan/rateplan_cloneForm.jsp");
+	cloneURL.setParameter("mvcPath","/rateplan/rateplan_edit.jsp");
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 %>
