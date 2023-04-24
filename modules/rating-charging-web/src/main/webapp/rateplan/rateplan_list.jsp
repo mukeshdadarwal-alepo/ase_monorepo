@@ -11,7 +11,7 @@
 	
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cloneURL.setParameter("mvcPath","/rateplan/rateplan_cloneForm.jsp");
+	cloneURL.setParameter("mvcPath","/rateplan/rateplan_edit.jsp");
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 %>
@@ -76,7 +76,7 @@
 	</searchColumnValues>
 	
 	<actionHTML>
-		 <input class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
+		 <input id="oTableRatePlan_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
 	</actionHTML>
 	
 </alepo-datatable:datatable>

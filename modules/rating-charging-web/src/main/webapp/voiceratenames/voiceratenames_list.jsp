@@ -1,7 +1,4 @@
-
-
 <%@ include	file="../init.jsp"%>
-
 
 <script type="text/javascript">
 function showRoute(route)
@@ -24,11 +21,12 @@ function showRoute(route)
 	addVisible="false"
 	deleteVisible="true" 
 	languageKeyPrefix="ZONERATENAMES"
-	strutsPath="/ase/voiceratenames_action"
 	deleteCMD="deleteVoiceRateName"
 	entityClass="<%=ZoneRateNames.class.getName()%>"
-	pushVariables="">
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
+	
 	<fnrender columnIndex="4"> 
-       return showRoute(oObj.aData[4]);
+       return showRoute(row['isRoute']);
 	</fnrender>	
 </alepo-datatable:datatable>

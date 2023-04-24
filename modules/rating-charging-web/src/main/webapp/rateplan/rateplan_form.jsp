@@ -1,46 +1,19 @@
-
 <%@include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../js/bankstoDeductSelect.jsp"%>
-
 <jsp:include page="ratePlan.js.jsp"></jsp:include>
 
 <%
-	final Log logger = LogFactoryUtil.getLog("rateplan_form.jsp");
 	String mode = request.getParameter("CMD");
-	String strutsActionPath = "/ase/rateplan_action";
 
-	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
-
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", RatePlan.class.getName());	
 	actionURL.setParameter("CMD", "addRatePlan");
 	
-	renderURL.setParameter("struts_action", "/ase/rateplan_action");
-	renderURL.setParameter("CMD", "view");
-	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(httpRequest, callRatePortlet, callRatePLID, PortletRequest.RENDER_PHASE);
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
-	callRateURL.setParameter("struts_action","/ase/voiceratenames_action");
+	callRateURL.setParameter("mvcPath","/voiceratenames/voiceratenames_form.jsp");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	Map<String, String> currencySymbolMap = ConfUtil.getInstance().getKeyValues("[Constants]", "admin.conf");
@@ -59,13 +32,6 @@
 	request.setAttribute("listZoneRateNames", listZoneRateNames);
 	
 %>
-<style type="text/css">
-	.highlight{
-		background-color:#C0CFE3;
-		display:inline-block;
-		width: 1000px;
-	}
-</style>
 <script type="text/javascript">
 
 	jQuery(document).ready(function() 
@@ -118,10 +84,10 @@
 		{
 			var index = data.entity.RatePlanIndex;	
 		<%	
-			String strutsPath = "/ase/rateplan_action";
-			PortletURL pRateGroupURL = renderResponse.createRenderURL();
+			PortletURL pRateGroupURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pRateGroupURL.setWindowState(WindowState.NORMAL);
-			pRateGroupURL.setParameter("struts_action", strutsPath);
+			pRateGroupURL.setParameter("mvcPath", "/rateplan/rateplan_edit.jsp");
 			pRateGroupURL.setParameter("CMD", "edit");
 		%>
 			var url = '<%=pRateGroupURL%>' + '&' + 'recId=' + index;
@@ -133,7 +99,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID option:selected").val());
-		popup('Call Rate', url);
+		modalPopup('Call Rate', url,'1200','800');
 	}
 	
 	function hideView(obj) 
@@ -403,7 +369,7 @@
 								<label><alepo-core:message key="RATEPLAN_SERVICEUNITTYPE" /> </label>
 							</alepo-core:td>
 							<alepo-core:td>
-								<alepo-core:select name="serviceUnitType"  id="" style="width: 170px;" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
+								<alepo-core:select name="serviceUnitType"  id="" style="width: 220px;" onchange="chkOptions('serviceunittypeAdd', 'quotaUnitForm', 'banksTodeduct', 'banksTodeduct1')" class="serviceunittypeAdd">
 									<c:forEach items="${serviceUnitTypeMap}" var="entryserviceUnitType">
 										<option value="${entryserviceUnitType.key}">${entryserviceUnitType.value}</option>
 									</c:forEach>
@@ -480,10 +446,10 @@
 										</select>
 									</alepo-core:td>
 									<alepo-core:td >
-										<img src="<%=ctxPath %>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+										<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
 										<br/>
 										<br/>
-										<img src="<%=ctxPath %>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
+										<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
 									</alepo-core:td>
 								</alepo-core:tr>
 							</table>
@@ -524,7 +490,7 @@
 											class="callRateRadioRatePlanAdd" value="2"/></label>
 									</alepo-core:td>
 									<alepo-core:td dependson="zoneRateID">
-										<alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)">
+										<alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)" class="ratePlanCallrateAdd">
 											<option value="0">None</option>
 											<c:forEach items="${listZoneRateNames}" var="zoneRateNames">
 												<option value="${zoneRateNames.zoneRateID}">${zoneRateNames.zoneRateName}</option>
@@ -637,19 +603,19 @@
 							<alepo-core:td>						
 							</alepo-core:td>
 							<alepo-core:td>
-								<input type="radio" name="restrictedaccess" class="rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" /> 
+								<input type="radio" name="restrictedaccess" class="rRuleRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/> 
 								<b for="rRule"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERRULE" /> 		
 								</b><br/>
-								<textarea name="<portlet:namespace/>restrictionFilterRule" value="" maxchars="4000"  class="rRule" ></textarea>
+								<textarea name="<portlet:namespace/>restrictionFilterRule" value="" maxchars="4000"  class="rRule" disabled="disabled"></textarea>
 							</alepo-core:td>
 						</alepo-core:tr>
 						<alepo-core:tr dependson="restrictionFilterID">
 							<alepo-core:td>						
 							</alepo-core:td>
 							<alepo-core:td>
-								<input type="radio" name="restrictedaccess" class="rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" />	
+								<input type="radio" name="restrictedaccess" class="rIdRB" onclick="chkRuleID('rRuleRB', 'rIdRB', 'rRule', 'rId')" disabled="disabled"/>	
 								<b for="rId"><alepo-core:message key="RATEPLAN_RESTRICTIONFILTERID" /></b><br/>
-								<input type="text" name="<portlet:namespace/>restrictionFilterID" value="" maxchars="255"  class="rId">
+								<input type="text" name="<portlet:namespace/>restrictionFilterID" value="" maxchars="255"  class="rId" disabled="disabled">
 							</alepo-core:td>
 						</alepo-core:tr>
 					</table>

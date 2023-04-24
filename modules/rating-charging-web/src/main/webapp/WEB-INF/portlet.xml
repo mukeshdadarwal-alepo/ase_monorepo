@@ -512,7 +512,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/rateplan/rateplan_view.jsp</value>
+            <value>/rateplan/rateplan_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -629,7 +629,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/voicerates/voicerates_view.jsp</value>
+            <value>/voicerates/voicerates_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -668,7 +668,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/voiceratenames/voiceratenames_view.jsp</value>
+            <value>/voiceratenames/voiceratenames_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

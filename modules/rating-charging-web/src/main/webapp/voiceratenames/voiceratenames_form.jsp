@@ -1,24 +1,15 @@
-
 <%@include file="../init.jsp"%>
 
-
-
-
-
-
 <%
-    String strutsPath = "/ase/voiceratenames_action";
     String mode = GetterUtil.getString(request.getParameter("mode"));
     long recId = GetterUtil.getLong(request.getParameter("recId"));
-    ZoneRateNames zoneRateNames = ZoneRateNamesLocalServiceUtil.createZoneRateNames(null);
-    zoneRateNames.setZoneRateID(0L);
-    PortletURL createURL = null;
-    createURL = renderResponse.createActionURL();
+    ZoneRateNames zoneRateNames = null;
+    PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     createURL.setParameter("ENTITY", ZoneRateNames.class.getName());
-    createURL.setParameter("struts_action", "/ase/voiceratenames_action");
-    renderURL.setParameter("struts_action", "/ase/voicerates_action");
     if (recId == 0L)
     {
+    	zoneRateNames = ZoneRateNamesLocalServiceUtil.createZoneRateNames(recId);
         createURL.setParameter("CMD", "addVoiceRateName");
     }
     if (recId != 0L)
@@ -47,7 +38,7 @@
 							<alepo-core:td>
 								<label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" dependson="zoneRateName"/></label>
 							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 72em;">
+							<alepo-core:td style="display: inline-block;">
 								<alepo-core:input size="39" name="zoneRateName" value="${zoneRateNames.zoneRateName }" maxlength="20" class=""/>
 							</alepo-core:td>
 						</alepo-core:tr>
@@ -55,7 +46,7 @@
 							<alepo-core:td>
 								<label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_DESCRIPTION" /></label>
 							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 72em;">
+							<alepo-core:td style="display: inline-block;">
 								<alepo-core:textarea name="zoneRateDescription" style="height: 48px;" maxchars="255" class="">${zoneRateNames.zoneRateDescription}</alepo-core:textarea>
 							</alepo-core:td>
 						</alepo-core:tr>
@@ -82,7 +73,7 @@
 	<legend><alepo-core:message key="ZONERATE_ZONE_RATELIST"/></legend>
 	<alepo-core:div>
 		<input type="hidden" id="zoneRateIdAdded" value="${zoneRateNames.zoneRateName}" />
-		<jsp:include page="../voicerates/voiceratenames_voicerates_list.jsp"></jsp:include>
+		<jsp:include page="/voicerates/voiceratenames_voicerates_list.jsp"></jsp:include>
 	</alepo-core:div>
 </fieldset>
 <script type="text/javascript">
