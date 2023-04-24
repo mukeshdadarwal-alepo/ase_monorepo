@@ -434,7 +434,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/tieredtariff/tieredtariff_view.jsp</value>
+            <value>/tieredtariff/tieredtariff_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -473,7 +473,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/tieredtariffpolicy/tieredtariffpolicy_view.jsp</value>
+            <value>/tieredtariffpolicy/tieredtariffpolicy_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
