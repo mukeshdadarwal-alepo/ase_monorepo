@@ -1,21 +1,8 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
 <jsp:directive.include file="../js/bankstoDeductSelect.jsp"/>
 <jsp:include page="ratePlanPeriod.js.jsp"></jsp:include>
-
+<%@page import="java.math.MathContext"%>
+<%@page import="java.math.BigDecimal"%>
 
 <% 
 	String usageSectionCodeIndex = "";
@@ -42,8 +29,6 @@
 	long holidayindex = ParamUtil.getInteger(request, "holidayindex");
 	String ratePlanPeriodPrimaryKey = ratePlanIndexRPP + "@@" + daysinweek + "@@" + starttime + "@@" + holidayindex;
 	
-	String strutsActionPath = "/ase/rateplanperiod_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", RatePlanPeriod.class.getName());
 	
 	logger.info("daysinweek : "+ daysinweek);
@@ -233,7 +218,7 @@
 
 	function Show4()
 	{
-		oTableRatePlanPeriod.fnDraw(true);
+		parent.oTableRatePlanPeriod.draw(true);
 	}
 	
 	function frmSubmit()
@@ -874,10 +859,10 @@
 						</select>
 					</alepo-core:td>
 					<alepo-core:td align="center">
-						<img src="<%=ctxPath %>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
 						<br/>
 						<br/>
-						<img src="<%=ctxPath %>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
+						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
 					</alepo-core:td>
 				</alepo-core:tr>
 			</table>

@@ -1,26 +1,14 @@
-
-
-
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
 <jsp:directive.include file="../js/bankstoDeductSelect.jsp"/>
 <jsp:include page="ratePlanPeriod.js.jsp"></jsp:include>
-
+<jsp:directive.page import="java.util.Map.Entry"/>
 
 <%
-	String strutsActionPath = "/ase/rateplanperiod_action";
 	String usageSectionCodeIndex = "";
 	int sunday = 0, monday = 0, tuesday = 0, wednesday = 0, thursday = 0, friday = 0, saturday = 0;
 	
-	String rateplanindex = request.getParameter("recId");
-	RatePlan ratePlanObj = RatePlanLocalServiceUtil.getRatePlan(Long.parseLong(rateplanindex));
+	long rateplanindex = GetterUtil.getLong(request.getParameter("recId"));
+	RatePlan ratePlanObj = RatePlanLocalServiceUtil.getRatePlan(rateplanindex);
 	String serviceUnittype = ratePlanObj.getServiceUnitType();
 	String ratePlanName = ratePlanObj.getName();
 	List<HolidayPolicy> holidayPolicyList = HolidayPolicyLocalServiceUtil.getHolidayPolicies(0, HolidayPolicyLocalServiceUtil.getHolidayPoliciesCount());
@@ -31,7 +19,6 @@
 	Map<String, String> currencySymbolMap = ConfUtil.getInstance().getKeyValues("[Constants]", "admin.conf");
 	String currencySymbol = currencySymbolMap.get("CurrencySymbol");
 	
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("CMD", "addRatePlanPeriod");
 	actionURL.setParameter("ENTITY", RatePlanPeriod.class.getName());
 	
@@ -44,16 +31,12 @@
 	request.setAttribute("holidayPolicyList", holidayPolicyList);
 	request.setAttribute("listZoneRateNamesRPP", listZoneRateNamesRPP);
 	
-
-	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
-	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(httpRequest, callRatePortlet, callRatePLID, PortletRequest.RENDER_PHASE);
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
-	callRateURL.setParameter("struts_action","/ase/voiceratenames_action");
+	callRateURL.setParameter("mvcPath","/voiceratenames/voiceratenames_form.jsp");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
@@ -127,7 +110,7 @@
 	
 	function Show3()
 	{
-		oTableRatePlanPeriod.fnDraw(true);
+		parent.oTableRatePlanPeriod.draw(true);
 	} 
 	
 	function frmSubmit()
@@ -462,7 +445,7 @@
 							</alepo-core:td>
 							<alepo-core:td>
 								
-								<alepo-core:select name="s_hourTime" id="s_hourTime" onchange="setStartTime()" style="min-width: 50px; width:30px;">
+								<alepo-core:select name="s_hourTime" id="s_hourTime" onchange="setStartTime()" style="min-width: 70px; width:30px;">
 								<%	for (int i = 0; i <= 24; i++) {	%>
 								<%		if (i < 10) {	%>
 											<%="<option value=" + i + ">0" + i + " </option>"%>
@@ -472,7 +455,7 @@
 									}	%>
 								</alepo-core:select>
 								hrs &nbsp;&nbsp;&nbsp;
-								<alepo-core:select name="s_minuteTime" style="min-width: 50px; width:30px;" id="s_minuteTime" onchange="setStartTime()">
+								<alepo-core:select name="s_minuteTime" style="min-width: 70px; width:30px;" id="s_minuteTime" onchange="setStartTime()">
 								<%	for (int i = 0; i <= 59; i++) {%>
 								<%		if (i < 10) {%>
 											<%="<option value=0" + i + ">0" + i + " </option>"%>
@@ -491,7 +474,7 @@
 							</alepo-core:td>
 							<alepo-core:td>
 								
-								<alepo-core:select name="e_hourTime" style="min-width: 50px; width:30px;" id="e_hourTime" onchange="setEndTime()">
+								<alepo-core:select name="e_hourTime" style="min-width: 70px; width:30px;" id="e_hourTime" onchange="setEndTime()">
 								<%	for (int i = 0; i <= 24; i++) {	%>
 								<%		if (i < 10) {	%>
 											<%="<option value=" + i + ">0" + i + " </option>"%>
@@ -501,7 +484,7 @@
 									} %>
 								</alepo-core:select>
 								hrs &nbsp;&nbsp;&nbsp;
-								<alepo-core:select name="s_minuteTime" style="min-width: 50px; width:30px;" id="e_minuteTime" onchange="setEndTime()">
+								<alepo-core:select name="s_minuteTime" style="min-width: 70px; width:30px;" id="e_minuteTime" onchange="setEndTime()">
 								<%	for (int i = 0; i <= 59; i++) { %>
 								<%		if (i < 10) { %>
 											<%="<option value=0" + i + ">0" + i + " </option>"%>
@@ -620,10 +603,10 @@
 						</select>
 					</alepo-core:td>
 					<alepo-core:td align="center">
-						<img src="<%=ctxPath %>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
 						<br/>
 						<br/>
-						<img src="<%=ctxPath %>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
+						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
 					</alepo-core:td>
 				</alepo-core:tr>
 			</table>

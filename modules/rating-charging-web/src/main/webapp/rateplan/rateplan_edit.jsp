@@ -1,30 +1,9 @@
-
-
 <%@include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../js/bankstoDeductSelect.jsp"%>
-
+<%@page import="java.text.DecimalFormat"%>
+<%@page import="java.math.MathContext"%>
+<%@page import="java.math.BigDecimal"%>
+<%@page import="com.alepo.se.crm.rc.utils.RatingChargingUtils"%>
 <jsp:include page="ratePlan.js.jsp"></jsp:include>
 
 <%
@@ -41,10 +20,6 @@
 	int rateunit = 0;
 	DecimalFormat decimalFormat = new DecimalFormat("#.##");
 	
-	String strutsActionPath = "/ase/rateplan_action";
-	
-
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", RatePlan.class.getName());
 	actionURL.setParameter("CMD", "updateRatePlan");
 	
@@ -52,9 +27,6 @@
 		actionURL.setParameter("CMD","cloneRatePlan");
 		actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
 	}
-	
-	renderURL.setParameter("struts_action", "/ase/rateplan_action");
-	renderURL.setParameter("CMD", "view");
 	
 	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
@@ -64,7 +36,7 @@
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
-	callRateURL.setParameter("struts_action", "/ase/voiceratenames_action");
+	callRateURL.setParameter("mvcPath", "/voiceratenames/voiceratenames_form.jsp");
 	callRateURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	List<Object> ratePlanPeriodList = RatePlanPeriodLocalServiceUtil.dynamicQuery(RatePlanPeriodLocalServiceUtil.dynamicQuery()
@@ -93,7 +65,7 @@
 	List<BankTypes> activeBankList = BankTypesLocalServiceUtil.getActiveBanks();
 	
 	PortletURL cloneRatePlan = renderResponse.createRenderURL();
-	cloneRatePlan.setParameter("struts_action", strutsActionPath);
+	cloneRatePlan.setParameter("mvcPath", "/rateplan/rateplan_cloneForm.jsp");
 	cloneRatePlan.setParameter("CMD", "cloneRatePlan");
 	cloneRatePlan.setWindowState(LiferayWindowState.POP_UP);
 	cloneRatePlan.setParameter("ratePlanIndexForClone", ratePlan.getRatePlanIndex()+"");
@@ -171,10 +143,9 @@
 		if(index !== undefined && rMethod == 1)
 		{
 		<%	
-			String strutsPath = "/ase/rateplan_action";
 			PortletURL pRateGroupURL = renderResponse.createRenderURL();
 			pRateGroupURL.setWindowState(WindowState.NORMAL);
-			pRateGroupURL.setParameter("struts_action", strutsPath);
+			pRateGroupURL.setParameter("mvcPath", "/rateplan/rateplan_edit.jsp");
 			pRateGroupURL.setParameter("CMD", "edit");
 		%>
 			var url = '<%=pRateGroupURL%>' + '&' + 'recId=' + index;
@@ -643,10 +614,10 @@
 										</select>
 									</alepo-core:td>
 									<alepo-core:td>
-										<img src="<%=ctxPath %>/html/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+										<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
 										<br/>
 										<br/>
-										<img src="<%=ctxPath %>/html/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>
+										<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>
 									</alepo-core:td>
 								</alepo-core:tr>
 							</table>
@@ -811,9 +782,9 @@
 				</alepo-core:tr>
 				<alepo-core:tr dependson="redirectAddressType">
 					<alepo-core:td>
-						<label><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></label>
 					</alepo-core:td>
 					<alepo-core:td>
+						<label><alepo-core:message key="RATEPLAN_REDIRECTADDRESSTYPE" /></label><br/>
 						<alepo-core:select name="redirectAddressType"  class="redirectAddressTypeUpdate">
 							<c:forEach items="${redirectAddressTypeMap}" var="entryredirectAddressType">
 								<option value="${entryredirectAddressType.key}" <c:out value="${redirectAddressTypeIndex == entryredirectAddressType.key?'selected':''}" />>${entryredirectAddressType.value}</option>
@@ -823,10 +794,10 @@
 				</alepo-core:tr>
 				<alepo-core:tr dependson="redirectAddress">
 					<alepo-core:td>
-						<label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
 					</alepo-core:td>
-					<alepo-core:td >
-						<input type="text" name="<portlet:namespace/>redirectAddress"  value ="${ratePlan.redirectAddress}"  maxchars="255" class="redirectAddress">
+					<alepo-core:td>
+						<label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label><br/>
+						<input type="text" name="<portlet:namespace/>redirectAddress"  value ="${ratePlan.redirectAddress}"  maxchars="255" class="redirectAddressUpdate">
 					</alepo-core:td>
 				</alepo-core:tr>
 				<alepo-core:tr  dependson="balanceexpiryaction">
@@ -840,23 +811,23 @@
 					</alepo-core:td>
 				</alepo-core:tr>
 				<alepo-core:tr dependson="restrictionFilterRule">
-					<alepo-core:td >
-						<label for="rRuleUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /><input type="radio" name="restrictedaccess" class="rRuleRBUpdate" 
-							onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" />	</label>
+					<alepo-core:td>						
 					</alepo-core:td>
-					<alepo-core:td>
+					<alepo-core:td >
+						<input type="radio" name="restrictedaccess" class="rRuleRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" />
+						<label for="rRuleUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERRULE" /></label><br/>
 						<textarea name="<portlet:namespace/>restrictionFilterRule" maxchars="4000" class="rRuleUpdate">
 						<%=ratePlan.getRestrictionFilterRule() %></textarea>
 					</alepo-core:td>
 				</alepo-core:tr>
 				<alepo-core:tr dependson="restrictionFilterID">
 					<alepo-core:td>
-						<label for="rIdUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /><input type="radio" name="restrictedaccess" class="rIdRBUpdate"  
-							onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" /></label>
 					</alepo-core:td>
 					<alepo-core:td >
+						<input type="radio" name="restrictedaccess" class="rIdRBUpdate" onclick="chkRuleID('rRuleRBUpdate', 'rIdRBUpdate', 'rRuleUpdate', 'rIdUpdate')" />
+						<label for="rIdUpdate"><liferay-ui:message key="RATEPLAN_RESTRICTIONFILTERID" /></label><br/>
 						<input type="text" name="<portlet:namespace/>restrictionFilterID" value="${ratePlan.restrictionFilterID}" style="width: 170px;" 
-						maxchars="255" class="rId">
+						maxchars="255" class="rIdUpdate">
 					</alepo-core:td>
 				</alepo-core:tr>
 			</table>
@@ -884,6 +855,6 @@
 <% if(ratePlanIndex != 0L && ratePlan.getRatingMethod() == 1) { %>
 	<div class="showhidelist"> 
 		<br/>
-		<jsp:include page="../rateplanperiod/rateplanperiod_list.jsp"></jsp:include>
+		<jsp:include page="/rateplanperiod/rateplanperiod_list.jsp"></jsp:include>
 	</div>
 <% } %>
