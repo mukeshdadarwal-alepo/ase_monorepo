@@ -9,6 +9,7 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -80,7 +81,7 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
     private DelegateResponse deActivateBanks(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
-        String[] pKeys = ((String) ctx.getValue("activateDeActiveBankTypeIndex[]")).split(",");
+        String[] pKeys = UIHelper.getStringValues(ctx.getKeyparamMap(), "activateDeActiveBankTypeIndex");
         int deletedRecords = 0;
         int notDeletedRecords = 0;
         Map<Integer, String> errorMap = new HashMap<Integer, String>();
@@ -133,22 +134,43 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_SUCCESS);
-        try
+        String[] pKeys = UIHelper.getStringValues(ctx.getKeyparamMap(), "activateDeActiveBankTypeIndex");
+        int deletedRecords = 0;
+        int notDeletedRecords = 0;
+        Map<Integer, String> errorMap = new HashMap<Integer, String>();
+        for (String pkey : pKeys)
         {
-            boolean flag = BankTypesLocalServiceUtil.activateBanks((String) ctx.getValue("activateDeActiveBankTypeIndex[]"));
-            if (flag)
+            try
             {
-                delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_SUCCESS);
+            	boolean flag = BankTypesLocalServiceUtil.activateBanks(pkey);
+                if (flag)
+                {
+                    deletedRecords++;
+                }
+                else
+                {
+                    notDeletedRecords++;
+                }
             }
-            else
+            catch (SystemException e)
             {
-                delegateResponse.setStatusKey("ActivateBanks", RatingErrorKeys.KEY_ACTIVATEBANK_FAILED);
+                notDeletedRecords++;
+                errorMap.put(999, "ACTIVATEBANK_FAILED");
             }
         }
-        catch (SystemException e)
+        
+        if (deletedRecords == pKeys.length)
         {
-            logger_.error(e.getMessage());
-            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_UNKNOWN_ERROR);
+            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_SUCCESS, String.valueOf(deletedRecords));
+        }
+        else if (notDeletedRecords == pKeys.length)
+        {
+            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_ACTIVATEBANK_FAILED, String.valueOf(notDeletedRecords));
+        }
+        else
+        {
+            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED, deletedRecords + StringPool.BLANK,
+                    notDeletedRecords + StringPool.BLANK);
         }
         return delegateResponse;
     }
