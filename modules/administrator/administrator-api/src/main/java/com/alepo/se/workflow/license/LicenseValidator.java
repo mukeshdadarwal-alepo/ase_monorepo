@@ -25,6 +25,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Enumeration;
@@ -262,6 +263,7 @@ public final class LicenseValidator implements Runnable
         SSLContext sslContext = SecurityHelper.createSSLContext();
         // SA-685: Changes Required in EMS related to AAA Server changes
         String emsIP = PropsUtil.get("ems.ip");
+        int timeout = GetterUtil.getInteger(PropsUtil.get("com.liferay.portal.util.HttpImpl.timeout"), 10000);
         boolean isEmsIpCorrect = false;
         String hostIP = null;
         if (emsIP == null || emsIP.isEmpty())
@@ -313,7 +315,8 @@ public final class LicenseValidator implements Runnable
         jsondata.put("Operation", "Register");
         jsondata.put("HostIp", hostIP);
         //
-        HttpClient client = HttpClient.newBuilder().sslContext(sslContext).version(HttpClient.Version.HTTP_1_1).build();
+        HttpClient client = HttpClient.newBuilder().sslContext(sslContext).version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofMillis(timeout)).build();
         //
         HttpRequest request = HttpRequest.newBuilder(new URI(URL)).version(HttpClient.Version.HTTP_1_1)
                 .PUT(HttpRequest.BodyPublishers.ofString(jsondata.toString())).build();
