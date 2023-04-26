@@ -15,7 +15,6 @@
 package com.alepo.se.crm.provisioning.model.impl;
 
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
@@ -50,8 +49,8 @@ public class ProvisioningLogsCacheModel
 		ProvisioningLogsCacheModel provisioningLogsCacheModel =
 			(ProvisioningLogsCacheModel)object;
 
-		if (provisioningLogsPK.equals(
-				provisioningLogsCacheModel.provisioningLogsPK)) {
+		if (provisioningLogIndex ==
+				provisioningLogsCacheModel.provisioningLogIndex) {
 
 			return true;
 		}
@@ -61,7 +60,7 @@ public class ProvisioningLogsCacheModel
 
 	@Override
 	public int hashCode() {
-		return HashUtil.hash(0, provisioningLogsPK);
+		return HashUtil.hash(0, provisioningLogIndex);
 	}
 
 	@Override
@@ -70,12 +69,8 @@ public class ProvisioningLogsCacheModel
 
 		sb.append("{provisioningLogIndex=");
 		sb.append(provisioningLogIndex);
-		sb.append(", dateOfProvisioning=");
-		sb.append(dateOfProvisioning);
 		sb.append(", provisioningLogIdentifier=");
 		sb.append(provisioningLogIdentifier);
-		sb.append(", provisioningTransactionId=");
-		sb.append(provisioningTransactionId);
 		sb.append(", userIndex=");
 		sb.append(userIndex);
 		sb.append(", command=");
@@ -86,6 +81,8 @@ public class ProvisioningLogsCacheModel
 		sb.append(errorMessage);
 		sb.append(", retryCount=");
 		sb.append(retryCount);
+		sb.append(", dateOfProvisioning=");
+		sb.append(dateOfProvisioning);
 		sb.append(", lastProvisionedDate=");
 		sb.append(lastProvisionedDate);
 		sb.append(", commandName=");
@@ -94,6 +91,8 @@ public class ProvisioningLogsCacheModel
 		sb.append(provisioningTargetIndex);
 		sb.append(", serviceTransactionIndex=");
 		sb.append(serviceTransactionIndex);
+		sb.append(", provisioningTransactionId=");
+		sb.append(provisioningTransactionId);
 		sb.append(", operationName=");
 		sb.append(operationName);
 		sb.append(", jobName=");
@@ -108,7 +107,6 @@ public class ProvisioningLogsCacheModel
 		ProvisioningLogsImpl provisioningLogsImpl = new ProvisioningLogsImpl();
 
 		provisioningLogsImpl.setProvisioningLogIndex(provisioningLogIndex);
-		provisioningLogsImpl.setDateOfProvisioning(dateOfProvisioning);
 
 		if (provisioningLogIdentifier == null) {
 			provisioningLogsImpl.setProvisioningLogIdentifier("");
@@ -116,14 +114,6 @@ public class ProvisioningLogsCacheModel
 		else {
 			provisioningLogsImpl.setProvisioningLogIdentifier(
 				provisioningLogIdentifier);
-		}
-
-		if (provisioningTransactionId == null) {
-			provisioningLogsImpl.setProvisioningTransactionId("");
-		}
-		else {
-			provisioningLogsImpl.setProvisioningTransactionId(
-				provisioningTransactionId);
 		}
 
 		provisioningLogsImpl.setUserIndex(userIndex);
@@ -146,6 +136,14 @@ public class ProvisioningLogsCacheModel
 
 		provisioningLogsImpl.setRetryCount(retryCount);
 
+		if (dateOfProvisioning == Long.MIN_VALUE) {
+			provisioningLogsImpl.setDateOfProvisioning(null);
+		}
+		else {
+			provisioningLogsImpl.setDateOfProvisioning(
+				new Date(dateOfProvisioning));
+		}
+
 		if (lastProvisionedDate == Long.MIN_VALUE) {
 			provisioningLogsImpl.setLastProvisionedDate(null);
 		}
@@ -165,6 +163,14 @@ public class ProvisioningLogsCacheModel
 			provisioningTargetIndex);
 		provisioningLogsImpl.setServiceTransactionIndex(
 			serviceTransactionIndex);
+
+		if (provisioningTransactionId == null) {
+			provisioningLogsImpl.setProvisioningTransactionId("");
+		}
+		else {
+			provisioningLogsImpl.setProvisioningTransactionId(
+				provisioningTransactionId);
+		}
 
 		if (operationName == null) {
 			provisioningLogsImpl.setOperationName("");
@@ -188,10 +194,7 @@ public class ProvisioningLogsCacheModel
 	@Override
 	public void readExternal(ObjectInput objectInput) throws IOException {
 		provisioningLogIndex = objectInput.readLong();
-
-		dateOfProvisioning = objectInput.readLong();
 		provisioningLogIdentifier = objectInput.readUTF();
-		provisioningTransactionId = objectInput.readUTF();
 
 		userIndex = objectInput.readLong();
 		command = objectInput.readUTF();
@@ -200,37 +203,27 @@ public class ProvisioningLogsCacheModel
 		errorMessage = objectInput.readUTF();
 
 		retryCount = objectInput.readInt();
+		dateOfProvisioning = objectInput.readLong();
 		lastProvisionedDate = objectInput.readLong();
 		commandName = objectInput.readUTF();
 
 		provisioningTargetIndex = objectInput.readLong();
 
 		serviceTransactionIndex = objectInput.readLong();
+		provisioningTransactionId = objectInput.readUTF();
 		operationName = objectInput.readUTF();
 		jobName = objectInput.readUTF();
-
-		provisioningLogsPK = new ProvisioningLogsPK(
-			provisioningLogIndex, dateOfProvisioning);
 	}
 
 	@Override
 	public void writeExternal(ObjectOutput objectOutput) throws IOException {
 		objectOutput.writeLong(provisioningLogIndex);
 
-		objectOutput.writeLong(dateOfProvisioning);
-
 		if (provisioningLogIdentifier == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
 			objectOutput.writeUTF(provisioningLogIdentifier);
-		}
-
-		if (provisioningTransactionId == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(provisioningTransactionId);
 		}
 
 		objectOutput.writeLong(userIndex);
@@ -252,6 +245,7 @@ public class ProvisioningLogsCacheModel
 		}
 
 		objectOutput.writeInt(retryCount);
+		objectOutput.writeLong(dateOfProvisioning);
 		objectOutput.writeLong(lastProvisionedDate);
 
 		if (commandName == null) {
@@ -264,6 +258,13 @@ public class ProvisioningLogsCacheModel
 		objectOutput.writeLong(provisioningTargetIndex);
 
 		objectOutput.writeLong(serviceTransactionIndex);
+
+		if (provisioningTransactionId == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(provisioningTransactionId);
+		}
 
 		if (operationName == null) {
 			objectOutput.writeUTF("");
@@ -281,20 +282,19 @@ public class ProvisioningLogsCacheModel
 	}
 
 	public long provisioningLogIndex;
-	public long dateOfProvisioning;
 	public String provisioningLogIdentifier;
-	public String provisioningTransactionId;
 	public long userIndex;
 	public String command;
 	public int errorCode;
 	public String errorMessage;
 	public int retryCount;
+	public long dateOfProvisioning;
 	public long lastProvisionedDate;
 	public String commandName;
 	public long provisioningTargetIndex;
 	public long serviceTransactionIndex;
+	public String provisioningTransactionId;
 	public String operationName;
 	public String jobName;
-	public transient ProvisioningLogsPK provisioningLogsPK;
 
 }

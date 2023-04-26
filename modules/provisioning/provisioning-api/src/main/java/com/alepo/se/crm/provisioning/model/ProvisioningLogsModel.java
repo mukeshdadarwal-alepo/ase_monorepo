@@ -14,8 +14,6 @@
 
 package com.alepo.se.crm.provisioning.model;
 
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
-
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 
@@ -48,14 +46,14 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	 *
 	 * @return the primary key of this provisioning logs
 	 */
-	public ProvisioningLogsPK getPrimaryKey();
+	public long getPrimaryKey();
 
 	/**
 	 * Sets the primary key of this provisioning logs.
 	 *
 	 * @param primaryKey the primary key of this provisioning logs
 	 */
-	public void setPrimaryKey(ProvisioningLogsPK primaryKey);
+	public void setPrimaryKey(long primaryKey);
 
 	/**
 	 * Returns the provisioning log index of this provisioning logs.
@@ -72,20 +70,6 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	public void setProvisioningLogIndex(long provisioningLogIndex);
 
 	/**
-	 * Returns the date of provisioning of this provisioning logs.
-	 *
-	 * @return the date of provisioning of this provisioning logs
-	 */
-	public long getDateOfProvisioning();
-
-	/**
-	 * Sets the date of provisioning of this provisioning logs.
-	 *
-	 * @param dateOfProvisioning the date of provisioning of this provisioning logs
-	 */
-	public void setDateOfProvisioning(long dateOfProvisioning);
-
-	/**
 	 * Returns the provisioning log identifier of this provisioning logs.
 	 *
 	 * @return the provisioning log identifier of this provisioning logs
@@ -99,21 +83,6 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	 * @param provisioningLogIdentifier the provisioning log identifier of this provisioning logs
 	 */
 	public void setProvisioningLogIdentifier(String provisioningLogIdentifier);
-
-	/**
-	 * Returns the provisioning transaction ID of this provisioning logs.
-	 *
-	 * @return the provisioning transaction ID of this provisioning logs
-	 */
-	@AutoEscape
-	public String getProvisioningTransactionId();
-
-	/**
-	 * Sets the provisioning transaction ID of this provisioning logs.
-	 *
-	 * @param provisioningTransactionId the provisioning transaction ID of this provisioning logs
-	 */
-	public void setProvisioningTransactionId(String provisioningTransactionId);
 
 	/**
 	 * Returns the user index of this provisioning logs.
@@ -188,6 +157,20 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	public void setRetryCount(int retryCount);
 
 	/**
+	 * Returns the date of provisioning of this provisioning logs.
+	 *
+	 * @return the date of provisioning of this provisioning logs
+	 */
+	public Date getDateOfProvisioning();
+
+	/**
+	 * Sets the date of provisioning of this provisioning logs.
+	 *
+	 * @param dateOfProvisioning the date of provisioning of this provisioning logs
+	 */
+	public void setDateOfProvisioning(Date dateOfProvisioning);
+
+	/**
 	 * Returns the last provisioned date of this provisioning logs.
 	 *
 	 * @return the last provisioned date of this provisioning logs
@@ -243,6 +226,21 @@ public interface ProvisioningLogsModel extends BaseModel<ProvisioningLogs> {
 	 * @param serviceTransactionIndex the service transaction index of this provisioning logs
 	 */
 	public void setServiceTransactionIndex(long serviceTransactionIndex);
+
+	/**
+	 * Returns the provisioning transaction ID of this provisioning logs.
+	 *
+	 * @return the provisioning transaction ID of this provisioning logs
+	 */
+	@AutoEscape
+	public String getProvisioningTransactionId();
+
+	/**
+	 * Sets the provisioning transaction ID of this provisioning logs.
+	 *
+	 * @param provisioningTransactionId the provisioning transaction ID of this provisioning logs
+	 */
+	public void setProvisioningTransactionId(String provisioningTransactionId);
 
 	/**
 	 * Returns the operation name of this provisioning logs.

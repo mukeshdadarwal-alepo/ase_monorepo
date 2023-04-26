@@ -14,7 +14,6 @@ package com.alepo.se.crm.provisioning.service.impl;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.service.base.ProvisioningLogsLocalServiceBaseImpl;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -40,7 +39,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
 
 
     public ProvisioningLogs getByProvisioningTransactionIdAndUserIndexAndDate(String provisioningTransactionId, long userIndex,
-            long dateOfProvisioning) throws NoSuchProvisioningLogsException, SystemException
+            Date dateOfProvisioning) throws NoSuchProvisioningLogsException, SystemException
     {
         return provisioningLogsPersistence.findByProvisioningTransactionIdAndUserIndexAndDate(provisioningTransactionId, userIndex,
                 dateOfProvisioning);
@@ -60,16 +59,15 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     }
 
 
-    public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, long dateOfProvisioning)
+    public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, Date dateOfProvisioning)
             throws NoSuchProvisioningLogsException, SystemException, PortalException
     {
-        return provisioningLogsLocalService.getProvisioningLogs(new ProvisioningLogsPK(provisioningLogIndex, dateOfProvisioning));
+        return provisioningLogsLocalService.getProvisioningLogs(provisioningLogIndex);
     }
 
 
     public void deleteProvisioningLogs(long provisioningLogIndex, long dateOfProvisioning) throws SystemException, PortalException
     {
-        ProvisioningLogsPK primaryKey = new ProvisioningLogsPK(provisioningLogIndex, dateOfProvisioning);
-        provisioningLogsLocalService.deleteProvisioningLogs(primaryKey);
+        provisioningLogsLocalService.deleteProvisioningLogs(provisioningLogIndex);
     }
 }

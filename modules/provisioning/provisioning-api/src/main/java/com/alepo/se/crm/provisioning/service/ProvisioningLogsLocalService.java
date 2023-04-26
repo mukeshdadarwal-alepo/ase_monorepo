@@ -17,7 +17,6 @@ package com.alepo.se.crm.provisioning.service;
 import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -38,6 +37,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
 
+import java.util.Date;
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -89,18 +89,32 @@ public interface ProvisioningLogsLocalService
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
 	@Transactional(enabled = false)
-	public ProvisioningLogs createProvisioningLogs(
-		ProvisioningLogsPK provisioningLogsPK);
+	public ProvisioningLogs createProvisioningLogs(long provisioningLogIndex);
 
 	/**
 	 * @throws PortalException
 	 */
 	@Override
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
+		throws PortalException;
+
+	/**
+	 * Deletes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ProvisioningLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param provisioningLogIndex the primary key of the provisioning logs
+	 * @return the provisioning logs that was removed
+	 * @throws PortalException if a provisioning logs with the primary key could not be found
+	 */
+	@Indexable(type = IndexableType.DELETE)
+	public ProvisioningLogs deleteProvisioningLogs(long provisioningLogIndex)
 		throws PortalException;
 
 	public void deleteProvisioningLogs(
@@ -120,22 +134,6 @@ public interface ProvisioningLogsLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public ProvisioningLogs deleteProvisioningLogs(
 		ProvisioningLogs provisioningLogs);
-
-	/**
-	 * Deletes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
-	 * @return the provisioning logs that was removed
-	 * @throws PortalException if a provisioning logs with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public ProvisioningLogs deleteProvisioningLogs(
-			ProvisioningLogsPK provisioningLogsPK)
-		throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -207,8 +205,7 @@ public interface ProvisioningLogsLocalService
 		DynamicQuery dynamicQuery, Projection projection);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ProvisioningLogs fetchProvisioningLogs(
-		ProvisioningLogsPK provisioningLogsPK);
+	public ProvisioningLogs fetchProvisioningLogs(long provisioningLogIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
@@ -226,7 +223,7 @@ public interface ProvisioningLogsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ProvisioningLogs getByProvisioningTransactionIdAndUserIndexAndDate(
 			String provisioningTransactionId, long userIndex,
-			long dateOfProvisioning)
+			Date dateOfProvisioning)
 		throws NoSuchProvisioningLogsException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
@@ -252,23 +249,22 @@ public interface ProvisioningLogsLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ProvisioningLogs getProvisioningLogs(
-			long provisioningLogIndex, long dateOfProvisioning)
-		throws NoSuchProvisioningLogsException, PortalException,
-			   SystemException;
-
 	/**
 	 * Returns the provisioning logs with the primary key.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs
 	 * @throws PortalException if a provisioning logs with the primary key could not be found
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ProvisioningLogs getProvisioningLogs(
-			ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ProvisioningLogs getProvisioningLogs(
+			long provisioningLogIndex, Date dateOfProvisioning)
+		throws NoSuchProvisioningLogsException, PortalException,
+			   SystemException;
 
 	/**
 	 * Returns a range of all the provisioning logses.

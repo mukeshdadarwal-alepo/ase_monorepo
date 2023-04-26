@@ -20,7 +20,6 @@ import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ExternalTransactionLogPersistence;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningRetryLogsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParametersPersistence;
@@ -107,15 +106,13 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
 	@Override
 	@Transactional(enabled = false)
-	public ProvisioningLogs createProvisioningLogs(
-		ProvisioningLogsPK provisioningLogsPK) {
-
-		return provisioningLogsPersistence.create(provisioningLogsPK);
+	public ProvisioningLogs createProvisioningLogs(long provisioningLogIndex) {
+		return provisioningLogsPersistence.create(provisioningLogIndex);
 	}
 
 	/**
@@ -125,17 +122,16 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 	 * <strong>Important:</strong> Inspect ProvisioningLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
 	 * </p>
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs that was removed
 	 * @throws PortalException if a provisioning logs with the primary key could not be found
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public ProvisioningLogs deleteProvisioningLogs(
-			ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs deleteProvisioningLogs(long provisioningLogIndex)
 		throws PortalException {
 
-		return provisioningLogsPersistence.remove(provisioningLogsPK);
+		return provisioningLogsPersistence.remove(provisioningLogIndex);
 	}
 
 	/**
@@ -249,26 +245,24 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 	}
 
 	@Override
-	public ProvisioningLogs fetchProvisioningLogs(
-		ProvisioningLogsPK provisioningLogsPK) {
-
+	public ProvisioningLogs fetchProvisioningLogs(long provisioningLogIndex) {
 		return provisioningLogsPersistence.fetchByPrimaryKey(
-			provisioningLogsPK);
+			provisioningLogIndex);
 	}
 
 	/**
 	 * Returns the provisioning logs with the primary key.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs
 	 * @throws PortalException if a provisioning logs with the primary key could not be found
 	 */
 	@Override
-	public ProvisioningLogs getProvisioningLogs(
-			ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex)
 		throws PortalException {
 
-		return provisioningLogsPersistence.findByPrimaryKey(provisioningLogsPK);
+		return provisioningLogsPersistence.findByPrimaryKey(
+			provisioningLogIndex);
 	}
 
 	@Override
@@ -282,7 +276,7 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 		actionableDynamicQuery.setModelClass(ProvisioningLogs.class);
 
 		actionableDynamicQuery.setPrimaryKeyPropertyName(
-			"primaryKey.provisioningLogIndex");
+			"provisioningLogIndex");
 
 		return actionableDynamicQuery;
 	}
@@ -300,7 +294,7 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 		indexableActionableDynamicQuery.setModelClass(ProvisioningLogs.class);
 
 		indexableActionableDynamicQuery.setPrimaryKeyPropertyName(
-			"primaryKey.provisioningLogIndex");
+			"provisioningLogIndex");
 
 		return indexableActionableDynamicQuery;
 	}
@@ -314,7 +308,7 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 		actionableDynamicQuery.setModelClass(ProvisioningLogs.class);
 
 		actionableDynamicQuery.setPrimaryKeyPropertyName(
-			"primaryKey.provisioningLogIndex");
+			"provisioningLogIndex");
 	}
 
 	/**
@@ -325,7 +319,7 @@ public abstract class ProvisioningLogsLocalServiceBaseImpl
 		throws PortalException {
 
 		return provisioningLogsPersistence.create(
-			(ProvisioningLogsPK)primaryKeyObj);
+			((Long)primaryKeyObj).longValue());
 	}
 
 	/**

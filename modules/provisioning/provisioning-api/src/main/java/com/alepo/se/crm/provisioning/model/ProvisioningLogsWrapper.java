@@ -43,20 +43,20 @@ public class ProvisioningLogsWrapper
 		Map<String, Object> attributes = new HashMap<String, Object>();
 
 		attributes.put("provisioningLogIndex", getProvisioningLogIndex());
-		attributes.put("dateOfProvisioning", getDateOfProvisioning());
 		attributes.put(
 			"provisioningLogIdentifier", getProvisioningLogIdentifier());
-		attributes.put(
-			"provisioningTransactionId", getProvisioningTransactionId());
 		attributes.put("userIndex", getUserIndex());
 		attributes.put("command", getCommand());
 		attributes.put("errorCode", getErrorCode());
 		attributes.put("errorMessage", getErrorMessage());
 		attributes.put("retryCount", getRetryCount());
+		attributes.put("dateOfProvisioning", getDateOfProvisioning());
 		attributes.put("lastProvisionedDate", getLastProvisionedDate());
 		attributes.put("commandName", getCommandName());
 		attributes.put("provisioningTargetIndex", getProvisioningTargetIndex());
 		attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
+		attributes.put(
+			"provisioningTransactionId", getProvisioningTransactionId());
 		attributes.put("operationName", getOperationName());
 		attributes.put("jobName", getJobName());
 
@@ -72,24 +72,11 @@ public class ProvisioningLogsWrapper
 			setProvisioningLogIndex(provisioningLogIndex);
 		}
 
-		Long dateOfProvisioning = (Long)attributes.get("dateOfProvisioning");
-
-		if (dateOfProvisioning != null) {
-			setDateOfProvisioning(dateOfProvisioning);
-		}
-
 		String provisioningLogIdentifier = (String)attributes.get(
 			"provisioningLogIdentifier");
 
 		if (provisioningLogIdentifier != null) {
 			setProvisioningLogIdentifier(provisioningLogIdentifier);
-		}
-
-		String provisioningTransactionId = (String)attributes.get(
-			"provisioningTransactionId");
-
-		if (provisioningTransactionId != null) {
-			setProvisioningTransactionId(provisioningTransactionId);
 		}
 
 		Long userIndex = (Long)attributes.get("userIndex");
@@ -122,6 +109,12 @@ public class ProvisioningLogsWrapper
 			setRetryCount(retryCount);
 		}
 
+		Date dateOfProvisioning = (Date)attributes.get("dateOfProvisioning");
+
+		if (dateOfProvisioning != null) {
+			setDateOfProvisioning(dateOfProvisioning);
+		}
+
 		Date lastProvisionedDate = (Date)attributes.get("lastProvisionedDate");
 
 		if (lastProvisionedDate != null) {
@@ -146,6 +139,13 @@ public class ProvisioningLogsWrapper
 
 		if (serviceTransactionIndex != null) {
 			setServiceTransactionIndex(serviceTransactionIndex);
+		}
+
+		String provisioningTransactionId = (String)attributes.get(
+			"provisioningTransactionId");
+
+		if (provisioningTransactionId != null) {
+			setProvisioningTransactionId(provisioningTransactionId);
 		}
 
 		String operationName = (String)attributes.get("operationName");
@@ -187,7 +187,7 @@ public class ProvisioningLogsWrapper
 	 * @return the date of provisioning of this provisioning logs
 	 */
 	@Override
-	public long getDateOfProvisioning() {
+	public Date getDateOfProvisioning() {
 		return model.getDateOfProvisioning();
 	}
 
@@ -247,9 +247,7 @@ public class ProvisioningLogsWrapper
 	 * @return the primary key of this provisioning logs
 	 */
 	@Override
-	public com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-		getPrimaryKey() {
-
+	public long getPrimaryKey() {
 		return model.getPrimaryKey();
 	}
 
@@ -354,7 +352,7 @@ public class ProvisioningLogsWrapper
 	 * @param dateOfProvisioning the date of provisioning of this provisioning logs
 	 */
 	@Override
-	public void setDateOfProvisioning(long dateOfProvisioning) {
+	public void setDateOfProvisioning(Date dateOfProvisioning) {
 		model.setDateOfProvisioning(dateOfProvisioning);
 	}
 
@@ -414,10 +412,7 @@ public class ProvisioningLogsWrapper
 	 * @param primaryKey the primary key of this provisioning logs
 	 */
 	@Override
-	public void setPrimaryKey(
-		com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-			primaryKey) {
-
+	public void setPrimaryKey(long primaryKey) {
 		model.setPrimaryKey(primaryKey);
 	}
 

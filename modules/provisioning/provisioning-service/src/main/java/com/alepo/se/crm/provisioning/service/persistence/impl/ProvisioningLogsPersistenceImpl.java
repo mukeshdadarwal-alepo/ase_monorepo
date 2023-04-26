@@ -19,7 +19,6 @@ import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogsTable;
 import com.alepo.se.crm.provisioning.model.impl.ProvisioningLogsImpl;
 import com.alepo.se.crm.provisioning.model.impl.ProvisioningLogsModelImpl;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPersistence;
 import com.alepo.se.crm.provisioning.service.persistence.impl.constants.provisioningPersistenceConstants;
 
@@ -48,6 +47,9 @@ import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.sql.Timestamp;
+
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -391,7 +393,7 @@ public class ProvisioningLogsPersistenceImpl
 	@Override
 	public ProvisioningLogs findByProvisioningTransactionIdAndUserIndexAndDate(
 			String provisioningTransactionId, long userIndex,
-			long dateOfProvisioning)
+			Date dateOfProvisioning)
 		throws NoSuchProvisioningLogsException {
 
 		ProvisioningLogs provisioningLogs =
@@ -435,7 +437,7 @@ public class ProvisioningLogsPersistenceImpl
 	@Override
 	public ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning) {
+		Date dateOfProvisioning) {
 
 		return fetchByProvisioningTransactionIdAndUserIndexAndDate(
 			provisioningTransactionId, userIndex, dateOfProvisioning, true);
@@ -453,7 +455,7 @@ public class ProvisioningLogsPersistenceImpl
 	@Override
 	public ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning, boolean useFinderCache) {
+		Date dateOfProvisioning, boolean useFinderCache) {
 
 		provisioningTransactionId = Objects.toString(
 			provisioningTransactionId, "");
@@ -462,7 +464,8 @@ public class ProvisioningLogsPersistenceImpl
 
 		if (useFinderCache) {
 			finderArgs = new Object[] {
-				provisioningTransactionId, userIndex, dateOfProvisioning
+				provisioningTransactionId, userIndex,
+				_getTime(dateOfProvisioning)
 			};
 		}
 
@@ -481,7 +484,8 @@ public class ProvisioningLogsPersistenceImpl
 					provisioningTransactionId,
 					provisioningLogs.getProvisioningTransactionId()) ||
 				(userIndex != provisioningLogs.getUserIndex()) ||
-				(dateOfProvisioning !=
+				!Objects.equals(
+					dateOfProvisioning,
 					provisioningLogs.getDateOfProvisioning())) {
 
 				result = null;
@@ -509,8 +513,18 @@ public class ProvisioningLogsPersistenceImpl
 			sb.append(
 				_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_USERINDEX_2);
 
-			sb.append(
-				_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_2);
+			boolean bindDateOfProvisioning = false;
+
+			if (dateOfProvisioning == null) {
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_1);
+			}
+			else {
+				bindDateOfProvisioning = true;
+
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_2);
+			}
 
 			String sql = sb.toString();
 
@@ -529,7 +543,9 @@ public class ProvisioningLogsPersistenceImpl
 
 				queryPos.add(userIndex);
 
-				queryPos.add(dateOfProvisioning);
+				if (bindDateOfProvisioning) {
+					queryPos.add(new Timestamp(dateOfProvisioning.getTime()));
+				}
 
 				List<ProvisioningLogs> list = query.list();
 
@@ -576,7 +592,7 @@ public class ProvisioningLogsPersistenceImpl
 	public ProvisioningLogs
 			removeByProvisioningTransactionIdAndUserIndexAndDate(
 				String provisioningTransactionId, long userIndex,
-				long dateOfProvisioning)
+				Date dateOfProvisioning)
 		throws NoSuchProvisioningLogsException {
 
 		ProvisioningLogs provisioningLogs =
@@ -597,7 +613,7 @@ public class ProvisioningLogsPersistenceImpl
 	@Override
 	public int countByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning) {
+		Date dateOfProvisioning) {
 
 		provisioningTransactionId = Objects.toString(
 			provisioningTransactionId, "");
@@ -606,7 +622,7 @@ public class ProvisioningLogsPersistenceImpl
 			_finderPathCountByProvisioningTransactionIdAndUserIndexAndDate;
 
 		Object[] finderArgs = new Object[] {
-			provisioningTransactionId, userIndex, dateOfProvisioning
+			provisioningTransactionId, userIndex, _getTime(dateOfProvisioning)
 		};
 
 		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
@@ -632,8 +648,18 @@ public class ProvisioningLogsPersistenceImpl
 			sb.append(
 				_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_USERINDEX_2);
 
-			sb.append(
-				_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_2);
+			boolean bindDateOfProvisioning = false;
+
+			if (dateOfProvisioning == null) {
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_1);
+			}
+			else {
+				bindDateOfProvisioning = true;
+
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_2);
+			}
 
 			String sql = sb.toString();
 
@@ -652,7 +678,9 @@ public class ProvisioningLogsPersistenceImpl
 
 				queryPos.add(userIndex);
 
-				queryPos.add(dateOfProvisioning);
+				if (bindDateOfProvisioning) {
+					queryPos.add(new Timestamp(dateOfProvisioning.getTime()));
+				}
 
 				count = (Long)query.uniqueResult();
 
@@ -682,8 +710,12 @@ public class ProvisioningLogsPersistenceImpl
 			"provisioningLogs.userIndex = ? AND ";
 
 	private static final String
+		_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_1 =
+			"provisioningLogs.dateOfProvisioning IS NULL";
+
+	private static final String
 		_FINDER_COLUMN_PROVISIONINGTRANSACTIONIDANDUSERINDEXANDDATE_DATEOFPROVISIONING_2 =
-			"provisioningLogs.id.dateOfProvisioning = ?";
+			"provisioningLogs.dateOfProvisioning = ?";
 
 	private FinderPath _finderPathFetchByProvisioningTransactionId;
 	private FinderPath _finderPathCountByProvisioningTransactionId;
@@ -1256,7 +1288,7 @@ public class ProvisioningLogsPersistenceImpl
 	/**
 	 * Returns the provisioning logses before and after the current provisioning logs in the ordered set where userIndex = &#63; and serviceTransactionIndex = &#63;.
 	 *
-	 * @param provisioningLogsPK the primary key of the current provisioning logs
+	 * @param provisioningLogIndex the primary key of the current provisioning logs
 	 * @param userIndex the user index
 	 * @param serviceTransactionIndex the service transaction index
 	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
@@ -1265,13 +1297,13 @@ public class ProvisioningLogsPersistenceImpl
 	 */
 	@Override
 	public ProvisioningLogs[] findByUserIndexAndTransactionIndex_PrevAndNext(
-			ProvisioningLogsPK provisioningLogsPK, long userIndex,
+			long provisioningLogIndex, long userIndex,
 			long serviceTransactionIndex,
 			OrderByComparator<ProvisioningLogs> orderByComparator)
 		throws NoSuchProvisioningLogsException {
 
 		ProvisioningLogs provisioningLogs = findByPrimaryKey(
-			provisioningLogsPK);
+			provisioningLogIndex);
 
 		Session session = null;
 
@@ -1510,7 +1542,7 @@ public class ProvisioningLogsPersistenceImpl
 		setModelClass(ProvisioningLogs.class);
 
 		setModelImplClass(ProvisioningLogsImpl.class);
-		setModelPKClass(ProvisioningLogsPK.class);
+		setModelPKClass(long.class);
 
 		setTable(ProvisioningLogsTable.INSTANCE);
 	}
@@ -1629,7 +1661,7 @@ public class ProvisioningLogsPersistenceImpl
 		args = new Object[] {
 			provisioningLogsModelImpl.getProvisioningTransactionId(),
 			provisioningLogsModelImpl.getUserIndex(),
-			provisioningLogsModelImpl.getDateOfProvisioning()
+			_getTime(provisioningLogsModelImpl.getDateOfProvisioning())
 		};
 
 		dummyFinderCache.putResult(
@@ -1653,15 +1685,15 @@ public class ProvisioningLogsPersistenceImpl
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
 	@Override
-	public ProvisioningLogs create(ProvisioningLogsPK provisioningLogsPK) {
+	public ProvisioningLogs create(long provisioningLogIndex) {
 		ProvisioningLogs provisioningLogs = new ProvisioningLogsImpl();
 
 		provisioningLogs.setNew(true);
-		provisioningLogs.setPrimaryKey(provisioningLogsPK);
+		provisioningLogs.setPrimaryKey(provisioningLogIndex);
 
 		return provisioningLogs;
 	}
@@ -1669,15 +1701,15 @@ public class ProvisioningLogsPersistenceImpl
 	/**
 	 * Removes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs that was removed
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
 	@Override
-	public ProvisioningLogs remove(ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs remove(long provisioningLogIndex)
 		throws NoSuchProvisioningLogsException {
 
-		return remove((Serializable)provisioningLogsPK);
+		return remove((Serializable)provisioningLogIndex);
 	}
 
 	/**
@@ -1838,29 +1870,26 @@ public class ProvisioningLogsPersistenceImpl
 	/**
 	 * Returns the provisioning logs with the primary key or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
 	@Override
-	public ProvisioningLogs findByPrimaryKey(
-			ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs findByPrimaryKey(long provisioningLogIndex)
 		throws NoSuchProvisioningLogsException {
 
-		return findByPrimaryKey((Serializable)provisioningLogsPK);
+		return findByPrimaryKey((Serializable)provisioningLogIndex);
 	}
 
 	/**
 	 * Returns the provisioning logs with the primary key or returns <code>null</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs, or <code>null</code> if a provisioning logs with the primary key could not be found
 	 */
 	@Override
-	public ProvisioningLogs fetchByPrimaryKey(
-		ProvisioningLogsPK provisioningLogsPK) {
-
-		return fetchByPrimaryKey((Serializable)provisioningLogsPK);
+	public ProvisioningLogs fetchByPrimaryKey(long provisioningLogIndex) {
+		return fetchByPrimaryKey((Serializable)provisioningLogIndex);
 	}
 
 	/**
@@ -2050,18 +2079,13 @@ public class ProvisioningLogsPersistenceImpl
 	}
 
 	@Override
-	public Set<String> getCompoundPKColumnNames() {
-		return _compoundPKColumnNames;
-	}
-
-	@Override
 	protected EntityCache getEntityCache() {
 		return dummyEntityCache;
 	}
 
 	@Override
 	protected String getPKDBName() {
-		return "provisioningLogsPK";
+		return "provisioningLogIndex";
 	}
 
 	@Override
@@ -2118,7 +2142,7 @@ public class ProvisioningLogsPersistenceImpl
 				"fetchByProvisioningTransactionIdAndUserIndexAndDate",
 				new String[] {
 					String.class.getName(), Long.class.getName(),
-					Long.class.getName()
+					Date.class.getName()
 				},
 				new String[] {
 					"provisioningTransactionId", "userIndex",
@@ -2132,7 +2156,7 @@ public class ProvisioningLogsPersistenceImpl
 				"countByProvisioningTransactionIdAndUserIndexAndDate",
 				new String[] {
 					String.class.getName(), Long.class.getName(),
-					Long.class.getName()
+					Date.class.getName()
 				},
 				new String[] {
 					"provisioningTransactionId", "userIndex",
@@ -2211,6 +2235,14 @@ public class ProvisioningLogsPersistenceImpl
 
 	private BundleContext _bundleContext;
 
+	private static Long _getTime(Date date) {
+		if (date == null) {
+			return null;
+		}
+
+		return date.getTime();
+	}
+
 	private static final String _SQL_SELECT_PROVISIONINGLOGS =
 		"SELECT provisioningLogs FROM ProvisioningLogs provisioningLogs";
 
@@ -2236,8 +2268,6 @@ public class ProvisioningLogsPersistenceImpl
 
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {"serviceTransactionIndex"});
-	private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(
-		new String[] {"provisioningLogIndex", "dateOfProvisioning"});
 
 	@Override
 	protected FinderCache getFinderCache() {
