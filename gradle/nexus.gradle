@@ -140,7 +140,7 @@ gradle.beforeProject {
 }
 
 public void copyArtifactsProperties(Project project) {
-    if (project.properties['name'] == "administrator-api" || project.properties['name'] == "aaa-server-api" || project.properties['name'] == "subscriber-activity") {
+    if (project.properties['name'] == "administrator-api" || project.properties['name'] == "aaa-server-api" || project.properties['name'] == "subscriber-activity" || project.properties['name'] == "provisioning-api") {
 
         ext.resourcePath = "${project.projectDir}/src/main/resources";
         print "resourcePath : ${resourcePath} \n"
@@ -155,8 +155,18 @@ public void copyArtifactsProperties(Project project) {
             exclude '*failed*.txt'
             include '*operations*.txt'
         }
+
+        ext.provisioningScriptDest = "${project.tomcatPath}/conf/ase/";
+        print "provisioningScriptDest : ${provisioningScriptDest} \n"
+
+        //Copy pipeline files
+        copy {
+            from project.properties['resourcePath']
+            into project.properties['provisioningScriptDest']
+            include 'templates/**/*.bsh'
+        }
     }
- 
+
     if (project.properties['name'] == "aaa-server-api" || project.properties['name'] == "subscriber-activity") {
         ext.languageResourcePath = "${project.projectDir}/src/main/resources/content";
         ext.languagePropertyDest = "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes/content";

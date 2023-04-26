@@ -29,4 +29,5 @@ test-results
 configs/*/*/conf/ase/pipeline
 configs/*/*/conf/ase/database
 !**/tomcat*/bin
-configs/*/*/webapps/ROOT/WEB-INF/classes/content/*.properties
+**/content/*.properties
+**/*.bsh
