@@ -1,4 +1,4 @@
-package com.alepo.se.crm.rc.model.aspect;
+package com.alepo.se.crm.rc.aspect;
 
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
 
