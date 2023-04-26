@@ -173,7 +173,8 @@ public class ScriptExecutor
             //
             boolean hasSubscriptionIdentifier = provisioningVO.getProvisioningParameterMap().keySet().stream().anyMatch(key -> {
                 key = key.toUpperCase();
-                return (key.contains("MSISDN") || key.contains("IMSI") || key.contains("SIP_URI") || key.contains("USER_NAI"));
+                return (key.contains("MSISDN") || key.contains("IMSI") || key.contains("SIP_URI") || key.contains("SIPURI")
+                        || key.contains("USER_NAI") || key.contains("USERNAI"));
             });
             //
             provisioningVO.getProvisioningParameterMap().put("hasSubscriptionIdentifier", String.valueOf(hasSubscriptionIdentifier));

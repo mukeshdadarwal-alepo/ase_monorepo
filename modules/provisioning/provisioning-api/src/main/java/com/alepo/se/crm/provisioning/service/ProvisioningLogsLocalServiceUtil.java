@@ -76,14 +76,13 @@ public class ProvisioningLogsLocalServiceUtil {
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
 	public static ProvisioningLogs createProvisioningLogs(
-		com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-			provisioningLogsPK) {
+		long provisioningLogIndex) {
 
-		return getService().createProvisioningLogs(provisioningLogsPK);
+		return getService().createProvisioningLogs(provisioningLogIndex);
 	}
 
 	/**
@@ -94,6 +93,24 @@ public class ProvisioningLogsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().deletePersistedModel(persistedModel);
+	}
+
+	/**
+	 * Deletes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect ProvisioningLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param provisioningLogIndex the primary key of the provisioning logs
+	 * @return the provisioning logs that was removed
+	 * @throws PortalException if a provisioning logs with the primary key could not be found
+	 */
+	public static ProvisioningLogs deleteProvisioningLogs(
+			long provisioningLogIndex)
+		throws PortalException {
+
+		return getService().deleteProvisioningLogs(provisioningLogIndex);
 	}
 
 	public static void deleteProvisioningLogs(
@@ -118,25 +135,6 @@ public class ProvisioningLogsLocalServiceUtil {
 		ProvisioningLogs provisioningLogs) {
 
 		return getService().deleteProvisioningLogs(provisioningLogs);
-	}
-
-	/**
-	 * Deletes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
-	 * @return the provisioning logs that was removed
-	 * @throws PortalException if a provisioning logs with the primary key could not be found
-	 */
-	public static ProvisioningLogs deleteProvisioningLogs(
-			com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-				provisioningLogsPK)
-		throws PortalException {
-
-		return getService().deleteProvisioningLogs(provisioningLogsPK);
 	}
 
 	public static <T> T dslQuery(DSLQuery dslQuery) {
@@ -221,10 +219,9 @@ public class ProvisioningLogsLocalServiceUtil {
 	}
 
 	public static ProvisioningLogs fetchProvisioningLogs(
-		com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-			provisioningLogsPK) {
+		long provisioningLogIndex) {
 
-		return getService().fetchProvisioningLogs(provisioningLogsPK);
+		return getService().fetchProvisioningLogs(provisioningLogIndex);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
@@ -256,7 +253,7 @@ public class ProvisioningLogsLocalServiceUtil {
 	public static ProvisioningLogs
 			getByProvisioningTransactionIdAndUserIndexAndDate(
 				String provisioningTransactionId, long userIndex,
-				long dateOfProvisioning)
+				java.util.Date dateOfProvisioning)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException,
 			   SystemException {
@@ -300,29 +297,28 @@ public class ProvisioningLogsLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	/**
+	 * Returns the provisioning logs with the primary key.
+	 *
+	 * @param provisioningLogIndex the primary key of the provisioning logs
+	 * @return the provisioning logs
+	 * @throws PortalException if a provisioning logs with the primary key could not be found
+	 */
 	public static ProvisioningLogs getProvisioningLogs(
-			long provisioningLogIndex, long dateOfProvisioning)
+			long provisioningLogIndex)
+		throws PortalException {
+
+		return getService().getProvisioningLogs(provisioningLogIndex);
+	}
+
+	public static ProvisioningLogs getProvisioningLogs(
+			long provisioningLogIndex, java.util.Date dateOfProvisioning)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException,
 			   PortalException, SystemException {
 
 		return getService().getProvisioningLogs(
 			provisioningLogIndex, dateOfProvisioning);
-	}
-
-	/**
-	 * Returns the provisioning logs with the primary key.
-	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
-	 * @return the provisioning logs
-	 * @throws PortalException if a provisioning logs with the primary key could not be found
-	 */
-	public static ProvisioningLogs getProvisioningLogs(
-			com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK
-				provisioningLogsPK)
-		throws PortalException {
-
-		return getService().getProvisioningLogs(provisioningLogsPK);
 	}
 
 	/**

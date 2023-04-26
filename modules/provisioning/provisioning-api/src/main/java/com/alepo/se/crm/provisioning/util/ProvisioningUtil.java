@@ -18,7 +18,6 @@ import com.alepo.se.crm.provisioning.producer.ProvisioningCommandProducer;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
@@ -512,12 +511,8 @@ public class ProvisioningUtil
             logger.warn("Could not convert the map to string");
         }
         // TODO:CRM - to be tested
-        long dateOfProvisioning = System.currentTimeMillis();
-        //
-        ProvisioningLogsPK provisioningLogsPK = new ProvisioningLogsPK(CounterLocalServiceUtil.increment(ProvisioningLogs.class.getName()),
-                dateOfProvisioning);
-        logger.info("provisioningLogsPK in add:" + provisioningLogsPK);
-        ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.createProvisioningLogs(provisioningLogsPK);
+        ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil
+                .createProvisioningLogs(CounterLocalServiceUtil.increment(ProvisioningLogs.class.getName()));
         proLog.setUserIndex(provisioningCommandVO.getSubscriberIndex());
         proLog.setCommand(command);
         proLog.setErrorCode((int) statusCode);
@@ -569,10 +564,7 @@ public class ProvisioningUtil
                 logger.warn("Could not convert the map to string");
             }
             //
-            ProvisioningLogsPK provisioningLogsPK = new ProvisioningLogsPK(provisioningCommandVO.getProvisioningLogIndex(),
-                    provisioningCommandVO.getDateOfProvisioning().getTime());
-            logger.info("provisioningLogsPK in update:" + provisioningLogsPK);
-            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogsPK);
+            ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex());
             proLog.setCommand(command);
             proLog.setErrorCode((int) statusCode);
             proLog.setErrorMessage(statusMessage.toUpperCase() + ", operationName: " + provisioningCommandVO.getOperationName());

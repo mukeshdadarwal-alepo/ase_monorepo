@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -214,7 +215,7 @@ public class ProvisioningLogsUtil {
 	public static ProvisioningLogs
 			findByProvisioningTransactionIdAndUserIndexAndDate(
 				String provisioningTransactionId, long userIndex,
-				long dateOfProvisioning)
+				Date dateOfProvisioning)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException {
 
@@ -234,7 +235,7 @@ public class ProvisioningLogsUtil {
 	public static ProvisioningLogs
 		fetchByProvisioningTransactionIdAndUserIndexAndDate(
 			String provisioningTransactionId, long userIndex,
-			long dateOfProvisioning) {
+			Date dateOfProvisioning) {
 
 		return getPersistence().
 			fetchByProvisioningTransactionIdAndUserIndexAndDate(
@@ -253,7 +254,7 @@ public class ProvisioningLogsUtil {
 	public static ProvisioningLogs
 		fetchByProvisioningTransactionIdAndUserIndexAndDate(
 			String provisioningTransactionId, long userIndex,
-			long dateOfProvisioning, boolean useFinderCache) {
+			Date dateOfProvisioning, boolean useFinderCache) {
 
 		return getPersistence().
 			fetchByProvisioningTransactionIdAndUserIndexAndDate(
@@ -272,7 +273,7 @@ public class ProvisioningLogsUtil {
 	public static ProvisioningLogs
 			removeByProvisioningTransactionIdAndUserIndexAndDate(
 				String provisioningTransactionId, long userIndex,
-				long dateOfProvisioning)
+				Date dateOfProvisioning)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException {
 
@@ -291,7 +292,7 @@ public class ProvisioningLogsUtil {
 	 */
 	public static int countByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning) {
+		Date dateOfProvisioning) {
 
 		return getPersistence().
 			countByProvisioningTransactionIdAndUserIndexAndDate(
@@ -523,7 +524,7 @@ public class ProvisioningLogsUtil {
 	/**
 	 * Returns the provisioning logses before and after the current provisioning logs in the ordered set where userIndex = &#63; and serviceTransactionIndex = &#63;.
 	 *
-	 * @param provisioningLogsPK the primary key of the current provisioning logs
+	 * @param provisioningLogIndex the primary key of the current provisioning logs
 	 * @param userIndex the user index
 	 * @param serviceTransactionIndex the service transaction index
 	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
@@ -532,14 +533,14 @@ public class ProvisioningLogsUtil {
 	 */
 	public static ProvisioningLogs[]
 			findByUserIndexAndTransactionIndex_PrevAndNext(
-				ProvisioningLogsPK provisioningLogsPK, long userIndex,
+				long provisioningLogIndex, long userIndex,
 				long serviceTransactionIndex,
 				OrderByComparator<ProvisioningLogs> orderByComparator)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException {
 
 		return getPersistence().findByUserIndexAndTransactionIndex_PrevAndNext(
-			provisioningLogsPK, userIndex, serviceTransactionIndex,
+			provisioningLogIndex, userIndex, serviceTransactionIndex,
 			orderByComparator);
 	}
 
@@ -591,27 +592,25 @@ public class ProvisioningLogsUtil {
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
-	public static ProvisioningLogs create(
-		ProvisioningLogsPK provisioningLogsPK) {
-
-		return getPersistence().create(provisioningLogsPK);
+	public static ProvisioningLogs create(long provisioningLogIndex) {
+		return getPersistence().create(provisioningLogIndex);
 	}
 
 	/**
 	 * Removes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs that was removed
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
-	public static ProvisioningLogs remove(ProvisioningLogsPK provisioningLogsPK)
+	public static ProvisioningLogs remove(long provisioningLogIndex)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException {
 
-		return getPersistence().remove(provisioningLogsPK);
+		return getPersistence().remove(provisioningLogIndex);
 	}
 
 	public static ProvisioningLogs updateImpl(
@@ -623,28 +622,27 @@ public class ProvisioningLogsUtil {
 	/**
 	 * Returns the provisioning logs with the primary key or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
-	public static ProvisioningLogs findByPrimaryKey(
-			ProvisioningLogsPK provisioningLogsPK)
+	public static ProvisioningLogs findByPrimaryKey(long provisioningLogIndex)
 		throws com.alepo.se.crm.provisioning.exception.
 			NoSuchProvisioningLogsException {
 
-		return getPersistence().findByPrimaryKey(provisioningLogsPK);
+		return getPersistence().findByPrimaryKey(provisioningLogIndex);
 	}
 
 	/**
 	 * Returns the provisioning logs with the primary key or returns <code>null</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs, or <code>null</code> if a provisioning logs with the primary key could not be found
 	 */
 	public static ProvisioningLogs fetchByPrimaryKey(
-		ProvisioningLogsPK provisioningLogsPK) {
+		long provisioningLogIndex) {
 
-		return getPersistence().fetchByPrimaryKey(provisioningLogsPK);
+		return getPersistence().fetchByPrimaryKey(provisioningLogIndex);
 	}
 
 	/**
@@ -726,10 +724,6 @@ public class ProvisioningLogsUtil {
 	 */
 	public static int countAll() {
 		return getPersistence().countAll();
-	}
-
-	public static Set<String> getCompoundPKColumnNames() {
-		return getPersistence().getCompoundPKColumnNames();
 	}
 
 	public static ProvisioningLogsPersistence getPersistence() {

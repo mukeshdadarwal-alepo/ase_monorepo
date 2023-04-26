@@ -181,7 +181,7 @@ public class ProvisioningAdviceUtil
     }
 
 
-    public void serviceTransactionProvisioningAdviceWrapper(ServicesTransactions servicesTransactions, String provisioningCommand)
+    public static void serviceTransactionProvisioningAdviceWrapper(ServicesTransactions servicesTransactions, String provisioningCommand)
             throws AlepoCustomException
     {
         try

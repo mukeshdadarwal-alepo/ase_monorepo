@@ -12,18 +12,18 @@
 	
 	<entity name="ProvisioningLogs" table="ProvisioningLogs" local-service="true" cache-enabled="false">
 		<column name="provisioningLogIndex" type="long" primary="true" db-name="provisioningLogIndex" />
-		<column name="dateOfProvisioning" type="long" primary="true" db-name="dateOfProvisioning" />
 		<column name="provisioningLogIdentifier" type="String" db-name="provisioningLogIdentifier" />
-		<column name="provisioningTransactionId" type="String" db-name="provisioningTransactionId" />
 		<column name="userIndex" type="long" db-name="userIndex" />
 		<column name="command" type="String" db-name="command" />
 		<column name="errorCode" type="int" db-name="errorCode" />
 		<column name="errorMessage" type="String" db-name="errorMessage" />
 		<column name="retryCount" type="int" db-name="retryCount" />
+		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
 		<column name="lastProvisionedDate" type="Date" db-name="lastProvisionedDate" />
 		<column name="commandName" type="String" db-name="commandName" />
 		<column name="provisioningTargetIndex" type="long" db-name="provisioningTargetIndex" />
 		<column name="serviceTransactionIndex" type="long" db-name="ServiceTransactionIndex" />
+		<column name="provisioningTransactionId" type="String" db-name="provisioningTransactionId" />
 		<column name="operationName" type="String" db-name="operationName" />
 		<column name="jobName" type="String" db-name="jobName" />
 		<finder name="ProvisioningTransactionIdAndUserIndex" return-type="ProvisioningLogs" unique="true">

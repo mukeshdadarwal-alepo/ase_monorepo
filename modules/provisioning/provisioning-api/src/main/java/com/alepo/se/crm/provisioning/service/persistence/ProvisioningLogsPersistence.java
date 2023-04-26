@@ -19,7 +19,7 @@ import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
-import java.util.Set;
+import java.util.Date;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -110,7 +110,7 @@ public interface ProvisioningLogsPersistence
 	 */
 	public ProvisioningLogs findByProvisioningTransactionIdAndUserIndexAndDate(
 			String provisioningTransactionId, long userIndex,
-			long dateOfProvisioning)
+			Date dateOfProvisioning)
 		throws NoSuchProvisioningLogsException;
 
 	/**
@@ -123,7 +123,7 @@ public interface ProvisioningLogsPersistence
 	 */
 	public ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning);
+		Date dateOfProvisioning);
 
 	/**
 	 * Returns the provisioning logs where provisioningTransactionId = &#63; and userIndex = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
@@ -136,7 +136,7 @@ public interface ProvisioningLogsPersistence
 	 */
 	public ProvisioningLogs fetchByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning, boolean useFinderCache);
+		Date dateOfProvisioning, boolean useFinderCache);
 
 	/**
 	 * Removes the provisioning logs where provisioningTransactionId = &#63; and userIndex = &#63; and dateOfProvisioning = &#63; from the database.
@@ -149,7 +149,7 @@ public interface ProvisioningLogsPersistence
 	public ProvisioningLogs
 			removeByProvisioningTransactionIdAndUserIndexAndDate(
 				String provisioningTransactionId, long userIndex,
-				long dateOfProvisioning)
+				Date dateOfProvisioning)
 		throws NoSuchProvisioningLogsException;
 
 	/**
@@ -162,7 +162,7 @@ public interface ProvisioningLogsPersistence
 	 */
 	public int countByProvisioningTransactionIdAndUserIndexAndDate(
 		String provisioningTransactionId, long userIndex,
-		long dateOfProvisioning);
+		Date dateOfProvisioning);
 
 	/**
 	 * Returns the provisioning logs where provisioningTransactionId = &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
@@ -338,7 +338,7 @@ public interface ProvisioningLogsPersistence
 	/**
 	 * Returns the provisioning logses before and after the current provisioning logs in the ordered set where userIndex = &#63; and serviceTransactionIndex = &#63;.
 	 *
-	 * @param provisioningLogsPK the primary key of the current provisioning logs
+	 * @param provisioningLogIndex the primary key of the current provisioning logs
 	 * @param userIndex the user index
 	 * @param serviceTransactionIndex the service transaction index
 	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
@@ -346,7 +346,7 @@ public interface ProvisioningLogsPersistence
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
 	public ProvisioningLogs[] findByUserIndexAndTransactionIndex_PrevAndNext(
-			ProvisioningLogsPK provisioningLogsPK, long userIndex,
+			long provisioningLogIndex, long userIndex,
 			long serviceTransactionIndex,
 			com.liferay.portal.kernel.util.OrderByComparator<ProvisioningLogs>
 				orderByComparator)
@@ -389,19 +389,19 @@ public interface ProvisioningLogsPersistence
 	/**
 	 * Creates a new provisioning logs with the primary key. Does not add the provisioning logs to the database.
 	 *
-	 * @param provisioningLogsPK the primary key for the new provisioning logs
+	 * @param provisioningLogIndex the primary key for the new provisioning logs
 	 * @return the new provisioning logs
 	 */
-	public ProvisioningLogs create(ProvisioningLogsPK provisioningLogsPK);
+	public ProvisioningLogs create(long provisioningLogIndex);
 
 	/**
 	 * Removes the provisioning logs with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs that was removed
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
-	public ProvisioningLogs remove(ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs remove(long provisioningLogIndex)
 		throws NoSuchProvisioningLogsException;
 
 	public ProvisioningLogs updateImpl(ProvisioningLogs provisioningLogs);
@@ -409,22 +409,20 @@ public interface ProvisioningLogsPersistence
 	/**
 	 * Returns the provisioning logs with the primary key or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs
 	 * @throws NoSuchProvisioningLogsException if a provisioning logs with the primary key could not be found
 	 */
-	public ProvisioningLogs findByPrimaryKey(
-			ProvisioningLogsPK provisioningLogsPK)
+	public ProvisioningLogs findByPrimaryKey(long provisioningLogIndex)
 		throws NoSuchProvisioningLogsException;
 
 	/**
 	 * Returns the provisioning logs with the primary key or returns <code>null</code> if it could not be found.
 	 *
-	 * @param provisioningLogsPK the primary key of the provisioning logs
+	 * @param provisioningLogIndex the primary key of the provisioning logs
 	 * @return the provisioning logs, or <code>null</code> if a provisioning logs with the primary key could not be found
 	 */
-	public ProvisioningLogs fetchByPrimaryKey(
-		ProvisioningLogsPK provisioningLogsPK);
+	public ProvisioningLogs fetchByPrimaryKey(long provisioningLogIndex);
 
 	/**
 	 * Returns all the provisioning logses.
@@ -493,7 +491,5 @@ public interface ProvisioningLogsPersistence
 	 * @return the number of provisioning logses
 	 */
 	public int countAll();
-
-	public Set<String> getCompoundPKColumnNames();
 
 }

@@ -201,7 +201,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     private void retryProvisioningLog(long provisioningLogIndex, Date dateOfProvisioning, Map<String, String> httpRequestParameterMap)
             throws PortalException, SystemException, AlepoCustomException
     {
-        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning.getTime());
+        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning);
         //
         ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
@@ -256,7 +256,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 provisioningTarget.getProvisioningTargetName());
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
         // TODO:CRM - to be tested
-        provisioningCommandVO.setDateOfProvisioning(Date.from(Instant.ofEpochMilli(provisioningLog.getDateOfProvisioning())));
+        provisioningCommandVO.setDateOfProvisioning(provisioningLog.getDateOfProvisioning());
         provisioningCommandVO.setProvisioningTransactionID(provisioningLog.getProvisioningTransactionId());
         provisioningCommandVO.setTargetServerUser(provisioningTarget.getWebServiceEndPointUser());
         provisioningCommandVO.setTargetServerPassword(provisioningTarget.getWebServiceEndPointPassword());
