@@ -1,3 +1,39 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+    }
+}
+pmd {
+    consoleOutput = false
+    toolVersion = "6.47.0"
+	ruleSetFiles = files("${rootDir}/codequality/pmd/AlepoCodeConventions_pmd.xml")
+    ruleSets = []
+	ignoreFailures = true
+}
+checkstyle {
+	configDirectory = file("${rootDir}/codequality/checkstyle")
+    configFile = file("${rootDir}/codequality/checkstyle/checkstyle.xml")
+	ignoreFailures = true
+}
+checkstyleMain {
+    source ='src/main/java'
+}
+checkstyleTest {
+    source ='src/test/java'
+}
+tasks.withType(Checkstyle) {
+    reports {
+        xml.required = false
+        html.required = true
+		resources.text.fromFile("${rootDir}/codequality/checkstyle/xsl/checkstyle-custom.xsl")
+    }
+}
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
@@ -8,9 +44,7 @@ dependencies {
 	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	compileOnly group: 'org.json', name: 'json', version: '20210307'
 	// https://mvnrepository.com/artifact/com.sun.jersey/jersey-client
-	compileInclude group: 'com.sun.jersey', name: 'jersey-client', version: '1.19.4'
-	compileInclude group: 'com.sun.jersey.contribs', name: 'jersey-multipart', version: '1.19.4'
-	compileOnly group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
+	compileInclude group: "org.codehaus.groovy", name: "groovy", version: "2.4.21"
 	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly 'org.keycloak:keycloak-core:16.1.0'
 }

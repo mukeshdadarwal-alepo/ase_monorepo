@@ -4,7 +4,8 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
-import com.sun.jersey.api.client.ClientResponse;
+
+import java.net.http.HttpResponse;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -26,32 +27,30 @@ public class RestResponse
     }
 
 
-    public RestResponse(ClientResponse clientResponse) throws JSONException
+    public RestResponse(HttpResponse<String> response) throws JSONException
     {
         try
         {
             JSONObject jObject = null;
-            String responseEntity = clientResponse.getEntity(String.class);
+            String responseEntity = response.body();
             if (StringUtils.isNotBlank(responseEntity))
             {
                 jObject = JSONFactoryUtil.createJSONObject(responseEntity);
             }
-            if (clientResponse.getClientResponseStatus() != null)
+            this.statusCode = response.statusCode();
+            if (response.statusCode() == 200)
             {
-                this.statusCode = clientResponse.getClientResponseStatus().getStatusCode();
-                this.statusMessage = clientResponse.getClientResponseStatus().getReasonPhrase();
                 if (jObject != null)
                 {
                     responseObject = jObject;
                     if (jObject.has("subscriberId"))
                     {
                         subscriberId = jObject.get("subscriberId").toString();
-                        this.statusCode = clientResponse.getClientResponseStatus().getStatusCode();
                         this.statusMessage = "Request Processed successfully";
                     }
                     else if (jObject.has("status"))
                     {
-                        this.statusCode = jObject.getInt("errorCode", clientResponse.getClientResponseStatus().getStatusCode());
+                        this.statusCode = jObject.getInt("errorCode", response.statusCode());
                         this.statusMessage = jObject.getString("message", "Error Occured.");
                     }
                     else if (jObject.has("errorCode"))
@@ -61,29 +60,19 @@ public class RestResponse
                     }
                     else
                     {
-                        this.statusCode = clientResponse.getClientResponseStatus().getStatusCode();
-                        this.statusMessage = clientResponse.getClientResponseStatus().getReasonPhrase();
+                        this.statusMessage = jObject.getString("errorMessage", this.statusMessage);
                     }
                 }
             }
             else
             {
-                this.statusCode = clientResponse.getStatus();
                 this.statusMessage = (String) jObject.get("message");
             }
         }
         catch (Exception e)
         {
-            if (clientResponse.getClientResponseStatus() != null)
-            {
-                this.statusCode = clientResponse.getClientResponseStatus().getStatusCode();
-                this.statusMessage = clientResponse.getClientResponseStatus().getReasonPhrase();
-            }
-            else
-            {
-                this.statusCode = clientResponse.getStatus();
-                this.statusMessage = clientResponse.getResponseStatus().getReasonPhrase();
-            }
+            this.statusCode = response.statusCode();
+            this.statusMessage = "Error occurred while processing the response : " + e.getMessage();
         }
     }
 
