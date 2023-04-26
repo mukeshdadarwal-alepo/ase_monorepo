@@ -374,13 +374,13 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 queryContext.setMaxCount(1);
                 List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
                 totalRecords = ((Number) queryResultSet.get(0)).longValue();
+                delegateResponse.setValue("totalRecords", totalRecords);
             }
             catch (SystemException | QueryNotFoundException e)
             {
                 logger_.warn("Failed to get total records count :" + e.getMessage());
             }
         }
-        delegateResponse.setValue("totalRecords", totalRecords);
     }
 
 
