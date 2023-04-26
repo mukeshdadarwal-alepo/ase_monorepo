@@ -3,7 +3,6 @@ package com.alepo.crm.provisioning.rest.client;
 import com.alepo.websevice.generic.KeyParam;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -29,7 +28,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.Set;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.MultivaluedHashMap;
@@ -192,9 +192,10 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(this.getJSONStringFromMultivaluedFormData())).build();
+                    .PUT(buildFormData()).build();
             //
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
             logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -226,7 +227,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(this.getJSONStringFromMultivaluedFormData())).build();
+                    .POST(buildFormData()).build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             //
@@ -258,9 +259,11 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(this.getJSONStringFromMultivaluedFormData())).build();
+                    .POST(buildFormData()).build();
             //
-            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
+            logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
@@ -274,25 +277,6 @@ public class AlepoRESTClient
             logger.error(" RESTClient.post()");
             logger.error(e);
             return new RestResponse(9999, e.getMessage());
-        }
-    }
-
-
-    private String getJSONStringFromMultivaluedFormData()
-    {
-        try
-        {
-            JSONObject json = JSONFactoryUtil.createJSONObject();
-            Set<Entry<String, List<String>>> entrySet = this.getMultivaluedMap().entrySet();
-            for (Entry<String, List<String>> entry : entrySet)
-            {
-                json.put(entry.getKey(), entry.getValue().get(0));
-            }
-            return json.toJSONString();
-        }
-        catch (Exception e)
-        {
-            throw new RuntimeException(e);
         }
     }
 
@@ -978,7 +962,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_JSON)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(this.getJSONStringFromMultivaluedFormData())).build();
+                    .POST(buildFormData()).build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
@@ -1009,7 +993,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_JSON)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(this.getJSONStringFromMultivaluedFormData())).build();
+                    .POST(buildFormData()).build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
@@ -1021,5 +1005,20 @@ public class AlepoRESTClient
             logger.error(" PCRFClient.post()" + e);
         }
         return responseEntity;
+    }
+
+
+    private HttpRequest.BodyPublisher buildFormData()
+    {
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, String> entry : keyParamsMap.entrySet())
+        {
+            if (builder.length() > 0)
+            {
+                builder.append("&");
+            }
+            builder.append(entry.getKey()).append("=").append(entry.getValue());
+        }
+        return HttpRequest.BodyPublishers.ofString(builder.toString());
     }
 }
