@@ -13,6 +13,7 @@ import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -30,6 +31,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.MultivaluedHashMap;
@@ -139,25 +141,12 @@ public class AlepoRESTClient
     }
 
 
-    private MultivaluedMap<String, String> getMultivaluedMap()
-    {
-        MultivaluedMap<String, String> multivaluedMap = new MultivaluedHashMap<>();
-        Iterator<Entry<String, String>> keyParamsIterator = keyParamsMap.entrySet().iterator();
-        while (keyParamsIterator.hasNext())
-        {
-            Entry<String, String> next = keyParamsIterator.next();
-            multivaluedMap.add(next.getKey(), next.getValue());
-        }
-        return multivaluedMap;
-    }
-
-
     public RestResponse get(String url)
     {
         try
         {
             logInput("GET : " + url);
-            URI uri = URI.create(url + "?" + this.getMultivaluedMap());
+            URI uri = URI.create(url + "?" + getQueryString());
             HttpRequest request = HttpRequest.newBuilder()//
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET().build();
@@ -1020,5 +1009,16 @@ public class AlepoRESTClient
             builder.append(entry.getKey()).append("=").append(entry.getValue());
         }
         return HttpRequest.BodyPublishers.ofString(builder.toString());
+    }
+
+
+    public String getQueryString()
+    {
+        String queryString = keyParamsMap.entrySet().stream().map(entry -> {
+            String encodedKey = URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8);
+            String encodedValue = URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8);
+            return encodedKey + "=" + encodedValue;
+        }).collect(Collectors.joining("&")); // Join the components with "&" separator
+        return queryString;
     }
 }
