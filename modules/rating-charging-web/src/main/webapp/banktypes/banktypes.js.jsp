@@ -48,7 +48,6 @@
 
 		<%
 		try{
-		    logger.info("getting BankTypes ....");	
 			List<BankTypes> bankTypeList = BankTypesLocalServiceUtil.getBankTypeses(0,BankTypesLocalServiceUtil.getBankTypesesCount());
 			for(BankTypes objBankTypes:bankTypeList)
 			{
@@ -806,7 +805,7 @@
 		$("#glCode").attr('disabled','disabled');
 	}
 	function onSuccessExecute(data) {
-		oTableBankTypes.fnDraw(true);
+		oTableBankTypes.draw(true);
 		setDefaultValues();
 	}	
 

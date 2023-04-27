@@ -1,21 +1,10 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.rc.utils.ChargeableEventComparator"%>
 <%
-	String strutsActionPath = "/ase/chargeableevent_action";
-	
-	PortletURL actionURL1 = renderResponse.createActionURL();
-	actionURL1.setParameter("struts_action", strutsActionPath);
+	PortletURL actionURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL1.setParameter("CMD", "changepriority");	
-	actionURL1.setParameter("ENTITY", "com.alepo.se.crm.rc.model.ChargeableEvent");
+	actionURL1.setParameter("ENTITY", ChargeableEvent.class.getName());
 	
 	List<ChargeableEvent> listChargeableEvent = new ArrayList<ChargeableEvent>();
 	DynamicQuery eventQuery = ChargeableEventLocalServiceUtil.dynamicQuery().addOrder(OrderFactoryUtil.asc("eventName"));
@@ -45,9 +34,6 @@
   		background-color: #c0c0c0;
 }
 
-div {
-    cursor:all-scroll;
-}
 
 </style>
 <script type="text/javascript">
@@ -58,7 +44,7 @@ div {
 	
 	function onSuccessExecute(data)
 	{
-		oTableChargeableEvent.fnDraw(true);
+		parent.oTableChargeableEvent.draw(true);
 	}
 
 	$(function() 

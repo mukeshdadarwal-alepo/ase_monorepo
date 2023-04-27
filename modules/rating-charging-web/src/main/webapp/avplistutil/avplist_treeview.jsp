@@ -1,16 +1,6 @@
-
-
-
-
-
-
-
-
-
-
-
-
-<%@include file="tree_init.jsp"%>
+<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.rc.utils.AVPUtil"%>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.treeview.js?2122222"></script>
 
 <%
 	String vendorName = GetterUtil.getString(request.getParameter("vendorName"));
@@ -31,8 +21,6 @@
 </div>
 
 <%!
-	Log logger = AseInfoLogger.getLogger();
-
     public  void generateTreeNode(Object obj, JspWriter out) throws Exception{
 		if(obj instanceof List)
 		{
@@ -94,7 +82,8 @@
 <script type="text/javascript">
 	$(function() {
 		
-		$(".attributenode").click(function(){
+		$(".attributenode").click(function(e){
+			e.preventDefault();
 			$(".attributenode").each(function(){
 				$(this).removeClass("nodeselected");
 				//remove append here					
@@ -132,7 +121,7 @@
 			var jsonObject = jQuery.parseJSON(entity);
 			var inputControl = "";
 			if(jsonObject != null) {
-				inputControl = "<select name='type1' id='requestListSelectValue'>"
+				inputControl = "<select name='type1' id='requestListSelectValue' class='form-control'>"
 				$.each(jsonObject, function(key,value){
 				  		inputControl += "<option value="+key+">"+value+"</option>";
 				});
@@ -141,10 +130,10 @@
 			}
 			else
 			{
-				inputControl="<input type='text' id='requestListSelectValue' name='type1'>";
+				inputControl="<input type='text' id='requestListSelectValue' name='type1' class='form-control'>";
 				$('#requestListSelect').show();
 			}
-			$('#content').html(inputControl);
+			$('#treecontent').html(inputControl);
 		});
 		
 		$("#treeMap").treeview({

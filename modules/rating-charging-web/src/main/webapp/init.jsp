@@ -21,8 +21,10 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
 <%@page import="com.liferay.portal.kernel.portlet.*"%>
 <%@page import="com.liferay.portal.kernel.service.*"%>
+<%@page import="com.liferay.portal.kernel.json.*"%>
 <%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
+<%@page import="java.io.*"%>
 <%@page import="java.util.*"%>
 <%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <!-- 3rd Party Dependancies -->
@@ -66,3 +68,5 @@
 		plns = renderResponse.getNamespace();
 	}
 %>
+<%@ include file="css/portlet_css.jsp" %>
+<%@ include file="js/portlet_js.jsp" %>

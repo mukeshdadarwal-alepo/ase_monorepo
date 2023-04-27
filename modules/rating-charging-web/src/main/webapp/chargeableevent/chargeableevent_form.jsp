@@ -1,4 +1,4 @@
-<%@ include file="../init.jsp"%>
+<%@include file="../init.jsp"%>
 <%@include file="chargeableevent.js.jsp"%>
 
 <%
@@ -8,9 +8,6 @@
 	createURL.setParameter("CMD", "processRequestType");
 	createURL.setParameter("generatePrimaryKey", String.valueOf(true));
 
-	renderURL.setParameter("mvcPath", "/chargeableevent/chargeableevent_list.jsp");
-	
-	
 	PortletURL reLaodURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	reLaodURL.setParameter("mvcPath","/chargeableevent/chargeableevent_form.jsp");
@@ -165,14 +162,14 @@
 		<table class="taglib-search-iterator" width="90%">
  			<alepo-core:tr valign="top">
 				<alepo-core:td width="100%" colspan="4">
-					<c:import url="/html/avplistutil/avplist_gen.jsp" context="/rating-charging-5.2.3.1" />
+					<jsp:include page="/avplistutil/avplist_gen.jsp"/>
 				</alepo-core:td>
 			</alepo-core:tr>
 			<alepo-core:tr dependson="view-edit-script">
 				<alepo-core:td width="100%" colspan="5" align="right">
 					<br/>
 					<input type="hidden" value="" id="generatedScript" name="<portlet:namespace/>generatedRequestScript" />
-					<input style="margin: -20px 0 10px 0;" id="view-edit-script-button" type="button" class="" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
+					<input type="button" id="view-edit-script-button"  class="add-button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
 					<br />
 				</alepo-core:td>	
 			</alepo-core:tr>
@@ -208,7 +205,7 @@
 			$( "#tabs" ).tabs();
 		});
 	</script>
-	<div id="tabs" style="width: 491px; height: 336px;">
+	<div id="tabs" style="width: 100%; height: 430px;">
 		<ul class="tabs-select">
 			<li><a href="#tabs-1">Generated Script</a></li>
 			<li><a href="#tabs-2">Modified Script</a></li>
@@ -220,15 +217,18 @@
 			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" style="width: 450px; height: 200px;" class="focus" value=""></textarea>	
 		</div>
 		&nbsp;&nbsp;&nbsp;
-		<input type="button" class="update-button"  style="float : left;" id="update-button-script" value="<liferay-ui:message key="UPDATE"/>"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-		<input type="button" onclick="return closeDialog(this)" value="Cancel" id="cancel-button" style="float : left;"/>
+		<input type="button" class="update-button btn btn-outline-primary updatebuttonimg"  style="float : left;" id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+		<input type="button" class="btn btn-outline-danger cancel-buttonimg" onclick="closeDialog()" value="Cancel" id="cancel-button" style="float : left;"/>
 	</div>
 	
 </div>
 </div>
 <script type="text/javascript">
-
-	function reLoadForm(){
+	
+	var theDialog;
+	
+	function onSuccessExecute(data) 
+	{	
 		$("#reLoad").trigger('click');
 	}
 	
@@ -364,12 +364,12 @@
 			setTimeout(reloadEditors,100);	
 		});
 		
-		$( "#dialog" ).dialog({
+		theDialog  = $( "#dialog" ).dialog({
 			autoOpen: false,
         	show: "blind",
         	hide: "explode",
-       		width:700,
-			height:470,
+       		width:750,
+			height:500,
         	resizable:false,
         	modal: true            
         });
@@ -394,7 +394,7 @@
 	$("#view-edit-script-button").click(function (){
 		editor.setValue($('#generatedScript').val());
 		editorModifiedScript.setValue($('#modifiedScript').val());
-		$( "#dialog" ).dialog( "open" );				
+		theDialog.dialog( "open" );				
 		editor.refresh();
 		editorModifiedScript.refresh();
 	});
@@ -404,8 +404,12 @@
 		setModifiedScriptUpdatedOn();
 		$('#generatedScript').val(editor.getValue());
 		$('#modifiedScript').val(editorModifiedScript.getValue());	
-		Liferay.Popup.close(this);
 	});
+	
+	function closeDialog(){
+		theDialog.dialog("close");
+	}
+	
 </script>
 <style type="text/css">
 	.CodeMirror {
