@@ -9,7 +9,7 @@
 			</select></alepo-core:td>
 		</alepo-core:tr>
 		<alepo-core:tr dependson="requestListSelectValue">
-			<alepo-core:td id="content">
+			<alepo-core:td id="treecontent">
 				<input type="text" size="35" id="requestListSelectValue" style="width: 141px;">
 			</alepo-core:td>
 		</alepo-core:tr>

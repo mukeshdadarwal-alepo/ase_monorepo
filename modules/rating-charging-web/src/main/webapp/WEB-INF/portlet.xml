@@ -271,14 +271,14 @@
     <portlet>
         <portlet-name>chargeableevent</portlet-name>
         <display-name>Chargeable Event</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.rc.web.action.ChargeableEventAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/chargeableevent/chargeableevent_view.jsp</value>
+            <value>/chargeableevent/chargeableevent_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -310,14 +310,14 @@
     <portlet>
         <portlet-name>avputil</portlet-name>
         <display-name>AVP Utils</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.rc.web.action.AVPUtilAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/avplistutil/avplist_treeview.jsp</value>
+            <value>/avplistutil/avplist_gen.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -583,7 +583,7 @@
     <portlet>
         <portlet-name>ratereferencetable</portlet-name>
         <display-name>Rate Reference Table</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.rc.web.action.RateReferenceTableAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

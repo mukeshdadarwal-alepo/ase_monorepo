@@ -29,7 +29,7 @@
 		    	if(data.statusCode == 0)
 		    	{
 					$("#alepo-ratereferenceimport-form").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-					oTableRateReferenceImport.fnDraw(true);
+					oTableRateReferenceImport.draw(true);
 				}
 				else
 				{

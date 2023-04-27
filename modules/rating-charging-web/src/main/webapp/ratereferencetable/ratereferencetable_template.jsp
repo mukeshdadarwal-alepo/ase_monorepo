@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp" %>
 
 
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/codemirror.js"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/formatting.js"></script>
-<link href="<%=ctxPath%>/html/css/codemirror.css?21221222" rel="stylesheet">
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/formatting.js"></script>
+<link href="<%=ctxPath%>/css/codemirror.css?21221222" rel="stylesheet">
 <%
 	Map<String,String> importTemplates = ConfUtil.getInstance().getKeyValues("ImportTemplates","");
 	String operationName = ParamUtil.getString(request,"templateName",StringUtils.EMPTY);

@@ -1,19 +1,5 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="chargeableevent.js.jsp"%>
-
 
 <%
 	String chargeableEventIndex = request.getParameter("recId");
@@ -27,12 +13,11 @@
     	objChargeableEvent = ChargeableEventLocalServiceUtil.getChargeableEvent(0L);
     }
 	
-	PortletURL createURL = renderResponse.createActionURL();
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	createURL.setParameter("ENTITY", ChargeableEvent.class.getName());
 	createURL.setParameter("CMD", "updateRequestType");
-	createURL.setParameter("struts_action", "/ase/chargeableevent_action");
 
-	renderURL.setParameter("struts_action","/ase/chargeableevent_action");
 	request.setAttribute("objChargeableEvent",objChargeableEvent);
 %>
 <fieldset>
@@ -189,7 +174,7 @@
 		<table class="taglib-search-iterator" width="90%">
 			<alepo-core:tr valign="top">
 				<alepo-core:td width="100%" colspan="4">
-					<c:import url="/html/avplistutil/avplist_gen.jsp" context="/rating-charging-5.2.3.1" />
+					<jsp:include page="/avplistutil/avplist_gen.jsp"/>
 				</alepo-core:td>
 			</alepo-core:tr>
 			<alepo-core:tr dependson="view-edit-script">
@@ -197,7 +182,7 @@
 					<br/>
 					<input type="hidden" value="<%=StringEscapeUtils.escapeHtml(objChargeableEvent.getGeneratedRequestScript()) %>" id="generatedScript"
 						name="<portlet:namespace/>generatedRequestScript" />
-					<input style="margin: -20px 0 10px 0;" id="view-edit-script-button" type="button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
+					<input id="view-edit-script-button" class="add-button" type="button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
 					<br/>
 				</alepo-core:td>
 			</alepo-core:tr>
@@ -232,7 +217,7 @@
 				$( "#tabs" ).tabs();
 			});
 		</script>
-		<div id="tabs" style="width: 491px; height: 336px;">
+		<div id="tabs" style="width: 100%; height: 430px;">
 			<ul class="tabs-select">
 				<li><a href="#tabs-1">Generated Script</a></li>
 				<li><a href="#tabs-2">Modified Script</a></li>
@@ -248,10 +233,10 @@
 			<table>
 				<alepo-core:tr>
 					<alepo-core:td>
-						<input type="button" class="update-button" id="update-button-script" onclick="preSubmitActions()" value="<liferay-ui:message key="UPDATE"/>" dependson="update-button-script"/>
+						<input type="button" class="update-button btn btn-outline-primary updatebuttonimg" id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>" dependson="update-button-script"/>
 					</alepo-core:td>
 					<alepo-core:td  align="left">
-						<input type="button" onclick="return closeDialog(this)" value="Cancel" id="cancel-button"/>
+						<input type="button" class="btn btn-outline-danger cancel-buttonimg" onclick="closeDialog()" value="Cancel" id="cancel-button"/>
 					</alepo-core:td>
 				</alepo-core:tr>
 			</table>
@@ -261,7 +246,7 @@
 
 <script type="text/javascript">
 
-
+  	var theDialog;
 	jQuery(document).ready(function() 
 	{ 		
 		$("#attributeListField").removeAttr("name");
@@ -283,12 +268,12 @@
 			setTimeout(reloadEditors,100);	
 		});		
 		
-		$( "#dialog" ).dialog({
+		theDialog  = $( "#dialog" ).dialog({
           	autoOpen: false,
            	show: "blind",
            	hide: "explode",
-          	width:700,
-			height:470,
+           	width:750,
+			height:500,
            	resizable:false,
            	modal: true            
        	});
@@ -315,7 +300,7 @@
 	{
 		editor.setValue($('#generatedScript').val());
 		editorModifiedScript.setValue($('#modifiedScript').val());
-		$( "#dialog" ).dialog( "open" );				
+		theDialog.dialog( "open" );		
 		editor.refresh();
 		editorModifiedScript.refresh();
 	});
@@ -336,7 +321,6 @@
 		setModifiedScriptUpdatedOn();
 		$('#generatedScript').val(editor.getValue());
 		$('#modifiedScript').val(editorModifiedScript.getValue());	
-		Liferay.Popup.close(this);
 	});
 	
 	function onChangeInterface(applicationInterface, checkValue)
@@ -487,7 +471,11 @@
 		{
 			$("select#subscriberLocation option[value='<%= objChargeableEvent.getSubscriberLocation()%>']").attr("selected", "selected");
 		}
-	}	
+	}
+	
+	function closeDialog(){
+		theDialog.dialog("close");
+	}
 </script>
 <style>
 	.CodeMirror {
