@@ -572,6 +572,83 @@ public class ProvisioningLogsUtil {
 	}
 
 	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the matching provisioning logs
+	 * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not be found
+	 */
+	public static ProvisioningLogs findByProvisioningIndexAndDate(
+			long provisioningLogIndex, Date dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException {
+
+		return getPersistence().findByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+	}
+
+	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the matching provisioning logs, or <code>null</code> if a matching provisioning logs could not be found
+	 */
+	public static ProvisioningLogs fetchByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning) {
+
+		return getPersistence().fetchByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+	}
+
+	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching provisioning logs, or <code>null</code> if a matching provisioning logs could not be found
+	 */
+	public static ProvisioningLogs fetchByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning,
+		boolean useFinderCache) {
+
+		return getPersistence().fetchByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning, useFinderCache);
+	}
+
+	/**
+	 * Removes the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; from the database.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the provisioning logs that was removed
+	 */
+	public static ProvisioningLogs removeByProvisioningIndexAndDate(
+			long provisioningLogIndex, Date dateOfProvisioning)
+		throws com.alepo.se.crm.provisioning.exception.
+			NoSuchProvisioningLogsException {
+
+		return getPersistence().removeByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+	}
+
+	/**
+	 * Returns the number of provisioning logses where provisioningLogIndex = &#63; and dateOfProvisioning = &#63;.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the number of matching provisioning logses
+	 */
+	public static int countByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning) {
+
+		return getPersistence().countByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+	}
+
+	/**
 	 * Caches the provisioning logs in the entity cache if it is enabled.
 	 *
 	 * @param provisioningLogs the provisioning logs

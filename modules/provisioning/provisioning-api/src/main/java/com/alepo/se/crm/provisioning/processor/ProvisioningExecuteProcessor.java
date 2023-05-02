@@ -169,7 +169,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                         "provisioningLogIndex|provisioningDate");
                 return response;
             }
-            logger.info("provisioningTransactionId :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
+            logger.info("provisioningDate :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
             Map<String, String> httpRequestParameterMap = getProvisioningParameterFromContext(ctx);
             retryProvisioningLog(provisioningLogIndex, AjaxHelper.convertStringToDate(provisioningDate), httpRequestParameterMap);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
