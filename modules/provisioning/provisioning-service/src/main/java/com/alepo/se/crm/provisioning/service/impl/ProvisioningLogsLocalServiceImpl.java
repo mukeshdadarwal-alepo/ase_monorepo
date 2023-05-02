@@ -62,7 +62,7 @@ public class ProvisioningLogsLocalServiceImpl extends ProvisioningLogsLocalServi
     public ProvisioningLogs getProvisioningLogs(long provisioningLogIndex, Date dateOfProvisioning)
             throws NoSuchProvisioningLogsException, SystemException, PortalException
     {
-        return provisioningLogsLocalService.getProvisioningLogs(provisioningLogIndex);
+        return provisioningLogsPersistence.findByProvisioningIndexAndDate(provisioningLogIndex, dateOfProvisioning);
     }
 
 

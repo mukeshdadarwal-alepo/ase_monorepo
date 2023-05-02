@@ -1532,6 +1532,277 @@ public class ProvisioningLogsPersistenceImpl
 		_FINDER_COLUMN_USERINDEXANDTRANSACTIONINDEX_SERVICETRANSACTIONINDEX_2 =
 			"provisioningLogs.serviceTransactionIndex = ?";
 
+	private FinderPath _finderPathFetchByProvisioningIndexAndDate;
+	private FinderPath _finderPathCountByProvisioningIndexAndDate;
+
+	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or throws a <code>NoSuchProvisioningLogsException</code> if it could not be found.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the matching provisioning logs
+	 * @throws NoSuchProvisioningLogsException if a matching provisioning logs could not be found
+	 */
+	@Override
+	public ProvisioningLogs findByProvisioningIndexAndDate(
+			long provisioningLogIndex, Date dateOfProvisioning)
+		throws NoSuchProvisioningLogsException {
+
+		ProvisioningLogs provisioningLogs = fetchByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+
+		if (provisioningLogs == null) {
+			StringBundler sb = new StringBundler(6);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("provisioningLogIndex=");
+			sb.append(provisioningLogIndex);
+
+			sb.append(", dateOfProvisioning=");
+			sb.append(dateOfProvisioning);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchProvisioningLogsException(sb.toString());
+		}
+
+		return provisioningLogs;
+	}
+
+	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the matching provisioning logs, or <code>null</code> if a matching provisioning logs could not be found
+	 */
+	@Override
+	public ProvisioningLogs fetchByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning) {
+
+		return fetchByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning, true);
+	}
+
+	/**
+	 * Returns the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching provisioning logs, or <code>null</code> if a matching provisioning logs could not be found
+	 */
+	@Override
+	public ProvisioningLogs fetchByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning,
+		boolean useFinderCache) {
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {
+				provisioningLogIndex, _getTime(dateOfProvisioning)
+			};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = dummyFinderCache.getResult(
+				_finderPathFetchByProvisioningIndexAndDate, finderArgs);
+		}
+
+		if (result instanceof ProvisioningLogs) {
+			ProvisioningLogs provisioningLogs = (ProvisioningLogs)result;
+
+			if ((provisioningLogIndex !=
+					provisioningLogs.getProvisioningLogIndex()) ||
+				!Objects.equals(
+					dateOfProvisioning,
+					provisioningLogs.getDateOfProvisioning())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_SELECT_PROVISIONINGLOGS_WHERE);
+
+			sb.append(
+				_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_PROVISIONINGLOGINDEX_2);
+
+			boolean bindDateOfProvisioning = false;
+
+			if (dateOfProvisioning == null) {
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_1);
+			}
+			else {
+				bindDateOfProvisioning = true;
+
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(provisioningLogIndex);
+
+				if (bindDateOfProvisioning) {
+					queryPos.add(new Timestamp(dateOfProvisioning.getTime()));
+				}
+
+				List<ProvisioningLogs> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						dummyFinderCache.putResult(
+							_finderPathFetchByProvisioningIndexAndDate,
+							finderArgs, list);
+					}
+				}
+				else {
+					ProvisioningLogs provisioningLogs = list.get(0);
+
+					result = provisioningLogs;
+
+					cacheResult(provisioningLogs);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (ProvisioningLogs)result;
+		}
+	}
+
+	/**
+	 * Removes the provisioning logs where provisioningLogIndex = &#63; and dateOfProvisioning = &#63; from the database.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the provisioning logs that was removed
+	 */
+	@Override
+	public ProvisioningLogs removeByProvisioningIndexAndDate(
+			long provisioningLogIndex, Date dateOfProvisioning)
+		throws NoSuchProvisioningLogsException {
+
+		ProvisioningLogs provisioningLogs = findByProvisioningIndexAndDate(
+			provisioningLogIndex, dateOfProvisioning);
+
+		return remove(provisioningLogs);
+	}
+
+	/**
+	 * Returns the number of provisioning logses where provisioningLogIndex = &#63; and dateOfProvisioning = &#63;.
+	 *
+	 * @param provisioningLogIndex the provisioning log index
+	 * @param dateOfProvisioning the date of provisioning
+	 * @return the number of matching provisioning logses
+	 */
+	@Override
+	public int countByProvisioningIndexAndDate(
+		long provisioningLogIndex, Date dateOfProvisioning) {
+
+		FinderPath finderPath = _finderPathCountByProvisioningIndexAndDate;
+
+		Object[] finderArgs = new Object[] {
+			provisioningLogIndex, _getTime(dateOfProvisioning)
+		};
+
+		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_COUNT_PROVISIONINGLOGS_WHERE);
+
+			sb.append(
+				_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_PROVISIONINGLOGINDEX_2);
+
+			boolean bindDateOfProvisioning = false;
+
+			if (dateOfProvisioning == null) {
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_1);
+			}
+			else {
+				bindDateOfProvisioning = true;
+
+				sb.append(
+					_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(provisioningLogIndex);
+
+				if (bindDateOfProvisioning) {
+					queryPos.add(new Timestamp(dateOfProvisioning.getTime()));
+				}
+
+				count = (Long)query.uniqueResult();
+
+				dummyFinderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_PROVISIONINGLOGINDEX_2 =
+			"provisioningLogs.provisioningLogIndex = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_1 =
+			"provisioningLogs.dateOfProvisioning IS NULL";
+
+	private static final String
+		_FINDER_COLUMN_PROVISIONINGINDEXANDDATE_DATEOFPROVISIONING_2 =
+			"provisioningLogs.dateOfProvisioning = ?";
+
 	public ProvisioningLogsPersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
 
@@ -1578,6 +1849,14 @@ public class ProvisioningLogsPersistenceImpl
 		dummyFinderCache.putResult(
 			_finderPathFetchByProvisioningTransactionId,
 			new Object[] {provisioningLogs.getProvisioningTransactionId()},
+			provisioningLogs);
+
+		dummyFinderCache.putResult(
+			_finderPathFetchByProvisioningIndexAndDate,
+			new Object[] {
+				provisioningLogs.getProvisioningLogIndex(),
+				provisioningLogs.getDateOfProvisioning()
+			},
 			provisioningLogs);
 	}
 
@@ -1679,6 +1958,17 @@ public class ProvisioningLogsPersistenceImpl
 			_finderPathCountByProvisioningTransactionId, args, Long.valueOf(1));
 		dummyFinderCache.putResult(
 			_finderPathFetchByProvisioningTransactionId, args,
+			provisioningLogsModelImpl);
+
+		args = new Object[] {
+			provisioningLogsModelImpl.getProvisioningLogIndex(),
+			_getTime(provisioningLogsModelImpl.getDateOfProvisioning())
+		};
+
+		dummyFinderCache.putResult(
+			_finderPathCountByProvisioningIndexAndDate, args, Long.valueOf(1));
+		dummyFinderCache.putResult(
+			_finderPathFetchByProvisioningIndexAndDate, args,
 			provisioningLogsModelImpl);
 	}
 
@@ -2198,6 +2488,17 @@ public class ProvisioningLogsPersistenceImpl
 			"countByUserIndexAndTransactionIndex",
 			new String[] {Long.class.getName(), Long.class.getName()},
 			new String[] {"userIndex", "ServiceTransactionIndex"}, false);
+
+		_finderPathFetchByProvisioningIndexAndDate = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchByProvisioningIndexAndDate",
+			new String[] {Long.class.getName(), Date.class.getName()},
+			new String[] {"provisioningLogIndex", "dateOfProvisioning"}, true);
+
+		_finderPathCountByProvisioningIndexAndDate = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countByProvisioningIndexAndDate",
+			new String[] {Long.class.getName(), Date.class.getName()},
+			new String[] {"provisioningLogIndex", "dateOfProvisioning"}, false);
 	}
 
 	@Deactivate

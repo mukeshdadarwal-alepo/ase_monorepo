@@ -18,7 +18,6 @@ import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.base.CorrelationIdsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 

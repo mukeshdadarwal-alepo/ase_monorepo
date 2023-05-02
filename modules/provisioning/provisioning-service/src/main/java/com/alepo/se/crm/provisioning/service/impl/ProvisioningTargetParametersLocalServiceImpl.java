@@ -28,7 +28,6 @@ import com.alepo.se.crm.provisioning.service.persistence.ProvisioningTargetParam
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -142,7 +141,7 @@ public class ProvisioningTargetParametersLocalServiceImpl extends ProvisioningTa
         Long tempParameterIndex = 0L;
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(ProvisioningTargetParameters.class)
+            DynamicQuery query = ProvisioningTargetParametersLocalServiceUtil.dynamicQuery()
                     .setProjection(ProjectionFactoryUtil.max("targetParameterIndex"));
             List<Object> targetParameterList = provisioningTargetParametersPersistence.findWithDynamicQuery(query);
             if (targetParameterList.size() > 0 && targetParameterList.get(0) != null)

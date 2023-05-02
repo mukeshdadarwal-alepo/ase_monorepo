@@ -7,7 +7,7 @@ Liferay-Require-SchemaVersion: 1.0.0
 Liferay-Service: true
 -dsannotations-options: inherit
 Export-Package:\
-	com.alepo.se.provisioning.model.impl
+	com.alepo.se.crm.provisioning.model.impl
 Import-Package:\
 	!org.aspectj.runtime.internal,\
 	\

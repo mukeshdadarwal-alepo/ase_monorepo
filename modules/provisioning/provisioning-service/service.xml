@@ -42,6 +42,10 @@
 			<finder-column name="userIndex" />
 			<finder-column name="serviceTransactionIndex" />
 		</finder>
+		<finder name="ProvisioningIndexAndDate" return-type="ProvisioningLogs" unique="true">
+			<finder-column name="provisioningLogIndex" />
+			<finder-column name="dateOfProvisioning" />
+		</finder>
 	</entity>
 	
 	<entity name="ProvisioningRetryLogs" table="ProvisioningRetryLogs" local-service="true" cache-enabled="false">
