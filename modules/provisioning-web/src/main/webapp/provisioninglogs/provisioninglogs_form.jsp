@@ -1,3 +1,6 @@
+<%@page import="com.alepo.se.crm.provisioning.web.Commandline"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.fasterxml.jackson.databind.ObjectMapper"%>
 <%@ include file="../init.jsp"%>
 <%
 Log logger = LogFactoryUtil.getLog("PROVISIONINGLO.JSP");
@@ -11,20 +14,37 @@ long userIndex = ParamUtil.getLong(request,"userInd");
 String _dateOfProvisioning = ParamUtil.getString(request,"dateOfProvisioning");
 String provisioningTransactionId = "";
 if(userIndex!=0 && null !=_dateOfProvisioning){
-    provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(recordId, AjaxHelper.convertStringToDate(_dateOfProvisioning).getTime());
+    provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(recordId);
 	provisioningTransactionId = provisioningLog.getProvisioningTransactionId();
 }else{
-	provisioningLog = ProvisioningLogsLocalServiceUtil.createProvisioningLogs(new ProvisioningLogsPK());
+	provisioningLog = ProvisioningLogsLocalServiceUtil.createProvisioningLogs(0);
 }
 Map<String, String> mapCommand = null;
+String[] paramArray = null;
+String commandString = null;
+String command = "";
+boolean containsSemiColon = false;
 try{
-	ObjectMapper objectMapper = new ObjectMapper();
-	String stringCommand = provisioningLog.getCommand();
-	logger.info("stringCommand"+stringCommand);
-	mapCommand = (Map<String, String>) objectMapper.readValue(stringCommand, Map.class);
+    ObjectMapper objectMapper = new ObjectMapper();
+    commandString = provisioningLog.getCommand();
+	logger.info("commandString"+commandString);
+	mapCommand = (Map<String, String>) objectMapper.readValue(commandString, Map.class);
 	logger.info("mapCommand:"+mapCommand);
 }catch(Exception e){
-	logger.info("mapCommand error:"+e);
+	if(commandString.indexOf(StringPool.SPACE)!=-1)
+    {
+        command += commandString.substring(0, commandString.indexOf(StringPool.SPACE)).trim();
+        if (commandString.length() > commandString.indexOf(StringPool.SPACE) + 1)
+        {
+            commandString = commandString.substring(commandString.indexOf(StringPool.SPACE) + 1).trim();
+            if (commandString.substring(commandString.length() - 1).equals(StringPool.SEMICOLON))
+            {
+                commandString = commandString.substring(0, commandString.length() - 1);
+                containsSemiColon = true;
+            }
+            paramArray = Commandline.translateCommandline(commandString);
+        }
+    }
 }
 %>
 <script>
@@ -35,20 +55,32 @@ var keyfieldindex = 0;
 		//Table rendering
 		oTableVariableTable = jQuery('#argument-table').dataTable({
 			bSort:false,
-			"sDom": 'Rtip',
+			"sDom": '<\"alptabletop\"><\"alptablewrapper\"t><\"alptablebottom\">',
 			"bAutoWidth": false,
 			"sPaginationType": "full_numbers",
 			"iDisplayLength" : 100
 		});
 		<% 
 		if(mapCommand!=null){
-		for (Map.Entry<String, String> entry : mapCommand.entrySet())
-		{ 
-			String key = entry.getKey(); 
-			String value = entry.getValue();
+			for (Map.Entry<String, String> entry : mapCommand.entrySet())
+			{ 
+				String key = entry.getKey(); 
+				String value = entry.getValue();
+				%>
+				addparameter('<%=key %>','<%=StringEscapeUtils.escapeJavaScript( value ) %>');
+			<% }
+		}else if(paramArray != null){
+		    for(String param : paramArray)
+			{ 
+				if(param!=null && !param.equals(""))
+				{
+					String key = param.substring(0, param.indexOf(StringPool.EQUAL)); 
+					String value = param.substring(param.indexOf(StringPool.EQUAL) + 1);
 			%>
-			addparameter('<%=key %>','<%=StringEscapeUtils.escapeJavaScript( value ) %>');
-		<% }} %>
+					addparameter('<%=key %>','<%=StringEscapeUtils.escapeJavaScript( value ) %>');
+			<%}
+			}
+		} %>
 		jQuery.validator.addMethod("noSpace", function(value, element) { 
 			  return this.optional(element) || $.trim(value).indexOf(" ") < 0; 
 			}, "<br />Space is not allowed in key");
@@ -66,7 +98,7 @@ var keyfieldindex = 0;
 		value = value.replace(/(&quot;)/g, "");
 		var keyfield = "<input type='text' class='keyfield noSpace' value='"+key+"' name='keyfield"+keyfieldindex+"' size='45' />";
 		var valuefield = "<input type='text' class='valuefield' value='"+value+"' name='valuefield"+keyfieldindex+"' size='45' />";
-		var link = "<a href='#' onclick=\"return fnRemoveRow(" + keyfieldindex + ")\"><img src='/wintersky-theme/images/ase/delete.png' /></a>";
+		var link = "<a href='#' onclick=\"return fnRemoveRow(" + keyfieldindex + ")\"><img src='/o/alepo-theme/images/ase/delete.png' /></a>";
 		var newRow = oTableVariableTable.fnAddData([keyfield,valuefield,link]);
 		var thenode = oTableVariableTable.fnSettings().aoData[ newRow[0] ].nTr;
 		thenode.setAttribute('id',keyfieldindex);
@@ -89,7 +121,7 @@ var keyfieldindex = 0;
 			</tr>
 			<tr align="left" valign="top">
 					<td colspan="2">
-						<div><input type="button" value="<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER" />" onclick="addparameter()" /></div>
+						<div><input class="cancel-button" type="button" value="<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER" />" onclick="addparameter()" /></div>
 						<table id="argument-table" class="display">
 							<thead>
 								<tr class="portlet-section-header results-header">
@@ -103,7 +135,7 @@ var keyfieldindex = 0;
 			</tr>
 		</table>
 		<div class="actions">
-			<input class="save-button" type="submit" onclick="return buildCommand();" value="Execute" />	
+			<input class="save-button" type="submit" value="Execute" />	
 			<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
 			<input  type="hidden" name="provisioningTransactionId" value="<%=provisioningTransactionId%>" />
 			<input  type="hidden" name="provisioningDate" value="<%=_dateOfProvisioning%>" />

@@ -9,7 +9,7 @@
 	String rowTemplateStr = "";
 	long tempParameterIndex = ProvisioningTargetParametersLocalServiceUtil.getMaxTargetParameterIndex();
 	Long provisioningTargetIndex = GetterUtil.getLong(request.getParameter("recId"), 0);
-	ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(/* TODO: FIX PRIMARY KEY*/);
+	ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 	if(provisioningTargetIndex == 0L)
 	{
 	    portlet:actionURL.setParameter("CMD", "addProvisioningTarget");
