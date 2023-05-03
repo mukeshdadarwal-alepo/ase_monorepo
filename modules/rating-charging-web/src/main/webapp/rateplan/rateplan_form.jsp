@@ -99,7 +99,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID option:selected").val());
-		modalPopup('Call Rate', url,'1200','800');
+		modalPopup('<liferay-ui:message key="CALL_RATE" />', url,'1200','800');
 	}
 	
 	function hideView(obj) 
