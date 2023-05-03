@@ -14,6 +14,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -64,13 +65,13 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         int holidayPolicyIndex = 0;
         int start = 0, end = 0;
         String ratePlanIndex = "";
-        RatePlanPeriod entityImpl = RatePlanPeriodLocalServiceUtil.createRatePlanPeriod(null);
         RatePlanPeriodPK objRatePlanPeriodPK = new RatePlanPeriodPK();
         boolean periodOverlapFlag = false;
         DynamicQuery ratePlanPeriodQuery = RatePlanPeriodLocalServiceUtil.dynamicQuery();
         Double daysOfWeek = new Double(0.0);
         try
         {
+        	RatePlanPeriod entityImpl = (RatePlanPeriod) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             if (StringUtils.isNotBlank(ctx.getStringValue("ratePlanIndex")))
             {
                 ratePlanIndex = ctx.getStringValue("ratePlanIndex");
@@ -130,7 +131,7 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
             RatePlanPeriodLocalServiceUtil.addRatePlanPeriod(entityImpl);
             response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
         }
-        catch (SystemException e)
+        catch (SystemException | ClassNotFoundException e)
         {
             logger_.error(e);
             throw new AlepoCustomException(ctx.getOperationCode(), RatingErrorKeys.KEY_FAIL_TO_ADD_RATEPLANPERIOD);
