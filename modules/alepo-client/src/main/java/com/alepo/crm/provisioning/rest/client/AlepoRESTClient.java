@@ -8,32 +8,35 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
-import com.sun.jersey.api.client.Client;
-import com.sun.jersey.api.client.ClientResponse;
-import com.sun.jersey.api.client.WebResource;
-import com.sun.jersey.api.client.WebResource.Builder;
-import com.sun.jersey.api.client.filter.HTTPBasicAuthFilter;
-import com.sun.jersey.core.util.MultivaluedMapImpl;
-import com.sun.jersey.multipart.FormDataMultiPart;
-import com.sun.jersey.multipart.file.FileDataBodyPart;
 
 import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
-import java.nio.charset.Charset;
+import java.net.URI;
+import java.net.URLEncoder;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MediaType;
+import javax.ws.rs.core.MultivaluedHashMap;
 import javax.ws.rs.core.MultivaluedMap;
 
-import org.apache.commons.codec.binary.Base64;
 import org.apache.commons.lang.StringUtils;
 
 
@@ -48,7 +51,7 @@ public class AlepoRESTClient
 
     private Map<String, String> keyParamsMap;
     private static Log logger = LogFactoryUtil.getLog(AlepoRESTClient.class);
-    private Client client;
+    private HttpClient client;
     AccessTokenObject accessTokenObject = null;
     String authorizationHeader = "";
 
@@ -65,17 +68,18 @@ public class AlepoRESTClient
     }
 
 
+    @SuppressWarnings({"unchecked", "rawtypes"})
     protected AlepoRESTClient(String userId, String password, String clientName, int timeout, String authType)
     {
         try
         {
             keyParamsMap = new HashMap<String, String>();
-            client = Client.create();
+            client = HttpClient.newBuilder()/* .sslContext(sslContext) */.version(HttpClient.Version.HTTP_1_1)
+                    .connectTimeout(Duration.ofMillis(timeout)).build();
             if ("Basic".equalsIgnoreCase(authType))
             {
-                client.addFilter(new HTTPBasicAuthFilter(userId, password));
                 String auth = userId + ":" + password;
-                byte[] encodedAuth = Base64.encodeBase64(auth.getBytes(Charset.forName("UTF-8")));
+                String encodedAuth = Base64.getEncoder().encodeToString((auth).getBytes(StandardCharsets.UTF_8));
                 authorizationHeader = "Basic " + new String(encodedAuth);
             }
             else
@@ -86,8 +90,6 @@ public class AlepoRESTClient
                 accessTokenObject = (AccessTokenObject) bearerTokenMethod.invoke(null, userId, password, clientName);
                 authorizationHeader = "Bearer " + accessTokenObject.getAccessTokenResponse().getToken();
             }
-            client.setReadTimeout(timeout);
-            client.setConnectTimeout(timeout);
         }
         catch (IllegalArgumentException e)
         {
@@ -116,7 +118,6 @@ public class AlepoRESTClient
     }
 
 
-    @SuppressWarnings("unused")
     public void addAllParameter(Map<String, String> map)
     {
         logger.info("added all parameters ");
@@ -124,7 +125,6 @@ public class AlepoRESTClient
     }
 
 
-    @SuppressWarnings("unused")
     public void removeParameter(String key)
     {
         if (keyParamsMap.containsKey(key))
@@ -141,28 +141,19 @@ public class AlepoRESTClient
     }
 
 
-    private MultivaluedMap<String, String> getMultivaluedMap()
-    {
-        MultivaluedMap<String, String> multivaluedMap = new MultivaluedMapImpl();
-        Iterator<Entry<String, String>> keyParamsIterator = keyParamsMap.entrySet().iterator();
-        while (keyParamsIterator.hasNext())
-        {
-            Entry<String, String> next = keyParamsIterator.next();
-            multivaluedMap.add(next.getKey(), next.getValue());
-        }
-        return multivaluedMap;
-    }
-
-
     public RestResponse get(String url)
     {
         try
         {
             logInput("GET : " + url);
-            WebResource webResrource = client.resource(url);
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_FORM_URLENCODED)
-                    .accept(MediaType.APPLICATION_JSON).get(ClientResponse.class);
-            RestResponse restResponse = new RestResponse(clientResponse);
+            URI uri = URI.create(url + "?" + getQueryString());
+            HttpRequest request = HttpRequest.newBuilder()//
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+                    .header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET().build();
+            //
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            //
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -184,12 +175,18 @@ public class AlepoRESTClient
         try
         {
             logInput("PUT : " + url);
-            WebResource webResrource = client.resource(url);
-            Builder builder = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_FORM_URLENCODED)
-                    .accept(MediaType.APPLICATION_JSON);
-            ClientResponse clientResponse = builder.put(ClientResponse.class, this.getMultivaluedMap());
-            logger.debug("AlepoRESRTClient.put() .clientResponse : " + clientResponse);
-            RestResponse restResponse = new RestResponse(clientResponse);
+            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .PUT(buildFormData()).build();
+            //
+            CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
+            logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -212,10 +209,18 @@ public class AlepoRESTClient
         try
         {
             logInput("DELETE : " + url);
-            WebResource webResrource = client.resource(url);
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_FORM_URLENCODED)
-                    .accept(MediaType.APPLICATION_JSON).delete(ClientResponse.class);
-            RestResponse restResponse = new RestResponse(clientResponse);
+            //
+            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .POST(buildFormData()).build();
+            //
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            //
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -236,11 +241,19 @@ public class AlepoRESTClient
     {
         try
         {
+            //
             logInput("POST : " + url);
-            WebResource webResrource = client.resource(url);
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_FORM_URLENCODED)
-                    .accept(MediaType.APPLICATION_JSON).post(ClientResponse.class, this.getMultivaluedMap());
-            RestResponse restResponse = new RestResponse(clientResponse);
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .POST(buildFormData()).build();
+            //
+            CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
+            HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
+            logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -267,17 +280,22 @@ public class AlepoRESTClient
      * @param fileToUpload - FileToUpload is the object of File contains actual file data.
      * @return
      */
+    // TODO:CRM check if the postDocument works as expected
     public RestResponse postDocument(String url, String key, File fileToUpload)
     {
         try
         {
-            logInput("POST : " + url);
-            WebResource webResrource = client.resource(url);
-            FormDataMultiPart formData = new FormDataMultiPart();
-            formData.bodyPart(new FileDataBodyPart(key, fileToUpload, MediaType.TEXT_PLAIN_TYPE));
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.MULTIPART_FORM_DATA_TYPE)
-                    .post(ClientResponse.class, formData);
-            RestResponse restResponse = new RestResponse(clientResponse);
+            logInput("POST Document : " + url);
+            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .POST(createFileBody(Path.of(fileToUpload.getAbsolutePath()))).build();
+            //
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -291,6 +309,12 @@ public class AlepoRESTClient
             logger.error(e);
             return new RestResponse(9999, e.getMessage());
         }
+    }
+
+
+    private static HttpRequest.BodyPublisher createFileBody(Path path) throws Exception
+    {
+        return HttpRequest.BodyPublishers.ofFile(path);
     }
 
 
@@ -494,7 +518,6 @@ public class AlepoRESTClient
     }
 
 
-    @SuppressWarnings("deprecation")
     public RestResponse updateSpecialDayToken(String url)
     {
         if (StringUtils.isEmpty(this.getParameter("SUBSCRIBERID")) || StringUtils.isEmpty(this.getParameter("SPECIALDAYTYPE"))
@@ -923,10 +946,15 @@ public class AlepoRESTClient
         try
         {
             logInput("CALLING POST OPERATION ON FFM : " + url);
-            WebResource webResrource = client.resource(url);
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_JSON_TYPE)
-                    .accept(MediaType.APPLICATION_JSON_TYPE).post(ClientResponse.class, jsonObject.toString());
-            RestResponse restResponse = new RestResponse(clientResponse);
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_JSON)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .POST(buildFormData()).build();
+            //
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
         }
@@ -947,16 +975,50 @@ public class AlepoRESTClient
         String responseEntity = "";
         try
         {
-            logInput("CALLING POST OPERATION ON FFM : " + url);
-            WebResource webResrource = client.resource(url);
-            ClientResponse clientResponse = webResrource.header("Authorization", authorizationHeader).type(MediaType.APPLICATION_JSON_TYPE)
-                    .accept(MediaType.APPLICATION_JSON).post(ClientResponse.class, jsonObject.toString());
-            responseEntity = clientResponse.getEntity(String.class);
+            logInput("CALLING postPromotionruleAPI : " + url);
+            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
+                    .version(HttpClient.Version.HTTP_1_1)//
+                    .header("Authorization", authorizationHeader)//
+                    .header("Content-Type", MediaType.APPLICATION_JSON)//
+                    .header("Accept", MediaType.APPLICATION_JSON)//
+                    .POST(buildFormData()).build();
+            //
+            HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+            RestResponse restResponse = new RestResponse(response);
+            logOutPut(restResponse);
+            return response.body();
         }
         catch (Exception e)
         {
             logger.error(" PCRFClient.post()" + e);
         }
         return responseEntity;
+    }
+
+
+    private HttpRequest.BodyPublisher buildFormData()
+    {
+        StringBuilder builder = new StringBuilder();
+        for (Map.Entry<String, String> entry : keyParamsMap.entrySet())
+        {
+            if (builder.length() > 0)
+            {
+                builder.append("&");
+            }
+            builder.append(entry.getKey()).append("=").append(entry.getValue());
+        }
+        return HttpRequest.BodyPublishers.ofString(builder.toString());
+    }
+
+
+    public String getQueryString()
+    {
+        String queryString = keyParamsMap.entrySet().stream().map(entry -> {
+            String encodedKey = URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8);
+            String encodedValue = URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8);
+            return encodedKey + "=" + encodedValue;
+        }).collect(Collectors.joining("&")); // Join the components with "&" separator
+        return queryString;
     }
 }
