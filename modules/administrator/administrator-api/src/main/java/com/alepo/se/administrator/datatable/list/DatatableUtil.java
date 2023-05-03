@@ -1,6 +1,8 @@
 package com.alepo.se.administrator.datatable.list;
 
 import java.util.Collection;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 public class DatatableUtil
@@ -49,31 +51,18 @@ public class DatatableUtil
 
     public static String getCountQuery(String resultQuery)
     {
-        if (resultQuery.contains("order by"))
+        // Compile a regular expression to match "select column1, column2 from"
+        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
+        String modifiedQuery = resultQuery;
+        // Use a Matcher to find the first occurrence of the regular expression
+        Matcher matcher = pattern.matcher(resultQuery);
+        if (matcher.find())
         {
-            resultQuery = resultQuery.split("order by")[0];
+            // Replace the matched substring with "select count(*) from"
+            modifiedQuery = matcher.replaceFirst("select count(*) from");
+            // Output the modified query string
+            System.out.println("Modified query: " + modifiedQuery);
         }
-        else if (resultQuery.contains("ORDER BY"))
-        {
-            resultQuery = resultQuery.split("ORDER BY")[0];
-        }
-        if (resultQuery.contains("group by"))
-        {
-            resultQuery = resultQuery.split("group by")[0];
-        }
-        else if (resultQuery.contains("GROUP BY"))
-        {
-            resultQuery = resultQuery.split("GROUP BY")[0];
-        }
-        if (resultQuery.contains(" from "))
-        {
-            resultQuery = "select count(*) from " + resultQuery.split("from")[1];
-        }
-        else if (resultQuery.contains(" FROM "))
-        {
-            resultQuery = "select count(*) from " + resultQuery.split(" FROM ")[1];
-        }
-        resultQuery = resultQuery.replaceFirst("SELECT_CLAUSE", "1");
-        return resultQuery.trim();
+        return modifiedQuery;
     }
 }

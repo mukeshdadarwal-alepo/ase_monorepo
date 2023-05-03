@@ -28,6 +28,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -118,7 +119,7 @@ public class SQLTableAjaxProcessor
                 if (request.getParameter("ADD_NO_SELECT") == null)
                 {
                     logger.trace("Selected columns needs to be mofied..with one passed from datatable");
-                    StringBuilder selectClause = new StringBuilder("SELECT ");
+                    StringBuilder selectClause = new StringBuilder();
                     for (String entityAttr : sColumns)
                     {
                         if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
@@ -127,8 +128,7 @@ public class SQLTableAjaxProcessor
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    query = query.replaceFirst("(?i)select", selectClause.toString());
-                    query = query.replaceFirst("SELECT_CLAUSE", "1");
+                    query = replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
@@ -165,6 +165,24 @@ public class SQLTableAjaxProcessor
             logger.debug(e);
         }
         return result;
+    }
+
+
+    private String replaceSelectClause(String query, StringBuilder selectClause)
+    {
+        // Compile a regular expression to match "select column1, column2 from"
+        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
+        String modifiedQuery = query;
+        // Use a Matcher to find the first occurrence of the regular expression
+        Matcher matcher = pattern.matcher(query);
+        if (matcher.find())
+        {
+            // Replace the matched substring with "select count(*) from"
+            modifiedQuery = matcher.replaceFirst("select " + selectClause.toString() + "1 from");
+        }
+        // Output the modified query string
+        System.out.println("Modified query: " + modifiedQuery);
+        return modifiedQuery;
     }
 
 

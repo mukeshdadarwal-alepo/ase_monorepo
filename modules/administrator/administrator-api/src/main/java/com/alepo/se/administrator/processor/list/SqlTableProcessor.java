@@ -642,7 +642,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             if (key.contains("[d]"))
             {
-                return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DABABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
             }
             else if (key.contains("[b]"))
             {

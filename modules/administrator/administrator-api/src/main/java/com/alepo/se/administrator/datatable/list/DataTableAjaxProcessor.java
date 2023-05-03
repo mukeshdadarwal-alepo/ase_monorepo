@@ -32,6 +32,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
@@ -135,9 +136,7 @@ public class DataTableAjaxProcessor
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    String tempSelectClause = selectClause.toString().trim();
-                    tempSelectClause = tempSelectClause.substring(0, tempSelectClause.lastIndexOf(","));
-                    query = query.replace("SELECT_CLAUSE", tempSelectClause);
+                    query = replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
@@ -167,6 +166,24 @@ public class DataTableAjaxProcessor
             logger.debug(e);
         }
         return result;
+    }
+
+
+    private String replaceSelectClause(String query, StringBuilder selectClause)
+    {
+        // Compile a regular expression to match "select column1, column2 from"
+        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
+        String modifiedQuery = query;
+        // Use a Matcher to find the first occurrence of the regular expression
+        Matcher matcher = pattern.matcher(query);
+        if (matcher.find())
+        {
+            // Replace the matched substring with "select count(*) from"
+            modifiedQuery = matcher.replaceFirst("select " + selectClause.toString() + "1 from");
+        }
+        // Output the modified query string
+        System.out.println("Modified query: " + modifiedQuery);
+        return modifiedQuery;
     }
 
 

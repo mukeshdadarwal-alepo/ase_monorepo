@@ -357,7 +357,7 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
-            _logger.info("Operation completed successfully!");
+            _logger.info("Operation successfully!" + response.getStatusMessage());
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))

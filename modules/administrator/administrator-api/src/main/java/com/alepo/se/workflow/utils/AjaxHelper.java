@@ -47,22 +47,21 @@ public class AjaxHelper
 
     private static TreeMap<String, String> miscMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Misc");
     /** The logger. */
-    private static final String CONFIG_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")) + StringPool.SPACE
-            + GetterUtil.getString(miscMap.get("admin.time.format")).trim();
+    private static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
+    private static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
+    private static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
     /** The Constant logger. */
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
-    /** The _config date format. */
-    /** The dababase date format. */
-    public static final String DABABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    /** The _config date format. This variable is used for db date date conversion */
+    public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
-    private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
     //
     private static final String apidateFormat = GetterUtil.getString(miscMap.get("api.date.format"));
     private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"));
     //
-    public static final String MARIADB_DATE_FORMAT = "%Y-%m-%d %H:%i:%s";
-    public static final String ORACLE_DATE_FORMAT = "YYYY-MM-dd HH24:MI:SS";
+    private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
+    private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
 
 
     /**
@@ -440,24 +439,6 @@ public class AjaxHelper
 
 
     /**
-     * @param date
-     * @return
-     */
-    public static String getSQLdbDateFormate(Date date)
-    {
-        try
-        {
-            return SQL_DABABASE_DATE_FORMAT.format(date);
-        }
-        catch (Exception e)
-        {
-            LOGGER.trace(e);
-        }
-        return null;
-    }
-
-
-    /**
      * Returns the DB date format.
      * 
      * @param date the date
@@ -470,11 +451,11 @@ public class AjaxHelper
         {
             if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
             {
-                ret = "STR_TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', '" + MARIADB_DATE_FORMAT + "')";
+                ret = "STR_TO_DATE('" + new SimpleDateFormat(DATABASE_DATE_FORMAT).format(date) + "', '" + "%Y-%m-%d %H:%i:%s" + "')";
             }
             else if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
             {
-                ret = "TO_DATE('" + new SimpleDateFormat(DABABASE_DATE_FORMAT).format(date) + "', '" + ORACLE_DATE_FORMAT + "')";
+                ret = "TO_DATE('" + new SimpleDateFormat(DATABASE_DATE_FORMAT).format(date) + "', '" + "YYYY-MM-dd HH24:MI:SS" + "')";
             }
             else
             {
@@ -514,11 +495,11 @@ public class AjaxHelper
     {
         if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
         {
-            return "TO_CHAR(" + columnName + ", 'Month DD, YYYY HH24:MI:SS')";
+            return "TO_CHAR(" + columnName + ", '" + ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR + "')";
         }
         else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
         {
-            return "DATE_FORMAT(" + columnName + ", '%M %d, %Y %H:%i:%s')";
+            return "DATE_FORMAT(" + columnName + ", '" + MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR + "')";
         }
         else
         {

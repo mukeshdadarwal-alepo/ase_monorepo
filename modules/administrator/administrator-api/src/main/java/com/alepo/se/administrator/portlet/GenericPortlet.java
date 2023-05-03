@@ -229,6 +229,7 @@ public class GenericPortlet extends MVCPortlet
             DelegateContext ctx = createContext(actionRequest);
             ctx.getKeyparamMap().remove(multipleParamName);
             overrideDeleteContext(ctx, pKey);
+            processCompositePrimaryKey(ctx, pKey);
             actionResponseClass = processOperation(ctx);
             if (actionResponseClass.getStatusCode() == StatusCodeUtil.getInstance().getStatusCode(operation, AdminErrorCodes.KEY_SUCCESS))
             {
@@ -269,6 +270,18 @@ public class GenericPortlet extends MVCPortlet
         actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
         actionResponseClass.setStatusCode(delegateResponse.getStatusCode());
         return actionResponseClass;
+    }
+
+
+    private void processCompositePrimaryKey(DelegateContext ctx, String pKey)
+    {
+        String[] split = pKey.split("@@");
+        for (String key : split)
+        {
+            String ctxKey = key.split("=")[0];
+            String ctxValue = GetterUtil.getString(key.split("=")[1], StringPool.BLANK);
+            ctx.setValue(ctxKey, ctxValue);
+        }
     }
 
 
