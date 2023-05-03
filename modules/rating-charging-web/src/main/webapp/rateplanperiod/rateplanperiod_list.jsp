@@ -1,53 +1,27 @@
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	String strutsAction = "/ase/rateplanperiod_action";
 	String ratePlanIndex = request.getParameter("recId");
-	String RatePlanPeriodPortlet = "rateplanperiod_WAR_ratingcharging5231";
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	long RatePlanPeriodPLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), RatePlanPeriodPortlet);
-	
-	renderURL.setParameter("struts_action", strutsAction);
-	renderURL.setParameter("CMD", "form");
-	renderURL.setParameter("recId", "value");
-	renderURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	PortletURL formRPPURL = PortletURLFactoryUtil.create(httpRequest, RatePlanPeriodPortlet, RatePlanPeriodPLID, PortletRequest.RENDER_PHASE);
-	formRPPURL.setParameter("struts_action", strutsAction);
+
+	PortletURL formRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	formRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_form.jsp");
 	formRPPURL.setParameter("CMD", "form");
 	formRPPURL.setParameter("recId", ratePlanIndex);
 	formRPPURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	PortletURL editRPPURL = PortletURLFactoryUtil.create(httpRequest, RatePlanPeriodPortlet, RatePlanPeriodPLID, PortletRequest.RENDER_PHASE);
-	editRPPURL.setParameter("struts_action", strutsAction);
+
+	PortletURL editRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	editRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_edit.jsp");
 	editRPPURL.setParameter("CMD", "edit");
 	editRPPURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	PortletURL cloneUrl = PortletURLFactoryUtil.create(httpRequest, RatePlanPeriodPortlet, RatePlanPeriodPLID, PortletRequest.RENDER_PHASE);
-	cloneUrl.setParameter("struts_action", strutsAction);
-	cloneUrl.setParameter("CMD", "cloneRatePlanPeriod");
-	cloneUrl.setParameter("recId", ratePlanIndex);
-	cloneUrl.setWindowState(LiferayWindowState.POP_UP);
-	
-	PortletURL deleteRatePlanPeriod = actionURL;
-	deleteRatePlanPeriod.setParameter("struts_action", strutsAction);
-	deleteRatePlanPeriod.setParameter("CMD", "deleteRatePlanPeriod");
-	deleteRatePlanPeriod.setParameter("ENTITY",RatePlanPeriod.class.getName());
-	
-	String unRatedTime = "0";
 %>
 <script type="text/javascript">
+	
 	function getRatePlanPeriodUrl()
 	{
 		var url = "<%=formRPPURL%>";
-		popup('Rate Plan Period', url);	
+		modalPopup('<liferay-ui:message key="RATEPLAN_PERIOD" />', url, '1000','1000');	
 	}
 
 	function showDaysInWeek(daysinweek, rateplanindex, starttime, holidayindex)
@@ -111,7 +85,8 @@
 		<%	if(GetterUtil.getString(request.getParameter("View_mode")).equals("readonly")){ %>
 				url = url+ '&' + 'View_mode=' + 'readonly';
 		<%	} %>
-		return "<a href=\"javascript:;;\" onClick=\"modalPopup('Rate Plan Period','" + url + "');\">" + sb + "</a>";	  
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="RATE_PLAN_PERIOD"/>\',\'' + url + '\',\'1000\',\'1000\')"';
+		return "<a href='javascript:;;' "+return_url +">"+ sb+ "</a>";
 	}
 
 	function showTime(time)
@@ -142,92 +117,10 @@
 		return timeFormatted;
 	}
 
-	function cloneUrl(daysinweek, rateplanindex, starttime, holidayindex)
-	{
-		var sb = "";
-        var dayOfWeek = daysinweek;
-        var saturday = parseInt(dayOfWeek / 64);
-        dayOfWeek %= 64;
-        var friday = parseInt(dayOfWeek / 32);
-        dayOfWeek %= 32;
-        var thursday = parseInt(dayOfWeek / 16);
-        dayOfWeek %= 16;
-        var wednesday = parseInt(dayOfWeek / 8);
-        dayOfWeek %= 8;
-        var tuesday = parseInt(dayOfWeek / 4);
-        dayOfWeek %= 4;
-        var monday = parseInt(dayOfWeek / 2);
-        dayOfWeek %= 2;
-        var sunday = parseInt(dayOfWeek);
-        if (sunday == 1 && monday == 1 && tuesday == 1 && wednesday == 1 && thursday == 1 && friday == 1
-                && saturday == 1)
-        {
-            sb = sb + "Sun - Sat";
-        }
-        else
-        {
-            if (sunday == 1)
-            {
-                sb = sb + "Sun ";
-            }
-            if (monday == 1)
-            {
-                sb = sb + "Mon ";
-            }
-            if (tuesday == 1)
-            {
-                sb= sb +  "Tue ";
-            }
-            if (wednesday == 1)
-            {
-                sb = sb + "Wed ";
-            }
-            if (thursday == 1)
-            {
-                sb = sb + "Thu ";
-            }
-            if (friday == 1)
-            {
-                sb = sb + "Fri ";
-            }
-            if (saturday == 1)
-            {
-                sb = sb + "Sat";
-            }
-        }
-        sb = "Clone";
-		var url = '<%=cloneUrl%>' +
-					'&' + 'ratePlanIndex=' + rateplanindex + 
-					'&' + 'startTime=' + starttime + 	
-					'&' + 'daysinweek=' + daysinweek + 	
-					'&' + 'holidayPolicyIndex=' + holidayindex;
-		<%	if(GetterUtil.getString(request.getParameter("View_mode")).equals("readonly")) { %>
-				url = url+ '&' + 'View_mode=' + 'readonly';
-		<%	} %>
-		return "<a href=\"javascript:;;\" onClick=\"modalPopup('RatePlanPeriod','" + url + "');\">" + sb + "</a>";								
-       
-	}
-
-	function showUnratedTime()
-	{		
-		$.ajax({
-			url:  '<%=ctxPath%>/html/calculateUnratedTime.jsp?recId=<%=ratePlanIndex%>',
-			type: 'POST', 
-			dataType: 'json',
-			beforeSend: function(){
-				$('.response').remove();
-			}, 
-			success: function(data) {
-				$.unblockUI();
-				$('#RateGroupUnRatedTime').html('Unrated Time: <font color=RED>'+ data.result+'</font>');
-			}
-		});
-	}
-	
-	function getRatePlanId()
+	function getRatePlanId(formId, data)
 	{
 		var val = $("#ratePlanIndex").val()=="" ? -1 : $("#ratePlanIndex").val();
-		return val;
+		data['appFilter']="table.rateplanperiod.RATEPLANINDEX:"+ val;
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableRatePlanPeriod"	
@@ -241,43 +134,31 @@
 		table.rateplanperiod.HOLIDAYPOLICYINDEX,
 		deleteParam,
 		checkbox"
-	searchColumns=""	
 	queryId="rateplanperiod.list" 	
 	deleteCMD="deleteRatePlanPeriod"	
 	languageKeyPrefix="RATEPLANPERIOD"
-	entityClass="<%=RatePlanPeriod.class.getName()%>" 		
+	entityClass="<%=RatePlanPeriod.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	beforecallbackfunction="getRatePlanId"
 	hidddenColumnsIndex="0,7" 
 	addVisible="false" 	
-	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
+	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
 	<fnrender columnIndex="2">	
-		 return showDaysInWeek(oObj.aData[2], oObj.aData[0], oObj.aData[3], oObj.aData[6]) ;
+		 return showDaysInWeek(row['DAYSINWEEK@DAYS_IN_WEEK'], row['RATEPLANINDEX'], row['STARTTIME@START_TIME'], row['HOLIDAYPOLICYINDEX']) ;
 	</fnrender>
 	<fnrender columnIndex="3">	
-		return showTime(oObj.aData[3]) ;
+		return showTime(row['STARTTIME@START_TIME']) ;
     </fnrender>
     <fnrender columnIndex="4">	
-    	return showTime(oObj.aData[4]) ;
+    	return showTime(row['ENDTIME']) ;
     </fnrender>
 	<fnrender columnIndex="7">	
-		return "ratePlanIndex="+oObj.aData[0]+",daysInWeek="+oObj.aData[1]+",startTime="+oObj.aData[3]+",holidayPolicyIndex="+oObj.aData[6]; 
+		return "ratePlanIndex="+row['RATEPLANINDEX']+",daysInWeek="+row['DAYSINWEEK@DAYSINWEEK1']+",startTime="+row['STARTTIME@START_TIME']+",holidayPolicyIndex="+row['HOLIDAYPOLICYINDEX']; 
  	</fnrender>
-    <fnrender columnIndex="8"> 
-		return "<input type='checkbox' name='deleteItem1'" +  " value='"+ oObj.aData[7] + "'" + " onClick=\"checkAllRev('deleteItem1');\" />"
-	</fnrender>
-   
-	<actionHTML>
+ 	
+ 	<actionHTML>
 		<input type="button" id="add-button" class="addbutton" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
-		<input class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');"
-		style="display: none;" />
     </actionHTML>
-	<searchColumnValues columnName="table.rateplan.RATEPLANINDEX">
-		<%=ratePlanIndex+"="+ratePlanIndex%>
-	</searchColumnValues>
-	<fnServerDataAdditionalJS>
-		{ 'name': 'appFilter',      'value': 'table.rateplanperiod.RATEPLANINDEX:' + getRatePlanId()},	
-	</fnServerDataAdditionalJS>
+   
 </alepo-datatable:datatable>
-<form id="alepo-rateplanperiod-list" name="fm">
-	<!--<div id ="RateGroupUnRatedTime" style="text-align: left"><liferay-ui:message key="UNRATED_TIME"/>:: <font color=RED>0 <font color=RED></font></div>-->
-</form>

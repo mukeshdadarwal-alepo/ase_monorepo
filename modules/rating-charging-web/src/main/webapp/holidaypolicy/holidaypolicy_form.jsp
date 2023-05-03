@@ -1,18 +1,10 @@
-
 <jsp:directive.include file="../init.jsp" />
 
-
-
-
-
 <%	
-	String strutsPath = "/ase/holidaypolicy_view";
 	HolidayPolicy holidayPolicy = null ; 
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	
-	actionURL.setParameter("struts_action", strutsPath);
 	actionURL.setParameter("Entity", HolidayPolicy.class.getName());
-	renderURL.setParameter("struts_action", strutsPath);
 	
 	if(recId == 0L)
 	{
@@ -65,7 +57,7 @@
 						<alepo-core:td >
 							<label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyName"/></label>
 						</alepo-core:td>
-						<alepo-core:td style="display: inline-block; margin-right: 72em;">
+						<alepo-core:td style="display: inline-block;margin-right: 50em;">
 							<alepo-core:input type="text" id="holidayPolicyName" name="holidayPolicyName"  size="39" value="${holidayPolicy.holidayPolicyName}" maxlength="32"  class=""/>
 						</alepo-core:td>
 					</alepo-core:tr>
@@ -73,7 +65,7 @@
 						<alepo-core:td>
 							<label><alepo-core:message key="HOLIDAY_POLICY_DESCRIPTION" dependson="description"/></label>
 						</alepo-core:td>
-						<alepo-core:td style="display: inline-block; margin-right: 72em;">
+						<alepo-core:td style="display: inline-block;">
 							<alepo-core:textarea name="description" maxlength="64" class="" >${holidayPolicy.description}</alepo-core:textarea>
 						</alepo-core:td>
 					</alepo-core:tr>
@@ -109,6 +101,6 @@
 <input type="hidden" id="holidayPolicyIndexId" value="${holidayPolicy.holidayPolicyIndex}"/>
 <fieldset>
 	 <div class="colapse-section">
-	 	<jsp:include page="../publicholidays/publicholidays_list.jsp"></jsp:include>
+	 	<jsp:include page="/publicholidays/publicholidays_list.jsp"></jsp:include>
 	 </div>
 </fieldset>

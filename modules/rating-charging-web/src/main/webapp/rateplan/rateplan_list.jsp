@@ -1,31 +1,17 @@
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "ratePlan.js.jsp"/>
+<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <% 
 	List<RatePlan> ratePlanList = RatePlanLocalServiceUtil.getRatePlans(0, RatePlanLocalServiceUtil.getRatePlansCount());
-
-	String strutsPath = "/ase/rateplan_action";
-	
-	renderURL.setParameter("struts_action", strutsPath);
-	renderURL.setParameter("CMD", "form");
-	renderURL.setParameter("recId","value");
-	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL deleteRatePlan = actionURL;
-	deleteRatePlan.setParameter("struts_action", strutsPath);
 	deleteRatePlan.setParameter("CMD", "deleteRatePlan");
 	deleteRatePlan.setParameter("ENTITY",RatePlan.class.getName());
 	
-	PortletURL cloneURL = renderResponse.createRenderURL();
-	cloneURL.setParameter("struts_action",strutsPath);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cloneURL.setParameter("mvcPath","/rateplan/rateplan_edit.jsp");
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 %>
@@ -46,8 +32,6 @@
 	}
 </script>
 
-
-
 <alepo-datatable:datatable tableIdentifier="oTableRatePlan"	
 	datatableColumns="
 		table.rateplan.RATEPLANINDEX,
@@ -62,20 +46,24 @@
 	queryId="rateplan.list" 	
 	languageKeyPrefix="RATEPLAN"
 	entityClass="<%=RatePlan.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0" 
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/rateplan/rateplan_form.jsp"
+	updateMvcPath="/rateplan/rateplan_edit.jsp"  
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
+	
 	<fnrender columnIndex="5">
 		var ratingMethod = new Array("None.No usage rating", "Timeband based rate", "Non Timeband based rate");
-		var arrayIndex = parseInt(oObj.aData[5]);
-		return ratingMethod[arrayIndex];
+		return ratingMethod[parseInt(row['RATINGMETHOD'])];
 	</fnrender>
 	<fnrender columnIndex="2">
-		return '<div style= "word-wrap: break-word; width: 200px">'+oObj.aData[2]+'</div>';
+		return '<div style= "word-wrap: break-word; width: 200px">'+row['DESCRIPTION']+'</div>';
 	</fnrender>
 	<fnrender columnIndex="6"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+oObj.aData[0]+'") >Clone</a>';
-    </fnrender>	
+        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['RATEPLANINDEX']+'") >Clone</a>';
+    </fnrender>
+    	
 	<searchColumnCriterias columnName="table.rateplan.NAME">        
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.rateplan.NAME">
@@ -86,7 +74,9 @@
 	<searchColumnValues columnName="table.rateplan.RATINGMETHOD">
          =All,0=None.No usage rating,1=Timeband based rate,2=Non Timeband based rate
 	</searchColumnValues>
+	
 	<actionHTML>
-		 <input class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
+		 <input id="oTableRatePlan_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
 	</actionHTML>
+	
 </alepo-datatable:datatable>

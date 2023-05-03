@@ -88,7 +88,7 @@
 	});
 	
 	function onSuccessExecute(data){
-		oTableRateReferenceTable.fnDraw(true);
+		oTableRateReferenceTable.draw(true);
 	}
 </script>
 <div id="resultDiv"></div>

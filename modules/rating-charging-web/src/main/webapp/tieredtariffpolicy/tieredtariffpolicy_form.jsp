@@ -1,23 +1,9 @@
 <%@ include file="../init.jsp" %>
-
-
-
-
-
 <jsp:include page="tieredTariffPolicy.js.jsp"></jsp:include>
+
 <%
-    String mode = request.getParameter("CMD");
-	String strutsPath = "/ase/tieredtariffpolicy_action";
-    actionURL.setParameter("struts_action", strutsPath);
-    
-    renderURL.setParameter("struts_action", strutsPath);
-    PortletURL editURL = renderResponse.createRenderURL();
-    
-    editURL.setParameter("struts_action", strutsPath);
-    editURL.setParameter("CMD", "edit");
-    editURL.setParameter("recId", "recId_value");
-    editURL.setParameter("ENTITY", TieredTariffPolicy.class.getName());
-    
+	String mode = request.getParameter("CMD");
+
     TieredTariffPolicy tieredTariffPolicy = null; 
     BankTypes bankType = null;
     long recordId = GetterUtil.getLong(request.getParameter("recId"));
@@ -35,11 +21,11 @@
 	    actionURL.setParameter("CMD", "updateTieredTariffPolicy");
 	    tieredTariffPolicy = TieredTariffPolicyLocalServiceUtil.getTieredTariffPolicy(recordId);
 	}
-    
-    request.setAttribute("tieredTariffPolicy" , tieredTariffPolicy);
-    request.setAttribute("recordId", recordId);
-    request.setAttribute("bankTypeList", bankTypeList);
-    request.setAttribute("serviceUnitTypeMap", serviceUnitTypeMap);
+
+	request.setAttribute("tieredTariffPolicy", tieredTariffPolicy);
+	request.setAttribute("recordId", recordId);
+	request.setAttribute("bankTypeList", bankTypeList);
+	request.setAttribute("serviceUnitTypeMap", serviceUnitTypeMap);
 %>
 <script type="text/javascript">
 	var recordId = "<%=recordId%>";  
@@ -71,22 +57,13 @@
 	 	makeAjaxSubmit('alepo-tieredtariffpolicy-fm', false,true);
 	});
 
-	function getEditUrl(a)
-	{
-	    var b = "<%=editURL%>";
-	    b = b.replace("recId_value", a);
-	    window.location = b;
-	    return b;
-	}
-
 	function onSuccessExecute(a) 
 	{
-	    var b = a.entity;
-	    if (null != a.entity.TieredTariffPolicyIndex) {
-	        $("#tieredTariffPolicyIndex").val(a.entity.TieredTariffPolicyIndex);
-	        $("#name").html(a.entity.Name);
-	        $("#add-button").removeAttr("disabled");
-	    }
+		$("#tieredTariffPolicyIndex").val(a.entity.TieredTariffPolicyIndex);
+		jQuery("label[for='tieredTariffPolicy']").html($("#tieredTariffPolicyName").val());
+		$("#tieredTariffPolicyName").attr('readonly','readonly');
+        $("#add-button").removeAttr("disabled");
+        oTableTieredTariff.draw(true);
 	}
 
 	function navigateToListpage() 
@@ -261,12 +238,24 @@
 		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()"/> 
 	</div>
 </form>
-<br />
+<br>
+<table class="taglib-search-iterator">
+	<alepo-core:tr>
+		<alepo-core:td>
+		<%if(recordId != 0L){%>
+			&nbsp;&nbsp;<b><liferay-ui:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /> </b>:&nbsp;<label><%=tieredTariffPolicy.getName()%></label>
+		<%}else{%>
+			&nbsp;&nbsp;<b><liferay-ui:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /> </b>:&nbsp;<label for="tieredTariffPolicy"></label>
+		<%}%>
+		</alepo-core:td>
+	</alepo-core:tr>
+</table>
+<input type="hidden" id="tieredTariffPolicyIndex" value="<%=recordId%>"/>
 <fieldset>
 	<legend>
 		<liferay-ui:message key="TIEREDTARIFF_TIEREDTARIFFLIST" />
 	</legend>
 	<div class="colapse-section">
-		<jsp:include page="../tieredtariff/tieredtariff_list.jsp"></jsp:include>
+		<jsp:include page="/tieredtariff/tieredtariff_list.jsp"></jsp:include>
 	</div>
 </fieldset>

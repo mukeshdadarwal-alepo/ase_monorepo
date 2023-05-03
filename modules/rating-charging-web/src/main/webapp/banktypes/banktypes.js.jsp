@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%
 	//read values from system configurations for Time, volume and Event
 	Log logger = LogFactoryUtil.getLog("banktypes.js.jsp");
@@ -26,8 +12,8 @@
 	Map<String, String> eventCallerTuneObjMap = ConfUtil.getInstance().getKeyValues("[CallerTune]", "admin.conf");
 	Map<String, String> eventBonusPointsObjMap = ConfUtil.getInstance().getKeyValues("[BonusPointsBankCategory]", "admin.conf");
 	
-	PortletURL activateDeActivateBankURL = renderResponse.createActionURL();
-	activateDeActivateBankURL.setParameter("struts_action", "/ase/banktypes_action");
+	PortletURL activateDeActivateBankURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	activateDeActivateBankURL.setParameter("ENTITY", BankTypes.class.getName());
 	activateDeActivateBankURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
@@ -62,7 +48,6 @@
 
 		<%
 		try{
-		    logger.info("getting BankTypes ....");	
 			List<BankTypes> bankTypeList = BankTypesLocalServiceUtil.getBankTypeses(0,BankTypesLocalServiceUtil.getBankTypesesCount());
 			for(BankTypes objBankTypes:bankTypeList)
 			{
@@ -680,7 +665,7 @@
 						if(data.statusCode == 0)
 						{
 							$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-							oTableBankTypes.fnDraw(true);
+							oTableBankTypes.draw(true);
 						}
 						else
 						{
@@ -820,7 +805,7 @@
 		$("#glCode").attr('disabled','disabled');
 	}
 	function onSuccessExecute(data) {
-		oTableBankTypes.fnDraw(true);
+		oTableBankTypes.draw(true);
 		setDefaultValues();
 	}	
 

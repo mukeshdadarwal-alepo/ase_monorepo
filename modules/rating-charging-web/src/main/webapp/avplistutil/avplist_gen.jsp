@@ -1,18 +1,9 @@
-
-
-
-
-
-<%@include file="tree_init.jsp"%>
-
-
-
-
+<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.rc.service.MessageAttributesLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
 
 <%
-	PortletURL portletURL = renderResponse.createRenderURL();
-
-	
+	Log logger = LogFactoryUtil.getLog(MessageAttributesLocalServiceUtil.class);
 	List<Object> vendors = MessageAttributesLocalServiceUtil.getDistinctVendorList();
 
 	String Application_Interface = "";
@@ -36,9 +27,13 @@
 	{
 	    vendorList = vendors;
 	}
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "avputil_WAR_ratingcharging5231");
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"avputil_WAR_ratingcharging");
+	PortletURL portletURL = PortletURLFactoryUtil.create(request,"avputil_WAR_ratingcharging", plidVal, PortletRequest.RENDER_PHASE);
+	portletURL.setWindowState(LiferayWindowState.POP_UP);
+	portletURL.setParameter("mvcPath", "/avplistutil/avplist_treeview.jsp");
+	
+	
 %>
-
 <%	if(formName.equals("requestType")) { %>
 		<legend>
 			<liferay-ui:message key="REQUESTTYPE_CLASSIFICATION_CRITERIA" />
@@ -84,7 +79,7 @@
 							<%@include file="avplist_requesttype_controls.jsp"%>
 					<%	} else if(formName.trim().equalsIgnoreCase("aaaForm")) { %>
 							<%@include file="avplist_aaaservices.jsp"%>	
-					<%	} else { %>		
+					<%	} else { %>
 							<%@include file="avplist_defualt_controls.jsp"%>
 					<%	} %>
 					</div>	
@@ -102,7 +97,7 @@
 
 <div id="loadingdivcontent" style="display:none;">
 	<div class="loadingdiv" style="text-align:center">
-		<img src="<%=ctxPath %>/html/images/loading.gif" />
+		<img src="/o/alepo-theme/images/ase/loading.gif" />
 	</div>
 </div>
 <script>
@@ -246,7 +241,7 @@
 		});			
 		<%}%>
 		enableFirstField();
-	});	
+	});
 	
 	function clearAVPField()
 	{
@@ -255,14 +250,12 @@
 		$("#generatedScript").val("");
 		return false;
 	}
-	
 	var previousrequest;
-	
 	function loadVendorAttributes(vendorName)
 	{
 		if(vendorName != "")
 		{
-			$.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+			//$.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
 			var parentFormName = document.getElementById('formName').value;
 			$("#avptreepane").html($("#loadingdivcontent").html());
 			
@@ -292,11 +285,13 @@
 				FormId1 = "2";
 			}
 			
+			var portletURL = '<%=portletURL.toString()%>';
+			portletURL = portletURL + '&vendorName='+vendorName;
+			portletURL = portletURL + '&FormId='+FormId1;
 			//call ajax to populate tree...
-			var previousrequest=$.get('<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" plid="<%=plidVal %>" portletName="avputil_WAR_ratingcharging5231">	<liferay-portlet:param name="struts_action" value="/ase/avputil_action" /><liferay-portlet:param name="CMD" value="treeview"/>
-						</liferay-portlet:renderURL >&vendorName='+vendorName+'&FormId='+FormId1+'',function(data){
+			var previousrequest=$.get(portletURL,function(data){
 				$("#avptreepane").html(data);			
-				$.unblockUI();	
+				//$.unblockUI();	
 			});
 		}
 		

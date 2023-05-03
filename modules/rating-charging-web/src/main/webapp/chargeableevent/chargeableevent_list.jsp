@@ -1,52 +1,36 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
 <%@ include file="chargeableevent.js.jsp"%>
 
 <%
-    String strutsPath = "/ase/chargeableevent_action";
+	PortletURL editURL = PortletURLFactoryUtil.create(request,
+			themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	editURL.setParameter("mvcPath", "/chargeableevent/chargeableevent_edit.jsp");
+	editURL.setParameter("CMD", "edit");
+	editURL.setParameter("recId", "recIdValue");
+	editURL.setParameter("formName", "chargeableEventForm");
+	editURL.setParameter("ENTITY", ChargeableEvent.class.getName());
+	editURL.setWindowState(LiferayWindowState.NORMAL);
 
-    actionURL.setParameter("struts_action", strutsPath);
-    actionURL.setParameter("CMD", "deleteEvent");
-    actionURL.setParameter("formName", "chargeableEventForm");
-    actionURL.setParameter("ENTITY", ChargeableEvent.class.getName());
-    
-    String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-    
-    PortletURL editURL = renderResponse.createRenderURL();
-    editURL.setParameter("struts_action", strutsPath);
-    editURL.setParameter("CMD", "edit");
-    editURL.setParameter("recId", "recIdValue");
-    editURL.setParameter("formName", "chargeableEventForm");
-    editURL.setParameter("ENTITY", ChargeableEvent.class.getName());
-    editURL.setWindowState(LiferayWindowState.NORMAL);
-    
-    PortletURL addURL = renderResponse.createRenderURL();
-    addURL.setParameter("struts_action", strutsPath);
-    addURL.setParameter("CMD", "form");
-    addURL.setParameter("formName", "chargeableEventForm");
-    addURL.setParameter("ENTITY", ChargeableEvent.class.getName());
-    addURL.setWindowState(LiferayWindowState.NORMAL);
-    
-    PortletURL changePriorityURL = renderResponse.createRenderURL();
-    changePriorityURL.setParameter("struts_action", strutsPath);
-    changePriorityURL.setParameter("CMD", "changepriority");
-    changePriorityURL.setParameter("ENTITY", ChargeableEvent.class.getName());
-    changePriorityURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-    
-    PortletURL viewURL = renderResponse.createRenderURL();
-	viewURL.setParameter("struts_action", strutsPath);
+	PortletURL addURL = PortletURLFactoryUtil.create(request,
+			themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", "/chargeableevent/chargeableevent_form.jsp");
+	addURL.setParameter("CMD", "form");
+	addURL.setParameter("formName", "chargeableEventForm");
+	addURL.setParameter("ENTITY", ChargeableEvent.class.getName());
+	addURL.setWindowState(LiferayWindowState.NORMAL);
+	
+	PortletURL changePriorityURL = PortletURLFactoryUtil.create(request,
+			themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	changePriorityURL.setParameter("mvcPath", "/chargeableevent/changepriority_form.jsp");
+	changePriorityURL.setParameter("CMD", "changepriority");
+	changePriorityURL.setParameter("ENTITY", ChargeableEvent.class.getName());
+	changePriorityURL.setWindowState(LiferayWindowState.POP_UP);
+
+	PortletURL viewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	viewURL.setParameter("mvcPath", "/chargeableevent/chargeableevent_popup.jsp");
 	viewURL.setParameter("CMD", "popup");
 	viewURL.setWindowState(LiferayWindowState.POP_UP);
-	
-	JSONObject jsonObj = new JSONObject(interfaceValues);
 %>
 
 <script type="text/javascript">
@@ -58,171 +42,91 @@
 		window.location=url;
 		return url;
 	}
-	var oTableChargeableEvent="";
-	var searchColumns='';
-	var searchValues='';
-	var searchConditions='';
-	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bCsv = true;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableChargeableEvent = jQuery('#alepo-chargeableevent-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				$('#delete-button').css('display','none');
-				aoData.push( 
-						{ "name": "processorType", "value": '<%=SQLTableAjaxProcessor.class.getName()%>' },
-						{ "name": "queryId",			"value": "chargeableevent.list"},
-						{ "name": "searchColumns", 		"value": searchColumns},
-						{ "name": "searchValues", 		"value": searchValues},
-						{ "name": "searchConditions", 	"value": searchConditions}
-						);
-				jQuery.getJSON( sSource, aoData, function (json) { 
-					fnCallback(json)
-				} );
-				$.ajax( {
-					"dataType": 'json',
-					"type": "POST",
-					"url": sSource,
-					"data": aoData,
-					"success": function (json) {
-						if (json.iTotalDisplayRecords == 0){
-							showSearch('#searchChargeableEvent','#alepo-chargeableevent-list');
-						}
-						else{
-							hideSearch('#searchChargeableEvent','#alepo-chargeableevent-list');
-						}
-						fnCallback(json);
-					}
-				});
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'C<"clear">lfrtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"aoColumnDefs": [
-								{"sName" : "table.chargeableEvent.chargeableEventIndex", "bSortable": false,"bVisible": false, "aTargets": [0]},
-								{"sName" : "table.chargeableEvent.EventName","bVisible": true, "bSortable": true , "aTargets": [1],
-										"fnRender": function ( oObj ) {
-										return '<a href="javascript: ;;" onclick="createURL(' + oObj.aData[0] + ');">' + oObj.aData[1] + '</a>';
-									}
-								},
-								{"sName" : "table.chargeableEvent.ApplicationInterface i1", "bSortable": false,"bVisible": false, "aTargets": [2]},
-								{"sName" : "table.chargeableEvent.ApplicationInterface i2",  "bSortable": false , "aTargets": [3],
-										"fnRender": function ( oObj ) {
-										return applicationInterface.get(oObj.aData[3]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.EventDescription", "bSortable": false, "aTargets": [4],
-								        "fnRender": function (oObj) {
-										 return '<div style="word-wrap: break-word; width: 200px" >'+oObj.aData[4]+'</div>';
-										}      
-								},
-								{"sName" : "table.chargeableEvent.isActive",  "bVisible": false, "bSortable": true ,"aTargets": [5],
-										"fnRender": function ( oObj ) {
-										return (oObj.aData[5]=='0' ? "No":"Yes");
-									}
-								},
-								{"sName" : "table.chargeableEvent.Command", "bSortable": false ,"bVisible": false, "aTargets": [6]},
-								{"sName" : "table.chargeableEvent.Priority", "bSortable": true , "aTargets": [7]},
-								{"sName" : "table.chargeableEvent.Service s1", "bSortable": false ,"aTargets": [8],
-										"fnRender": function ( oObj ) {
-										if(oObj.aData[2]==4)
-											return gppService.get(oObj.aData[8]);
-										else if(oObj.aData[2]==5)
-											return textService.get(oObj.aData[8]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.Direction", "bSortable": false ,"bVisible": false, "aTargets": [9],
-										"fnRender": function ( oObj ) {
-										return directionValue.get(oObj.aData[9]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.MessageType", "bSortable": false ,"bVisible": false, "aTargets": [10],
-										"fnRender": function ( oObj ) {
-										if(oObj.aData[15]==3)
-											return mmsMessageTypeValue.get(oObj.aData[10]);
-										else if(oObj.aData[15]==4)
-											return smsMessageTypeValue.get(oObj.aData[10]);
-										else
-											return '';
-									}
-								},
-								{"sName" : "table.chargeableEvent.MessageClass", "bSortable": false ,"bVisible": false, "aTargets": [11],
-										"fnRender": function ( oObj ) {
-										return messageClassValue.get(oObj.aData[11]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.DestCategory", "bSortable": false , "aTargets": [12],
-										"fnRender": function ( oObj ) {
-										return destCategory.get(oObj.aData[12]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.SubscriberLocation", "bSortable": false , "aTargets": [13],
-										"fnRender": function ( oObj ) {
-										return subscriberLocation.get(oObj.aData[13]);
-									}
-								},
-								{"sName" : "table.chargeableEvent.ChargingEventLabel", "bSortable": false , "aTargets": [14]},
-								{"sName" : "table.chargeableEvent.Service", "bSortable": false ,"bVisible": false,"aTargets": [15]},
-								{"sName" : "checkBox" , "bSortable": false, "aTargets": [16],
-									 "fnRender": function ( oObj ) {
-										var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value="'+(oObj.aData[0])+'"  />';
-                  						return checkboxHtml;
-									}
-				                }
-				     		]
-		});
-	});
-	
-	function onSuccessExecute(data){
-		oTableChargeableEvent.fnDraw(true);
-	}
-	
-	function onfailureExecute(){
-		oTableChargeableEvent.fnDraw(true);
-	}
+    
+    function getDefaultValue(val)
+    {
+    	if(val == null)
+    		return "";
+    	else
+    		return val;
+    }
 </script>
-<form id="alepo-chargeableevent-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
-	<input id="add-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
-	<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchChargeableEvent','#alepo-chargeableevent-list');" />
-	<input id="changepriority-button" class="update-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:popup('Change Priority','<%=changePriorityURL %>',800,800);" />
-	<input class="view-button"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('View LUA','<%=viewURL.toString()%>');"  />
-	<input id="delete-button" type="Button" class="delete-button" value="<liferay-ui:message key="CHARGEABLEEVENT_DELETE_EVENTCHANGE"/>" 
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableChargeableEvent,'#alepo-chargeableevent-list','','json');" style="display: none;" />
+
+<alepo-datatable:datatable tableIdentifier="oTableChargeableEvent"	
+	datatableColumns="
+		table.chargeableEvent.chargeableEventIndex,
+		table.chargeableEvent.EventName,
+		table.chargeableEvent.ApplicationInterface@i1,
+		table.chargeableEvent.ApplicationInterface@i2,
+		table.chargeableEvent.EventDescription,
+		table.chargeableEvent.isActive,
+		table.chargeableEvent.Command,
+		table.chargeableEvent.Priority,
+		table.chargeableEvent.Service@s1,
+		table.chargeableEvent.Direction,
+		table.chargeableEvent.MessageType,
+		table.chargeableEvent.MessageClass,
+		table.chargeableEvent.DestCategory,
+		table.chargeableEvent.SubscriberLocation,
+		table.chargeableEvent.ChargingEventLabel,
+		table.chargeableEvent.Service,
+		checkbox"
+	searchColumns="table.chargeableEvent.EventName"	
+	queryId="chargeableevent.list" 	
+	languageKeyPrefix="CHARGEABLEEVENT"
+	entityClass="<%=ChargeableEvent.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	hidddenColumnsIndex="0,2,5,6,9,10,11,15"
+	sortedColumnIndex="1,5,7"
+	aaSorting="[[ 0, 'asc' ]]"
+	addVisible="false"
+	deleteVisible="true"
+	deleteCMD="deleteEvent" 
+	showUpdateLink="false" 
+	usePostMethod="true">
+	
+	<fnrender columnIndex="1">
+ 		return '<a href="javascript: ;;" onclick="createURL(' + row['chargeableEventIndex'] + ');">' + row['EventName'] + '</a>';
+ 	</fnrender>
+	<fnrender columnIndex="3">
+ 		return getDefaultValue(applicationInterface.get(row['ApplicationInterface@i2']));
+ 	</fnrender>
+ 	<fnrender columnIndex="4">
+ 		return '<div style="word-wrap: break-word; width: 200px" >'+row['EventDescription']+'</div>';
+ 	</fnrender>
+ 	<fnrender columnIndex="5">
+ 		return (row['isActive']=='0' ? "No":"Yes");
+ 	</fnrender>
+ 	<fnrender columnIndex="8">
+ 		if(row['ApplicationInterface@i1']==4)
+			return getDefaultValue(gppService.get(row['Service@s1']));
+		else if(row['ApplicationInterface@i1']==5)
+			return getDefaultValue(textService.get(row['Service@s1']));
+ 	</fnrender>
+ 	<fnrender columnIndex="9">
+ 		return getDefaultValue(directionValue.get(row['Direction']));
+ 	</fnrender>
+ 	<fnrender columnIndex="10">
+ 		if(row['Service']==3)
+			return getDefaultValue(mmsMessageTypeValue.get(row['MessageType']));
+		else if(row['Service']==4)
+			return getDefaultValue(smsMessageTypeValue.get(row['MessageType']));
+		else return "";
+ 	</fnrender>
+ 	<fnrender columnIndex="11">
+		return getDefaultValue(messageClassValue.get(row['MessageClass']));
+ 	</fnrender>
+ 	<fnrender columnIndex="12">
+ 		return getDefaultValue(destCategory.get(row['DestCategory']));
+ 	</fnrender>
+ 	<fnrender columnIndex="13">
+ 		return getDefaultValue(subscriberLocation.get(row['SubscriberLocation']));
+ 	</fnrender>
+ 	
+ 	<actionHTML>
+ 		<input id="add-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
+    	<input id="changepriority-button" class="update-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('Change Priority','<%=changePriorityURL %>','400','500');" />
+	    <input class="view-button"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('View LUA','<%=viewURL.toString()%>','700','700');"  />
+    </actionHTML>
 		
-	<br/>
-	<br/>
-	<table id="alepo-chargeableevent-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="CHARGEABLEEVENT_EVENT_INDEX" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_NAME" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_APPLICATIONINTERFACE" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_APPLICATIONINTERFACE" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_EVENTDESCRIPTION" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_ISACTIVE" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_COMMAND" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_PRIORITY" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_SERVICE" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_DIRECTION" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_MESSAGETYPE" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_MESSAGECLASS" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_DESTCATEGORY" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_SUBSCRIBERLOCATION" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_CHARGINGEVENTLABEL" /></th>
-			<th><liferay-ui:message key="CHARGEABLEEVENT_SERVICE" /></th>				
-			<th><%=checkBox1%></th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="7" class="dataTables_empty">Loading data from server</td>
-			</tr>
-		</tbody>
-	</table>
-</form>
+</alepo-datatable:datatable>

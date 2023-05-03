@@ -1,13 +1,11 @@
-
 <jsp:directive.include file="../init.jsp" />
-<alepo-core:help name="holiday-guide"></alepo-core:help>
+
 <%
-	String strutsPath = "/ase/holidaypolicy_view";
 	PortletURL deleteHolidayPolicy = actionURL;
-	deleteHolidayPolicy.setParameter("struts_action", strutsPath);
 	deleteHolidayPolicy.setParameter("CMD", "deleteHolidayPolicy");
 	deleteHolidayPolicy.setParameter("ENTITY",HolidayPolicy.class.getName());
 %>
+
 <script>
 	function deleteHolidayPolicy()
 	{
@@ -22,17 +20,19 @@
 		table.holidaypolicy.holidayPolicyName,
 		table.holidaypolicy.description,
 		checkbox"
-	searchColumns=""	
 	queryId="HOLIDAYPOLICY.LIST" 	
 	languageKeyPrefix="HOLIDAYPOLICY"
 	entityClass="<%=HolidayPolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0"
-	addVisible="true" 
+	addVisible="true"
+	addMvcPath="/holidaypolicy/holidaypolicy_form.jsp"
+	updateMvcPath="/holidaypolicy/holidaypolicy_form.jsp" 
 	deleteVisible="false" 
 	showUpdateLink="true" 
 	addUpdateWithPopup="false" >
 		
 	<actionHTML>
-		 <input class="delete-button" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
+		 <input id="oTableHolidayPolicy_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
 	</actionHTML>
 </alepo-datatable:datatable>

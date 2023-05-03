@@ -1,13 +1,9 @@
-
-
-
-
-
-
-
-
-
-
+<%@page import="java.util.Map.Entry"%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.Map"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
 <%
 	//read values from system configurations for Time, volume and Event
 	Map<String, String> timeObjMap = ConfUtil.getInstance().getKeyValues( "[Time]","admin.conf");
@@ -247,6 +243,8 @@
 		if(jQuery('.'+restrictedaccessRB).is(':checked')) 
 		{
 			removeMandatory(redirectAddress);
+			jQuery("."+rRuleRB).attr("checked", true);
+			//jQuery("."+rIdRB).attr("checked", false);
 			jQuery("."+redirectAddress).val(" ");
 			jQuery("."+redirectAddressType).val(" ");
 			jQuery("."+redirectAddress).attr("disabled","disabled");
@@ -254,6 +252,7 @@
 			jQuery("."+rRuleRB).removeAttr("disabled");
 			jQuery("."+rRule).removeAttr("disabled");
 			jQuery("."+rIdRB).removeAttr("disabled");
+			chkRuleID(rRuleRB, rIdRB, rRule, rId)
 		}
 	}
 	

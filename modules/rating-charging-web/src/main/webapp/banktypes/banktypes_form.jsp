@@ -1,17 +1,10 @@
-
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.include file= "banktypes.js.jsp"/>
-
-
-
-
 
 <%
 	String bankCategoryIndex = "";
 	String serviceUnitTypeIndex = "";
-	String strutsActionPath = "/ase/banktypes_action";
 	
-	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", BankTypes.class.getName());	
 	
 	BankTypes bankTypes = null;
@@ -27,7 +20,6 @@
 		bankTypes = BankTypesLocalServiceUtil.createBankTypes(recordId);
 		bankTypes.setGlCodeForOverageUsage(529);
 		bankTypes.setIsActive(1);
-		
 	}
 	else
 	{
@@ -68,6 +60,11 @@ jQuery(document).ready(function() {
 	onChangeBankCategory();
 	$("[name=serviceUnitType]").val('${serviceUnitTypeIndex}')
 });
+
+	function navigateToListPage()
+	{
+		location.href='<%=renderURL.toString()%>';
+	}
 	
 </script>
 
@@ -164,7 +161,7 @@ jQuery(document).ready(function() {
 											</alepo-core:span>
 										</alepo-core:td>
 										<alepo-core:td style="display: inline-block; margin-right: 18em;">
-											<alepo-core:select style="width: 200px;" name="bankCategory" id="bankCategory" onchange="onChangeBankCategory()">
+											<alepo-core:select style="width: 250px;" name="bankCategory" id="bankCategory" onchange="onChangeBankCategory()">
 										<c:forEach items="${bankCategoryMap}" var="bankCategoryEntry">
 											<option value="${bankCategoryEntry.key}" <c:out value="${bankCategoryIndex == bankCategoryEntry.key?
 											'selected':''}"   />>${bankCategoryEntry.value}</option>
@@ -181,26 +178,26 @@ jQuery(document).ready(function() {
 											<alepo-core:configselect   style="width: 200px; display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeTime"  class="sUnitType Time" configGroup="TimeBankCategory">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;" name="serviceUnitType" id="serviceUnitTypeWallet"  class="sUnitType Wallet" configGroup="Wallet">
+											<alepo-core:configselect style="width: 250px;" name="serviceUnitType" id="serviceUnitTypeWallet"  class="sUnitType Wallet" configGroup="Wallet">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;display:none;" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeDataVolume"  class="sUnitType DataVolume" configGroup="DataVolume">
+											<alepo-core:configselect style="width: 250px;display:none;" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeDataVolume"  class="sUnitType DataVolume" configGroup="DataVolume">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeRingTones"  class="sUnitType RingTones" configGroup="RingTones">
+											<alepo-core:configselect style="width: 250px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeRingTones"  class="sUnitType RingTones" configGroup="RingTones">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeSMS"  class="sUnitType SMS" configGroup="SMS">
+											<alepo-core:configselect style="width: 250px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeSMS"  class="sUnitType SMS" configGroup="SMS">
 																				
 											</alepo-core:configselect>
 											
-											<alepo-core:configselect style="width: 200px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeMMS"  class="sUnitType MMS" configGroup="MMS">
+											<alepo-core:configselect style="width: 250px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeMMS"  class="sUnitType MMS" configGroup="MMS">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeCallerTune"  class="sUnitType CallerTune" configGroup="CallerTune">
+											<alepo-core:configselect style="width: 250px;display:none" disabeled="disabeled" name="serviceUnitType" id="serviceUnitTypeCallerTune"  class="sUnitType CallerTune" configGroup="CallerTune">
 																				
 											</alepo-core:configselect>
-											<alepo-core:configselect style="width: 200px;display:none" name="serviceUnitType" id="serviceUnitTypeBonusPoints"  class="sUnitType BonusPoints" configGroup="BonusPointsBankCategory">
+											<alepo-core:configselect style="width: 250px;display:none" name="serviceUnitType" id="serviceUnitTypeBonusPoints"  class="sUnitType BonusPoints" configGroup="BonusPointsBankCategory">
 																				
 											</alepo-core:configselect>
 											
@@ -219,7 +216,7 @@ jQuery(document).ready(function() {
 										</c:if>
 										<c:set var="glCodeOverusage" scope="request" value="${glCode}"/>
 										<alepo-core:td colspan="3" style="display: inline-block; margin-right: 4em;"> 										
-											<alepo-core:select name="glCodeForOverageUsage"  id="glCode" style="width: 200px;">
+											<alepo-core:select name="glCodeForOverageUsage"  id="glCode" style="width: 250px;">
 												<option value="">--None--</option>
 												<c:forEach items="${glCodeMap}" var="entryglCode">
 												<option value="${entryglCode.key}" <c:out value="${glCodeOverusage == entryglCode.key?'selected':''}" />>${entryglCode.value}</option>
@@ -251,13 +248,8 @@ jQuery(document).ready(function() {
 				<%}else{ %>
 					<alepo-core:submit id="update-button" onclick="setCrLimitToken_GlCode()" class="submitbutton" languageKey='UPDATE' dependson="update"/>
 				<%} %>				
-				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="oTableBankTypes_cancelPage()"/> 
+				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/>
 				</div>
 		</fieldset>	
 	</form>
 </div>
-<style>
-.bankDescription{
-	width: 275px; height: 39px;
-}	
-<style> 

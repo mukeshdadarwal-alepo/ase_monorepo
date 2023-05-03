@@ -2,8 +2,7 @@
 
 <%
 	String cugId = (String) request.getParameter("cugId");
-    long msisdnNumber = GetterUtil.getLong(request.getParameter("msisdnNumber"));
-    actionURL.setParameter("struts_action", "/ase/cugmember_action");
+    actionURL.setParameter("mvcPath", "/cugmember/cugmember_form.jsp");
     actionURL.setParameter("CMD","addCugMember");
     request.setAttribute("actionURL", actionURL);
 %>
@@ -14,7 +13,7 @@
 	});
 	function onSuccessExecute(data) 
 	{
-		oTableCugMember.fnDraw(true);
+		oTableCugMember.draw(true);
 	}
 </script>
 <form id="alepo-cugmember-fm" name="<portlet:namespace/>fm"action="<%=actionURL%>" method="POST">
@@ -44,9 +43,9 @@
 				</alepo-core:td>
 			</alepo-core:tr>
 		</table>
-	<br />
-	<hr />
-	<br />
+	<br/>
+ 	<hr>
+	<br/>
 	<div class="actions">
 		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-cugmember-button"/>
 		<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-cugmember-fm');" />

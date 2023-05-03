@@ -1,15 +1,5 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="java.io.File"%>
 
 <%
     String viewdbs = request.getParameter("fileName");
@@ -46,7 +36,6 @@
     }
 %>
 
-
 <style type="text/css">
 .fileName {
 	
@@ -55,6 +44,6 @@
 <pre style="width: 600px; height: 500px;">
 <%=builder.toString()%>
 </pre>
-<br/>
 <hr/>
+<br/>
 <input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">

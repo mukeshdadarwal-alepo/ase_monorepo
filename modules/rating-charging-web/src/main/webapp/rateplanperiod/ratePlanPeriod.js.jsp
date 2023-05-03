@@ -1,14 +1,6 @@
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="java.util.List"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
 
 <%
 	List<BankTypes> objBankTypesList1 = BankTypesLocalServiceUtil.getBankTypeses(0, BankTypesLocalServiceUtil.getBankTypesesCount());

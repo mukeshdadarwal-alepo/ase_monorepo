@@ -1,6 +1,6 @@
 <style type="text/css">
-@import "<%=ctxPath%>/html/css/codemirror.css";
-@import "<%=ctxPath%>/html/css/neat.css";
+@import "<%=ctxPath%>/css/codemirror.css";
+@import "<%=ctxPath%>/css/neat.css";
 
 a.morelink {
 	outline: none;
