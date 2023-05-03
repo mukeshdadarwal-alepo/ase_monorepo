@@ -141,9 +141,9 @@ public class DataTableAjaxProcessor
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
                 query = replaceCOMMA(query);
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE && query.contains("group_concat"))
                 {
-                    query = query.replace("group_concat", "wm_concat");
+                    query = replaceGroupConcat(query);
                 }
                 logger.info(StringPool.NEW_LINE + queryId + " =  " + StringPool.NEW_LINE + query + StringPool.NEW_LINE);
                 QueryContext queryContext = new QueryContextImpl(queryId);
@@ -166,6 +166,26 @@ public class DataTableAjaxProcessor
             logger.debug(e);
         }
         return result;
+    }
+
+
+    private static String replaceGroupConcat(String query)
+    {
+        Pattern IMPORT_PAGE_PATTERN1 = Pattern.compile("group_concat\\((.*?)\\)");
+        Matcher matcher = IMPORT_PAGE_PATTERN1.matcher(query);
+        String finalColumnName = "LISTAGG(REPL1, ',') WITHIN GROUP (ORDER BY REPL1) REPL2";
+        if (matcher.find())
+        {
+            String queryReplSubString = matcher.group(0);
+            System.out.println("queryReplSubString :" + queryReplSubString);
+            // System.out.println();
+            String columnName = matcher.group(1);
+            String[] literalArray = columnName.split("\\.");
+            String name = literalArray.length > 1 ? literalArray[1] : literalArray[0];
+            finalColumnName = finalColumnName.replaceAll("REPL1", columnName).replaceAll("REPL2", name);
+            query = query.replace(queryReplSubString, finalColumnName);
+        }
+        return query;
     }
 
 
