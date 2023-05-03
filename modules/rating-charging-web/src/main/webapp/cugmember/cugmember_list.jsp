@@ -22,7 +22,7 @@
 	function addNameToUrl()
 	{
 		var url = "<%= addURL%>";
-		
+		var cugId = document.getElementById('cug').value
 		url = url.replace("cugId_value",cugId);
 		modalPopup('<liferay-ui:message key="Add_CUG_Member" />', url,'390','330');
 	}
