@@ -14,8 +14,6 @@
 
 package com.alepo.se.crm.provisioning.model;
 
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
-
 import java.io.Serializable;
 
 import java.util.ArrayList;
@@ -36,22 +34,22 @@ public class ProvisioningLogsSoap implements Serializable {
 		ProvisioningLogsSoap soapModel = new ProvisioningLogsSoap();
 
 		soapModel.setProvisioningLogIndex(model.getProvisioningLogIndex());
-		soapModel.setDateOfProvisioning(model.getDateOfProvisioning());
 		soapModel.setProvisioningLogIdentifier(
 			model.getProvisioningLogIdentifier());
-		soapModel.setProvisioningTransactionId(
-			model.getProvisioningTransactionId());
 		soapModel.setUserIndex(model.getUserIndex());
 		soapModel.setCommand(model.getCommand());
 		soapModel.setErrorCode(model.getErrorCode());
 		soapModel.setErrorMessage(model.getErrorMessage());
 		soapModel.setRetryCount(model.getRetryCount());
+		soapModel.setDateOfProvisioning(model.getDateOfProvisioning());
 		soapModel.setLastProvisionedDate(model.getLastProvisionedDate());
 		soapModel.setCommandName(model.getCommandName());
 		soapModel.setProvisioningTargetIndex(
 			model.getProvisioningTargetIndex());
 		soapModel.setServiceTransactionIndex(
 			model.getServiceTransactionIndex());
+		soapModel.setProvisioningTransactionId(
+			model.getProvisioningTransactionId());
 		soapModel.setOperationName(model.getOperationName());
 		soapModel.setJobName(model.getJobName());
 
@@ -107,14 +105,12 @@ public class ProvisioningLogsSoap implements Serializable {
 	public ProvisioningLogsSoap() {
 	}
 
-	public ProvisioningLogsPK getPrimaryKey() {
-		return new ProvisioningLogsPK(
-			_provisioningLogIndex, _dateOfProvisioning);
+	public long getPrimaryKey() {
+		return _provisioningLogIndex;
 	}
 
-	public void setPrimaryKey(ProvisioningLogsPK pk) {
-		setProvisioningLogIndex(pk.provisioningLogIndex);
-		setDateOfProvisioning(pk.dateOfProvisioning);
+	public void setPrimaryKey(long pk) {
+		setProvisioningLogIndex(pk);
 	}
 
 	public long getProvisioningLogIndex() {
@@ -125,28 +121,12 @@ public class ProvisioningLogsSoap implements Serializable {
 		_provisioningLogIndex = provisioningLogIndex;
 	}
 
-	public long getDateOfProvisioning() {
-		return _dateOfProvisioning;
-	}
-
-	public void setDateOfProvisioning(long dateOfProvisioning) {
-		_dateOfProvisioning = dateOfProvisioning;
-	}
-
 	public String getProvisioningLogIdentifier() {
 		return _provisioningLogIdentifier;
 	}
 
 	public void setProvisioningLogIdentifier(String provisioningLogIdentifier) {
 		_provisioningLogIdentifier = provisioningLogIdentifier;
-	}
-
-	public String getProvisioningTransactionId() {
-		return _provisioningTransactionId;
-	}
-
-	public void setProvisioningTransactionId(String provisioningTransactionId) {
-		_provisioningTransactionId = provisioningTransactionId;
 	}
 
 	public long getUserIndex() {
@@ -189,6 +169,14 @@ public class ProvisioningLogsSoap implements Serializable {
 		_retryCount = retryCount;
 	}
 
+	public Date getDateOfProvisioning() {
+		return _dateOfProvisioning;
+	}
+
+	public void setDateOfProvisioning(Date dateOfProvisioning) {
+		_dateOfProvisioning = dateOfProvisioning;
+	}
+
 	public Date getLastProvisionedDate() {
 		return _lastProvisionedDate;
 	}
@@ -221,6 +209,14 @@ public class ProvisioningLogsSoap implements Serializable {
 		_serviceTransactionIndex = serviceTransactionIndex;
 	}
 
+	public String getProvisioningTransactionId() {
+		return _provisioningTransactionId;
+	}
+
+	public void setProvisioningTransactionId(String provisioningTransactionId) {
+		_provisioningTransactionId = provisioningTransactionId;
+	}
+
 	public String getOperationName() {
 		return _operationName;
 	}
@@ -238,18 +234,18 @@ public class ProvisioningLogsSoap implements Serializable {
 	}
 
 	private long _provisioningLogIndex;
-	private long _dateOfProvisioning;
 	private String _provisioningLogIdentifier;
-	private String _provisioningTransactionId;
 	private long _userIndex;
 	private String _command;
 	private int _errorCode;
 	private String _errorMessage;
 	private int _retryCount;
+	private Date _dateOfProvisioning;
 	private Date _lastProvisionedDate;
 	private String _commandName;
 	private long _provisioningTargetIndex;
 	private long _serviceTransactionIndex;
+	private String _provisioningTransactionId;
 	private String _operationName;
 	private String _jobName;
 

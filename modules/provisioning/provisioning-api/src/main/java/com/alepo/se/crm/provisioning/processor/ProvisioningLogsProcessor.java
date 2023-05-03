@@ -46,8 +46,8 @@ public class ProvisioningLogsProcessor extends GenericEntityProcessor
             if (ctx.containsKey("provisioningDate"))
             {
                 Date provisioningDate = dateFormat.parse(String.valueOf(ctx.getValue("provisioningDate")));
-                provisioningLogs = ProvisioningLogsLocalServiceUtil.getByProvisioningTransactionIdAndUserIndexAndDate(
-                        ctx.getStringValue("transactionID"), subscriberIndex, provisioningDate.getTime());
+                provisioningLogs = ProvisioningLogsLocalServiceUtil
+                        .getByProvisioningTransactionIdAndUserIndexAndDate(ctx.getStringValue("transactionID"), subscriberIndex, provisioningDate);
             }
             else
             {

@@ -37,17 +37,9 @@ public class ProvisioningLogsTable extends BaseTable<ProvisioningLogsTable> {
 		createColumn(
 			"provisioningLogIndex", Long.class, Types.BIGINT,
 			Column.FLAG_PRIMARY);
-	public final Column<ProvisioningLogsTable, Long> dateOfProvisioning =
-		createColumn(
-			"dateOfProvisioning", Long.class, Types.BIGINT,
-			Column.FLAG_PRIMARY);
 	public final Column<ProvisioningLogsTable, String>
 		provisioningLogIdentifier = createColumn(
 			"provisioningLogIdentifier", String.class, Types.VARCHAR,
-			Column.FLAG_DEFAULT);
-	public final Column<ProvisioningLogsTable, String>
-		provisioningTransactionId = createColumn(
-			"provisioningTransactionId", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<ProvisioningLogsTable, Long> userIndex = createColumn(
 		"userIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
@@ -62,6 +54,10 @@ public class ProvisioningLogsTable extends BaseTable<ProvisioningLogsTable> {
 	public final Column<ProvisioningLogsTable, Integer> retryCount =
 		createColumn(
 			"retryCount", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<ProvisioningLogsTable, Date> dateOfProvisioning =
+		createColumn(
+			"dateOfProvisioning", Date.class, Types.TIMESTAMP,
+			Column.FLAG_DEFAULT);
 	public final Column<ProvisioningLogsTable, Date> lastProvisionedDate =
 		createColumn(
 			"lastProvisionedDate", Date.class, Types.TIMESTAMP,
@@ -76,6 +72,10 @@ public class ProvisioningLogsTable extends BaseTable<ProvisioningLogsTable> {
 	public final Column<ProvisioningLogsTable, Long> serviceTransactionIndex =
 		createColumn(
 			"ServiceTransactionIndex", Long.class, Types.BIGINT,
+			Column.FLAG_DEFAULT);
+	public final Column<ProvisioningLogsTable, String>
+		provisioningTransactionId = createColumn(
+			"provisioningTransactionId", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<ProvisioningLogsTable, String> operationName =
 		createColumn(

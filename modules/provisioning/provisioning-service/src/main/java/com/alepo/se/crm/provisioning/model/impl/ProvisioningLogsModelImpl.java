@@ -17,14 +17,16 @@ package com.alepo.se.crm.provisioning.model.impl;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogsModel;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogsSoap;
-import com.alepo.se.crm.provisioning.service.persistence.ProvisioningLogsPK;
 
+import com.liferay.expando.kernel.model.ExpandoBridge;
+import com.liferay.expando.kernel.util.ExpandoBridgeFactoryUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
 import com.liferay.portal.kernel.model.CacheModel;
 import com.liferay.portal.kernel.model.ModelWrapper;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
@@ -69,15 +71,15 @@ public class ProvisioningLogsModelImpl
 
 	public static final Object[][] TABLE_COLUMNS = {
 		{"provisioningLogIndex", Types.BIGINT},
-		{"dateOfProvisioning", Types.BIGINT},
 		{"provisioningLogIdentifier", Types.VARCHAR},
-		{"provisioningTransactionId", Types.VARCHAR},
 		{"userIndex", Types.BIGINT}, {"command", Types.VARCHAR},
 		{"errorCode", Types.INTEGER}, {"errorMessage", Types.VARCHAR},
-		{"retryCount", Types.INTEGER}, {"lastProvisionedDate", Types.TIMESTAMP},
+		{"retryCount", Types.INTEGER}, {"dateOfProvisioning", Types.TIMESTAMP},
+		{"lastProvisionedDate", Types.TIMESTAMP},
 		{"commandName", Types.VARCHAR},
 		{"provisioningTargetIndex", Types.BIGINT},
 		{"ServiceTransactionIndex", Types.BIGINT},
+		{"provisioningTransactionId", Types.VARCHAR},
 		{"operationName", Types.VARCHAR}, {"jobName", Types.VARCHAR}
 	};
 
@@ -86,32 +88,32 @@ public class ProvisioningLogsModelImpl
 
 	static {
 		TABLE_COLUMNS_MAP.put("provisioningLogIndex", Types.BIGINT);
-		TABLE_COLUMNS_MAP.put("dateOfProvisioning", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("provisioningLogIdentifier", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("provisioningTransactionId", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("userIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("command", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("errorCode", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("errorMessage", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("retryCount", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("dateOfProvisioning", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("lastProvisionedDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("commandName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("provisioningTargetIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("provisioningTransactionId", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("operationName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("jobName", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table ProvisioningLogs (provisioningLogIndex LONG not null,dateOfProvisioning LONG not null,provisioningLogIdentifier VARCHAR(75) null,provisioningTransactionId VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,operationName VARCHAR(75) null,jobName VARCHAR(75) null,primary key (provisioningLogIndex, dateOfProvisioning))";
+		"create table ProvisioningLogs (provisioningLogIndex LONG not null primary key,provisioningLogIdentifier VARCHAR(75) null,userIndex LONG,command VARCHAR(75) null,errorCode INTEGER,errorMessage VARCHAR(75) null,retryCount INTEGER,dateOfProvisioning DATE null,lastProvisionedDate DATE null,commandName VARCHAR(75) null,provisioningTargetIndex LONG,ServiceTransactionIndex LONG,provisioningTransactionId VARCHAR(75) null,operationName VARCHAR(75) null,jobName VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table ProvisioningLogs";
 
 	public static final String ORDER_BY_JPQL =
-		" ORDER BY provisioningLogs.id.provisioningLogIndex ASC, provisioningLogs.id.dateOfProvisioning ASC";
+		" ORDER BY provisioningLogs.provisioningLogIndex ASC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY ProvisioningLogs.provisioningLogIndex ASC, ProvisioningLogs.dateOfProvisioning ASC";
+		" ORDER BY ProvisioningLogs.provisioningLogIndex ASC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -129,26 +131,25 @@ public class ProvisioningLogsModelImpl
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long PROVISIONINGTRANSACTIONID_COLUMN_BITMASK = 2L;
+	public static final long PROVISIONINGLOGINDEX_COLUMN_BITMASK = 2L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 4L;
+	public static final long PROVISIONINGTRANSACTIONID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long USERINDEX_COLUMN_BITMASK = 8L;
+	public static final long SERVICETRANSACTIONINDEX_COLUMN_BITMASK = 8L;
 
 	/**
-	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
-	 *		#getColumnBitmask(String)}
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long PROVISIONINGLOGINDEX_COLUMN_BITMASK = 16L;
+	public static final long USERINDEX_COLUMN_BITMASK = 16L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -180,22 +181,22 @@ public class ProvisioningLogsModelImpl
 		ProvisioningLogs model = new ProvisioningLogsImpl();
 
 		model.setProvisioningLogIndex(soapModel.getProvisioningLogIndex());
-		model.setDateOfProvisioning(soapModel.getDateOfProvisioning());
 		model.setProvisioningLogIdentifier(
 			soapModel.getProvisioningLogIdentifier());
-		model.setProvisioningTransactionId(
-			soapModel.getProvisioningTransactionId());
 		model.setUserIndex(soapModel.getUserIndex());
 		model.setCommand(soapModel.getCommand());
 		model.setErrorCode(soapModel.getErrorCode());
 		model.setErrorMessage(soapModel.getErrorMessage());
 		model.setRetryCount(soapModel.getRetryCount());
+		model.setDateOfProvisioning(soapModel.getDateOfProvisioning());
 		model.setLastProvisionedDate(soapModel.getLastProvisionedDate());
 		model.setCommandName(soapModel.getCommandName());
 		model.setProvisioningTargetIndex(
 			soapModel.getProvisioningTargetIndex());
 		model.setServiceTransactionIndex(
 			soapModel.getServiceTransactionIndex());
+		model.setProvisioningTransactionId(
+			soapModel.getProvisioningTransactionId());
 		model.setOperationName(soapModel.getOperationName());
 		model.setJobName(soapModel.getJobName());
 
@@ -231,26 +232,23 @@ public class ProvisioningLogsModelImpl
 	}
 
 	@Override
-	public ProvisioningLogsPK getPrimaryKey() {
-		return new ProvisioningLogsPK(
-			_provisioningLogIndex, _dateOfProvisioning);
+	public long getPrimaryKey() {
+		return _provisioningLogIndex;
 	}
 
 	@Override
-	public void setPrimaryKey(ProvisioningLogsPK primaryKey) {
-		setProvisioningLogIndex(primaryKey.provisioningLogIndex);
-		setDateOfProvisioning(primaryKey.dateOfProvisioning);
+	public void setPrimaryKey(long primaryKey) {
+		setProvisioningLogIndex(primaryKey);
 	}
 
 	@Override
 	public Serializable getPrimaryKeyObj() {
-		return new ProvisioningLogsPK(
-			_provisioningLogIndex, _dateOfProvisioning);
+		return _provisioningLogIndex;
 	}
 
 	@Override
 	public void setPrimaryKeyObj(Serializable primaryKeyObj) {
-		setPrimaryKey((ProvisioningLogsPK)primaryKeyObj);
+		setPrimaryKey(((Long)primaryKeyObj).longValue());
 	}
 
 	@Override
@@ -363,25 +361,12 @@ public class ProvisioningLogsModelImpl
 			(BiConsumer<ProvisioningLogs, Long>)
 				ProvisioningLogs::setProvisioningLogIndex);
 		attributeGetterFunctions.put(
-			"dateOfProvisioning", ProvisioningLogs::getDateOfProvisioning);
-		attributeSetterBiConsumers.put(
-			"dateOfProvisioning",
-			(BiConsumer<ProvisioningLogs, Long>)
-				ProvisioningLogs::setDateOfProvisioning);
-		attributeGetterFunctions.put(
 			"provisioningLogIdentifier",
 			ProvisioningLogs::getProvisioningLogIdentifier);
 		attributeSetterBiConsumers.put(
 			"provisioningLogIdentifier",
 			(BiConsumer<ProvisioningLogs, String>)
 				ProvisioningLogs::setProvisioningLogIdentifier);
-		attributeGetterFunctions.put(
-			"provisioningTransactionId",
-			ProvisioningLogs::getProvisioningTransactionId);
-		attributeSetterBiConsumers.put(
-			"provisioningTransactionId",
-			(BiConsumer<ProvisioningLogs, String>)
-				ProvisioningLogs::setProvisioningTransactionId);
 		attributeGetterFunctions.put(
 			"userIndex", ProvisioningLogs::getUserIndex);
 		attributeSetterBiConsumers.put(
@@ -410,6 +395,12 @@ public class ProvisioningLogsModelImpl
 			(BiConsumer<ProvisioningLogs, Integer>)
 				ProvisioningLogs::setRetryCount);
 		attributeGetterFunctions.put(
+			"dateOfProvisioning", ProvisioningLogs::getDateOfProvisioning);
+		attributeSetterBiConsumers.put(
+			"dateOfProvisioning",
+			(BiConsumer<ProvisioningLogs, Date>)
+				ProvisioningLogs::setDateOfProvisioning);
+		attributeGetterFunctions.put(
 			"lastProvisionedDate", ProvisioningLogs::getLastProvisionedDate);
 		attributeSetterBiConsumers.put(
 			"lastProvisionedDate",
@@ -435,6 +426,13 @@ public class ProvisioningLogsModelImpl
 			"serviceTransactionIndex",
 			(BiConsumer<ProvisioningLogs, Long>)
 				ProvisioningLogs::setServiceTransactionIndex);
+		attributeGetterFunctions.put(
+			"provisioningTransactionId",
+			ProvisioningLogs::getProvisioningTransactionId);
+		attributeSetterBiConsumers.put(
+			"provisioningTransactionId",
+			(BiConsumer<ProvisioningLogs, String>)
+				ProvisioningLogs::setProvisioningTransactionId);
 		attributeGetterFunctions.put(
 			"operationName", ProvisioningLogs::getOperationName);
 		attributeSetterBiConsumers.put(
@@ -467,29 +465,14 @@ public class ProvisioningLogsModelImpl
 		_provisioningLogIndex = provisioningLogIndex;
 	}
 
-	@JSON
-	@Override
-	public long getDateOfProvisioning() {
-		return _dateOfProvisioning;
-	}
-
-	@Override
-	public void setDateOfProvisioning(long dateOfProvisioning) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_dateOfProvisioning = dateOfProvisioning;
-	}
-
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *             #getColumnOriginalValue(String)}
 	 */
 	@Deprecated
-	public long getOriginalDateOfProvisioning() {
+	public long getOriginalProvisioningLogIndex() {
 		return GetterUtil.getLong(
-			this.<Long>getColumnOriginalValue("dateOfProvisioning"));
+			this.<Long>getColumnOriginalValue("provisioningLogIndex"));
 	}
 
 	@JSON
@@ -510,35 +493,6 @@ public class ProvisioningLogsModelImpl
 		}
 
 		_provisioningLogIdentifier = provisioningLogIdentifier;
-	}
-
-	@JSON
-	@Override
-	public String getProvisioningTransactionId() {
-		if (_provisioningTransactionId == null) {
-			return "";
-		}
-		else {
-			return _provisioningTransactionId;
-		}
-	}
-
-	@Override
-	public void setProvisioningTransactionId(String provisioningTransactionId) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_provisioningTransactionId = provisioningTransactionId;
-	}
-
-	/**
-	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
-	 *             #getColumnOriginalValue(String)}
-	 */
-	@Deprecated
-	public String getOriginalProvisioningTransactionId() {
-		return getColumnOriginalValue("provisioningTransactionId");
 	}
 
 	@JSON
@@ -638,6 +592,30 @@ public class ProvisioningLogsModelImpl
 
 	@JSON
 	@Override
+	public Date getDateOfProvisioning() {
+		return _dateOfProvisioning;
+	}
+
+	@Override
+	public void setDateOfProvisioning(Date dateOfProvisioning) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_dateOfProvisioning = dateOfProvisioning;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public Date getOriginalDateOfProvisioning() {
+		return getColumnOriginalValue("dateOfProvisioning");
+	}
+
+	@JSON
+	@Override
 	public Date getLastProvisionedDate() {
 		return _lastProvisionedDate;
 	}
@@ -713,6 +691,35 @@ public class ProvisioningLogsModelImpl
 
 	@JSON
 	@Override
+	public String getProvisioningTransactionId() {
+		if (_provisioningTransactionId == null) {
+			return "";
+		}
+		else {
+			return _provisioningTransactionId;
+		}
+	}
+
+	@Override
+	public void setProvisioningTransactionId(String provisioningTransactionId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_provisioningTransactionId = provisioningTransactionId;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public String getOriginalProvisioningTransactionId() {
+		return getColumnOriginalValue("provisioningTransactionId");
+	}
+
+	@JSON
+	@Override
 	public String getOperationName() {
 		if (_operationName == null) {
 			return "";
@@ -774,6 +781,19 @@ public class ProvisioningLogsModelImpl
 	}
 
 	@Override
+	public ExpandoBridge getExpandoBridge() {
+		return ExpandoBridgeFactoryUtil.getExpandoBridge(
+			0, ProvisioningLogs.class.getName(), getPrimaryKey());
+	}
+
+	@Override
+	public void setExpandoBridgeAttributes(ServiceContext serviceContext) {
+		ExpandoBridge expandoBridge = getExpandoBridge();
+
+		expandoBridge.setAttributes(serviceContext);
+	}
+
+	@Override
 	public ProvisioningLogs toEscapedModel() {
 		if (_escapedModel == null) {
 			Function<InvocationHandler, ProvisioningLogs>
@@ -793,22 +813,22 @@ public class ProvisioningLogsModelImpl
 		ProvisioningLogsImpl provisioningLogsImpl = new ProvisioningLogsImpl();
 
 		provisioningLogsImpl.setProvisioningLogIndex(getProvisioningLogIndex());
-		provisioningLogsImpl.setDateOfProvisioning(getDateOfProvisioning());
 		provisioningLogsImpl.setProvisioningLogIdentifier(
 			getProvisioningLogIdentifier());
-		provisioningLogsImpl.setProvisioningTransactionId(
-			getProvisioningTransactionId());
 		provisioningLogsImpl.setUserIndex(getUserIndex());
 		provisioningLogsImpl.setCommand(getCommand());
 		provisioningLogsImpl.setErrorCode(getErrorCode());
 		provisioningLogsImpl.setErrorMessage(getErrorMessage());
 		provisioningLogsImpl.setRetryCount(getRetryCount());
+		provisioningLogsImpl.setDateOfProvisioning(getDateOfProvisioning());
 		provisioningLogsImpl.setLastProvisionedDate(getLastProvisionedDate());
 		provisioningLogsImpl.setCommandName(getCommandName());
 		provisioningLogsImpl.setProvisioningTargetIndex(
 			getProvisioningTargetIndex());
 		provisioningLogsImpl.setServiceTransactionIndex(
 			getServiceTransactionIndex());
+		provisioningLogsImpl.setProvisioningTransactionId(
+			getProvisioningTransactionId());
 		provisioningLogsImpl.setOperationName(getOperationName());
 		provisioningLogsImpl.setJobName(getJobName());
 
@@ -819,9 +839,17 @@ public class ProvisioningLogsModelImpl
 
 	@Override
 	public int compareTo(ProvisioningLogs provisioningLogs) {
-		ProvisioningLogsPK primaryKey = provisioningLogs.getPrimaryKey();
+		long primaryKey = provisioningLogs.getPrimaryKey();
 
-		return getPrimaryKey().compareTo(primaryKey);
+		if (getPrimaryKey() < primaryKey) {
+			return -1;
+		}
+		else if (getPrimaryKey() > primaryKey) {
+			return 1;
+		}
+		else {
+			return 0;
+		}
 	}
 
 	@Override
@@ -836,9 +864,9 @@ public class ProvisioningLogsModelImpl
 
 		ProvisioningLogs provisioningLogs = (ProvisioningLogs)object;
 
-		ProvisioningLogsPK primaryKey = provisioningLogs.getPrimaryKey();
+		long primaryKey = provisioningLogs.getPrimaryKey();
 
-		if (getPrimaryKey().equals(primaryKey)) {
+		if (getPrimaryKey() == primaryKey) {
 			return true;
 		}
 		else {
@@ -848,7 +876,7 @@ public class ProvisioningLogsModelImpl
 
 	@Override
 	public int hashCode() {
-		return getPrimaryKey().hashCode();
+		return (int)getPrimaryKey();
 	}
 
 	/**
@@ -881,12 +909,8 @@ public class ProvisioningLogsModelImpl
 		ProvisioningLogsCacheModel provisioningLogsCacheModel =
 			new ProvisioningLogsCacheModel();
 
-		provisioningLogsCacheModel.provisioningLogsPK = getPrimaryKey();
-
 		provisioningLogsCacheModel.provisioningLogIndex =
 			getProvisioningLogIndex();
-
-		provisioningLogsCacheModel.dateOfProvisioning = getDateOfProvisioning();
 
 		provisioningLogsCacheModel.provisioningLogIdentifier =
 			getProvisioningLogIdentifier();
@@ -898,18 +922,6 @@ public class ProvisioningLogsModelImpl
 			(provisioningLogIdentifier.length() == 0)) {
 
 			provisioningLogsCacheModel.provisioningLogIdentifier = null;
-		}
-
-		provisioningLogsCacheModel.provisioningTransactionId =
-			getProvisioningTransactionId();
-
-		String provisioningTransactionId =
-			provisioningLogsCacheModel.provisioningTransactionId;
-
-		if ((provisioningTransactionId != null) &&
-			(provisioningTransactionId.length() == 0)) {
-
-			provisioningLogsCacheModel.provisioningTransactionId = null;
 		}
 
 		provisioningLogsCacheModel.userIndex = getUserIndex();
@@ -934,6 +946,16 @@ public class ProvisioningLogsModelImpl
 
 		provisioningLogsCacheModel.retryCount = getRetryCount();
 
+		Date dateOfProvisioning = getDateOfProvisioning();
+
+		if (dateOfProvisioning != null) {
+			provisioningLogsCacheModel.dateOfProvisioning =
+				dateOfProvisioning.getTime();
+		}
+		else {
+			provisioningLogsCacheModel.dateOfProvisioning = Long.MIN_VALUE;
+		}
+
 		Date lastProvisionedDate = getLastProvisionedDate();
 
 		if (lastProvisionedDate != null) {
@@ -957,6 +979,18 @@ public class ProvisioningLogsModelImpl
 
 		provisioningLogsCacheModel.serviceTransactionIndex =
 			getServiceTransactionIndex();
+
+		provisioningLogsCacheModel.provisioningTransactionId =
+			getProvisioningTransactionId();
+
+		String provisioningTransactionId =
+			provisioningLogsCacheModel.provisioningTransactionId;
+
+		if ((provisioningTransactionId != null) &&
+			(provisioningTransactionId.length() == 0)) {
+
+			provisioningLogsCacheModel.provisioningTransactionId = null;
+		}
 
 		provisioningLogsCacheModel.operationName = getOperationName();
 
@@ -1048,18 +1082,18 @@ public class ProvisioningLogsModelImpl
 	}
 
 	private long _provisioningLogIndex;
-	private long _dateOfProvisioning;
 	private String _provisioningLogIdentifier;
-	private String _provisioningTransactionId;
 	private long _userIndex;
 	private String _command;
 	private int _errorCode;
 	private String _errorMessage;
 	private int _retryCount;
+	private Date _dateOfProvisioning;
 	private Date _lastProvisionedDate;
 	private String _commandName;
 	private long _provisioningTargetIndex;
 	private long _serviceTransactionIndex;
+	private String _provisioningTransactionId;
 	private String _operationName;
 	private String _jobName;
 
@@ -1094,22 +1128,22 @@ public class ProvisioningLogsModelImpl
 
 		_columnOriginalValues.put(
 			"provisioningLogIndex", _provisioningLogIndex);
-		_columnOriginalValues.put("dateOfProvisioning", _dateOfProvisioning);
 		_columnOriginalValues.put(
 			"provisioningLogIdentifier", _provisioningLogIdentifier);
-		_columnOriginalValues.put(
-			"provisioningTransactionId", _provisioningTransactionId);
 		_columnOriginalValues.put("userIndex", _userIndex);
 		_columnOriginalValues.put("command", _command);
 		_columnOriginalValues.put("errorCode", _errorCode);
 		_columnOriginalValues.put("errorMessage", _errorMessage);
 		_columnOriginalValues.put("retryCount", _retryCount);
+		_columnOriginalValues.put("dateOfProvisioning", _dateOfProvisioning);
 		_columnOriginalValues.put("lastProvisionedDate", _lastProvisionedDate);
 		_columnOriginalValues.put("commandName", _commandName);
 		_columnOriginalValues.put(
 			"provisioningTargetIndex", _provisioningTargetIndex);
 		_columnOriginalValues.put(
 			"ServiceTransactionIndex", _serviceTransactionIndex);
+		_columnOriginalValues.put(
+			"provisioningTransactionId", _provisioningTransactionId);
 		_columnOriginalValues.put("operationName", _operationName);
 		_columnOriginalValues.put("jobName", _jobName);
 	}
@@ -1138,29 +1172,29 @@ public class ProvisioningLogsModelImpl
 
 		columnBitmasks.put("provisioningLogIndex", 1L);
 
-		columnBitmasks.put("dateOfProvisioning", 2L);
+		columnBitmasks.put("provisioningLogIdentifier", 2L);
 
-		columnBitmasks.put("provisioningLogIdentifier", 4L);
+		columnBitmasks.put("userIndex", 4L);
 
-		columnBitmasks.put("provisioningTransactionId", 8L);
+		columnBitmasks.put("command", 8L);
 
-		columnBitmasks.put("userIndex", 16L);
+		columnBitmasks.put("errorCode", 16L);
 
-		columnBitmasks.put("command", 32L);
+		columnBitmasks.put("errorMessage", 32L);
 
-		columnBitmasks.put("errorCode", 64L);
+		columnBitmasks.put("retryCount", 64L);
 
-		columnBitmasks.put("errorMessage", 128L);
+		columnBitmasks.put("dateOfProvisioning", 128L);
 
-		columnBitmasks.put("retryCount", 256L);
+		columnBitmasks.put("lastProvisionedDate", 256L);
 
-		columnBitmasks.put("lastProvisionedDate", 512L);
+		columnBitmasks.put("commandName", 512L);
 
-		columnBitmasks.put("commandName", 1024L);
+		columnBitmasks.put("provisioningTargetIndex", 1024L);
 
-		columnBitmasks.put("provisioningTargetIndex", 2048L);
+		columnBitmasks.put("ServiceTransactionIndex", 2048L);
 
-		columnBitmasks.put("ServiceTransactionIndex", 4096L);
+		columnBitmasks.put("provisioningTransactionId", 4096L);
 
 		columnBitmasks.put("operationName", 8192L);
 

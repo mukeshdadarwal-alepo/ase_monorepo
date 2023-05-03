@@ -19,18 +19,18 @@
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningLogs">
 		<field name="provisioningLogIndex" type="long" />
-		<field name="dateOfProvisioning" type="long" />
 		<field name="provisioningLogIdentifier" type="String" />
-		<field name="provisioningTransactionId" type="String" />
 		<field name="userIndex" type="long" />
 		<field name="command" type="String" />
 		<field name="errorCode" type="int" />
 		<field name="errorMessage" type="String" />
 		<field name="retryCount" type="int" />
+		<field name="dateOfProvisioning" type="Date" />
 		<field name="lastProvisionedDate" type="Date" />
 		<field name="commandName" type="String" />
 		<field name="provisioningTargetIndex" type="long" />
 		<field name="serviceTransactionIndex" type="long" />
+		<field name="provisioningTransactionId" type="String" />
 		<field name="operationName" type="String" />
 		<field name="jobName" type="String" />
 	</model>

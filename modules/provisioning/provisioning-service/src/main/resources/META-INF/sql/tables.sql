@@ -1,20 +1,19 @@
 create table ProvisioningLogs (
-	provisioningLogIndex LONG not null,
-	dateOfProvisioning LONG not null,
+	provisioningLogIndex LONG not null primary key,
 	provisioningLogIdentifier VARCHAR(75) null,
-	provisioningTransactionId VARCHAR(75) null,
 	userIndex LONG,
 	command VARCHAR(75) null,
 	errorCode INTEGER,
 	errorMessage VARCHAR(75) null,
 	retryCount INTEGER,
+	dateOfProvisioning DATE null,
 	lastProvisionedDate DATE null,
 	commandName VARCHAR(75) null,
 	provisioningTargetIndex LONG,
 	ServiceTransactionIndex LONG,
+	provisioningTransactionId VARCHAR(75) null,
 	operationName VARCHAR(75) null,
-	jobName VARCHAR(75) null,
-	primary key (provisioningLogIndex, dateOfProvisioning)
+	jobName VARCHAR(75) null
 );
 
 create table ProvisioningRetryLogs (

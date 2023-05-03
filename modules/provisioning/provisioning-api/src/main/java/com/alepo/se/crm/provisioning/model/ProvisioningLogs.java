@@ -59,24 +59,5 @@ public interface ProvisioningLogs
 				}
 
 			};
-	public static final Accessor<ProvisioningLogs, Long>
-		DATE_OF_PROVISIONING_ACCESSOR = new Accessor<ProvisioningLogs, Long>() {
-
-			@Override
-			public Long get(ProvisioningLogs provisioningLogs) {
-				return provisioningLogs.getDateOfProvisioning();
-			}
-
-			@Override
-			public Class<Long> getAttributeClass() {
-				return Long.class;
-			}
-
-			@Override
-			public Class<ProvisioningLogs> getTypeClass() {
-				return ProvisioningLogs.class;
-			}
-
-		};
 
 }

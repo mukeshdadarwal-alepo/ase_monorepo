@@ -169,7 +169,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                         "provisioningLogIndex|provisioningDate");
                 return response;
             }
-            logger.info("provisioningTransactionId :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
+            logger.info("provisioningDate :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
             Map<String, String> httpRequestParameterMap = getProvisioningParameterFromContext(ctx);
             retryProvisioningLog(provisioningLogIndex, AjaxHelper.convertStringToDate(provisioningDate), httpRequestParameterMap);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
@@ -201,7 +201,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
     private void retryProvisioningLog(long provisioningLogIndex, Date dateOfProvisioning, Map<String, String> httpRequestParameterMap)
             throws PortalException, SystemException, AlepoCustomException
     {
-        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning.getTime());
+        ProvisioningLogs provisioningLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningLogIndex, dateOfProvisioning);
         //
         ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
@@ -256,7 +256,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 provisioningTarget.getProvisioningTargetName());
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
         // TODO:CRM - to be tested
-        provisioningCommandVO.setDateOfProvisioning(Date.from(Instant.ofEpochMilli(provisioningLog.getDateOfProvisioning())));
+        provisioningCommandVO.setDateOfProvisioning(provisioningLog.getDateOfProvisioning());
         provisioningCommandVO.setProvisioningTransactionID(provisioningLog.getProvisioningTransactionId());
         provisioningCommandVO.setTargetServerUser(provisioningTarget.getWebServiceEndPointUser());
         provisioningCommandVO.setTargetServerPassword(provisioningTarget.getWebServiceEndPointPassword());
