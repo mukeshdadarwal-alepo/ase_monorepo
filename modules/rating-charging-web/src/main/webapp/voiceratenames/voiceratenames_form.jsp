@@ -39,7 +39,7 @@
 								<label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" dependson="zoneRateName"/></label>
 							</alepo-core:td>
 							<alepo-core:td style="display: inline-block;">
-								<alepo-core:input size="39" name="zoneRateName" value="${zoneRateNames.zoneRateName }" maxlength="20" class=""/>
+								<alepo-core:input size="39" id="zoneRateName" name="zoneRateName" value="${zoneRateNames.zoneRateName }" maxlength="20" class=""/>
 							</alepo-core:td>
 						</alepo-core:tr>
 						<alepo-core:tr dependson="zoneRateDescription">

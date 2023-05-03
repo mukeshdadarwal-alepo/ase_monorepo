@@ -25,6 +25,14 @@
 %>
 <script type="text/javascript">
 	
+	function filterZoneRates(formId, data){
+		var zoneRateName = document.getElementById('zoneRateName').value;
+		if(zoneRateName != "")
+			data['appFilter']="table.zoneratenames.zoneRateName:"+ zoneRateName;
+		else
+			data['appFilter']="table.zoneratenames.zoneRateName:"+ "-1";
+	}
+	
 	function goToAddZoneRate()
 	{
 		var url = '<%=addVoiceRateURL.toString()%>';
@@ -43,16 +51,12 @@
 		return url;
 	}
 	
-	function filterByZoneRateName(formId, data){
-		var zonerateName=$('#zoneRateIdAdded').val();
-		zonerateName = zonerateName==""?0:zonerateName;	
-		data['appFilter']="table.zoneratenames.zoneRateName:"+ zonerateName;
-	}
-	
 	function getActionURL(actionType)
 	{
 		var url = '<%=actionURL%>';
-		if(actionType == 2){
+		if(actionType == 1){
+			url = url.replace('CMDVAL','deleteVoiceRate');
+		}else if(actionType == 2){
 			url = url.replace('CMDVAL','blockVoiceRate');
 		}else if(actionType == 3){
 			url = url.replace('CMDVAL','unblockVoiceRate');
@@ -116,7 +120,7 @@
 		table.zonerates.destinationBanks, 
 		checkbox"
 	queryId="zoneratesocs.list" 
-	beforecallbackfunction="filterByZoneRateName"	
+	beforecallbackfunction="filterZoneRates"	
 	languageKeyPrefix="ZONERATE"
 	entityClass="<%=ZoneRates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -134,7 +138,7 @@
        return showBanks(row['destinationBanks']);
 	</fnrender>
 	<fnrender columnIndex="12"> 
-		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+",numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableZoneRates-table');\" />";
+		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+"@@numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableZoneRates-table');\" />";
 		return checkBox;
 	</fnrender>
 	<actionHTML>
