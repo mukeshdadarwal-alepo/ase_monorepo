@@ -1,9 +1,11 @@
 package com.alepo.crm.provisioning.rest.client;
 
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.net.http.HttpResponse;
 
@@ -66,7 +68,7 @@ public class RestResponse
             }
             else
             {
-                this.statusMessage = (String) jObject.get("message");
+                this.statusMessage = jObject.getString("errorMessage", "Error Occured.");
             }
         }
         catch (Exception e)
@@ -91,7 +93,7 @@ public class RestResponse
 
     public String getStatusMessage()
     {
-        return this.statusMessage.trim();
+        return GetterUtil.getString(StringUtils.trim(this.statusMessage), StringPool.BLANK);
     }
 
 
