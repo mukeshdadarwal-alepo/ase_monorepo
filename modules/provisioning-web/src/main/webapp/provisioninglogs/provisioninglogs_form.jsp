@@ -56,7 +56,7 @@ var keyfieldindex = 0;
 		oTableVariableTable = jQuery('#argument-table').dataTable({
 			bSort:false,
 			"sDom": '<\"alptabletop\"><\"alptablewrapper\"t><\"alptablebottom\">',
-			"bAutoWidth": false,
+			"bAutoWidth": true,
 			"sPaginationType": "full_numbers",
 			"iDisplayLength" : 100
 		});
