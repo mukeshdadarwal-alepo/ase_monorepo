@@ -87,13 +87,13 @@ public class SelectTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             }
             if (!StringUtils.isEmpty(requiredClass) && !requiredAppended)
             {
-                out.println("<select class='required' id='" + getElementIdentifier() + "' name='" + getNameSpace() + getName() + "'"
-                        + attributes.toString() + " " + fixedAttr + " > " + str + "</select>");
+                out.println("<select class='required' id='" + getElementIdentifier() + "' name='" + getNameSpace(pageContext.getRequest()) + getName()
+                        + "'" + attributes.toString() + " " + fixedAttr + " > " + str + "</select>");
             }
             else
             {
-                out.println("<select  id='" + getElementIdentifier() + "' name='" + getNameSpace() + getName() + "'" + attributes.toString() + " "
-                        + fixedAttr + " > " + str + "</select>");
+                out.println("<select  id='" + getElementIdentifier() + "' name='" + getNameSpace(pageContext.getRequest()) + getName() + "'"
+                        + attributes.toString() + " " + fixedAttr + " > " + str + "</select>");
             }
         }
         catch (Exception e)

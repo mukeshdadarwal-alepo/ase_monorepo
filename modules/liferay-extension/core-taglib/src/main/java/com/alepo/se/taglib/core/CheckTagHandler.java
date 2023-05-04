@@ -81,16 +81,17 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
                 if (getChecked().equalsIgnoreCase("true"))
                 {
                     out.println("<input id='" + getElementIdentifier() + "'  type='checkbox'  " + getCheckedString()
-                            + "  onChange='setHiddenFiledValue(\"" + getNameSpace() + getName() + "\")'  name='" + getNameSpace() + getName()
-                            + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr + " class='required' >");
-                    out.println("<input type='hidden'  value='true' name='" + getNameSpace() + getName() + "' >");
+                            + "  onChange='setHiddenFiledValue(\"" + getNameSpace(pageContext.getRequest()) + getName() + "\")'  name='"
+                            + getNameSpace(pageContext.getRequest()) + getName() + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr
+                            + " class='required' >");
+                    out.println("<input type='hidden'  value='true' name='" + getNameSpace(pageContext.getRequest()) + getName() + "' >");
                 }
                 else
                 {
-                    out.println("<input type='checkbox' id='" + getElementIdentifier() + "' onChange='setHiddenFiledValue(\"" + getNameSpace()
-                            + getName() + "\")' name='" + getNameSpace() + getName() + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr
-                            + " class='required' >");
-                    out.println("<input type='hidden'   name='" + getNameSpace() + getName() + "' >");
+                    out.println("<input type='checkbox' id='" + getElementIdentifier() + "' onChange='setHiddenFiledValue(\""
+                            + getNameSpace(pageContext.getRequest()) + getName() + "\")' name='" + getNameSpace(pageContext.getRequest()) + getName()
+                            + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr + " class='required' >");
+                    out.println("<input type='hidden'   name='" + getNameSpace(pageContext.getRequest()) + getName() + "' >");
                 }
             }
             else
@@ -98,16 +99,18 @@ public class CheckTagHandler extends AlepoInputTag implements DynamicAttributes
                 if (getChecked().equalsIgnoreCase("true"))
                 {
                     out.println("<input type='checkbox'  id='" + getElementIdentifier() + "'   " + getCheckedString()
-                            + "  onChange='setHiddenFiledValue(\"" + getNameSpace() + getName() + "\")' name='" + getNameSpace() + getName()
-                            + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr + " >");
-                    out.println("<input type='hidden'  value='true' name='" + getNameSpace() + getName() + "' >");
+                            + "  onChange='setHiddenFiledValue(\"" + getNameSpace(pageContext.getRequest()) + getName() + "\")' name='"
+                            + getNameSpace(pageContext.getRequest()) + getName() + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr
+                            + " >");
+                    out.println("<input type='hidden'  value='true' name='" + getNameSpace(pageContext.getRequest()) + getName() + "' >");
                 }
                 else
                 {
-                    out.println("<input type='checkbox'  " + getCheckedString() + " id='" + getElementIdentifier()
-                            + "'  onChange='setHiddenFiledValue(\"" + getNameSpace() + getName() + "\")' " + "name='" + getNameSpace() + getName()
-                            + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr + " >");
-                    out.println("<input type='hidden'   name='" + getNameSpace() + getName() + "' >");
+                    out.println(
+                            "<input type='checkbox'  " + getCheckedString() + " id='" + getElementIdentifier() + "'  onChange='setHiddenFiledValue(\""
+                                    + getNameSpace(pageContext.getRequest()) + getName() + "\")' " + "name='" + getNameSpace(pageContext.getRequest())
+                                    + getName() + "_checkBox" + "' " + attributes.toString() + "" + fixedAttr + " >");
+                    out.println("<input type='hidden'   name='" + getNameSpace(pageContext.getRequest()) + getName() + "' >");
                 }
             }
         }
