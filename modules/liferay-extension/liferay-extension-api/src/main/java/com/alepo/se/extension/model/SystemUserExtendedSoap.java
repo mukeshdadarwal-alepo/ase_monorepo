@@ -64,6 +64,7 @@ public class SystemUserExtendedSoap implements Serializable {
 		soapModel.setPin(model.getPin());
 		soapModel.setMobile(model.getMobile());
 		soapModel.setDeviceToken(model.getDeviceToken());
+		soapModel.setKeycloakId(model.getKeycloakId());
 
 		return soapModel;
 	}
@@ -370,11 +371,11 @@ public class SystemUserExtendedSoap implements Serializable {
 		_pin = pin;
 	}
 
-	public int getMobile() {
+	public long getMobile() {
 		return _mobile;
 	}
 
-	public void setMobile(int mobile) {
+	public void setMobile(long mobile) {
 		_mobile = mobile;
 	}
 
@@ -384,6 +385,14 @@ public class SystemUserExtendedSoap implements Serializable {
 
 	public void setDeviceToken(String deviceToken) {
 		_deviceToken = deviceToken;
+	}
+
+	public String getKeycloakId() {
+		return _keycloakId;
+	}
+
+	public void setKeycloakId(String keycloakId) {
+		_keycloakId = keycloakId;
 	}
 
 	private long _userId;
@@ -415,7 +424,8 @@ public class SystemUserExtendedSoap implements Serializable {
 	private long _affiliateIndex;
 	private String _pushNotificationToken;
 	private String _pin;
-	private int _mobile;
+	private long _mobile;
 	private String _deviceToken;
+	private String _keycloakId;
 
 }

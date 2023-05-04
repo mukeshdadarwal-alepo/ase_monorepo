@@ -28,8 +28,9 @@ create table SystemUserExtended (
 	AffiliateIndex LONG,
 	PushNotificationToken VARCHAR(75) null,
 	Pin VARCHAR(75) null,
-	Mobile INTEGER,
-	DeviceToken VARCHAR(75) null
+	Mobile LONG,
+	DeviceToken VARCHAR(75) null,
+	keycloakId VARCHAR(75) null
 );
 
 create table UserGroupExtended (

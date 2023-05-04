@@ -361,6 +361,28 @@ public class SystemUserExtendedLocalServiceWrapper
 		return _systemUserExtendedLocalService.getSystemUserExtended(userId);
 	}
 
+	@Override
+	public com.alepo.se.extension.model.SystemUserExtended
+			getSystemUserExtendedByDeviceToken(String deviceToken)
+		throws com.alepo.se.extension.exception.
+			NoSuchSystemUserExtendedException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.
+			getSystemUserExtendedByDeviceToken(deviceToken);
+	}
+
+	@Override
+	public com.alepo.se.extension.model.SystemUserExtended
+			getSystemUserExtendedByMobileNumber(long mobileNumber)
+		throws com.alepo.se.extension.exception.
+			NoSuchSystemUserExtendedException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemUserExtendedLocalService.
+			getSystemUserExtendedByMobileNumber(mobileNumber);
+	}
+
 	/**
 	 * Returns a range of all the system user extendeds.
 	 *
