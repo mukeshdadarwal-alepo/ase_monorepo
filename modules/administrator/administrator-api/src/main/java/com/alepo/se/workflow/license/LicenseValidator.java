@@ -235,7 +235,7 @@ public final class LicenseValidator implements Runnable
         {
             logger.error("Failed to getMaxUsers allowed");
         }
-        return 5;
+        return maxActiveUsers;
     }
 
 

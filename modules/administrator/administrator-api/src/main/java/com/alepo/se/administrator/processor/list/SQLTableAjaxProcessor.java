@@ -1,6 +1,7 @@
 package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.datatable.list.QueryBuilderHepler;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
@@ -122,20 +123,21 @@ public class SQLTableAjaxProcessor
                     StringBuilder selectClause = new StringBuilder();
                     for (String entityAttr : sColumns)
                     {
-                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
+                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table.")
+                                || entityAttr.startsWith("[aip]table."))
                         {
                             String searchColumn = replaceCOMMA(getSearchColumn(entityAttr));
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    query = replaceSelectClause(query, selectClause);
+                    query = QueryBuilderHepler.replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
                 query = replaceCOMMA(query);
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE && query.contains("group_concat"))
                 {
-                    query = query.replace("group_concat", "wm_concat");
+                    query = QueryBuilderHepler.replaceGroupConcat(query);
                 }
                 logger.info(StringPool.NEW_LINE + queryId + " =  " + StringPool.NEW_LINE + query + StringPool.NEW_LINE);
                 QueryContext queryContext = new QueryContextImpl(queryId);
@@ -165,24 +167,6 @@ public class SQLTableAjaxProcessor
             logger.debug(e);
         }
         return result;
-    }
-
-
-    private String replaceSelectClause(String query, StringBuilder selectClause)
-    {
-        // Compile a regular expression to match "select column1, column2 from"
-        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
-        String modifiedQuery = query;
-        // Use a Matcher to find the first occurrence of the regular expression
-        Matcher matcher = pattern.matcher(query);
-        if (matcher.find())
-        {
-            // Replace the matched substring with "select count(*) from"
-            modifiedQuery = matcher.replaceFirst("select " + selectClause.toString() + "1 from");
-        }
-        // Output the modified query string
-        System.out.println("Modified query: " + modifiedQuery);
-        return modifiedQuery;
     }
 
 
