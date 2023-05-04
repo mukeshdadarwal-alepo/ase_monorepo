@@ -141,6 +141,10 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             {
                 CollectionUtils.addAll(sortedColumns, StringUtils.split(getSortedColumnIndex(), ","));
             }
+            else
+            {
+                CollectionUtils.addAll(sortedColumns, StringUtils.split("1", ","));
+            }
         }
         catch (Throwable tx)
         {
@@ -1057,8 +1061,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         PortletMapClass portletMapClass = null;
         try
         {
-            portletMapClass = FetchRoles.getPortletMapClass(getPortletId(serviceContext.getRequest()),
-                    serviceContext.getRequest(), user);
+            portletMapClass = FetchRoles.getPortletMapClass(getPortletId(serviceContext.getRequest()), serviceContext.getRequest(), user);
             Map<String, String> portletFieldAttrMap = portletMapClass.getPortletFieldAttrMap();
             if (portletFieldAttrMap.get(fldName) != null && !portletFieldAttrMap.get(fldName).equals(StringPool.BLANK))
                 return portletFieldAttrMap.get(fldName);
