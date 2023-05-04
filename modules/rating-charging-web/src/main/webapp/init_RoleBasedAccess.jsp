@@ -1,34 +1,32 @@
 <%@page import="com.alepo.se.taglib.util.FetchRoles"%>
 <%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <%@page import="com.alepo.se.taglib.util.PortletMapClass"%>
-<%!
-	PortletMapClass portletMapClass = null;
+<%!PortletMapClass portletMapClass = null;
     Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();%>
 <%
-    if (request.getSession().getAttribute("filterKey") == null) {
-		Map searchMap = new HashMap();
-		searchMap.put("customerId", new ArrayList());
-		searchMap.put("recId", new ArrayList());
-		request.getSession().setAttribute("filterKey", searchMap);
-	}
-	Map search = (Map) request.getSession().getAttribute("filterKey");
-	if (search.get("customerId") == null) {
-		search.put("customerId", new ArrayList());
-	}
-	if (search.get("recId") == null) {
-		search.put("recId", new ArrayList());
-	}
-	String sourcePage =  ParamUtil.getString(request, "sourcePage","");
-	String portletResource = ParamUtil.getString(request, "portletResource","");
-	//TODO: To be commented
-	String portletNameVar = portletResource;
-	if(!"op-permission".equalsIgnoreCase(sourcePage)){
-	    portletNameVar = portletResource + "5231";
-	}
-
-	portletMapClass = FetchRoles.getPortletMapClass(portletNameVar, request, user);
-	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+    String star = "<font color=\"red\">*</font>";
+    String req = " class=\"required\" ";
+    if (request.getSession().getAttribute("filterKey") == null)
+    {
+        Map searchMap = new HashMap();
+        searchMap.put("customerId", new ArrayList());
+        searchMap.put("recId", new ArrayList());
+        request.getSession().setAttribute("filterKey", searchMap);
+    }
+    Map search = (Map) request.getSession().getAttribute("filterKey");
+    if (search.get("customerId") == null)
+    {
+        search.put("customerId", new ArrayList());
+    }
+    if (search.get("recId") == null)
+    {
+        search.put("recId", new ArrayList());
+    }
+    String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
+    portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
+    roleMap = portletMapClass.getRoleMap();
 %>
+
 <%!public boolean isShowable(String fldName)
     {
         if (getDisplay(fldName).contains("none"))
@@ -89,3 +87,5 @@
         else
             return "";
     }%>
+
+
