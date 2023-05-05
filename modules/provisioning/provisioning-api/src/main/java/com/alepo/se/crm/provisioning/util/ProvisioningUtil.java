@@ -518,6 +518,7 @@ public class ProvisioningUtil
         proLog.setErrorCode((int) statusCode);
         proLog.setErrorMessage(statusMessage.toUpperCase() + ", operationName: " + provisioningCommandVO.getOperationName());
         proLog.setLastProvisionedDate(currentDate);
+        proLog.setDateOfProvisioning(currentDate);
         // Unique random UUID
         proLog.setProvisioningTransactionId(provisioningCommandVO.getProvisioningTransactionID());
         proLog.setRetryCount(provisioningCommandVO.getRetryCount());
