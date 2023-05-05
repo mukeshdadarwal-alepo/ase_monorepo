@@ -17,8 +17,8 @@
 	deleteCugMembersURL.setParameter("CMD", "deleteCUGMembers");
 	deleteCugMembersURL.setParameter("ENTITY",CUGMembers.class.getName());
 %>
-
-<script>	
+<script>
+	
 	function addNameToUrl()
 	{
 		var url = "<%= addURL%>";
@@ -27,14 +27,12 @@
 		modalPopup('<liferay-ui:message key="Add_CUG_Member" />', url,'390','330');
 	}
 	
-	function getCugId()
-	{
-		var val = $("#cugIdAdded").val()==""?-1:$("#cugIdAdded").val();
-		return val;
-	}
-	
-	function getAppFilter(formId, data){
-		data['appFilter']="table.cugmember.cugId:"+ getCugId();
+	function filterCugMembers(formId, data){
+		var cugId = document.getElementById('cug').value;
+		if(cugId != "")
+			data['appFilter']="table.cugmember.cugId:"+ cugId;
+		else
+			data['appFilter']="table.cugmember.cugId:"+ "-1";
  	}
 </script>
 
@@ -48,12 +46,12 @@
 	entityClass="<%=CUGMembers.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	beforecallbackfunction="getAppFilter"	
+	beforecallbackfunction="filterCugMembers"	
 	addVisible="false" 
 	deleteVisible="false" >
 	
 	<fnrender columnIndex="2"> 
-		return "<input type='checkbox' name='deleteItem1'" +  " value='cugId="+row['cugId']+",msisdnNumber="+row['msisdnNumber']+"'"+"
+		return "<input type='checkbox' name='deleteItem1'" +  " value='cugId="+row['cugId']+"@@msisdnNumber="+row['msisdnNumber']+"'"+"
 		onClick=\"checkAllRev('deleteItem1','check','delete-button','oTableCugMember-table');\" />"
 	</fnrender>
 	
@@ -63,7 +61,7 @@
 		<%}else{%>
 		     <alepo-core:button id="add-button" class="add-button" languageKey="CUGMEMBER_ADD_CUGMEMBER" onClick="addNameToUrl();" dependson="add-cugmember-button"></alepo-core:button>
 		<%} %>
-		 <input class="delete-button" type="Button" value="<liferay-ui:message key="CUGMEMBER_DELETE_CUGMEMBER"/>"
+		 <input class="delete-button oTableCugMember_delete-button" type="Button" value="<liferay-ui:message key="CUGMEMBER_DELETE_CUGMEMBER"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteCugMembersURL.toString()%>', oTableCugMember,'','','json','deleteItem1','');"
 		style="display: none;" />
 	</actionHTML>

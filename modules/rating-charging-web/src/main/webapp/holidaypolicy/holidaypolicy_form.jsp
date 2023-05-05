@@ -43,7 +43,7 @@
 	    $('.add-button').removeAttr("disabled");
 	    $("#holidayPolicyName").attr('readonly','readonly');
 	    jQuery("label[for='holidayPolicy']").html($("#holidayPolicyName").val());
-	    oTablePublicHolidays.fnDraw(true);
+	    oTablePublicHolidays.draw(true);
 	}
 </script>
 
