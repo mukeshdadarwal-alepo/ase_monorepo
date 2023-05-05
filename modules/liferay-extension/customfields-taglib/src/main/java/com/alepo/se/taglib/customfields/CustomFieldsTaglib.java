@@ -205,7 +205,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 break;
             }
             case "Plan" : {
-                fqdnClassName = "Plan";
+                fqdnClassName = "com.alepo.se.crm.pc.model.Plan";
                 break;
             }
             case "Subscriber" : {
