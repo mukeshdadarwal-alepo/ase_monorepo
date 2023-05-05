@@ -125,8 +125,8 @@
  	
  	<actionHTML>
  		<input id="add-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
-    	<input id="changepriority-button" class="update-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('Change Priority','<%=changePriorityURL %>','400','500');" />
-	    <input class="view-button"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('View LUA','<%=viewURL.toString()%>','700','700');"  />
+    	<input id="changepriority-button" class="update-button" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','400','500');" />
+	    <input class="view-button"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','700','700');"  />
     </actionHTML>
 		
 </alepo-datatable:datatable>
