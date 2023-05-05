@@ -229,7 +229,10 @@ public class GenericPortlet extends MVCPortlet
             DelegateContext ctx = createContext(actionRequest);
             ctx.getKeyparamMap().remove(multipleParamName);
             overrideDeleteContext(ctx, pKey);
-            processCompositePrimaryKey(ctx, pKey);
+            if(pKey.contains("@@"))
+            {
+            	processCompositePrimaryKey(ctx, pKey);
+            }
             actionResponseClass = processOperation(ctx);
             if (actionResponseClass.getStatusCode() == StatusCodeUtil.getInstance().getStatusCode(operation, AdminErrorCodes.KEY_SUCCESS))
             {
