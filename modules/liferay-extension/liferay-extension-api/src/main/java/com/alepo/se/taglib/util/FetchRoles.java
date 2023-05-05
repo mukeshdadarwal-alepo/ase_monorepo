@@ -7,6 +7,8 @@ import com.alepo.se.extension.model.PortletFieldsPermission;
 import com.alepo.se.extension.model.PortletFieldsTable;
 import com.alepo.se.extension.service.PortletFieldsPermissionLocalServiceUtil;
 import com.alepo.se.extension.service.PortletFieldsTableLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
 import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
@@ -30,6 +32,9 @@ import javax.servlet.http.HttpSession;
 public class FetchRoles
 {
 
+    private static Log _logger = LogFactoryUtil.getLog(FetchRoles.class);
+
+
     /**
      * Returns the portlet map class based on plan, http servlet request and user.
      * 
@@ -41,7 +46,19 @@ public class FetchRoles
      */
     public static PortletMapClass getPortletMapClass(String portletNameSpace, HttpServletRequest request, User user) throws Exception
     {
-        return getPortletMapClass(portletNameSpace, request, user, true);
+        HttpSession session = request.getSession();
+        String nameSpacePortletMap = "PortletMapClass" + portletNameSpace;
+        _logger.info("Getting portlet fields data for portlet : " + portletNameSpace + " in key " + nameSpacePortletMap);
+        if (session.getAttribute(nameSpacePortletMap) == null)
+        {
+            PortletMapClass portletMapClass = getPortletMapClass(portletNameSpace, request, user, true);
+            session.setAttribute(nameSpacePortletMap, portletMapClass);
+            return portletMapClass;
+        }
+        else
+        {
+            return (PortletMapClass) session.getAttribute(nameSpacePortletMap);
+        }
     }
 
 

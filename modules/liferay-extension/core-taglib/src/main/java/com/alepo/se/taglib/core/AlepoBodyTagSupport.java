@@ -5,12 +5,11 @@ package com.alepo.se.taglib.core;
 
 import com.alepo.se.taglib.util.FetchRoles;
 import com.alepo.se.taglib.util.PortletMapClass;
+import com.alepo.se.taglib.util.TagInf;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.theme.PortletDisplay;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
-import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,7 +27,7 @@ import org.apache.commons.lang.StringUtils;
  * body tags.
  */
 @SuppressWarnings("serial")
-public class AlepoBodyTagSupport extends BodyTagSupport
+public class AlepoBodyTagSupport extends BodyTagSupport implements TagInf
 {
 
     /** The _logger. */
@@ -49,7 +48,6 @@ public class AlepoBodyTagSupport extends BodyTagSupport
     public PortletMapClass getAlepoPortletMapClass() throws Exception
     {
         PortletMapClass portletMapClass;
-        String plns1 = getNameSpace();
         HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
         if (request.getSession().getAttribute("filterKey") == null)
         {
@@ -67,48 +65,10 @@ public class AlepoBodyTagSupport extends BodyTagSupport
         {
             search.put("recId", new ArrayList());
         }
-        User user = getUser();
-        portletMapClass = FetchRoles.getPortletMapClass(plns1, request, user);
+        User user = PortalUtil.getUser(request);
+        portletMapClass = FetchRoles.getPortletMapClass(getPortletId(request), request, user);
         roleMap = portletMapClass.getRoleMap();
-        // _logger.info("UserId:" + user.getUserId());
         return portletMapClass;
-    }
-
-
-    /**
-     * Returns the user.
-     *
-     * @return the user
-     */
-    public User getUser()
-    {
-        HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-        ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
-        User user_ = themeDisplay.getUser();
-        return user_;
-    }
-
-
-    /**
-     * Returns the name space.
-     *
-     * @return the name space
-     */
-    public String getNameSpace()
-    {
-        String nameSpace = "";
-        try
-        {
-            HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-            ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
-            PortletDisplay portletDisplay = themeDisplay.getPortletDisplay();
-            nameSpace = portletDisplay.getNamespace();
-        }
-        catch (Exception ex)
-        {
-            _logger.error(ex);
-        }
-        return nameSpace;
     }
 
 

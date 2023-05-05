@@ -11,6 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import javax.servlet.ServletRequest;
 import javax.servlet.jsp.JspException;
 import javax.servlet.jsp.JspWriter;
 import javax.servlet.jsp.tagext.DynamicAttributes;
@@ -85,13 +86,13 @@ public class TextAreaTagHandler extends AlepoBodyTagSupport implements DynamicAt
             }
             if (!StringUtils.isEmpty(requiredClass) && !requiredAppended)
             {
-                out.println("<textarea class='required' id='" + getElementIdentifier() + "'  name='" + getNameSpace() + getName() + "'"
-                        + attributes.toString() + " " + fixedAttr + ">" + str + "</textarea>");
+                out.println("<textarea class='required' id='" + getElementIdentifier() + "'  name='" + getNameSpace(pageContext.getRequest())
+                        + getName() + "'" + attributes.toString() + " " + fixedAttr + ">" + str + "</textarea>");
             }
             else
             {
-                out.println("<textarea id='" + getElementIdentifier() + "'  name='" + getNameSpace() + getName() + "'" + attributes.toString() + " "
-                        + fixedAttr + " >" + str + "</textarea>");
+                out.println("<textarea id='" + getElementIdentifier() + "'  name='" + getNameSpace(pageContext.getRequest()) + getName() + "'"
+                        + attributes.toString() + " " + fixedAttr + " >" + str + "</textarea>");
             }
         }
         catch (Exception e)

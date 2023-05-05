@@ -10,6 +10,7 @@ import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK;
 import com.alepo.se.taglib.util.FetchRoles;
 import com.alepo.se.taglib.util.PortletMapClass;
 import com.alepo.se.taglib.util.RoleBasedAccess;
+import com.alepo.se.taglib.util.TagInf;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
@@ -38,7 +39,7 @@ import org.apache.commons.lang.StringUtils;
  * 
  */
 @SuppressWarnings("serial")
-public class CustomFieldsTaglib extends TagSupport
+public class CustomFieldsTaglib extends TagSupport implements TagInf
 {
 
     /** The entity. */
@@ -133,9 +134,8 @@ public class CustomFieldsTaglib extends TagSupport
                 {
                     plns1 = renderResponse.getNamespace();
                 }
-                User user;
-                user = PortalUtil.getUser(request);
-                PortletMapClass portletMapClass = FetchRoles.getPortletMapClass(plns1, request, user);
+                User user = PortalUtil.getUser(request);
+                PortletMapClass portletMapClass = FetchRoles.getPortletMapClass(getPortletId(request), request, user);
                 RoleBasedAccess roleBasedAccess = new RoleBasedAccess(portletMapClass);
                 JspWriter out = pageContext.getOut();
                 out.println("<div class=\"row px-4\">");
@@ -171,8 +171,8 @@ public class CustomFieldsTaglib extends TagSupport
                                 + entityName + "();return false;\" >Show Less</a></div>");
                 out.println("<script type=\"text/javascript\">" + "function showMoreRows" + entityName + "(){" + "$('#showMoreTable" + entityName
                         + "').removeAttr('style');" + "$('#showMoreDiv" + entityName + "').attr('style','display:none');" + "$('#showLessDiv"
-                        + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName + "').css('margin','5px 20px');return false;" + "}" + ""
-                        + "function showLessRows" + entityName + "(){" + "$('#showMoreTable" + entityName + "').attr('style','display:none');"
+                        + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName + "').css('margin','5px 20px');return false;" + "}"
+                        + "" + "function showLessRows" + entityName + "(){" + "$('#showMoreTable" + entityName + "').attr('style','display:none');"
                         + "$('#showMoreDiv" + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName
                         + "').attr('style','display:none');" + "$('#showMoreDiv" + entityName + "').css('margin','5px 20px');"
                         + "return false;}</script>");
