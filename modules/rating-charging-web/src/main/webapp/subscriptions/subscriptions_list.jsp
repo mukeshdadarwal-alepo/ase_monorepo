@@ -1,4 +1,5 @@
 <%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"%>
 <%
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -88,6 +89,9 @@
 	<searchColumnCriterias columnName="table.S.SUBSCRIPTIONCATEGORY">
         eq=Is,like=Contains
 	</searchColumnCriterias>
+	<searchColumnValues columnName="table.S.SUBSCRIPTIONCATEGORY">
+        <%=SearchCriteriasHelper.getCriteriaByMap(UserCategoryMap, true) %>
+	</searchColumnValues>
 		<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
         eq=Is,like=Contains
 	</searchColumnCriterias>

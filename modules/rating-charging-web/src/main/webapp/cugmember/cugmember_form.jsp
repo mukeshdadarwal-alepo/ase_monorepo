@@ -36,7 +36,7 @@
 								<label><alepo-core:message key="msisdnNumber" dependson="msisdnNumber"/></label>
 							</alepo-core:td>
 							<alepo-core:td>
-								<input type="text" id="msisdnNumberId" name="<portlet:namespace/>msisdnNumber" size="30" maxchars="16" class="digits" />
+								<input type="text" id="msisdnNumberId" name="<portlet:namespace/>msisdnNumber" size="30" maxchars="16" class="digits required" />
 							</alepo-core:td>
 						</alepo-core:tr>
 					</table>
