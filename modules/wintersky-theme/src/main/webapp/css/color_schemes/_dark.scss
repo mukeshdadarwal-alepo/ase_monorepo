@@ -1,2 +1,17 @@
 body.dark { background-color: #561a7b; }
 .dark a { color: #fff; }
+
+//To override css from _default.css file add .dark class for dark theme
+
+.dark .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item), .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-primary:not(.alert-btn):not(.dropdown-item) {
+    color: white;
+    border-color: #296be6;
+    background-color: #296be6 ;
+  }
+  
+  .dark .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover, .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover ,  .login-container .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
+    color: white;
+    border-color: #1c4aca;
+    background-color:  #1c4aca;
+  }
+  

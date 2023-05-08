@@ -1,2 +1,16 @@
 body.light { background-color: #e7e7fe; }
 .light a { color: #66A; }
+
+//To override css from _default.css file add .light class for light theme
+
+.light  .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item), .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-primary:not(.alert-btn):not(.dropdown-item) {
+  color: white;
+  border-color: yellow;
+  background-color: yellow ;
+}
+
+.light .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover, .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover ,  .login-container .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
+  color: white;
+  border-color: #dfc535;
+  background-color:  #dfc535;
+}
