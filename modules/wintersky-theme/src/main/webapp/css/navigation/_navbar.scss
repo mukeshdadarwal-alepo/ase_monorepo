@@ -1,3 +1,5 @@
+@import "variables";
+
 #navbar-wrapper .dropdown-menu {
     margin-top: 0;
 }
@@ -25,7 +27,7 @@
 
 /**  Css for Navbar  */
 #navbar-wrapper .navbar-dark .navbar-nav .nav-link {
-    color: #efefef !important;
+    color: $nav-text-color !important;
     margin: 10px 16px 10px 16px !important;
 }
 
@@ -37,7 +39,7 @@
 
 #navbar-wrapper .nav-item.selected{
     border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-	background-color: #304051 !important;
+	background-color: $nav-dropdown-bgcolor !important;
 }
 #navbar-wrapper .nav-item .dropdown-item{
     padding-top: 15px !important;
@@ -46,7 +48,7 @@
 
 #navbar-wrapper .navbar-nav > li.nav-item:hover {
     border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-    background-color: #304051 !important;
+    background-color: $nav-dropdown-bgcolor !important;
 }
 
 #navbar-wrapper .dropdown-item:focus {
@@ -54,19 +56,19 @@
 }
 
 #navbar-wrapper .dropdown-menu {
-    background-color: #212f3c;
-    border: 1px solid #212f3c;
+    background-color: $nav-bg-color;
+    border: 1px solid $nav-bg-color;
     border-radius: 0rem 0rem 0.25rem 0.25rem !important;
     
     
 }
 #navbar-wrapper .dropdown-item {
-    color: #efefef;
+    color: $nav-text-color;
 }
 
 #navbar-wrapper .dropdown-menu > li a:hover,#navbar-wrapper .dropdown-menu > li.show {
-    background-color: #304051 !important;
-    color: #efefef;
+    background-color: $nav-dropdown-bgcolor !important;
+    color: $nav-text-color;
 }
 #navbar-wrapper .navbar {
     padding: 0px !important;
@@ -77,7 +79,7 @@
 }
 
 #navbar-wrapper .navbar-nav .nav-item,#navbar-wrapper .navbar-nav .nav-item .dropdown {
-    background-color: #212f3c;
+    background-color: $nav-bg-color;
 }
 #navbar-wrapper.navbar-classic.navbar-light {
     border-bottom: none !important;
