@@ -1,43 +1,85 @@
-//Default Root elements of button color override according to new portal
 
-:root {
-  --alepo-btn-primary-background-color: #ff3d57 !important;
-  --alepo-btn-primary-border-color: #ff3d57 !important;
-  --alepo-btn-primary-color: #ffffff !important; 
-  --alepo-btn-primary-hover-background-color: #e23c52 !important;
-  --alepo-btn-primary-hover-border-color: #e23c52 !important;
-  --alepo-btn-primary-hover-color: #ffffff !important;
+body {
+	header {
+		.field-wrapper {
+			position: absolute;
+			right: 4px;
+			top: 2px;
+
+			a {
+				color: var(--alepo-background-white);
+			}
+		}
+
+		.field-wrapper,
+		.form-group {
+			margin-bottom: 0;
+		}
+
+		.portlet {
+			margin-bottom: 0;
+
+			&:hover {
+				z-index: 1034;
+			}
+		}
+
+		.search-input {
+			font-size: 0.88rem;
+			padding: 0.28rem 2rem 0.28rem 1rem;
+		}
+
+		.text-default {
+			color: #6b6c7e;
+			font-weight: 600;
+		}
+
+		.user-personal-bar {
+			.fieldset {
+				position: relative;
+			}
+
+			.user-avatar-link .panel-notifications-count {
+				right: calc(100% - 0.75rem);
+				top: -0.35rem;
+			}
+		}
+	}
+
+	.user-avatar-link {
+		display: block;
+		position: relative;
+
+		.panel-notifications-count {
+			display: block;
+			margin: 0;
+			max-width: none;
+			position: absolute;
+			right: calc(100% - 0.7rem);
+			top: -0.4rem;
+		}
+
+		.text-default {
+			align-items: center;
+			display: flex;
+
+			.user-full-name {
+				margin-left: 0.5rem;
+
+				@include media-breakpoint-down(xs) {
+					display: none;
+				}
+			}
+		}
+	}
+
+	.ui-datepicker-trigger {
+		width: 30px;
+		height: 30px;
+		margin-top: 5px;
+	}
 }
 
-:root {
-  --alepo-btn-outline-primary-border-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
-  --alepo-btn-outline-primary-hover-border-color: #ff3d57 !important;
-  --alepo-btn-outline-primary-hover-color: #ff3d57 !important;
-}
-
-:root {
-  --alepo-btn-secondary-background-color: #ffffff !important;
-  --alepo-btn-secondary-border-color: #ff3d57 !important;
-  --alepo-btn-secondary-color: #ff3d57 !important;
-  --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
-  --alepo-btn-secondary-hover-border-color: #ff3d57 !important;
-  --alepo-btn-secondary-hover-color: #ff3d57 !important;
-}
-
-:root {
-  --alepo-btn-outline-secondary-border-color: #ff6d81 !important;
-  --alepo-btn-outline-secondary-color: #ff3d57 !important;
-  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6 !important;
-  --alepo-btn-outline-secondary-hover-border-color: #fd6b7f !important;
-  --alepo-btn-outline-secondary-hover-color: #ff6d81 !important;
-}
-
-:root {
-  --btn-link-color: #0b5fff;
-  --btn-link-hover-color: #004ad7;
-}
 //button Primary CSS
 
 .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item), .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-primary:not(.alert-btn):not(.dropdown-item) {
@@ -163,7 +205,7 @@
 //Secondary Outline button color
 .aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-secondary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-secondary:not(.alert-btn):not(.dropdown-item) {
   color: var(--alepo-btn-secondary-color);
-  border-color: var(--alepo-btn-secondary-border-colo);
+  border-color: var(--alepo-btn-secondary-border-color);
   background-color: var(--alepo-btn-secondary-background-color);
 }
 .aleposewrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):hover , .notificationwrapper .btn-secondary:not(.alert-btn):not(.dropdown-item):hover , .login-container .btn-secondary:not(.alert-btn):not(.dropdown-item):hover {
@@ -213,7 +255,7 @@
     min-height: 60px;
     margin-left: 20px;
     margin-right: 20px;
-    background: #ffffff;
+    background: var(--alepo-background-white);
 }
 
 
@@ -223,15 +265,15 @@
 
 
 #alepo-tabs .ui-state-hover a,#alepo-tabs .ui-state-hover a:hover,#alepo-tabs .ui-state-hover a:link,#alepo-tabs .ui-state-hover a:visited,#alepo-tabs .ui-state-focus a,#alepo-tabs .ui-state-focus a:hover,#alepo-tabs .ui-state-focus a:link,#alepo-tabs .ui-state-focus a:visited,#alepo-tabs a.ui-button:hover,#alepo-tabs a.ui-button:focus {
-    color: #ff3d57 !important;
+    color: var(--alepo-btn-primary-background-color) !important;
 }
 
 #alepo-tabs .ui-state-hover,#alepo-tabs .ui-widget-content .ui-state-hover,#alepo-tabs .ui-widget-header .ui-state-hover,#alepo-tabs .ui-state-focus,#alepo-tabs .ui-widget-content .ui-state-focus,#alepo-tabs .ui-widget-header .ui-state-focus,#alepo-tabs .ui-button:hover,#alepo-tabs .ui-button:focus {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-tabs .ui-state-active,#alepo-tabs .ui-widget-content .ui-state-active,#alepo-tabs .ui-widget-header .ui-state-active,#alepo-tabs a.ui-button:active,#alepo-tabs .ui-button:active,#alepo-tabs .ui-button.ui-state-active:hover {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-tabs .ui-tabs .ui-tabs-nav li {
@@ -239,25 +281,25 @@
 }
 
 #alepo-tabs .ui-tabs .ui-tabs-nav li.ui-tabs-active {
-    border-bottom: 4px solid #ff3d57 !important;
+    border-bottom: 4px solid var(--alepo-btn-primary-background-color) !important;
 }
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button,#alepo-tabs html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
     border: none;
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
     border: none !important;
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-tabs .ui-tabs-active.ui-state-active{
-	border-bottom: 4px solid #ff3d57 !important;
+	border-bottom: 4px solid var(--alepo-btn-primary-background-color) !important;
 }
 
 #alepo-tabs .ui-state-active a,#alepo-tabs .ui-state-active a:link,#alepo-tabs .ui-state-active a:visited {
-    color: #ff3d57 !important;
+    color: var(--alepo-btn-primary-background-color) !important;
 }
 
 #alepo-left-tabs .ui-widget-header {
@@ -280,11 +322,11 @@
 }
 
 #alepo-left-tabs .ui-state-hover,#alepo-left-tabs .ui-widget-content .ui-state-hover,#alepo-left-tabs .ui-widget-header .ui-state-hover,#alepo-left-tabs .ui-state-focus,#alepo-left-tabs .ui-widget-content .ui-state-focus,#alepo-left-tabs .ui-widget-header .ui-state-focus,#alepo-left-tabs .ui-button:hover,#alepo-left-tabs .ui-button:focus {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-left-tabs .ui-state-active,#alepo-left-tabs .ui-widget-content .ui-state-active,#alepo-left-tabs .ui-widget-header .ui-state-active,#alepo-left-tabs a.ui-button:active,#alepo-left-tabs .ui-button:active,#alepo-left-tabs .ui-button.ui-state-active:hover {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
 }
 
 #alepo-left-tabs .ui-tabs .ui-tabs-nav li {
@@ -297,7 +339,7 @@
 }
 
 #alepo-left-tabs .ui-state-default,#alepo-left-tabs .ui-widget-content .ui-state-default,#alepo-left-tabs .ui-widget-header .ui-state-default,#alepo-left-tabs .ui-button,#alepo-left-tabs html .ui-button.ui-state-disabled:hover,#alepo-left-tabs html .ui-button.ui-state-disabled:active {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
     border-bottom: 2px solid #e4e7ec !important;
     border-top: none !important;
     border-right: 2px solid #e4e7ec !important;
@@ -305,7 +347,7 @@
 }
 
 #alepo-left-tabs .ui-state-default,#alepo-left-tabs .ui-widget-content .ui-state-default,#alepo-left-tabs .ui-widget-header .ui-state-default,#alepo-left-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#alepo-left-tabs html .ui-button.ui-state-disabled:active {
-    background: #ffffff !important;
+    background: var(--alepo-background-white) !important;
     margin: 0px;
 }
 
@@ -318,7 +360,7 @@
 
 #alepo-left-tabs .ui-state-active a,#alepo-left-tabs .ui-state-active a:link,#alepo-left-tabs .ui-state-active a:visited {
     color: #a2a2a2 !important;
-    background-color: #ffffff !important;
+    background-color: var(--alepo-background-white) !important;
     border-right: none;
 }
 
@@ -494,11 +536,11 @@ padding-top: 20px;
 /**  Code to override white background on all pages  */
 
 .flex-fill {
-  background-color: #f2f4f5 !important;
+  background-color: var(--alepo-background) !important;
 }
 
 .navbar-classic {
-  background-color: #f2f4f5 !important;
+  background-color: var(--alepo-background) !important;
 }
 
 @media (min-width: 950px) {
@@ -519,7 +561,7 @@ padding-top: 20px;
 }
 
 .aleposewrapper a:hover , .notificationwrapper a:hover , .login-container a:hover {
-    color: #e2364d;
+    color: var(--link-hover);
     text-decoration: none;
 }
 
@@ -536,15 +578,15 @@ padding-top: 20px;
 	padding-bottom: 20px;
 }
 a.generic-text-color{
-	color:#424242;
+	color:var(--generic-text-color);
 }
 
 a.generic-text-color:hover{
-	color:#424242;
+	color: var(generic-text-color);
 }
 
 label{
-	color:#424242;
+	color: var(generic-text-color);
 }
 
 .lic-popup{
@@ -639,9 +681,9 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 
 .form-control:focus, .form-control.focus {
     background-color: var(--alepo-btn-primary-color);
-    border-color: #212f3c !important;
+    border-color: var(--nav-bg-color) !important;
     box-shadow: none;
-    color: #272833;
+    color: var(--alepo-footer-text-color);
     outline: 0;
 }
 
@@ -757,7 +799,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item):active {
-    color: #ffffff;
+    color: var(--alepo-background-white);
     border-color: var(--alepo-btn-secondary-hover-border-color);
     background-color: var(--alepo-btn-secondary-hover-border-color);
 }
@@ -765,7 +807,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
     color: var(--alepo-btn-secondary-color);
     border-color: var(--alepo-btn-secondary-border-color);
-    background-color: #ffffff;
+    background-color: var(--alepo-background-white);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn:active:focus, .btn.active:focus {
@@ -789,7 +831,7 @@ border-bottom: 2px solid #f3f3f3;
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
-    color: #ff3d57 !important;
+    color: var(--alepo-btn-primary-background-color) !important;
 }
 
 .vertical-bar{
@@ -806,14 +848,14 @@ border-bottom: 2px solid #f3f3f3;
 }
 
 #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet .btn-secondary:not(.alert-btn):not(.dropdown-item):hover {
-    border-color: #ffffff !important;
-    background-color: #ffff !important;
+    border-color: var(--alepo-background-white) !important;
+    background-color: var(--alepo-background-white) !important;
 }
 
 #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
-    color: #424242;
-    border-color: #ffffff !important;
-    background-color: #ffffff !important;
+    color: var(generic-text-color);
+    border-color: var(--alepo-background-white) !important;
+    background-color: var(--alepo-background-white) !important;
 }
 
 .aleposewrapper .multiSelectOptions,.aleposewrapper .multiSelectConfirmation ,
@@ -845,7 +887,7 @@ border-bottom: 2px solid #f3f3f3;
 
 .nav_ht{
     height: 60px;
-    background-color: #ffffff !important;
+    background-color: var(--alepo-background-white) !important;
 }
 
 .lang_ht{
@@ -875,46 +917,260 @@ border-bottom: 2px solid #f3f3f3;
 
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item) {
   color: var(--alepo-btn-primary-color);
-  border-color: #838383;
-  background-color: #838383;
+  border-color: var(--datatable-pagination);
+  background-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
   color: var(--alepo-btn-primary-hover-color);
-  border-color: #838383;
-  background-color: #838383;
+  border-color: var(--datatable-pagination);
+  background-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):focus, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item).focus 
  {
   color: var(--alepo-btn-primary-hover-color);
-  border-color: #838383;
-  background-color: #838383;
+  border-color: var(--datatable-pagination);
+  background-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):active
 {
   color: var(--alepo-btn-primary-hover-color);
-  border-color: #838383;
-  background-color: #838383;
+  border-color:  var(--datatable-pagination);
+  background-color: var(--datatable-pagination);
 }
 
 //Pagination Button outline Primary css
 
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item){
-  color: #838383;
-  border-color: #838383;
+  color: var(--datatable-pagination);
+  border-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
-  color: #838383;
-  border-color: #838383;
+  color: var(--datatable-pagination);
+  border-color: var(--datatable-pagination);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):active {
-  color: #838383;
-  border-color: #838383;
+  color: var(--datatable-pagination);
+  border-color: var(--datatable-pagination);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):disabled, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item).disabled{
-  color: #838383;
-  border-color: #838383;
+  color: var(--datatable-pagination);
+  border-color: var(--datatable-pagination);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
 }
 
+.btn-group+.info-panel {
+	@include media-breakpoint-up(sm) {
+		top: auto;
+	}
+}
+
+#footer {
+	background-color: $complementary-color;
+	color:  var(--alepo-footer-text-color);
+
+	>.container {
+		padding-bottom: 3rem;
+		padding-top: 3rem;
+	}
+}
+
+#alepo-systemconfiguration-form input.form-control {
+	width: 90% !important;
+}
+
+.yui3-widget-hd.modal-header {
+	color: var(generic-text-color);
+    border-color: #d9dddf;
+	background: var(--alepo-btn-primary-color);
+    background-position-x: -1px;
+}
+
+
+.loadingdiv {
+	background-image: url(/o/alepo-theme/images/ase/loading.gif);
+	height: 100px;
+	background-repeat: no-repeat;
+	background-position: center;
+}
+
+.savebuttonimg {
+	background: url("/o/alepo-theme/images/ase/Database.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.addbuttonimg {
+	padding-right: 15px;
+	padding-left: 25px !important;
+	background: url("/o/alepo-theme/images/ase/Create.png") 5px 50% no-repeat scroll;
+}
+
+.resetbuttonimg {
+	background: url("/o/alepo-theme/images/ase/Sync.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.trash-button,
+#trash-button {
+	background: url("/o/alepo-theme/images/ase/Trash.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.hide-searchbuttonimg {
+	background: url("/o/alepo-theme/images/ase/minimize.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.import-exportbuttonimg {
+	background: url("/o/alepo-theme/images/ase/Script.png") 5px 50% no-repeat scroll;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.editbuttonimg {
+	background: url('/o/alepo-theme/images/ase/Modify.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.cancel-buttonimg {
+	background: url('/o/alepo-theme/images/ase/Cancel_.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.searchbuttonimg {
+	background: url('/o/alepo-theme/images/ase/Find.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.updatebuttonimg {
+	background: url('/o/alepo-theme/images/ase/Update.png') no-repeat scroll 5px 50%;
+	padding-right: 15px;
+	padding-left: 25px !important;
+}
+
+.view-buttonimg {
+	background: url('/o/alepo-theme/images/ase/Text.png') no-repeat scroll 5px 50%;
+	padding-left: 25px !important;
+}
+
+
+/**  Color scheme specific css  starts here */
+
+.pb-3 .container-fluid {
+	background-color: var(--nav-bg-color);
+    padding-left: 15px;
+    margin-bottom: 5px;
+}
+
+/***************************************************************************/
+/**               Generic CSS for all color schems                         */
+/***************************************************************************/
+.aleposewrapper fieldset {
+	padding: 10px;
+	border: 2px solid #eaeced;
+	display: block;
+	position: relative;
+	margin-bottom: 15px;
+    margin-top: 10px;
+    margin-left: 0px;
+	margin-inline-start: 2px;
+	margin-inline-end: 2px;
+	padding-block-start: 0.35em;
+	padding-inline-start: 0.75em;
+	padding-inline-end: 0.75em;
+	padding-block-end: 0.625em;
+	min-inline-size: min-content;
+	border-radius: 0px;
+}
+
+.aleposewrapper legend {
+	cursor: pointer;
+	text-align: left;
+	color: #474747;
+	display: block;
+	padding-inline-start: 2px;
+	padding-inline-end: 2px;
+	border-width: initial;
+	border-style: none;
+	border-color: initial;
+	border-image: initial;
+	width: auto;
+	font-size: 14pt;
+}
+//For sticky Menu at the top  to attch to pb-3
+.sticky {
+	position: fixed;
+	top: 50px;
+	width: 100%;
+	max-height: 50px;
+	height: 50px;
+	z-index: 1000
+}
+
+.dataTables_paginate .btn {
+	margin-right: 0px;
+	margin-left: 0px;
+	border-radius: 0px;
+}
+
+.pb-3,
+.py-3 {
+	padding-bottom: 0 !important;
+	padding-top: 0 !important;
+}
+
+.portlet-breadcrumb .portlet {
+	margin-bottom: 0px !important;
+}
+.emssearch input[type='text']{
+	width: 100%;
+}
+.emssearch select{
+	width: 100%;
+}
+
+#footer > .container {
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+#footer {
+    background-color: var(--alepo-background-white);
+    box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);
+}
+.license_expiration_message{
+	font-weight: 500;
+	color:  var(--alepo-footer-text-color) ;
+}
+input.dateTime  {
+    text-align: left !important;
+    background-image: url("/o/alepo-theme/images/ase/calendar.png");
+    background-position: right center;
+    background-repeat: no-repeat;
+    padding-right: 18px;
+    background-size: 25px 25px;
+    cursor: pointer;
+  }
+
+.layout-content{ 
+	background-color: var(--alepo-background) !important;
+}
+
+.emssearch .btn:focus, .btn.focus {
+    box-shadow: none;
+   }
+.footer-text-color{
+	color:  var(--alepo-footer-text-color) ;
+}
+#footer a:hover{
+	color: var(--link-hover);
+    text-decoration: none;
+}
