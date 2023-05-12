@@ -9,6 +9,7 @@ import com.alepo.stateful.exception.ImproperConfigurationException;
 import com.alepo.stateful.exception.NoTransitionDefinedException;
 import com.alepo.stateful.exception.NoTransitionPossibleExeption;
 import com.alepo.stateful.exception.TargetStateMisMatchException;
+import com.liferay.portal.kernel.model.BaseModel;
 
 import java.util.HashSet;
 import java.util.List;
@@ -45,8 +46,9 @@ public abstract class StateFul<M, S extends Enum<?>, E extends Enum<?>>
     @SuppressWarnings("unchecked")
     public StateFul(M m, Class<?> clas)
     {
-        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(clas);
         _entity = m;
+        BaseModel baseModel = (BaseModel) _entity;
+        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(baseModel.getModelClass());
     }
 
 
@@ -65,7 +67,8 @@ public abstract class StateFul<M, S extends Enum<?>, E extends Enum<?>>
     public StateFul()
     {
         _entity = (M) this;
-        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(_entity.getClass());
+        BaseModel baseModel = (BaseModel) _entity;
+        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(baseModel.getModelClass());
     }
 
 
@@ -73,7 +76,8 @@ public abstract class StateFul<M, S extends Enum<?>, E extends Enum<?>>
     public StateFul(M entity)
     {
         _entity = (M) entity;
-        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(_entity.getClass());
+        BaseModel baseModel = (BaseModel) _entity;
+        _configExecutor = (StateConfigExecutor<M, Enum<?>, Enum<?>>) ConfigFactory.getConfig(baseModel.getModelClass());
     }
 
 
