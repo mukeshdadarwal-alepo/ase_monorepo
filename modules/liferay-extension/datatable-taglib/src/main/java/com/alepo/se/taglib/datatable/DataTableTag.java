@@ -357,6 +357,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         if (searchColumnValues.containsKey(searchColumnName))
                         {
                             String searchValue = GetterUtil.getString(searchColumnValues.get(searchColumnName)).trim();
+                            searchValue = searchValue.replace(StringPool.COMMA_AND_SPACE, "-commaandspace-");
                             String multipleText = StringPool.BLANK;
                             if (searchValue.startsWith("[multiselect]"))
                             {
@@ -374,10 +375,13 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                             }
                             selectValueText = new StringBuilder(String.format("<select class=\"search %s\" %s name=\"%s\" searchCondition=\"%s\" %s>",
                                     searchClass, multipleText, searchColumnName, searchColumnId, hiddenTextTmp));
+                            
                             String values[] = StringUtils.split(searchValue, ",");
                             for (String value : values)
                             {
+                            	
                                 String optVal[] = GetterUtil.getString(value).split("=", -1);
+                                optVal[1] = optVal[1].replace("-commaandspace-" , StringPool.COMMA_AND_SPACE);
                                 selectValueText.append(String.format("<option value=\"%s\">%s</option>", optVal[0], optVal[1]));
                             }
                             selectValueText.append("</select>");
