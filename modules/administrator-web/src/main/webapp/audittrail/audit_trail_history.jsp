@@ -34,7 +34,7 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 	jQuery(document).ready(function() {
 		oTableAuditTrail = jQuery('#alepo-audittrail-table').DataTable({
 			"sPaginationType": "full_numbers",
-			"sDom": '<"alptabletop"lB>rtip<"alptablebottom">',
+			"sDom": '<"alptabletop"l>rtip<"alptablebottom">',
 			"autoWidth": false,
 			"order": [[ 1, "asc" ]]
 		});

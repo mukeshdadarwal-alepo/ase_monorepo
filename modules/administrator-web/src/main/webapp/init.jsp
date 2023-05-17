@@ -24,7 +24,7 @@
 <%@page import="org.hibernate.criterion.Projections"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
-<%@page import="java.text.DateFormat"%>
+<%@page import="java.text.*"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
 <!-- Application Dependancies -->
