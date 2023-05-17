@@ -657,7 +657,7 @@ function getOperations(operationName,start,end){
 		);
 	if(operationName !=""){
 		aoLData.push(
-			{ "name": "searchColumns", 		"value": "table.pipelineoperations.operationName"},
+			{ "name": "searchColumns", 		"value": "table.UPPER(pipelineoperations.operationName)"},
 			{ "name": "searchValues", 		"value": ""+operationName},
 			{ "name": "searchConditions", 	"value": "like"}
 		);	

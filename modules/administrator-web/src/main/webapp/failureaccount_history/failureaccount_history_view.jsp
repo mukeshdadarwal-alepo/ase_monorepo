@@ -34,7 +34,7 @@
 		table.operationserrorhistory.EVENTLOGINDEX,
 		[d]table.operationserrorhistory.eventdate,
 		table.operationserrorhistory.transactionID,
-		table.operationserrorhistory.instanceID
+		table.operationserrorhistory.instanceID,
 		null"
 	searchColumns="
 		[d]table.operationserrorhistory.eventdate,
