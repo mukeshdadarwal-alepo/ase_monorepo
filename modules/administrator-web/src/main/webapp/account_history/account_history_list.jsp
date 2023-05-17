@@ -91,7 +91,7 @@ $(document).ready(function() {
 		table.operationshistory.userIndex,
 		[ip]table.operationshistory.sourceIp,
 		table.operationshistory.transactionId,
-		table.operationshistory.instanceId
+		table.operationshistory.instanceId,
 		null"
 	searchColumns="
 		table.OPERATIONSHISTORY.SOURCE,
