@@ -86,7 +86,7 @@
 				</td>
 	<%	} %>
 				<td  width="33%">
-					<textarea readonly wrap="off" id="attributeListField" name="<portlet:namespace/>avplist" style="border:#ddd 1px solid;height:300px;width:100%;"></textarea>
+					<textarea readonly wrap="off" id="attributeListField" class="required" name="<portlet:namespace/>avplist" style="border:#ddd 1px solid;height:300px;width:100%;"></textarea>
 					<br/>
 					<br/>
 					<div style="text-align: right"><a href="#" onclick="return clearAVPField();">Clear Field</a> </div>
