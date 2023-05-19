@@ -188,7 +188,7 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            SchedulerEngineHelperUtil.unschedule(jobName, GROUPNAME, StorageType.PERSISTED);
+            SchedulerEngineHelperUtil.delete(jobName, GROUPNAME, StorageType.PERSISTED);
         }
         catch (Exception e)
         {
