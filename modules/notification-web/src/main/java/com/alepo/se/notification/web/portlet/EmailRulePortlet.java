@@ -21,6 +21,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.scheduler.SchedulerException;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.util.Calendar;
 import java.util.Date;
@@ -116,7 +117,7 @@ public class EmailRulePortlet extends GenericCRUDPortlet
     {
         ActionResponseClass response = new ActionResponseClass(9999, "Request not processed");
         JSONObject json = JSONFactoryUtil.createJSONObject();
-        String[] primaryKeys = req.getParameterValues("deleteItem[]");
+        String[] primaryKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         try
         {
             if (primaryKeys != null && primaryKeys.length != 0)

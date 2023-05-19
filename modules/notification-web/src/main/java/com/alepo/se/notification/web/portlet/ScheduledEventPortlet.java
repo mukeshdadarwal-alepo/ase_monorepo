@@ -20,6 +20,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.IOException;
@@ -169,7 +170,7 @@ public class ScheduledEventPortlet extends GenericPortlet
      */
     public ActionResponseClass processScheduleDelete(ActionRequest req, Class<?> entity) throws Exception
     {
-        String[] pKeys = req.getParameterValues("deleteItem[]");
+        String[] pKeys = ParamUtil.getStringValues(req, "deleteItem[]");
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         parameterMap.put("pKeys", pKeys);
         if (pKeys != null && pKeys.length != 0)
