@@ -148,7 +148,6 @@ public final class NotificationSchedulerFactory
     {
         try
         {
-            boolean registered = MessageBusUtil.getDestination(DESTINATION_NAME).isRegistered();
             List<SchedulerRequestNotification> list = new ArrayList<SchedulerRequestNotification>();
             List<SchedulerResponse> scheduledJobs = SchedulerEngineHelperUtil.getScheduledJobs(GROUPNAME, StorageType.PERSISTED);
             for (SchedulerResponse request : scheduledJobs)
