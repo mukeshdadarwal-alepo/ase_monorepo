@@ -29,7 +29,7 @@ public class QueryBuilderHepler
     {
         Pattern IMPORT_PAGE_PATTERN1 = Pattern.compile("group_concat\\((.*?)\\)");
         Matcher matcher = IMPORT_PAGE_PATTERN1.matcher(query);
-        String finalColumnName = "LISTAGG(REPL1, ',') WITHIN GROUP (ORDER BY REPL1) REPL2";
+        String finalColumnName = "LISTAGG(REPL1, ',') WITHIN GROUP (ORDER BY REPL1) AS REPL2";
         if (matcher.find())
         {
             String queryReplSubString = matcher.group(0);
