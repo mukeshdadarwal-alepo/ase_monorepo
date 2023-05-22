@@ -10,7 +10,6 @@ function fillServiceParameterValue(reatingId,eleID){
 	console.log('reatingId :',reatingId,'eleID : ',eleID);
 	jQuery('#service-renderer').val(reatingId);
 	$('#alepo-serviceparameters-fm #defaultValue').val(reatingId);
-	window.opener.document.getElementById('defaultValue').innerHTML = reatingId;
 	//$('.oTableCUG-cancel-button').click();
 	Liferay.Util.getWindow('listsPopup').destroy();
 }
