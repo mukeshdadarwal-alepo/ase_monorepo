@@ -10,10 +10,7 @@ function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, user
 	$('.cancel-button').click(function(){ 
 		$('#preferences-dialog').dialog('close');
 	});
-	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
-	$('.dataTables_paginate').addClass('btn-group btn-group-toggle');
-	$('.paginate_button').addClass('btn btn-outline-primary btn-sm').removeClass('paginate_button');
-	$('.btn-group-toggle .current').removeClass('btn-outline-primary').addClass('btn-primary');
+	loadInnerDatatableCss();
 	
 	var dtTable = $('#' + tableId).DataTable();
 	//
@@ -67,6 +64,13 @@ function showHideColumn(checkBoxElement,tableId,index){
 	var isChecked = $(checkBoxElement).prop('checked');
 	var dtTable = $('#' + tableId).DataTable();
 	dtTable.column( index ).visible(isChecked, isChecked );
+}
+
+function loadInnerDatatableCss(){
+	$('.dt-button').removeClass('dt-button').addClass('btn btn-outline-primary btn-sm');
+	$('.dataTables_paginate').addClass('btn-group btn-group-toggle');
+	$('.paginate_button').addClass('btn btn-outline-primary btn-sm').removeClass('paginate_button');
+	$('.btn-group-toggle .current').removeClass('btn-outline-primary').addClass('btn-primary');
 }
 
 function toggelSearchColumn(tableId,index){
