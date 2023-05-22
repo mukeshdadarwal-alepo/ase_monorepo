@@ -271,7 +271,7 @@ var titleLength = '';
  	</fnrender>
 
 	<actionHTML>
-		<input id="deleteButton" type="Button" class="delete-button"
+		<input id="deleteButton" type="Button" class="delete-button float-right"
 			value="<liferay-ui:message key="EVENT_DELETE"/>"
 			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableEvent,'oTableEvent-list','','json');"  style="display: none;"/>
 	</actionHTML> 
