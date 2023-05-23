@@ -40,49 +40,46 @@
 	});
 
 </script>
-<form id="alepo-publicholidays-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">	
+<div class="container-fluid">
+    <form id="alepo-publicholidays-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">	
 	<input type="hidden" name="<portlet:namespace/>publicHolidayIndex" value="<%=publicHolidaysObj.getPublicHolidayIndex()%>">
-	<fieldset>
-		<div class="colapse-section">
-			<table class="taglib-search-iterator" width="90%">
-				<alepo-core:tr dependson="holidayPolicyIndex">
-					<alepo-core:td>
-						<label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyIndex"/></label>
-					</alepo-core:td>
-					<alepo-core:td>
+    <div class="colapse-section">
+            <div class="row px-4 taglib-search-iterator">
+                <alepo-core:div dependson="holidayPolicyIndex" class="col-sm-12 pb-2">
+                    <div class="row">
+                        <label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyIndex"/></label> : 
 						<input  id="holidayPolicyIndexHidden" type="hidden" name="holidayPolicyIndex" value="${holidayPolicy.holidayPolicyIndex}"/>
 						${holidayPolicy.holidayPolicyName}
-					</alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr dependson="holidayTitle">
-					<alepo-core:td>
+                    </div>
+                </alepo-core:div>
+                <alepo-core:div dependson="holidayTitle" class="col-sm-6 pb-2">
+                    <div class="row">
 						<label><alepo-core:message key="PUBLICHOLIDAY_TITLE" dependson="holidayTitle"/></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:input type="text" name="holidayTitle" value="${publicHolidaysObj.holidayTitle}"></alepo-core:input>
-					</alepo-core:td>
-				</alepo-core:tr> 
-				<alepo-core:tr dependson="holidayDate">
-					<alepo-core:td>
+                    </div>
+                    <div class="row">
+                       	<alepo-core:input type="text" name="holidayTitle" value="${publicHolidaysObj.holidayTitle}"></alepo-core:input>
+                    </div>
+                </alepo-core:div>
+               <alepo-core:div dependson="holidayDate" class="col-sm-6 pb-2">
+                    <div class="row">
 						<label><alepo-core:message key="PUBLICHOLIDAY_DATE" dependson="holidayDate"/></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:input type="text" name="holidayDate" readonly="readonly" size="20" id="holidayDate"  class="dateTime notPastDate" value="${date}"></alepo-core:input> 
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
-			<br />
-			<hr>
-			<br />
-			<div class="actions">
-			<%if(recordId == 0L){%>
+                    </div>
+                    <div class="row">
+                       	<alepo-core:input type="text" name="holidayDate" readonly="readonly" size="20" id="holidayDate"  class="dateTime notPastDate" value="${date}"></alepo-core:input> 
+                    </div>
+                </alepo-core:div>
+        	</div>
+        <br>
+        <br>
+        <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+           <%if(recordId == 0L){%>
 				<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-publicholidays-button"/>
 				<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-publicholidays-fm');" />
 			<% }else {%>
 				<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-publicholidays-button"/>
 			<%} %>
 				<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-			</div>
-		</div>
-	</fieldset>
-</form>
+        </div>
+    </div>
+    </form>
+</div>
