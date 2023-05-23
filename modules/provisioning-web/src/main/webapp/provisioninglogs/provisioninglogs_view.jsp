@@ -37,10 +37,10 @@ for(ProvisioningTargets provTargets : provisioningTargetsList)
 			}
 		});
 	});
-	
+
 	function loadDataTable(row){
 		console.log('row:',row);
-		
+
 		oTableProvisioningRetryLogTable = jQuery('#alepo-provisioningretrylog-table-'+row['userIndex']).DataTable({
 	        'processing': true,
 	        'serverSide': true,
@@ -61,6 +61,7 @@ for(ProvisioningTargets provTargets : provisioningTargetsList)
 	            }
 	        },
 	        'drawCallback': function(settings) {
+	        	loadInnerDatatableCss();
 	            var api = this.api();
 	        },
 	        'columnDefs': [{
