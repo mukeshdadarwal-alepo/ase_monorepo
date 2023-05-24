@@ -21,7 +21,6 @@
 <%@page import="com.liferay.portal.service.*"%>
 <%@page import="com.liferay.portlet.*"%>
 <%@page import="javax.portlet.PortletRequest"%>
-<%@page import="org.hibernate.criterion.Projections"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
 <%@page import="java.text.*"%>
