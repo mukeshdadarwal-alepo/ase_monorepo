@@ -496,11 +496,20 @@ function toDateTimeFormat(date){
 }
 function call_ajax_search(oTableLocal){
 	var oSettings = oTableLocal.settings().init();
+	const dtConstant = "[d]";
+	const ipConstant = "[ip]";
+	const aipConstant = "[aip]";
+	const cfConstant = "[cf]";
 	for ( iColumn = 0; iColumn < oSettings.aoColumns.length; iColumn ++){
 		{
 			var ooColumn = oSettings.aoColumns[iColumn];
-			var search = jQuery("#"+ooColumn.sName).val();
-			var reverse = jQuery("#"+ooColumn.sName+"Check").val();
+			var columnSname = ooColumn.sName ;
+			if (columnSname.startsWith(dtConstant) || columnSname.startsWith(ipConstant) || columnSname.startsWith(aipConstant) || columnSname.startsWith(cfConstant))
+		    {
+				columnSname = columnSname.replace(dtConstant,"").replace(ipConstant,"").replace(aipConstant,"").replace(cfConstant,"");
+		    }
+			var search = jQuery("#"+columnSname).val();
+			var reverse = jQuery("#"+columnSname+"Check").val();
 			if (typeof search == 'undefined'){
 				search = "";
 			}
