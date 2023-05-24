@@ -738,7 +738,7 @@ public final class UIHelper
     	Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
         try
         {
-        	
+         
             BaseModel<?> model = (BaseModel<?>) o;
             modelMap.putAll(model.getModelAttributes());
             return modelMap;
@@ -938,8 +938,19 @@ public final class UIHelper
      */
     public static String[] getStringValues(ActionRequest request, String param)
     {
-    	return Arrays.stream(ParamUtil.getStringValues(request, param + "[]")).map(item -> item == null ? StringPool.BLANK : item)
-                .toArray(String[]::new);
+        Map<String, String[]> keyparamMap = request.getParameterMap();
+        if (keyparamMap.containsKey(param))
+        {
+            return keyparamMap.get(param);
+        }
+        else if (keyparamMap.containsKey(param + "[]"))
+        {
+            return keyparamMap.get(param + "[]");
+        }
+        else
+        {
+            return new String[0];
+        }
     }
 
 

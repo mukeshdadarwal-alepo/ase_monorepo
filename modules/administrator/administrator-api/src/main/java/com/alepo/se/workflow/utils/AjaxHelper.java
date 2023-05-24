@@ -560,7 +560,7 @@ public class AjaxHelper
             builder.append(valueObj.replaceAll(StringPool.APOSTROPHE, StringPool.BLANK));
             builder.append(StringPool.PERCENT);
             builder.append(StringPool.APOSTROPHE);
-            return entity + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.SW) && valueObj != null)
         {
@@ -570,7 +570,7 @@ public class AjaxHelper
             builder.append(StringPool.PERCENT);
             builder.append(StringPool.APOSTROPHE);
             searchCondition = StringPoolExt.LIKE;
-            return entity + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.EW) && valueObj != null)
         {
@@ -580,7 +580,7 @@ public class AjaxHelper
             builder.append(valueObj.replaceAll(StringPool.APOSTROPHE, StringPool.BLANK));
             builder.append(StringPool.APOSTROPHE);
             searchCondition = StringPoolExt.LIKE;
-            return entity + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.IN) && !StringUtils.isEmpty(valueObj))
         {
