@@ -1527,7 +1527,18 @@ $.validator.addMethod("notPastDate", function(value, element) {
 		 date.setHours(hour,min,sec,'00');	
 	 }
 	  return this.optional(element) || (new Date().getTime() - date.getTime()) < 0;
-}, "Date should not be in past");		
+}, "Date should not be in past");
+
+$.validator.addMethod("notFutureDate", function(value, element) {	
+	 if(value!=""){
+		 var date = $.datepicker.parseDate('d-M-yy', value);	
+		 var hour = 0;
+		 var min = 0;
+		 var sec = 0;
+		 date.setHours(0,min,sec,'00');	
+	 }
+	  return this.optional(element) || (new Date().getTime() - date.getTime()) > 0;
+}, "Date should be in past");
 
 return $;
 }));

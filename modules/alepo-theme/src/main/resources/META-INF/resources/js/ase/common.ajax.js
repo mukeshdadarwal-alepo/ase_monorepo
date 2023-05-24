@@ -31,7 +31,7 @@ function getSearchDateFormat(){
 }
 function getDisplayDateFormat(){
 	try {
-		displayDateFormat = new SimpleDateFormat(dateFormat);
+		displayDateFormat = new SimpleDateFormat(globalDateFormat);
 	} catch (e) {
 		// TODO: handle exception
 		console.error(e);
@@ -122,7 +122,7 @@ function popupWithData(title, url,urlData){
 		}
 	});
 }
-function validateAndPopup(formId,title, url){
+function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
 		modalPopup(title, url);
 	}
