@@ -1,14 +1,33 @@
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@ include file="../init.jsp"%>
 <%
-boolean isFromCust360 = false;//GetterUtil.getBoolean(request.getParameter("isFromCust360").toString(),false);
-String queryId =StringPool.BLANK;
+boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
+Map<String, String> dataTablesMap = ConfUtil.getInstance().getKeyValues("[DataTables]", "rbs.conf");
+String additionalColumns = dataTablesMap.get("accounthistory");
+String recId = GetterUtil.getString(request.getParameter("recId"));
+String queryId = StringPool.BLANK;
+String datatableColumns=StringPool.BLANK;
+String searchColumns=StringPool.BLANK;
+String sortedColumnIndex=StringPool.BLANK;
 if(!isFromCust360){
 	queryId = "accounthistory_active.list";
+	datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,table.users.userId";
+	if(additionalColumns.length()>0){
+		datatableColumns += ","+additionalColumns;
+	}
+	datatableColumns += ",null";
+	searchColumns = "table.OPERATIONSHISTORY.SOURCE,table.OPERATIONSHISTORY.OPERATORID,table.USERS.userid,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.OPERATIONSHISTORY.eventdate";
+	if(additionalColumns.length()>0){
+	    searchColumns += ","+additionalColumns;
+	}
+	sortedColumnIndex = "0,12";
 }
 else
 {
-    queryId = "accounthistory_user.list";	
+    queryId = "accounthistory_user.list";
+    datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,null";
+	searchColumns = "table.OPERATIONSHISTORY.SOURCE,table.OPERATIONSHISTORY.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.OPERATIONSHISTORY.eventdate";
+	sortedColumnIndex = "0";
 }
 
 PortletURL summaryURL = renderResponse.createRenderURL(); 
@@ -17,6 +36,19 @@ summaryURL.setParameter("CMD", "summary");
 summaryURL.setWindowState(LiferayWindowState.POP_UP);
 summaryURL.setParameter("recId", "recId_value");
 
+Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
+String opearionsList = configMap.get("HideOpearionEvents");
+List<String> listOperationsEvent = new ArrayList<String>();
+if(opearionsList!=null){
+	listOperationsEvent = Arrays.asList(opearionsList.split(","));
+}
+Map<String, String> operationEventMap = new TreeMap<String, String>();
+List<OperationsEvent> operationEventList = OperationsEventLocalServiceUtil.getOperationsEvents(0, OperationsEventLocalServiceUtil.getOperationsEventsCount());
+for(OperationsEvent operationEvent:operationEventList){
+	if(!operationEvent.getIsCommentable() && listOperationsEvent.contains(operationEvent.getCommandName())){
+		operationEventMap.put(String.valueOf(operationEvent.getOperationsEventIndex()) , operationEvent.getDisplayEventName()+" ["+operationEvent.getCommandName()+"]");
+	}
+}
 %>
  <script type="text/javascript">
 function returnRenderURL(dataId,textValue)
@@ -28,7 +60,7 @@ function returnRenderURL(dataId,textValue)
 	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
 
 	if(textValue.length>100){
-		var firstPart = textValue.substring(0, 100);
+		var firstPart = textValue.substring(0, 10);
 		return '<div style="max-width:300px; word-wrap: break-word;" title="'+textValue+'"><a href="javascript:;;"'+return_url+'>' + firstPart + '</a></div>';
 	}else{
 		return '<div style="max-width:300px; word-wrap: break-word;">' + textValue + '</div>';	
@@ -76,52 +108,34 @@ $(document).ready(function() {
 	});
 });
 
+function userFilter(formId, data){
+	<%if(isFromCust360) { %>
+		data['appFilter']= "table.operationshistory.userIndex:<%=recId%>";
+	<% } %>
+}
+
 </script>
 <alepo-datatable:datatable tableIdentifier="oTablehistoryLog"	
-	datatableColumns="
-		table.users.userId,
-		[d]table.operationshistory.eventdate,
-		table.operationshistory.UPDATESUMMARY,
-		table.OPERATIONSEVENT.displayeventname,
-		table.OPERATIONSEVENT.commandname,
-		table.operationshistory.SOURCE,
-		table.operationshistory.OPERATORID,
-		table.operationshistory.COMMENTS,
-		table.operationshistory.EVENTLOGINDEX,
-		table.operationshistory.userIndex,
-		[ip]table.operationshistory.sourceIp,
-		table.operationshistory.transactionId,
-		table.operationshistory.instanceId,
-		null"
-	searchColumns="
-		table.OPERATIONSHISTORY.SOURCE,
-		table.OPERATIONSHISTORY.OPERATORID,
-		table.USERS.userid,
-		[d]table.OPERATIONSHISTORY.eventdate"
+	datatableColumns="<%=datatableColumns %>"
+	searchColumns="<%=searchColumns %>"
 	queryId="<%=queryId %>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
-	hidddenColumnsIndex="2,4,7,8,9,10,11,12"
-	entityClass="<%OperationsHistory.class.getName() %>"
+	hidddenColumnsIndex="2,4,7,8,9,10,11"
+	entityClass="<%=OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	usePostMethod="true"
+	sortedColumnIndex="<%=sortedColumnIndex %>"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
-	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10">
-	<fnrender columnIndex="0">
-		<%if(isFromCust360){%>
-		    return '';
-		<%}else{%>
-			if (row['userIndex']){
-				return row['userIndex'];
-			}
-			return row['userId'];
-		<%}%>
-	</fnrender>
-	
-	<fnrender columnIndex="2">
+	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10"
+	beforecallbackfunction="userFilter">
+	<searchColumnValues columnName="table.OPERATIONSHISTORY.operationsEventIndex">
+          <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
+	 </searchColumnValues>
+	<fnrender columnIndex="1">
 			return returnRenderURL(row['EVENTLOGINDEX'],row['UPDATESUMMARY']) ;
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="6">
 			return '<div style="max-width:100px; word-wrap: break-word;">' + row['COMMENTS'] +'</div>';
 	</fnrender>
 </alepo-datatable:datatable>
