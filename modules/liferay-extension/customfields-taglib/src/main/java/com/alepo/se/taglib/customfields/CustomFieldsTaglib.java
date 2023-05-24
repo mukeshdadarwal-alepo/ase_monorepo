@@ -201,23 +201,23 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
         switch (entity2)
         {
             case "Affiliates" : {
-                fqdnClassName = "Affiliates";
+                fqdnClassName = "com.alepo.se.crm.reseller.model.Affiliates";
                 break;
             }
             case "Plan" : {
-                fqdnClassName = "Plan";
+                fqdnClassName = "com.alepo.se.crm.pc.model.Plan";
                 break;
             }
             case "Subscriber" : {
-                fqdnClassName = "Subscriber";
+                fqdnClassName = "com.alepo.se.crm.subscriber.model.Subscriber";
                 break;
             }
             case "SubscriberDetail" : {
-                fqdnClassName = "SubscriberDetail";
+                fqdnClassName = "com.alepo.se.crm.subscriber.model.SubscriberDetail";
                 break;
             }
             case "SystemConfigurations" : {
-                fqdnClassName = "SystemConfigurations";
+                fqdnClassName = "com.alepo.se.administrator.model.SystemConfigurations";
                 break;
             }
             case "SystemUserExtended" : {
@@ -228,7 +228,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 fqdnClassName = "com.alepo.aaa.ems.server.model.AAAUsers";
                 break;
             }
-            case "TroubleTickets" : {
+            case "com.alepo.se.crm.tt.TroubleTickets" : {
             }
         }
         return fqdnClassName;

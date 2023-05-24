@@ -141,6 +141,10 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             {
                 CollectionUtils.addAll(sortedColumns, StringUtils.split(getSortedColumnIndex(), ","));
             }
+            else
+            {
+                CollectionUtils.addAll(sortedColumns, StringUtils.split("1", ","));
+            }
         }
         catch (Throwable tx)
         {
@@ -353,6 +357,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         if (searchColumnValues.containsKey(searchColumnName))
                         {
                             String searchValue = GetterUtil.getString(searchColumnValues.get(searchColumnName)).trim();
+                            searchValue = searchValue.replace(StringPool.COMMA_AND_SPACE, "-commaandspace-");
                             String multipleText = StringPool.BLANK;
                             if (searchValue.startsWith("[multiselect]"))
                             {
@@ -374,6 +379,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                             for (String value : values)
                             {
                                 String optVal[] = GetterUtil.getString(value).split("=", -1);
+                                optVal[1] = optVal[1].replace("-commaandspace-" , StringPool.COMMA_AND_SPACE);
                                 selectValueText.append(String.format("<option value=\"%s\">%s</option>", optVal[0], optVal[1]));
                             }
                             selectValueText.append("</select>");
@@ -1057,8 +1063,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         PortletMapClass portletMapClass = null;
         try
         {
-            portletMapClass = FetchRoles.getPortletMapClass(getPortletId(serviceContext.getRequest()),
-                    serviceContext.getRequest(), user);
+            portletMapClass = FetchRoles.getPortletMapClass(getPortletId(serviceContext.getRequest()), serviceContext.getRequest(), user);
             Map<String, String> portletFieldAttrMap = portletMapClass.getPortletFieldAttrMap();
             if (portletFieldAttrMap.get(fldName) != null && !portletFieldAttrMap.get(fldName).equals(StringPool.BLANK))
                 return portletFieldAttrMap.get(fldName);
