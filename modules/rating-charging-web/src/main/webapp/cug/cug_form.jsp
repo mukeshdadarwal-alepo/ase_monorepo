@@ -43,65 +43,54 @@
 		oTableCugMember.draw(true);
 	}
 </script>
-<form id="alepo-cug-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<fieldset>
-		<legend><big><alepo-core:message key="CUG_CUG" /></big></legend>
-		<table class="taglib-search-iterator" width="100%">
-		<input type="hidden" name="<portlet:namespace/>cugId"  value="<%=recId %>" />
-			<tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr dependson="cugId">
-							<alepo-core:td>
-								<label><alepo-core:message key="cugId" dependson="cugId" /></label>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 72em;">
-								<input type="text" id="cug" name="cugId" maxlength="28" value="${cug.cugId}"  size="39" class="required">
+<div class="card">
+        <form id="alepo-cug-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+        <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="CUG_CUG" /></h4>
+            <div class="alepo-card-body border-bottom card-border-color">
+                <div class="row px-4 taglib-search-iterator">
+                    <input type="hidden" name="<portlet:namespace/>cugId"  value="<%=recId %>" />
+                   <alepo-core:div dependson="cugId" class="col-md-6 pb-2">
+                        <div class="row">
+                            <label><alepo-core:message key="cugId" dependson="cugId" /></label>
+                        </div>
+                        <div class="row">
+                            	<input type="text" id="cug" name="cugId" maxlength="28" value="${cug.cugId}"  size="39" class="required">
 								<input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="cugId">
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="cugDescription" >
-							<alepo-core:td>
-								<label><alepo-core:message key="CUG_CUG_DESCRIPTION" dependson="cugDescription" /></label>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block; margin-right: 72em;">
-								<alepo-core:textarea name="cugDescription" maxlength="128" >${cug.cugDescription}</alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</tr>
-		</table>
-		<br />
-		<hr>
-		<br />
-		<div class="actions">		
-		<%if(recId == null){%>
-			<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button"/>
-			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-cug-fm');" />
-		<%}else{%>
-			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button"/>
-		<%}%>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/> 
-		</div>
-	</fieldset>
-</form>
+                        </div>
+                    </alepo-core:div>
+                    <alepo-core:div dependson="cugDescription" class="col-md-6 pb-2">
+                        <div class="row">
+                            <label><alepo-core:message key="CUG_CUG_DESCRIPTION" dependson="cugDescription" /></label>
+                        </div>
+                        <div class="row">
+                            <alepo-core:textarea name="cugDescription" maxlength="128" >${cug.cugDescription}</alepo-core:textarea>
+                        </div>
+                    </alepo-core:div>
+                </div>
+            </div>
+            <div class="actions alepo-card-footer p-3 mx-2">
+                <%if(recId == null){%>
+                    <alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-cug-button"/>
+                    <input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-cug-fm');" />
+                <%}else{%>
+                    <alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-cug-button"/>
+                <%}%>
+                    <alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/> 
+            </div>
+        </form>
+</div>
 <table class="taglib-search-iterator">
-	<alepo-core:tr>
-		<alepo-core:td>
+<alepo-core:div class="row">
+	<alepo-core:div class="col-md-12 pb-2">
 		<%if(recId != null){%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label><%=recId%></label>
+			<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label><%=recId%></label>
 		<%}else{%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label for="cug"></label>
+			<b><liferay-ui:message key="cugId" /> </b>:&nbsp;<label for="cug"></label>
 		<%}%>
-		</alepo-core:td>
-	</alepo-core:tr>
+	</alepo-core:div>
+</alepo-core:div>
 </table>
 <input type="hidden" id="cugIdAdded" value="${cug.cugId}"/>
-<fieldset>
-	 <div class="colapse-section">
+<div class="colapse-section">
 	 <jsp:include page="/cugmember/cugmember_list.jsp"></jsp:include>
-	 </div>
-</fieldset>
-<br />
-<br />
+</div>
