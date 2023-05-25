@@ -157,14 +157,3 @@
 		</alepo-core:span>
 	</actionHTML>
 </alepo-datatable:datatable>
-<style type="text/css">
-#block-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Lock.png") no-repeat scroll 5px 50% !important
-	}
-	#unblock-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Unlock.png") no-repeat scroll 5px 50% !important
-	}
-	#delete-voiceratename{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Trash.png") no-repeat scroll 5px 50% !important
-	}
-</style>
