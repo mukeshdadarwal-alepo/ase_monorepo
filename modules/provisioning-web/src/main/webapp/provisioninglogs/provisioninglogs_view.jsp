@@ -1,5 +1,10 @@
+<%@page import="com.liferay.petra.string.StringPool"%>
 <%@ include file="../init.jsp"%>
 <%
+
+	String userIndex = ParamUtil.getString(request, "userIndex");
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
+
 	PortletURL editURL = renderResponse.createRenderURL();
 	editURL.setParameter("mvcPath", "/provisioninglogs/provisioninglogs_form.jsp");
 	editURL.setParameter("CMD", "edit");
@@ -9,14 +14,17 @@
     editURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
 	editURL.setWindowState(LiferayWindowState.POP_UP);
 	//	
-%>
-<%	
-String targetOption="=All";
-List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
-for(ProvisioningTargets provTargets : provisioningTargetsList) 
-{
-    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
-}    
+	String searchColumns = "table.userId,table.ProvisioningLogs.errorCode,table.ProvisioningLogs.operationName,[d]table.ProvisioningLogs.dateOfProvisioning,table.ProvisioningLogs.command,table.ProvisioningLogs.provisioningLogIdentifier,table.ProvisioningLogs.provisioningTargetIndex";
+	if(isFromCust360){
+	    searchColumns = "table.ProvisioningLogs.errorCode,table.ProvisioningLogs.operationName,[d]table.ProvisioningLogs.dateOfProvisioning,table.ProvisioningLogs.command,table.ProvisioningLogs.provisioningLogIdentifier,table.ProvisioningLogs.provisioningTargetIndex";
+	}
+	
+	String targetOption="=All";
+	List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
+	for(ProvisioningTargets provTargets : provisioningTargetsList) 
+	{
+	    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
+	}    
 %>
 <script type="text/javascript">
 	$(document).ready(function() {
@@ -183,6 +191,11 @@ for(ProvisioningTargets provTargets : provisioningTargetsList)
 			return '<div style="max-width:300px; word-wrap: break-word;">' + data + '</div>';	
 		}
 	}
+	function pushFunctionSubscriberProvisioningLogs(formId, data){
+		<%if(isFromCust360){%>
+			data['appFilter']= "table.ProvisioningLogs.userIndex:<%=userIndex%>";
+		<%}%>
+	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningLogs"	
 	datatableColumns="
@@ -203,14 +216,7 @@ for(ProvisioningTargets provTargets : provisioningTargetsList)
 		table.ProvisioningLogs.PROVISIONINGTARGETNAME,
 		table.ProvisioningLogs.provisioningTransactionId,
 		table.ProvisioningLogs.userIndex"
-	searchColumns="
-		table.userId,
-		table.ProvisioningLogs.errorCode,
-		table.ProvisioningLogs.operationName,
-		[d]table.ProvisioningLogs.dateOfProvisioning,
-		table.ProvisioningLogs.command,
-		table.ProvisioningLogs.provisioningLogIdentifier,
-		table.ProvisioningLogs.provisioningTargetIndex"
+	searchColumns="<%=searchColumns %>"
 	queryId="PROVISIONINGLOG.LIST" 	
 	languageKeyPrefix="PROVISIONING"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -225,15 +231,14 @@ for(ProvisioningTargets provTargets : provisioningTargetsList)
 	popupWidthHeight = "650,450"
 	usePostMethod="true"
 	defaultDate="0"
+	beforecallbackfunction="pushFunctionSubscriberProvisioningLogs"
 	dateRangeRestriction="table.ProvisioningLogs.dateOfProvisioning:10"> 
-	
 	<searchColumnValues columnName="table.ProvisioningLogs.provisioningTargetIndex">
           <%=targetOption %>
 	 </searchColumnValues>
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.provisioningTargetIndex">
             eq=Equals
     </searchColumnCriterias>
-	
 	<fnrender columnIndex="3">
 		if(row['errorCode'] == 0){
 			return '<div style="width:320px;word-wrap:break-word">'+row['command'].substring(0, 50)+'</div>';
