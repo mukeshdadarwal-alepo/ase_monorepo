@@ -425,9 +425,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         removeGenericNotRequiredColumn(inputMap);
         for (Entry<String, String> inputEntry : inputMap.entrySet())
         {
-            if (_requestMap.containsKey(inputEntry.getKey()))
+            if (_requestMap.containsKey(inputEntry.getKey()) || inputEntry.getKey().equalsIgnoreCase("subscriberId")
+                    || inputEntry.getKey().equalsIgnoreCase("userId"))
             {
                 TableData columnData = _requestMap.get(inputEntry.getKey());
+                if (columnData == null)
+                {
+                    continue;
+                }
                 String actualValue = inputEntry.getValue();
                 if (columnData.getCondition().equals("like"))
                 {

@@ -151,7 +151,7 @@ public class DataTableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, newQuery);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query);
                 logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
