@@ -81,13 +81,17 @@ for module in "${moduleList[@]}"; do
 	MODULENAME=${moduleProps[1]}
 	ARTIFACT=${moduleProps[2]}
 	ARTIFACT=${ARTIFACT//[$'\t\r\n']}
+	MOD_FROMTAG=${moduleProps[3]}
+	MOD_FROMTAG=${MOD_FROMTAG//[$'\t\r\n']}
+	MOD_TOTAG=${moduleProps[4]}
+	MOD_TOTAG=${MOD_TOTAG//[$'\t\r\n']}
 	printf "********************************************************************************** \n"
-	printf "MODULEPATH:${MODULEPATH} ,MODULENAME:${MODULENAME}, ARTIFACT:${ARTIFACT}\n"	
+	printf "MODULEPATH:${MODULEPATH} ,MODULENAME:${MODULENAME}, ARTIFACT:${ARTIFACT}, FROM:${MOD_FROMTAG}, FROM:${MOD_TOTAG}\n"	
 	cd "$MODULES/$MODULEPATH"
 	REMOTE=$(git config --get remote.origin.url)
 	BRANCH=$(git rev-parse --abbrev-ref HEAD)
 	fileChanged=0
-	DIFF=$(git diff --name-only ${FROM_TAG}..${TO_TAG} --oneline)
+	DIFF=$(git diff --name-only ${MOD_FROMTAG}..${MOD_TOTAG} --oneline)
 	IFS=$'\n' read -d '' -r -a changedFileList <<<"$DIFF"
 	for changedFile in "${changedFileList[@]}"; do
 		if [[ $changedFile != *.project ]] ;then
