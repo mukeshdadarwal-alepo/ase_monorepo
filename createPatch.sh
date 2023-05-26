@@ -86,7 +86,7 @@ for module in "${moduleList[@]}"; do
 	MOD_TOTAG=${moduleProps[4]}
 	MOD_TOTAG=${MOD_TOTAG//[$'\t\r\n']}
 	printf "********************************************************************************** \n"
-	printf "MODULEPATH:${MODULEPATH} ,MODULENAME:${MODULENAME}, ARTIFACT:${ARTIFACT}, FROM:${MOD_FROMTAG}, FROM:${MOD_TOTAG}\n"	
+	printf "MODULEPATH:${MODULEPATH} ,MODULENAME:${MODULENAME}, ARTIFACT:${ARTIFACT}, FROM:${MOD_FROMTAG}, TO:${MOD_TOTAG}\n"	
 	cd "$MODULES/$MODULEPATH"
 	REMOTE=$(git config --get remote.origin.url)
 	BRANCH=$(git rev-parse --abbrev-ref HEAD)
