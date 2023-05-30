@@ -8,11 +8,8 @@ function  goToVoiceRatePage(){
 
 </script>
 <form id="deletevoiceratenames-fm" action="<%=actionURL %>" method="POST">
-	<fieldset>
-			<legend></legend>
 		<alepo-core:div>
 			<jsp:include page="/voiceratenames/voiceratenames_list.jsp"></jsp:include>
-			<alepo-core:button id="cancel-button" class="cancel-button" languageKey="CANCEL" onclick="goToVoiceRatePage()"/>
+			<alepo-core:button id="cancel-button" class="cancel-button float-right" languageKey="CANCEL" onclick="goToVoiceRatePage()"/>
 		</alepo-core:div>
-	</fieldset>
 </form>	

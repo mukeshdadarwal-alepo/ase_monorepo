@@ -22,20 +22,20 @@
 <script type="text/javascript">
 	function returnRenderURL(recId, holidayTitle)
 	{
-		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value
+		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value;
 		var URL = '<%=editURL%>' ;
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'500\',\'370\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'380\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ holidayTitle+ "</a>";
 	}
 	
 	function addPublicHolidays()
 	{	
-		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value
+		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value;
 		var url = "<%= addURL%>";
 		url = url.replace("recId_value",holidayPolicyIndex);
-		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'500','370');
+		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','380');
 	}
 	
 	function getHolidayPolicyIndex(formId, data){
@@ -46,11 +46,11 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTablePublicHolidays"	
 	datatableColumns="
+		checkbox,
 		table.publicHolidays.publicHolidayIndex,
 		table.publicHolidays.holidayTitle,
 		[d]table.publicHolidays.holidayDate,
-		table.publicHolidays.holidayPolicyIndex,
-		checkbox"
+		table.publicHolidays.holidayPolicyIndex"
 	queryId="PUBLICHOLIDAYS.LIST" 	
 	languageKeyPrefix="PUBLICHOLIDAYS"
 	entityClass="<%=PublicHolidays.class.getName()%>"
@@ -58,19 +58,20 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getHolidayPolicyIndex"	
 	deleteCMD="deletePublicHolidays"
-	hidddenColumnsIndex="0,3"
+	hidddenColumnsIndex="1,4"
+	deleteKeyColumnIndex="1"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false" >	
 	
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="2"> 
 		return returnRenderURL(row['publicHolidayIndex'],row['holidayTitle']);
 	</fnrender>
 	
 	<actionHTML>
 		<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" dependson="add-publicholidays-button"/>
 		<%}%>
 	</actionHTML>
 	

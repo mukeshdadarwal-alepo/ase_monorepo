@@ -16,16 +16,18 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableHolidayPolicy"	
 	datatableColumns="
+		checkbox,
 		table.holidaypolicy.holidayPolicyIndex,
 		table.holidaypolicy.holidayPolicyName,
-		table.holidaypolicy.description,
-		checkbox"
+		table.holidaypolicy.description"
 	queryId="HOLIDAYPOLICY.LIST" 	
 	languageKeyPrefix="HOLIDAYPOLICY"
 	entityClass="<%=HolidayPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hidddenColumnsIndex="1"
 	addVisible="true"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addMvcPath="/holidaypolicy/holidaypolicy_form.jsp"
 	updateMvcPath="/holidaypolicy/holidaypolicy_form.jsp" 
 	deleteVisible="false" 
@@ -33,6 +35,6 @@
 	addUpdateWithPopup="false" >
 		
 	<actionHTML>
-		 <input id="oTableHolidayPolicy_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
+		 <input id="oTableHolidayPolicy_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="HOLIDAYPOLICY_DELETE"/>" onClick="deleteHolidayPolicy();" style="display: none;" />
 	</actionHTML>
 </alepo-datatable:datatable>

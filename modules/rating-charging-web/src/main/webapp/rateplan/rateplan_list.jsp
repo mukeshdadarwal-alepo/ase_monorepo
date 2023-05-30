@@ -34,33 +34,35 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableRatePlan"	
 	datatableColumns="
+		checkbox,
 		table.rateplan.RATEPLANINDEX,
 		table.rateplan.NAME,
 		table.rateplan.DESCRIPTION,
 		table.rateplan.QUOTA,
 		table.rateplan.QUOTATHRESHOLD,
 		table.rateplan.RATINGMETHOD,
-		clone,
-		checkbox"
+		clone"
 	searchColumns="table.rateplan.NAME, table.rateplan.RATINGMETHOD"
 	queryId="rateplan.list" 	
 	languageKeyPrefix="RATEPLAN"
 	entityClass="<%=RatePlan.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0" 
+	hidddenColumnsIndex="1" 
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="true"
 	addMvcPath="/rateplan/rateplan_form.jsp"
 	updateMvcPath="/rateplan/rateplan_edit.jsp"  
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="6">
 		var ratingMethod = new Array("None.No usage rating", "Timeband based rate", "Non Timeband based rate");
 		return ratingMethod[parseInt(row['RATINGMETHOD'])];
 	</fnrender>
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['DESCRIPTION']+'</div>';
 	</fnrender>
-	<fnrender columnIndex="6"> 
+	<fnrender columnIndex="7"> 
         return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['RATEPLANINDEX']+'") >Clone</a>';
     </fnrender>
     	
@@ -76,7 +78,7 @@
 	</searchColumnValues>
 	
 	<actionHTML>
-		 <input id="oTableRatePlan_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
+		 <input id="oTableRatePlan_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLAN_DELETE"/>" onClick="deleteRatePlan();" style="display: none;" />
 	</actionHTML>
 	
 </alepo-datatable:datatable>

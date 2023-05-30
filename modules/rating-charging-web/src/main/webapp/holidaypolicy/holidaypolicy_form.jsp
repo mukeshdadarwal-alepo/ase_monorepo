@@ -47,60 +47,55 @@
 	}
 </script>
 
-<form id="alepo-holidaypolicy-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<input type="hidden"  id="holidayPolicyIndex" name="<portlet:namespace/>holidayPolicyIndex" value="${holidayPolicy.holidayPolicyIndex}" />
-	<fieldset>
-		<legend> <big><liferay-ui:message key="HOLIDAY_POLICY"/> </big> </legend>
-			<div class="colapse-section">
-				<table class="taglib-search-iterator" width="90%">
-					<alepo-core:tr dependson="holidayPolicyName">
-						<alepo-core:td >
-							<label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyName"/></label>
-						</alepo-core:td>
-						<alepo-core:td style="display: inline-block;margin-right: 50em;">
-							<alepo-core:input type="text" id="holidayPolicyName" name="holidayPolicyName"  size="39" value="${holidayPolicy.holidayPolicyName}" maxlength="32"  class=""/>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="description">
-						<alepo-core:td>
-							<label><alepo-core:message key="HOLIDAY_POLICY_DESCRIPTION" dependson="description"/></label>
-						</alepo-core:td>
-						<alepo-core:td style="display: inline-block;">
-							<alepo-core:textarea name="description" maxlength="64" class="" >${holidayPolicy.description}</alepo-core:textarea>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-				<br />
-				<hr>
-				<br />
-				<div class="actions">
-					
-				<%if(recId == 0L){%>
+<div class="card">
+    <form id="alepo-holidaypolicy-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+    <input type="hidden"  id="holidayPolicyIndex" name="<portlet:namespace/>holidayPolicyIndex" value="${holidayPolicy.holidayPolicyIndex}" />
+    <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="HOLIDAY_POLICY"/></h4>
+    <div class="colapse-section">
+        <div class="alepo-card-body border-bottom card-border-color">
+            <div class="row px-4 taglib-search-iterator">
+                <alepo-core:div class="col-md-6 pb-2" dependson="holidayPolicyName">
+                    <div class="row">
+                        <label><alepo-core:message key="HOLIDAY_POLICY_NAME" dependson="holidayPolicyName"/></label>
+                    </div>
+                    <div class="row">
+						<alepo-core:input type="text" id="holidayPolicyName" name="holidayPolicyName"  size="39" value="${holidayPolicy.holidayPolicyName}" maxlength="32"  class=""/>
+                    </div>
+                </alepo-core:div>
+                <alepo-core:div dependson="description" class="col-md-6 pb-2">
+                    <div class="row">
+						<label><alepo-core:message key="HOLIDAY_POLICY_DESCRIPTION" dependson="description"/></label>
+                    </div>
+                    <div class="row">
+                       	<alepo-core:textarea name="description" maxlength="64" class="" >${holidayPolicy.description}</alepo-core:textarea>
+                    </div>
+                </alepo-core:div>
+              </div>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <%if(recId == 0L){%>
 					<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-holidaypolicy-button"/>
 					<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-holidaypolicy-fm');" />
 				<%}else {%>
 					<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-holidaypolicy-button"/>
 				<%} %>
 					<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListPage()"/>
-				</div>
-				
-		</div>
-	</fieldset>
-</form>
-<table class="taglib-search-iterator">
-	<alepo-core:tr>
-		<alepo-core:td>
+        </div>
+    </div>
+    </form>
+</div>
+<div class="taglib-search-iterator">
+<alepo-core:div class="row">
+	<alepo-core:div class="col-md-12 pb-2">
 		<%if(recId != 0L){%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="HOLIDAY_POLICY_NAME" /> </b>:&nbsp;<label><%=holidayPolicy.getHolidayPolicyName()%></label>
+			<b><liferay-ui:message key="HOLIDAY_POLICY_NAME" /> </b>:&nbsp;<label><%=holidayPolicy.getHolidayPolicyName()%></label>
 		<%}else{%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="HOLIDAY_POLICY_NAME" /> </b>:&nbsp;<label for="holidayPolicy"></label>
+			<b><liferay-ui:message key="HOLIDAY_POLICY_NAME" /> </b>:&nbsp;<label for="holidayPolicy"></label>
 		<%}%>
-		</alepo-core:td>
-	</alepo-core:tr>
-</table>
+	</alepo-core:div>
+</alepo-core:div>
+</div>
 <input type="hidden" id="holidayPolicyIndexId" value="${holidayPolicy.holidayPolicyIndex}"/>
-<fieldset>
-	 <div class="colapse-section">
-	 	<jsp:include page="/publicholidays/publicholidays_list.jsp"></jsp:include>
-	 </div>
-</fieldset>
+<div class="colapse-section">
+	 <jsp:include page="/publicholidays/publicholidays_list.jsp"></jsp:include>
+</div>
