@@ -995,6 +995,10 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     {
         try
         {
+            if (columnNameKey.toUpperCase().contains(" AS "))
+            {
+                columnNameKey = getAliasColumnName(columnNameKey);
+            }
             return columnNameKey.replace("table.", StringPool.BLANK).replace(StringPool.PERIOD, StringPool.UNDERLINE);
         }
         catch (RuntimeException e)
@@ -1004,10 +1008,23 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
     }
 
 
+    private String getAliasColumnName(String columnNameKey)
+    {
+        Pattern pattern = Pattern.compile("AS", Pattern.CASE_INSENSITIVE);
+        String[] splitParts = pattern.split(columnNameKey);
+        return splitParts[1].trim();
+    }
+
+
     private String getColumnNameByIndex(int index)
     {
         String columnName = ((String) columnDataMap.keySet().toArray()[index]);
-        return columnName.substring(columnName.lastIndexOf(StringPool.PERIOD) + 1, columnName.length());
+        columnName = columnName.substring(columnName.lastIndexOf(StringPool.PERIOD) + 1, columnName.length());
+        if (columnName.toUpperCase().contains(" AS "))
+        {
+            columnName = getAliasColumnName(columnName);
+        }
+        return columnName;
     }
 
 
