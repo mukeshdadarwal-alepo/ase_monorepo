@@ -117,6 +117,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
         }
         Map<String, String> notificationInstances = ConfUtil.getInstance().getKeyValues("[NotificationFW]", "admin.conf");
         notificationDisable = GetterUtil.getBoolean(notificationInstances.get("disable.notification.framework"), false);
+        boolean isLiferayMessageBusDisabled = GetterUtil.getBoolean(notificationInstances.get("disable.liferay.messagebus"), true);
         int i = 0;
         for (TriggerRequest event : events)
         {
@@ -156,8 +157,14 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
                     }
                     else
                     {
-                        // res = dispatcher.dispatchEvent(request);
-                        res = _messageBusProducerServiceImpl.send(request, NotificationAPIKeys.DESTINATION_PARALLEL);
+                        if (isLiferayMessageBusDisabled)
+                        {
+                            res = dispatcher.dispatchEvent(request);
+                        }
+                        else
+                        {
+                            res = _messageBusProducerServiceImpl.send(request, NotificationAPIKeys.DESTINATION_PARALLEL);
+                        }
                     }
                 }
                 catch (Exception e)
