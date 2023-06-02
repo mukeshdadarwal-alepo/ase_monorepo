@@ -17,7 +17,7 @@
 		
 	<alepo-core:div class="col-md-12" dependson="addToList">
 			<alepo-core:div class="row float-right">
-					<input type="button" id="addToList" class="add-button" value="Add To List" onClick="addtext();">
+					<input type="button" id="addToList" class="btn btn-outline-secondary" value="Add To List" onClick="addtext();">
 			</alepo-core:div>
 	</alepo-core:div>
 	
