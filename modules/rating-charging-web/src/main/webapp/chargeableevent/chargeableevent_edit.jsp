@@ -178,7 +178,7 @@
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<input id="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" />
 			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
-			<input id="view-edit-script-button" class="add-button" type="button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
+			<input id="view-edit-script-button" class="btn btn-outline-secondary" type="button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
 			<input type="hidden" name="createdBy" value="<%=user.getUserId() %>" />
 			<input type="hidden" name="lastUpdatedBy" />
 			<input type="hidden" name="requestLuaUpdatedby" />
@@ -213,7 +213,7 @@
 			</div>
 			<div class="float-right mr-3 dialogbutton">
 			<input type="button" class="update-button btn btn-outline-primary" id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key='UPDATE'/>" dependson="update-button-script"/>
-			<input type="button" class="btn btn-outline-danger" onclick="closeDialog()" value="Cancel" id="cancel-button"/>
+			<input type="button" class="btn btn-outline-secondary" onclick="closeDialog()" value="Cancel" id="cancel-button"/>
 			</div>
 		</div>
 
