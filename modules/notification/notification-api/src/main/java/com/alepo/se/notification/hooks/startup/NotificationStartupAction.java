@@ -13,15 +13,14 @@
  */
 package com.alepo.se.notification.hooks.startup;
 
-import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
+import com.alepo.se.notification.service.NotificationLocalService;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
-import com.liferay.portal.kernel.service.GroupLocalService;
+import com.liferay.portal.kernel.messaging.MessageBus;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
@@ -40,17 +39,13 @@ import org.osgi.service.component.annotations.Reference;
 public class NotificationStartupAction implements LifecycleAction
 {
 
-    //
-    @Reference(target = ModuleServiceLifecycle.PORTAL_INITIALIZED)
-    private ModuleServiceLifecycle _portalInitialized;
-    // Liferay lifecycle service
-    @Reference(target = ModuleServiceLifecycle.PORTLETS_INITIALIZED)
-    private ModuleServiceLifecycle _portletsInitialized;
-    // Liferay lifecycle service
-    @Reference(target = ModuleServiceLifecycle.SYSTEM_CHECK)
-    private ModuleServiceLifecycle _systmeCheckInitialized;
     @Reference
     SystemConfigurationsLocalService systemConfigurationsLocalService;
+    @Reference
+    NotificationLocalService notificationLocalService;
+    // Get the MessageBus service reference
+    @Reference
+    private MessageBus messageBus;
 
 
     @Activate
