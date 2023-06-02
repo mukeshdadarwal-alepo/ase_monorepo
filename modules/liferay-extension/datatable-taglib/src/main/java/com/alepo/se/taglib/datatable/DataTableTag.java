@@ -379,7 +379,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                             for (String value : values)
                             {
                                 String optVal[] = GetterUtil.getString(value).split("=", -1);
-                                optVal[1] = optVal[1].replace("-commaandspace-" , StringPool.COMMA_AND_SPACE);
+                                optVal[1] = optVal[1].replace("-commaandspace-", StringPool.COMMA_AND_SPACE);
                                 selectValueText.append(String.format("<option value=\"%s\">%s</option>", optVal[0], optVal[1]));
                             }
                             selectValueText.append("</select>");
@@ -763,21 +763,26 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 out.append(" data['" + entry.getKey() + "']  = " + entry.getValue() + ";");
             }
         }
-        out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
-        //
-        //
-        out.append(" data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
-        // Adding function for date range restriction
         StringBuffer dateRestrictionBuffer = new StringBuffer();
-        if (StringUtils.isNotBlank(getDateRangeRestriction()))
+        // This will not add search criteria automatically and it must be provided in this
+        // case
+        if (!isExternalSearchEnabled())
         {
-            dateRestrictionBuffer
-                    .append("var search = validateAndGetSearchData('" + tableIdentifier + "-search','" + getDateRangeRestrictionFromColumn() + "','"
-                            + getDateRangeRestrictionToColumn() + "','" + getDateRangeRestrictionLimit() + "');");
-            dateRestrictionBuffer.append("data['searchColumns'] = search['SEARCH_COLUMNS'];");
-            dateRestrictionBuffer.append("data['searchValues'] = search['SEARCH_VALUES'];");
-            dateRestrictionBuffer.append("data['searchConditions'] = search['SEARCH_CONDITIONS'];");
-            dateRestrictionBuffer.append("data['DISPLAY_ALL']='false';");
+            out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
+            //
+            out.append(
+                    " data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
+            // Adding function for date range restriction
+            if (StringUtils.isNotBlank(getDateRangeRestriction()))
+            {
+                dateRestrictionBuffer
+                        .append("var search = validateAndGetSearchData('" + tableIdentifier + "-search','" + getDateRangeRestrictionFromColumn()
+                                + "','" + getDateRangeRestrictionToColumn() + "','" + getDateRangeRestrictionLimit() + "');");
+                dateRestrictionBuffer.append("data['searchColumns'] = search['SEARCH_COLUMNS'];");
+                dateRestrictionBuffer.append("data['searchValues'] = search['SEARCH_VALUES'];");
+                dateRestrictionBuffer.append("data['searchConditions'] = search['SEARCH_CONDITIONS'];");
+                dateRestrictionBuffer.append("data['DISPLAY_ALL']='false';");
+            }
         }
         out.append(dateRestrictionBuffer.toString());
         out.append(" return data; } },");
