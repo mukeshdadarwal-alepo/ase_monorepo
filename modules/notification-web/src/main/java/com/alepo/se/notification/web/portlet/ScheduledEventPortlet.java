@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.text.ParseException;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -54,6 +55,7 @@ public class ScheduledEventPortlet extends GenericPortlet
     private static Log log = LogFactoryUtil.getLog(ScheduledEventPortlet.class);
     /** The Constant EVENT_PROCESSING_CLASS. */
     private static final String EVENT_PROCESSING_CLASS = CustomScheduleEventProcessor.class.getName();
+    private static final String CRON_TEXT = "0/5 * * 1/1 * ? *";
 
 
     /*
@@ -155,7 +157,11 @@ public class ScheduledEventPortlet extends GenericPortlet
     public ActionResponseClass processExecuteNowEvent(ActionRequest req, Class<?> entity) throws Exception
     {
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
-        factory.trigger(jobName);
+        Calendar calendar = Calendar.getInstance();
+    	Date startDate = calendar.getTime();
+    	calendar.add(Calendar.SECOND, 1);
+    	Date endDate = calendar.getTime();
+    	factory.scheduleEvent(jobName, CRON_TEXT, startDate, endDate, EVENT_PROCESSING_CLASS);
         return new ActionResponseClass(0, "Executed Successfully");
     }
 
