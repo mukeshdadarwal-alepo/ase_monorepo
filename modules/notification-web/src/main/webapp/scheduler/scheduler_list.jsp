@@ -123,11 +123,11 @@
 		var link ='';
 		var status = data;
 		if(status=="NORMAL"){
-			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Pause</a>]" ;
+			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Pause</a>]<br>" ;
 		}else{
-			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Start</a>]" ;
+			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Start</a>]<br>" ;
 		}
-		return link + "<a href='#' onclick='return executeNow(\""+data+"\")'>Trigger Now</a>";
+		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'>Trigger Now</a>";
 	</fnrender>
 	<actionHTML>
 		<input type="button" class="delete-button float-right" id="oTableScheduler_delete-button" value='Delete'
