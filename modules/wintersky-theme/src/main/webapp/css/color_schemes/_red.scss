@@ -1,0 +1,65 @@
+
+//To override css from _default.css file add .red class for red theme
+:root .red {
+  --alepo-btn-primary-background-color: #880848 !important;
+  --alepo-btn-primary-border-color: #880848 !important;
+  --alepo-btn-primary-color: #ffffff !important; 
+  --alepo-btn-primary-hover-background-color: #e23c52 !important;
+  --alepo-btn-primary-hover-border-color: #e23c52 !important;
+  --alepo-btn-primary-hover-color: #ffffff !important;
+}
+
+:root .red {
+  --alepo-btn-outline-primary-border-color: #880848 !important;
+  --alepo-btn-outline-primary-color: #880848 !important;
+  --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
+  --alepo-btn-outline-primary-hover-border-color: #880848 !important;
+  --alepo-btn-outline-primary-hover-color: #880848 !important;
+}
+
+:root .red {
+  --alepo-btn-secondary-background-color: #ffffff !important;
+  --alepo-btn-secondary-border-color: #880848 !important;
+  --alepo-btn-secondary-color: #880848 !important;
+  --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
+  --alepo-btn-secondary-hover-border-color: #880848 !important;
+  --alepo-btn-secondary-hover-color: #880848 !important;
+}
+
+:root .red {
+  --alepo-btn-outline-secondary-border-color: #880848 !important;
+  --alepo-btn-outline-secondary-color: #880848 !important;
+  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6!important;
+  --alepo-btn-outline-secondary-hover-border-color: #fd6b7f !important;
+  --alepo-btn-outline-secondary-hover-color: #ff6d81 !important;
+}
+
+:root .red {
+  --btn-link-color: #0b5fff;
+  --btn-link-hover-color: #004ad7;
+  --generic-text-color : #424242;
+  --link-hover : #e2364d;
+  --datatable-pagination : #838383;
+  --alepo-background-white : #ffffff;
+  --nav-text-color : #efefef;
+  --nav-bg-color : #8A2E5C;
+  --nav-dropdown-bgcolor : #8A2E5C;
+  --alepo-background : #f2f4f5;
+  --alepo-footer-text-color : #272833;
+}
+
+.red .alepo-row-title-bar {
+  background-color: #EFD1E0;
+  padding: 10px;
+  margin: 0px;
+}
+.red .alepo-row-title {
+  color: #8A2E5C;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.control-menu-level-1-dark {
+  background-color: #880848;
+  color: #cdced9;
+}
