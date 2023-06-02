@@ -281,22 +281,4 @@ public final class NotificationSchedulerFactory
         }
         return "Failed to retrive";
     }
-
-
-    /**
-     * Triggers the job name.
-     * 
-     * @param jobName the job name
-     */
-    public void trigger(String jobName)
-    {
-        try
-        {
-            // TODO:
-        }
-        catch (Exception e)
-        {
-            log.error(e);
-        }
-    }
 }
