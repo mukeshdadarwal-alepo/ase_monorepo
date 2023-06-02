@@ -192,7 +192,7 @@
 			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save"></alepo-core:submit>
 			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-chargeableevent-fm');" />
 			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
-			<input type="button" id="view-edit-script-button" class="add-button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
+			<input type="button" id="view-edit-script-button" class="btn btn-outline-secondary" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
 			<input style="display:none" id="reLoad" type="button" value="<liferay-ui:message key="RELOAD" />" onclick="location.href='<%=reLaodURL.toString()%>'">
 		</div>
 	</form>
