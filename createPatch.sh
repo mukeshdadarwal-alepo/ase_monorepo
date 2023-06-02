@@ -4,14 +4,16 @@ GREEN='\033[0;32m'
 NC='\033[0m' # No Color
 FROM_TAG=$1
 TO_TAG=$2
-ENVIRONMENT=$3
+VERSION_TAG=$3
+ENVIRONMENT=$4
 if [ -z "$FROM_TAG" ];then
    printf "Invalid input, Please specify the tag you want to build patch with!\n"
    printf "Usage : sh createPatch.sh <FROM_TAG> [<TO_TAG>] \n"
    printf "parametes :\n"
    printf "FROM_TAG    - (Mandatory) :  Tag from which the patch is to be taken. Excluding the tag version.\n"
    printf "TO_TAG      - (Optional ) :  Upto which tag the patch is to be taken. The default value is HEAD.\n"
-   printf "ENVIRONMENT - (Optional ) :  For which environment patch to be delivered. The default value is prod Allowed values [ prod, uat ].\n"   
+   printf "VERSION_TAG - (Optional ) :  For which version Tag of Patch to be delivered.The default value is TO_TAG value. If not provided defaults to HEAD.\n"   
+   printf "ENVIRONMENT - (Optional ) :  For which environment patch to be delivered. The default value is prod Allowed values [ prod, uat ].\n"
    exit 1
 fi
 if [ -z "$TO_TAG" ];then 
@@ -19,6 +21,9 @@ if [ -z "$TO_TAG" ];then
 fi
 if [ -z "$ENVIRONMENT" ];then 
 	ENVIRONMENT="prod"
+fi
+if [ -z "$VERSION_TAG" ];then 
+	VERSION_TAG=$TO_TAG
 fi
 if [ -z "$WORKSPACE" ];then 
 	echo "Make sure WORKSPACE environment variable is set, to workspace path"
@@ -33,7 +38,7 @@ BUILD_DIST_PATH=$WORKSPACE/build/dist
 PATCH_PATH=$WORKSPACE/build/patch
 PATCH_PIPELINE=$WORKSPACE/build/patch/$TOMCAT_VERSION/conf/ase/pipeline/mysql
 PATCH_CONTENT=$WORKSPACE/build/patch/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content
-PATCH_FILE_NAME=ase-patch-${TO_TAG}.tar
+PATCH_FILE_NAME=ase-patch-${VERSION_TAG}.tar
 rm -rf $PATCH_PATH
 mkdir -p $PATCH_PATH/deploy
 mkdir -p $PATCH_PATH/metadata
