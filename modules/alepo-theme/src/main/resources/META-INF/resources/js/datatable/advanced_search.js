@@ -102,18 +102,15 @@ function resetForm(formId){
 
 function hideSearch(searchForm, listForm){
 	$(searchForm).parent('fieldset').hide();
-	$(searchForm).parent('.searchFormParentDiv').hide();
 	$('.search-button', listForm).show();
 }
 
 function showSearch(searchForm, listForm){
 	$(searchForm).parent('fieldset').show();
-	$(searchForm).parent('.searchFormParentDiv').show();
 	$('.search-button', listForm).hide();
 }
 
 function toggleSearch(searchForm, listForm){
 	$(searchForm).parent('fieldset').toggle();
-	$(searchForm).parent('.searchFormParentDiv').toggle();
 	$('.search-button', listForm).toggle();
 }
