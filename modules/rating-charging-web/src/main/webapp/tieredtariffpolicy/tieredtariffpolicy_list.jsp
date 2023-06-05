@@ -35,6 +35,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariffPolicy"	
 	datatableColumns="
+		checkbox,
 		table.tieredtariffpolicy.tieredtariffpolicyIndex,
 		table.tieredtariffpolicy.name,
 		table.tieredtariffpolicy.description,
@@ -42,17 +43,18 @@
 		table.tieredtariffpolicy.serviceidentifier,
 		table.tieredtariffpolicy.ratinggroupidentifier,
 		table.tieredtariffpolicy.usageaccumulator,
-		table.tieredtariffpolicy.serviceUnitType,
-		checkbox"
+		table.tieredtariffpolicy.serviceUnitType"
 	searchColumns="table.tieredtariffpolicy.name, table.tieredtariffpolicy.accumulation"	
 	queryId="TIEREDTARIFFPOLICY.LIST" 	
 	languageKeyPrefix="TIEREDTARIFFPOLICY"
 	entityClass="<%=TieredTariffPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	beforecallbackfunction="getAppFilterForTieredTariffPolicy"
-	hidddenColumnsIndex="0,4,5,6,7"
-	sortedColumnIndex="1,2"
-	aaSorting="[[ 1, 'asc' ]]"
+	hidddenColumnsIndex="1,5,6,7,8"
+	sortedColumnIndex="2,3"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
+	aaSorting="[[ 2, 'asc' ]]"
 	addVisible="false"
 	updateMvcPath="/tieredtariffpolicy/tieredtariffpolicy_form.jsp" 
 	deleteVisible="false" 
@@ -67,19 +69,19 @@
     	=All,1=Session Based,0=Period Based
 	</searchColumnValues>
 	
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['description']+'</div>'
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		return (row['accumulation']=="0") ? "Period Based" : (row['accumulation']=="1")? "Session Based" :"";
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="8">
 		return serviceUnitType.get(row['serviceUnitType']);
 	</fnrender>
 	
 	<actionHTML>
-    	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button" languageKey="TIEREDTARIFFPOLICY_ADD" dependson="add-tieredtariffpolicy-button"/>
-	    <alepo-core:button id="oTableTieredTariffPolicy_delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button" onClick="deleteTieredTariffPolicy();" style="display: none;" />
+    	<alepo-core:button id="add-button"  onClick="navigateToAddPage();" class="add-button float-right" languageKey="TIEREDTARIFFPOLICY_ADD" dependson="add-tieredtariffpolicy-button"/>
+	    <alepo-core:button id="oTableTieredTariffPolicy_delete-button"  languageKey="TIEREDTARIFFPOLICY_DELETE" class="delete-button float-right" onClick="deleteTieredTariffPolicy();" style="display: none;" />
     </actionHTML>
 		
 </alepo-datatable:datatable>
