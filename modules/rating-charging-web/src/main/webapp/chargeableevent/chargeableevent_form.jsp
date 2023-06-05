@@ -22,161 +22,159 @@
 	request.setAttribute("objChargeableEvent",objChargeableEvent);
 
 %>
-<fieldset>
-	<legend><liferay-ui:message key="CHARGEABLEEVENT_CONFIGURATION" /></legend>
+<div class="card">	
 	<form id="alepo-chargeableevent-fm" name="<portlet:namespace/>fm" action="<%=createURL%>" method="POST" onsuccess="reLoadForm">
+		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CHARGEABLEEVENT_CONFIGURATION"/></h4>
 		<input type="hidden" id="formName" value="chargeableEventForm"/>
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr valign="top">
-				<alepo-core:td width="50%">
-					<table>
-						<alepo-core:tr dependson="eventName">
-							<alepo-core:td width="29%">
-								<label><liferay-ui:message key="CHARGEABLEEVENT_NAME" /><font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" id="eventName" name="<portlet:namespace/>eventName" maxlength="56" size="60" class="required"  />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="eventDescription">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_DESCRIPTION" /><font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<textarea name="<portlet:namespace/>eventDescription" style=" height: 80px;" maxlength="256" class="required"></textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="chargingEventLabel">
-							<alepo-core:td width="10%">
-								<label><liferay-ui:message key="CHARGEABLEEVENT_CHARGINGEVENTLABEL" /><font color="red">*</font></label>
-							</alepo-core:td>
-							<alepo-core:td width="90%" align="left">
-								<input type="text" id="chargingEventLabel" class="required" name="<portlet:namespace/>chargingEventLabel"  maxlength="256" size="60" class="" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="priority">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_PRIORITY" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="hidden" name="<portlet:namespace/>priority" maxlength="56" size="25" id="priority" value="<%=ChargeableEventLocalServiceUtil.getChargeableEventsCount() + 1%>" />
-								<%=ChargeableEventLocalServiceUtil.getChargeableEventsCount() + 1%>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr>
-							<alepo-core:td></alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-				<alepo-core:td>
-					<table>
-						<alepo-core:tr dependson="isActive">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_ISACTIVE" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:check  id="isActive" dependson="isActive"  checked="${objChargeableEvent.isActive eq true}" name="isActive" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="applicationInterface">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_APPLICATIONINTERFACE" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="applicationInterfacelist" name="<portlet:namespace/>applicationInterface" class="">
-								<%	Map<String, String> interfaceValues = ConfUtil.getInstance().getKeyValues("[ApplicationInterface]", "admin.conf");
-									for (Object key : interfaceValues.keySet().toArray()) 
-									{
-										if(key.equals("4") || key.equals("5")) {
-								%>
-											<option <%=(key.equals("4"))?"selected":"" %> value="<%=key.toString()%>"><%=interfaceValues.get((String) key)%></option>
-								<%		}
-									} %>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="service">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_SERVICE" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="service" name="<portlet:namespace/>service" onchange="hideDestinationCategory('service', 'dc')" class="service">
-									<option value="">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr style="display: none;" id="hideMsgType" dependson="messageType">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_MESSAGETYPE" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="messageType" name="<portlet:namespace/>messageType">
-									<option value="0">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr style="display: none;" id="hideMsgClass" dependson="messageClass">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_MESSAGECLASS" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="messageClass" name="<portlet:namespace/>messageClass">
-									<option value="0">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr style="display: none;" id="hideDirection" dependson="direction">
-							<alepo-core:td >
-								<label><liferay-ui:message key="CHARGEABLEEVENT_DIRECTION" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="direction" name="<portlet:namespace/>direction">
-									<option value="0">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr class="dc" dependson="destCategory">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_DESTCATEGORY" /></label>
-							</alepo-core:td>
-							<alepo-core:td >
-								<select id="destCategory" name="<portlet:namespace/>destCategory">
-									<option value="0">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="subscriberLocation">
-							<alepo-core:td>
-								<label><liferay-ui:message key="CHARGEABLEEVENT_SUBSCRIBERLOCATION" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<select id="subscriberLocation" name="<portlet:namespace/>subscriberLocation">
-									<option value="0">--Select--</option>
-								</select>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<table class="taglib-search-iterator" width="90%">
- 			<alepo-core:tr valign="top">
-				<alepo-core:td width="100%" colspan="4">
+		<div class="alepo-card-body border-bottom card-border-color">
+				<div class="row px-4 taglib-search-iterator">
+							<alepo-core:div class="col-md-6 pb-2" dependson="eventName">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_NAME" /><font color="red">*</font></label>
+									</div>
+									<div class="row">
+										<input type="text" id="eventName" name="<portlet:namespace/>eventName" maxlength="56" size="70" class="required" />
+									</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2" dependson="applicationInterface">
+								
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_APPLICATIONINTERFACE" /></label>
+									</div>
+									<div class="row">
+										<select id="applicationInterfacelist" name="<portlet:namespace/>applicationInterface" class="">
+											<%
+												Map<String, String> interfaceValues = ConfUtil.getInstance().getKeyValues("[ApplicationInterface]", "admin.conf");
+												for (Object key : interfaceValues.keySet().toArray()) {
+													if(key.equals("4") || key.equals("5")) {
+											%>
+														<option <%=(key.equals("4"))?"selected":"" %> value="<%=key.toString()%>"><%=interfaceValues.get((String) key)%></option>
+											<%
+													}
+												}
+											%>
+										</select>
+									</div>	
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2" dependson="eventDescription">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_DESCRIPTION" /><font color="red">*</font></label>
+									</div>
+									<div class="row">
+										<textarea name="<portlet:namespace/>eventDescription" maxlength="256" class="required"></textarea>
+									</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2" dependson="service">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_SERVICE" /></label>
+									</div>
+									<div class="row">	
+										<select id="service" name="<portlet:namespace/>service" onchange="hideDestinationCategory('service', 'dc')" class="service">
+											<option value="">--Select--</option>
+										</select>
+									</div>
+							</alepo-core:div>
+
+							<alepo-core:div class="col-md-6 pb-2" dependson="chargingEventLabel">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_CHARGINGEVENTLABEL" /><font color="red">*</font></label>
+									</div>
+									<div class="row">
+										<input type="text" id="chargingEventLabel" class="required" name="<portlet:namespace/>chargingEventLabel" maxlength="256" size="60" />
+									</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2" id="hideMsgType" dependson="messageType">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_MESSAGETYPE" /></label>
+									</div>
+									<div class="row">
+										<select id="messageType" name="<portlet:namespace/>messageType">
+											<option value="0">--Select--</option>
+										</select>
+									</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-3 pb-2" style="display: none;" id="hideMsgClass" dependson="messageClass">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_MESSAGECLASS" /></label>
+									</div>
+									<div class="row">
+										<select id="messageClass" name="<portlet:namespace/>messageClass">
+											<option value="0">--Select--</option>
+										</select>
+									</div>
+							</alepo-core:div>
+							
+							
+							<alepo-core:div class="col-md-6 pb-2" style="display: none;" id="hideDirection" dependson="direction">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_DIRECTION" /></label>
+									</div>							
+									<div class="row">
+										<select id="direction" name="<portlet:namespace/>direction">
+											<option value="0">--Select--</option>
+										</select>
+									</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2" dependson="priority">
+								<div class="row pt-4">
+									<label><liferay-ui:message key="CHARGEABLEEVENT_PRIORITY" /></label>
+									
+									<input type="hidden" name="<portlet:namespace/>priority" maxlength="56" size="25" id="priority" value="<%=ChargeableEventLocalServiceUtil.getChargeableEventsCount() + 1%>" />
+									<b>&nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<%=ChargeableEventLocalServiceUtil.getChargeableEventsCount() + 1%></b>
+								</div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-6 pb-2 dc" dependson="destCategory">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_DESTCATEGORY" /></label>
+									</div>
+									<div class="row">
+										<select id="destCategory" name="<portlet:namespace/>destCategory">
+											<option value="0">--Select--</option>
+										</select>
+									</div>
+							</alepo-core:div>
+												
+							<alepo-core:div dependson="isActive" class="col-md-6 pb-2">
+                        		<div class="row pt-4">
+                           		 	<alepo-core:check id="isActive" dependson="isActive" checked="${objChargeableEvent.isActive eq true}" name="isActive" />
+                            	 	<label><liferay-ui:message key="CHARGEABLEEVENT_ISACTIVE" /></label>
+                        		</div>
+                    		</alepo-core:div>					
+											
+							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberLocation">
+									<div class="row">
+										<label><liferay-ui:message key="CHARGEABLEEVENT_SUBSCRIBERLOCATION" /></label>
+									</div>
+									<div class="row">
+										<select id="subscriberLocation" name="<portlet:namespace/>subscriberLocation">
+											<option value="0">--Select--</option>
+										</select>
+									</div>	
+							</alepo-core:div>
+		</div>
+		
+		
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-12" colspan="4">
 					<jsp:include page="/avplistutil/avplist_gen.jsp"/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="view-edit-script">
-				<alepo-core:td width="100%" colspan="5" align="right">
-					<br/>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="row" dependson="view-edit-script">
+				<alepo-core:div class="col-md-12" colspan="5" style="text-align: right;">
 					<input type="hidden" value="" id="generatedScript" name="<portlet:namespace/>generatedRequestScript" />
-					<input type="button" id="view-edit-script-button"  class="add-button" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
-					<br />
-				</alepo-core:td>	
-			</alepo-core:tr>
-		</table>
-		<br />
-		<hr>
-		<br />
+					
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		
 		<input type="hidden" name="<portlet:namespace/>command" value="1" />
 		<input type="hidden" name="createdBy" value="<%=user.getUserId() %>" />
 		<input type="hidden" name="lastUpdatedBy" />
@@ -189,36 +187,39 @@
 		<input type="hidden" id="modifiedScriptUpdated" name="modifiedScriptUpdated" value="0"/>	
 		<input type="hidden" id="generatedScriptUpdated" name="generatedScriptUpdated" value="0"/>
 		
-		<div class="actions">
+		</div>
+		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:submit languageKey="SAVE" id="save-button" onclick="preSubmitActions()" dependson="save"></alepo-core:submit>
 			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />" onclick="resetForm('alepo-chargeableevent-fm');" />
 			<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
+			<input type="button" id="view-edit-script-button" class="btn btn-outline-secondary" value="<liferay-ui:message key='VIEW_EDIT_SCRIPT'/>" />
 			<input style="display:none" id="reLoad" type="button" value="<liferay-ui:message key="RELOAD" />" onclick="location.href='<%=reLaodURL.toString()%>'">
 		</div>
 	</form>
-</fieldset>
+</div>
 <div style="display:none">
 <div id="dialog" title="<liferay-ui:message key="VIEW_EDIT_SCRIPT"/>">	
 	 <script type="text/javascript">
 		$(function() 
 		{
-			$( "#tabs" ).tabs();
+			$( "#alepo-tabs" ).tabs();
 		});
 	</script>
-	<div id="tabs" style="width: 100%; height: 430px;">
+	<div id="alepo-tabs" style="width: 100%; height: 450px;">
 		<ul class="tabs-select">
-			<li><a href="#tabs-1">Generated Script</a></li>
-			<li><a href="#tabs-2">Modified Script</a></li>
+			<li><a href="#alepo-tabs-1">Generated Script</a></li>
+			<li><a href="#alepo-tabs-2">Modified Script</a></li>
 		</ul>
-		<div id="tabs-1" style="clear: both;">
-			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2" style="width: 250px; height: 200px;" class="focus" value=""></textarea>
+		<div id="alepo-tabs-1" style="clear: both;">
+			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2" style="width: 350px; height: 200px;" class="focus" value=""></textarea>
 		</div>
-		<div id="tabs-2" style="clear: both;">
+		<div id="alepo-tabs-2" style="clear: both;">
 			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" style="width: 450px; height: 200px;" class="focus" value=""></textarea>	
 		</div>
-		&nbsp;&nbsp;&nbsp;
-		<input type="button" class="update-button btn btn-outline-primary updatebuttonimg"  style="float : left;" id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-		<input type="button" class="btn btn-outline-danger cancel-buttonimg" onclick="closeDialog()" value="Cancel" id="cancel-button" style="float : left;"/>
+		<div class="float-right mr-3 dialogbutton">
+			<input type="button" class="update-button btn btn-outline-primary"  id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>"/>
+			<input type="button" class="btn btn-outline-secondary" onclick="closeDialog()" value="Cancel" id="cancel-button" />
+		</div>
 	</div>
 	
 </div>

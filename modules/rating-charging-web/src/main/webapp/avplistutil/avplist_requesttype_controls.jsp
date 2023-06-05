@@ -1,27 +1,28 @@
-<div style="padding-top: 5px; width: 80%; margin: 0 auto;">
-	<table width="80%">
-		<alepo-core:tr dependson="requestListSelect">
-			<alepo-core:td><select id="requestListSelect" style="width: 150px;">
+<div class="container-fluid">	
+<alepo-core:div class="row px-4 pt-6">
+	<alepo-core:div class="col-md-12 pb-2">
+		<alepo-core:div class="row" dependson="requestListSelect">
+				<select id="requestListSelect" style="width: 100%;">
 					<option value="equals">Equals</option>
 					<option value="notequals">Not Equals</option>
 					<option value="contains">Contains</option>
 					<option value="notcontains">Not Contains</option>
-			</select></alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr dependson="requestListSelectValue">
-			<alepo-core:td id="treecontent">
-				<input type="text" size="35" id="requestListSelectValue" style="width: 141px;">
-			</alepo-core:td>
-		</alepo-core:tr>
+				</select>
 
-		<alepo-core:tr>
-			<alepo-core:td dependson="addToList">
-				<div style="text-align:left ; padding-top: 5px">
-					<input type="button" id="addToList" class="add-button" value="Add To List" onClick="addtext();">
-				</div>
-			</alepo-core:td>
-		</alepo-core:tr>
-	</table>
+		</alepo-core:div>
+		<alepo-core:div class="row" id="treecontent" dependson="requestListSelectValue">
+				<input type="text" size="35" id="requestListSelectValue" style="width: 100%">
+		</alepo-core:div>
+	</alepo-core:div>
+		
+	<alepo-core:div class="col-md-12" dependson="addToList">
+			<alepo-core:div class="row float-right">
+					<input type="button" id="addToList" class="btn btn-outline-secondary" value="Add To List" onClick="addtext();">
+			</alepo-core:div>
+	</alepo-core:div>
+	
+</alepo-core:div>
+
 </div>
 
 <script>

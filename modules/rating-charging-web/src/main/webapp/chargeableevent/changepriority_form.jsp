@@ -22,7 +22,7 @@
   
 <style type="text/css">
 	#sortable { list-style-type: none; margin: 0; padding: 0; width: 60%; }
-  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em; padding-left: 1.5em; font-size: 1.0em; height: 18px; }
+  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em;  font-size: 1em; height: 40px; width: 530px; }
   	#sortable li span { position: absolute; margin-left: -1.3em; }
 
 	li.mytdclass {
@@ -31,7 +31,7 @@
 	}
 	li.mytdclass:hover {
   		color: #5858FA;
-  		background-color: #c0c0c0;
+  		background-color: #c0c0c0 !important;
 }
 
 
@@ -65,36 +65,34 @@
 		$("#changePriority").submit();
 	}
 </script>
-
+<fieldset style="margin-left: 0px !important;">
+<div class="container-fluid">
 <form id="changePriority" name="<portlet:namespace/>changePriority" action="<%= actionURL1 %>" method="POST">
-	<fieldset>
-		<div style="overflow: scroll;height: 10cm;width: 7.5cm;">
-			<table class="taglib-search-iterator" align="center" width="100%" >
-				<tr>
-					<td>&nbsp;&nbsp;&nbsp;&nbsp;</td>
-					<td style="align : center;">
-						<ol id="sortable">
-						<%	for(int i = 0; i < listChargeableEvent.size(); i++) 
-							{ 
+		<alepo-core:div class="row">	
+		<div class="col-md-12"style="overflow-y: scroll; height: 410px;">
+			<alepo-core:div class="taglib-search-iterator" style="text-align: center; width: 100%;" >
+						<ul id="sortable">
+							<%
+							for(int i = 0; i < listChargeableEvent.size(); i++) { 
 								ChargeableEvent chargeableEvent = listChargeableEvent.get(i); 
-						%>
-		  						<div class="icondiv"><li id="<%=chargeableEvent.getPriority() %>" class="ui-state-default mytdclass" style="width: 5cm;">
-		  							<span class="ui-icon-arrowthick-2-n-s"></span>
-		  							<input class="priority" type="hidden" name="<%=chargeableEvent.getEventName()%>" id="<%=chargeableEvent.getEventName()%>" value="<%=i%>"><%=chargeableEvent.getEventName()%>
-		  						</li></div>
-		  				<%	} %>
-						</ol>			
-					</td>
-				</tr>
-			</table>
+							%>
+							<div class="icondiv"><li id="<%=chargeableEvent.getPriority()%>" class="ui-state-default mytdclass" >
+										<span class="ui-icon-arrowthick-2-n-s"></span>
+										<input class="priority" type="hidden" name="<%=chargeableEvent.getEventName()%>" id="<%=chargeableEvent.getEventName()%>" value="<%=i%>"><%=chargeableEvent.getEventName()%>
+									</li></div>
+							<% } %>
+						</ul>
+					
+				
+			</alepo-core:div>
+
 		</div>
-		<table style="width:100%">
-			<tr>
-				<td align="center">
-					<input id="save-button" type="button" value="Update" onclick="update()">
-					<input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">
-				</td>
-			</tr>
-		</table>
-	</fieldset>				
+		</alepo-core:div>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input id="save-button" type="button" value="Update" onclick="update()">
+			<input id="cancel-button" type="button" value="Cancel" onclick="Liferay.Popup.close(this);">
+		</div>
+									
 </form>
+</div>
+</fieldset>
