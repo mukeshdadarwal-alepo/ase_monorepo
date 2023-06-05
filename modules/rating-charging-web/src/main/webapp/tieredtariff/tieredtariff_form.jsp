@@ -126,7 +126,7 @@
 			</div>
 		</div>
 		<div class="row px-4">
-			<div class="col-md-6 pb-2" dependson="fixedCharge" dependson="bankForFixedCharge">
+			<div class="col-md-6 pb-2" dependson="fixedCharge">
 				<div class="row">
 					<label><alepo-core:message key="TIEREDTARIFF_FIXED_CHARGE" dependson="fixedCharge"/></label>
 				</div>
@@ -139,7 +139,7 @@
 			</div>
 		</div>
 		<div class="row px-4">
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2" dependson="bankForFixedCharge">
 				<div class="row">
 					<label><alepo-core:message key="TIEREDTARIFF_BANK_FOR_FIXED_CHARGE" dependson="bankForFixedCharge"/></label>
 				</div>
