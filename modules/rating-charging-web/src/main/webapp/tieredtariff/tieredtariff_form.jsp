@@ -73,81 +73,83 @@
 	    $("#cancel-button").click();
 	}
 </script>
-
+<div class="container-fluid">
 <form id="alepo-tieredtariff-fm" name="fm" action="<%=actionURL%>" method="POST" >
 	<input type="hidden" name="tieredTariffIndex" value="${tieredTariff.tieredTariffIndex}" />
-	<fieldset>
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr dependson="tieredTariffPolicyIndex">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFF_TIERED_TARIFF_POLICY_INDEX" dependson="tieredTariffPolicyIndex"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input class="tieredTariffPolicyIndex" type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffpolicy.tieredTariffPolicyIndex}" class="required"/>
-								<label class="name" name="name" style="float: left">${tieredTariffpolicy.name}</label>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="tier">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFF_AFTER" dependson="tier"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" name="tier" value="${tier}" class="tier digits required" size="9" style="width: 60px;"/>
-								<c:set var="tierUnit" scope="request" value="${tieredTariff.tierUnit}"/>
-								<alepo-core:select name="tierUnit" id="tierUnit" class="" style="width: 85px;">
+		
+		
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" dependson="tieredTariffPolicyIndex">
+				<div class="row pt-4">
+					<label><alepo-core:message key="TIEREDTARIFF_TIERED_TARIFF_POLICY_INDEX" dependson="tieredTariffPolicyIndex"/></label>
+					<input class="tieredTariffPolicyIndex" type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffpolicy.tieredTariffPolicyIndex}" class="required"/>
+					<label class="name" name="name"><b>&nbsp;&nbsp;:&nbsp;&nbsp;&nbsp;&nbsp;${tieredTariffpolicy.name}</b></label>
+				</div>
+			</div>
+		</div>
+		
+		
+		<div class="row px-4">
+			<div class="col-sm-12 pb-2" dependson="tier">
+				<div class="row">
+						<label><alepo-core:message key="TIEREDTARIFF_AFTER" dependson="tier"/></label>
+				</div>
+				<div class="row">
+					<div class="row input-group">
+						<div class="input-group-prepend" style="padding-left: 1em;">
+							<c:set var="tierUnit" scope="request" value="${tieredTariff.tierUnit}"/>
+								<alepo-core:select name="tierUnit" id="tierUnit" class="w-100" >
 									<option value="">--Select--</option>
 									<c:forEach items="${unitTypesMap}" var="entryunitTypes">
 									<option value="${entryunitTypes.key}" <c:out value="${tierUnit == entryunitTypes.key?'selected':''}" />>${entryunitTypes.value}</option>
 									</c:forEach>
 								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="ratePlanIndex">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFF_RATE_PLAN" dependson="ratePlanIndex"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<c:set var="ratePlanIndex" scope="request" value="${tieredTariff.ratePlanIndex}"/>
-								<alepo-core:select  name="ratePlanIndex" class="required" style="width: 154px;">
-									<c:forEach items="${ratePlanList}" var="ratePlanobj">
-										<option value="${ratePlanobj.ratePlanIndex}" <c:out value="${ratePlanIndex == ratePlanobj.ratePlanIndex?'selected':''}" />>${ratePlanobj.name}</option>
-									</c:forEach>
-								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="fixedCharge">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFF_FIXED_CHARGE" dependson="fixedCharge"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge number" size="9" style="width: 145px;"/>
-							</alepo-core:td>
-							<alepo-core:td>
-								<%=currencyName%>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="bankForFixedCharge">
-							<alepo-core:td> 
-								<label><alepo-core:message key="TIEREDTARIFF_BANK_FOR_FIXED_CHARGE" dependson="bankForFixedCharge"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge digits" size="9" style="width: 145px;"/>
-							</alepo-core:td>
-							<alepo-core:td>
-							<%=currencyName%>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-	</fieldset>
-	<hr>
-	<br>
-	<div class="actions">
+						</div>
+							<input type="text" name="tier" value="${tier}" class="tier digits required" size="9" style="margin-right: 2em;"/>					
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" dependson="ratePlanIndex">
+				<div class="row">
+					<label><alepo-core:message key="TIEREDTARIFF_RATE_PLAN" dependson="ratePlanIndex"/></label>
+				</div>
+				<div class="row">
+					<c:set var="ratePlanIndex" scope="request" value="${tieredTariff.ratePlanIndex}"/>
+					<alepo-core:select name="ratePlanIndex" class="required">
+						<c:forEach items="${ratePlanList}" var="ratePlanobj">
+							<option value="${ratePlanobj.ratePlanIndex}" <c:out value="${ratePlanIndex == ratePlanobj.ratePlanIndex?'selected':''}" />>${ratePlanobj.name}</option>
+						</c:forEach>
+					</alepo-core:select>
+				</div>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-6 pb-2" dependson="fixedCharge" dependson="bankForFixedCharge">
+				<div class="row">
+					<label><alepo-core:message key="TIEREDTARIFF_FIXED_CHARGE" dependson="fixedCharge"/></label>
+				</div>
+				<div class="row">
+					<input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge number" size="9" /><%=currencyName%>
+				</div>
+				<div class="row">
+					
+				</div>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-6 pb-2">
+				<div class="row">
+					<label><alepo-core:message key="TIEREDTARIFF_BANK_FOR_FIXED_CHARGE" dependson="bankForFixedCharge"/></label>
+				</div>
+				<div class="row">
+					<input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge digits" size="9" /><%=currencyName%>
+				</div>
+			</div>
+		</div>
+						
+	<div class="actions alepo-card-footer p-3 mx-2">
 	<%	if(recordId == 0L){ %>
 		<alepo-core:submit id="save-button"  languageKey="SAVE" dependson="save-tieredtariff-button"/>
 		<input id="reset-button" type="button" value="<liferay-ui:message key="RESET" />"  onclick="resetForm('alepo-tieredtariff-fm');" />
@@ -158,3 +160,4 @@
 		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 	</div>
 </form>
+</div>
