@@ -8,7 +8,7 @@
     BankTypes bankType = null;
     long recordId = GetterUtil.getLong(request.getParameter("recId"));
     List<BankTypes> bankTypeList= BankTypesLocalServiceUtil.getActiveBanks();
-    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[serviceunittype]", "admin.conf");
+    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[ServiceUnitType]", "admin.conf");
     
     if(recordId == 0L)
 	{
@@ -94,139 +94,128 @@
 		}	
 	}
 </script>
-
+<div class="card">
 <form id="alepo-tieredtariffpolicy-fm" name="fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
-	<fieldset>
-		<legend>
-			<alepo-core:message key="TIEREDTARIFFPOLICY_TIME_BILLING_METAGROUPS" />
-		</legend>
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr dependson="name"> 
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" dependson="name"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input id="tieredTariffPolicyName" type="text" maxlength="56" name="name" value="${tieredTariffPolicy.name}" class="required"/>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="description">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_DESCRIPTION" dependson="description"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:textarea name="description" style="height: 60px;" maxlength="256" value="" class="required">${tieredTariffPolicy.description}</alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="serviceIdentifier">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_SERVICEIDETIFIER" dependson="serviceIdentifier"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" name="serviceIdentifier" maxlength="11" value="${tieredTariffPolicy.serviceIdentifier}" class="digits" maxlength="11" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="ratingGroupidentifier">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_RATINGIDENTIFIER" dependson="ratingGroupidentifier"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="text" name="ratingGroupidentifier"  maxlength="11"  value="${tieredTariffPolicy.ratingGroupidentifier}" class="digits" maxlength="11" />
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-					 <alepo-core:tr dependson="accumulation">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_NON_ACCUMULATED" dependson="accumulation"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:select name="accumulation" class="chosen" onchange="hideShowAllowance()">
-									<option value="1" <c:out value="${tieredTariffPolicy.accumulation == 1  ? 'selected' : ''}" />>Session Based </option>									
-									<option value="0" <c:out value="${tieredTariffPolicy.accumulation == 0  ? 'selected' : ''}" />>Period Based</option>	
-								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="serviceUnitType">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_SERVICEUNITTYPE" dependson="serviceUnitType"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<c:set var="serviceUnitType" scope="request" value="${tieredTariffPolicy.serviceUnitType}"/>
-								<alepo-core:select name="serviceUnitType"  class="chosen serviceunittypeAdd" onchange="showBanks('serviceunittypeAdd', 'usageAccumulator')" >
-									<option value="">--Select--</option>
-									<c:forEach items="${serviceUnitTypeMap}" var="entryServiceUnitType">
-									<option value="${entryServiceUnitType.key}" <c:out value="${serviceUnitType == entryServiceUnitType.key?'selected':''}" />>${entryServiceUnitType.value}</option>
-									</c:forEach>
-								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="usageAccumulator" id="usageAccumulatorDiv">
-							<alepo-core:td>
-								<label><alepo-core:message key="TIEREDTARIFFPOLICY_USAGEACCUMULATOR" dependson="usageAccumulator"/></label>
-							</alepo-core:td>
-							<c:choose>
-								<c:when test="${recordId == 0}">
-									<alepo-core:td>
-										<select multiple="multiple" name="usageAccumulator"   size="7" class=" required usageAccumulator" ></select>
-									</alepo-core:td>
-								</c:when>
-								<c:otherwise>
-								<alepo-core:td>
-									<select multiple="multiple" name="usageAccumulator"  id="usageAccumulator" size="7" class=" required usageAccumulator">	
-									<%	for (BankTypes obBankTypes : bankTypeList)
-							            {							
-							            	if(tieredTariffPolicy.getServiceUnitType().contains("Volume")) 
-							            	{
-							             		if(obBankTypes.getServiceUnitType().contains("Volume") || obBankTypes.getServiceUnitType().equals("Money"))
-							             		{
-									%>
-													<option  value="<%=obBankTypes.getBankTypeIndex()%>"><%=obBankTypes.getBankName()%></option>
-									<%			} 
-							             	} else {
-												if(obBankTypes.getServiceUnitType().equals(tieredTariffPolicy.getServiceUnitType()) || obBankTypes.getServiceUnitType().equals("Money")){
-									%>
-													<option value="<%=obBankTypes.getBankTypeIndex()%>"><%=obBankTypes.getBankName()%></option>
-									<%			}	
-											}
-							         	}	%>								
-									</select>
-								</alepo-core:td>
-								</c:otherwise>
-							</c:choose>	
-						</alepo-core:tr>
-						<alepo-core:tr style="display:none" dependson="isActive">
-							<alepo-core:td width="30%">
-								<label><alepo-core:message key="IS_ACTIVE"  dependson="isActive"/></label>
-							</alepo-core:td>
-							<c:choose>
-								<c:when test="${recordId == 0}">
-									<alepo-core:td>
-										<input type="checkbox" name="isActive" class="" value="1" checked />
-									</alepo-core:td>
-								</c:when>
-								<c:otherwise>
-									<alepo-core:td>
-										<input type="checkbox" id="isActive" class=""  <%=(tieredTariffPolicy.getIsActive()==1)?"checked":"" %>  />
-										<input type="hidden"	name="isActive" value="<%if(tieredTariffPolicy!=null){%><%=tieredTariffPolicy.getIsActive()%><%}else{%>0<%}%>" />
-									</alepo-core:td>
-								</c:otherwise>
-							</c:choose>
-						</alepo-core:tr>	
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-	</fieldset>
-	<br />
-	<hr>
-	<br />
-	<div class="actions">
+		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="TIEREDTARIFFPOLICY_TIME_BILLING_METAGROUPS"/></h4>
+	
+		<alepo-core:div class="row px-4">
+		    <alepo-core:div class="col-md-6 pb-2" dependson="name">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" dependson="name"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <input id="tieredTariffPolicyName" type="text" maxlength="56" name="name" value="${tieredTariffPolicy.name}" class="required"/>
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		    <alepo-core:div class="col-md-6 pb-2" dependson="accumulation">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_NON_ACCUMULATED" dependson="accumulation"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <alepo-core:select name="accumulation" class="chosen" onchange="hideShowAllowance()">
+		                <option value="1" <c:out value="${tieredTariffPolicy.accumulation == 1  ? 'selected' : ''}" />>Session Based </option>									
+		                <option value="0" <c:out value="${tieredTariffPolicy.accumulation == 0  ? 'selected' : ''}" />>Period Based</option>	
+		            </alepo-core:select>
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		    <alepo-core:div class="col-md-6 pb-2" dependson="description">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_DESCRIPTION" dependson="description"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <alepo-core:textarea name="description" maxlength="256" value="" class="required">${tieredTariffPolicy.description}</alepo-core:textarea>
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		    <alepo-core:div class="col-md-6 pb-2" dependson="serviceUnitType">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_SERVICEUNITTYPE" dependson="serviceUnitType"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <c:set var="serviceUnitType" scope="request" value="${tieredTariffPolicy.serviceUnitType}"/>
+		            <alepo-core:select name="serviceUnitType"  class="chosen serviceunittypeAdd" onchange="showBanks('serviceunittypeAdd', 'usageAccumulator')" >
+		                <option value="">--Select--</option>
+		                <c:forEach items="${serviceUnitTypeMap}" var="entryServiceUnitType">
+		                    <option value="${entryServiceUnitType.key}" <c:out value="${serviceUnitType == entryServiceUnitType.key?'selected':''}" />>${entryServiceUnitType.value}</option>
+		                </c:forEach>
+		            </alepo-core:select>
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		    <alepo-core:div class="col-md-6 pb-2" dependson="serviceIdentifier">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_SERVICEIDETIFIER" dependson="serviceIdentifier"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <input type="text" name="serviceIdentifier" maxlength="11" value="${tieredTariffPolicy.serviceIdentifier}" class="digits" maxlength="11" />
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		    <alepo-core:div class="col-md-6 pb-2" dependson="ratingGroupidentifier">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_RATINGIDENTIFIER" dependson="ratingGroupidentifier"/></label>
+		        </alepo-core:div>
+		        <alepo-core:div class="row">
+		            <input type="text" name="ratingGroupidentifier"  maxlength="11"  value="${tieredTariffPolicy.ratingGroupidentifier}" class="digits" maxlength="11" />
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		     <alepo-core:div class="col-md-6 pb-2" dependson="usageAccumulator" id="usageAccumulatorDiv">
+		        <alepo-core:div class="row">
+		            <label><alepo-core:message key="TIEREDTARIFFPOLICY_USAGEACCUMULATOR" dependson="usageAccumulator"/></label>
+		        </alepo-core:div>
+		        <c:choose>
+		            <c:when test="${recordId == 0}">
+		                <alepo-core:div class="row">
+		                    <select multiple="multiple" name="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht"></select>
+		                </alepo-core:div>
+		            </c:when>
+		            <c:otherwise>
+		                <alepo-core:div class="row">
+		                    <select multiple="multiple" name="usageAccumulator" id="usageAccumulator" size="7" class="required usageAccumulator mulsel-ht">	
+		                        <% for (BankTypes obBankTypes : bankTypeList) {							
+		                                if(tieredTariffPolicy.getServiceUnitType().contains("Volume")) {
+		                                    if(obBankTypes.getServiceUnitType().contains("Volume") || obBankTypes.getServiceUnitType().equals("Money")) {
+		                        %>
+		                                        <option value="<%=obBankTypes.getBankTypeIndex()%>"><%=obBankTypes.getBankName()%></option>
+		                        <%          } 
+		                                } else {
+		                                    if(obBankTypes.getServiceUnitType().equals(tieredTariffPolicy.getServiceUnitType()) || obBankTypes.getServiceUnitType().equals("Money")) {
+		                        %>
+		                                        <option value="<%=obBankTypes.getBankTypeIndex()%>"><%=obBankTypes.getBankName()%></option>
+		                        <%          }	
+		                                }
+		                            }	%>								
+		                    </select>
+		                </alepo-core:div>
+		            </c:otherwise>
+		        </c:choose>	
+		    </alepo-core:div>
+		     
+		    <alepo-core:div class="col-md-6 pb-2" style="display:none" dependson="isActive">
+		        <alepo-core:div class="row pt-4">
+		          	<c:choose>
+		            	<c:when test="${recordId == 0}">
+		                	    <input type="checkbox" name="isActive" class="" value="1" checked />
+		            	</c:when>
+		            	<c:otherwise>
+		                    <input type="checkbox" id="isActive" class="" <%=(tieredTariffPolicy.getIsActive()==1)?"checked":"" %>  />
+		                    <input type="hidden"	name="isActive" value="<%if(tieredTariffPolicy!=null){%><%=tieredTariffPolicy.getIsActive()%><%}else{%>0<%}%>" />		               
+		            	</c:otherwise>
+		        	</c:choose>
+		        	 <label>
+		            	<alepo-core:message key="IS_ACTIVE" dependson="isActive"/>
+		            </label>
+		        </alepo-core:div>
+		    </alepo-core:div>
+		    
+		</alepo-core:div>
+		
+	
+	<div class="actions alepo-card-footer p-3 mx-2">
 		
 	<%	if(recordId == 0L){ %>
 			<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()"/>
@@ -238,24 +227,22 @@
 		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()"/> 
 	</div>
 </form>
-<br>
-<table class="taglib-search-iterator">
-	<alepo-core:tr>
-		<alepo-core:td>
-		<%if(recordId != 0L){%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /> </b>:&nbsp;<label><%=tieredTariffPolicy.getName()%></label>
-		<%}else{%>
-			&nbsp;&nbsp;<b><liferay-ui:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /> </b>:&nbsp;<label for="tieredTariffPolicy"></label>
-		<%}%>
-		</alepo-core:td>
-	</alepo-core:tr>
-</table>
+</div>
+
+
+<alepo-core:div class="taglib-search-iterator">
+	<alepo-core:div class="row">
+		<alepo-core:div class="col-md-6 pb-2">
+			<% if(recordId != 0L) { %>
+				&nbsp;&nbsp;<b><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /></b>:&nbsp;<label><%=tieredTariffPolicy.getName()%></label>
+			<% } else { %>
+				&nbsp;&nbsp;<b><alepo-core:message key="TIEREDTARIFFPOLICY_TIERED_TARRIF_NAME" /></b>:&nbsp;<label for="tieredTariffPolicy"></label>
+			<% } %>
+		</alepo-core:div>
+	</alepo-core:div>
+</alepo-core:div>
 <input type="hidden" id="tieredTariffPolicyIndex" value="<%=recordId%>"/>
-<fieldset>
-	<legend>
-		<liferay-ui:message key="TIEREDTARIFF_TIEREDTARIFFLIST" />
-	</legend>
+	
 	<div class="colapse-section">
 		<jsp:include page="/tieredtariff/tieredtariff_list.jsp"></jsp:include>
 	</div>
-</fieldset>
