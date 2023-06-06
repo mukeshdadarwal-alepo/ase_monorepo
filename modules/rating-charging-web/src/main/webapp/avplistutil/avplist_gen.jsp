@@ -10,18 +10,17 @@
 	String FormId = "";
 	String formName = GetterUtil.getString(request.getParameter("formName"));
 	
-	List<Object> aaaVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
-	List<Object> ocsVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
-	
 	List<Object> vendorList = null;
 	
 	if(formName.equals("aaaForm"))
 	{
-	    vendorList = aaaVendorList;
+		//aaaVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
 	}
 	else if(formName.equals("chargeableEventForm"))
 	{
-	    vendorList = ocsVendorList;
+		//ocsVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
 	}
 	else
 	{
