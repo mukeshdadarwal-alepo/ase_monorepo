@@ -8,7 +8,7 @@
     BankTypes bankType = null;
     long recordId = GetterUtil.getLong(request.getParameter("recId"));
     List<BankTypes> bankTypeList= BankTypesLocalServiceUtil.getActiveBanks();
-    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[serviceunittype]", "admin.conf");
+    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[ServiceUnitType]", "admin.conf");
     
     if(recordId == 0L)
 	{
