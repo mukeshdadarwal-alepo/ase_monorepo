@@ -249,7 +249,7 @@ function getColumnNames(field){
 	if(entityName!=""){
 	var dataArr = [];
 	$.ajax({
-		  url: "<liferay-portlet:actionURL windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" plid="<%=plidVal %>"  portletName="avputil_WAR_ocsbusinessconfig5231">
+		  url: "<liferay-portlet:actionURL windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" portletName="avputil_WAR_ocsbusinessconfig5231">
 							<portlet:param name="struts_action" value="/ase/avputil_action" />
 							<portlet:param name="CMD" value="getcolumnnames" />
 			</liferay-portlet:actionURL>",  
