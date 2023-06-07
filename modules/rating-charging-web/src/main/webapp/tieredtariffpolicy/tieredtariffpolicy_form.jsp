@@ -8,7 +8,7 @@
     BankTypes bankType = null;
     long recordId = GetterUtil.getLong(request.getParameter("recId"));
     List<BankTypes> bankTypeList= BankTypesLocalServiceUtil.getActiveBanks();
-    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[serviceunittype]", "admin.conf");
+    Map<String, String> serviceUnitTypeMap = ConfUtil.getInstance().getKeyValues("[ServiceUnitType]", "admin.conf");
     
     if(recordId == 0L)
 	{
@@ -59,7 +59,6 @@
 
 	function onSuccessExecute(a) 
 	{
-		$("#tieredTariffPolicyIndex").val(a.entity.TieredTariffPolicyIndex);
 		jQuery("label[for='tieredTariffPolicy']").html($("#tieredTariffPolicyName").val());
 		$("#tieredTariffPolicyName").attr('readonly','readonly');
         $("#add-button").removeAttr("disabled");
@@ -96,7 +95,7 @@
 </script>
 
 <form id="alepo-tieredtariffpolicy-fm" name="fm" action="<%=actionURL%>" method="POST">
-	<input type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
+	<input type="hidden" id="tieredTariffPolicyIndex" name="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
 	<fieldset>
 		<legend>
 			<alepo-core:message key="TIEREDTARIFFPOLICY_TIME_BILLING_METAGROUPS" />
@@ -250,7 +249,6 @@
 		</alepo-core:td>
 	</alepo-core:tr>
 </table>
-<input type="hidden" id="tieredTariffPolicyIndex" value="<%=recordId%>"/>
 <fieldset>
 	<legend>
 		<liferay-ui:message key="TIEREDTARIFF_TIEREDTARIFFLIST" />
