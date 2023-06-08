@@ -769,7 +769,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-item .nav-link.active::after {
+.nav-underline .nav-item .nav-link.active::after {
     background-color: var(--alepo-btn-primary-background-color) !important;
 }
 
@@ -778,12 +778,12 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link{
+.nav-underline .nav-link{
 	padding: 1.5rem !important;
 }
 
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link:focus {
+.nav-underline .nav-link:focus {
     box-shadow: none;
 }
 
@@ -830,11 +830,11 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     background-color: var(--alepo-btn-primary-hover-background-color);
 }
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
-border-bottom: 2px solid #f3f3f3;
+.lfr-nav.nav.nav-underline{
+    border-bottom: 2px solid #f3f3f3;
 }
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
+.nav-underline .nav-link.active {
     color: var(--alepo-btn-primary-background-color) !important;
 }
 
@@ -1225,4 +1225,8 @@ input.dateTime  {
     .mb-lg-4, .my-lg-4 {
         margin-bottom: 10px !important;
     }
+}
+
+.portlet-borderless .portlet-content {
+    padding: 5px !important;
 }
