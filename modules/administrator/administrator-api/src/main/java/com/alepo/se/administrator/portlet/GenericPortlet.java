@@ -229,9 +229,9 @@ public class GenericPortlet extends MVCPortlet
             DelegateContext ctx = createContext(actionRequest);
             ctx.getKeyparamMap().remove(multipleParamName);
             overrideDeleteContext(ctx, pKey);
-            if(pKey.contains("@@"))
+            if (pKey.contains("@@"))
             {
-            	processCompositePrimaryKey(ctx, pKey);
+                processCompositePrimaryKey(ctx, pKey);
             }
             actionResponseClass = processOperation(ctx);
             if (actionResponseClass.getStatusCode() == StatusCodeUtil.getInstance().getStatusCode(operation, AdminErrorCodes.KEY_SUCCESS))
@@ -253,8 +253,10 @@ public class GenericPortlet extends MVCPortlet
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY, String.valueOf(deletedRecords),
                     LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
         }
-        else if (pKeys.length == 1 && notDeletedRecords == 1 && operation.equals(PipelineOperationsConstants.DELETEAFFILIATES))
+        else if (pKeys.length == 1 && notDeletedRecords == 1)
         {
+            // TODO:CRM - this may be required for all cases - removed the operation check
+            // temporarily
             String statusMessage = StringUtils.join(errorMap.values(), ",");
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_FAIELD_TO_DELETE_ALL, notDeletedRecords + StringPool.BLANK, statusMessage);
         }
