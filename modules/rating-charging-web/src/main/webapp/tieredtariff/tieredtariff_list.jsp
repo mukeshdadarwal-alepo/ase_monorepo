@@ -100,7 +100,7 @@
 		table.tieredtariffpolicy.name,
 		table.tieredtariff.tier,
 		table.tieredtariff.tierUnit,
-		table.rateplan.name,
+		table.rateplan.name@ratePlanName,
 		table.tieredtariff.fixedCharge"
 		
 	queryId="TIEREDTARIFF.LIST" 	
