@@ -41,7 +41,7 @@ public class AuditTrailPreAction implements LifecycleAction
         for (Entry<String, String[]> entry : entrySet)
         {
             _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
-        } ;
+        }
         ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
         _log.trace("ThemeDisplay IsSignedIn :" + themeDisplay.isSignedIn());
         try
