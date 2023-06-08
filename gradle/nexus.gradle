@@ -140,35 +140,9 @@ gradle.beforeProject {
 }
 
 public void copyArtifactsProperties(Project project) {
-    if (project.properties['name'] == "administrator-api" || project.properties['name'] == "aaa-server-api" || project.properties['name'] == "subscriber-activity" || project.properties['name'] == "provisioning-api") {
 
-        ext.resourcePath = "${project.projectDir}/src/main/resources";
-        print "resourcePath : ${resourcePath} \n"
-
-        ext.pipelineDest = "${project.tomcatPath}/conf/ase/pipeline/mysql";
-        print "pipelineDest : ${pipelineDest} \n"
-
-        //Copy pipeline files
-        copy {
-            from project.properties['resourcePath']
-            into project.properties['pipelineDest']
-            exclude '*failed*.txt'
-            include '*operations*.txt'
-        }
-
-        ext.provisioningScriptDest = "${project.tomcatPath}/conf/ase/";
-        print "provisioningScriptDest : ${provisioningScriptDest} \n"
-
-        //Copy pipeline files
-        copy {
-            from project.properties['resourcePath']
-            into project.properties['provisioningScriptDest']
-            include 'templates/**/*.bsh'
-        }
-    }
-
-    if (project.properties['name'] == "aaa-server-api" || project.properties['name'] == "subscriber-activity") {
-        ext.languageResourcePath = "${project.projectDir}/src/main/resources/content";
+    if (project.properties['name'].endsWith("-api")) {
+        ext.languageResourcePath = "${project.projectDir}/src/main/resources/alepo/content";
         ext.languagePropertyDest = "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes/content";
         print "languagePropertyDest : ${languagePropertyDest} \n"
         //Copy pipeline files
@@ -177,6 +151,17 @@ public void copyArtifactsProperties(Project project) {
             into project.properties['languagePropertyDest']
             exclude 'com'
             include '*.properties'
+        }
+    }
+
+    if (project.properties['name'].endsWith("-api")) {
+        ext.confPath = "${project.projectDir}/src/main/resources/conf";
+        ext.confPathDest = "${project.tomcatPath}/conf";
+        print "confPathDest : ${confPathDest} \n"
+        //Copy pipeline files
+        copy {
+            from project.properties['confPath']
+            into project.properties['confPathDest']
         }
     }
     
