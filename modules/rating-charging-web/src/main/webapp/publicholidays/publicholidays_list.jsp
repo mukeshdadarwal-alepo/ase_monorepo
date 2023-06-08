@@ -8,7 +8,6 @@
 	addURL.setParameter("mvcPath", "/publicholidays/publicholidays_form.jsp");
 	addURL.setParameter("CMD", "publicHolidaysForm");
 	addURL.setParameter("ENTITY",PublicHolidays.class.getName());
-	addURL.setParameter("recordId", "recId_value");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
@@ -22,7 +21,7 @@
 <script type="text/javascript">
 	function returnRenderURL(recId, holidayTitle)
 	{
-		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value;
+		var holidayPolicyIndex = document.getElementById('holidayPolicyIndex').value;
 		var URL = '<%=editURL%>' ;
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
@@ -32,9 +31,9 @@
 	
 	function addPublicHolidays()
 	{	
-		var holidayPolicyIndex = document.getElementById('holidayPolicyIndexId').value;
+		var holidayPolicyIndex = document.getElementById('holidayPolicyIndex').value;
 		var url = "<%= addURL%>";
-		url = url.replace("recId_value",holidayPolicyIndex);
+		url = url +'&recordId=' +holidayPolicyIndex;
 		modalPopup('<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>',url,'380','380');
 	}
 	

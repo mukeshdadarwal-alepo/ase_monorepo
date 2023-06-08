@@ -59,7 +59,6 @@
 
 	function onSuccessExecute(a) 
 	{
-		$("#tieredTariffPolicyIndex").val(a.entity.TieredTariffPolicyIndex);
 		jQuery("label[for='tieredTariffPolicy']").html($("#tieredTariffPolicyName").val());
 		$("#tieredTariffPolicyName").attr('readonly','readonly');
         $("#add-button").removeAttr("disabled");

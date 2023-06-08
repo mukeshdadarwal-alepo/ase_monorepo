@@ -10,25 +10,24 @@
 	String FormId = "";
 	String formName = GetterUtil.getString(request.getParameter("formName"));
 	
-	List<Object> aaaVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
-	List<Object> ocsVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
-	
 	List<Object> vendorList = null;
 	
 	if(formName.equals("aaaForm"))
 	{
-	    vendorList = aaaVendorList;
+		//aaaVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
 	}
 	else if(formName.equals("chargeableEventForm"))
 	{
-	    vendorList = ocsVendorList;
+		//ocsVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
 	}
 	else
 	{
 	    vendorList = vendors;
 	}
-	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"avputil_WAR_ratingcharging");
-	PortletURL portletURL = PortletURLFactoryUtil.create(request,"avputil_WAR_ratingcharging", plidVal, PortletRequest.RENDER_PHASE);
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/treeview");
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, "avputil_WAR_ratingcharging", layout1.getPlid(), PortletRequest.RENDER_PHASE);
 	portletURL.setWindowState(LiferayWindowState.POP_UP);
 	portletURL.setParameter("mvcPath", "/avplistutil/avplist_treeview.jsp");
 	
