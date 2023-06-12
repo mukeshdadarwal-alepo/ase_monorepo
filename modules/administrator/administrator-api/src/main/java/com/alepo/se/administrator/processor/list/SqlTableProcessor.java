@@ -367,13 +367,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             try
             {
-                QueryContext queryContext = new QueryContextImpl(_query);
-                queryContext.setCustomQuery(DatatableUtil.getCountQuery(resultQuery));
-                queryContext.setStartCount(0);
-                queryContext.setMaxCount(1);
-                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((Number) queryResultSet.get(0)).longValue();
-                delegateResponse.setValue("totalRecords", totalRecords);
+                delegateResponse.setValue("totalRecords", DatatableUtil.getTotalRecordsCount(_query, resultQuery));
             }
             catch (SystemException | QueryNotFoundException e)
             {

@@ -1,6 +1,13 @@
 package com.alepo.se.administrator.datatable.list;
 
+import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.workflow.utils.context.QueryContextImpl;
+import com.liferay.portal.kernel.exception.SystemException;
+
 import java.util.Collection;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -64,5 +71,16 @@ public class DatatableUtil
             System.out.println("Modified query: " + modifiedQuery);
         }
         return modifiedQuery;
+    }
+
+
+    public static long getTotalRecordsCount(String queryId, String newQuery) throws SystemException, QueryNotFoundException
+    {
+        QueryContext queryContext = new QueryContextImpl(queryId);
+        queryContext.setCustomQuery(getCountQuery(newQuery));
+        queryContext.setStartCount(0);
+        queryContext.setMaxCount(1);
+        List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+        return ((Number) queryResultSet.get(0)).longValue();
     }
 }

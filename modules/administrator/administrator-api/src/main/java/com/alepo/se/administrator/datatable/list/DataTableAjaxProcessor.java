@@ -21,7 +21,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -32,7 +31,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
@@ -177,12 +175,7 @@ public class DataTableAjaxProcessor
         {
             try
             {
-                QueryContext queryContext = new QueryContextImpl(queryId);
-                queryContext.setCustomQuery(DatatableUtil.getCountQuery(newQuery));
-                queryContext.setStartCount(0);
-                queryContext.setMaxCount(1);
-                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+                totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
             {
