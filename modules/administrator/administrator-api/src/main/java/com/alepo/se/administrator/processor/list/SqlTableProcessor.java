@@ -67,6 +67,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     private static String IPSTRING = "[ip]";
     /** The SERIAL_NUMBER_STRING_LIST */
     private static List<String> SERIAL_NUMBER_STRING_LIST = new ArrayList<String>(Arrays.asList("SERIALNUMBERFROM", "SERIALNUMBERTO"));
+    //
+    private List<String> strictInputOperationList = new ArrayList<>();
 
 
     /**
@@ -277,6 +279,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             Map<String, String> inputMap = CommonUtils.getStringStringMap(inputMapTemp);
             String resultQuery = processQuery(inputMap);
+            strictInputOperationList = Arrays
+                    .asList(GetterUtil.getString(ConfUtil.get("strictInputOperationList"), StringPool.BLANK).split(StringPool.COMMA));
             Map<String, Object> responseMap = new HashMap<String, Object>();
             String[] responseParameters = getResponseParameters();
             int startIndex = AjaxHelper.getStart(inputMap.get("startIndex"));
@@ -420,65 +424,75 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         removeGenericNotRequiredColumn(inputMap);
         for (Entry<String, String> inputEntry : inputMap.entrySet())
         {
-            TableData columnData = _requestMap.get(inputEntry.getKey());
-            if (columnData == null)
+            if (strictInputOperationList.contains(operation) && !_requestMap.containsKey(inputEntry.getKey()))
             {
-                continue;
-            }
-            String actualValue = inputEntry.getValue();
-            if (columnData.getCondition().equals("like"))
-            {
-                whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
+                logger_.trace(
+                        "The operation is checking for strict input parameters, only input parameters configured in the pipeline request are allowed");
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_PARAMETER_PASSED, inputEntry.getKey());
             }
             else
             {
-                if (columnData.getColumnName().contains("[d]"))
+                TableData columnData = _requestMap.get(inputEntry.getKey());
+                if (columnData == null)
                 {
-                    logger_.trace("date element appending to_date , as db detected is oracle");
-                    try
-                    {
-                        actualValue = AjaxHelper.getDbDateFormat(actualValue);
-                    }
-                    catch (AlepoCustomException e1)
-                    {
-                        throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1, inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
-                    }
-                    whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
-                            + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
+                    continue;
                 }
-                else if (columnData.getColumnName().contains(IPSTRING))
+                String actualValue = inputEntry.getValue();
+                if (columnData.getCondition().equals("like"))
                 {
-                    logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
-                            + CommonUtils.getInstance().convertIpIntoLong(actualValue));
-                    whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
-                            + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + CommonUtils.getInstance().convertIpIntoLong(actualValue)
-                            + "' ";
+                    whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
                 }
                 else
                 {
-                    if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                    if (columnData.getColumnName().contains("[d]"))
                     {
-                        if (actualValue.contains(","))
+                        logger_.trace("date element appending to_date , as db detected is oracle");
+                        try
                         {
-                            actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
+                            actualValue = AjaxHelper.getDbDateFormat(actualValue);
                         }
-                        if (StringUtils.isEmpty(actualValue))
+                        catch (AlepoCustomException e1)
                         {
-                            continue;
+                            throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
+                                    inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
                         }
-                        whereClause = whereClause + "and " + columnData.getColumnName() + " " + AjaxHelper.getSQLOperator(columnData.getCondition())
-                                + "( '" + actualValue + "' )";
+                        whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
+                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
                     }
-                    else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                    else if (columnData.getColumnName().contains(IPSTRING))
                     {
-                        String modifiedvalue = "cast(" + actualValue + " as int)";
-                        whereClause = whereClause + "and " + columnData.getColumnName() + " " + AjaxHelper.getSQLOperator(columnData.getCondition())
-                                + modifiedvalue + " ";
+                        logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
+                                + CommonUtils.getInstance().convertIpIntoLong(actualValue));
+                        whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
+                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
+                                + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
                     }
                     else
                     {
-                        whereClause = whereClause + "and " + columnData.getColumnName() + " " + AjaxHelper.getSQLOperator(columnData.getCondition())
-                                + " '" + actualValue + "' ";
+                        if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                        {
+                            if (actualValue.contains(","))
+                            {
+                                actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
+                            }
+                            if (StringUtils.isEmpty(actualValue))
+                            {
+                                continue;
+                            }
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
+                        }
+                        else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                        {
+                            String modifiedvalue = "cast(" + actualValue + " as int)";
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
+                        }
+                        else
+                        {
+                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
+                        }
                     }
                 }
             }
