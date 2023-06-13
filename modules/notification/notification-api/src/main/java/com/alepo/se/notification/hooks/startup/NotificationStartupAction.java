@@ -35,7 +35,7 @@ import org.osgi.service.component.annotations.Reference;
  *         for 10 minutes is also not justified. handling the initialization in the
  *         startup event was also causing it to create the same deadlock.
  */
-@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=10"}, service = LifecycleAction.class)
+@Component(immediate = true, property = {"key=application.startup.events", "service.ranking:Integer=1000"}, service = LifecycleAction.class)
 public class NotificationStartupAction implements LifecycleAction
 {
 
@@ -51,7 +51,10 @@ public class NotificationStartupAction implements LifecycleAction
     @Activate
     public void activate()
     {
-        _log.info("NotificationStartupAction.activate() ");
+        _log.info("NotificationStartupAction.activate() .... called");
+        Thread helper = new NotificationStartupHelper();
+        helper.start();
+        _log.info("NotificationStartupAction.activate() ..... started here");
     }
 
 
@@ -59,8 +62,6 @@ public class NotificationStartupAction implements LifecycleAction
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
         _log.info("NotificationStartupAction.processLifecycleEvent()");
-        Thread helper = new NotificationStartupHelper();
-        helper.start();
     }
 
     private static final Log _log = LogFactoryUtil.getLog(NotificationStartupAction.class);
