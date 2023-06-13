@@ -3,12 +3,13 @@
  */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
+
 import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import com.alepo.se.batchjob.importutil.vo.BatchImportData;
-import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
 /**
@@ -54,8 +55,8 @@ public final class FileImporter
      */
     public void startImport(BatchImportData data)
     {
-        long companyId = UserObjectThreadLocal.getObject().getUser().getCompanyId();
-        ImportFileProcessor importFileProcessor = new ImportFileProcessor(data, companyId);
+        UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+        ImportFileProcessor importFileProcessor = new ImportFileProcessor(data, userThreadObject);
         addImportJob(data.getBatchImportLogObj().getBatchImportLogIndex(), importFileProcessor);
         batchImporter.execute(importFileProcessor);
     }

@@ -4,6 +4,8 @@
 package com.alepo.se.batchjob.importutil;
 
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -30,8 +32,8 @@ public class ImportExecutor implements Runnable
     private final ImportFileProcessor importProcessor_;
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
-    /** The company id. */
-    private final long companyId;
+    //
+    UserThreadObject userThreadObject;
 
 
     /**
@@ -40,15 +42,16 @@ public class ImportExecutor implements Runnable
      * @param columns the columns
      * @param command the command
      * @param importFileProcessor the import file processor
-     * @param companyId the company id
+     * @param userThreadObject the company id
      * @throws Exception the exception
      */
-    public ImportExecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, long companyId) throws Exception
+    public ImportExecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, UserThreadObject userThreadObject)
+            throws Exception
     {
         importData_ = columns.clone();
         command_ = command;
         importProcessor_ = importFileProcessor;
-        this.companyId = companyId;
+        this.userThreadObject = userThreadObject;
     };
 
 
@@ -62,10 +65,10 @@ public class ImportExecutor implements Runnable
      * @return the import executor
      * @throws Exception the exception
      */
-    public static ImportExecutor createExcecutor(String[] columns, String command, ImportFileProcessor importFileProcessor, long companyId)
-            throws Exception
+    public static ImportExecutor createExcecutor(String[] columns, String command, ImportFileProcessor importFileProcessor,
+            UserThreadObject userThreadObject) throws Exception
     {
-        return new ImportExecutor(columns, command, importFileProcessor, companyId);
+        return new ImportExecutor(columns, command, importFileProcessor, userThreadObject);
     }
 
 
@@ -79,7 +82,8 @@ public class ImportExecutor implements Runnable
     {
         try
         {
-            CompanyThreadLocal.setCompanyId(companyId);
+            CompanyThreadLocal.setCompanyId(userThreadObject.getUser().getCompanyId());
+            UserObjectThreadLocal.setObject(userThreadObject);
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             List<String> importHeader = importProcessor_.getImportHeader();

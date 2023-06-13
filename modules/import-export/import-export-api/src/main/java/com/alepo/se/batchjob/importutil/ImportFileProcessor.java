@@ -3,6 +3,13 @@
  */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
+import com.alepo.se.batchjob.model.BatchImportLogs;
+import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
+import com.alepo.se.utils.user.UserThreadObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.io.BufferedReader;
 import java.io.DataInputStream;
 import java.io.FileInputStream;
@@ -17,12 +24,6 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.batchjob.importutil.vo.BatchImportData;
-import com.alepo.se.batchjob.model.BatchImportLogs;
-import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
@@ -46,8 +47,8 @@ public class ImportFileProcessor implements Runnable
     ExecutorService importExecutor;
     /** The status executor. */
     ScheduledExecutorService statusExecutor = Executors.newSingleThreadScheduledExecutor();
-    /** The company id. */
-    private long companyId;
+    //
+    UserThreadObject userThreadObject;
 
 
     /**
@@ -56,11 +57,11 @@ public class ImportFileProcessor implements Runnable
      * @param data the data
      * @param companyId the company id
      */
-    public ImportFileProcessor(BatchImportData data, long companyId)
+    public ImportFileProcessor(BatchImportData data, UserThreadObject userThreadObject)
     {
         this.importData = data;
         importExecutor = Executors.newFixedThreadPool(importData.getNumberOfThreads());
-        this.companyId = companyId;
+        this.userThreadObject = userThreadObject;
     }
 
 
@@ -155,7 +156,7 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-                                Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, companyId);
+                                Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
                             }
                             catch (Exception e)
