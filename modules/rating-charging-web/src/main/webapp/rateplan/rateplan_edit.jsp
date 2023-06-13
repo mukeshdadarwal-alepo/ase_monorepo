@@ -4,6 +4,7 @@
 <%@page import="java.math.MathContext"%>
 <%@page import="java.math.BigDecimal"%>
 <%@page import="com.alepo.se.crm.rc.utils.RatingChargingUtils"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
 <jsp:include page="ratePlan.js.jsp"></jsp:include>
 
 <%
@@ -28,11 +29,8 @@
 		actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
 	}
 	
-	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
-	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(httpRequest, callRatePortlet, callRatePLID, PortletRequest.RENDER_PHASE);
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/call-rates");
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, "voicerates_WAR_ratingcharging", layout1.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
@@ -150,7 +148,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID option:selected").val());
-		popup('Call Rate', url);
+		modalPopup('<liferay-ui:message key="CALL_RATE" />', url,'1050','900');
 	}
 	
 	function hideView(obj) 
@@ -402,6 +400,14 @@
 	            $("#showmenu").text(($("#showmenu").text() == 'Hide Advanced Options') ? 'Show Advanced Options' : 'Hide Advanced Options').fadeIn();
 	        })
 	    })
+	    if($('#radio1').is(':checked')) 
+		{
+	    	$('#view').hide();
+		}
+	    else if($('#radio2').is(':checked')) 
+		{
+	    	$('#view').show();
+		}
 	});
 	
 </script>
@@ -645,7 +651,7 @@
 								<alepo-core:div class="col-md-4 pb-2" dependson="rate">
 								<div class="row">
 										<label for="ratePlanRateUpdate">
-										<input type="radio" name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 1 ? "checked" : "") : "checked" %> 
+										<input type="radio" id="radio1"name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 1 ? "checked" : "") : "checked" %> 
 											onclick="chkchargingMonetaryBalanceCommon('flatRateRadioRatePlanUpdate', 'callRateRadioRatePlanUpdate', 'ratePlanRateUpdate', 'ratePlanRatedisplayunitUpdate', 'ratePlanCallrateUpdate', 'enablePulseRating', 'pulseUnit'); setEnableRatePlanPluseRatingEditValue();" 
 											class="flatRateRadioRatePlanUpdate" value="1"/>
 											<liferay-ui:message key="RATEPLAN_FLATRATE"/>
@@ -713,7 +719,7 @@
 							<alepo-core:div class="col-md-4 pb-2 showhidecallratesedit" dependson="ratespecifiedas" >
 								<div class="row">
 									<label>
-									<input type="radio" name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 2 ? "checked" : "") : "" %> 
+									<input type="radio" id="radio2" name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 2 ? "checked" : "") : "" %> 
 										onclick="chkchargingMonetaryBalanceCommon('flatRateRadioRatePlanUpdate', 'callRateRadioRatePlanUpdate', 'ratePlanRateUpdate', 'ratePlanRatedisplayunitUpdate', 'ratePlanCallrateUpdate', 'enablePulseRating', 'pulseUnit')" 
 										class="callRateRadioRatePlanUpdate" value="2"/>
 										<liferay-ui:message key="RATEPLAN_CALLRATENAME" />
@@ -734,7 +740,7 @@
 									%>
 											<option <%=zoneRateVal == zoneRateNames.getZoneRateID() ? "selected" : ""%> value="<%=zoneRateNames.getZoneRateID()%>"><%=zoneRateNames.getZoneRateName()%></option>
 									<%	} %>	
-										<option <%=(zoneRateVal==0 ) ? "selected": ""%> value="0">None </option>
+									<option <%=(zoneRateVal==0 ) ? "selected": ""%> value="0">None </option>
 									</select>
 									<span id="view">
 										<a href="#" onClick="javascript:getcallRateUrl();" ><liferay-ui:message key="VIEW"/></a>

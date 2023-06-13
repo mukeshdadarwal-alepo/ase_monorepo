@@ -274,6 +274,7 @@
 			jQuery("#"+pulseUnit).val(1);
 			convertPulseUnit();			
 			$("#ratespecifiedasValue").val("1");
+			$('#view').hide();
 		//});
 		}
 		
@@ -293,6 +294,7 @@
 			jQuery("."+pulseUnit).val(0);
 			jQuery("#"+pulseUnit).val(0);
 			$("#ratespecifiedasValue").val("2");
+			$('#view').show();
 		}
 		
 	}

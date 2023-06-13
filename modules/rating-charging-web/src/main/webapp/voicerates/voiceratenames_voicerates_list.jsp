@@ -36,7 +36,7 @@
 	function goToAddZoneRate()
 	{
 		var url = '<%=addVoiceRateURL.toString()%>';
-		url = url.replace('recId_value1',$("#zoneRateIdAdded").val());
+		url = url.replace('recId_value1',$("#zoneRateName").val());
 		location.href = url;
 	}
 	

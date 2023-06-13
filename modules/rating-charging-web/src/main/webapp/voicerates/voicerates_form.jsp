@@ -72,7 +72,7 @@
                                 <alepo-core:message key="ZONERATE_ZONE_RATE_NAME" dependson="zoneRateID" />
                             </label>
                             <c:if test="${zoneRateName != null}">
-                                <input id="zoneRateIndexHiddenId" type="hidden" name="<portlet:namespace/>zoneRateID" maxlength="20" class="" value=" : ${zoneRateNameIndex}" />
+                                <input id="zoneRateIndexHiddenId" type="hidden" name="<portlet:namespace/>zoneRateID" maxlength="20" class="" value="${zoneRateNameIndex}" />
                             </c:if>
                             <c:choose>
                             <c:when test="${zoneRateName!= null}">
