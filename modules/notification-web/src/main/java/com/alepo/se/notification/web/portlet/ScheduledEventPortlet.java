@@ -55,7 +55,7 @@ public class ScheduledEventPortlet extends GenericPortlet
     private static Log log = LogFactoryUtil.getLog(ScheduledEventPortlet.class);
     /** The Constant EVENT_PROCESSING_CLASS. */
     private static final String EVENT_PROCESSING_CLASS = CustomScheduleEventProcessor.class.getName();
-    private static final String CRON_TEXT = "0/5 * * 1/1 * ? *";
+    private static final String CRON_TEXT = "0/1 * * 1/1 * ? *";
 
 
     /*
@@ -158,6 +158,7 @@ public class ScheduledEventPortlet extends GenericPortlet
     {
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
         Calendar calendar = Calendar.getInstance();
+        calendar.add(Calendar.SECOND, 1);
     	Date startDate = calendar.getTime();
     	calendar.add(Calendar.SECOND, 1);
     	Date endDate = calendar.getTime();
