@@ -63,7 +63,7 @@
         }
 		var renderURL = '<%=editURL.toString()%>';
 		renderURL = renderURL.replace("recId_value", recId);
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'550\',\'480\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'680\',\'550\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
 	}
    
