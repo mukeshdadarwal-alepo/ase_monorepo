@@ -93,7 +93,7 @@
 		}	
 	}
 </script>
-<div class="card">
+<alepo-core:div class="card">
 <form id="alepo-tieredtariffpolicy-fm" name="fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
 		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="TIEREDTARIFFPOLICY_TIME_BILLING_METAGROUPS"/></h4>
@@ -214,7 +214,7 @@
 		</alepo-core:div>
 		
 	
-	<div class="actions alepo-card-footer p-3 mx-2">
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		
 	<%	if(recordId == 0L){ %>
 			<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()"/>
@@ -224,9 +224,9 @@
 			<alepo-core:submit id="save-button"  languageKey="UPDATE" class="add-button" dependson="update-tieredtariffpolicy-button" onclick="setUsageAccumulatorvalue()"/>
 		<%} %>
 		<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="navigateToListpage()"/> 
-	</div>
+	</alepo-core:div>
 </form>
-</div>
+</alepo-core:div>
 
 
 <alepo-core:div class="taglib-search-iterator">
@@ -242,6 +242,6 @@
 </alepo-core:div>
 <input type="hidden" id="tieredTariffPolicyIndex" value="<%=recordId%>"/>
 	
-	<div class="colapse-section">
+	<alepo-core:div class="colapse-section">
 		<jsp:include page="/tieredtariff/tieredtariff_list.jsp"></jsp:include>
-	</div>
+	</alepo-core:div>
