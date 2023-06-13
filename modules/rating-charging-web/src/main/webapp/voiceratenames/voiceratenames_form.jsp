@@ -82,15 +82,15 @@
 			$("#zoneRateName").attr('readonly','readonly');
 			makeAjaxSubmit('alepo-zoneratenames-fm', false, true);
 		} else {
-			makeAjaxSubmit('alepo-zoneratenames-fm', true, true);
+			makeAjaxSubmit('alepo-zoneratenames-fm', false, true);
 			$("#add-voicerate").attr('disabled','disabled');	
 		}		
 	});
 	
 	function onSuccessExecute(data){
-		$("#zoneRateIdAdded").val(data.entity.ZoneRateName);
 		$("#add-voicerate").removeAttr('disabled');
-		
+		$("#zoneRateName").attr('readonly','readonly');
+		oTableZoneRates.draw(true);
 	}
 	
 	function goToAddVoiceRatesPage(){

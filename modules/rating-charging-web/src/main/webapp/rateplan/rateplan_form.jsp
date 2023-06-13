@@ -1,5 +1,6 @@
 <%@include file="../init.jsp"%>
 <%@include file="../js/bankstoDeductSelect.jsp"%>
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
 <jsp:include page="ratePlan.js.jsp"></jsp:include>
 
 <%
@@ -8,8 +9,8 @@
 	actionURL.setParameter("ENTITY", RatePlan.class.getName());	
 	actionURL.setParameter("CMD", "addRatePlan");
 	
-	PortletURL callRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/call-rates");
+	PortletURL callRateURL = PortletURLFactoryUtil.create(request, "voicerates_WAR_ratingcharging", layout1.getPlid(), PortletRequest.RENDER_PHASE);
 	callRateURL.setParameter("CMD", "form");
 	callRateURL.setParameter("mode", "fromRatePlan");
 	callRateURL.setParameter("recId", "recIdValue");
@@ -99,7 +100,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID option:selected").val());
-		modalPopup('<liferay-ui:message key="CALL_RATE" />', url,'1200','800');
+		modalPopup('<liferay-ui:message key="CALL_RATE" />', url,'1050','900');
 	}
 	
 	function hideView(obj) 
