@@ -58,8 +58,6 @@ dependencies {
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
 	compileOnly project(":modules:config-management:config-management-api")
 	compileOnly project(":modules:import-export:import-export-api")
-	compileOnly project(":modules:aaa-services:aaa-services-api")
-	compileOnly project(":modules:aaa-server:aaa-server-api")
 	compileOnly project(":modules:administrator-web")
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'commons-io:commons-io:2.8.0'

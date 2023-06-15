@@ -201,11 +201,12 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             User user = PortalUtil.getUser(req);
             BatchImportData importData = (BatchImportData) UIHelper.getObject(req, BatchImportData.class);
             importData.setFileName(fileName);
-            if (importData.getCommandName().split(",").length > 0) {
-            	String names = importData.getCommandName().toString();
-            	String[] namesList = names.split(",");
-            	String name1 = namesList [0];
-            	importData.setCommandName(name1);
+            if (importData.getCommandName().split(",").length > 0)
+            {
+                String names = importData.getCommandName().toString();
+                String[] namesList = names.split(",");
+                String name1 = namesList[0];
+                importData.setCommandName(name1);
             }
             importData.setImportFile(source);
             importData.setImportedByUserId(user.getScreenName());
