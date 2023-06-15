@@ -63,7 +63,7 @@
         }
 		var renderURL = '<%=editURL.toString()%>';
 		renderURL = renderURL.replace("recId_value", recId);
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'550\',\'480\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'680\',\'550\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
 	}
    
@@ -85,7 +85,7 @@
 	{
 		var url = "<%= addURL %>";
 		url = url.replace("recordId",$("#tieredTariffPolicyIndex").val());
-		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'550','480');
+		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'680','550');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
@@ -95,29 +95,31 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariff"	
 	datatableColumns="
+		checkbox,
 		table.tieredtariff.tieredTariffIndex,
 		table.tieredtariffpolicy.name,
 		table.tieredtariff.tier,
 		table.tieredtariff.tierUnit,
 		table.rateplan.name@ratePlanName,
-		table.tieredtariff.fixedCharge,
-		checkbox"
+		table.tieredtariff.fixedCharge"
+		
 	queryId="TIEREDTARIFF.LIST" 	
 	languageKeyPrefix="TIEREDTARIFF_TIEREDTARIFFLIST"
 	entityClass="<%=TieredTariff.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getAppFilterForTieredTariff"
-	hidddenColumnsIndex="0"
-	aaSorting="[[ 0, 'asc' ]]"
+	hidddenColumnsIndex="1"
+	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
 	deleteVisible="true"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deleteTieredTariff">
 	
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		return returnRenderURL(row['tieredTariffIndex'],row['tier'],row['tierUnit']);
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		if(row['tieredTariffIndex']==0)
 		{								
 			return 'Hours';								
@@ -136,9 +138,9 @@
 	
 	<actionHTML>
     	<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();" disabled="disabled"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();" disabled="disabled"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();"/>
 		<%}%>
     </actionHTML>
 		
