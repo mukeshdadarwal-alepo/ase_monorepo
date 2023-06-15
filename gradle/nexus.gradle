@@ -1,0 +1,168 @@
+allprojects {
+	apply plugin: "com.gorylenko.gradle-git-properties"
+    apply plugin: "maven-publish"
+    repositories {
+		maven {
+			url project.properties['nexus.public.url']
+		}
+	}
+    gitProperties {
+        extProperty = 'gitProps' // git properties will be put in a map at project.ext.gitProps
+    }
+    generateGitProperties.outputs.upToDateWhen { false } // make sure the generateGitProperties task always executes (even when git.properties is not changed)
+    task updateBundleVersion(dependsOn: 'generateGitProperties') { // make sure generateGitProperties task to execute before accessing generated properties
+        doLast {
+            def branchName = project.ext.gitProps['git.branch'];
+            def latestTag = project.ext.gitProps['git.closest.tag.name'];
+            _updateModuleBundleVersion(project,branchName,latestTag)
+        }
+    }
+}
+public void _updateModuleBundleVersion(Project project,String branchName,String latestTag) {
+    if (!project.parent || project.childProjects) {
+		return
+	}
+    println "Project Name: ${project.name}, project.path: ${project.path}, branchName : ${branchName}, latestTag: ${latestTag}"
+    def pluginPackageFile = project.file("src/main/webapp/WEB-INF/liferay-plugin-package.properties")
+    def bndFile = project.file("bnd.bnd")
+    //If bnd.bnd exists then update Bundle-Version in that file or in case of web module it will be updated in liferay-plugin-package.properties
+	if (bndFile.exists()) {
+		def bndContent = bndFile as String[]
+		def curVersions = project.property('version').tokenize(".")
+		println "WARNING: curVersions ${curVersions}"
+		if (curVersions.size() != 3) {
+			println "WARNING: Non standard version ${project.property('version')} for ${project.path}"
+		}
+		def newVersion = getFinalVersion(branchName,latestTag);
+        println "Project newVersion: ${newVersion} "
+        def issueId = newVersion =~ /^(\d+)/
+		bndFile.withWriter('UTF-8') { writer ->
+			bndContent.each { 
+				if (it.indexOf("Bundle-Version") == 0) {
+					writer.writeLine "Bundle-Version: ${newVersion}"
+				}
+				else {
+					writer.writeLine it 
+				}
+			} 
+		}
+		println "${project.path} = ${project.property('version')} -> ${newVersion}"
+	}else if (pluginPackageFile.exists()) {
+        def bndContent = pluginPackageFile as String[]
+        def line, curVersions;
+        pluginPackageFile.withReader { reader ->
+            while ((line = reader.readLine()) != null) {
+                if (line.indexOf("Bundle-Version") == 0) {
+                    println "WARNING: curVersions ${line}"
+                    curVersions = line.split(":")[1].trim()
+                }
+            }
+        }
+        println "curVersions :${curVersions}"
+        //def curVersions = project.property('version').tokenize(".")
+        
+        if (curVersions.size() != 3) {
+            println "WARNING: Non standard version ${curVersions} for ${project.path}"
+        }
+        def newVersion = getFinalVersion(branchName,latestTag);
+        println "Project newVersion: ${newVersion} "
+        def issueId = newVersion =~ /^(\d+)/
+        pluginPackageFile.withWriter('UTF-8') { writer ->
+            bndContent.each { 
+                if (it.indexOf("Bundle-Version") == 0) {
+                    writer.writeLine "Bundle-Version: ${newVersion}"
+                }
+                else {
+                    writer.writeLine it 
+                }
+            } 
+        }
+        println "${project.path} = ${curVersions} -> ${newVersion}"
+    }else{
+        println "WARNING: No bnd.bnd or liferay-plugin-package.properties for ${project.path}"
+    }
+}
+
+public String getFinalVersion(String branchName,String latestTag){
+    def tempVersion = latestTag.startsWith("v")?latestTag.substring(1):latestTag;
+    if(project.property('product.version.force.update')=="true"){
+        //Create a tag with the 'product.version'
+        return project.property('product.version');
+    }
+    //In case the following 'product.version.strictly.from.tag', it means the as per configuration the product version should be derived strictly from the tag. 
+    //If configuration is disabled the it will allow the product version to be taken from the property 'product.version'
+    if(!tempVersion.trim() && project.property('product.version.strictly.from.tag')=="true"){
+        println "'product.version' read from gradle.properties: ${project.property('product.version')} "
+        throw new GradleException("Blank version is unsupported. Manage it! Or set 'product.version.strictly.from.tag=false'")
+    }
+    if(!tempVersion.trim() && project.property('product.version.strictly.from.tag')=="false"){
+        tempVersion = project.property('product.version')
+        println "Could not get version from repository tag, setting it from 'product.version': ${tempVersion}"
+    }
+    def newVersion = tempVersion.tokenize(".")
+    println "WARNING: newVersion ${newVersion}"
+    if (newVersion.size() != 3) {
+        throw new GradleException("ERROR: Non standard new version '${newVersion}' for ${project.path}")
+    }
+    def gitSnapshotsBranch = false
+    def registrySuffix = ""
+    if (!(branchName.startsWith("release") || branchName.startsWith("develop") || branchName.startsWith("main") || branchName.startsWith("poc"))) {
+        gitSnapshotsBranch = true
+        //Handling for feature / bug specific branch - It will create the registrySuffix with the git branch name
+        def issueId = branchName.split("/")
+        if (issueId.size() > 1) {
+            registrySuffix = "-${issueId[1]}-SNAPSHOT"
+        }
+        else if ("HEAD".equals(branchName)) {
+            registrySuffix = ""
+        }
+        else {
+            throw new GradleException("Unsupported branch name '${branchName}. Manage it!!")
+        }
+    }
+    String finalVersion = tempVersion + registrySuffix;
+    return finalVersion;
+}
+
+gradle.beforeProject {
+	Project project ->
+	// Skip projects with childs
+	if (!project.parent || project.childProjects) {
+		return
+	}
+    
+    if (project.properties['nexus.release.mode'] == "true") {
+        ext.nexusURL = project.properties['nexus.release.url']    
+    }else{
+        ext.nexusURL = project.properties['nexus.snapshot.url']
+    }
+    copyArtifactsProperties(project)
+}
+
+public void copyArtifactsProperties(Project project) {
+
+    if (project.properties['name'].endsWith("-api")) {
+        ext.languageResourcePath = "${project.projectDir}/src/main/resources/alepo/content";
+        ext.languagePropertyDest = "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes/content";
+        print "languagePropertyDest : ${languagePropertyDest} \n"
+        //Copy pipeline files
+        copy {
+            from project.properties['languageResourcePath']
+            into project.properties['languagePropertyDest']
+            exclude 'com'
+            include '*.properties'
+        }
+    }
+
+    if (project.properties['name'].endsWith("-api")) {
+        ext.confPath = "${project.projectDir}/src/main/resources/conf";
+        ext.confPathDest = "${project.tomcatPath}/conf";
+        print "confPathDest : ${confPathDest} \n"
+        //Copy pipeline files
+        copy {
+            from project.properties['confPath']
+            into project.properties['confPathDest']
+        }
+    }
+    
+}
