@@ -31,7 +31,7 @@ function getSearchDateFormat(){
 }
 function getDisplayDateFormat(){
 	try {
-		displayDateFormat = new SimpleDateFormat(dateFormat);
+		displayDateFormat = new SimpleDateFormat(globalDateFormat);
 	} catch (e) {
 		// TODO: handle exception
 		console.error(e);
@@ -122,7 +122,7 @@ function popupWithData(title, url,urlData){
 		}
 	});
 }
-function validateAndPopup(formId,title, url){
+function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
 		modalPopup(title, url);
 	}
@@ -496,11 +496,20 @@ function toDateTimeFormat(date){
 }
 function call_ajax_search(oTableLocal){
 	var oSettings = oTableLocal.settings().init();
+	const dtConstant = "[d]";
+	const ipConstant = "[ip]";
+	const aipConstant = "[aip]";
+	const cfConstant = "[cf]";
 	for ( iColumn = 0; iColumn < oSettings.aoColumns.length; iColumn ++){
 		{
 			var ooColumn = oSettings.aoColumns[iColumn];
-			var search = jQuery("#"+ooColumn.sName).val();
-			var reverse = jQuery("#"+ooColumn.sName+"Check").val();
+			var columnSname = ooColumn.sName ;
+			if (columnSname.startsWith(dtConstant) || columnSname.startsWith(ipConstant) || columnSname.startsWith(aipConstant) || columnSname.startsWith(cfConstant))
+		    {
+				columnSname = columnSname.replace(dtConstant,"").replace(ipConstant,"").replace(aipConstant,"").replace(cfConstant,"");
+		    }
+			var search = jQuery("#"+columnSname).val();
+			var reverse = jQuery("#"+columnSname+"Check").val();
 			if (typeof search == 'undefined'){
 				search = "";
 			}
@@ -833,6 +842,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    			
    		}else{
    			$("#"+buttonIdToHideShow).show();
+   			$("."+buttonIdToHideShow).show();
    			if($(".import-button").length!=0){
    				$(".import-button").show();
 	   			$(".export-button").hide();
@@ -846,6 +856,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    	   		
    		}else{
    			$("#"+buttonIdToHideShow).hide();
+   			$("."+buttonIdToHideShow).hide();
    		}
    		$(".export-button").hide();
    		$(".import-button").show();
@@ -1217,3 +1228,15 @@ function currencyFormater(amount,decimalPlaces){
 function isSucceeded(statusCode){
 	return statusCode == 0 || statusCode == 200 
 }
+
+function setHiddenFiledValue(fieldName) {
+	var hiddenFieldName = fieldName + '_checkBox';
+
+	if ($("input[name='" + hiddenFieldName + "']").is(':checked')) {
+		$("input[name='" + fieldName + "']").val("true");
+	} else {
+		$("input[name='" + fieldName + "']").val("false");
+
+	}
+}
+
