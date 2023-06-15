@@ -12,6 +12,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -24,7 +25,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -36,6 +36,7 @@ import java.util.Map.Entry;
 import java.util.regex.Matcher;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
@@ -44,6 +45,7 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
  * The class SqlTableProcessor processes and executes the Sql table queries from either
  * system or database.
  */
+@Component(service = RequestProcessorAbstract.class)
 public abstract class SqlTableProcessor extends RequestProcessorAbstract
 {
 
@@ -65,6 +67,8 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     private static String IPSTRING = "[ip]";
     /** The SERIAL_NUMBER_STRING_LIST */
     private static List<String> SERIAL_NUMBER_STRING_LIST = new ArrayList<String>(Arrays.asList("SERIALNUMBERFROM", "SERIALNUMBERTO"));
+    //
+    private List<String> strictInputOperationList = new ArrayList<>();
 
 
     /**
@@ -166,7 +170,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @return the string
      * @throws Exception the exception
      */
-    protected Map<String, String> processQuery(Map<String, String> inputMap) throws Exception
+    protected String processQuery(Map<String, String> inputMap) throws Exception
     {
         String resultQuery = SqlQueriesUtil.getInstance().getQuery(_query);
         logger_.debug("============ QID : " + _query + " Query : " + resultQuery);
@@ -175,7 +179,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_NO_QUERY_LISTED, resultQuery);
         }
         resultQuery = appendWhereClause(resultQuery, inputMap);
-        String totalRecordsQuery = DatatableUtil.getCountQuery(resultQuery);
         resultQuery = addSelectionCriteria(resultQuery);
         if (inputMap.containsKey("order"))
         {
@@ -220,10 +223,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         }
         resultQuery = SQLQueryPlaceHolderUtil.parseQueryPlaceHolders(inputMap, resultQuery);
         logger_.trace(StringPool.NEW_LINE + _query + " =  " + StringPool.NEW_LINE + resultQuery + StringPool.NEW_LINE);
-        Map<String, String> map = new HashMap<String, String>();
-        map.put("resultQuery", resultQuery);
-        map.put("totalRecordsQuery", totalRecordsQuery);
-        return map;
+        return resultQuery;
     }
 
 
@@ -278,8 +278,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         try
         {
             Map<String, String> inputMap = CommonUtils.getStringStringMap(inputMapTemp);
-            String resultQuery = processQuery(inputMap).get("resultQuery");
-            String totalRecordsQuery = processQuery(inputMap).get("totalRecordsQuery");
+            String resultQuery = processQuery(inputMap);
+            strictInputOperationList = Arrays
+                    .asList(GetterUtil.getString(ConfUtil.get("strictInputOperationList"), StringPool.BLANK).split(StringPool.COMMA));
             Map<String, Object> responseMap = new HashMap<String, Object>();
             String[] responseParameters = getResponseParameters();
             int startIndex = AjaxHelper.getStart(inputMap.get("startIndex"));
@@ -325,7 +326,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             responseMap.put("rowMap", rowMap);
             delegateResponse.putKeyparamMap(responseMap);
-            getTotalMatchedRecordsCount(delegateResponse, totalRecordsQuery, rowMap.length);
+            getTotalMatchedRecordsCount(delegateResponse, resultQuery, rowMap.length);
             logger_.trace("{ responseMap: " + responseMap + " }");
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
@@ -359,26 +360,20 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
-    private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String totalRecordsQuery, long totalRecords)
+    private void getTotalMatchedRecordsCount(DelegateResponse delegateResponse, String resultQuery, long totalRecords)
     {
         boolean returnTotalRecordsCount = GetterUtil.getBoolean(ConfUtil.get("returnTotalRecordsCount"), true);
         if (returnTotalRecordsCount)
         {
             try
             {
-                QueryContext queryContext = new QueryContextImpl(_query);
-                queryContext.setCustomQuery(totalRecordsQuery);
-                queryContext.setStartCount(0);
-                queryContext.setMaxCount(1);
-                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+                delegateResponse.setValue("totalRecords", DatatableUtil.getTotalRecordsCount(_query, resultQuery));
             }
             catch (SystemException | QueryNotFoundException e)
             {
                 logger_.warn("Failed to get total records count :" + e.getMessage());
             }
         }
-        delegateResponse.setValue("totalRecords", totalRecords);
     }
 
 
@@ -423,9 +418,19 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         removeGenericNotRequiredColumn(inputMap);
         for (Entry<String, String> inputEntry : inputMap.entrySet())
         {
-            if (_requestMap.containsKey(inputEntry.getKey()))
+            if (strictInputOperationList.contains(operation) && !_requestMap.containsKey(inputEntry.getKey()))
+            {
+                logger_.trace(
+                        "The operation is checking for strict input parameters, only input parameters configured in the pipeline request are allowed");
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_PARAMETER_PASSED, inputEntry.getKey());
+            }
+            else
             {
                 TableData columnData = _requestMap.get(inputEntry.getKey());
+                if (columnData == null)
+                {
+                    continue;
+                }
                 String actualValue = inputEntry.getValue();
                 if (columnData.getCondition().equals("like"))
                 {
@@ -485,10 +490,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     }
                 }
             }
-            else
-            {
-                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_PARAMETER_PASSED, inputEntry.getKey());
-            }
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
         // if no fields found to filter , throw
@@ -504,9 +505,15 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * This method is added to remove APIMetaKeys from the inputMap which are not required
+     * for the sql query processing e.g. process_datestamp
+     *
+     * @param inputMap
+     */
     private void removeGenericNotRequiredColumn(Map<String, String> inputMap)
     {
-        String apiMetaKeys = ConfUtil.get("APIMetaKeysToSkipForQuery");
+        String apiMetaKeys = GetterUtil.get(ConfUtil.get("APIMetaKeysToSkipForQuery"), StringPoolExt.DEFAULT_API_META_KEYS);
         List<String> apiMetaKeysList = Arrays.asList(apiMetaKeys.split(","));
         for (String key : apiMetaKeysList)
         {
@@ -634,7 +641,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             if (key.contains("[d]"))
             {
-                return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DABABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
             }
             else if (key.contains("[b]"))
             {

@@ -141,7 +141,7 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
-    private ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
+    public ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
         pKeys = UIHelper.getStringValues(actionRequest, multipleParamName);
@@ -229,6 +229,10 @@ public class GenericPortlet extends MVCPortlet
             DelegateContext ctx = createContext(actionRequest);
             ctx.getKeyparamMap().remove(multipleParamName);
             overrideDeleteContext(ctx, pKey);
+            if (pKey.contains("@@"))
+            {
+                processCompositePrimaryKey(ctx, pKey);
+            }
             actionResponseClass = processOperation(ctx);
             if (actionResponseClass.getStatusCode() == StatusCodeUtil.getInstance().getStatusCode(operation, AdminErrorCodes.KEY_SUCCESS))
             {
@@ -249,8 +253,10 @@ public class GenericPortlet extends MVCPortlet
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY, String.valueOf(deletedRecords),
                     LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
         }
-        else if (pKeys.length == 1 && notDeletedRecords == 1 && operation.equals(PipelineOperationsConstants.DELETEAFFILIATES))
+        else if (pKeys.length == 1 && notDeletedRecords == 1)
         {
+            // TODO:CRM - this may be required for all cases - removed the operation check
+            // temporarily
             String statusMessage = StringUtils.join(errorMap.values(), ",");
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_FAIELD_TO_DELETE_ALL, notDeletedRecords + StringPool.BLANK, statusMessage);
         }
@@ -269,6 +275,18 @@ public class GenericPortlet extends MVCPortlet
         actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
         actionResponseClass.setStatusCode(delegateResponse.getStatusCode());
         return actionResponseClass;
+    }
+
+
+    private void processCompositePrimaryKey(DelegateContext ctx, String pKey)
+    {
+        String[] split = pKey.split("@@");
+        for (String key : split)
+        {
+            String ctxKey = key.split("=")[0];
+            String ctxValue = GetterUtil.getString(key.split("=")[1], StringPool.BLANK);
+            ctx.setValue(ctxKey, ctxValue);
+        }
     }
 
 
@@ -534,7 +552,7 @@ public class GenericPortlet extends MVCPortlet
      * @throws Exception
      */
     public void generateAndDownloadFile(ResourceRequest actionRequest, ResourceResponse actionResponse, Map<String, Object> overriderRequest)
-            throws Exception
+            throws IOException
     {
         try
         {
@@ -584,7 +602,7 @@ public class GenericPortlet extends MVCPortlet
                 }
             }
         }
-        catch (Exception e)
+        catch (AlepoCustomException e)
         {
             logger.info(" Exception : " + e.getMessage());
         }
@@ -597,7 +615,7 @@ public class GenericPortlet extends MVCPortlet
      * @param fileName
      * @throws Exception
      */
-    public void downloadFile(ResourceResponse actionResponse, String fileName) throws Exception
+    public void downloadFile(ResourceResponse actionResponse, String fileName) throws AlepoCustomException
     {
         try
         {
@@ -617,10 +635,7 @@ public class GenericPortlet extends MVCPortlet
         catch (IOException e)
         {
             logger.info(" IOException : " + e.getMessage());
-        }
-        catch (Exception e)
-        {
-            logger.info(" Exception : " + e.getMessage());
+            throw new AlepoCustomException("downloadFile", AdminErrorCodes.KEY_FAILED_TO_DOWNLOAD, e.getMessage());
         }
     }
 

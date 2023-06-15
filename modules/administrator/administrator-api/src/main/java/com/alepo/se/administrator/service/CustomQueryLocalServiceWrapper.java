@@ -219,7 +219,7 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Executes the delete request.
 	 *
-	 * @param tableName    the table name
+	 * @param tableName the table name
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -230,6 +230,39 @@ public class CustomQueryLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _customQueryLocalService.executeDelete(tableName, filterClause);
+	}
+
+	/**
+	 * Executes the insert request.
+	 *
+	 * @param tableName the table name
+	 * @param columnList the column list
+	 * @param valueList the value list
+	 * @return the int
+	 */
+	@Override
+	public int executeInsert(
+		String tableName, String columnList, String[] valueList) {
+
+		return _customQueryLocalService.executeInsert(
+			tableName, columnList, valueList);
+	}
+
+	/**
+	 * Executes the update request.
+	 *
+	 * @param tableName the table name
+	 * @param values the values
+	 * @param filterClause the filter clause
+	 * @return the int
+	 */
+	@Override
+	public int executeUpdate(
+		String tableName, java.util.Map<String, Object> values,
+		java.util.Map<String, Object> filterClause) {
+
+		return _customQueryLocalService.executeUpdate(
+			tableName, values, filterClause);
 	}
 
 	@Override
@@ -320,7 +353,7 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Executes the query batch.
 	 *
-	 * @param queryList    the query list
+	 * @param queryList the query list
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -338,7 +371,7 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Executes the query.
 	 *
-	 * @param customQuery  the custom query
+	 * @param customQuery the custom query
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -349,6 +382,22 @@ public class CustomQueryLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _customQueryLocalService.queryExecute(customQuery, filterClause);
+	}
+
+	/**
+	 * Executes the query by id.
+	 *
+	 * @param queryId the query id
+	 * @param filterClause the filter clause
+	 * @return the int
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public int queryExecuteById(
+			String queryId, java.util.Map<String, Object> filterClause)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _customQueryLocalService.queryExecuteById(queryId, filterClause);
 	}
 
 	/**
@@ -370,7 +419,7 @@ public class CustomQueryLocalServiceWrapper
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param maxResult   the max result
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -386,8 +435,8 @@ public class CustomQueryLocalServiceWrapper
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param startIndex  the start index
-	 * @param maxResult   the max result
+	 * @param startIndex the start index
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -403,9 +452,9 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
 	 * @return the list
 	 * @throws SystemException the system exception
@@ -424,11 +473,11 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param fetchSize    the fetch size
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -446,12 +495,12 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startIndex   the start index
-	 * @param fetchSize    the fetch size
+	 * @param startIndex the start index
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -471,12 +520,12 @@ public class CustomQueryLocalServiceWrapper
 	/**
 	 * Queries the result set iterator.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startCount   the start count
-	 * @param endCount     the end count
+	 * @param startCount the start count
+	 * @param endCount the end count
 	 * @return the iterator
 	 * @throws SystemException the system exception
 	 */

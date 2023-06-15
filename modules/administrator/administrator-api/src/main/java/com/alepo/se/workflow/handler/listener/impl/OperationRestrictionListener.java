@@ -5,7 +5,6 @@ package com.alepo.se.workflow.handler.listener.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.alepo.se.workflow.helper.RestrictionUtil;
@@ -33,7 +32,7 @@ import org.osgi.service.component.annotations.Reference;
 public class OperationRestrictionListener implements DelegatePreOperationListener
 {
 
-    private static Log _logger = LogFactoryUtil.getLog(DelegateHandler.class);
+    private static Log _logger = LogFactoryUtil.getLog(OperationRestrictionListener.class);
 
 
     @Activate

@@ -1,6 +1,7 @@
 package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.datatable.list.QueryBuilderHepler;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
@@ -28,6 +29,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -45,7 +47,7 @@ public class SQLTableAjaxProcessor
     /** The processor map. */
     protected static final Map<String, SQLTableAjaxProcessor> processorMap = new ConcurrentHashMap<String, SQLTableAjaxProcessor>();
     /** The is db type. */
-    static boolean isDbType = true;
+    protected static boolean isDbType = true;
 
 
     /**
@@ -118,24 +120,24 @@ public class SQLTableAjaxProcessor
                 if (request.getParameter("ADD_NO_SELECT") == null)
                 {
                     logger.trace("Selected columns needs to be mofied..with one passed from datatable");
-                    StringBuilder selectClause = new StringBuilder("SELECT ");
+                    StringBuilder selectClause = new StringBuilder();
                     for (String entityAttr : sColumns)
                     {
-                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
+                        if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table.")
+                                || entityAttr.startsWith("[aip]table."))
                         {
                             String searchColumn = replaceCOMMA(getSearchColumn(entityAttr));
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    query = query.replaceFirst("(?i)select", selectClause.toString());
-                    query = query.replaceFirst("SELECT_CLAUSE", "1");
+                    query = QueryBuilderHepler.replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
                 query = replaceCOMMA(query);
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE && query.contains("group_concat"))
                 {
-                    query = query.replace("group_concat", "wm_concat");
+                    query = QueryBuilderHepler.replaceGroupConcat(query);
                 }
                 logger.info(StringPool.NEW_LINE + queryId + " =  " + StringPool.NEW_LINE + query + StringPool.NEW_LINE);
                 QueryContext queryContext = new QueryContextImpl(queryId);

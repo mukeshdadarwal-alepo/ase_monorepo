@@ -21,7 +21,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -135,16 +134,14 @@ public class DataTableAjaxProcessor
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    String tempSelectClause = selectClause.toString().trim();
-                    tempSelectClause = tempSelectClause.substring(0, tempSelectClause.lastIndexOf(","));
-                    query = query.replace("SELECT_CLAUSE", tempSelectClause);
+                    query = QueryBuilderHepler.replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
                 query = replaceCOMMA(query);
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE && query.contains("group_concat"))
                 {
-                    query = query.replace("group_concat", "wm_concat");
+                    query = QueryBuilderHepler.replaceGroupConcat(query);
                 }
                 logger.info(StringPool.NEW_LINE + queryId + " =  " + StringPool.NEW_LINE + query + StringPool.NEW_LINE);
                 QueryContext queryContext = new QueryContextImpl(queryId);
@@ -152,7 +149,7 @@ public class DataTableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, newQuery);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query);
                 logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
@@ -178,12 +175,7 @@ public class DataTableAjaxProcessor
         {
             try
             {
-                QueryContext queryContext = new QueryContextImpl(queryId);
-                queryContext.setCustomQuery(DatatableUtil.getCountQuery(newQuery));
-                queryContext.setStartCount(0);
-                queryContext.setMaxCount(1);
-                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+                totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
             {

@@ -354,8 +354,8 @@ public class PipelineOperationsLocalServiceWrapper
 	 * Saves the pipeline operation.
 	 *
 	 * @param pipelineOperations the pipeline operations
-	 * @param addMode            the add mode
-	 * @param processorData      the processor data
+	 * @param addMode the add mode
+	 * @param processorData the processor data
 	 * @return the pipeline operations
 	 * @throws SystemException the system exception
 	 */
@@ -376,9 +376,9 @@ public class PipelineOperationsLocalServiceWrapper
 	 * Saves the pipeline operation.
 	 *
 	 * @param pipelineOperations the pipeline operations
-	 * @param addMode            the add mode
-	 * @param processorData      the processor data
-	 * @param exportMode         the export mode
+	 * @param addMode the add mode
+	 * @param processorData the processor data
+	 * @param exportMode the export mode
 	 * @return the pipeline operations
 	 * @throws SystemException the system exception
 	 */

@@ -52,6 +52,7 @@ public class SystemConfigurationsWrapper
 		attributes.put("listValue", getListValue());
 		attributes.put("disabled", isDisabled());
 		attributes.put("whoCanUpdate", getWhoCanUpdate());
+		attributes.put("tags", getTags());
 
 		return attributes;
 	}
@@ -110,6 +111,12 @@ public class SystemConfigurationsWrapper
 
 		if (whoCanUpdate != null) {
 			setWhoCanUpdate(whoCanUpdate);
+		}
+
+		String tags = (String)attributes.get("tags");
+
+		if (tags != null) {
+			setTags(tags);
 		}
 	}
 
@@ -193,6 +200,16 @@ public class SystemConfigurationsWrapper
 	@Override
 	public long getSubSystemIndex() {
 		return model.getSubSystemIndex();
+	}
+
+	/**
+	 * Returns the tags of this system configurations.
+	 *
+	 * @return the tags of this system configurations
+	 */
+	@Override
+	public String getTags() {
+		return model.getTags();
 	}
 
 	/**
@@ -311,6 +328,16 @@ public class SystemConfigurationsWrapper
 	@Override
 	public void setSubSystemIndex(long subSystemIndex) {
 		model.setSubSystemIndex(subSystemIndex);
+	}
+
+	/**
+	 * Sets the tags of this system configurations.
+	 *
+	 * @param tags the tags of this system configurations
+	 */
+	@Override
+	public void setTags(String tags) {
+		model.setTags(tags);
 	}
 
 	/**

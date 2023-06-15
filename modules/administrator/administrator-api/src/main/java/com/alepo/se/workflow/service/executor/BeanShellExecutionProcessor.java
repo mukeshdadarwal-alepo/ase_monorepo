@@ -11,6 +11,8 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.GroovyConverter;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
+import org.osgi.service.component.annotations.Component;
+
 import groovy.lang.GroovyShell;
 import groovy.lang.Script;
 
@@ -18,6 +20,7 @@ import groovy.lang.Script;
  * The class BeanShellExecutionProcessor extends a request processor abstract
  * class to initialize and execute the bean shell operation.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class BeanShellExecutionProcessor extends RequestProcessorAbstract {
 
 	/** The bean shell script. */

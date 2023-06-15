@@ -304,6 +304,15 @@ public class SystemConfigurationsLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.Map<String, String> getConfiguration(
+			String subSystemId, String configGroup, String tags_input)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _systemConfigurationsLocalService.getConfiguration(
+			subSystemId, configGroup, tags_input);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -419,6 +428,13 @@ public class SystemConfigurationsLocalServiceWrapper
 
 		return _systemConfigurationsLocalService.updateSystemConfigurations(
 			systemConfigurations);
+	}
+
+	@Override
+	public void updateSystemGlobalTags(String tags)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_systemConfigurationsLocalService.updateSystemGlobalTags(tags);
 	}
 
 	@Override

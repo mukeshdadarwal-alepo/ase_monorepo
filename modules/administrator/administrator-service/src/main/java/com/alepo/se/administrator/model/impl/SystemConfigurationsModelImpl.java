@@ -67,7 +67,7 @@ public class SystemConfigurationsModelImpl
 		{"ConfigKey", Types.VARCHAR}, {"ConfigValue", Types.VARCHAR},
 		{"ValueType", Types.VARCHAR}, {"Description", Types.VARCHAR},
 		{"ListValue", Types.VARCHAR}, {"Disabled", Types.BOOLEAN},
-		{"WhoCanUpdate", Types.INTEGER}
+		{"WhoCanUpdate", Types.INTEGER}, {"tags", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -83,10 +83,11 @@ public class SystemConfigurationsModelImpl
 		TABLE_COLUMNS_MAP.put("ListValue", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("Disabled", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("WhoCanUpdate", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table systemconfigurations (SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,primary key (SubSystemIndex, ConfigGroup, ConfigKey))";
+		"create table systemconfigurations (SubSystemIndex LONG not null,ConfigGroup VARCHAR(75) not null,ConfigKey VARCHAR(75) not null,ConfigValue VARCHAR(75) null,ValueType VARCHAR(75) null,Description VARCHAR(75) null,ListValue VARCHAR(75) null,Disabled BOOLEAN,WhoCanUpdate INTEGER,tags VARCHAR(75) null,primary key (SubSystemIndex, ConfigGroup, ConfigKey))";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table systemconfigurations";
@@ -322,6 +323,11 @@ public class SystemConfigurationsModelImpl
 			"whoCanUpdate",
 			(BiConsumer<SystemConfigurations, Integer>)
 				SystemConfigurations::setWhoCanUpdate);
+		attributeGetterFunctions.put("tags", SystemConfigurations::getTags);
+		attributeSetterBiConsumers.put(
+			"tags",
+			(BiConsumer<SystemConfigurations, String>)
+				SystemConfigurations::setTags);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -509,6 +515,25 @@ public class SystemConfigurationsModelImpl
 		_whoCanUpdate = whoCanUpdate;
 	}
 
+	@Override
+	public String getTags() {
+		if (_tags == null) {
+			return "";
+		}
+		else {
+			return _tags;
+		}
+	}
+
+	@Override
+	public void setTags(String tags) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_tags = tags;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -560,6 +585,7 @@ public class SystemConfigurationsModelImpl
 		systemConfigurationsImpl.setListValue(getListValue());
 		systemConfigurationsImpl.setDisabled(isDisabled());
 		systemConfigurationsImpl.setWhoCanUpdate(getWhoCanUpdate());
+		systemConfigurationsImpl.setTags(getTags());
 
 		systemConfigurationsImpl.resetOriginalValues();
 
@@ -689,6 +715,14 @@ public class SystemConfigurationsModelImpl
 
 		systemConfigurationsCacheModel.whoCanUpdate = getWhoCanUpdate();
 
+		systemConfigurationsCacheModel.tags = getTags();
+
+		String tags = systemConfigurationsCacheModel.tags;
+
+		if ((tags != null) && (tags.length() == 0)) {
+			systemConfigurationsCacheModel.tags = null;
+		}
+
 		return systemConfigurationsCacheModel;
 	}
 
@@ -773,6 +807,7 @@ public class SystemConfigurationsModelImpl
 	private String _listValue;
 	private boolean _disabled;
 	private int _whoCanUpdate;
+	private String _tags;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -812,6 +847,7 @@ public class SystemConfigurationsModelImpl
 		_columnOriginalValues.put("ListValue", _listValue);
 		_columnOriginalValues.put("Disabled", _disabled);
 		_columnOriginalValues.put("WhoCanUpdate", _whoCanUpdate);
+		_columnOriginalValues.put("tags", _tags);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -860,6 +896,8 @@ public class SystemConfigurationsModelImpl
 		columnBitmasks.put("Disabled", 128L);
 
 		columnBitmasks.put("WhoCanUpdate", 256L);
+
+		columnBitmasks.put("tags", 512L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
