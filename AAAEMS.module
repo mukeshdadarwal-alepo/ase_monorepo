@@ -35,5 +35,7 @@ notification-web:notification-web:notification-web.war:v12.0.1:v12.0.2
 portal-extension-web:portal-extension-web:com.alepo.se.liferay.jsp.override*.jar:v12.0.0:v12.0.0
 rest-services:rest-services:com.alepo.se.rest.api*.jar:v12.0.0:v12.0.0
 rest-util:rest-util:com.alepo.se.rest.util*.jar:v12.0.0:v12.0.0
+alepo-client:alepo-client:com.alepo.se.crm.web.client*.jar:v12.0.0:v12.0.0
+alepo-fsm-library:alepo-fsm-library:com.alepo.stateful*.jar:v12.0.0:v12.0.0
 utils:utils:com.alepo.se.utils*.jar:v12.0.0:v12.0.0
 wintersky-theme:wintersky-theme:wintersky-theme.war:v12.0.1:v12.0.1
