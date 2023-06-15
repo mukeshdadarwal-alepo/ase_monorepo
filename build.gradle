@@ -22,7 +22,7 @@ project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
 
 task copyDatabase(type: Copy) {
-	from "modules/aaa/${project.dbvendor}"
+	from "modules/database/${project.dbvendor}"
 	into "${project.tomcatPath}/conf/ase/database"
 }
 task copyRootGitProperties(type: Copy) {
@@ -39,6 +39,7 @@ task copyWSDD(type: Copy) {
  	into "build/dist/osgi/modules/"
 }
 distBundle.finalizedBy copyWSDD
+distBundle.dependsOn(copyDatabase)
 distBundle.finalizedBy generateGitProperties
 generateGitProperties.finalizedBy copyRootGitProperties
 
