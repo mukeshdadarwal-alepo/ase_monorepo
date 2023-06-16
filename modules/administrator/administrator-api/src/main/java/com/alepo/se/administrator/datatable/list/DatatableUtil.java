@@ -81,6 +81,6 @@ public class DatatableUtil
         queryContext.setStartCount(0);
         queryContext.setMaxCount(1);
         List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-        return ((Number) queryResultSet.get(0)).longValue();
+        return queryResultSet.isEmpty() ? 0 : ((Number) queryResultSet.get(0)).longValue();
     }
 }
