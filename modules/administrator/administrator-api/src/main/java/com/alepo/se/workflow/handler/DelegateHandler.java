@@ -36,7 +36,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.util.PropsValues;
 
 import java.sql.SQLException;
@@ -47,7 +49,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Optional;
-import java.util.Set;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -77,6 +78,8 @@ public class DelegateHandler implements DelegateHandlerService
     ClusteredCacheManager clusteredCacheManager;
     //
     private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+    //
+    private static boolean PROCESS_BACKWARD_COMPATIBILITY = false;
 
 
     // Following dependancy is required for initializing the module and initializing the
@@ -130,11 +133,16 @@ public class DelegateHandler implements DelegateHandlerService
                 if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
                 {
                     delegateHandlerSingleTon.initializePipeline();
+                    PROCESS_BACKWARD_COMPATIBILITY = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.get("processBackwardCompatibility"),
+                            false);
                 }
             }
         }
-        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
-        BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        if (PROCESS_BACKWARD_COMPATIBILITY)
+        {
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        }
         return delegateHandlerSingleTon;
     }
 
