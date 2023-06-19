@@ -215,6 +215,9 @@ configureoracledb(){
 #### Function to install database using liquibase
 #####################################################
 preparedatabase() {
+echo -en "Do you want to configure Database : [y/n]"
+read DB_CONF_FLAG
+if [ "$DB_CONF_FLAG" == "y" ]; then
   echo -en "Please specify database vendor (MARIADB/ORACLE) :"
   read DATABASE_VENDOR
   
@@ -227,6 +230,7 @@ preparedatabase() {
   else
     preparedatabase
   fi
+fi  
 }
 
 
@@ -235,7 +239,7 @@ preparedatabase() {
 ###########################################################################################
 configure() {
 #Application server configuration 
-echo -en "Do you want to configure Server Port and Database Connection: [y/n]"
+echo -en "Do you want to configure Server Port : [y/n]"
 read SERV_CONF_FLAG
 #echo "Input for applicaiton server configuration starts "
 APPLICATION_PORT=""
