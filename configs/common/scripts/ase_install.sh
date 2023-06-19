@@ -51,8 +51,8 @@ fi
 #####################################################
 case $WHATCOMPT in
   1) 
-		dos2unix ase/scripts/install.sh
-		sh ase/scripts/install.sh $DIST_HOME 
+		dos2unix ase/scripts/crminstall.sh
+		sh ase/scripts/crminstall.sh $DIST_HOME 
 		echo "Deleting $DIST_HOME after installation"
 		rm -rf $DIST_HOME
 		exit
