@@ -769,7 +769,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 
 
-.nav-underline .nav-item .nav-link.active::after {
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-item .nav-link.active::after {
     background-color: var(--alepo-btn-primary-background-color) !important;
 }
 
@@ -778,12 +778,21 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 
-.nav-underline .nav-link{
+.aleposewrapper .nav-underline .nav-link{
 	padding: 1.5rem !important;
 }
 
 
-.nav-underline .nav-link:focus {
+.aleposewrapper .nav-underline .nav-link:focus {
+    box-shadow: none;
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link{
+	padding: 1.5rem !important;
+}
+
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link:focus {
     box-shadow: none;
 }
 
@@ -830,11 +839,19 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     background-color: var(--alepo-btn-primary-hover-background-color);
 }
 
-.lfr-nav.nav.nav-underline{
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
+    border-bottom: 2px solid #f3f3f3;
+}
+    
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
+    color: var(--alepo-btn-primary-background-color) !important;
+}
+
+.aleposewrapper .lfr-nav.nav.nav-underline{
     border-bottom: 2px solid #f3f3f3;
 }
 
-.nav-underline .nav-link.active {
+.aleposewrapper .nav-underline .nav-link.active {
     color: var(--alepo-btn-primary-background-color) !important;
 }
 
@@ -1192,21 +1209,21 @@ input.dateTime  {
     margin: 5px 0px;
 }
 
-.nav.nav-underline {
+.aleposewrapper .nav.nav-underline {
     border-bottom: 1px inset var(--alepo-btn-primary-background-color) !important;
 }
-.nav-underline .nav-link {
-	color: #fff !important;
+.aleposewrapper .nav-underline .nav-link {
+    color: var(--alepo-background-white) !important;
     background-color: #6b6c7e !important;
 	font-weight: 600 !important;
 }
-.nav-underline .active{
+.aleposewrapper .nav-underline .active{
 	color: var(--alepo-btn-primary-background-color) !important;
 	background-color: var(--alepo-background-white) !important;
 	font-weight: bold !important;
 }
 
-.nav-underline .nav-link:focus {
+.aleposewrapper .nav-underline .nav-link:focus {
 	box-shadow: 0 0 0 0.125rem var(--alepo-background-white), 0 0 0 0.125rem var(--alepo-btn-primary-background-color);
 	outline: 0;
 }
