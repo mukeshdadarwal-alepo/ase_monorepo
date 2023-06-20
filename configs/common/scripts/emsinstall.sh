@@ -196,7 +196,7 @@ configureoracledb(){
 	read SECONDARY_SID_NAME
 
 	ORACLE_DB_URL="jdbc:oracle:thin:@${DATABASE_IP}:${DATABASE_PORT}/${SECONDARY_SID_NAME}"
-	`sed -i "s,SECONDARY_DB_URL,${MARIA_DB_URL},g"  $SERVERXML_FILE`
+	`sed -i "s,SECONDARY_DB_URL,${ORACLE_DB_URL},g"  $SERVERXML_FILE`
 
 	echo -en "Please enter Secondary Database Username: "
 	read DATABASE_USER
