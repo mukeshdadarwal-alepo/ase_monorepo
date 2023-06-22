@@ -84,7 +84,7 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
 				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
 				'<input type="hidden" id="tableId" name="tableId" value="'+tableId+'">'+
-				'<input type="hidden" id="userId" name="userId" value="'+userId+'">';
+				'<input type="hidden" id="liferayuserId" name="userId" value="'+userId+'">';
 			
 			var preferencesTable = '<div class="preferences-container">'+
 				'<div class="row preferences-header">'+
@@ -163,7 +163,7 @@ function closePreferencesDialog(){
 function savePreferences(){
 	var plid= $('#plid').val();
 	var tableId= $('#tableId').val();
-	var userId= $('#userId').val();
+	var userId= $('#liferayuserId').val();
 	var hiddenColumns = "";
 	$("[type=checkbox].showHideCheckbox",$('#datatable-preferences-fm').find('#preferenesContainer')).each(function(){
 		if(!$(this).is(":checked")){
@@ -209,7 +209,7 @@ function clearPreferences(){
 	
 	var plid= $('#plid').val();
 	var tableId= $('#tableId').val();
-	var userId= $('#userId').val();
+	var userId= $('#liferayuserId').val();
 	var dataObj = new Array();
 	dataObj.push({"name":"plid","value":plid});
 	dataObj.push({"name":"CMD","value":"clear"});

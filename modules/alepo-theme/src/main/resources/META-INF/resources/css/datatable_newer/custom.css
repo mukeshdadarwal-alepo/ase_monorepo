@@ -58,6 +58,7 @@
     border-radius: 5px;
     padding-right: 15px;
     padding-left: 15px;
+    max-height: 400px;
 }
 .preferences-dialog .row:nth-child(even) {
     background-color: #f1f1f1;
