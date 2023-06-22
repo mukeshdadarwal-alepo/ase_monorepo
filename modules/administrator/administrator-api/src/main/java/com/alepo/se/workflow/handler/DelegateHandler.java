@@ -333,12 +333,12 @@ public class DelegateHandler implements DelegateHandlerService
         catch (ErrorCodeProcessorException ae)
         {
             response.setStatus(ae);
-            _logger.error("Failed to perform operation :" + ae.getMessage());
+            _logger.error("Failed to perform operation :" + ae.getErrorMessage());
         }
         catch (AlepoRollBackException ae)
         {
             response.setStatus(ae);
-            _logger.error("Failed to perform operation :" + ae.getMessage());
+            _logger.error("Failed to perform operation :" + ae.getErrorMessage());
         }
         catch (Exception e)
         {
