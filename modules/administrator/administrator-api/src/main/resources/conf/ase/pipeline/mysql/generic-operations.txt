@@ -90,3 +90,9 @@ LicenseValidator.getInstance().reload();
 
 [clearCache]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
+
+[clearQueries][This Operation is used to clear the cache for queries.]
+BeanShell@|@BeanShellProcessor
+<beanshell>
+com.alepo.se.workflow.utils.SqlQueriesUtil.getInstance().clearAllQueries();
+</beanshell>
