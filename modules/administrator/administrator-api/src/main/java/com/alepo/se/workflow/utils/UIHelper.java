@@ -235,7 +235,7 @@ public final class UIHelper
         String value = values[0];
         try
         {
-            if (StringUtils.isEmpty(value) || value.equals("null"))
+            if (StringUtils.isEmpty(value) || StringPool.NULL.equalsIgnoreCase(value))
             {
                 return;
             }
