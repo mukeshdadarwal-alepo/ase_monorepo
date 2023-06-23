@@ -285,7 +285,10 @@
 				</div>
 			</div>
 		</div>
-		<hr><a class="seperator"  href="#" onclick="return false;"><label>Additional Details</label></a>
+		<fieldset style="width: 96%;margin-left: 0px !important;">
+		<legend>
+			<label>Additional Details</label>
+		</legend>
 		<div class="row px-4">
 			<div class="col-md-6 pb-2" id="shellField"  >
 				<div class="row">
@@ -344,6 +347,7 @@
 				</div>
 			</div>	
 		</div>
+		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 			<input type="submit" value="Save" id="save-button" onclick="CopyHTML();"/>
@@ -354,24 +358,26 @@
 </div>
 
 <div id="<portlet:namespace/>afterscdialog" title="Bean Shell Editor">
-	<div style="width:95%;border:#ddd 1px solid;background:#FFF">
+	<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>afterscdialog"  id="<portlet:namespace/>afterscdialog_field" style="width:100%;"></textarea>
 	</div>
 	<br />
-	<div ><input type="button" class="update-button btn btn-outline-primary updatebuttonimg" onClick="return updateData('aftersc')" value="Update" /> 
-	<input type="button" class="cancel-button btn btn-outline-danger cancel-buttonimg" value="Close" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
+	<div class="dialogbutton">
+	<input type="button" class="float-right update-button btn btn-outline-primary" onClick="return updateData('aftersc')" value="Update" /> 
+	<input type="button" class="float-right cancel-button btn btn-outline-secondary" value="Close" onClick="return closeDialog('<portlet:namespace/>afterscdialog')"/>
 	</div>
 	<div style="clear:both"></div>
 </div>
 <div id="<portlet:namespace/>beforescdialog" title="Bean Shell Editor">
-		<div style="width:95%;border:#ddd 1px solid;background:#FFF">
+		<div class="codemirrdialog">
 		<textarea name="<portlet:namespace/>beforescdialog" id="<portlet:namespace/>beforescdialog_field" style="width:100%;"></textarea>		
 		
 		
 		</div>
 		<br />
-		<div ><input type="button" onClick="return updateData('beforesc')" value="Update" class="update-button btn btn-outline-primary updatebuttonimg"/> 
-		<input type="button"  value="Close" class="cancel-button btn btn-outline-danger cancel-buttonimg" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
+		<div class="dialogbutton">
+		<input type="button" onClick="return updateData('beforesc')" value="Update" class="float-right update-button btn btn-outline-primary"/> 
+		<input type="button"  value="Close" class="float-right cancel-button btn btn-outline-secondary" onClick="return closeDialog('<portlet:namespace/>beforescdialog')"/>
 		</div>
 	    <div style="clear:both"></div>
 </div>
@@ -384,7 +390,7 @@ $(function() {
 
 $( "#<portlet:namespace/>afterscdialog,#<portlet:namespace/>beforescdialog" ).dialog({
 	autoOpen: false,
-	height: 400,
+	height: 450,
 	width: 700,
 	modal: true,
 	stack: true,
@@ -435,3 +441,14 @@ function updateData(id){
 
 
 </script>
+
+<style>
+#contents_parent, #contents_tbl{
+	width: 100% !important;
+}
+.codemirrdialog{
+	border:#ddd 1px solid;
+	background:#FFF;
+	max-height: 300px;
+}
+</style>
