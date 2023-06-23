@@ -103,6 +103,9 @@ function resetForm(formId){
 function hideSearch(searchForm, listForm){
 	$(searchForm).parent('fieldset').hide();
 	$('.search-button', listForm).show();
+	if($('.alepo-card-header').attr('aria-expanded')=='true'){
+		$('.alepo-card-header').click();
+	}
 }
 
 function showSearch(searchForm, listForm){
