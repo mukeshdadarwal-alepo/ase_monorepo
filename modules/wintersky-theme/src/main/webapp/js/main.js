@@ -95,8 +95,6 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper .hide-search').addClass('btn').addClass('btn-outline-secondary');
 	jQuery('.notificationwrapper .show-search').addClass('btn').removeClass('btn-outline-primary');
 	
-	jQuery('.notificationwrapper #event-fm .form-control').width(800)
-	jQuery('.notificationwrapper #event-fm #eventtype').width(780)
 	
 	//Generic Card classes
 	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
