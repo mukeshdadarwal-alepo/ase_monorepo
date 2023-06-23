@@ -9,6 +9,7 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
 	$('.cancel-button').click(function(){ 
 		$('#preferences-dialog').dialog('close');
+		$('.min-vh-100').removeClass('popupoverlay');
 	});
 	loadInnerDatatableCss();
 	
@@ -147,17 +148,25 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 				{
 			      text: "Close",
 			      click: function() {
-			        $( this ).dialog( "close" );
+			        $( this ).dialog("close" );
+			        $('.min-vh-100').removeClass('popupoverlay');
 			      },
 			      class: "btn btn-outline-secondary"
 			    }
 			  ]
 		});
+		$('.min-vh-100').addClass('popupoverlay');
 		$("#preferences-dialog").closest('.ui-dialog').css("top","60px");
+		$( "#preferences-dialog" ).dialog({
+			  close: function( event, ui ) {
+			  $('.min-vh-100').removeClass('popupoverlay');
+			  }
+			});
 }
 
 function closePreferencesDialog(){
 	$('#preferences-dialog').dialog('close');
+	$('.min-vh-100').removeClass('popupoverlay');
 }
 
 function savePreferences(){

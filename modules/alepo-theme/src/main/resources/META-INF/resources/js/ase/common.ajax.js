@@ -504,35 +504,43 @@ function call_ajax_search(oTableLocal){
 		{
 			var ooColumn = oSettings.aoColumns[iColumn];
 			var columnSname = ooColumn.sName ;
+			if(!columnSname){
+				continue;
+			}
 			if (columnSname.startsWith(dtConstant) || columnSname.startsWith(ipConstant) || columnSname.startsWith(aipConstant) || columnSname.startsWith(cfConstant))
 		    {
 				columnSname = columnSname.replace(dtConstant,"").replace(ipConstant,"").replace(aipConstant,"").replace(cfConstant,"");
 		    }
-			var search = jQuery("#"+columnSname).val();
-			var reverse = jQuery("#"+columnSname+"Check").val();
-			if (typeof search == 'undefined'){
-				search = "";
-			}
-			if (reverse == "like"){
-				search = "~=" + search;
-			} else if(reverse == "equals"){
-				search = "==" + search;
-			} else if(reverse == "notequals"){
-				search = "!=" + search;
-			} else if(reverse == "lessthan"){
-				search = "<<" + search;
-			} else if(reverse == "lessthanequal"){
-				search = "<=" + search;
-			} else if(reverse == "greaterthan"){
-				search = ">>" + search;
-			} else if(reverse == "greaterthanequal"){
-				search = ">=" + search;
-			} else if(reverse == "isnull"){
-				search = "<>" + search;
-			} else if(reverse == "isnotnull"){
-				search = "><" + search;
-			} else {
-				search = "";
+			try{
+
+				var search = jQuery("#"+columnSname).val();
+				var reverse = jQuery("#"+columnSname+"Check").val();
+				if (typeof search == 'undefined'){
+					search = "";
+				}
+				if (reverse == "like"){
+					search = "~=" + search;
+				} else if(reverse == "equals"){
+					search = "==" + search;
+				} else if(reverse == "notequals"){
+					search = "!=" + search;
+				} else if(reverse == "lessthan"){
+					search = "<<" + search;
+				} else if(reverse == "lessthanequal"){
+					search = "<=" + search;
+				} else if(reverse == "greaterthan"){
+					search = ">>" + search;
+				} else if(reverse == "greaterthanequal"){
+					search = ">=" + search;
+				} else if(reverse == "isnull"){
+					search = "<>" + search;
+				} else if(reverse == "isnotnull"){
+					search = "><" + search;
+				} else {
+					search = "";
+				}
+			}catch(error){
+				
 			}
 			//oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
 			//oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
