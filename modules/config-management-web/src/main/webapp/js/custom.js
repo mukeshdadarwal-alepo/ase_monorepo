@@ -72,7 +72,7 @@ function upselect(obj){
      });
 };
 function downselect(obj){
-	 var countOptions = $('#'+obj+' option').size();
+	 var countOptions = document.getElementById(obj).options.length;
      $('#'+obj+' option:selected').each( function() {
          var newPos = $('#'+obj+' option').index(this) + 1;
          if (newPos < countOptions) {
