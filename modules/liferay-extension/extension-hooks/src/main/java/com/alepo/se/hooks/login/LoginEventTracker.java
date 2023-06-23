@@ -10,6 +10,7 @@ import com.alepo.se.extension.service.LoginTrackerLocalServiceUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
@@ -133,9 +134,10 @@ public class LoginEventTracker implements LifecycleAction
                     }
                 }
             }
-            if (request.getSession().getAttribute("LAST_PATH") != null)
+            if (request.getParameter("_com_liferay_login_web_portlet_LoginPortlet_redirect") != null)
             {
-                LastPath lastPathObj = (LastPath) request.getSession().getAttribute("LAST_PATH");
+                String parameter = request.getParameter("_com_liferay_login_web_portlet_LoginPortlet_redirect");
+                LastPath lastPathObj = new LastPath(StringPool.BLANK, parameter);
                 response.sendRedirect(lastPathObj.getPath());
             }
         }
