@@ -274,8 +274,8 @@ public final class UIHelper
             else if (type.equals(Date.class.getName()))
             {
                 try
-                {	
-					method.invoke(object, new Object[] { AjaxHelper.convertStringToDate(value) });
+                {
+                    method.invoke(object, new Object[]{AjaxHelper.convertStringToDate(value)});
                 }
                 catch (Exception e)
                 {
