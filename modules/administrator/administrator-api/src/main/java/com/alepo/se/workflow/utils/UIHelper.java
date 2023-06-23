@@ -235,7 +235,7 @@ public final class UIHelper
         String value = values[0];
         try
         {
-            if (StringUtils.isEmpty(value))
+            if (StringUtils.isEmpty(value) || value.equals("null"))
             {
                 return;
             }
@@ -275,12 +275,7 @@ public final class UIHelper
             {
                 try
                 {	
-					if (value.equals("null")) {
-						return;
-					} else {
-						method.invoke(object, new Object[] { AjaxHelper.convertStringToDate(value) });
-					}
-                    
+					method.invoke(object, new Object[] { AjaxHelper.convertStringToDate(value) });
                 }
                 catch (Exception e)
                 {
