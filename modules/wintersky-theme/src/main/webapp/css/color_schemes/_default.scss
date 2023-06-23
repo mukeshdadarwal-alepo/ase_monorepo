@@ -1094,7 +1094,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 /***************************************************************************/
 /**               Generic CSS for all color schems                         */
 /***************************************************************************/
-.aleposewrapper fieldset {
+.aleposewrapper fieldset , .notificationwrapper fieldset{
 	padding: 10px;
 	border: 2px solid #eaeced;
 	display: block;
@@ -1112,7 +1112,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 	border-radius: 0px;
 }
 
-.aleposewrapper legend {
+.aleposewrapper legend , .notificationwrapper legend {
 	cursor: pointer;
 	text-align: left;
 	color: #474747;
@@ -1246,4 +1246,8 @@ input.dateTime  {
 
 .portlet-borderless .portlet-content {
     padding: 5px !important;
+}
+.fieldsetbox{
+    width: 96%;
+    margin-left: 0px !important;
 }
