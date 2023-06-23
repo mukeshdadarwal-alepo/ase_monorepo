@@ -285,7 +285,7 @@
 				</div>
 			</div>
 		</div>
-		<fieldset style="width: 96%;margin-left: 0px !important;">
+		<fieldset class="fieldsetbox">
 		<legend>
 			<label>Additional Details</label>
 		</legend>
