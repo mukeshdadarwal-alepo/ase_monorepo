@@ -114,7 +114,7 @@ function loadClusterLogs(path){
 function Trace(data){
 
 	var recid = data.split(":") // Delimiter is a string
-	if(recid[3] === "false"){
+	if(recid[3] === "false" || recid[3] === "0"){
 		var url='<%=EnableTrace.toString()%>';
 		url = url + "&recId=" + recid[0];
 		javascript: Enabletrace('EnableTrace',data, url,oTableTraceConfigurationsList,'#alepo-nodes-list','','json');loadTreeView();
@@ -394,7 +394,7 @@ function editURL(row){
 	</fnrender>
 	<fnrender columnIndex="6">
 	
-		if(row['TraceFlag']=="false"){
+		if(row['TraceFlag']=="false" || row['TraceFlag']=="0"){
 			var checkboxHtml =  '<input type="button" class="clone-button btn btn-outline-primary" name="Tracecmd" value="EnableTrace" onClick=\'Trace("'+row['recId']+':'+escape(row['attributeValue'])+':'+escape(row['fileName'])+':'+row['TraceFlag']+':'+row['attributeName1']+'")\'>';
 		}
 		else{
