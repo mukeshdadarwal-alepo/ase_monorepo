@@ -244,7 +244,47 @@ body {
   color: var(--alepo-btn-outline-primary-color);
   border-color: var(--alepo-btn-outline-primary-border-color);
 }
+ //Button Outline Danger css
+ 
 
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) , .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-btn-outline-primary-color);
+  border-color: var(--alepo-btn-outline-primary-border-color);
+}
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,
+.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus ,
+.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus ,
+.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):focus, .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item).focus {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active , .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active ,
+.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item)[aria-expanded=true],.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).active,.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).show,.aleposewrapper .show > .btn-outline-danger:not(.alert-btn):not(.dropdown-item).dropdown-toggle ,
+.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item)[aria-expanded=true],.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).active,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).show,.notificationwrapper .show > .btn-outline-danger:not(.alert-btn):not(.dropdown-item).dropdown-toggle ,
+.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item)[aria-expanded=true],.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item).active,.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item).show,.login-container .show > .btn-outline-danger:not(.alert-btn):not(.dropdown-item).dropdown-toggle{
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):disabled, .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).disabled ,
+.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):disabled,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item).disabled ,
+.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):disabled,.login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item).disabled {
+  color: var(--alepo-btn-outline-primary-hover-color);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+ 
 
 
 // Tabs related css code startes here ...Replicate for other Tabs//
@@ -607,13 +647,13 @@ label{
 .odd td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: #f3f3f3 !important;
+	background-color: var(--alepo-table-odd-color) !important;
 }
 
 .even td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: var(--alepo-btn-primary-color) !important;
+	background-color: var(--alepo-table-even-color) !important;
 }
 
 .alptablewrapper a{
@@ -625,7 +665,7 @@ table.dataTable thead th {
 }
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
-    background-color: #f1f1f1 !important;
+    background-color: var(--alepo-table-odd-color) !important;
 }
 
 table.dataTable.no-footer {
@@ -687,7 +727,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
     background-color: var(--alepo-btn-primary-color);
     border-color: var(--nav-bg-color) !important;
     box-shadow: none;
-    color: var(--alepo-footer-text-color);
+    color: var(--alepo-generic-text-color);
     outline: 0;
 }
 
@@ -712,7 +752,7 @@ select.form-control {
     border-bottom-left-radius: 8px;
     border-top-left-radius: 8px;
     border-bottom-right-radius: 0px;
-    background-color: #f3f3f3 !important;
+    background-color: var(--alepo-inpgrp-color) !important;
     border-right: 0px !important;
 }
     
@@ -978,7 +1018,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):disabled, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item).disabled{
   color: var(--datatable-pagination);
   border-color: var(--datatable-pagination);
-  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+  background-color: var(--alepo-btn-outline-primary-hover-background-color);
 }
 
 .btn-group+.info-panel {
@@ -1164,7 +1204,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #footer {
-    background-color: var(--alepo-background-white);
+    background-color: var(--alepo-footer-background);
     box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);
 }
 .license_expiration_message{
