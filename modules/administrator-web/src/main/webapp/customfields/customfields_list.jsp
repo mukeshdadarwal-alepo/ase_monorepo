@@ -72,17 +72,18 @@
 		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')">'+row['fieldName']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="3">
-		if( data ==0){
+		if( row['required'] == '0' ||  row['required'] =='false'){
 			return "No";
 		 }
-		 return "Yes";
+			 return "Yes";
 	</fnrender>
-	<fnrender columnIndex="3">
-		if( data == "false"){
+	<fnrender columnIndex="4">
+		if( row['enabled'] == '0' ||  row['enabled'] =='false'){
 			return "No";
 		 }
-		 return "Yes";
+			 return "Yes";
 	</fnrender>
+	
 	<fnrender columnIndex="5">
 		if( row['fieldtype'] =='text'){
 			return "Text Field";
