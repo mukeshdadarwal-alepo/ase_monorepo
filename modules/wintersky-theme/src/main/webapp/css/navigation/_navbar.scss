@@ -38,7 +38,7 @@
 
 #navbar-wrapper .nav-item.selected{
     border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-	background-color: var(--nav-dropdown-bgcolor) !important;
+	background-color: var(--nav-selected-bgcolor) !important;
 }
 #navbar-wrapper .nav-item .dropdown-item{
     padding-top: 15px !important;
