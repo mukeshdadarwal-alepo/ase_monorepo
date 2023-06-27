@@ -75,6 +75,55 @@
 }
 
 .red table.dataTable.no-footer {
-   border-bottom: #880848 !important; 
-   border-radius: 0px;
+    border-bottom: 1px solid #880848 !important; 
+   	border-radius: 0px;
   }
+  
+  .red table.dataTable.row-border tbody tr:first-child th,.red table.dataTable.row-border tbody tr:first-child td,.red table.dataTable.display tbody tr:first-child th,.red table.dataTable.display tbody tr:first-child td {
+  	border-top: 2px solid #EFD1E0 !important;
+  }
+  
+.red table.dataTable tr.dtrg-group.dtrg-level-0 td {
+    color: #531C37;
+}
+
+.red .preferences-dialog .row:nth-child(even) {
+    background-color: #EFD1E0;
+}
+
+.red .preferences-header{
+	background-color: #880848;
+}
+
+.red .preferences-header .col label{
+ 	color : #ffffff !important;
+}
+
+.red .ui-widget.ui-widget-content {
+    border: 1px solid #880848;
+}
+
+.red .ui-state-default,.red .ui-widget-content .ui-state-default,.red .ui-widget-header .ui-state-default,.red .ui-button,.red html .ui-button.ui-state-disabled:hover,.red html .ui-button.ui-state-disabled:active {
+    border: 1px solid #880848 !important;
+    color: #880848 !important;
+}
+
+.red .ui-datepicker-current-day .ui-state-default.ui-state-active {
+    background-color: #EFD1E0 !important;
+    border: 1px solid #880848 !important;
+    color: #880848;
+}
+
+.red .ui-state-highlight,.red .ui-widget-content .ui-state-highlight,.red .ui-widget-header .ui-state-highlight {
+    border: 1px solid #EFD1E0;
+    color: #880848;
+}
+
+.red .ui-widget-content {
+    color: #880848;
+}
+
+.red .ui-widget-header {
+    border: 1px solid #880848;
+    background: #EFD1E0;
+}
