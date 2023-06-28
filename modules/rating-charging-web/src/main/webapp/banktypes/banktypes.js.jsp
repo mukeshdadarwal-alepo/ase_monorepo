@@ -914,7 +914,7 @@
 	function setDefaultValues(){
 		chkIsExternalBank('creditLimitToken');
 		onChangeBankCategory();
-		$("[name=serviceUnitType]").val('${serviceUnitTypeIndex}')	
+		//$("[name=serviceUnitType]").val('${serviceUnitTypeIndex}')	
 	}
 	
 </script>
