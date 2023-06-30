@@ -53,12 +53,12 @@ jQuery(document).ready(function() {
 	var recordId = "${recordId}";
 	if (recordId != 0) {
 		makeAjaxSubmit('bankTypes-general-fm', false, true);
+		$("[name=serviceUnitType]").val('${serviceUnitTypeIndex}')
 	} else {
 		makeAjaxSubmit('bankTypes-general-fm', true, true);
 
 	}
-	onChangeBankCategory();
-	$("[name=serviceUnitType]").val('${serviceUnitTypeIndex}')
+	onChangeBankCategory();	
 });
 
 	function navigateToListPage()
