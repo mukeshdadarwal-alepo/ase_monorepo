@@ -107,16 +107,11 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         }
         if (deletedRecords == pKeys.length)
         {
-            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_SUCCESS, String.valueOf(deletedRecords));
-        }
-        else if (notDeletedRecords == pKeys.length)
-        {
-            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED, String.valueOf(notDeletedRecords));
+        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_SUCCESS);
         }
         else
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED, deletedRecords + StringPool.BLANK,
-                    notDeletedRecords + StringPool.BLANK);
+        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED);
         }
         logger_.info(delegateResponse.printStatusInfo());
         logger_.info(StringUtils.join(errorMap.values(), StringPool.COMMA));
@@ -161,16 +156,11 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         
         if (deletedRecords == pKeys.length)
         {
-            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_SUCCESS, String.valueOf(deletedRecords));
-        }
-        else if (notDeletedRecords == pKeys.length)
-        {
-            delegateResponse.setStatusKey(operation, RatingErrorKeys.KEY_ACTIVATEBANK_FAILED, String.valueOf(notDeletedRecords));
+        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_SUCCESS);
         }
         else
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED, deletedRecords + StringPool.BLANK,
-                    notDeletedRecords + StringPool.BLANK);
+        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_FAILED);
         }
         return delegateResponse;
     }
