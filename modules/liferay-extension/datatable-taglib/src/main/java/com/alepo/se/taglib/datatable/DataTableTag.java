@@ -961,6 +961,17 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 }
                 outText.append(String.format("{ 'orderable': false, 'data': null, 'defaultContent': '' %s} ", fnRenderString));
             }
+            else if(columnNameKey.startsWith("[eval]")) {
+            	columnNameKey = columnNameKey.replace("&sp&", StringPool.DOUBLE_SPACE);
+            	currentColumnName = currentColumnName.replace("[eval]", StringPool.BLANK).replace("&sp&", StringPool.DOUBLE_SPACE);
+            	String fnRenderString = StringPool.BLANK;
+                if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
+                {
+                    fnRenderString = ", \"render\": function (  data, type, row  ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
+                }
+                outText.append(String.format("{'data' : '%s'  , 'name': '%s', 'title': '%s'  %s} ", currentColumnName, columnNameKey,
+                		currentColumnName, fnRenderString));
+            }
             else
             {
                 String fnRenderString = StringPool.BLANK;
@@ -1245,7 +1256,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             else if (entry.getKey().startsWith("[eval]"))
             {
-                String evalString = entry.getKey().replace("[eval]", StringPool.BLANK);
+                String evalString = entry.getKey().replace("[eval]", StringPool.BLANK).replace("&sp&", StringPool.DOUBLE_SPACE);
                 logger.info("evalString :" + evalString);
                 out.append("<th>" + evalString + "</th>");
             }
