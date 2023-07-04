@@ -649,7 +649,7 @@
 			if(confirm(msg)) 
 			{
 				var boundary = $(oTableBankTypes).parent().parent();
-				
+
 				$.ajax({
 					url: '<%= activateDeActivateBankURL%> ',
 					type: 'POST',
@@ -658,18 +658,20 @@
 					beforeSend: function(){
 						$('.response').remove();
 						actionHTML = $(boundary).find('.actions').html();
-						$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+						$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');	
 						return true;
 					},
 					success:    function(data) {
 						if(data.statusCode == 0)
-						{
-							$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+						{	
+							showSuccessAlert('', data.statusText);
+							//$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 							oTableBankTypes.draw(true);
 						}
 						else
 						{
-							$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');							
+							showErrorAlert('', data.statusText);
+							//$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');							
 						}	
 						$(boundary).find('.actions').html(actionHTML);
 					},

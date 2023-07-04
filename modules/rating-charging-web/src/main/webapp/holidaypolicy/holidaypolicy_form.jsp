@@ -39,7 +39,7 @@
 	{
 		$('#reset-button').hide();
 		var holidayPolicyIndex = data.entity.HolidayPolicyIndex;
-	    $("#holidayPolicyIndexId").val(holidayPolicyIndex);
+	    $("#holidayPolicyIndex").val(holidayPolicyIndex);
 	    $('.add-button').removeAttr("disabled");
 	    $("#holidayPolicyName").attr('readonly','readonly');
 	    jQuery("label[for='holidayPolicy']").html($("#holidayPolicyName").val());
@@ -95,7 +95,6 @@
 	</alepo-core:div>
 </alepo-core:div>
 </div>
-<input type="hidden" id="holidayPolicyIndexId" value="${holidayPolicy.holidayPolicyIndex}"/>
 <div class="colapse-section">
 	 <jsp:include page="/publicholidays/publicholidays_list.jsp"></jsp:include>
 </div>
