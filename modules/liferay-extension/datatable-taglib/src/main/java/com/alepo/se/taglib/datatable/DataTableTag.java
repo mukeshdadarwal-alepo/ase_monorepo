@@ -1203,7 +1203,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         String formId = tableIdentifier + "-list";
         out.append(String.format("<form id=\"%s\" name=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getNamespace()
                 + "fm\" action=\"%s\" method=\"post\">", formId, deleteURL.toString()));
-        out.append(String.format("<div class=\"alepo-card-header\"><div class=\"row\"><div class=\"col-4 generic-text-color\">%s</div>",
+        out.append(String.format("<div class=\"alepo-list-header\"><div class=\"row\"><div class=\"col-4 generic-text-color list-header-align\">%s</div>",
                 getLanguageValue(languageKeyPrefix + "_LIST")));
         String addButtonHTML = StringPool.BLANK;
         String deleteButtonHTML = StringPool.BLANK;
@@ -1239,7 +1239,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\"
         // />", searchFormId, formId);
         // }
-        out.append(String.format("<div class=\"col actions\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-card-body\">", addButtonHTML,
+        out.append(String.format("<div class=\"col actions list-button-padding\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-card-body\">", addButtonHTML,
                 searchButtonHTML, importButtonHTML, exportButtonHTML, deleteButtonHTML, GetterUtil.getString(actionHTML)));
         // table processing
         String tableId = tableIdentifier + "-table";
