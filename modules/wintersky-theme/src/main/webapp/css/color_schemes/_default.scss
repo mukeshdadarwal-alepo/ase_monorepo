@@ -507,6 +507,22 @@ body {
     cursor: pointer;
 }
 
+.list-header-padding{
+	padding: 10px 20px 10px 20px;
+	font-weight: 500;
+    font-size: large;
+    cursor: pointer;
+}
+
+.list-button-padding{
+    padding-top: 5px;
+}
+
+.list-header-align{
+	display: flex;
+    align-items: center;
+}
+
 .alepo-card-body{
 	padding-top: 16px;
     padding-right: 24px;
