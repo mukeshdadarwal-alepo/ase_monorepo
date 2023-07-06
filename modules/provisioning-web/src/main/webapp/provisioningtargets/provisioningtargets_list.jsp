@@ -16,6 +16,7 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningTargets"	
 	datatableColumns="
+		checkbox,
 		table.p.provisioningTargetIndex,
 		table.p.provisioningTargetName,
 		table.p.description,
@@ -23,8 +24,8 @@
 		table.p.webServiceEndPoint,
 		table.p.async,
 		table.p.active,
-		table.p.dateFormat,
-		checkbox"
+		table.p.dateFormat"
+		
 	queryId="PROVISIONINGTARGET.LIST"
 	deleteCMD="deleteProvisioningTarget"
 	languageKeyPrefix="PROVISIONINGTARGET"
@@ -32,19 +33,20 @@
 	entityClass="<%=ProvisioningTargets.class.getName()%>" 		
 	addVisible="true" 
 	aaSorting="[[ 3, 'asc' ]]"
-	hidddenColumnsIndex="0,7"
+	hidddenColumnsIndex="1,8"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp">
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="2"> 
 		return '<a href="<%=addURL.toString()%>&recId='+row['provisioningTargetIndex']+'">'+row['provisioningTargetName']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="6">
 		if(data == '1') {
 			return 'Asynchronous';
 		} else {
 			return 'Synchronous';
 		}
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="7">
 		if(data == '1') {
 			return 'Active';
 		} else {
