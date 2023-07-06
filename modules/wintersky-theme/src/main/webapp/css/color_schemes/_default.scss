@@ -1307,3 +1307,57 @@ input.dateTime  {
     width: 96%;
     margin-left: 0px !important;
 }
+
+/***************************************************************************/
+/**               Generic Alpeo liferay tabs for all color schems          */
+/***************************************************************************/
+
+.aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active {
+    border-bottom:  4px solid var(--alepo-btn-primary-background-color);
+    color: var(--alepo-btn-primary-background-color) !important;
+    padding-bottom: 20px !important;
+    padding-top: 20px !important;
+    font-weight: 500 !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
+    background-color: var(--alepo-background-white)  !important;
+    color: #848484 !important;
+    padding-bottom: 20px !important;
+    padding-top: 20px !important;
+    font-weight: 500 !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
+    background-color: var(--alepo-background-white)  !important;
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs .nav.nav-underline {
+    padding-bottom: 10px;
+    border-bottom: 2px solid #efefef !important;
+}
+
+.aleposewrapper  #alepo-liferay-tabs .nav-underline .nav-link:focus {
+     box-shadow: none !important;
+}
+
+.aleposewrapper  #alepo-liferay-tabs .nav-underline .nav-item .nav-link.active:after {
+    background-color: var(--alepo-background-white)  !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs a:hover, .notificationwrapper a:hover, .login-container a:hover {
+    color: var(--link-hover) !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs{
+    border-width: 1px !important;
+    border-style: solid !important;
+    background-color: var(--alepo-background-white)  !important;
+}
+
+.aleposewrapper #alepo-liferay-tabs .mb-lg-4, .my-lg-4{
+    margin-bottom: 0px !important;
+}
+
