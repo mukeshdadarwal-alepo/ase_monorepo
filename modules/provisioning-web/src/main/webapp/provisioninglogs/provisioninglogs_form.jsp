@@ -110,19 +110,24 @@ var keyfieldindex = 0;
 		return false;
 	}
 </script>
-<fieldset>
+<alepo-core:div class="card">
 	<form id="provisioninglog-form" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator" width="90%">
-			<tr style="display:none">
-					<td><label><liferay-ui:message key="COMMAND" /> <font color="red">*</font></label></td>
-					<td>
-						<input type="text" class="required" name="commandText" id="commandText" value="<%="abc"%>"/>
-					</td>
-			</tr>
-			<tr align="left" valign="top">
-					<td colspan="2">
-						<div><input class="cancel-button" type="button" value="<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER" />" onclick="addparameter()" /></div>
-						<table id="argument-table" class="display">
+	<alepo-core:div class="card-body">
+		<alepo-core:div class="taglib-search-iterator">
+			  <alepo-core:div style="display: none;">
+			        <alepo-core:div>
+			            <label><liferay-ui:message key="COMMAND" /> <font color="red">*</font></label>
+			        </alepo-core:div>
+			        <alepo-core:div>
+			            <alepo-core:input type="text" class="required" name="commandText" id="commandText" value="<%="abc"%>"/>
+			        </alepo-core:div>
+			   </alepo-core:div>
+			   <alepo-core:div>
+			            <alepo-core:div>
+			                <input class="cancel-button float-right" type="button" value="<liferay-ui:message key="PROVISIONINGLOGS_ADD_PARAMETER" />" onclick="addparameter()" />
+			            </alepo-core:div>
+			            <alepo-core:div>
+			               <table id="argument-table" class="display">
 							<thead>
 								<tr class="portlet-section-header results-header">
 									<th><liferay-ui:message key="PROVISIONINGLOGS_KEY" /></th>
@@ -131,10 +136,11 @@ var keyfieldindex = 0;
 								</tr>
 							</thead>
 						</table>
-					</td>
-			</tr>
-		</table>
-		<div class="actions">
+			            </alepo-core:div>
+			   </alepo-core:div>
+		</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<input class="save-button" type="submit" value="Execute" />	
 			<input class="cancel-button" type="button" value="Cancel"  onclick="Liferay.Popup.close(this);" />
 			<input  type="hidden" name="provisioningTransactionId" value="<%=provisioningTransactionId%>" />
@@ -142,6 +148,7 @@ var keyfieldindex = 0;
 			<input  type="hidden" name="provisioningLogIndex" value="<%=recordId%>" />
 			<input  type="hidden" name="subscriberIndex" value="<%=userIndex%>" />
 			<input  type="hidden" name="executeCommand" value="" />	
-		</div>
+		</alepo-core:div>
+		
 	</form>
-</fieldset>
+</alepo-core:div>
