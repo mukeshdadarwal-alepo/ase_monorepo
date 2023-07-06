@@ -99,11 +99,13 @@ Liferay.on('allPortletsReady', function() {
 	//Generic Card classes
 	jQuery('.aleposewrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
 	jQuery('.aleposewrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.aleposewrapper .alepo-list-header').addClass('card-header list-header-padding bg-white border-bottom card-border-color');
 	jQuery('.aleposewrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
 	jQuery('.aleposewrapper .alepo-card-body').addClass('card-body card-border-color');
 
 	jQuery('.notificationwrapper .alepo-card-footer').addClass('d-flex flex-row-reverse row border-top pt-2');
 	jQuery('.notificationwrapper .alepo-card-header').addClass('card-header card-header-padding bg-white border-bottom card-border-color');
+	jQuery('.notificationwrapper .alepo-list-header').addClass('card-header list-header-padding bg-white border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-card-body').addClass('card-body card-border-color');
 	//
