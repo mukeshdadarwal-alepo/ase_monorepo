@@ -1540,5 +1540,14 @@ $.validator.addMethod("notFutureDate", function(value, element) {
 	  return this.optional(element) || (new Date().getTime() - date.getTime()) > 0;
 }, "Date should be in past");
 
+jQuery.validator.addMethod("regex", function(value, element, regexval) {
+	var regexval=new RegExp($(element).attr("expression"));
+	  return this.optional(element) || regexval.test(value); 
+}, "Invalid Input Data");
+
+jQuery.validator.addClassRules("RegularExpression", {
+	regex: true
+});
+
 return $;
 }));
