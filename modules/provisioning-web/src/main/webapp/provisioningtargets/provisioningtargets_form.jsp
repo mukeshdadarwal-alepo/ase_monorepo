@@ -30,7 +30,7 @@
 		    					"<td align='center'> " +
 									"<input type='text' name='parameterdescription' value='"+parameters.getParameterDescription()+"'/>" +
 		    					"</td>" +
-								"<td>" +
+								"<td align='center'>" +
 		    						"<input type='button' onclick='deleteParameterRow("+parameters.getTargetParameterIndex()+");' value='Delete Parameter' class='cancel-button'>" +
 								"</td>" +
 							"</tr>";
@@ -53,8 +53,8 @@
 							" <td align='center'> " +
 								" <input type='text' name='parameterdescription'/> " +
 							" </td> " +
-							" <td> " +
-								" <input type='button' onclick='deleteParameterRow("+rowNumber+");' value='Delete Parameter Row' class='cancel-button'/> " +
+							" <td align='center'> " +
+								" <input type='button' onclick='deleteParameterRow("+rowNumber+");' value='Delete Parameter Row' class='cancel-button btn btn-outline-secondary'/> " +
 							" </td> " +
 						"</tr>";
 		$("#targetParameterTableBody").append(rowTemplate);
@@ -138,149 +138,158 @@
 	    return returnVal;
 	}
 </script>
-<fieldset>
-    <legend>
-        <alepo-core:message key="TARGET_SYSTEM" />
-    </legend>
-    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
-    <table class="taglib-search-iterator" >
-        <alepo-core:tr>
-        	<alepo-core:td dependson="provisioningTargetName" width="20%">
-                 <input type="hidden" id="provisioningTargetIndex" name="<portlet:namespace/>provisioningTargetIndex" value="${provisioningTargets.provisioningTargetIndex}" />
-                 <label>
-                     <alepo-core:message key="TARGET_SYSTEM_NAME" />
-                     <font color="red">*</font>
-                 </label>
-            </alepo-core:td>
-            <alepo-core:td dependson="provisioningTargetName" width="30%">
-                 <alepo-core:input style="width:500px" type="text" id="provisioningTargetName" size="35" name="provisioningTargetName" class="required" value="${provisioningTargets.provisioningTargetName}" />
-             </alepo-core:td>
-             <alepo-core:td dependson="executionOrder" width="20%">
-                    <label>
-                        <alepo-core:message key="p_executionOrder" />
-                        <font color="red">*</font>
-                    </label>
-                </alepo-core:td>
-				<alepo-core:td dependson="executionOrder" width="30%">
-                    <alepo-core:input style="width:250px" type="text" id="executionOrder" size="35" name="executionOrder" class="digits required" min="1" value="${provisioningTargets.executionOrder}" />
-                </alepo-core:td>
-        </alepo-core:tr>
-         <alepo-core:tr>
-         	<alepo-core:td dependson="webServiceEndPointUser">
-                    <label>
-                        <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT_USER" />
-                    </label>
-            </alepo-core:td>
-			<alepo-core:td dependson="webServiceEndPointUser">
-                    <alepo-core:input style="width:500px" type="text" id="webServiceEndPointUser" size="35" name="webServiceEndPointUser" value="${provisioningTargets.webServiceEndPointUser}" />
-           	</alepo-core:td>
-            <alepo-core:td dependson="webServiceEndPointPassword">
-                <label>
-                    <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT_PASSWORD" />
-                </label>
-            </alepo-core:td>
-			<alepo-core:td dependson="webServiceEndPointPassword">
-                <input type="password" style="width:250px" id="webServiceEndPointPassword" size="35" name="webServiceEndPointPassword" value="${provisioningTargets.webServiceEndPointPassword}" />
-            </alepo-core:td>
-         </alepo-core:tr>
-         <alepo-core:tr>
-         	<alepo-core:td dependson="active">
-                    <label>
-                        <alepo-core:message key="p_active" />
-                    </label>
-            </alepo-core:td>
-            <alepo-core:td dependson="active">
-                    <alepo-core:check  checked="${provisioningTargets.active eq true}" name="active" />
-             </alepo-core:td>
-             <alepo-core:td dependson="async">
-                    <label>
-                        <alepo-core:message key="p_async" />
-                    </label>
-       	 </alepo-core:td>
-            <alepo-core:td dependson="async">       
-                    <alepo-core:check  checked="${provisioningTargets.async eq true}" name="async" />
-                </alepo-core:td>
-         </alepo-core:tr>
-		<alepo-core:tr>
-				<alepo-core:td dependson="dateFormat">
-				       <label>
-				           <alepo-core:message key="p_dateFormat" />
-				       </label>
-				</alepo-core:td>
-				<alepo-core:td dependson="dateFormat">
-				       <alepo-core:input style="width:500px" type="text" id="dateFormat" size="20" maxlength="20" name="dateFormat" value="${provisioningTargets.dateFormat}" />
-				</alepo-core:td>
-				<alepo-core:td colspan="2">
-				       <liferay-ui:icon-help message="dateFormat-help" />
-		   		</alepo-core:td>
-		</alepo-core:tr>
-         <alepo-core:tr>
-         	<alepo-core:td colspan="4"><hr></alepo-core:td>
-         </alepo-core:tr>	 
-         <alepo-core:tr>
-         	<alepo-core:td dependson="webserviceendpoint">
-         		<label>
-                     <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT" />
-                     <font color="red">*</font>
-                 </label>
-         	</alepo-core:td>
-         	<alepo-core:td dependson="webserviceendpoint" colspan="3">
-         			<alepo-core:textarea style="width:500px" id="webserviceendpoint" maxchars="512" name="webServiceEndPoint" class="webServiceEndPoint required">${provisioningTargets.webServiceEndPoint}</alepo-core:textarea>
-         	</alepo-core:td>
-         </alepo-core:tr>	
-         <alepo-core:tr>	
-         	<alepo-core:td  dependson="targetDescription">
-         		<label>
-                     <alepo-core:message key="TARGET_SYSTEM_DESCRIPTION" />
-                 </label>		
-         	</alepo-core:td>
-         	<alepo-core:td colspan="3">
-         		<alepo-core:textarea style="width:500px" id="targetDescription" class="targetDescription" maxchars="512" name="targetDescription">${provisioningTargets.targetDescription}</alepo-core:textarea>
-         	</alepo-core:td>
-         </alepo-core:tr>	
-         <alepo-core:tr>
-         	<alepo-core:td colspan="4"><hr></alepo-core:td>
-         </alepo-core:tr>	
-          <alepo-core:tr>
-          	<alepo-core:td colspan="4">
-          		<fieldset style="width:50%">
-                    <legend>
-                        <alepo-core:message key="TARGET_SYSTEM_PARAMETER" />
-                    </legend>
-                    <alepo-core:div>
-                        <input type="button" onclick="addParameterRow();" value="Add" class="add-button">
-                    </alepo-core:div>
-                    <br>
-                    <table border="1" id="targetParameterTable">
-                        <thead>
-                            <tr class="portlet-section-header results-header">
-                            	<th align="center" width="35%">
-                                    <label><alepo-core:message key="TARGET_PARAMETER_NAME" /><font color="red">*</font></label>
-                                </th>
-                                <th align="center" width="35%">
-                                    <label><alepo-core:message key="TARGET_PARAMETER_DESCRIPTION" /></label>
-                                </th>
-                                <th width="30%">&nbsp;</th>
-                            </tr>
-                        </thead>
-                        <tbody id="targetParameterTableBody">
-                        </tbody>
-                    </table>
-                </fieldset>
-          	</alepo-core:td>
-          </alepo-core:tr>
-         <alepo-core:tr>
-          	<alepo-core:td colspan="4">
-          			<alepo-core:div class="actions">
-                    	<%if(provisioningTargetIndex == 0L){%>
-                        	<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save"/>
-                        <%}else{ %>
-                        	<alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update"/>
-                        <%} %>
-                        <input class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
-                    </alepo-core:div>
-          	</alepo-core:td>
-         </alepo-core:tr> 	
-     </table>    
-    </form>
-</fieldset>
+<alepo-core:div class="card">
+	<alepo-core:div class="card-body">
+	    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
+	    <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="TARGET_SYSTEM" /></h4>
+	    <alepo-core:div class="row px-4 taglib-search-iterator">
+		   
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="provisioningTargetName">
+			            <input type="hidden" id="provisioningTargetIndex" name="<portlet:namespace/>provisioningTargetIndex" value="${provisioningTargets.provisioningTargetIndex}" />
+			            <label>
+			                <alepo-core:message key="TARGET_SYSTEM_NAME" />
+			                <font color="red">*</font>
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="provisioningTargetName">
+			            <alepo-core:input type="text" id="provisioningTargetName" size="35" name="provisioningTargetName" class="required" value="${provisioningTargets.provisioningTargetName}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="executionOrder">
+			            <label>
+			                <alepo-core:message key="p_executionOrder" />
+			                <font color="red">*</font>
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="executionOrder">
+			            <alepo-core:input type="text" id="executionOrder" size="35" name="executionOrder" class="digits required" min="1" value="${provisioningTargets.executionOrder}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="webServiceEndPointUser">
+			            <label>
+			                <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT_USER" />
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="webServiceEndPointUser">
+			            <alepo-core:input type="text" id="webServiceEndPointUser" size="35" name="webServiceEndPointUser" value="${provisioningTargets.webServiceEndPointUser}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="webServiceEndPointPassword">
+			            <label>
+			                <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT_PASSWORD" />
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="webServiceEndPointPassword">
+			            <input type="password" id="webServiceEndPointPassword" size="35" name="webServiceEndPointPassword" value="${provisioningTargets.webServiceEndPointPassword}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="active">
+			        	<alepo-core:check checked="${provisioningTargets.active eq true}" name="active" />
+			            <label>
+			                <alepo-core:message key="p_active" />
+			            </label>
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="async">
+			        	<alepo-core:check checked="${provisioningTargets.async eq true}" name="async" />
+			            <label>
+			                <alepo-core:message key="p_async" />
+			            </label>
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="dateFormat">
+			            <label>
+			                <alepo-core:message key="p_dateFormat" /><liferay-ui:icon-help message="dateFormat-help" />
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="dateFormat">
+			            <alepo-core:input type="text" id="dateFormat" size="20" maxlength="20" name="dateFormat" value="${provisioningTargets.dateFormat}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="webserviceendpoint">
+			            <label>
+			                <alepo-core:message key="TARGET_SYSTEM_WEB_SERVIC_ENDPOINT" />
+			                <font color="red">*</font>
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row" dependson="webserviceendpoint" colspan="3">
+			            <alepo-core:textarea id="webserviceendpoint" maxchars="512" name="webServiceEndPoint" class="webServiceEndPoint required">${provisioningTargets.webServiceEndPoint}</alepo-core:textarea>
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    <alepo-core:div class="col-md-6 pb-2">
+			        <alepo-core:div class="row" dependson="targetDescription">
+			            <label>
+			                <alepo-core:message key="TARGET_SYSTEM_DESCRIPTION" />
+			            </label>
+			        </alepo-core:div>
+			        <alepo-core:div class="row">
+			            <alepo-core:textarea id="targetDescription" class="targetDescription" maxchars="512" name="targetDescription">${provisioningTargets.targetDescription}</alepo-core:textarea>
+			        </alepo-core:div>
+			    </alepo-core:div>
+
+				<alepo-core:div class="col-md-12 pb-2">
+			    	<alepo-core:div class="row">
+			            <fieldset  style="width:100%">
+			                <legend><label>
+			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
+			                </legend>
+			                <alepo-core:div>
+			                    <input type="button" onclick="addParameterRow();" value="Add" class="add-button float-right">
+			                </alepo-core:div>
+			                <br>
+			                <table border="1" id="targetParameterTable">
+			                    <thead>
+			                        <tr class="portlet-section-header results-header">
+			                            <th align="center" width="35%">
+			                                <label>
+			                                    <alepo-core:message key="TARGET_PARAMETER_NAME" />
+			                                    <font color="red">*</font>
+			                                </label>
+			                            </th>
+			                            <th align="center" width="35%">
+			                                <label>
+			                                    <alepo-core:message key="TARGET_PARAMETER_DESCRIPTION" />
+			                                </label>
+			                            </th>
+			                            <th width="30%">&nbsp;</th>
+			                        </tr>
+			                    </thead>
+			                    <tbody id="targetParameterTableBody">
+			                    </tbody>
+			                </table>
+			            </fieldset>
+			   		</alepo-core:div>
+			    </alepo-core:div>
+			   </alepo-core:div> 
+			   
+		    	
+				   		 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+				                <% if (provisioningTargetIndex == 0L) { %>
+				                    <alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validate();" dependson="save" />
+				                <% } else { %>
+				                    <alepo-core:submit id="save-button" languageKey="UPDATE" onclick="return validate();" dependson="update" />
+				                <% } %>
+				                <input class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'">
+				   		</alepo-core:div>
+		   		
+			
+	
+	        
+	    </form>
+	 </alepo-core:div>
+</alepo-core:div>   
