@@ -1248,3 +1248,32 @@ function setHiddenFiledValue(fieldName) {
 	}
 }
 
+function openPoponLogin(){
+	
+	var basePortletURL1 = "/group/admin/system-user?p_p_id=standardportlet_WAR_administrator&mvcPath=/loginpopup/popup.jsp";
+
+	var loginPopupURL1 = Liferay.Util.PortletURL.createRenderURL(basePortletURL1,{
+	      portletId: 'standardportlet_WAR_administrator',
+	      p_p_state: 'pop_up'
+	    });
+	
+	Liferay.Util.openWindow(
+		{
+			dialog: {
+				cssClass: 'container-fluid-max-sm',
+				destroyOnHide: true,
+				centered: true,
+				resizable : false,
+				modal : true,
+				height: 250,
+				width: 500
+			},
+			dialogIframe: {
+				bodyCssClass: 'custom-css-class'
+			},
+			id : 'loginDialog',
+			title: Liferay.Language.get("LoginPopup"),
+			uri: loginPopupURL1.toString()
+		}
+	);
+}
