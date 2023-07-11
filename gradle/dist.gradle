@@ -207,7 +207,7 @@ project(':modules:administrator:generic-artifacts') {
 			ext.srcTomcatPath = "${projectDir}/tomcat";
 			ext.destTomcatPath = "${tomcatPath}";
 
-			print "srcTomcatPath : ${srcTomcatPath} project['srcTomcatPath']\n"
+			print "srcTomcatPath : ${srcTomcatPath} \n"
 			print "destTomcatPath : ${destTomcatPath} \n"
 			//Copy artifcats
 			copy {
@@ -239,7 +239,7 @@ project(':modules:aaa-server:aaa-ems-artifacts') {
         }
     }
 }
-project(':modules:stc-ems-artifacts') {
+project(':modules:ems-artifacts') {
     task copyArtifacts(dependsOn: ':modules:aaa-server:aaa-ems-artifacts:copyArtifacts') { project ->
 	print "project : ${project} \n"
         // Task configuration
