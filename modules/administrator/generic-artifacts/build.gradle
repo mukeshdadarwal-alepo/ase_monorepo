@@ -1,0 +1,14 @@
+plugins {
+    id 'pmd'
+	id 'checkstyle'
+    id "org.sonarqube" version "3.4.0.2513"
+}
+sonarqube {
+    properties {
+        property "sonar.sourceEncoding", "UTF-8"
+        property "sonar.exclusions", ["src/main/java/com/alepo/se/*/exception/**", "src/main/java/com/alepo/se/*/model/**", "src/main/java/com/alepo/se/*/service/**"]
+    }
+}
+dependencies {
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
