@@ -26,9 +26,9 @@
 	{
 	    vendorList = vendors;
 	}
-	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/treeview");
-	PortletURL portletURL = PortletURLFactoryUtil.create(request, "avputil_WAR_ratingcharging", layout1.getPlid(), PortletRequest.RENDER_PHASE);
-	portletURL.setWindowState(LiferayWindowState.POP_UP);
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"avputil_WAR_ratingcharging");
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, "avputil_WAR_ratingcharging", plidVal, PortletRequest.RENDER_PHASE);
+	portletURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	portletURL.setParameter("mvcPath", "/avplistutil/avplist_treeview.jsp");
 	
 	
