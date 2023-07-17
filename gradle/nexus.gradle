@@ -136,33 +136,5 @@ gradle.beforeProject {
     }else{
         ext.nexusURL = project.properties['nexus.snapshot.url']
     }
-    copyArtifactsProperties(project)
-}
-
-public void copyArtifactsProperties(Project project) {
-
-    if (project.properties['name'].endsWith("-api")) {
-        ext.languageResourcePath = "${project.projectDir}/src/main/resources/alepo/content";
-        ext.languagePropertyDest = "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes/content";
-        print "languagePropertyDest : ${languagePropertyDest} \n"
-        //Copy pipeline files
-        copy {
-            from project.properties['languageResourcePath']
-            into project.properties['languagePropertyDest']
-            exclude 'com'
-            include '*.properties'
-        }
-    }
-
-    if (project.properties['name'].endsWith("-api")) {
-        ext.confPath = "${project.projectDir}/src/main/resources/conf";
-        ext.confPathDest = "${project.tomcatPath}/conf";
-        print "confPathDest : ${confPathDest} \n"
-        //Copy pipeline files
-        copy {
-            from project.properties['confPath']
-            into project.properties['confPathDest']
-        }
-    }
-    
+    //copyArtifactsProperties(project)
 }
