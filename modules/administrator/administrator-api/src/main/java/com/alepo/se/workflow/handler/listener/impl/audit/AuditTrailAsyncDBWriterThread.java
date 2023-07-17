@@ -150,8 +150,18 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         JSONObject object = JSONFactoryUtil.createJSONObject();
         try
         {
-            String looseSerialize = JSONFactoryUtil.looseSerialize(entityObject);
-            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(looseSerialize);
+        	String jsonObjtoString = entityObject.toString();
+        	String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
+            String[] keyValuePairs = jsonSubString.split(",");
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+            for (String pair : keyValuePairs) {
+                String[] entry = pair.split("=");
+                if (entry.length >= 2) {
+                    String key = entry[0].trim();
+                    String value = entry[1].trim();
+                    jsonObject.put(key, value);
+                }
+            }
             Iterator<String> iterator = jsonObject.keys();
             while (iterator.hasNext())
             {
@@ -162,7 +172,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
                 }
             }
         }
-        catch (JSONException e)
+        catch (Exception e)
         {
             e.printStackTrace();
         }
