@@ -14,40 +14,51 @@ import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
+
 @Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
-public class LoggingAspect {
+public class LoggingAspect
+{
 
-	@Before("@annotation(com.alepo.se.workflow.annotations.Loggable)")
-	public void beforeLogAspect(JoinPoint joinPoint) {
-		if (joinPoint.getArgs().length > 0 && joinPoint.getArgs()[0] instanceof DelegateContext) {
-			MDCHelper.putMDCValuesInContext((DelegateContext) joinPoint.getArgs()[0]);
-		}
-	}
+    @Before("@annotation(com.alepo.se.workflow.annotations.Loggable)")
+    public void beforeLogAspect(JoinPoint joinPoint)
+    {
+        if (joinPoint.getArgs().length > 0 && joinPoint.getArgs()[0] instanceof DelegateContext)
+        {
+            DelegateContext context = (DelegateContext) joinPoint.getArgs()[0];
+            MDCHelper.putMDCValuesInContext(context.getKeyparamMap());
+        }
+    }
 
-	@Around("@annotation(com.alepo.se.workflow.annotations.Loggable)")
-	public Object aroundLogAspect(ProceedingJoinPoint pJoinPoint) throws Throwable {
-		Object returnValue = null;
-		_logger.info("Before Proceeding");
-		returnValue = pJoinPoint.proceed();
-		_logger.info("After Proceeding");
-		return returnValue;
-	}
 
-	@After("@annotation(com.alepo.se.workflow.annotations.Loggable)")
-	public void afterLogAspect(JoinPoint joinPoint) {
+    @Around("@annotation(com.alepo.se.workflow.annotations.Loggable)")
+    public Object aroundLogAspect(ProceedingJoinPoint pJoinPoint) throws Throwable
+    {
+        Object returnValue = null;
+        _logger.info("Before Proceeding");
+        returnValue = pJoinPoint.proceed();
+        _logger.info("After Proceeding");
+        return returnValue;
+    }
 
-	}
 
-	@AfterReturning("@annotation(com.alepo.se.workflow.annotations.Loggable)")
-	public void afterReturningLogAspect(JoinPoint joinPoint) {
-		MDCHelper.removeMDCValuesFromContext();
-	}
+    @After("@annotation(com.alepo.se.workflow.annotations.Loggable)")
+    public void afterLogAspect(JoinPoint joinPoint)
+    {
+    }
 
-	@AfterReturning(pointcut = "execution(* com.alepo.se.workflow.handler.DelegateHandler.process(..))", returning = "responseValue")
-	public void logAfterReturningWithoutAnnotation(JoinPoint joinPoint, Object responseValue) throws Throwable {
 
-	}
+    @AfterReturning("@annotation(com.alepo.se.workflow.annotations.Loggable)")
+    public void afterReturningLogAspect(JoinPoint joinPoint)
+    {
+        MDCHelper.removeMDCValuesFromContext();
+    }
 
-	private static Log _logger = LogFactoryUtil.getLog(LoggingAspect.class);
+
+    @AfterReturning(pointcut = "execution(* com.alepo.se.workflow.handler.DelegateHandler.process(..))", returning = "responseValue")
+    public void logAfterReturningWithoutAnnotation(JoinPoint joinPoint, Object responseValue) throws Throwable
+    {
+    }
+
+    private static Log _logger = LogFactoryUtil.getLog(LoggingAspect.class);
 }
