@@ -191,7 +191,7 @@
 			        </alepo-core:div>
 			    </alepo-core:div>
 			    
-			    <alepo-core:div class="col-md-6 pb-2">
+			    <alepo-core:div class="col-md-6 pb-2" dependson="active">
 			        <alepo-core:div class="row" dependson="active">
 			        	<alepo-core:check checked="${provisioningTargets.active eq true}" name="active" />
 			            <label>
@@ -200,7 +200,7 @@
 			        </alepo-core:div>
 			    </alepo-core:div>
 			    
-			    <alepo-core:div class="col-md-6 pb-2">
+			    <alepo-core:div class="col-md-6 pb-2" dependson="async">
 			        <alepo-core:div class="row" dependson="async">
 			        	<alepo-core:check checked="${provisioningTargets.async eq true}" name="async" />
 			            <label>
