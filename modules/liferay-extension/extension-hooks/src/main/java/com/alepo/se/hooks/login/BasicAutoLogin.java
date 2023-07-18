@@ -3,6 +3,7 @@ package com.alepo.se.hooks.login;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.Authenticator;
 import com.liferay.portal.kernel.security.auto.login.AutoLogin;
 import com.liferay.portal.kernel.security.auto.login.BaseAutoLogin;
 import com.liferay.portal.kernel.service.UserLocalService;
@@ -25,6 +26,7 @@ import org.osgi.service.component.annotations.Reference;
 public class BasicAutoLogin extends BaseAutoLogin
 {
 
+    @Override
     protected String[] doLogin(HttpServletRequest httpServletRequest, HttpServletResponse httpServletResponse) throws Exception
     {
         String[] credentials = null;
@@ -51,7 +53,7 @@ public class BasicAutoLogin extends BaseAutoLogin
             {
                 _log.info(" Failed to auto login ");
             }
-            if (autoLoginUser != null && isLoginSuccess == 1)
+            if (autoLoginUser != null && isLoginSuccess == Authenticator.SUCCESS)
             {
                 credentials = new String[3];
                 credentials[0] = String.valueOf(autoLoginUser.getUserId());
