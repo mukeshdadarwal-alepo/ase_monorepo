@@ -1265,7 +1265,7 @@ function openPoponLogin(){
 				centered: true,
 				resizable : false,
 				modal : true,
-				height: 250,
+				height: 270,
 				width: 500
 			},
 			dialogIframe: {
