@@ -54,6 +54,7 @@ public class AjaxHelper
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     /** The _config date format. This variable is used for db date date conversion */
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     //
@@ -560,7 +561,8 @@ public class AjaxHelper
             builder.append(valueObj.replaceAll(StringPool.APOSTROPHE, StringPool.BLANK));
             builder.append(StringPool.PERCENT);
             builder.append(StringPool.APOSTROPHE);
-            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE
+                    + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.SW) && valueObj != null)
         {
@@ -570,7 +572,8 @@ public class AjaxHelper
             builder.append(StringPool.PERCENT);
             builder.append(StringPool.APOSTROPHE);
             searchCondition = StringPoolExt.LIKE;
-            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE
+                    + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.EW) && valueObj != null)
         {
@@ -580,7 +583,8 @@ public class AjaxHelper
             builder.append(valueObj.replaceAll(StringPool.APOSTROPHE, StringPool.BLANK));
             builder.append(StringPool.APOSTROPHE);
             searchCondition = StringPoolExt.LIKE;
-            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE + builder.toString().toUpperCase(Locale.getDefault());
+            return " upper(" + entity + ") " + StringPool.SPACE + searchCondition + StringPool.SPACE
+                    + builder.toString().toUpperCase(Locale.getDefault());
         }
         else if (searchCondition.equalsIgnoreCase(StringPoolExt.IN) && !StringUtils.isEmpty(valueObj))
         {
