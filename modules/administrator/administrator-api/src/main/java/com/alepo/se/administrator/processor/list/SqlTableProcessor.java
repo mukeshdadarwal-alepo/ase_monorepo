@@ -21,6 +21,8 @@ import com.alepo.se.workflow.utils.SQLQueryPlaceHolderUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -641,7 +643,18 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         {
             if (key.contains("[d]"))
             {
-                return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE || DBManagerUtil.getDB().getDBType() == DBType.POSTGRESQL)
+                {
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_JAVA_DATE_FORMAT).parse(String.valueOf(value)));
+                }
+                else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
+                {
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                }
+                else
+                {
+                    return String.valueOf(value);
+                }
             }
             else if (key.contains("[b]"))
             {
