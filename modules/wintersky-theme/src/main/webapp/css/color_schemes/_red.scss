@@ -1,67 +1,66 @@
 
 //To override css from _default.css file add .red class for red theme
 :root .red {
-  --alepo-btn-primary-background-color: #ff375e !important;
-  --alepo-btn-primary-border-color: #ff375e !important;
+  --alepo-btn-primary-background-color: #880848 !important;
+  --alepo-btn-primary-border-color: #880848 !important;
   --alepo-btn-primary-color: #ffffff !important; 
-  --alepo-btn-primary-hover-background-color: #f55676 !important;
-  --alepo-btn-primary-hover-border-color: #f55676 !important;
+  --alepo-btn-primary-hover-background-color: #B03070 !important;
+  --alepo-btn-primary-hover-border-color: #B03070 !important;
   --alepo-btn-primary-hover-color: #ffffff !important;
 }
 
 :root .red {
-  --alepo-btn-outline-primary-border-color: #ff375e !important;
-  --alepo-btn-outline-primary-color: #ff375e !important;
+  --alepo-btn-outline-primary-border-color: #880848 !important;
+  --alepo-btn-outline-primary-color: #880848 !important;
   --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
-  --alepo-btn-outline-primary-hover-border-color: #ff375e !important;
-  --alepo-btn-outline-primary-hover-color: #ff375e !important;
+  --alepo-btn-outline-primary-hover-border-color: #880848 !important;
+  --alepo-btn-outline-primary-hover-color: #880848 !important;
 }
 
 :root .red {
   --alepo-btn-secondary-background-color: #ffffff !important;
-  --alepo-btn-secondary-border-color: #4f008c !important;
-  --alepo-btn-secondary-color: #4f008c !important;
+  --alepo-btn-secondary-border-color: #880848 !important;
+  --alepo-btn-secondary-color: #880848 !important;
   --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
-  --alepo-btn-secondary-hover-border-color: #4f008c !important;
-  --alepo-btn-secondary-hover-color: #4f008c !important;
+  --alepo-btn-secondary-hover-border-color: #880848 !important;
+  --alepo-btn-secondary-hover-color: #880848 !important;
 }
 
 :root .red {
-  --alepo-btn-outline-secondary-border-color: #4f008c !important;
-  --alepo-btn-outline-secondary-color: #4f008c !important;
+  --alepo-btn-outline-secondary-border-color: #880848 !important;
+  --alepo-btn-outline-secondary-color: #880848 !important;
   --alepo-btn-outline-secondary-hover-background-color: #f6f6f6!important;
-  --alepo-btn-outline-secondary-hover-border-color: #6601b4 !important;
-  --alepo-btn-outline-secondary-hover-color: #6601b4 !important;
+  --alepo-btn-outline-secondary-hover-border-color: #B03070 !important;
+  --alepo-btn-outline-secondary-hover-color: #B03070 !important;
 }
 
 :root .red {
   --btn-link-color: #0b5fff;
   --btn-link-hover-color: #004ad7;
   --generic-text-color : #424242;
-  --link-hover : #4f008c;
-  --datatable-pagination : #4f008c;
-  --datatable-table-header : #4f008c;
+  --link-hover : #B03070;
+  --datatable-pagination : #880848;
   --alepo-background-white : #ffffff;
   --alepo-generic-text-color : #272833;
-  --nav-text-color : #ceb5e1;
-  --nav-bg-color : #4f008c;
-  --nav-dropdown-bgcolor : #6601b4;
+  --nav-text-color : #efefef;
+  --nav-bg-color : #8A2E5C;
+  --nav-dropdown-bgcolor : #9E4270;
   --alepo-background : #f2f4f5;
   --alepo-footer-text-color : #efefef;
-  --alepo-footer-background : #4f008c ;
-  --alepo-table-odd-color : #f5e9ff;
+  --alepo-footer-background : #880848 ;
+  --alepo-table-odd-color : #EFD1E0;
   --alepo-table-even-color : #ffffff;
-  --alepo-inpgrp-color : #f5e9ff;
-  --nav-selected-bgcolor : #6601b4;
+  --alepo-inpgrp-color : #EFD1E0;
+  --nav-selected-bgcolor : #531c37;
 }
 
 .red .alepo-row-title-bar {
-  background-color: #d0acec;
+  background-color: #EFD1E0;
   padding: 10px;
   margin: 0px;
 }
 .red .alepo-row-title {
-  color: #4f008c;
+  color: #8A2E5C;
   font-size: 17px;
   font-weight: bold;
 }
@@ -72,16 +71,16 @@
 }
 
 .red .aleposewrapper legend ,.red .notificationwrapper legend {
-	color : #4f008c;
+	color : #880848;
 }
 
 .red table.dataTable.no-footer {
-    border-bottom: 1px solid #4f008c !important; 
+    border-bottom: 1px solid #880848 !important; 
    	border-radius: 0px;
   }
   
   .red table.dataTable.row-border tbody tr:first-child th,.red table.dataTable.row-border tbody tr:first-child td,.red table.dataTable.display tbody tr:first-child th,.red table.dataTable.display tbody tr:first-child td {
-  	border-top: 2px solid #d0acec !important;
+  	border-top: 2px solid #EFD1E0 !important;
   }
   
 .red table.dataTable tr.dtrg-group.dtrg-level-0 td {
@@ -89,11 +88,11 @@
 }
 
 .red .preferences-dialog .row:nth-child(even) {
-    background-color: #d0acec;
+    background-color: #EFD1E0;
 }
 
 .red .preferences-header{
-	background-color: #4f008c;
+	background-color: #880848;
 }
 
 .red .preferences-header .col label{
@@ -101,88 +100,34 @@
 }
 
 .red .ui-widget.ui-widget-content {
-    border: 1px solid #4f008c;
+    border: 1px solid #880848;
 }
 
 .red .ui-state-default,.red .ui-widget-content .ui-state-default,.red .ui-widget-header .ui-state-default,.red .ui-button,.red html .ui-button.ui-state-disabled:hover,.red html .ui-button.ui-state-disabled:active {
-    border: 1px solid #4f008c !important;
-    color: #4f008c !important;
+    border: 1px solid #880848 !important;
+    color: #880848 !important;
 }
 
 .red .ui-datepicker-current-day .ui-state-default.ui-state-active {
-    background-color: #d0acec !important;
-    border: 1px solid #4f008c !important;
-    color: #4f008c;
+    background-color: #EFD1E0 !important;
+    border: 1px solid #880848 !important;
+    color: #880848;
 }
 
 .red .ui-state-highlight,.red .ui-widget-content .ui-state-highlight,.red .ui-widget-header .ui-state-highlight {
-    border: 1px solid #d0acec;
-    color: #4f008c;
+    border: 1px solid #EFD1E0;
+    color: #880848;
 }
 
 .red .ui-widget-content {
-    color: #4f008c;
+    color: #880848;
 }
 
 .red .ui-widget-header {
-    border: 1px solid #4f008c;
-    background: #d0acec;
+    border: 1px solid #880848;
+    background: #EFD1E0;
 }
 
 .red .aleposewrapper #alepo-liferay-tabs{
-    border-color:#ff375e !important;
-}
-
-.red .alptablewrapper table tr th {
-  background-color: #4f008c !important;
-}
-
-.red .aleposewrapper .btn.btn-outline-secondary, .red .notificationwrapper .btn.btn-outline-secondary{
-	border: 1.6px solid #4f008c !important;
-}
-
-.red #navbar-wrapper .dropdown-menu > li a:hover, #navbar-wrapper .dropdown-menu > li.show {
-    color: #fbf9fd !important;
-}
-
-.red #navbar-wrapper .navbar-dark .navbar-nav .nav-link:hover,#navbar-wrapper  .navbar-dark .navbar-nav .nav-link:focus {
-    color: #ffffff;
-}
-
-.red #navbar-wrapper .dropdown-item:active {
-    background-color: #6601b4;
-}
-
-.red #alepo-left-tabs .ui-state-default a, .red #alepo-left-tabs .ui-state-default a:link,.red  #alepo-left-tabs .ui-state-default a:visited,.red  #alepo-left-tabs a.ui-button,.red #alepo-left-tabs a:link.ui-button,.red #alepo-left-tabs a:visited.ui-button,.red #alepo-left-tabs .ui-button {
-    color: #6601b4;
-    background-color: #f5e9ff;
-}
-
-.red #alepo-left-tabs .ui-state-active a, #alepo-left-tabs .ui-state-active a:link, #alepo-left-tabs .ui-state-active a:visited {
-    color: #4f008c !important;
-}
-
-.red #alepo-left-tabs .ui-state-hover a,.red #alepo-left-tabs .ui-state-hover a:hover,.red #alepo-left-tabs .ui-state-hover a:link,.red #alepo-left-tabs .ui-state-hover a:visited,.red #alepo-left-tabs .ui-state-focus a,.red #alepo-left-tabs .ui-state-focus a:hover,.red #alepo-left-tabs .ui-state-focus a:link,.red #alepo-left-tabs .ui-state-focus a:visited,.red #alepo-left-tabs a.ui-button:hover,.red #alepo-left-tabs a.ui-button:focus {
-    color: #6601b4 !important;
-}
-
-.red .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.red .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.red  .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
-  color: #4f008c;
-  border-color: #4f008c;
-}
-
-.red .aleposewrapper .alepo-accordion-header.card-header.card-header-padding.bg-gray.border-bottom.card-border-color{
-    background-color: #f5e9ff !important;
-}
-
-.red table.dataTable tr.dtrg-group td {
-    background-color: #d1b3e7;
-}
-
-.red table.dataTable.display tbody tr:hover> td {
-    background-color: #bda8cd;
-}
-
-.red .multiSelectOptions LABEL.hover {
-    background: #d1b3e7;
+    border-color:#880848 !important;
 }
