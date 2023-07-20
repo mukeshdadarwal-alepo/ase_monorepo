@@ -57,6 +57,13 @@ public class ExternalRestCall
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
     private AlepoRESTClient alepoRest = null;
     Map<String, String> configMap = ConfUtil.getConfiguration("admin", "", "convertDateFormatAAACRM");
+    String authType;
+
+
+    public ExternalRestCall(String authType)
+    {
+        this.authType = authType;
+    }
 
 
     public DelegateResponse processRequest(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
@@ -282,17 +289,18 @@ public class ExternalRestCall
     }
 
 
-    private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets, String authType)
+    private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets)
     {
         alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), authType);
+                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(),
+                GetterUtil.getString(this.authType, "auth2"));
         return alepoRest;
     }
 
 
     public JSONObject processRestCall(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
     {
-        alepoRest = getAuthClient(provisioningTargets, GetterUtil.getString(ctx.getStringValue("authType"), "auth2"));
+        alepoRest = getAuthClient(provisioningTargets);
         JSONObject json = JSONFactoryUtil.createJSONObject();
         RestResponse response = null;
         String queryParameters = "";

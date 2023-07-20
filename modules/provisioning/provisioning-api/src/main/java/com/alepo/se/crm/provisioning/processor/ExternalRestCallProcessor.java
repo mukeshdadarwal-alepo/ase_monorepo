@@ -78,12 +78,11 @@ public class ExternalRestCallProcessor extends RequestProcessorAbstract
         ctx.setValue("externalSystem", externalSystem);
         ctx.setValue("resourceURL", resourceURL);
         ctx.setValue("methodType", methodType);
-        ctx.setValue("authType", authType);
         DelegateResponse response = getNewResponseObject();
         try
         {
             ProvisioningTargets provisioningTarget = getExternalSystem(externalSystem);
-            ExternalRestCall externalRestCall = new ExternalRestCall();
+            ExternalRestCall externalRestCall = new ExternalRestCall(authType);
             response = externalRestCall.processRequest(ctx, provisioningTarget);
             response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
