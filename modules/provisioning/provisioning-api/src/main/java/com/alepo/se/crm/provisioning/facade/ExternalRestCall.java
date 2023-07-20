@@ -282,17 +282,17 @@ public class ExternalRestCall
     }
 
 
-    private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets)
+    private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets, String authType)
     {
         alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(), authType);
         return alepoRest;
     }
 
 
     public JSONObject processRestCall(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
     {
-        alepoRest = getAuthClient(provisioningTargets);
+        alepoRest = getAuthClient(provisioningTargets, GetterUtil.getString(ctx.getStringValue("authType"), "auth2"));
         JSONObject json = JSONFactoryUtil.createJSONObject();
         RestResponse response = null;
         String queryParameters = "";
