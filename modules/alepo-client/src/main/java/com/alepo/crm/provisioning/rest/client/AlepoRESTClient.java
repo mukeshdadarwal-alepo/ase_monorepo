@@ -1,5 +1,7 @@
 package com.alepo.crm.provisioning.rest.client;
 
+import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
+import com.alepo.crm.provisioning.client.threadlocal.TokenThreadObject;
 import com.alepo.websevice.generic.KeyParam;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
@@ -10,8 +12,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
 
 import java.io.File;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
@@ -34,8 +34,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MediaType;
-import javax.ws.rs.core.MultivaluedHashMap;
-import javax.ws.rs.core.MultivaluedMap;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -68,7 +66,6 @@ public class AlepoRESTClient
     }
 
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     protected AlepoRESTClient(String userId, String password, String clientName, int timeout, String authType)
     {
         try
@@ -84,22 +81,11 @@ public class AlepoRESTClient
             }
             else
             {
-                // TODO:CRM - fix the token migration
-                Class brearerTokenClass = Class.forName("com.alepo.keycloak.authentication.BearerTokenStore");
-                Method bearerTokenMethod = brearerTokenClass.getMethod("setBearerToken", String.class, String.class, String.class);
-                accessTokenObject = (AccessTokenObject) bearerTokenMethod.invoke(null, userId, password, clientName);
-                authorizationHeader = "Bearer " + accessTokenObject.getAccessTokenResponse().getToken();
+                TokenThreadObject tokenThreadObject = TokenObjectThreadLocal.getObject();
+                authorizationHeader = "Bearer " + tokenThreadObject.getAccessTokenResponse().getToken();
             }
         }
         catch (IllegalArgumentException e)
-        {
-            logger.error("Error constructing BearerTokenStore class : " + e);
-        }
-        catch (IllegalAccessException e)
-        {
-            logger.error("Error constructing BearerTokenStore class : " + e);
-        }
-        catch (InvocationTargetException e)
         {
             logger.error("Error constructing BearerTokenStore class : " + e);
         }
