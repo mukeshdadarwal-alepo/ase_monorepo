@@ -64,7 +64,7 @@
 		var popup_url = renderURL.replace("recId_value", dataValue);
 		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
 				+ '\' ,450,700)"';
-		return "<a href='javascript:;;' "+return_url +"><img src='/o/alepo-theme/images/ase/Clone.png' alt='Clone' width='18' height='18'>"
+		return "<a href='javascript:;;' "+return_url +"><i class='fa-regular fa-clone'></i>"
 				+ "</a>";
 	}
 	$(document).ready(function() {
@@ -202,6 +202,6 @@
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
 	</fnrender>
 	<rowGroupingJS columnName="configGroup">
-			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><img src="/o/alepo-theme/images/ase/Edit-ic.png" alt="Update" width="18" height="18"></a>' ;
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-regular fa-pen-to-square"></i></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	
