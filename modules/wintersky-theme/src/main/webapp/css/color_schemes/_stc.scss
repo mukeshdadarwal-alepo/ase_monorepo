@@ -38,7 +38,7 @@
     --btn-link-color: #0b5fff;
     --btn-link-hover-color: #004ad7;
     --generic-text-color : #424242;
-    --link-hover : #4f008c;
+    --link-hover : #6601b4;
     --datatable-pagination : #4f008c;
     --datatable-table-header : #4f008c;
     --alepo-background-white : #ffffff;
@@ -53,6 +53,7 @@
     --alepo-table-even-color : #ffffff;
     --alepo-inpgrp-color : #f5e9ff;
     --nav-selected-bgcolor : #6601b4;
+    --avptable-header-color : #f5e9ff;
   }
   
   .stc .alepo-row-title-bar {
@@ -71,7 +72,7 @@
       text-decoration: underline;
   }
   
-  .stc .aleposewrapper legend ,.stc .notificationwrapper legend {
+  .stc .aleposewrapper legend ,.stc .notificationwrapper legend , .stc .aleposewrapper legend label , .stc .notificationwrapper legend label{
       color : #4f008c;
   }
   
@@ -120,7 +121,7 @@
       color: #4f008c;
   }
   
-  .stc .ui-widget-content {
+  .stc #ui-datepicker-div .ui-widget-content {
       color: #4f008c;
   }
   
@@ -135,10 +136,6 @@
   
   .stc .alptablewrapper table tr th {
     background-color: #4f008c !important;
-  }
-  
-  .stc .aleposewrapper .btn.btn-outline-secondary, .stc .notificationwrapper .btn.btn-outline-secondary{
-      border: 1.6px solid #4f008c !important;
   }
   
   .stc #navbar-wrapper .dropdown-menu > li a:hover, #navbar-wrapper .dropdown-menu > li.show {
@@ -184,7 +181,7 @@
   }
   
   .stc table.dataTable.display tbody tr:hover> td {
-      background-color: #bda8cd;
+      background-color: #f7effd;
   }
   
   .stc .multiSelectOptions LABEL.hover {
@@ -212,3 +209,7 @@
   .stc #navbar-wrapper .dropdown-menu > li.selected .dropdown-item , .stc #navbar-wrapper .nav-item.selected .nav-link{
     color: #ffffff !important;
   }
+
+  .stc .nodeselected ,.stc .treeselected{
+    background: #f5e9ff !important;
+}

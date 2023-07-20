@@ -1362,3 +1362,18 @@ input.dateTime  {
     margin-bottom: 0px !important;
 }
 
+.aleposewrapper .fa-regular ,.aleposewrapper .fa-solid , .notificationwrapper .fa-regular , .notificationwrapper .fa-solid{
+    color: var(--alepo-btn-primary-background-color) !important;
+    font-size: 15px;
+}
+
+.aleposewrapper .avptableheader, .notificationwrapper .avptableheader{
+    background:var(--avptable-header-color);
+}
+.aleposewrapper .tab-links{
+    color : var(--alepo-btn-primary-background-color) !important;
+}
+
+.aleposewrapper .iconssize{
+    font-size: 25px !important;
+}
