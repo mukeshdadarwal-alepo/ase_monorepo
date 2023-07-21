@@ -70,3 +70,24 @@ jar {
             configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
         }
 }
+
+task copyArtifacts { project ->
+        // Task configuration
+		print "project : ${project} \n"
+        doLast {
+			// Task actions
+            println "Executing copyArtifacts for notification scripts ${project.name}"
+            // Task actions
+			ext.srcTomcatPath = "${projectDir}/tomcat";
+			ext.destTomcatPath = "${tomcatPath}";
+
+			print "srcTomcatPath : ${srcTomcatPath} \n"
+			print "destTomcatPath : ${destTomcatPath} \n"
+			//Copy artifcats
+			copy {
+				from "${srcTomcatPath}"
+				into "${destTomcatPath}"
+			}
+
+        }
+    }
