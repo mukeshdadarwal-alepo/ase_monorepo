@@ -48,6 +48,9 @@
 		<color-scheme id="04" name="Red">
 			<css-class>red</css-class>
 		</color-scheme>
+		<color-scheme id="05" name="STC">
+			<css-class>stc</css-class>
+		</color-scheme>
 		<portlet-decorator id="barebone" name="Barebone">
 			<portlet-decorator-css-class>portlet-barebone</portlet-decorator-css-class>
 		</portlet-decorator>
