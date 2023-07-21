@@ -60,3 +60,24 @@ dependencies {
 	compileOnly project(":modules:subscriber-management:subscriber-management-api")
 	compileOnly project(":modules:alepo-client")
 }
+
+task copyArtifacts { project ->
+        // Task configuration
+		print "project : ${project} \n"
+        doLast {
+			// Task actions
+            println "Executing copyArtifacts for provisioning scripts ${project.name}"
+            // Task actions
+			ext.srcTomcatPath = "${projectDir}/tomcat";
+			ext.destTomcatPath = "${tomcatPath}";
+
+			print "srcTomcatPath : ${srcTomcatPath} \n"
+			print "destTomcatPath : ${destTomcatPath} \n"
+			//Copy artifcats
+			copy {
+				from "${srcTomcatPath}"
+				into "${destTomcatPath}"
+			}
+
+        }
+    }
