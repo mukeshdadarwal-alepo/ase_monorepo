@@ -1,0 +1,11 @@
+import com.alepo.product.ase.processor.EscalateJobsProcessor;
+
+try
+{
+	EscalateJobsProcessor.getInstance().processEscalationJobs();
+	resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+	resultMap.put("returnCode","100");
+}
