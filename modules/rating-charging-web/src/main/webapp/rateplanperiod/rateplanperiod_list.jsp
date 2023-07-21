@@ -130,41 +130,43 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableRatePlanPeriod"	
 	datatableColumns="
+		checkbox,
 		table.rateplanperiod.RATEPLANINDEX,
 		table.rateplanperiod.DAYSINWEEK@DAYSINWEEK1,
 		table.rateplanperiod.DAYSINWEEK@DAYS_IN_WEEK,
 		table.rateplanperiod.STARTTIME@START_TIME,
 		table.rateplanperiod.ENDTIME,
 		table.rateplanperiod.USAGESECTIONCODE,
-		table.rateplanperiod.HOLIDAYPOLICYINDEX,
-		checkbox"
+		table.rateplanperiod.HOLIDAYPOLICYINDEX"
 	queryId="rateplanperiod.list" 	
 	languageKeyPrefix="RATEPLANPERIOD"
 	entityClass="<%=RatePlanPeriod.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getRatePlanId"
-	hidddenColumnsIndex="0" 
+	hidddenColumnsIndex="0"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="false" 	
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
-	<fnrender columnIndex="2">	
+	<fnrender columnIndex="3">	
 		 return showDaysInWeek(row['DAYSINWEEK@DAYS_IN_WEEK'], row['RATEPLANINDEX'], row['STARTTIME@START_TIME'], row['HOLIDAYPOLICYINDEX']) ;
 	</fnrender>
-	<fnrender columnIndex="3">	
+	<fnrender columnIndex="4">	
 		return showTime(row['STARTTIME@START_TIME']) ;
     </fnrender>
-    <fnrender columnIndex="4">	
+    <fnrender columnIndex="5">	
     	return showTime(row['ENDTIME']) ;
     </fnrender>
- 	<fnrender columnIndex="7"> 
+ 	<fnrender columnIndex="0"> 
 		return "<input type='checkbox' name='deleteItem1'" + " value='ratePlanIndex="+row['RATEPLANINDEX']+"@@daysInWeek="+row['DAYSINWEEK@DAYSINWEEK1']+"@@startTime="+row['STARTTIME@START_TIME']+"@@holidayPolicyIndex="+row['HOLIDAYPOLICYINDEX']+"'"+" 
 		onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableRatePlanPeriod');\" />";
 	</fnrender>
  	
  	<actionHTML>
-		<input type="button" id="add-button" class="addbutton" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
+		<input type="button" id="add-button" class="addbutton float-right" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
 		
-		<input class="delete-button oTableRatePlanPeriod_delete-button" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
+		<input class="delete-button oTableRatePlanPeriod_delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');" style="display: none;" />
     </actionHTML>
    
