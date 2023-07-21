@@ -133,11 +133,10 @@ public class DelegateHandler implements DelegateHandlerService
                 if (delegateHandlerSingleTon == null || delegateHandlerSingleTon.delegateOperationMap.isEmpty())
                 {
                     delegateHandlerSingleTon.initializePipeline();
-                    PROCESS_BACKWARD_COMPATIBILITY = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.get("processBackwardCompatibility"),
-                            false);
                 }
             }
         }
+        PROCESS_BACKWARD_COMPATIBILITY = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.get("processBackwardCompatibility"), false);
         if (PROCESS_BACKWARD_COMPATIBILITY)
         {
             BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
