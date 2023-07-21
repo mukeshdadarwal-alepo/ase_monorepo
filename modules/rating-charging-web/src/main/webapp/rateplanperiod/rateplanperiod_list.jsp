@@ -2,16 +2,16 @@
 
 <%
 	String ratePlanIndex = request.getParameter("recId");
-
-	PortletURL formRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rateplanperiod_WAR_ratingcharging");
+	PortletURL formRPPURL = PortletURLFactoryUtil.create(request, "rateplanperiod_WAR_ratingcharging",plidVal, PortletRequest.RENDER_PHASE);
 	formRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_form.jsp");
 	formRPPURL.setParameter("CMD", "form");
 	formRPPURL.setParameter("recId", ratePlanIndex);
+	formRPPURL.setParameter("ENTITY",RatePlanPeriod.class.getName());
 	formRPPURL.setWindowState(LiferayWindowState.POP_UP);
 
-	PortletURL editRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL editRPPURL = PortletURLFactoryUtil.create(request, "rateplanperiod_WAR_ratingcharging",plidVal, PortletRequest.RENDER_PHASE);
 	editRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_edit.jsp");
 	editRPPURL.setParameter("CMD", "edit");
 	editRPPURL.setWindowState(LiferayWindowState.POP_UP);
