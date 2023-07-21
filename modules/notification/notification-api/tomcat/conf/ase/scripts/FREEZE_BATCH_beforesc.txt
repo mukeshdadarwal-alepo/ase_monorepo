@@ -1,0 +1,10 @@
+import com.alepo.delegate.processor.subscriber.freeze.FreezeBatchProcessor;
+try
+{
+	FreezeBatchProcessor.getInstance().startFreezeBatch();
+	resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+	resultMap.put("returnCode","100");
+}

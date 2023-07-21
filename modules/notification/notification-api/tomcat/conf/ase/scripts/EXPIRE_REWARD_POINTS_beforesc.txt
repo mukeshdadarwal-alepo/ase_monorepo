@@ -1,0 +1,7 @@
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+
+DelegateContext ctx = new DelegateContext();
+ctx.setOperationCode("expireRewardPoint");
+DelegateResponse deleteResponse=DelegateHandler.getInstance().process(ctx);	
