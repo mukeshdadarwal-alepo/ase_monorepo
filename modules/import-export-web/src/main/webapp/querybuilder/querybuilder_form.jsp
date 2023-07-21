@@ -461,10 +461,10 @@ function onSuccessExecute(data){
 					<br/>
 					<br/>
 					<br/>
-					<img src="/o/wintersky-theme/images/arrows/03_up.png" class="btn-up" to="<portlet:namespace/>selectedFields"/>
+					<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>selectedFields"></i>
 					<br/>
 					<br/>
-					<img src="/o/wintersky-theme/images/arrows/03_down.png" class="btn-down" to="<portlet:namespace/>selectedFields"/>
+					<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>selectedFields"></i>
 				</div>
 			<div class="col-md-12 pb-2">
 				<div class="row">
