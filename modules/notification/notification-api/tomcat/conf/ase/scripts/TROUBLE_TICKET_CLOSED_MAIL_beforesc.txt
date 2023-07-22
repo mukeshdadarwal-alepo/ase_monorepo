@@ -3,10 +3,10 @@ import java.util.*;
 import com.alepo.notification.processors.vo.*;
 import com.alepo.product.ase.service.*;
 import com.alepo.product.ase.model.*;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
-import com.liferay.portal.model.*;
-import com.liferay.portal.service.*;
-import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.liferay.portal.kernel.model.*;
+import com.liferay.portal.kernel.service.*;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 
 resultMap.put("AffiliateEmail","default@alepo.com"); 

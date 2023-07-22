@@ -1,4 +1,4 @@
-import com.alepo.delegate.processor.subscriber.freeze.FreezeBatchProcessor;
+import com.alepo.se.crm.subscriber.activity.processor.freeze.FreezeBatchProcessor;
 try
 {
 	FreezeBatchProcessor.getInstance().startFreezeBatch();

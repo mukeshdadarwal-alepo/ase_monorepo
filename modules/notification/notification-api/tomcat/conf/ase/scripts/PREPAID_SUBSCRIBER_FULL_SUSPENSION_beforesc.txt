@@ -1,17 +1,17 @@
 import java.util.List;
-import com.alepo.product.ase.model.Services;
-import com.alepo.product.ase.service.ServicesLocalServiceUtil;
-import com.alepo.product.ase.model.ServicesTransactions; 
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.pc.model.ServicesTransactions; 
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil; 
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import org.apache.commons.lang.StringUtils;
 import com.liferay.portal.kernel.util.StringPool;
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.workflow.helpers.PipelineOperationsConstants;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 
 logger.info("---------------PREPAID_SUBSCRIBER_FULL_SUSPENSION IN------------");
