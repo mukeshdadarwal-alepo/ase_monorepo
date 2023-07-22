@@ -1,11 +1,13 @@
 import org.apache.commons.lang.StringUtils;	
 import java.util.*;
 import com.alepo.notification.processors.vo.*;
-import com.alepo.product.ase.service.*;
-import com.alepo.product.ase.model.*;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
-import com.liferay.portal.model.*;
-import com.liferay.portal.service.*;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.extension.service.UserGroupExtendedLocalServiceUtil;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.liferay.portal.kernel.model.*;
+import com.liferay.portal.kernel.service.*;
 
 	long troubleTicketIndex = 0l;
 	String eventName = "";

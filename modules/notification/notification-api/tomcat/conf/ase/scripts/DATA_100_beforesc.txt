@@ -4,7 +4,7 @@ import com.alepo.product.ase.service.*;
 import com.liferay.portal.kernel.log.*;
 import com.liferay.portal.kernel.dao.orm.*;
 import com.alepo.product.ase.model.*;
-import com.alepo.security.EncoderAlgoIntf;
+import com.alepo.se.administrator.security.EncoderAlgoIntf;
 import com.liferay.portal.kernel.util.*;
 
 

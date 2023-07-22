@@ -3,9 +3,10 @@ import com.liferay.portal.kernel.log.*;
 import com.liferay.portal.kernel.util.*;
 import com.liferay.portal.kernel.dao.orm.*;
 
-import com.alepo.product.ase.model.*;
-import com.alepo.product.ase.service.*;
-import com.alepo.security.EncoderAlgoIntf;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.administrator.security.EncoderAlgoIntf;
 import com.alepo.notification.processors.vo.*;
 
 String userId = (String) resultMap.get("subscriberId");
