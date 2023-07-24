@@ -40,15 +40,16 @@ public class ExternalAPIMethodCallFacade
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
     private AlepoRESTClient alepoRest = null;
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
+    String authType;
 
 
-    public ExternalAPIMethodCallFacade(String externalSystem) throws AlepoCustomException, NoSuchProvisioningTargetsException
+    public ExternalAPIMethodCallFacade(String externalSystem, String authType) throws AlepoCustomException, NoSuchProvisioningTargetsException
     {
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
             alepoRest = AlepoRestClientFactory.getInstance().getClient(getProvisioningTargets().getWebServiceEndPointUser(),
-                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName());
+                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName(), authType);
         }
         catch (NoSuchProvisioningTargetsException e)
         {
@@ -281,7 +282,7 @@ public class ExternalAPIMethodCallFacade
             String aleposessionid = (String) ctx.getValue("aleposessionid");
             url = url + "aleposessionid/" + aleposessionid;
         }
-        logger.debug("Updated Rest PCRF URL : " + url);
+        logger.debug("Updated Rest URL : " + url);
         // As AAA EMS 11.0 uses post method for termination/deletion of session we have
         // changed this to post method
         // SER-8699 : Change the HTTP Method POST for Terminate Session
