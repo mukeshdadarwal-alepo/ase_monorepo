@@ -405,7 +405,7 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID1 option:selected").val());
-		popup('Call Rate', url);
+		modalPopup('Call Rate', url,1050,600);
 	}
 </script>
 <alepo-core:div class="container-fluid">
@@ -448,8 +448,8 @@
 									<label><alepo-core:message key="RATEPLANPERIOD_START_TIME" /></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									<alepo-core:div class="col-md-6 px-1">
-									<alepo-core:select name="s_hourTime" id="s_hourTime" onchange="setStartTime()">
+									
+									<alepo-core:select name="s_hourTime" id="s_hourTime" style="min-width: 45%; width:30px;"  onchange="setStartTime()">
 									<%	for (int i = 0; i <= 24; i++) {	%>
 									<%		if (i < 10) {	%>
 												<%="<option value=" + i + ">0" + i + " </option>"%>
@@ -458,9 +458,8 @@
 									<%		}
 										}	%>
 									</alepo-core:select>
-									hrs</alepo-core:div>
-									<alepo-core:div class="col-md-6">
-									<alepo-core:select name="s_minuteTime" id="s_minuteTime" onchange="setStartTime()">
+									hrs&nbsp;&nbsp;
+									<alepo-core:select name="s_minuteTime" id="s_minuteTime" style="min-width: 40%; width:30px;" onchange="setStartTime()">
 									<%	for (int i = 0; i <= 59; i++) {%>
 									<%		if (i < 10) {%>
 												<%="<option value=0" + i + ">0" + i + " </option>"%>
@@ -469,9 +468,9 @@
 									<%		}
 										} 	%>
 									</alepo-core:select>
-									mins </alepo-core:div>
+									mins 
 									<input type="hidden" name="<portlet:namespace/>startTime" id="startTime" />
-								</alepo-core:div>
+							</alepo-core:div>
 							</alepo-core:div>
 						</alepo-core:div>		
 						<alepo-core:div class="row" dependson="endTime">
@@ -480,8 +479,7 @@
 									<label><alepo-core:message key="RATEPLANPERIOD_END_TIME" /></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									<alepo-core:div class="col-md-6 px-1">
-									<alepo-core:select name="e_hourTime" id="e_hourTime" onchange="setEndTime()">
+									<alepo-core:select name="e_hourTime" id="e_hourTime" style="min-width: 45%; width:30px;" onchange="setEndTime()">
 									<%	for (int i = 0; i <= 24; i++) {	%>
 									<%		if (i < 10) {	%>
 												<%="<option value=" + i + ">0" + i + " </option>"%>
@@ -490,10 +488,8 @@
 									<%		} 
 										} %>
 									</alepo-core:select>
-									hrs
-									</alepo-core:div>
-									<alepo-core:div class="col-md-6">
-									<alepo-core:select name="s_minuteTime" id="e_minuteTime" onchange="setEndTime()">
+									hrs&nbsp;&nbsp;
+									<alepo-core:select name="s_minuteTime" id="e_minuteTime" style="min-width: 40%; width:30px;"  onchange="setEndTime()">
 									<%	for (int i = 0; i <= 59; i++) { %>
 									<%		if (i < 10) { %>
 												<%="<option value=0" + i + ">0" + i + " </option>"%>
@@ -502,7 +498,7 @@
 									<%		} 
 										} %>
 									</alepo-core:select>
-									mins</alepo-core:div>
+									mins
 									<input type="hidden" name="<portlet:namespace/>endTime" id="endTime" />
 								</alepo-core:div>
 							</alepo-core:div>
@@ -561,10 +557,10 @@
 										</alepo-core:div>
 										<alepo-core:div class="row pt-2">
 											<alepo-core:div class="col-md-6 pb-2">
-												<alepo-core:button name="selectall" id="buttonSelectAll" class="btn btn-primary" onclick="javascript:funselectall();" languageKey="ALL" />
+												<alepo-core:button name="selectall" id="buttonSelectAll" class="btn btn-secondary" onclick="javascript:funselectall();" languageKey="ALL" />
 											</alepo-core:div>
-											<alepo-core:div class="col-md-6 pb-2">	
-												<alepo-core:button name="selectnone" id="buttonSelectNone" class="btn btn-primary" onclick="javascript:funselectnone();" languageKey="NONE" />
+											<alepo-core:div class="col-md-6 pb-2 px-4">	
+												<alepo-core:button name="selectnone" id="buttonSelectNone" class="btn btn-secondary" onclick="javascript:funselectnone();" languageKey="NONE" />
 											</alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
@@ -590,9 +586,9 @@
 					<alepo-core:div class="col-md-3 px-5 pt-3">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
-						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
+						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&gt;&gt;" class="btn-add btn btn-secondary " to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
 						<br/>
-						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button btn-secondary " to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
 					</alepo-core:div>
 					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
@@ -600,11 +596,13 @@
 						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" class="bankstodeductformRPP mulsel-ht" size="8" style="width: 280px;" multiple="multiple">
 						</select>
 					</alepo-core:div>
-					<alepo-core:div class="col-md-1 pt-5" align="center">
-						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+					<alepo-core:div class="col-md-1 pt-5">
+<%-- 						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/> --%>
+						<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>banksToDeduct"></i>
 						<br/>
 						<br/>
-						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
+<%-- 						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/> --%>
+						<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>banksToDeduct"></i>			
 					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
