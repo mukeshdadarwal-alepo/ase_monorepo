@@ -638,7 +638,7 @@
 								<%		}
 									}	%>
 								</alepo-core:select>
-								hrs&nbsp;&nbsp;&nbsp;
+								hrs&nbsp;
 								<alepo-core:select name="s_minuteTime" id="s_minuteTime" style="min-width: 40%; width:30px;" onchange="setStartTime()">
 								<%	for (int i = 0; i <= 59; i++) { %>
 								<%		if (i < 10) { %>
@@ -700,7 +700,7 @@
 								<%		}	
 									}	%>
 								</alepo-core:select>
-								hrs &nbsp;&nbsp;
+								hrs &nbsp;
 								<select name="s_minuteTime" id="e_minuteTime" style="min-width: 40%; width:30px;" onchange="setEndTime()">
 								<%	for (int i = 0; i <= 59; i++) { %>
 								<%		if (i < 10) { %>
