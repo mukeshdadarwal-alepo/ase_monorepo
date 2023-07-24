@@ -38,7 +38,7 @@
 	}
 	
 	function getHolidayPolicyIndex(formId, data){
-		var holidayPolicyIndex = $("#holidayPolicyIndexId").val() == "" ? "-1" : $("#holidayPolicyIndexId").val();
+		var holidayPolicyIndex = $("#holidayPolicyIndex").val() == "" ? "-1" : $("#holidayPolicyIndex").val();
 		data['appFilter']="table.publicHolidays.holidayPolicyIndex:"+ holidayPolicyIndex;
 	}
 	
