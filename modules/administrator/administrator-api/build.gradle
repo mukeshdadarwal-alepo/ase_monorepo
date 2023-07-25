@@ -60,6 +60,7 @@ configurations {
 dependencies {
 	compile project(":modules:utils")
 	compile project(":modules:alepo-fsm-library")
+	compile project(":modules:alepo-client")
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel"
 	compileOnly 'commons-lang:commons-lang:2.6'
@@ -78,6 +79,7 @@ dependencies {
 	compileInclude group: 'com.google.guava', name: 'guava', version: '31.1-jre'
 	compileInclude 'uk.com.robust-it:cloning:1.9.11'
 	compileInclude group: 'org.bouncycastle', name: 'bcprov-jdk15on', version: '1.68'
+	compileOnly 'javax.xml:jaxrpc-api:1.1'
 	//
 	ajc group: "org.aspectj", name: "aspectjtools", version: "1.9.5"
 	compile group: "org.aspectj", name: "aspectjrt", version: "1.9.5"
