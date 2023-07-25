@@ -3,6 +3,10 @@
  */
 package com.alepo.se.administrator.processor.list;
 
+import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
+import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
+import com.alepo.se.administrator.datatable.list.DataTableRequest;
+import com.alepo.se.administrator.datatable.list.PaginationCriteria;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -13,9 +17,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -27,7 +31,7 @@ import org.json.JSONObject;
  * The class WebServiceTableAjaxProcessor is used to process the web service Ajax table
  * request and display the result.
  */
-public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
+public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
 {
 
     /** The logger. */
@@ -70,15 +74,17 @@ public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
     public JSONObject processRequest(HttpServletRequest request, String operation)
     {
         JSONObject result = new JSONObject();
+        DataTableRequest dataTableRequest = new DataTableRequest(request);
+        PaginationCriteria pagination = dataTableRequest.getPaginationRequest();
         try
         {
-            String sColumnList = request.getParameter("sColumns");
-            List<String> sColumns = Arrays.asList(sColumnList.split(","));
+            List<String> sColumns = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getName).collect(Collectors.toList());
+            List<String> dataColumnName = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getData).collect(Collectors.toList());
             logger.debug("sCoumns=" + sColumns);
             // String newQuery = buildQuery(request, sColumns, query);
             List<Object> items = new ArrayList<Object>();
-            int startIndex = AjaxHelper.getStart(ParamUtil.getString(request, "iDisplayStart"));
-            int amount = AjaxHelper.getCount(ParamUtil.getString(request, "iDisplayLength"));
+            int startIndex = pagination.getPageNumber();
+            int amount = pagination.getPageSize();
             /**
              * Calling Loopback processor
              */
@@ -107,19 +113,10 @@ public class WebServiceTableAjaxProcessor extends SQLTableAjaxProcessor
                     logger.debug(e);
                 }
             }
-            result.put("aaData", getJSONOArray(request, sColumns, items));
-            // Hack to display Pagination even without getting the count
-            if (items.size() < amount)
-            {
-                result.put("iTotalRecords", startIndex + items.size());
-                result.put("iTotalDisplayRecords", startIndex + items.size());
-            }
-            else
-            {
-                result.put("iTotalRecords", startIndex + items.size() + 1);
-                result.put("iTotalDisplayRecords", startIndex + items.size() + 1);
-            }
-            result.put("sEcho", ParamUtil.getInteger(request, "sEcho"));
+            result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
+            result.put("recordsTotal", items.size());
+            result.put("recordsFiltered", items.size());
+            result.put("draw", ParamUtil.getInteger(request, "draw"));
         }
         catch (Exception e)
         {
