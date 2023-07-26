@@ -57,8 +57,10 @@
 	 	makeAjaxSubmit('alepo-tieredtariffpolicy-fm', false,true);
 	});
 
-	function onSuccessExecute(a) 
-	{
+	function onSuccessExecute(data) 
+	{	
+		var tieredTariffPolicyIndex = data.entity.TieredTariffPolicyIndex;
+	    $("#tieredTariffPolicyIndex").val(tieredTariffPolicyIndex);
 		jQuery("label[for='tieredTariffPolicy']").html($("#tieredTariffPolicyName").val());
 		$("#tieredTariffPolicyName").attr('readonly','readonly');
         $("#add-button").removeAttr("disabled");
@@ -95,7 +97,7 @@
 </script>
 <alepo-core:div class="card">
 <form id="alepo-tieredtariffpolicy-fm" name="fm" action="<%=actionURL%>" method="POST">
-	<input type="hidden" name="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
+	<input type="hidden" name="<portlet:namespace/>tieredTariffPolicyIndex" id="tieredTariffPolicyIndex" value="${tieredTariffPolicy.tieredTariffPolicyIndex}" />
 		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="TIEREDTARIFFPOLICY_TIME_BILLING_METAGROUPS"/></h4>
 	
 		<alepo-core:div class="row px-4">
@@ -240,7 +242,6 @@
 		</alepo-core:div>
 	</alepo-core:div>
 </alepo-core:div>
-<input type="hidden" id="tieredTariffPolicyIndex" value="<%=recordId%>"/>
 	
 	<alepo-core:div class="colapse-section">
 		<jsp:include page="/tieredtariff/tieredtariff_list.jsp"></jsp:include>

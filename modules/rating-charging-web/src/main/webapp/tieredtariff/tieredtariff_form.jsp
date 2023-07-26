@@ -8,7 +8,7 @@
 	String serviceUnitType = "";
 	String tieredTariffPolicyIndex = "";
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
-	tieredTariffPolicyIndex = request.getParameter("tieredTariffPolicyIndex");
+	tieredTariffPolicyIndex = request.getParameter("recordId");
 	
     if (tieredTariffPolicyIndex != null && tieredTariffPolicyIndex != "-1")
     {
