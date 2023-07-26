@@ -64,7 +64,6 @@ public class RatePlanProcessor extends GenericEntityProcessor
         DelegateResponse response = getNewResponseObject();
         try
         {
-            super.processUniqueCheck(ctx, entity);
             Object entityImplObj = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             RatePlan rateplanPeriodEntity = (RatePlan) entityImplObj;
             RatePlanLocalServiceUtil.addRatePlan(rateplanPeriodEntity);
