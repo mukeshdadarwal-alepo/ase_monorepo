@@ -11,6 +11,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -48,10 +49,12 @@ public class ExternalSystemCallProcessor extends RequestProcessorAbstract
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        String externalSystem = getConfigurationParamName();
+        String configuration = getConfigurationParamName();
+        String externalSystem = GetterUtil.getString(configuration.split(",")[0], configuration);
+        String authType = GetterUtil.getString(configuration.split(",")[1], "auth2");
         try
         {
-            ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem);
+            ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem, authType);
             response = methodCall.processMethodCall(ctx);
             response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
