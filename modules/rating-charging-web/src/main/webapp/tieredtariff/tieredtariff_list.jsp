@@ -30,7 +30,6 @@
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath", "/tieredtariff/tieredtariff_form.jsp");
 	addURL.setParameter("CMD","tieredtariffform");
-	addURL.setParameter("tieredTariffPolicyIndex","recordId");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
@@ -67,29 +66,17 @@
 		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
 	}
    
-	function getValue()
-	{
-		var recId = "<%= recordId %>";
-		if(recId == "" || recId == "-1") 
-		{
-			recId =$("#tieredTariffPolicyIndex").val();
-			if(recId == null || recId == "")
-			{
-				return -1;
-			}
-		}
-		return recId;		
-	}
-	
 	function addRecIdtoUrl()
 	{
+		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		var url = "<%= addURL %>";
-		url = url.replace("recordId",$("#tieredTariffPolicyIndex").val());
+		url = url +'&recordId=' +tieredTariffPolicyIndex;
 		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'680','550');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
-		data['appFilter']="table.tieredtariff.tieredTariffPolicyIndex:"+ getValue();
+		var tieredTariffPolicyIndex = $("#tieredTariffPolicyIndex").val() == "" ? "-1" : $("#tieredTariffPolicyIndex").val();
+		data['appFilter']="table.tieredtariff.tieredTariffPolicyIndex:"+ tieredTariffPolicyIndex;
 	}
 </script>
 
@@ -120,7 +107,7 @@
 		return returnRenderURL(row['tieredTariffIndex'],row['tier'],row['tierUnit']);
 	</fnrender>
 	<fnrender columnIndex="4">
-		if(row['tieredTariffIndex']==0)
+		if(row['tierUnit']==0)
 		{								
 			return 'Hours';								
 		}else if(row['tierUnit']==1){								
