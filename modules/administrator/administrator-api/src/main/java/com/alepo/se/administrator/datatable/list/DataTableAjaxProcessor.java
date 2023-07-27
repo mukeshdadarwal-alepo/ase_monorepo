@@ -154,7 +154,13 @@ public class DataTableAjaxProcessor
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
                 result.put("recordsFiltered", totalRecords);
-                // result.put("actual_records", startIndex + items.size());
+                result.put("draw", ParamUtil.getInteger(request, "draw"));
+            }
+            else
+            {
+                result.put("data", new JSONArray());
+                result.put("recordsTotal", 0);
+                result.put("recordsFiltered", 0);
                 result.put("draw", ParamUtil.getInteger(request, "draw"));
             }
         }
