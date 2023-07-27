@@ -11,14 +11,17 @@ import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.WebServiceProcessor;
-import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
@@ -90,7 +93,8 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
              */
             DelegateContext context = new DelegateContext();
             context.setOperationCode(operation);
-            context.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(request.getParameterMap()));
+            Map<String, String> parameterMap = filterOutDataTableParameter(CommonUtils.convertStringArrayTOString(request.getParameterMap()));
+            context.getKeyparamMap().putAll(parameterMap);
             WebServiceProcessor proce = new WebServiceProcessor("config.ExternalSystems.AAAServerEndPoint|" + operation);
             DelegateResponse delegateResponse = proce.process(context);
             if (delegateResponse.isSucceeded())
@@ -124,5 +128,54 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
             logger.debug(e);
         }
         return result;
+    }
+
+
+    private static Map<String, String> filterOutDataTableParameter(Map<String, String> parameterMap)
+    {
+        Map<String, String> map = new HashMap<>();
+        for (Entry<String, String> entry : parameterMap.entrySet())
+        {
+            if (canFilterOutParameter(entry))
+            {
+                continue;
+            }
+            map.put(entry.getKey(), entry.getValue());
+        }
+        return map;
+    }
+
+
+    private static boolean canFilterOutParameter(Entry<String, String> entry)
+    {
+        Pattern pattern = Pattern.compile("^columns\\[\\d+\\]\\[search\\]\\[value\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(entry.getKey());
+        //
+        Pattern pattern1 = Pattern.compile("^columns\\[\\d+\\]\\[data\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher1 = pattern1.matcher(entry.getKey());
+        //
+        Pattern pattern2 = Pattern.compile("^columns\\[\\d+\\]\\[searchable\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher2 = pattern2.matcher(entry.getKey());
+        //
+        Pattern pattern3 = Pattern.compile("^order\\[\\d+\\]\\[column\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher3 = pattern3.matcher(entry.getKey());
+        //
+        Pattern pattern4 = Pattern.compile("^order\\[\\d+\\]\\[dir\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher4 = pattern4.matcher(entry.getKey());
+        //
+        Pattern pattern5 = Pattern.compile("^columns\\[\\d+\\]\\[search\\]\\[regex\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher5 = pattern5.matcher(entry.getKey());
+        //
+        Pattern pattern6 = Pattern.compile("^columns\\[\\d+\\]\\[name\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher6 = pattern6.matcher(entry.getKey());
+        //
+        Pattern pattern7 = Pattern.compile("^columns\\[\\d+\\]\\[orderable\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher7 = pattern7.matcher(entry.getKey());
+        //
+        Pattern pattern8 = Pattern.compile("^search\\[\\d+\\]\\[regex\\]$", Pattern.CASE_INSENSITIVE);
+        Matcher matcher8 = pattern8.matcher(entry.getKey());
+        //
+        return matcher.find() || matcher1.find() || matcher2.find() || matcher3.find() || matcher4.find() || matcher5.find() || matcher6.find()
+                || matcher7.find() || matcher8.find();
     }
 }
