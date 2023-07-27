@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service.base;
 
+import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.Sessions;
 import com.alepo.se.crm.rc.service.SessionsService;
 import com.alepo.se.crm.rc.service.SessionsServiceUtil;
