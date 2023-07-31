@@ -33,8 +33,8 @@ public class BasicAutoLogin extends BaseAutoLogin
         long companyId = PortalUtil.getCompanyId(httpServletRequest);
         User autoLoginUser = null;
         // The following default values are from the liferay-5.2.3 login page
-        String autoLoginUserKey = GetterUtil.getString(PropsUtil.get("autoLoginUserKey"), "_58_login");
-        String autoLoginPasswordKey = GetterUtil.getString(PropsUtil.get("autoLoginPasswordKey"), "_58_password");
+        String autoLoginUserKey = GetterUtil.getString(PropsUtil.get("auto.login.user.key"), "_58_login");
+        String autoLoginPasswordKey = GetterUtil.getString(PropsUtil.get("auto.login.password.key"), "_58_password");
         String screenName = GetterUtil.getString(httpServletRequest.getParameter(autoLoginUserKey), "");
         String password = GetterUtil.getString(httpServletRequest.getParameter(autoLoginPasswordKey), "");
         if (StringUtils.isNotBlank(screenName) && StringUtils.isNotBlank(screenName))
