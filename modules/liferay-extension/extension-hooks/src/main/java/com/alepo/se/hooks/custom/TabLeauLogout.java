@@ -28,6 +28,9 @@ import org.osgi.service.component.annotations.Component;
 public class TabLeauLogout implements LifecycleAction
 {
 
+    TableauConfiguration tableauConfiguration;
+
+
     @Activate
     public void activate()
     {
@@ -44,6 +47,17 @@ public class TabLeauLogout implements LifecycleAction
 
 
     public void run(HttpServletRequest request, HttpServletResponse response) throws ActionException
+    {
+        tableauConfiguration = TableauConfigurationFactory.getConfiguration();
+        if (tableauConfiguration.isEnabled())
+        {
+            logoutTableau(request, response);
+            _log.debug("Tableau initilization done...");
+        }
+    }
+
+
+    private void logoutTableau(HttpServletRequest request, HttpServletResponse response)
     {
         HttpSession session = request.getSession();
         String clientIp = PortalUtil.getOriginalServletRequest(request).getRemoteAddr();
