@@ -40,7 +40,6 @@ public class ExternalAPIMethodCallFacade
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
     private AlepoRESTClient alepoRest = null;
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
-    String authType;
 
 
     public ExternalAPIMethodCallFacade(String externalSystem, String authType) throws AlepoCustomException, NoSuchProvisioningTargetsException
@@ -49,7 +48,8 @@ public class ExternalAPIMethodCallFacade
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
             alepoRest = AlepoRestClientFactory.getInstance().getClient(getProvisioningTargets().getWebServiceEndPointUser(),
-                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName(), authType);
+                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName(),
+                    GetterUtil.getString(authType, "auth2"));
         }
         catch (NoSuchProvisioningTargetsException e)
         {
