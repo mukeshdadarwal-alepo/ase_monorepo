@@ -53,9 +53,11 @@ public class FFMRestCallFacade
         {
             JSONObject obj = JSONFactoryUtil.createJSONObject(configurationString);
             jsonParameters = obj.getString("jsonParameters");
+            String authType = GetterUtil.getString(obj.getString("authType"), "auth2");
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(obj.getString("externalSystem"));
             alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTarget.getWebServiceEndPointUser(),
-                    provisioningTarget.getWebServiceEndPointPassword(), provisioningTarget.getProvisioningTargetName(), "Basic");
+                    provisioningTarget.getWebServiceEndPointPassword(), provisioningTarget.getProvisioningTargetName(),
+                    GetterUtil.getString(authType, "auth2"));
         }
         catch (JSONException | NoSuchProvisioningTargetsException | SystemException ex)
         {
