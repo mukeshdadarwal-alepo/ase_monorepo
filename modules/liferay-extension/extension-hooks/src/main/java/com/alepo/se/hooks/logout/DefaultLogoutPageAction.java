@@ -1,7 +1,6 @@
 package com.alepo.se.hooks.logout;
 
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -10,13 +9,13 @@ import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PrefsPropsUtil;
 
+import java.net.URI;
+import java.net.URISyntaxException;
+
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import org.osgi.service.component.annotations.Component;
 
-
-//@Component(immediate = true, property = {"key=logout.events.pre", "service.ranking:Integer=98"}, service = LifecycleAction.class)
 public class DefaultLogoutPageAction extends com.liferay.portal.events.DefaultLogoutPageAction
 {
 
@@ -28,9 +27,30 @@ public class DefaultLogoutPageAction extends com.liferay.portal.events.DefaultLo
         {
             _log.info(PropsKeys.DEFAULT_LOGOUT_PAGE_PATH + StringPool.EQUAL + path);
         }
-        if (Validator.isNotNull(path))
+        if (Validator.isNotNull(path) && isCompleteUrl(path))
         {
             httpServletRequest.setAttribute(WebKeys.REDIRECT, path);
+        }
+        else
+        {
+            httpServletRequest.setAttribute(WebKeys.REFERER, path);
+        }
+    }
+
+
+    public static boolean isCompleteUrl(String value)
+    {
+        try
+        {
+            // Parse the URI
+            URI uri = new URI(value);
+            // Check if the scheme (protocol) part is present
+            return uri.getScheme() != null && !uri.getScheme().isEmpty();
+        }
+        catch (URISyntaxException e)
+        {
+            // The value is not a valid URI, so it cannot be a complete URL with protocol
+            return false;
         }
     }
 
