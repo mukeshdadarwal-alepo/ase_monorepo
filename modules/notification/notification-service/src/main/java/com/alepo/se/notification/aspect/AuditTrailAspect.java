@@ -20,19 +20,19 @@ public class AuditTrailAspect {
 	/** The Constant DELETE. */
 	public static final int DELETE = 3;
 
-	@AfterReturning(pointcut = "within(com.alepo.se.notification.service.impl.*) && execution(* com.alepo.se.notification.service.impl.*LocalServiceImpl.add*(..))", returning = "objectToLog")
+	@AfterReturning(pointcut = "within(com.alepo.se.notification.service.base.*) && execution(* com.alepo.se.notification.service.base.*ServiceBaseImpl.add*(..))", returning = "objectToLog")
 	public void logAddAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable {
 		AuditTrailThreadLocal.getThreadObect().add(Map.of(ADD, objectToLog));
 	}
 
-	@AfterReturning(pointcut = "within(com.alepo.se.notification.service.impl.*) && execution(* com.alepo.se.notification.service.impl.*LocalServiceImpl.update*(..))", returning = "objectToLog")
+	@AfterReturning(pointcut = "within(com.alepo.se.notification.service.base.*) && execution(* com.alepo.se.notification.service.base.*ServiceBaseImpl.update*(..))", returning = "objectToLog")
 	public void logUpdateAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable {
 		AuditTrailThreadLocal.getThreadObect().add(Map.of(UPDATE, objectToLog));
 	}
 
 
     @AfterReturning(
-            pointcut = "within(com.alepo.se.notification.service.impl.*) &&  execution(* com.alepo.se.notification.service.impl.*LocalServiceImpl.delete*(..))", returning = "objectToLog")
+            pointcut = "within(com.alepo.se.notification.service.base.*) &&  execution(* com.alepo.se.notification.service.base.*ServiceBaseImpl.delete*(..))", returning = "objectToLog")
 	public void logDeleteAuditTrail(JoinPoint joinPoint, Object objectToLog) throws Throwable {
 		AuditTrailThreadLocal.getThreadObect().add(Map.of(DELETE, objectToLog));
 	}
