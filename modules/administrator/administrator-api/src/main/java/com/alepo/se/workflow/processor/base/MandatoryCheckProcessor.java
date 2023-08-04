@@ -52,7 +52,7 @@ public class MandatoryCheckProcessor extends RequestProcessorAbstract
         }
         catch (AlepoCustomException ae)
         {
-            logger_.error(ae);
+            logger_.error(ae.getErrorMessage());
             delegateResponse.setStatus(ae);
         }
         catch (Exception e)
