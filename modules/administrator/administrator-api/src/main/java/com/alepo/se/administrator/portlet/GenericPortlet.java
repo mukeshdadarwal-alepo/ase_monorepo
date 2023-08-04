@@ -11,7 +11,6 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
-import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -466,16 +465,15 @@ public class GenericPortlet extends MVCPortlet
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException
     {
         super.serveResource(resourceRequest, resourceResponse);
-        _log.info("serveResource...: ");
-        PrintWriter out = resourceResponse.getWriter();
-        try
+        if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
+                && StringUtils.isNotBlank(resourceRequest.getParameter("fileName")))
         {
-            if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
-                    && StringUtils.isNotBlank(resourceRequest.getParameter("fileName")))
-            {
-                generateAndDownloadFile(resourceRequest, resourceResponse, null);
-            }
-            else
+            generateAndDownloadFile(resourceRequest, resourceResponse, null);
+        }
+        else
+        {
+            PrintWriter out = resourceResponse.getWriter();
+            try
             {
                 HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
                 resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
@@ -499,14 +497,14 @@ public class GenericPortlet extends MVCPortlet
                     out.print(processor.processRequest(request, request.getParameter("queryId")));
                 }
             }
-        }
-        catch (Exception e)
-        {
-            throw new PortletException(e.getMessage());
-        }
-        finally
-        {
-            out.close();
+            catch (Exception e)
+            {
+                throw new PortletException(e.getMessage());
+            }
+            finally
+            {
+                out.close();
+            }
         }
     }
 
