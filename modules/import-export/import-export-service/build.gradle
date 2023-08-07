@@ -42,6 +42,7 @@ dependencies {
 
 buildService {
 	apiDir = "../import-export-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.batchjob"
