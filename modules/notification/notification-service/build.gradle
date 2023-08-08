@@ -68,6 +68,7 @@ dependencies {
 
 buildService {
 	apiDir = "../notification-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.notification"
