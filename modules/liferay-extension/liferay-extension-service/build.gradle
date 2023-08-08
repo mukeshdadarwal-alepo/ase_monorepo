@@ -69,6 +69,7 @@ dependencies {
 
 buildService {
 	apiDir = "../liferay-extension-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.extension"
