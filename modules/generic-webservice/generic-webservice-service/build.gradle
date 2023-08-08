@@ -45,6 +45,7 @@ dependencies {
 
 buildService {
 	apiDir = "../generic-webservice-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.product.ase"
