@@ -78,6 +78,7 @@ dependencies {
 
 buildService {
 	apiDir = "../provisioning-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.crm.provisioning"
