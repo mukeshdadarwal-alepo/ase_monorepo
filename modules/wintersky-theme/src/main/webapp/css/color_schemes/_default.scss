@@ -1377,3 +1377,38 @@ input.dateTime  {
 .aleposewrapper .iconssize{
     font-size: 25px !important;
 }
+
+.aleposewrapper .width80{
+    width: 80% !important;
+}
+
+.aleposewrapper .sw>.progress>.progress-bar {
+    background-color: var(--alepo-btn-primary-background-color) !important;
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.done {
+    border-color: var(--alepo-btn-primary-hover-background-color) ;
+    background-color: var(--alepo-btn-primary-hover-background-color) ;
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.done::after {
+    border-left-color: var(--alepo-btn-primary-hover-background-color);
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.active::after {
+    border-left-color: var(--alepo-btn-primary-background-color);
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.active {
+    border-color: var(--alepo-btn-primary-background-color) ;
+    background-color: var(--alepo-btn-primary-background-color) ;
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.error::after {
+    border-left-color: var(--error-color);
+}
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.error {
+    border-color: var(--error-color) ;
+    background-color: var(--error-color) ;
+}
