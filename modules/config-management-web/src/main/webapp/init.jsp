@@ -44,6 +44,8 @@
 <%@page import="com.alepo.se.administrator.service.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
+<%@page import="com.alepo.se.extension.service.*"%>
+<%@page import="com.alepo.se.extension.model.*"%>
 <%@page import="com.liferay.portal.kernel.theme.PortletDisplay"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%
