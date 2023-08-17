@@ -750,7 +750,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 
 .form-control {
     background-color: var(--alepo-btn-primary-color) !important;
-    border: 2px solid #dde2e3 !important;
+    border: 2px solid var(--form-border-inactive) !important;  
 }
 
 select.valid:focus, input.valid:focus, textarea.valid:focus, input[type="file"].valid:focus {

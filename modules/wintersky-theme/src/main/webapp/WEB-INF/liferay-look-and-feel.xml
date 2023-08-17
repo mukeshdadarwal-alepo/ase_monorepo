@@ -28,6 +28,7 @@
 				value="true" />
 			<setting configurable="true" key="wrap-widget-page-content"
 				type="checkbox" value="true" />
+			<setting configurable="true" key="rtl" type="checkbox" value="true" />
 		</settings>
 		<roles>
 			<role-name>User</role-name>
