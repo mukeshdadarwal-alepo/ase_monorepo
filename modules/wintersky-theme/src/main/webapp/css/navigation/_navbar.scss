@@ -84,3 +84,15 @@
     border-bottom: none !important;
   }
 /**  Css for Navbar ends here */
+
+@media (max-width: 991.98px) {
+    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav {
+        flex-direction: row;
+    }
+    #navbar-wrapper .navbar-expand-lg .navbar-collapse .navbar-nav .dropdown-menu {
+        position: absolute;
+    }
+    .systeminformation.aleposewrapper .container-md, .container-sm, .container {
+        max-width: 100%;
+    }
+}
