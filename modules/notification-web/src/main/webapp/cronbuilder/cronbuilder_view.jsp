@@ -13,8 +13,7 @@
 
 
 <div style="min-width:700px;background:#FFF">
-<fieldset>
-	<legend></legend>	
+<fieldset>	
 		<div id="messageBox"></div>
 		<div id="alepo-tabs">
 		  <ul>
@@ -26,493 +25,412 @@
 				<li><a href="#alepo-tabs-6">Yearly</a></li>
 		  </ul>
 		  <div id="alepo-tabs-1" title="day">
-				<p>
+				<div id="alepo-tabs-1" title="day">
 					<form method="POST" class="cronform">
-						<table class='taglib-search-iterator' >
-							<tbody><tr>
-								<td> Every <input style="width: 40px" value="1" name="perminutes" class="digits required" min="1" max="60" type="text"> minute(s) </td>
-							</tr>
-							</tbody>
-						</table>
+					<div class="container-fluid">
+					<div class="col-sm-9">
+						<div class="row">
+							<div class="col-sm-2">
+								Every
+							</div>
+							<div class="col-sm-8">
+								<input value="1" name="perminutes" class="digits required" min="1" max="60" type="text">
+							</div>
+							<div class="col-sm-2">
+								minute(s)
+							</div>
+						</div>
+					</div>
+					</div>	
 					</form>
-				</p>
+				</div>
 			</div>
 			<div id="alepo-tabs-2" title="hour" class="cronbuilder_panel">
-				<p>
 				<form method="POST" class="cronform">
-				<table class='taglib-search-iterator' style="width:auto">
-				   <tbody>
-				      <tr>
-				         <td>
-				            <input name="hourradio" value="1" checked="checked" type="radio">
-				         </td>
-				         <td>
-				            Every <input style="width: 40px" value="1" name="everyhours"  class="hourradio1 digits" min="1" max="24" type="text"> 
-				            hour(s)
-				         </td>
-				      </tr>
-				      <tr>
-				         <td> <input name="hourradio" value="2" type="radio"> </td>
-				         <td>
-				            <table cellpadding="0" cellspacing="0">
-				               <tbody>
-				                  <tr>
-				                     <td> At </td>
-				                     <td>
-				                        <span id="id63">
-				                           <table>
-				                              <tbody>
-				                                 <tr>
-				                                    <td>
-				                                       <select name="everyhourathour">
-				                                          <% for(int i=0;i<24; i++){ 
-				                                        	 String selected = "";
-				                                          	 String value = "";
-				                                        	  if(i <10) value = "0"+i;
-				                                        	  else value = i+"";
-				                                        	  if(i ==12) selected = "selected = selected";
-				                                          %>
-				                                          	<option value="<%=i %>" <%=selected %>><%=value %></option>
-				                                          <% } %>
-				                                       </select>
-				                                    </td>
-				                                    <td>
-				                                       <select name="everyhouratminute">
-				                                          <% for(int i=0;i<60; i++){ 
-				                                        	 String selected = "";
-				                                          	 String value = "";
-				                                        	  if(i <10) value = "0"+i;
-				                                        	  else value = i+"";
-				                                        	  if(i ==0) selected = "selected = selected";
-				                                          %>
-				                                          	<option value="<%=i %>" <%=selected %>><%=value %></option>
-				                                          <% } %>
-				                                       </select>
-				                                    </td>
-				                                 </tr>
-				                              </tbody>
-				                           </table>
-				                        </span>
-				                     </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				      </tr>
-				   </tbody>
-				</table>
+					<div class="container-fluid">
+						<div class="row">
+								<div class="col-sm-2">
+									<input name="hourradio" value="1" checked="checked" type="radio">
+									<label>Every</label>
+								</div>
+								<div class="col-sm-8">
+									<input value="1" name="everyhours" class="hourradio1 digits" min="1" max="24" type="text"> 
+								</div>
+								<div class="col-sm-2">
+									<label>hour(s)</label>
+								</div>		
+						</div>
+						<div class="row">
+							<div class="col-sm-12">
+									<input name="hourradio" value="2" type="radio">
+								<label>	At</label>
+							</div>	
+							<div class="col-sm-6">
+										<select name="everyhourathour">
+											<% for(int i=0; i<24; i++){ 
+												String selected = "";
+												String value = "";
+												if(i < 10) value = "0" + i;
+												else value = i + "";
+												if(i == 12) selected = "selected = selected";
+											%>
+												<option value="<%= i %>" <%= selected %>><%= value %></option>
+											<% } %>
+										</select>
+							</div>
+							<div class="col-sm-6">
+										<select name="everyhouratminute">
+											<% for(int i=0; i<60; i++){ 
+												String selected = "";
+												String value = "";
+												if(i < 10) value = "0" + i;
+												else value = i + "";
+												if(i == 0) selected = "selected = selected";
+											%>
+												<option value="<%= i %>" <%= selected %>><%= value %></option>
+											<% } %>
+										</select>
+							</div>
+						</div>
+					</div>
 				</form>
-				</p>
 			</div>
 			<div id="alepo-tabs-3" title="daily" class="cronbuilder_panel">
-				<p>
-				<form method="POST" class="cronform">
-				<table class='taglib-search-iterator' style="width:auto">
-				   <tbody>
-				      <tr>
-				         <td> <input id="id6b" name="dailyradio" value="1" checked="checked" type="radio"></td>
-				         <td> Every <input style="width: 40px" value="1" name="perdaily" class="digits dailyradio1" min="1" max="999" type="text"> 
-				            day(s) 
-				         </td>
-				      </tr>
-				      <tr>
-				         <td> <input id="id6d" name="dailyradio" value="2" type="radio"> </td>
-				         <td> Every Week Day </td>
-				      </tr>
-				      <tr>
-				         <td colspan="2">
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> Start time </td>
-				                     <td>
-				                        <span id="id6e">
-				                           <table>
-				                              <tbody>
-				                                 <tr>
-				                                    <td>
-				                                       <select name="dailystarttimehour">
-				                                          <% for(int i=0;i<24; i++){ 
-				                                        	 String selected = "";
-				                                          	 String value = "";
-				                                        	  if(i <10) value = "0"+i;
-				                                        	  else value = i+"";
-				                                        	  if(i ==12) selected = "selected = selected";
-				                                          %>
-				                                          	<option value="<%=i %>" <%=selected %>><%=value %></option>
-				                                          <% } %>
-				                                       </select>
-				                                    </td>
-				                                    <td>
-				                                       <select name="dailystarttimeminute">
-				                                          <% for(int i=0;i<60; i++){ 
-															 String selected = "";
-															 String value = "";
-															  if(i <10) value = "0"+i;
-															  else value = i+"";
-															  if(i ==0) selected = "selected = selected";
-															%>
-															<option value="<%=i %>" <%=selected %>><%=value %></option>
-															<% } %>
-				                                       </select>
-				                                    </td>
-				                                 </tr>
-				                              </tbody>
-				                           </table>
-				                        </span>
-				                     </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				      </tr>
-				   </tbody>
-				</table>
-				</form>
-				</p>
+			    <form method="POST" class="cronform">
+			        <div class="container-fluid">
+			            <div class="row">
+			                <div class="col-sm-2">
+			                    <input id="id6b" name="dailyradio" value="1" checked="checked" class="form-check-input" type="radio">
+			                    <label class="form-check-label" for="id6b">Every</label>
+			                </div>
+			                <div class="col-sm-8">
+			                    <input value="1" name="perdaily" class="digits form-control dailyradio1" min="1" max="999" type="text">
+			                </div>
+			                <div class="col-sm-2">
+			                    <label class="form-check-label" for="id6b">day(s)</label>
+			                </div>
+			            </div>
+			            <div class="row">
+			                <div class="col-sm-6">
+			                    <input id="id6d" name="dailyradio" value="2" class="form-check-input" type="radio">
+			                    <label class="form-check-label" for="id6d">Every Week Day</label>
+			                    <br>
+			                    <br>
+			                </div>
+			            </div>
+			            <div class="row">
+			                <div class="col-sm-12">
+			                    <div class="form-group">
+			                        <label>Start time</label>
+			                        <div class="row">
+			                            <div class="col-sm-6">
+			                                <select name="dailystarttimehour" class="form-control">
+			                                    <% for (int i = 0; i < 24; i++) {
+			                                        String selected = "";
+			                                        String value = "";
+			                                        if (i < 10) {
+			                                            value = "0" + i;
+			                                        } else {
+			                                            value = String.valueOf(i);
+			                                        }
+			                                        if (i == 12) {
+			                                            selected = "selected";
+			                                        }
+			                                    %>
+			                                    <option value="<%= i %>" <%= selected %>><%= value %></option>
+			                                    <% } %>
+			                                </select>
+			                            </div>
+			                            <div class="col-sm-6">
+			                                <select name="dailystarttimeminute" class="form-control">
+			                                    <% for (int i = 0; i < 60; i++) {
+			                                        String selected = "";
+			                                        String value = "";
+			                                        if (i < 10) {
+			                                            value = "0" + i;
+			                                        } else {
+			                                            value = String.valueOf(i);
+			                                        }
+			                                        if (i == 0) {
+			                                            selected = "selected";
+			                                        }
+			                                    %>
+			                                    <option value="<%= i %>" <%= selected %>><%= value %></option>
+			                                    <% } %>
+			                                </select>
+			                            </div>
+			                        </div>
+			                    </div>
+			                </div>
+			            </div>
+			        </div>
+			    </form>
 			</div>
 			<div id="alepo-tabs-4" title="week" class="cronbuilder_panel">
-				<p>
-				<form method="POST" class="cronform">
-				<table class='taglib-search-iterator' style="width:auto">
-				   <tbody>
-				      <tr>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id76" name="weekcheckbox" class="required" value="MON" type="checkbox">    </td>
-				                     <td> Monday </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id77" name="weekcheckbox" class="required" value="TUE"  type="checkbox"> </td>
-				                     <td>  Tuesday  </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id78" name="weekcheckbox" class="required" value="WED" type="checkbox"> </td>
-				                     <td> Wednesday </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id79" name="weekcheckbox" value="THU" class="required"  type="checkbox">  </td>
-				                     <td> Thursday </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				      </tr>
-				      <tr>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id7a" name="weekcheckbox" value="FRI" class="required"  type="checkbox">  </td>
-				                     <td>  Friday </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id7b" name="weekcheckbox" value="SAT" class="required" type="checkbox">  </td>
-				                     <td> Saturday  </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td>
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> <input id="id7c" name="weekcheckbox" value="SUN" class="required"  type="checkbox">  </td>
-				                     <td> Sunday </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				         <td></td>
-				      </tr>
-				      <tr>
-				         <td colspan="7">
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> Start time </td>
-				                     <td>
-				                        <span id="id7d">
-				                           <table>
-				                              <tbody>
-				                                 <tr>
-				                                    <td>
-				                                       <select name="weeklystarttimehour">
-				                                          <% for(int i=0;i<24; i++){ 
-																 String selected = "";
-																 String value = "";
-																  if(i <10) value = "0"+i;
-																  else value = i+"";
-																  if(i ==12) selected = "selected = selected";
-																%>
-																<option value="<%=i %>" <%=selected %>><%=value %></option>
-																<% } %>
-				                                       </select>
-				                                    </td>
-				                                    <td>
-				                                       <select name="weeklystarttimeminute">
-				                                       	<% for(int i=0;i<60; i++){ 
-														 String selected = "";
-														 String value = "";
-														  if(i <10) value = "0"+i;
-														  else value = i+"";
-														  if(i ==0) selected = "selected = selected";
-														%>
-														<option value="<%=i %>" <%=selected %>><%=value %></option>
-														<% } %>
-				                                       </select>
-				                                    </td>
-				                                 </tr>
-				                              </tbody>
-				                           </table>
-				                        </span>
-				                     </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				      </tr>
-				   </tbody>
-				</table>
-				</form>
-				</p>
+			    <form method="POST" class="cronform">
+			        <div class="container-fluid">
+			            <div class="row">
+			                <div class="col-sm-6">
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id76" name="weekcheckbox" class="required" value="MON" type="checkbox"> Monday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id77" name="weekcheckbox" class="required" value="TUE" type="checkbox"> Tuesday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id78" name="weekcheckbox" class="required" value="WED" type="checkbox"> Wednesday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id79" name="weekcheckbox" value="THU" class="required" type="checkbox"> Thursday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id7a" name="weekcheckbox" value="FRI" class="required" type="checkbox"> Friday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id7b" name="weekcheckbox" value="SAT" class="required" type="checkbox"> Saturday
+			                        </label>
+			                    </div>
+			                    <div class="row pb-2">
+			                        <label>
+			                            <input id="id7c" name="weekcheckbox" value="SUN" class="required" type="checkbox"> Sunday
+			                        </label>
+			                    </div>
+			                </div>
+			                <div class="col-sm-6">
+			                    <div class="row pb-2">
+			                        <label>Start time</label>
+			                    </div>
+			                    <div class="row pb-2" id="id7d">
+			                        <div class="col-sm-6">
+			                            <select name="weeklystarttimehour" class="form-control">
+			                                <% for (int i = 0; i < 24; i++) {
+			                                    String selected = "";
+			                                    String value = (i < 10) ? "0" + i : String.valueOf(i);
+			                                    if (i == 12) {
+			                                        selected = "selected";
+			                                    }
+			                                %>
+			                                <option value="<%= i %>" <%= selected %>><%= value %></option>
+			                                <% } %>
+			                            </select>
+			                        </div>
+			                        <div class="col-sm-6">
+			                            <select name="weeklystarttimeminute" class="form-control">
+			                                <% for (int i = 0; i < 60; i++) {
+			                                    String selected = "";
+			                                    String value = (i < 10) ? "0" + i : String.valueOf(i);
+			                                    if (i == 0) {
+			                                        selected = "selected";
+			                                    }
+			                                %>
+			                                <option value="<%= i %>" <%= selected %>><%= value %></option>
+			                                <% } %>
+			                            </select>
+			                        </div>
+			                    </div>
+			                </div>
+			            </div>
+			        </div>
+			    </form>
 			</div>
+
 			<div id="alepo-tabs-5" title="month" class="cronbuilder_panel">
-				<p>
 				<form method="POST" class="cronform">
-				<table class='taglib-search-iterator' style="width:auto">
-				   <tbody>
-				      <tr>
-				         <td> <input id="id85" name="monthradio" value="1" checked="checked" class="wicket-id84" type="radio"> </td>
-				         <td> Day
-				            <input style="width:40px" value="" name="monthofday" class="digits monthradio1" min="1" max = "31"  type="text">
-				            of every
-				            <input style="width:40px" value="" name="monthofmonth" class="digits monthradio1" min="1" max = "12"  type="text"> 
-				            month(s)
-				         </td>
-				      </tr>
-				      <tr>
-				         <td> <input id="id88" name="monthradio" value="2"  type="radio"> </td>
-				         <td>
-				            The 
-				            <select name="weekofmonth2" id="id89">
-				               <option selected="selected" value="1">First</option>
-				               <option value="2">Second</option>
-				               <option value="3">Third</option>
-				               <option value="4">Fourth</option>
+				  <div class="container-fluid">
+				    <div class="row">
+				      <div class="col-sm-1">
+				        <input id="id85" name="monthradio" value="1" checked="checked" class="wicket-id84" type="radio">
+				      </div>
+				      <div class="col">
+				        Day
+				        <input value="" name="monthofday" class="digits monthradio1 form-control" min="1" max="31" type="text">
+				        of every
+				        <input value="" name="monthofmonth" class="digits monthradio1 form-control" min="1" max="12" type="text">
+				        month(s)
+				      </div>
+				    </div>
+				    <div class="row">
+				      <div class="col-sm-1">
+				        <input id="id88" name="monthradio" value="2" type="radio">
+				      </div>
+				      <div class="col">
+				        The
+				        <select name="weekofmonth2" id="id89" class="form-select">
+				          <option selected="selected" value="1">First</option>
+				          <option value="2">Second</option>
+				          <option value="3">Third</option>
+				          <option value="4">Fourth</option>
+				        </select>
+				        <select name="dayofmonth2" id="id8a" class="form-select">
+				          <option selected="selected" value="MON">Monday</option>
+				          <option value="TUE">Tuesday</option>
+				          <option value="WED">Wednesday</option>
+				          <option value="THU">Thursday</option>
+				          <option value="FRI">Friday</option>
+				          <option value="SAT">Saturday</option>
+				          <option value="SUN">Sunday</option>
+				        </select>
+				        of every
+				        <input size="3" value="1" name="monthnumberofyear" class="digits monthradio2 form-control" min="1" max="12" type="text"> month(s)
+				      </div>
+				    </div>
+				    <div class="row">
+				      <div class="col-sm-1">
+				        <label>Start time</label>
+				      </div>
+				      <div class="col">
+				        <div class="row">
+				          <div class="col">
+				            <select name="monthstarttimehour" class="form-select">
+				              <% for(int i=0; i<24; i++) {
+				                String selected = "";
+				                String value = "";
+				                if(i < 10) value = "0" + i;
+				                else value = i + "";
+				                if(i == 12) selected = "selected = selected";
+				              %>
+				              <option value="<%= i %>" <%= selected %>><%= value %></option>
+				              <% } %>
 				            </select>
-				            <select name="dayofmonth2" id="id8a">
-				                 <option selected="selected" value="MON">Monday</option>
-					               <option value="TUE">Tuesday</option>
-					               <option value="WED">Wednesday</option>
-					               <option value="THU">Thursday</option>
-					               <option value="FRI">Friday</option>
-					               <option value="SAT">Saturday</option>
-					               <option value="SUN">Sunday</option>
+				          </div>
+				          <div class="col">
+				            <select name="monthstarttimeminute" class="form-select">
+				              <% for(int i=0; i<60; i++) {
+				                String selected = "";
+				                String value = "";
+				                if(i < 10) value = "0" + i;
+				                else value = i + "";
+				                if(i == 0) selected = "selected = selected";
+				              %>
+				              <option value="<%= i %>" <%= selected %>><%= value %></option>
+				              <% } %>
 				            </select>
-				            of every <input size="3" value="1" name="monthnumberofyear" class="digits monthradio2" min="1" max = "12"  type="text"> month(s)
-				         </td>
-				      </tr>
-				      <tr>
-				         <td colspan="2">
-				            <table>
-				               <tbody>
-				                  <tr>
-				                     <td> Start time </td>
-				                     <td>
-				                        <span id="id8c">
-				                           <table>
-				                              <tbody>
-				                                 <tr>
-				                                    <td>
-				                                       <select name="monthstarttimehour">
-				                                         <% for(int i=0;i<24; i++){ 
-														 String selected = "";
-														 String value = "";
-														  if(i <10) value = "0"+i;
-														  else value = i+"";
-														  if(i ==12) selected = "selected = selected";
-														%>
-														<option value="<%=i %>" <%=selected %>><%=value %></option>
-														<% } %>
-				                                       </select>
-				                                    </td>
-				                                    <td>
-				                                       <select name="monthstarttimeminute">
-				                                         <% for(int i=0;i<60; i++){ 
-														 String selected = "";
-														 String value = "";
-														  if(i <10) value = "0"+i;
-														  else value = i+"";
-														  if(i ==0) selected = "selected = selected";
-														%>
-														<option value="<%=i %>" <%=selected %>><%=value %></option>
-														<% } %>
-				                                       </select>
-				                                    </td>
-				                                 </tr>
-				                              </tbody>
-				                           </table>
-				                        </span>
-				                     </td>
-				                  </tr>
-				               </tbody>
-				            </table>
-				         </td>
-				      </tr>
-				   </tbody>
-				</table>
+				          </div>
+				        </div>
+				      </div>
+				    </div>
+				  </div>
 				</form>
-				</p>
+
 			</div>
 			<div id="alepo-tabs-6" title="year" class="cronbuilder_panel">
-				<p>
 				<form method="POST" class="cronform">
-				<table class='taglib-search-iterator' style="width:auto">
-					   <tbody>
-					      <tr>
-					         <td>
-					            <input id="id94" name="yearradio" value="1" checked="checked" type="radio">
-					         </td>
-					         <td>
-					            Every 
-					            <select name="yeareverymonth" id="id95">
-					               <option selected="selected" value="1">January</option>
-					               <option value="2">February</option>
-					               <option value="3">March</option>
-					               <option value="4">April</option>
-					               <option value="5">May</option>
-					               <option value="6">June</option>
-					               <option value="7">July</option>
-					               <option value="8">August</option>
-					               <option value="9">September</option>
-					               <option value="10">October</option>
-					               <option value="11">November</option>
-					               <option value="12">December</option>
-					            </select>
-					            <input value="1" name="yeareverymonthday" class="digits yearradio1" min="1" max = "31" type="text">
-					         </td>
-					      </tr>
-					      <tr>
-					         <td>
-					            <input id="id97" name="yearradio" value="2" type="radio">
-					         </td>
-					         <td>
-					            The 
-					            <select name="yeareveryweeknumber" id="id98">
-					               <option selected="selected" value="1">First</option>
-					               <option value="2">Second</option>
-					               <option value="3">Third</option>
-					               <option value="4">Fourth</option>
-					            </select>
-					            <select name="yeareveryweekname" id="id99">
-					               <option selected="selected" value="MON">Monday</option>
-					               <option value="TUE">Tuesday</option>
-					               <option value="WED">Wednesday</option>
-					               <option value="THU">Thursday</option>
-					               <option value="FRI">Friday</option>
-					               <option value="SAT">Saturday</option>
-					               <option value="SUN">Sunday</option>
-					            </select>
-					            of
-					            <select name="yeareverymonthname" id="id9a">
-					               <option selected="selected" value="1">January</option>
-					               <option value="2">February</option>
-					               <option value="3">March</option>
-					               <option value="4">April</option>
-					               <option value="5">May</option>
-					               <option value="6">June</option>
-					               <option value="7">July</option>
-					               <option value="8">August</option>
-					               <option value="9">September</option>
-					               <option value="10">October</option>
-					               <option value="11">November</option>
-					               <option value="12">December</option>
-					            </select>
-					         </td>
-					      </tr>
-					      <tr>
-					         <td colspan="2">
-					            <table>
-					               <tbody>
-					                  <tr>
-					                     <td> Start time </td>
-					                     <td>
-					                        <span id="id9b">
-					                           <table>
-					                              <tbody>
-					                                 <tr>
-					                                    <td>
-					                                       <select name="yearstarttimehour">
-					                                          <% for(int i=0;i<24; i++){ 
-																 String selected = "";
-																 String value = "";
-																  if(i <10) value = "0"+i;
-																  else value = i+"";
-																  if(i ==12) selected = "selected = selected";
-																%>
-																<option value="<%=i %>" <%=selected %>><%=value %></option>
-																<% } %>
-					                                       </select>
-					                                    </td>
-					                                    <td>
-					                                       <select name="yearstarttimeminute">
-					                                          <% for(int i=0;i<60; i++){ 
-																 String selected = "";
-																 String value = "";
-																  if(i <10) value = "0"+i;
-																  else value = i+"";
-																  if(i ==0) selected = "selected = selected";
-																%>
-																<option value="<%=i %>" <%=selected %>><%=value %></option>
-																<% } %>
-					                                       </select>
-					                                    </td>
-					                                 </tr>
-					                              </tbody>
-					                           </table>
-					                        </span>
-					                     </td>
-					                  </tr>
-					               </tbody>
-					            </table>
-					         </td>
-					      </tr>
-					   </tbody>
-					</table>
-					</form>
-					</p>
-			</div>
-			
+				    <div class="container">
+				        <div class="row">
+				            <div class="col-sm-12">
+				                <div class="row">
+				                    <div class="col-sm-6">
+				                        <input id="id94" name="yearradio" value="1" checked="checked" type="radio">
+				                        Every
+				                        <select name="yeareverymonth" id="id95" class="form-select">
+				                            <option selected="selected" value="1">January</option>
+				                            <option value="2">February</option>
+				                            <option value="3">March</option>
+				                            <option value="4">April</option>
+				                            <option value="5">May</option>
+				                            <option value="6">June</option>
+				                            <option value="7">July</option>
+				                            <option value="8">August</option>
+				                            <option value="9">September</option>
+				                            <option value="10">October</option>
+				                            <option value="11">November</option>
+				                            <option value="12">December</option>
+				                        </select>
+				                    </div>
+				                    <div class="col-sm-6 pt-4">
+				                    	<input value="1" name="yeareverymonthday" class="digits yearradio1 form-control" min="1" max="31" type="text">
+				                    </div>
+				                </div>
+				                <div class="row">
+				                    <div class="col-sm-6">
+				                        <input id="id97" name="yearradio" value="2" type="radio">
+				                        The
+				                        <select name="yeareveryweeknumber" id="id98" class="form-select">
+				                            <option selected="selected" value="1">First</option>
+				                            <option value="2">Second</option>
+				                            <option value="3">Third</option>
+				                            <option value="4">Fourth</option>
+				                        </select>
+				                      </div>
+				                      <div class="col-sm-6 pt-4">
+				                        <select name="yeareveryweekname" id="id99" class="form-select">
+				                            <option selected="selected" value="MON">Monday</option>
+				                            <option value="TUE">Tuesday</option>
+				                            <option value="WED">Wednesday</option>
+				                            <option value="THU">Thursday</option>
+				                            <option value="FRI">Friday</option>
+				                            <option value="SAT">Saturday</option>
+				                            <option value="SUN">Sunday</option>
+				                        </select>
+				                      </div>
+				                      <div class="col-sm-6">
+				                        of
+				                        <select name="yeareverymonthname" id="id9a" class="form-select">
+				                            <option selected="selected" value="1">January</option>
+				                            <option value="2">February</option>
+				                            <option value="3">March</option>
+				                            <option value="4">April</option>
+				                            <option value="5">May</option>
+				                            <option value="6">June</option>
+				                            <option value="7">July</option>
+				                            <option value="8">August</option>
+				                            <option value="9">September</option>
+				                            <option value="10">October</option>
+				                            <option value="11">November</option>
+				                            <option value="12">December</option>
+				                        </select>
+				                       </div>
+				                    </div>
+				                </div>
+				                <div class="row">
+				                    <div class="col-sm-12">
+				                    <br>
+				                        Start time
+				                    </div>
+				                    <div class="col-sm-6">
+				                        <select name="yearstarttimehour" class="form-select">
+				                            <% for(int i=0;i<24; i++){ 
+				                            String selected = "";
+				                            String value = "";
+				                            if(i <10) value = "0"+i;
+				                            else value = i+"";
+				                            if(i ==12) selected = "selected = selected";
+				                            %>
+				                            <option value="<%=i %>" <%=selected %>><%=value %></option>
+				                            <% } %>
+				                        </select>
+				                    </div>
+				                    <div class="col-sm-6">
+				                        <select name="yearstarttimeminute" class="form-select">
+				                            <% for(int i=0;i<60; i++){ 
+				                            String selected = "";
+				                            String value = "";
+				                            if(i <10) value = "0"+i;
+				                            else value = i+"";
+				                            if(i ==0) selected = "selected = selected";
+				                            %>
+				                            <option value="<%=i %>" <%=selected %>><%=value %></option>
+				                            <% } %>
+				                        </select>
+				                    </div>
+				                </div>
+				            </div>
+				        </div>
+				    </div>
+				</form>
+			</div>	
 		</div>
-		 		
-		<br />
 		<br />
 		<form id="cron-fm" onsuccess="onSuccessExecuteCron" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>cronExpression" value="" />
@@ -522,39 +440,51 @@
 		</form>
 </fieldset>
 <div class="resultDiv" style="display:none">
-<fieldset>
-	<legend>Result</legend>
-	<table class="resultTable">
-		<tbody>
-		<tr>
-			<td><label>Cron format </label></td>
-			<td> <b><span id="expression"></span></b></td>
-		</tr>
-		<tr>
-			<td><label>Cron description </label></td>
-			<td> <span id="crondescription"></span></td>
-		</tr>
-		<tr>
-			<td><label>Start time </label></td>
-			<td><span id="startdate"></span></td>
-		</tr>
-		<tr>
-			<td valign="top"><label>Next scheduled dates </label></td>
-			<td><span id="nextfiredates"></span> </td>
-		</tr>
-		</tbody>
-	</table>
-	<input type="hidden" id="finalExpression" value="" />
-	<input type="hidden" id="finalExpressionDescription" value="" />
-</fieldset>
+    <fieldset>
+        <legend>Result</legend>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Cron format</label>
+            </div>
+            <div class="col-md-6">
+                <b><span id="expression"></span></b>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Cron description</label>
+            </div>
+            <div class="col-md-6">
+                <span id="crondescription"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Start time</label>
+            </div>
+            <div class="col-md-6">
+                <span id="startdate"></span>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6">
+                <label>Next scheduled dates</label>
+            </div>
+            <div class="col-md-6">
+                <span id="nextfiredates"></span>
+            </div>
+        </div>
+        <input type="hidden" id="finalExpression" value="" />
+        <input type="hidden" id="finalExpressionDescription" value="" />
+    </fieldset>
 </div>
-</div>
+
 <% 	if(popupMode) { %>
 	<hr>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
-			<input type="button" value="Select and Close" class="add-button" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
+			<input type="button" value="Select and Close" class="add-button float-right" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
 	<% 	} %>
-	<input type="button" value="Close" id="cancel-button" onClick="closePopup('cronDialog');">
+	<input type="button" value="Close" class="float-right" id="cancel-button" onClick="closePopup('cronDialog');">
 <%	} %>
 <script type="text/javascript">
 	$(document).ready(function(){
