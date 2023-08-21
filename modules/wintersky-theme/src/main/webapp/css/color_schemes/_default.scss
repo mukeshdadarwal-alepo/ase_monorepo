@@ -1412,3 +1412,13 @@ input.dateTime  {
     border-color: var(--error-color) ;
     background-color: var(--error-color) ;
 }
+
+@media (max-width: 991.98px) {
+    .systeminformation.aleposewrapper .container-md,.systeminformation.aleposewrapper .container-sm,.systeminformation.aleposewrapper .container, .homepage.aleposewrapper .container-md,.homepage.aleposewrapper .container-sm,.homepage.aleposewrapper .container {
+        max-width: 100%;
+    }
+}
+
+.aleposewrapper fieldset.no-show{
+    border: none !important;
+}

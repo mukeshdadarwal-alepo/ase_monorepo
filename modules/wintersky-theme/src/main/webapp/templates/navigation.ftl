@@ -2,8 +2,8 @@
 <button aria-controls="navigationCollapse" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler navbar-toggler-right" data-target="#navigationCollapse" data-toggle="liferay-collapse" type="button">
 <span class="navbar-toggler-icon"></span>
 </button>
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark" id="main_navbar">
-   <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <nav class="navbar navbar-expand-lg flex-nowrap navbar-dark" id="main_navbar">
+        <div class="collapse navbar-collapse" id="navigationCollapse">
       <ul class="navbar-nav mr-auto">
         <#list nav_items as nav_item>
             <#assign
