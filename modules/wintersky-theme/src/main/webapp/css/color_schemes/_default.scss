@@ -1438,3 +1438,7 @@ input.dateTime  {
 .aleposewrapper fieldset.no-show{
     border: none !important;
 }
+
+.aleposewrapper .sw-theme-arrows>.nav .nav-link.done {
+    color: var(--nav-text-color) !important;
+}
