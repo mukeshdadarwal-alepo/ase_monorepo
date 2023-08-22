@@ -164,7 +164,7 @@
 			url = url.replace("provisionigDate", dateOfProvisioning);
 			url = url.replace("userIndex", userIndex);
 		}
-		modalPopup('Execute Provisioning',url);
+		modalPopup('EXECUTE_PROVISIONING',url, 600, 630);
 		return false;
 	}
 	function provisioningStatus(data)
