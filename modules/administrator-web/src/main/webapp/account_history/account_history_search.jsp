@@ -1,12 +1,8 @@
 <%@ include file="../init.jsp" %>
 //TODO : Resolve common dependancy
  <% 
-    boolean isFromCust360 = false;
- 
-    if (request.getParameter("isFromCust360")!= null){
-	       isFromCust360 = true;
-	}
-	
+    boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
+ 	
  	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
  	String opearionsList = configMap.get("HideOpearionEvents");
  	List<String> listOperationsEvent = new ArrayList<String>();
