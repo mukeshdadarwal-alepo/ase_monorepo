@@ -617,7 +617,7 @@ padding-top: 20px;
 }
 
 .aleposewrapper a ,.notificationwrapper a , .login-container a {
-    color: var(--alepo-btn-primary-background-color);
+    color: var(--alepo-btn-primary-background-color) !important;
     font-weight: 500;
 }
 
