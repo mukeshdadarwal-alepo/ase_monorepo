@@ -67,7 +67,7 @@ jQuery(document).ready(function() {
 		entityClass=""
 		hidddenColumnsIndex="0"
 		sortedColumnIndex="0,1,2,4,5,6"
-		aaSorting="[[ 0, 'asc' ],[ 1, 'asc' ],[ 2, 'asc' ],[ 4, 'asc' ],[ 5, 'asc' ],[ 6, 'asc' ]]" 
+		aaSorting="[[ 1, 'desc' ]]" 
 		addVisible="false" 
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
@@ -100,9 +100,9 @@ jQuery(document).ready(function() {
  			return '';
 		</fnrender>
 		<fnrender columnIndex="7">
-			return '<a href="' + addDetailLink(row['actionLogIndex'])+ '"> Details  </a>';
+			return '<a href="' + addDetailLink(row['actionLogIndex'])+ '"> <liferay-ui:message key="AUDIT_TRAIL_DETAILS"/>  </a>';
 		</fnrender>
 		<fnrender columnIndex="8">
-			return '<a href="' + addHistoryLink(row['actionLogIndex'])+ '"> History</a>';
+			return '<a href="' + addHistoryLink(row['actionLogIndex'])+ '"> <liferay-ui:message key="AUDIT_TRAIL_HISTORY"/></a>';
 		</fnrender>
 	</alepo-datatable:datatable>
