@@ -190,7 +190,8 @@ public class ScriptExecutor
                         .collect(Collectors.toMap(map -> map.getKey(), map -> map.getValue().replace("@@TO_BE_REPLACED:", "")));
                 //
                 Map<String, Object> entityMap = getEntityMapForPostListenerParsing(provisioningVO, mapToBeParsed);
-                //
+                // Change for optimizing the entity processing
+                Map<String, Map<String, Object>> mapOfEntityObjectAsMap = util.getMapOfEntityObjectAsMap(entityMap);
                 for (Entry<String, String> entry : mapToBeParsed.entrySet())
                 {
                     logger.info("Provisioning Parameter TO Be Parsed: " + entry.getKey() + " : " + entry.getValue());
@@ -201,7 +202,7 @@ public class ScriptExecutor
                     String defaultValue = dbStoreEntityAndColumn.length > 2 ? dbStoreEntityAndColumn[2] : StringPool.BLANK;
                     //
                     util.entityWiseMapProcessing(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap,
-                            provisioningVO.getProvisioningParameterMap(), true);
+                            provisioningVO.getProvisioningParameterMap(), true, mapOfEntityObjectAsMap);
                 }
             }
         }
