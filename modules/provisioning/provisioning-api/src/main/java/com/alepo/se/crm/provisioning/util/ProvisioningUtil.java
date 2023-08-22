@@ -363,7 +363,9 @@ public class ProvisioningUtil
             }
             else
             {
-                value = String.valueOf(objectAsMap.get(dbStoreColumn));
+                value = GetterUtil.getString(
+                        objectAsMap.get(dbStoreColumn) == null ? objectAsMap.get("ENC" + dbStoreColumn) : objectAsMap.get(dbStoreColumn),
+                        defaultValue);
             }
             logger.info("Getting value for " + dbStoreEntity + "." + dbStoreColumn + " Got " + value);
             return value;
