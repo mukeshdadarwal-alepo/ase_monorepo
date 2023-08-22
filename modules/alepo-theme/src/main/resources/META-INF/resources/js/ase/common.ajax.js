@@ -247,22 +247,22 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 	    		}*/
 	    		
 			}catch(err){
-				
+				console.error('Error occurred ',err);
 			}
 		},
 		error : function(error) {
-			clearAlert();
-			showErrorAlert(formId, data.statusText);
-			$('#' + formId).find('.actions').html(actionHTML);
-			
 			try
     		{
+				clearAlert();
+				showErrorAlert(formId, data.statusText);
+				$('#' + formId).find('.actions').html(actionHTML);
+				
     			if(onErrorCallBack){
     				onErrorCallBack(error);
     			}
     		}
     		catch(err){
-    			
+    			console.error('Error occurred ',err);
     		}
 		}
 	});
