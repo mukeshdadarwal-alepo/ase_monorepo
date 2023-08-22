@@ -18,9 +18,9 @@ public class MDCHelper
     public static String SUBSCRIBER_ID = "subscriberId";
     public static String REQUEST_ID = "RequestId";
     //
-    private static String USER_INDEX = "userIndex";
-    private static String USER_ID = "userId";
-    private static String TRANSACTION_ID = "transactionId";
+    public static String USER_INDEX = "userIndex";
+    public static String USER_ID = "userId";
+    public static String TRANSACTION_ID = "transactionId";
 
 
     public static void putMDCValuesInContext(Map<String, Object> context)
