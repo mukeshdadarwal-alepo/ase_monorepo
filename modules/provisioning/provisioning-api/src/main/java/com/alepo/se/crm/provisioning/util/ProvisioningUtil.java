@@ -49,6 +49,7 @@ import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -353,43 +354,27 @@ public class ProvisioningUtil
     private String getEntityWiseParameterValue(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
             Map<String, Object> entityMap, Map<String, Map<String, Object>> mapOfEntityObjectAsMap)
     {
+        String value = defaultValue;
         try
         {
-            String value = StringPool.BLANK;
-            Map<String, Object> objectAsMap = mapOfEntityObjectAsMap.get(dbStoreEntity);
-            if (objectAsMap.get(dbStoreColumn) instanceof Date && StringUtils.isNotEmpty(provisioningTargets.getDateFormat()))
+            Map<String, Object> objectAsMap = mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap());
+            Object columnValue = objectAsMap.get(dbStoreColumn);
+            if (columnValue instanceof Date && !provisioningTargets.getDateFormat().isEmpty())
             {
-                logger.debug("Parsing Date Object According To Configured In Provisioning Target.");
-                try
-                {
-                    DateFormat dateFormat = new SimpleDateFormat(provisioningTargets.getDateFormat());
-                    Date date = (Date) objectAsMap.get(dbStoreColumn);
-                    value = dateFormat.format(date);
-                }
-                catch (IllegalArgumentException e)
-                {
-                    value = String.valueOf(objectAsMap.get(dbStoreColumn));
-                }
+                DateFormat dateFormat = new SimpleDateFormat(provisioningTargets.getDateFormat());
+                value = dateFormat.format((Date) columnValue);
             }
             else
             {
-                if (objectAsMap.get(dbStoreColumn) instanceof Boolean)
-                {
-                    value = GetterUtil.getString(String.valueOf(objectAsMap.get(dbStoreColumn)), defaultValue);
-                }
-                else
-                {
-                    value = GetterUtil.getString(objectAsMap.get(dbStoreColumn), defaultValue);
-                }
+                value = columnValue != null ? columnValue.toString() : defaultValue;
             }
             logger.info("Getting value for " + dbStoreEntity + "." + dbStoreColumn + " Got " + value);
-            return value;
         }
         catch (Exception e)
         {
             logger.warn("Valid value not found, assigning a default value !");
-            return defaultValue;
         }
+        return value;
     }
 
 
@@ -607,35 +592,36 @@ public class ProvisioningUtil
 
     public Map<String, Object> getObjectPropertiesAsMap(Object obj)
     {
-        Map<String, Object> modelAttributes = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        try
+        Map<String, Object> modelAttributes = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        if (obj instanceof BaseModel)
         {
             BaseModel<?> model = (BaseModel<?>) obj;
-            for (Entry<String, Object> entry : model.getModelAttributes().entrySet())
+            Map<String, Object> attributes = model.getModelAttributes();
+            for (Entry<String, Object> entry : attributes.entrySet())
             {
-                try
+                String key = entry.getKey();
+                Object value = entry.getValue();
+                if (key.startsWith("encrypted"))
                 {
-                    if (entry.getKey().startsWith("encrypted"))
+                    String columnKey = key.replace("encrypted", "");
+                    String getterName = "get" + columnKey;
+                    try
                     {
-                        String columnKey = entry.getKey().replace("encrypted", StringPool.BLANK);
-                        Method method = model.getModelClass().getMethod("get" + columnKey);
-                        modelAttributes.put(columnKey, method.invoke(obj));
+                        Method method = model.getModelClass().getMethod(getterName);
+                        Object propertyValue = method.invoke(obj);
+                        modelAttributes.put(columnKey, propertyValue);
                     }
-                    else
+                    catch (Exception e)
                     {
-                        modelAttributes.put(entry.getKey(), entry.getValue());
+                        logger.warn("Error occurred while getting value: " + e.getMessage());
                     }
                 }
-                catch (Exception e)
+                else
                 {
-                    logger.warn("Error occurred while getting value :" + e.getMessage());
+                    modelAttributes.put(key, value);
                 }
             }
-            return modelAttributes;
         }
-        catch (Exception e)
-        {
-            return null;
-        }
+        return modelAttributes;
     }
 }
