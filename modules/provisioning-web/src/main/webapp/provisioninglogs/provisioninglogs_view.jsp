@@ -24,138 +24,12 @@
 	for(ProvisioningTargets provTargets : provisioningTargetsList) 
 	{
 	    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
-	}    
+	}
+	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
 %>
 <script type="text/javascript">
-	$(document).ready(function() {
-		// Add event listener for opening and closing details
-		$('#oTableProvisioningLogs-table tbody').on('click', 'td.dt-control', function() {
-			var tr = $(this).closest('tr');
-			var row = oTableProvisioningLogs.row(tr);
 	
-			if (row.child.isShown()) {
-				// This row is already open - close it
-				row.child.hide();
-				tr.removeClass('shown');
-			} else {
-				// Open this row
-				row.child(getTable(row.data())).show();
-				tr.addClass('shown');
-				loadDataTable(row.data());
-			}
-		});
-	});
 
-	function loadDataTable(row){
-		console.log('row:',row);
-
-		oTableProvisioningRetryLogTable = jQuery('#alepo-provisioningretrylog-table-'+row['userIndex']).DataTable({
-	        'processing': true,
-	        'serverSide': true,
-	        'colReorder': true,
-	        'pagingType': 'full_numbers',
-	        'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
-	        'autoWidth': false,
-	        'sTaglibTable': 'true',
-	        'ajax': {
-	            'url': '<%=cleanResourceURL.toString()%>',
-	            'type': 'POST',
-	            'data': function(data, callback) {
-	            	console.log('data:',data);
-	                data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
-	                //var search = getSearchCriteria('oTableBankTypes-search');
-	                data['queryId'] = 'provisioningretrylog.list';
-	                return data;
-	            }
-	        },
-	        'drawCallback': function(settings) {
-	        	loadInnerDatatableCss();
-	            var api = this.api();
-	        },
-	        'columnDefs': [{
-	            'targets': 0,
-	            'visible': true,
-	            'orderable': false
-	        },{
-	            'targets': 1,
-	            'visible': true,
-	            'orderable': true
-	        },{
-	            'targets': 2,
-	            'visible': true,
-	            'orderable': true
-	        }],
-			'columns': [{
-	            'data': 'dateOfProvisioning',
-	            'name': '[d]table.ProvisioningRetryLogs.dateOfProvisioning',
-	            'title': 'ProvisioningRetryLogs_dateOfProvisioning'
-	        },
-	        {
-	            'data': 'screenName',
-	            'name': 'table.user_.screenName',
-	            'title': 'user_screenName'
-	        },
-	        {
-	            'data': 'command',
-	            'name': 'table.ProvisioningRetryLogs.command',
-	            'title': 'ProvisioningRetryLogs_command',
-	            "render": function(data, type, row) {
-	                return data.substring(0, 100);
-	            }
-	        }]
-	    });
-	}
-	
-	function getTable(row){
-	  var str ="";
-	  str = str+"<table id='alepo-provisioningretrylog-table-"+row['userIndex']+"' class='display' >";
-	  str = str+"<thead>";
-	  str = str+"	<tr class='portlet-section-header results-header'>";
-	  	str = str+"<th>";
-		str = str+"<liferay-ui:message key='PROVISIONINGLOGS_PROVISIONEDDATE' />";
-		str = str+"</th>";
-		str = str+"<th>";
-		str = str+"<liferay-ui:message key='PROVISIONINGLOGS_RETRIEDBY' />";
-		str = str+"</th>";
-		str = str+"<th>";
-		str = str+"<liferay-ui:message key='PROVISIONINGLOGS_COMMAND' />";
-		str = str+"</th>";
-		str = str+"</tr>";
-		str = str+"</thead>";
-		str = str+"<tbody>";
-		str = str+"<tr class='odd'>";
-		str = str+"<td colspan='14' class='dataTables_empty' >Loading data from server</td>";
-		str = str+"</tr>";
-		str = str+"</tbody>";
-		str = str+"</table>";
-		return str;
-	}
-	
-	function fnFormatProvisioningLogsDetails(row) {
-		// `d` is the original data object for the row
-		var str ="";
-		  str = str+"<table id='alepo-provisioningretrylog-table-"+userIndex+"' class='display' >";
-		  str = str+"<thead>";
-		  str = str+"	<tr class='portlet-section-header results-header'>";
-		  	str = str+"<th>";
-			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_PROVISIONEDDATE' />";
-			str = str+"</th>";
-			str = str+"<th>";
-			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_RETRIEDBY' />";
-			str = str+"</th>";
-			str = str+"<th>";
-			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_COMMAND' />";
-			str = str+"</th>";
-			str = str+"</tr>";
-			str = str+"</thead>";
-			str = str+"<tbody>";
-			str = str+"<tr class='odd'>";
-			str = str+"<td colspan='14' class='dataTables_empty' >Loading data from server</td>";
-			str = str+"</tr>";
-			str = str+"</tbody>";
-			str = str+"</table>";
-			return str;
-	}
 	function editURL(recordId,dateOfProvisioning,userIndex)
 	{
 		var url='<%=editURL%>';
@@ -199,7 +73,6 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningLogs"	
 	datatableColumns="
-		null,
 		table.ProvisioningLogs.provisioningLogIndex,
 		table.ProvisioningLogs.provisioningLogIdentifier,
 		table.userId,
@@ -239,19 +112,25 @@
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.provisioningTargetIndex">
             eq=Equals
     </searchColumnCriterias>
-	<fnrender columnIndex="3">
+    <searchColumnValues columnName="table.ProvisioningLogs.errorCode">
+          <%=errorCodeOption %>
+	 </searchColumnValues>
+	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
+            eq=Equals
+    </searchColumnCriterias>
+	<fnrender columnIndex="2">
 		if(row['errorCode'] == 0){
-			return '<div style="width:320px;word-wrap:break-word">'+row['command'].substring(0, 50)+'</div>';
+			return '<div style="width:320px;word-wrap:break-word"> Provisioning Successful - Subscriber :'+ row['userId']+'</div>';
 		}
-		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word">'+row['command'].substring(0, 50) + '</div></a>';
+		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word"> Retry Failed Provisioning - Subscriber :'+ row['userId']+ '</div></a>';
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="5">
 		if(row['userId']==""){
 			return 'Manual Provisioning';
 		}
 		return 'UserId : '+row['userId'];
 	</fnrender>
-	<fnrender columnIndex="11">
+	<fnrender columnIndex="10">
 		return provisioningStatus(row['errorCode']);
 	</fnrender>	
 	<rowGroupingJS columnName="userId">
