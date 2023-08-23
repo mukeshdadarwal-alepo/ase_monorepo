@@ -1442,3 +1442,15 @@ input.dateTime  {
 .aleposewrapper .sw-theme-arrows>.nav .nav-link.done {
     color: var(--nav-text-color) !important;
 }
+
+.aleposewrapper .customer-search-input-group {
+    min-width: 7em !important;
+} 
+
+.aleposewrapper .customer-search-select{
+    min-width: 10em !important;
+}
+.aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item) {
+    color: var(--alepo-btn-primary-color) !important;
+
+}
