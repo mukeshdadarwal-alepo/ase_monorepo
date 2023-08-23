@@ -11,7 +11,7 @@ String searchColumns=StringPool.BLANK;
 String sortedColumnIndex=StringPool.BLANK;
 if(!isFromCust360){
 	queryId = "accounthistory_active.list";
-	datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,table.users.userId";
+	datatableColumns = "table.users.userId,[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId";
 	if(additionalColumns.length()>0){
 		datatableColumns += ","+additionalColumns;
 	}
@@ -20,7 +20,7 @@ if(!isFromCust360){
 	if(additionalColumns.length()>0){
 	    searchColumns += ","+additionalColumns;
 	}
-	sortedColumnIndex = "0,12";
+	sortedColumnIndex = "0,1";
 }
 else
 {
@@ -30,7 +30,8 @@ else
 	sortedColumnIndex = "0";
 }
 
-PortletURL summaryURL = renderResponse.createRenderURL(); 
+PortletURL summaryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 summaryURL.setParameter("mvcPath",  "/account_history/account_history_summary.jsp"); 
 summaryURL.setParameter("CMD", "summary"); 
 summaryURL.setWindowState(LiferayWindowState.POP_UP);
@@ -71,20 +72,17 @@ function fnFormatOperationHistoryActiveDetails(aData )
 {
 	var sOut = '';
 	sOut += '<table class="taglib-search-iterator" width="100%">';
-	sOut += '<tr>';			
-	sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['displayeventname']; + '</td>';
-	sOut += '</tr>';
 	sOut += '<tr>';
-	sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['commandname'] + '</td>';
+	sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['displayeventname'] + '</td>';
 	sOut += '</tr>';	
 	sOut += '<tr>';
-	sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['SOURCE'] + '</td>';
+	sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['commandname'] + '</td>';
 	sOut += '</tr>';		
 	sOut += '<tr>';
 	sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + aData['COMMENTS'] + '</td>';
 	sOut += '</tr>';
 	sOut += '<tr>';
-	sOut += '<td width="5%"><label><liferay-ui:message key="UPDATESUMMARY" /></label></td><td >' + aData['UPDATESUMMARY'] + '</td>';
+	sOut += '<td width="5%"><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['UPDATESUMMARY'] + '</td>';
 	sOut += '</tr>';
 	sOut += '</table>';
 	return sOut;
@@ -120,7 +118,7 @@ function userFilter(formId, data){
 	searchColumns="<%=searchColumns %>"
 	queryId="<%=queryId %>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
-	hidddenColumnsIndex="2,4,7,8,9,10,11"
+	hidddenColumnsIndex="4,7,8,9,11,12"
 	entityClass="<%=OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -128,14 +126,15 @@ function userFilter(formId, data){
 	sortedColumnIndex="<%=sortedColumnIndex %>"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
 	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10"
-	beforecallbackfunction="userFilter">
+	beforecallbackfunction="userFilter"
+	aaSorting="[[ 1, 'desc' ]]" >
 	<searchColumnValues columnName="table.OPERATIONSHISTORY.operationsEventIndex">
           <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	 </searchColumnValues>
-	<fnrender columnIndex="1">
+	<fnrender columnIndex="2">
 			return returnRenderURL(row['EVENTLOGINDEX'],row['UPDATESUMMARY']) ;
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="7">
 			return '<div style="max-width:100px; word-wrap: break-word;">' + row['COMMENTS'] +'</div>';
 	</fnrender>
 </alepo-datatable:datatable>
