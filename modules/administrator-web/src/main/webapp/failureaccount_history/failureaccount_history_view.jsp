@@ -45,12 +45,13 @@
 	queryId="failure_operations_hisotry.list" 	
 	languageKeyPrefix="OPERATIONSERRORHISTORY"
 	entityClass="<%=OperationsErrorHistory.class.getName()%>"
-	hidddenColumnsIndex="7,9,10"
+	hidddenColumnsIndex="7,8,10"
 	sortedColumnIndex="0,1,4,5,6,9" 
-	aaSorting="[[ 8, 'desc' ]]"
+	aaSorting="[[ 9, 'desc' ]]"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	defaultDate="0"
+	usePostMethod="true"
 	dataColumnToAddDefaultDateSerach="table.operationserrorhistory.eventdate" >
 	<fnrender columnIndex="3">
 		return '<div style="max-width:100px; word-wrap: break-word;">' + row['displayeventname'].replace(".0","") + '</div>';
@@ -73,13 +74,13 @@
 		var sOut = '';
 		sOut += '<table class="taglib-search-iterator" width="90%">';
 		sOut += '<tr>';			
-		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['displayeventname']; + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['operationerrormessage']; + '</td>';
 		sOut += '</tr>';
 		sOut += '<tr>';
-		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['commandname'] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['displayeventname'] + '</td>';
 		sOut += '</tr>';	
 		sOut += '<tr>';
-		sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['SOURCE'] + '</td>';
+		sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['commandname'] + '</td>';
 		sOut += '</tr>';		
 		sOut += '<tr>';
 		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + aData['COMMENTS'] + '</td>';
