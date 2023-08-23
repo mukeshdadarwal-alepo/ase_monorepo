@@ -58,27 +58,27 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
   <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="AUDIT_TRAIL_HISOTRY"/></h4>
   	<div class="alepo-card-body">
     	<div class="row px-4">
-			<div class="col-md-3 pb-2">
+			<div class="col-md-2 pb-2">
 					<label><liferay-ui:message key="AUDIT_TRAIL_RECORD_ID"/></label>
 			</div>
-			<div class="col-md-3 pb-2">
+			<div class="col-md-2 pb-2">
 					<%=recordId %>
 			</div>
 		</div>
 		<div class="row px-4">
-			<div class="col-md-3 pb-2">
+			<div class="col-md-2 pb-2">
 					<label><liferay-ui:message key="TABLE_NAME"/></label>
 			</div>
-			<div class="col-md-3 pb-2">
+			<div class="col-md-2 pb-2">
 					<%=tableName %>
 			</div>
 		</div>
-		<br/><br/>
+		<br/>
 		<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 			<input class="save-button" type="submit" value="<liferay-ui:message key='COMPARE_SELECTED_REVISIONS'/>" onclick="return checkCheckbox();">
 			<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>" onClick="location.href='<%=renderBackURL.toString()%>'">
 		</div>
-		<br/><br/>
+		<br/>
 		<table id="alepo-audittrail-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
