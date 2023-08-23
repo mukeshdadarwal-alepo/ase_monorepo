@@ -770,6 +770,10 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         {
             out.append(String.format("var search = getSearchCriteria('%s');", searchFormId));
             //
+            if (!StringUtils.isEmpty(getDefaultDateSetText()))
+            {
+                out.append(getDefaultDateSetText());
+            }
             out.append(
                     " data['searchColumns']  = searchColumns; data['searchValues']  =  searchValues; data['searchConditions']  =  searchConditions;");
             // Adding function for date range restriction
