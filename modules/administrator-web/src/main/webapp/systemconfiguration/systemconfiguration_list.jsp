@@ -63,7 +63,7 @@
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
 		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
-				+ '\' ,450,700)"';
+				+ '\' ,650,550)"';
 		return "<a href='javascript:;;' "+return_url +"><i class='fa-regular fa-clone'></i>"
 				+ "</a>";
 	}
