@@ -712,18 +712,24 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						success:    function(data) {
 							clearAlert();
 							if (isSucceeded(data.statusCode)) {
-								showSuccessAlert(boundary, data.statusText);
+								if(extendSuccessAction){
+									try
+						    		{
+						    			onSuccessExecute(data);
+						    		}
+						    		catch(err){
+						    		}
+								}else if(onSuccessCallBack){
+									onSuccessCallBack(data);
+								}
+								else{
+									showSuccessAlert(boundary, data.statusText);	
+								}
+								
 							} else {
 								showErrorAlert(boundary, data.statusText);
 							}
 							oTable.draw(true);
-							try
-				    		{
-				    			onSuccessExecute(data);
-				    		}
-				    		catch(err){
-				    		}
-                            
 							$(boundary).find('.actions').html(actionHTML);
 							$('#delete-button').css('display', 'none');
 				   	   		$('.delete-button').css('display', 'none');
