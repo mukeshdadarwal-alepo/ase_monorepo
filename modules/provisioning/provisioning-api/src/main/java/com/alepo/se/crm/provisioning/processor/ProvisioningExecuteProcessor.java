@@ -242,7 +242,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         //
         ProvisioningCommandVO provisioningCommandVO = createProvisioningCommandVOForRetry(provisioningTarget, provisioningLog,
                 provisioningParameterMap, scriptFilePath);
-        // As this is the manual retry request we are setting it as sync forcefully.
+        // As this is the manual retry request, we are setting it as sync forcefully.
         IExecutor executor = ExecutorFactory.getInstance(false);
         executor.execute(provisioningCommandVO);
     }
