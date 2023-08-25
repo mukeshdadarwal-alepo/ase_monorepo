@@ -880,7 +880,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 }
 
 
-function submitAjaxAction(actionURL, formId,extendSuccessAction){
+function submitAjaxAction(actionURL, formId, extendSuccessAction, onSuccessCallBack){
 	var actionHTML;
 	$.ajax( {
 		"dataType": 'json',
