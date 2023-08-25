@@ -54,7 +54,7 @@
 		var renderURL = '<%=editURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',450,660)"';
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550)"';
 		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
 	}
 	function returnCloneURL(dataValue, displayValue)
@@ -63,7 +63,7 @@
 		renderURL.replace("recId_value", dataValue);
 		var popup_url = renderURL.replace("recId_value", dataValue);
 		var return_url = 'onclick="modalPopup(\'Clone\',\'' + popup_url
-				+ '\' ,450,700)"';
+				+ '\' ,650,550)"';
 		return "<a href='javascript:;;' "+return_url +"><i class='fa-regular fa-clone'></i>"
 				+ "</a>";
 	}
@@ -99,7 +99,7 @@
 		}		
 	}
 	function updateGroup(elem){
-		modalPopup('Update','<%=groupURL%>&configGroup='+elem);
+		modalPopup('Update','<%=groupURL%>&configGroup='+elem,500,570);
 		event.stopPropagation();
 		return false;
 	}
@@ -169,7 +169,7 @@
 	updateMvcPath="/systemconfiguration/systemconfiguration_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ],[ 8, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="true" 
-	popupWidthHeight = "650,450">
+	popupWidthHeight = "650,550">
 	<searchColumnValues columnName="table.b.subSystemIndex">
           <%=SearchCriteriasHelper.getCriteriaByList(subSystemsList, "subSystemIndex", "subSystemId")%>
 	 </searchColumnValues>
