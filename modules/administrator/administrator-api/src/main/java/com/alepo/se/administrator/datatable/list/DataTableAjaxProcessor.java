@@ -279,7 +279,7 @@ public class DataTableAjaxProcessor
         String criteria = "1=1";
         resultQuery = isDbType ? resultQuery.replaceAll("WHERE_CLAUSE", criteria) : resultQuery;
         String advancedCriteria = getAdvancedSearchCriteria(request, columns, criteria);
-        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true))
+        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true) && ParamUtil.getInteger(request, "draw") == 1)
         {
             logger.info("No advanced Search Criteria Present - DISPLAY ALL  is false.. Nothing will be displayed");
             return null;
