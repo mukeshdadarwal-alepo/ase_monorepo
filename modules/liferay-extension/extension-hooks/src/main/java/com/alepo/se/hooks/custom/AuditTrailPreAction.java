@@ -37,11 +37,6 @@ public class AuditTrailPreAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        Set<Entry<String, String[]>> entrySet = lifecycleEvent.getRequest().getParameterMap().entrySet();
-        for (Entry<String, String[]> entry : entrySet)
-        {
-            _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
-        }
         ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
         _log.trace("ThemeDisplay IsSignedIn : " + themeDisplay.isSignedIn() + " : current path " + lifecycleEvent.getRequest().getPathInfo());
         try
