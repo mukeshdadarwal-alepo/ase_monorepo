@@ -11,10 +11,12 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
@@ -37,8 +39,31 @@ public class AuditTrailHelper
     static Log logger = LogFactoryUtil.getLog(AuditTrailHelper.class);
     /** The instance. */
     private static AuditTrailHelper instance = new AuditTrailHelper();
+    /** Tables to skip action log */
+    private static List<String> defaultSkipTableNames = new ArrayList<>();
+    private static List<String> skipTableList = new ArrayList<>();
 
-
+    
+    private AuditTrailHelper()
+    {
+    	try
+        {
+            defaultSkipTableNames = Arrays.asList("ACTIONLOG", "OPERATIONSHISTORY", "OPERATIONSERRORHISTORY", "CONFIGURATIONS",
+                    "BATCHIMPORTEDRECORDS", "BATCHIMPORTFILES", "STOCKTRANSFERNOTES", "STOCKTRANSFERITEMS", "NOTIFICATIONS", "WEBPAYMENTLOGS",
+                    "WEBPAYMENTRETRYRESPONSE", "PACKAGEADVISORLOG", "PACKAGEADVISORACTIVITYLOG", "PROVISIONINGRETRYLOGS", "PROVISIONINGLOGS",
+                    "LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY", "TROUBLETICKETSHISTORY", "ENTITYLOCKS",
+                    "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER", "USERBANKLOG");
+            //
+            skipTableList = Arrays.asList(GetterUtil.getString(SystemConfigurationsLocalServiceUtil
+                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail")).split(","));
+            //
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in setting table names to skip audit trail: " + ex.getMessage());
+        }
+    }
+    
     /**
      * Returns the single instance of audit trail helper.
      * 
@@ -137,26 +162,33 @@ public class AuditTrailHelper
      */
     public void addActionLog(int operation, Object obj)
     {
+    	String stringObject = StringPool.BLANK;
         try
         {
             String tableName = (String) obj.getClass().getField("TABLE_NAME").get(obj);
-            if (canSkipToAuditLog(tableName))
+            if (!canSkipToAuditLog(tableName))
             {
+            	logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.trace("Audit Information = operation: :" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                //
+                stringObject = getActionLogDataAsJSONString(obj);
+                //
                 ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
                 actionLog.setActionTime(new Date());
                 actionLog.setOperation(operation);
-                actionLog.setActionLogData(getActionLogDataAsJSONString(obj));
+                actionLog.setActionLogData(stringObject);
                 actionLog.setTableName(tableName);
                 actionLog.setRecordId(getRecordId(obj, tableName));
                 actionLog.setIPAddress(getRemoteIP());
                 actionLog.setUserId(UserObjectThreadLocal.getObject().getUser().getScreenName());
-                // AuditTrailThreadLocal.getThreadObect().add(actionLog);
+                ActionLogLocalServiceUtil.addActionLog(actionLog);
             }
         }
         catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException | NoSuchMethodException
                 | InvocationTargetException e)
         {
-            logger.debug("Exception : " + e.getMessage());
+        	logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
+            logger.debug("With error : " + e.getMessage());
         }
     }
 
@@ -232,9 +264,17 @@ public class AuditTrailHelper
      */
     private static boolean canSkipToAuditLog(String tableName)
     {
-        String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil
-                .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(",");
-        List<String> skipTableList = Arrays.asList(systemConfigurationValues);
-        return !skipTableList.contains(tableName);
+    	return getDefaultSkipTableNames().contains(tableName.toUpperCase())
+                || getSkipTableList().contains(tableName.toUpperCase()) || getSkipTableList().contains(tableName.toLowerCase());
+    }
+    
+    public static List<String> getDefaultSkipTableNames()
+    {
+        return defaultSkipTableNames;
+    }
+    
+    public static List<String> getSkipTableList()
+    {
+        return skipTableList;
     }
 }
