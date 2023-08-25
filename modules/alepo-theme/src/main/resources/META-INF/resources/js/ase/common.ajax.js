@@ -648,7 +648,7 @@ function confirmAndDeleteMultiple(url, oTable) {
 }
 
 
-function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
+function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName, extendSuccessAction, onSuccessCallBack) {
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
@@ -880,7 +880,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 }
 
 
-function submitAjaxAction(actionURL, formId,extendSuccessAction){
+function submitAjaxAction(actionURL, formId, extendSuccessAction, onSuccessCallBack){
 	var actionHTML;
 	$.ajax( {
 		"dataType": 'json',
