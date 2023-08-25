@@ -83,7 +83,6 @@ public class GenericPortlet extends MVCPortlet
         JSONObject obj = JSONFactoryUtil.createJSONObject();
         PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
         String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
-        logger.info("Initializing request processing for command : " + cmd);
         try
         {
             Class<?> entityClass = getEntityClass(actionRequest);
@@ -94,7 +93,6 @@ public class GenericPortlet extends MVCPortlet
             setJsonResponseEntity(actionResponseClass, obj);
             setJsonResponseAdditionalAttributes(actionResponseClass, obj);
             AuditTrailPostListener.genericActionAudit(cmd, parameterMap, actionResponseClass);
-            logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
             actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
         }
         catch (InvocationTargetException ie)
@@ -326,27 +324,7 @@ public class GenericPortlet extends MVCPortlet
     {
         ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
         themeDisplay.setIncludePortletCssJs(true);
-        //
-        // Layout layout = ((Layout) request.getAttribute(WebKeys.LAYOUT));
-        //
-        long plid = themeDisplay.getPlid();
-        String portletId = themeDisplay.getPortletDisplay().getId();
-        String portletName = themeDisplay.getPortletDisplay().getPortletName();
-        String portletInstanceId = themeDisplay.getPortletDisplay().getInstanceId();
-        _log.info("portletId:" + portletId);
-        _log.info("portletName :" + portletName);
-        _log.info(" portletInstanceId :" + portletInstanceId);
-        // set service bean
-        // request.setAttribute("fooLocalService", "fooLocalService");
-        String portletContextName = request.getPortletContext().getPortletContextName();
-        String portletResource = ParamUtil.getString(request, "portletResource");
-        _log.info("GenericPortlet render" + plid + " portletResource. :" + portletResource + " portletContextName :" + portletContextName);
-        if (_log.isInfoEnabled())
-        {
-            _log.info("GenericPortlet render" + plid);
-        }
         renderSpecific(request, response);
-        // super.render(request, response);
     }
 
 
