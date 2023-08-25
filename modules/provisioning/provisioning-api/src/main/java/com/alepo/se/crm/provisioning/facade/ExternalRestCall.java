@@ -377,8 +377,8 @@ public class ExternalRestCall
             try
             {
                 // TODO:CRM - List result to be checked
-                List<Object> list = (List) CorrelationIdsLocalServiceUtil.dynamicQuery()
-                        .add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)).list();
+                List<Object> list = (List) CorrelationIdsLocalServiceUtil.dynamicQuery(
+                        CorrelationIdsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)));
                 logger.debug("list of correlations Id : " + list);
                 if (!list.isEmpty())
                 {
@@ -401,7 +401,7 @@ public class ExternalRestCall
             Integer userindex = 0;
             try
             {
-                userindex = (Integer) response.getResponseObject().get("userIndex");
+                userindex = GetterUtil.getInteger(response.getResponseObject().get("userIndex"));
                 resourceURL = resourceURL + "/userindex/" + userindex + "/userid";
             }
             catch (JSONException e)

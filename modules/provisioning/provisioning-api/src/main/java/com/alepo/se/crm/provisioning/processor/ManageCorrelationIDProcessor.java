@@ -10,10 +10,16 @@ import com.alepo.se.crm.provisioning.service.persistence.CorrelationIdsPK;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.sql.BatchUpdateException;
+import java.sql.SQLException;
+
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -21,6 +27,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
  * The class ProvisioningExecuteProcessor executes the provisioning processor and
  * populates response for every action.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ManageCorrelationIDProcessor extends RequestProcessor
 {
 
@@ -58,14 +65,15 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
         DelegateResponse response = DelegateResponse.createResponse();
         CorrelationIdsPK correlationIdsPK = new CorrelationIdsPK();
         // TODO:CRM -
-        CorrelationIds correlationIds = CorrelationIdsLocalServiceUtil.createCorrelationIds(correlationIdsPK);
+        CorrelationIds correlationIds = null;
         try
         {
             Long serviceTransactionIndex = GetterUtil.getLong(ctx.getStringValue("serviceTransactionIndex"));
             String externalSystemName = ctx.getStringValue("externalSystemName");
             String externalSystemId = ctx.getStringValue("externalSystemId");
-            correlationIds.setServiceTransactionIndex(serviceTransactionIndex);
-            correlationIds.setExternalSystemName(externalSystemName);
+            correlationIdsPK.setServiceTransactionIndex(serviceTransactionIndex);
+            correlationIdsPK.setExternalSystemName(externalSystemName);
+            correlationIds = CorrelationIdsLocalServiceUtil.createCorrelationIds(correlationIdsPK);
             correlationIds.setExternalSystemId(externalSystemId);
             String command = ctx.getStringValue("command");
             if ("delete".equalsIgnoreCase(command))
@@ -84,6 +92,18 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
         {
             logger.info("Failed to add CorrelationId :" + correlationIds);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION, e.getMessage());
+        }
+        catch (RuntimeException e)
+        {
+            if (e.getCause().getMessage().contains("unique constraint"))
+            {
+                logger.info("CorrelationId already exist with given primary key :" + correlationIds);
+                response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
+            }
+            else
+            {
+                response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_PROCESS_OPERATION, e.getMessage());
+            }
         }
         return response;
     }
