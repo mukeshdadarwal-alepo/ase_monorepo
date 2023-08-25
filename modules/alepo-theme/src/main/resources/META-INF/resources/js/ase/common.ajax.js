@@ -648,7 +648,7 @@ function confirmAndDeleteMultiple(url, oTable) {
 }
 
 
-function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName, extendSuccessAction, onSuccessCallBack) {
+function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName, extendSuccessAction, onSuccessCallBack ) {
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
