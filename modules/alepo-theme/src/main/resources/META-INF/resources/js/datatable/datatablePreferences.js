@@ -47,7 +47,7 @@ function applyPreferences(dtTable,entity){
 	var reDraw = false;
 	for (var index = 0; index < aOColumns.length; index++) {
 		var column = aOColumns[index];
-		if (hiddenColumnPref.includes(column.sName)) {
+		if (hiddenColumnPref.includes(column.sName) && column.sName !== "" ) {
 			dtTable.column( index ).visible( false, false );
 		}else{
 			dtTable.column( index ).visible( true, true );
