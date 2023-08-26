@@ -135,17 +135,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
             }
             else
             {
-                DataSource dataSource = DataSourceFactoryUtil.initDataSource(PropsUtil.getProperties("jdbc.read.", true));
-                ClassLoader classLoader = getClass().getClassLoader();
-                PortletHibernateConfiguration portletHibernateConfiguration = new PortletHibernateConfiguration(classLoader, dataSource);
-                SessionFactoryImplementor _sessionFactoryImplementor = (SessionFactoryImplementor) portletHibernateConfiguration
-                        .buildSessionFactory();
-                SessionFactoryImpl sessionFactoryImpl = new SessionFactoryImpl();
-                sessionFactoryImpl.setSessionFactoryClassLoader(classLoader);
-                sessionFactoryImpl.setSessionFactoryImplementor(_sessionFactoryImplementor);
-                SessionFactory sessionFactory = VerifySessionFactoryWrapper.createVerifySessionFactoryWrapper(sessionFactoryImpl);
-                setSessionFactory(sessionFactory);
-                openSession = sessionFactory.openSession();
+                openSession = openSession();
             }
         }
         catch (Exception e)
