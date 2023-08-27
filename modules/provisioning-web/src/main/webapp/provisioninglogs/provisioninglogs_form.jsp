@@ -109,6 +109,10 @@ var keyfieldindex = 0;
 		oTableVariableTable.fnDeleteRow($('#'+idrow)[0]);  
 		return false;
 	}
+	function onSuccessExecute(data){
+		parent.oTableProvisioningLogs.draw(true);
+		Liferay.Popup.close(this);
+	}
 </script>
 <alepo-core:div class="card" style="box-shadow: none;">
 	<form id="provisioninglog-form" action="<%= actionURL %>" method="POST">
