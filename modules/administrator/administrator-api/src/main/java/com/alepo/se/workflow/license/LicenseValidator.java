@@ -26,6 +26,7 @@ import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.text.SimpleDateFormat;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Enumeration;
@@ -55,6 +56,7 @@ import net.padlocksoftware.padlock.validator.ValidatorException;
 public final class LicenseValidator implements Runnable
 {
 
+    private Instant lastValidationTime = Instant.MIN; // Initialize to a default value
     private static boolean isExternalLicenseServer = GetterUtil.getBoolean(PropsUtil.get("license.server.enabled"), false);
     private JSONObject licenseobj = null;
     /** The total active users_. */
@@ -596,12 +598,31 @@ public final class LicenseValidator implements Runnable
     }
 
 
+    public void validateExpiryDate() throws LicenseValidationException
+    {
+        Instant currentTime = Instant.now();
+        TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
+        String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
+        if (currentTime.isAfter(lastValidationTime.plusSeconds(Long.valueOf(LicenseReqFreq))))
+        {
+            logger.debug("Validating license expiry date...");
+            validateExpiryDateWithFrequency();
+            // Update the last validation time
+            lastValidationTime = currentTime;
+        }
+        else
+        {
+            logger.debug("Validation already performed within 10 minutes. Skipping.");
+        }
+    }
+
+
     /**
      * Validates the license expiry date.
      * 
      * @throws LicenseValidationException the license validation exception
      */
-    public void validateExpiryDate() throws LicenseValidationException
+    private void validateExpiryDateWithFrequency() throws LicenseValidationException
     {
         LicenseState state;
         try
