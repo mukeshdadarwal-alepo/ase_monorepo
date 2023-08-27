@@ -15,6 +15,7 @@ import java.io.File;
 import java.net.URI;
 import java.net.URLEncoder;
 import java.net.http.HttpClient;
+import java.net.http.HttpConnectTimeoutException;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
@@ -143,6 +144,10 @@ public class AlepoRESTClient
             logOutPut(restResponse);
             return restResponse;
         }
+        catch (HttpConnectTimeoutException e)
+        {
+            return new RestResponse(550, e.getMessage());
+        }
         catch (JSONException e)
         {
             return new RestResponse(550, e.getMessage());
@@ -209,6 +214,10 @@ public class AlepoRESTClient
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
+        }
+        catch (HttpConnectTimeoutException e)
+        {
+            return new RestResponse(550, e.getMessage());
         }
         catch (JSONException e)
         {
@@ -284,6 +293,10 @@ public class AlepoRESTClient
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
+        }
+        catch (HttpConnectTimeoutException e)
+        {
+            return new RestResponse(550, e.getMessage());
         }
         catch (JSONException e)
         {
@@ -943,6 +956,10 @@ public class AlepoRESTClient
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
+        }
+        catch (HttpConnectTimeoutException e)
+        {
+            return new RestResponse(550, e.getMessage());
         }
         catch (JSONException e)
         {
