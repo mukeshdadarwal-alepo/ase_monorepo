@@ -141,6 +141,8 @@ public class DelegateHandler implements DelegateHandlerService
         {
             BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
             BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("subscriberIndex", "userIndex");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("subscriberId", "userId");
         }
         return delegateHandlerSingleTon;
     }

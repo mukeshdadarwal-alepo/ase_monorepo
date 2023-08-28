@@ -14,6 +14,7 @@ import java.io.UnsupportedEncodingException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
+import java.util.Base64;
 
 
 /**
@@ -44,6 +45,7 @@ public class Subsystem
     /** The is wsrc_. */
     private boolean isWsrc_;
     public static final String INSTANCE_ID = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("instanceId"), StringPool.BLANK);
+    public static final String ALLOWED_API_ROLES_FOR_API = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("allowedRolesForApi"), "API");
 
 
     /**
@@ -272,7 +274,8 @@ public class Subsystem
     private byte[] base64ToByte(String data) throws IOException
     {
         // BASE64Decoder decoder = new BASE64Decoder();
-        return null;// decoder.decodeBuffer(data);
+        // decoder.decodeBuffer(data);
+        return Base64.getDecoder().decode(data);
     }
 
 
@@ -285,7 +288,10 @@ public class Subsystem
     private String byteToBase64(byte[] data)
     {
         // BASE64Encoder endecoder = new BASE64Encoder();
-        return null;// endecoder.encode(data);
+        // endecoder.encode(data);
+        byte[] decodedBytes = Base64.getDecoder().decode(data);
+        // String decodedString = new String(decodedBytes);
+        return new String(decodedBytes);
     }
 
 
