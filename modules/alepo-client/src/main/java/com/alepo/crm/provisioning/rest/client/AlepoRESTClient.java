@@ -207,7 +207,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(buildFormData()).build();
+                    .DELETE().build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             //
