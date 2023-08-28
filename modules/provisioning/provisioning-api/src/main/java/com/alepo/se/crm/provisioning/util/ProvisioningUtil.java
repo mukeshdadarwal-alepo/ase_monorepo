@@ -14,7 +14,6 @@ import com.alepo.se.crm.provisioning.custom.model.Tokens;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
-import com.alepo.se.crm.provisioning.producer.ProvisioningCommandProducer;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
@@ -69,7 +68,7 @@ import org.apache.log4j.MDC;
 public class ProvisioningUtil
 {
 
-    private static Log logger = LogFactoryUtil.getLog(ProvisioningCommandProducer.class);
+    private static Log logger = LogFactoryUtil.getLog(ProvisioningUtil.class);
     private String provisioningHook;
     private ProvisioningTargets provisioningTargets;
     private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
@@ -83,6 +82,7 @@ public class ProvisioningUtil
     }
 
 
+    @SuppressWarnings("unchecked")
     public void addExternalSystemIdentifierToContextIfExists(Long serviceTransactionIndex, Map<String, String> provisioningParameterMap)
     {
         try
@@ -296,7 +296,8 @@ public class ProvisioningUtil
                     if (StringUtils.isNotEmpty(targetParameterName))
                     {
                         entityWiseMapProcessing(targetParameterName, serviceParameter.getDefaultValue(), dbStoreEntity, dbStoreColumn, entityMap,
-                                provisioningParameterMap, postListenerCall, mapOfEntityObjectAsMap);
+                                provisioningParameterMap, postListenerCall,
+                                mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap()));
                     }
                 }
             }
@@ -309,8 +310,7 @@ public class ProvisioningUtil
 
 
     public void entityWiseMapProcessing(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
-            Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall,
-            Map<String, Map<String, Object>> mapOfEntityObjectAsMap)
+            Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall, Map<String, Object> objectAsMap)
     {
         // TODO: old service txn parameters to be considered
         boolean addOldServiceTransactionParsing = provisioningParameterMap.containsKey(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX);
@@ -329,7 +329,7 @@ public class ProvisioningUtil
             if (addOldServiceTransactionParsing && dbStoreEntity.equalsIgnoreCase("ServicesTransactions"))
             {
                 parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap,
-                        mapOfEntityObjectAsMap);
+                        objectAsMap);
                 provisioningParameterMap.put("OLD_" + targetParameterName, parameterValue);
             }
             else if (dbStoreEntity.equalsIgnoreCase("Tokens") && SERVICE_TOKEN_KEY_SET.contains(dbStoreColumn))
@@ -337,27 +337,24 @@ public class ProvisioningUtil
                 if (addOldServiceTransactionParsing)
                 {
                     parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap,
-                            mapOfEntityObjectAsMap);
+                            objectAsMap);
                     provisioningParameterMap.put("OLD_SERVICE_" + targetParameterName, parameterValue);
                 }
-                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap,
-                        mapOfEntityObjectAsMap);
+                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap, objectAsMap);
                 provisioningParameterMap.put("SERVICE_" + targetParameterName, parameterValue);
             }
-            parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap,
-                    mapOfEntityObjectAsMap);
+            parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap, objectAsMap);
         }
         provisioningParameterMap.put(targetParameterName, parameterValue);
     }
 
 
     private String getEntityWiseParameterValue(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
-            Map<String, Object> entityMap, Map<String, Map<String, Object>> mapOfEntityObjectAsMap)
+            Map<String, Object> entityMap, Map<String, Object> objectAsMap)
     {
         String value = defaultValue;
         try
         {
-            Map<String, Object> objectAsMap = mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap());
             Object columnValue = objectAsMap.get(dbStoreColumn);
             if (columnValue instanceof Date && !provisioningTargets.getDateFormat().isEmpty())
             {
