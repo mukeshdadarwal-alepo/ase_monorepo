@@ -118,6 +118,9 @@
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
             eq=Equals
     </searchColumnCriterias>
+    <fnrender columnIndex="1">
+		return row['provisioningLogIdentifier'];
+	</fnrender>
 	<fnrender columnIndex="2">
 		if(row['errorCode'] == 0){
 			return '<div style="width:320px;word-wrap:break-word"> Provisioning Successful - Subscriber :'+ row['userId']+'</div>';
