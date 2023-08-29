@@ -62,7 +62,7 @@ public class DatatableUtil
         Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
         String modifiedQuery = resultQuery;
         // Use a Matcher to find the first occurrence of the regular expression
-        Matcher matcher = pattern.matcher(resultQuery);
+        Matcher matcher = pattern.matcher(resultQuery.replace("\n", ""));
         if (matcher.find())
         {
             // Replace the matched substring with "select count(*) from"
