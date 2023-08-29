@@ -302,7 +302,7 @@ public class ExternalRestCall
     {
         alepoRest = getAuthClient(provisioningTargets);
         JSONObject json = JSONFactoryUtil.createJSONObject();
-        RestResponse response = null;
+        RestResponse response = new RestResponse(9001, "Status Not Set");
         String queryParameters = "";
         // http://172.16.101.106:8009/aaa-ems/v10.0/sessions/?externalSystem=AAA&FilterByUserId=Jack&methodType=get&process_dateStamp=09-Nov-2016
         // 18:23:23&resourceURL=sessions/&UserId=Jack
