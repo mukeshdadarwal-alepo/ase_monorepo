@@ -108,8 +108,7 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper .alepo-list-header').addClass('card-header list-header-padding bg-white border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-card-body').addClass('card-body card-border-color');
-	//Smart Wizard button
-	jQuery('.sw-btn-next, .sw-btn-prev').addClass('btn btn-primary');
+
 	//Date
 	jQuery('.fromDate, .fromDate_sql, .fromDateClass').removeClass('fromDate_sql fromDateClass').addClass('dateTime fromDate');
 	jQuery('.toDate, .toDate_sql, .toDateClass').removeClass('toDate_sql toDateClass').addClass('dateTime toDate');
