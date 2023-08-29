@@ -48,7 +48,6 @@ public class FetchRoles
     {
         HttpSession session = request.getSession();
         String nameSpacePortletMap = "PortletMapClass" + portletNameSpace;
-        _logger.info("Getting portlet fields data for portlet : " + portletNameSpace + " in key " + nameSpacePortletMap);
         if (session.getAttribute(nameSpacePortletMap) == null)
         {
             PortletMapClass portletMapClass = getPortletMapClass(portletNameSpace, request, user, true);
