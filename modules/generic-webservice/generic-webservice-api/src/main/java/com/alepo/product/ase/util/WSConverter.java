@@ -8,7 +8,10 @@ import com.alepo.product.ase.generic.Request;
 import com.alepo.product.ase.generic.Response;
 import com.alepo.product.ase.model.KeyParam;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -16,14 +19,11 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.CompanyConstants;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.AuthException;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -76,7 +76,7 @@ public final class WSConverter
             response.setStatus(e);
             return createResponseObject(response);
         }
-        catch (AuthException e)
+        catch (PortalException e)
         {
             LogFactoryUtil.getLog(WSConverter.class).fatal(e.getMessage(), e);
             response = new DelegateResponse();
@@ -214,28 +214,24 @@ public final class WSConverter
      * @return the delegate context
      * @throws AuthException the auth exception
      */
-    public static DelegateContext createRequestObject(Request request, String operation) throws AuthException
+    public static DelegateContext createRequestObject(Request request, String operation) throws PortalException
     {
         DelegateContext ctx = new DelegateContext();
         ctx.setOperationCode(operation);
-        User user;
         try
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-            long userId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN,
-                    request.getSubSystemId(), request.getSubSystemPassword());
-            if (userId == 0)
+            //
+            WSAuthProvider authProvider = new WSAuthProvider();
+            User user = authProvider.authenticate(request);
+            // Affiliate related logic to add affiliate detail in context
+            // TODO:CRM - remove SystemUserExtended and use custom fields of User_
+            long affiliateIndex = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId()).getAffiliateIndex();
+            if (affiliateIndex != 0)
             {
-                throw new AuthException(
-                        "Failed to authenticate [subsystemId=" + request.getSubSystemId() + ", password=" + request.getSubSystemPassword() + "]");
+                ctx.setValue("affiliateIndex", affiliateIndex);
+                ctx.setValue("isMposRequest", true);
             }
-            if (!UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "API", userId, true))
-            {
-                LogFactoryUtil.getLog(WSConverter.class).error("UserId: " + userId + ", User Roles:" + user.getRoles());
-                throw new AuthException("No Such User exist with Role API - [subsystemId=" + request.getSubSystemId() + ", password="
-                        + request.getSubSystemPassword() + "]");
-            }
-            user = UserLocalServiceUtil.getUserById(userId);
+            //
             if (StringUtils.isEmpty(user.getFullName()))
             {
                 ctx.setSource(user.getScreenName().toLowerCase());
@@ -246,19 +242,14 @@ public final class WSConverter
             }
             ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
             serviceContext.setUserId(user.getUserId());
+            UserObjectThreadLocal.setObject(
+                    new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             CompanyThreadLocal.setCompanyId(user.getCompanyId());
         }
-        catch (AuthException e)
+        catch (PortalException | SystemException e)
         {
+            LOGGER.trace(e);
             throw e;
-        }
-        catch (PortalException e)
-        {
-            LOGGER.trace(e);
-        }
-        catch (SystemException e)
-        {
-            LOGGER.trace(e);
         }
         ctx = setKeyParamInContext(request, ctx);
         return ctx;

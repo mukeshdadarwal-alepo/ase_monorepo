@@ -3,6 +3,7 @@ package com.alepo.product.ase.util;
 import com.alepo.product.ase.generic.Request;
 import com.alepo.product.ase.model.KeyParam;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.AuthException;
@@ -76,7 +77,7 @@ public class SoapHeaderParser extends BasicHandler
     }
 
 
-    private void authenticateUser(Map<String, String> headerKeys) throws AuthException
+    private void authenticateUser(Map<String, String> headerKeys) throws PortalException
     {
         if (headerKeys.containsKey("subSystemId") && headerKeys.containsKey("subSystemPassword"))
         {
