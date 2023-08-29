@@ -103,22 +103,18 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_DISABLED"/></label>
-			</div>
-			<div class="row">
-				<select name="<portlet:namespace/>disabled" value="<%=description %>"  >
-					<option value="true" <%=(disabled)? "selected" : "" %>>True</option>
-					<option value="false" <%=(!disabled)? "selected" : "" %>>False</option>
-				</select>
-				<input type="hidden"  name="<portlet:namespace/>primaryCheckColumns" value="subSystemIndex,configGroup,configKey" />
-			</div>
-		</div>
-		<div class="col-sm-6 pb-2">
-			<div class="row">
 				<label>	<liferay-ui:message key="CONGURATION_KEY"/><font color="red">*</font></label>
 			</div>
 			<div class="row">
 				<input type="text" name="<portlet:namespace/>configKey" value="<%=configKey %>" <%=readonly%> class="required" maxchars="75"/>
+			</div>
+		</div>
+		<div class="col-sm-6 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
+			</div>
+			<div class="row">
+				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
@@ -143,10 +139,14 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
+				<label>	<liferay-ui:message key="CONGURATION_DISABLED"/></label>
 			</div>
 			<div class="row">
-				<textarea class="mulsel-ht" name="<portlet:namespace/>configValue"><%=configValue %></textarea>
+				<select name="<portlet:namespace/>disabled" value="<%=description %>"  >
+					<option value="true" <%=(disabled)? "selected" : "" %>>True</option>
+					<option value="false" <%=(!disabled)? "selected" : "" %>>False</option>
+				</select>
+				<input type="hidden"  name="<portlet:namespace/>primaryCheckColumns" value="subSystemIndex,configGroup,configKey" />
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
