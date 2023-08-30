@@ -1,5 +1,5 @@
-//import com.liferay.gradle.plugins.service.builder.ServiceBuilderPlugin
-//import com.liferay.gradle.plugins.wsdd.builder.WSDDBuilderPlugin
+import com.liferay.gradle.plugins.service.builder.ServiceBuilderPlugin
+import com.liferay.gradle.plugins.wsdd.builder.WSDDBuilderPlugin
 
 buildscript {
 	dependencies {
@@ -21,10 +21,10 @@ apply plugin: "net.saliman.properties"
 
 apply plugin: "com.liferay.workspace"
 
-/*gradle.beforeProject {
+gradle.beforeProject {
     project ->
 
     project.plugins.withType(ServiceBuilderPlugin) {
         project.apply plugin: WSDDBuilderPlugin
     }
-}*/
+}
