@@ -271,7 +271,7 @@ public class Subsystem
      * @return the byte[]
      * @throws IOException Signals that an I/O exception has occurred.
      */
-    private byte[] base64ToByte(String data) throws IOException
+    public byte[] base64ToByte(String data) throws IOException
     {
         // BASE64Decoder decoder = new BASE64Decoder();
         // decoder.decodeBuffer(data);
@@ -285,12 +285,11 @@ public class Subsystem
      * @param data the data
      * @return the string
      */
-    private String byteToBase64(byte[] data)
+    public String byteToBase64(byte[] data)
     {
         // BASE64Encoder endecoder = new BASE64Encoder();
         // endecoder.encode(data);
         byte[] decodedBytes = Base64.getDecoder().decode(data);
-        // String decodedString = new String(decodedBytes);
         return new String(decodedBytes);
     }
 
