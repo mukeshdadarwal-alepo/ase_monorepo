@@ -137,6 +137,7 @@
 		<column name="listValue" type="String" db-name="ListValue" />
 		<column name="disabled" type="boolean" db-name="Disabled" />
 		<column name="whoCanUpdate" type="int" db-name="WhoCanUpdate" />
+		<column name="tags" type="String" db-name="tags" />
 		<finder name="ConfigGroupAndSubSystemIndex"
 			return-type="Collection">
 			<finder-column name="configGroup" />

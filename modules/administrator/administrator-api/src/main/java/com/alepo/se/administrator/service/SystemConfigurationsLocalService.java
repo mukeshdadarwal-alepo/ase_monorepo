@@ -248,6 +248,11 @@ public interface SystemConfigurationsLocalService
 		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Map<String, String> getConfiguration(
+			String subSystemId, String configGroup, String tags_input)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -329,5 +334,7 @@ public interface SystemConfigurationsLocalService
 	public SystemConfigurations updateSystemConfigurations(
 			SystemConfigurations systemConfigurations)
 		throws SystemException;
+
+	public void updateSystemGlobalTags(String tags) throws SystemException;
 
 }

@@ -143,6 +143,7 @@
 		<field name="listValue" type="String" />
 		<field name="disabled" type="boolean" />
 		<field name="whoCanUpdate" type="int" />
+		<field name="tags" type="String" />
 	</model>
 	<model name="com.alepo.se.administrator.model.TransactionHandler">
 		<field name="queryId" type="long" />

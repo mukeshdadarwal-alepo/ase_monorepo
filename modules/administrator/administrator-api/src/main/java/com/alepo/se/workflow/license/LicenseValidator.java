@@ -25,6 +25,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.net.http.HttpResponse.BodyHandlers;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.Calendar;
 import java.util.Date;
@@ -158,17 +159,8 @@ public final class LicenseValidator implements Runnable
                 synchronized (this)
                 {// AAA-777 : As a business user I should be able to configure AAA EMS
                  // to request license info from license server at a regular interval.
-                    TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
-                    String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
-                    if (LicenseReqFreq != null && !LicenseReqFreq.isEmpty() && CommonUtils.getInstance().isVallidNumber(LicenseReqFreq))
-                        timeInSecs = Long.valueOf(LicenseReqFreq);
-                    if (timeInSecs > 86400)
-                        timeInSecs = 86400; // maximum value is 1 day = 24hrs = 24*60*60
-                                            // seconds = 86400 seconds.
-                    if (timeInSecs < 300)
-                        timeInSecs = 300; // minimum value is 5 minutes = 5*60 seconds =
-                                          // 300 seconds.
-                    wait(timeInSecs * 1000);
+                    long licenseReqFreq = getLicenseReqFreq();
+                    wait(licenseReqFreq * 1000);
                 }
                 reload();
                 logger.info("Next scheduled license reload time is after " + timeInSecs + " seconds! Current Time"
@@ -264,6 +256,7 @@ public final class LicenseValidator implements Runnable
         SSLContext sslContext = SecurityHelper.createSSLContext();
         // SA-685: Changes Required in EMS related to AAA Server changes
         String emsIP = PropsUtil.get("ems.ip");
+        int timeout = GetterUtil.getInteger(PropsUtil.get("com.liferay.portal.util.HttpImpl.timeout"), 10000);
         boolean isEmsIpCorrect = false;
         String hostIP = null;
         if (emsIP == null || emsIP.isEmpty())
@@ -315,7 +308,8 @@ public final class LicenseValidator implements Runnable
         jsondata.put("Operation", "Register");
         jsondata.put("HostIp", hostIP);
         //
-        HttpClient client = HttpClient.newBuilder().sslContext(sslContext).version(HttpClient.Version.HTTP_1_1).build();
+        HttpClient client = HttpClient.newBuilder().sslContext(sslContext).version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofMillis(timeout)).build();
         //
         HttpRequest request = HttpRequest.newBuilder(new URI(URL)).version(HttpClient.Version.HTTP_1_1)
                 .PUT(HttpRequest.BodyPublishers.ofString(jsondata.toString())).build();
@@ -598,9 +592,7 @@ public final class LicenseValidator implements Runnable
     public void validateExpiryDate() throws LicenseValidationException
     {
         Instant currentTime = Instant.now();
-        TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
-        String LicenseReqFreq = systemConfiguration.get("LicenseReqFreq");
-        if (currentTime.isAfter(lastValidationTime.plusSeconds(Long.valueOf(LicenseReqFreq))))
+        if (currentTime.isAfter(lastValidationTime.plusSeconds(getLicenseReqFreq())))
         {
             logger.debug("Validating license expiry date...");
             validateExpiryDateWithFrequency();
@@ -611,6 +603,17 @@ public final class LicenseValidator implements Runnable
         {
             logger.debug("Validation already performed within 10 minutes. Skipping.");
         }
+    }
+
+
+    private long getLicenseReqFreq()
+    {
+        // maximum value is 1 day = 24hrs = 24*60*60 seconds = 86400 seconds. Minimum
+        // value is 5 minutes = 5*60 seconds = 300 seconds.
+        TreeMap<String, String> systemConfiguration = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Periodic");
+        Long licenseReqFreq = GetterUtil.getLong(systemConfiguration.get("LicenseReqFreq"), 86400L);
+        licenseReqFreq = licenseReqFreq > 86400L ? 86400L : (licenseReqFreq < 300L ? 300L : licenseReqFreq);
+        return licenseReqFreq;
     }
 
 

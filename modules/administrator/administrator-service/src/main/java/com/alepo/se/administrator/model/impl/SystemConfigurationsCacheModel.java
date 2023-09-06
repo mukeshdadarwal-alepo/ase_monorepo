@@ -64,7 +64,7 @@ public class SystemConfigurationsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(19);
+		StringBundler sb = new StringBundler(21);
 
 		sb.append("{subSystemIndex=");
 		sb.append(subSystemIndex);
@@ -84,6 +84,8 @@ public class SystemConfigurationsCacheModel
 		sb.append(disabled);
 		sb.append(", whoCanUpdate=");
 		sb.append(whoCanUpdate);
+		sb.append(", tags=");
+		sb.append(tags);
 		sb.append("}");
 
 		return sb.toString();
@@ -141,6 +143,13 @@ public class SystemConfigurationsCacheModel
 		systemConfigurationsImpl.setDisabled(disabled);
 		systemConfigurationsImpl.setWhoCanUpdate(whoCanUpdate);
 
+		if (tags == null) {
+			systemConfigurationsImpl.setTags("");
+		}
+		else {
+			systemConfigurationsImpl.setTags(tags);
+		}
+
 		systemConfigurationsImpl.resetOriginalValues();
 
 		return systemConfigurationsImpl;
@@ -159,6 +168,7 @@ public class SystemConfigurationsCacheModel
 		disabled = objectInput.readBoolean();
 
 		whoCanUpdate = objectInput.readInt();
+		tags = objectInput.readUTF();
 
 		systemConfigurationsPK = new SystemConfigurationsPK(
 			subSystemIndex, configGroup, configKey);
@@ -213,6 +223,13 @@ public class SystemConfigurationsCacheModel
 		objectOutput.writeBoolean(disabled);
 
 		objectOutput.writeInt(whoCanUpdate);
+
+		if (tags == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(tags);
+		}
 	}
 
 	public long subSystemIndex;
@@ -224,6 +241,7 @@ public class SystemConfigurationsCacheModel
 	public String listValue;
 	public boolean disabled;
 	public int whoCanUpdate;
+	public String tags;
 	public transient SystemConfigurationsPK systemConfigurationsPK;
 
 }

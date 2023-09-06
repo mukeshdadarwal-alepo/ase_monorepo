@@ -6,21 +6,21 @@ package com.alepo.se.workflow.processor.base;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
-import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.pojo.KeyParam;
-import com.alepo.se.workflow.pojo.KeyParamArray;
-import com.alepo.se.workflow.pojo.Request;
-import com.alepo.se.workflow.pojo.Response;
-// TODO: resolve generic web services
-/*
- * import com.alepo.websevice.generic.BusinessDomainServiceSoap; import
- * com.alepo.websevice.generic.BusinessDomainServiceSoapServiceLocator;
- */
+import com.alepo.websevice.generic.BusinessDomainServiceSoap;
+import com.alepo.websevice.generic.BusinessDomainServiceSoapServiceLocator;
+import com.alepo.websevice.generic.KeyParam;
+import com.alepo.websevice.generic.KeyParamArray;
+import com.alepo.websevice.generic.Request;
+import com.alepo.websevice.generic.Response;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.util.PropsUtil;
 
+import java.net.URL;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.TreeMap;
@@ -70,20 +70,24 @@ public class WebServiceProcessor extends RequestProcessorAbstract
         Response response = null;
         try
         {
-            // TODO: resolve generic web services
-            /*
-             * BusinessDomainServiceSoapServiceLocator locator = new
-             * BusinessDomainServiceSoapServiceLocator(); BusinessDomainServiceSoap f =
-             * locator.getPortlet_ase_BusinessDomainService(new URL(endpointurl));
-             * response = f.ASE_BusinessService(request, operation);
-             * logger_.debug("response :" + response); logger_.debug("errorCode: " +
-             * response.getErrorCode()); KeyParamArray[] keyParamArrays =
-             * response.getKeyParamArray(); if (response.getErrorCode().equals("0") &&
-             * keyParamArrays != null) { for (KeyParamArray keyParamArray :
-             * keyParamArrays) { KeyParam[] columns = keyParamArray.getKeyParam(); for
-             * (KeyParam column : columns) { logger_.debug("key: " + column.getKey() +
-             * ", value: " + column.getValue()); } } }
-             */}
+            BusinessDomainServiceSoapServiceLocator locator = new BusinessDomainServiceSoapServiceLocator();
+            BusinessDomainServiceSoap f = locator.getPortlet_ase_BusinessDomainService(new URL(endpointurl));
+            response = f.ASE_BusinessService(request, operation);
+            logger_.debug("response :" + response);
+            logger_.debug("errorCode: " + response.getErrorCode());
+            KeyParamArray[] keyParamArrays = response.getKeyParamArray();
+            if ((response.getErrorCode().equals("0") || response.getErrorCode().equals("200")) && keyParamArrays != null)
+            {
+                for (KeyParamArray keyParamArray : keyParamArrays)
+                {
+                    KeyParam[] columns = keyParamArray.getKeyParam();
+                    for (KeyParam column : columns)
+                    {
+                        logger_.debug("key: " + column.getKey() + ", value: " + column.getValue());
+                    }
+                }
+            }
+        }
         catch (Throwable th)
         {
             logger_.error(th.getMessage());
@@ -108,8 +112,8 @@ public class WebServiceProcessor extends RequestProcessorAbstract
         try
         {
             Request request = new Request();
-            // request.setSubSystemId(ctx.getUser().getScreenName());
-            request.setSubSystemPassword(StringPoolExt.PASSWORD_ADMIN);
+            request.setSubSystemId(GetterUtil.getString(PropsUtil.get("ems.api.user")));
+            request.setSubSystemPassword(GetterUtil.getString(PropsUtil.get("ems.api.password")));
             request.setSessionId(ctx.getSource());
             request.setKeyParam(getKeyParams(ctx.getKeyparamMap()));
             String configParam = "";
@@ -173,34 +177,41 @@ public class WebServiceProcessor extends RequestProcessorAbstract
      * @param delegateResponse the delegate response
      * @return the delegate response
      */
-    public static DelegateResponse getDelegateResponse(Response response, DelegateResponse delegateResponse)
+    public DelegateResponse getDelegateResponse(Response response, DelegateResponse delegateResponse)
     {
-        delegateResponse.setStatus(response);
-        KeyParam[] keyparams = response.getKeyParam();
-        if (keyparams != null)
+        if (!("200".equalsIgnoreCase(response.getErrorCode()) || "0".equalsIgnoreCase(response.getErrorCode())))
         {
-            for (int i = 0; i < keyparams.length; i++)
-            {
-                delegateResponse.setValue(keyparams[i].getKey(), keyparams[i].getValue());
-            }
+            delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_FAILED);
         }
-        KeyParamArray[] keyparamsArray = response.getKeyParamArray();
-        if (keyparamsArray != null)
+        else
         {
-            Map rowMaps[] = new Map[keyparamsArray.length];
-            int i = 0;
-            for (KeyParamArray keyParamArray : keyparamsArray)
+            KeyParam[] keyparams = response.getKeyParam();
+            if (keyparams != null)
             {
-                Map<String, String> temp = new TreeMap<String, String>();
-                KeyParam[] columns = keyParamArray.getKeyParam();
-                for (KeyParam column : columns)
+                for (int i = 0; i < keyparams.length; i++)
                 {
-                    temp.put(column.getKey(), column.getValue());
+                    delegateResponse.setValue(keyparams[i].getKey(), keyparams[i].getValue());
                 }
-                rowMaps[i] = temp;
-                i++;
             }
-            delegateResponse.setValue("rowMap", rowMaps);
+            KeyParamArray[] keyparamsArray = response.getKeyParamArray();
+            if (keyparamsArray != null)
+            {
+                Map rowMaps[] = new Map[keyparamsArray.length];
+                int i = 0;
+                for (KeyParamArray keyParamArray : keyparamsArray)
+                {
+                    Map<String, String> temp = new TreeMap<String, String>();
+                    KeyParam[] columns = keyParamArray.getKeyParam();
+                    for (KeyParam column : columns)
+                    {
+                        temp.put(column.getKey(), column.getValue());
+                    }
+                    rowMaps[i] = temp;
+                    i++;
+                }
+                delegateResponse.setValue("rowMap", rowMaps);
+            }
+            delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
         }
         return delegateResponse;
     }

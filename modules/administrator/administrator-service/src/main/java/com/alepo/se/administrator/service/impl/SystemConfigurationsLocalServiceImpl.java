@@ -15,6 +15,8 @@ import com.alepo.se.administrator.cache.ClusteredCacheManager;
 import com.alepo.se.administrator.exception.NoSuchSubSystemsException;
 import com.alepo.se.administrator.model.SubSystems;
 import com.alepo.se.administrator.model.SystemConfigurations;
+import com.alepo.se.administrator.model.impl.SystemConfigurationsImpl;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.SystemConfigurationsLocalServiceBaseImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
@@ -23,6 +25,7 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.util.PropsValues;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -163,6 +166,61 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
     }
 
 
+    public Map<String, String> getConfiguration(String subSystemId, String configGroup, String tags_input) throws SystemException
+    {
+        Map<String, String> values = null;
+        final String configGroup_SystemId_tags = configGroup.concat(StringPool.UNDERLINE).concat(subSystemId).concat(StringPool.UNDERLINE)
+                .concat(tags_input);
+        logger.debug("Input Tags passed: " + tags_input);
+        if (cacheValues.isEmpty() || !cacheValues.containsKey(configGroup_SystemId_tags))
+        {
+            synchronized (cacheValues)
+            {
+                values = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+                long subSystemIndex = getSubSystemIndex(subSystemId);
+                List<SystemConfigurations> systemConfigurationsList = this.systemConfigurationsPersistence
+                        .findByConfigGroupAndSubSystemIndex(configGroup, subSystemIndex);
+                if (systemConfigurationsList.size() > 0)
+                {
+                    String[] tags_array = tags_input.split(",");
+                    boolean flag = true;
+                    for (SystemConfigurations systemConfigurations : systemConfigurationsList)
+                    {
+                        String tags_data = systemConfigurations.getTags();
+                        if (tags_data.length() > 0)
+                        {
+                            for (int i = 0; i < tags_array.length; i++)
+                            {
+                                if (!tags_data.contains(tags_array[i]))
+                                {
+                                    flag = false;
+                                    break;
+                                }
+                            }
+                            if (!systemConfigurations.isDisabled() && flag)
+                            {
+                                String configValue = systemConfigurations.getConfigValue();
+                                if (systemConfigurations.getConfigKey().toUpperCase().endsWith("PATH"))
+                                {
+                                    configValue = resolveEnvVars(configValue);
+                                }
+                                values.put(systemConfigurations.getConfigKey().trim(), configValue.trim());
+                            }
+                        }
+                        flag = true;
+                    }
+                    cacheValues.put(configGroup_SystemId_tags, values);
+                }
+            }
+        }
+        else
+        {
+            return cacheValues.get(configGroup_SystemId_tags);
+        }
+        return values;
+    }
+
+
     /*
      * Clears the configuration.
      * 
@@ -273,5 +331,30 @@ public class SystemConfigurationsLocalServiceImpl extends SystemConfigurationsLo
             value = defaultValue;
         }
         return value;
+    }
+
+
+    public void updateSystemGlobalTags(String tags) throws SystemException
+    {
+        Map<String, String> globalSubscriberTagsMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "SubscriberTags");
+        List<String> list = Arrays.asList(tags.split(","));
+        //
+        list.stream().filter(item -> !item.equalsIgnoreCase("")).filter(item -> !globalSubscriberTagsMap.values().contains(item)).map(item -> {
+            try
+            {
+                SystemConfigurations systemConfigurations = new SystemConfigurationsImpl();
+                systemConfigurations.setSubSystemIndex(1);
+                systemConfigurations.setConfigGroup("SubscriberTags");
+                systemConfigurations.setConfigKey(item);
+                systemConfigurations.setConfigValue(item);
+                systemConfigurations.setValueType("text");
+                SystemConfigurationsLocalServiceUtil.addSystemConfigurations(systemConfigurations);
+            }
+            catch (SystemException e)
+            {
+                logger.error("Failed to add global tag");
+            }
+            return item;
+        }).count();
     }
 }

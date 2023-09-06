@@ -163,5 +163,6 @@ create table systemconfigurations (
 	ListValue VARCHAR(75) null,
 	Disabled BOOLEAN,
 	WhoCanUpdate INTEGER,
+	tags VARCHAR(75) null,
 	primary key (SubSystemIndex, ConfigGroup, ConfigKey)
 );

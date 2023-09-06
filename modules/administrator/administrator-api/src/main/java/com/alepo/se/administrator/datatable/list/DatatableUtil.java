@@ -1,6 +1,15 @@
 package com.alepo.se.administrator.datatable.list;
 
+import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.workflow.utils.context.QueryContextImpl;
+import com.liferay.portal.kernel.exception.SystemException;
+
 import java.util.Collection;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 
 public class DatatableUtil
@@ -49,31 +58,29 @@ public class DatatableUtil
 
     public static String getCountQuery(String resultQuery)
     {
-        if (resultQuery.contains("order by"))
+        // Compile a regular expression to match "select column1, column2 from"
+        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
+        String modifiedQuery = resultQuery;
+        // Use a Matcher to find the first occurrence of the regular expression
+        Matcher matcher = pattern.matcher(resultQuery.replace("\n", ""));
+        if (matcher.find())
         {
-            resultQuery = resultQuery.split("order by")[0];
+            // Replace the matched substring with "select count(*) from"
+            modifiedQuery = matcher.replaceFirst("select count(*) from");
+            // Output the modified query string
+            System.out.println("Modified query: " + modifiedQuery);
         }
-        else if (resultQuery.contains("ORDER BY"))
-        {
-            resultQuery = resultQuery.split("ORDER BY")[0];
-        }
-        if (resultQuery.contains("group by"))
-        {
-            resultQuery = resultQuery.split("group by")[0];
-        }
-        else if (resultQuery.contains("GROUP BY"))
-        {
-            resultQuery = resultQuery.split("GROUP BY")[0];
-        }
-        if (resultQuery.contains(" from "))
-        {
-            resultQuery = "select count(*) from " + resultQuery.split("from")[1];
-        }
-        else if (resultQuery.contains(" FROM "))
-        {
-            resultQuery = "select count(*) from " + resultQuery.split(" FROM ")[1];
-        }
-        resultQuery = resultQuery.replaceFirst("SELECT_CLAUSE", "1");
-        return resultQuery.trim();
+        return modifiedQuery;
+    }
+
+
+    public static long getTotalRecordsCount(String queryId, String newQuery) throws SystemException, QueryNotFoundException
+    {
+        QueryContext queryContext = new QueryContextImpl(queryId);
+        queryContext.setCustomQuery(getCountQuery(newQuery));
+        queryContext.setStartCount(0);
+        queryContext.setMaxCount(1);
+        List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
+        return queryResultSet.isEmpty() ? 0 : ((Number) queryResultSet.get(0)).longValue();
     }
 }

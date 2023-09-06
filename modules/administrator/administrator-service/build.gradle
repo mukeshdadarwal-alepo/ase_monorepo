@@ -88,6 +88,7 @@ jar {
 
 buildService {
 	apiDir = "../administrator-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.administrator"

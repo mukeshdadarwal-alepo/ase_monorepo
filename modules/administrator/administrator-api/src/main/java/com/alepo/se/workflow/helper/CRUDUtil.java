@@ -14,6 +14,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
 import java.util.List;
@@ -116,22 +117,22 @@ public class CRUDUtil
                         String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
                         if (!objVal.equals(primaryKey))
                         {
-                            throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                                    columnValue.toString());
+                        	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                    GetterUtil.getString(columnValue, StringPoolExt.NULL));
                         }
                     }
                     else if (listObj.size() > 1)
                     {
-                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                                columnValue.toString());
+                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
                 else
                 {
                     if (!listObj.isEmpty())
                     {
-                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                                columnValue.toString());
+                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
             }
@@ -162,13 +163,13 @@ public class CRUDUtil
                     if (!objVal.equals(primaryKey))
                     {
                         throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                                columns.toString());
+                                GetterUtil.getString(columns, StringPoolExt.NULL));
                     }
                 }
                 else if (listObj.size() > 1)
                 {
                     throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                            columns.toString());
+                            GetterUtil.getString(columns, StringPoolExt.NULL));
                 }
             }
             else
@@ -176,7 +177,7 @@ public class CRUDUtil
                 if (!listObj.isEmpty())
                 {
                     throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
-                            columns.toString());
+                            GetterUtil.getString(columns, StringPoolExt.NULL));
                 }
             }
         }

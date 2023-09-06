@@ -18,13 +18,15 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class CheckDBCountProcessor processes the query on DB count check and validates the
  * response.
  */
-public class CheckDBCountProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class CheckDBCountProcessor extends RequestProcessorAbstract
 {
 
     /** The Constant QUERY. */
