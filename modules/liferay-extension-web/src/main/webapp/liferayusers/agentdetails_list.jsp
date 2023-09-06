@@ -215,7 +215,7 @@
 		<%}%>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.user_.status">
-	=Select,1=Active,0=Inactive
+	=Select,0=Active,5=Inactive
 	</searchColumnValues>
 	<fnrender columnIndex="2">
 	    return editURL(row['userId'], row['screenName']);
