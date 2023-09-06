@@ -121,17 +121,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         {
             if ("secondarySessionFactory".equalsIgnoreCase(hibernateSessionId))
             {
-                DataSource dataSource = DataSourceFactoryUtil.initDataSource(PropsUtil.getProperties("jdbc.secondary.", true));
-                ClassLoader classLoader = getClass().getClassLoader();
-                PortletHibernateConfiguration portletHibernateConfiguration = new PortletHibernateConfiguration(classLoader, dataSource);
-                SessionFactoryImplementor _sessionFactoryImplementor = (SessionFactoryImplementor) portletHibernateConfiguration
-                        .buildSessionFactory();
-                SessionFactoryImpl sessionFactoryImpl = new SessionFactoryImpl();
-                sessionFactoryImpl.setSessionFactoryClassLoader(classLoader);
-                sessionFactoryImpl.setSessionFactoryImplementor(_sessionFactoryImplementor);
-                SessionFactory sessionFactory = VerifySessionFactoryWrapper.createVerifySessionFactoryWrapper(sessionFactoryImpl);
-                setSessionFactory(sessionFactory);
-                openSession = sessionFactory.openSession();
+                openSession = com.alepo.se.extdb.service.CustomQueryLocalServiceUtil.getPrimarySession();
             }
             else
             {
@@ -287,6 +277,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
             {
                 closeSession(session);
             }
+            queryContext = null;
         }
         return queryList;
     }
