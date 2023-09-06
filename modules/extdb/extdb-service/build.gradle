@@ -6,6 +6,7 @@ dependencies {
 
 buildService {
 	apiDir = "../extdb-api/src/main/java"
+	buildNumberIncrement=false
 }
 
 group = "com.alepo.se.extdb"

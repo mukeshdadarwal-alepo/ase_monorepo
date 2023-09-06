@@ -1,6 +1,6 @@
 Bundle-Name: extdb-api
 Bundle-SymbolicName: com.alepo.se.extdb.api
-Bundle-Version: 1.0.0
+Bundle-Version: 12.0.0
 Export-Package:\
 	com.alepo.se.extdb.exception,\
 	com.alepo.se.extdb.model,\
