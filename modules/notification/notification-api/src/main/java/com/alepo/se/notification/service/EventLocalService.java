@@ -14,6 +14,8 @@
 
 package com.alepo.se.notification.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.notification.exception.*;
 import com.alepo.se.notification.model.Event;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -50,7 +52,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface EventLocalService
 	extends BaseLocalService, PersistedModelLocalService {
