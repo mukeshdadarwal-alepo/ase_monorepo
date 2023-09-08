@@ -1,3 +1,4 @@
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@ include file="../init.jsp"%>
 <%
@@ -26,6 +27,7 @@
 	    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
 	}
 	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
+	String title = LanguageUtil.get(themeDisplay.getLocale(), "EXECUTE_PROVISIONING");
 %>
 <script type="text/javascript">
 	
@@ -38,7 +40,7 @@
 			url = url.replace("provisionigDate", dateOfProvisioning);
 			url = url.replace("userIndex", userIndex);
 		}
-		modalPopup('EXECUTE_PROVISIONING',url, 600, 630);
+		modalPopup("<%=title%>",url, 600, 630);
 		return false;
 	}
 	function provisioningStatus(data)
