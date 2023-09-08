@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.tt.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.tt.exception.*;
 import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
 import com.alepo.se.crm.tt.model.EscalationJob;
 
@@ -53,7 +55,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface EscalationJobLocalService
 	extends BaseLocalService, PersistedModelLocalService {
