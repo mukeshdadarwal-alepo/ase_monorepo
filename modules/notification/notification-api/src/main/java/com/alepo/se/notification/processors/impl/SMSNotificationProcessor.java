@@ -13,7 +13,6 @@ import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.notification.processors.factory.ProcessorObjectFactory;
 import com.alepo.se.notification.processors.factory.SMSConnectionFactory;
 import com.alepo.se.notification.utils.PropertiesUtil;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
