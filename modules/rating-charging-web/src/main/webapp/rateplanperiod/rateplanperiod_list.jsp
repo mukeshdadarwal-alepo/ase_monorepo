@@ -160,13 +160,13 @@
     </fnrender>
  	<fnrender columnIndex="0"> 
 		return "<input type='checkbox' name='deleteItem1'" + " value='ratePlanIndex="+row['RATEPLANINDEX']+"@@daysInWeek="+row['DAYSINWEEK@DAYSINWEEK1']+"@@startTime="+row['STARTTIME@START_TIME']+"@@holidayPolicyIndex="+row['HOLIDAYPOLICYINDEX']+"'"+" 
-		onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableRatePlanPeriod');\" />";
+		onclick=\"checkAllRev('deleteItem1','check','oTableRatePlanPeriod_delete-button','oTableRatePlanPeriod-table');\" />";
 	</fnrender>
  	
  	<actionHTML>
 		<input type="button" id="add-button" class="addbutton float-right" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
 		
-		<input class="delete-button oTableRatePlanPeriod_delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
+		<input id="oTableRatePlanPeriod_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
 		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');" style="display: none;" />
     </actionHTML>
    

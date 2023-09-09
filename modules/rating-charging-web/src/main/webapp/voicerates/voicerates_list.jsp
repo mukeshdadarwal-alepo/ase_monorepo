@@ -167,7 +167,7 @@
 		return showBanks(row['destinationBanks']);
 	</fnrender>
 	<fnrender columnIndex="0"> 
-		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+"@@numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableZoneRates-table');\" />";
+		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+"@@numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','oTableZoneRates_delete-button','oTableZoneRates-table');\" />";
 		return checkBox;
 	</fnrender>
 	<actionHTML>
