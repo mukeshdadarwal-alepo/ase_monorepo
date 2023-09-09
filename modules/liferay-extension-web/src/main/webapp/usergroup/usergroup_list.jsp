@@ -52,7 +52,4 @@ function getEditUrl(pKey)
 	<fnrender columnIndex="2">
 	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") >'+row['name']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="4">
-	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['userGroupId'] + '"' + ' onClick="checkAllRev();" />';
-	</fnrender>
 </alepo-datatable:datatable>	

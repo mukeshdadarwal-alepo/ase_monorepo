@@ -62,10 +62,7 @@ function filterRoles(formId, data)
 	popupWidthHeight = "720,430"
 	beforecallbackfunction="filterRoles">
 	<fnrender columnIndex="2">
-	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
-	</fnrender>
-	<fnrender columnIndex="4">
-	return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row['roleid'] + '"' + ' onClick="checkAllRev(this);" />';
+		return '<a href="javascript: ;;" onclick=getEditUrl("'+row['roleid']+'") >'+row['name']+'</a>';
 	</fnrender>
 </alepo-datatable:datatable>	
 
