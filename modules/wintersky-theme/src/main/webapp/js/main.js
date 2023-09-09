@@ -133,7 +133,12 @@ Liferay.on('allPortletsReady', function() {
 			jQuery(this).focus();
 		}
 	});
-	//TODO : Today Functionality does not worked.
+	//Following Is The Code For Go to Today Date
+	var old_goToToday = $.datepicker._gotoToday
+	$.datepicker._gotoToday = function(id) {
+	  old_goToToday.call(this,id)
+	  this._selectDate(id)
+	}
 	
 	var formid = "#" + jQuery('form').attr('id');
 	
