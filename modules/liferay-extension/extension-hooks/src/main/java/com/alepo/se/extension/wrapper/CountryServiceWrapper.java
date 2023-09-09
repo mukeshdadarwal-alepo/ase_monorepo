@@ -43,8 +43,6 @@ public class CountryServiceWrapper extends CountryLocalServiceWrapper
     @Activate
     public void activate()
     {
-        List<Country> countryList = CountryLocalServiceUtil.getCompanyCountries(PortalUtil.getDefaultCompanyId());
-        countryMap = countryList.stream().collect(Collectors.toMap(Country::getNameCurrentValue, value -> value));
         _logger.info("Country by name loaded in static map");
     }
 
