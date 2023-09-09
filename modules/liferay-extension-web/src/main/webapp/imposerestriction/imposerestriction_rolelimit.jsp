@@ -156,10 +156,6 @@
 			}
 		}
 	</fnrender>
-	<fnrender columnIndex="12"> 
-		var checkBox = '<input type="checkbox" name="deleteItem" value="'+ row['operationLimitIndex'] + '" onClick="checkAllRev(this);" />';
-		return checkBox;
-	</fnrender>
 	<actionHTML>
     	<alepo-core:button id="addLimit-button" class="add-button float-right" languageKey="ADD_CONFIGURATIONS" onClick="addOperationLimit();"/>
     </actionHTML>
