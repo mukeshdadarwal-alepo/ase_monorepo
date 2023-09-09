@@ -8,7 +8,7 @@ var htmlForm = "<form id='datatable-preferences-fm' name='datatable-preferences-
 
 function datatableDrawCallback(tableId, portletId, plid, dataTableSettings, userId) {
 	$('.cancel-button').click(function(){ 
-		$('#preferences-dialog').dialog("destroy");
+		$('#preferences-dialog').dialog("close").dialog("destroy");
 		$('.min-vh-100').removeClass('popupoverlay');
 	});
 	loadInnerDatatableCss();
@@ -125,47 +125,46 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		}
 		//$("#preferences-dialog").dialog("open" );
 		$( "#preferences-dialog" ).dialog({
-			title: Liferay.Language.get('PREFERENCES'),
-			autoOpen: true,
-			height: 400,
-			width: 650,
-			modal: true,
-			buttons: [
-				{
-			      text: ''+Liferay.Language.get('SAVE_PREFERENCES'),
-			      click: function() {
-			        savePreferences();
-			      },
-			      class: "btn btn-outline-primary"
-			    },
-			    {
-			      text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
-			      click: function() {
-			    	  clearPreferences();
-			      },
-			      class: "btn btn-outline-primary"
-			    },
-				{
-			      text: "Close",
-			      click: function() {
-			        $( this ).dialog("destroy");
-			        $('.min-vh-100').removeClass('popupoverlay');
-			      },
-			      class: "btn btn-outline-secondary"
-			    }
-			  ]
+		    title: Liferay.Language.get('PREFERENCES'),
+		    autoOpen: true,
+		    height: 400,
+		    width: 650,
+		    modal: true,
+		    buttons: [
+		        {
+		            text: ''+Liferay.Language.get('SAVE_PREFERENCES'),
+		            click: function() {
+		                savePreferences();
+		            },
+		            class: "btn btn-outline-primary"
+		        },
+		        {
+		            text: ''+Liferay.Language.get('CLEAR_PREFERENCES'),
+		            click: function() {
+		                clearPreferences();
+		            },
+		            class: "btn btn-outline-primary"
+		        },
+		        {
+		            text: "Close",
+		            click: function() {
+						$('.min-vh-100').removeClass('popupoverlay');
+		                $(this).dialog("close").dialog("destroy");
+		            },
+		            class: "btn btn-outline-secondary"
+		        }
+		    ],
+		    close: function (event, ui) {
+		        $('.min-vh-100').removeClass('popupoverlay');
+		        $(this).dialog("close").dialog("destroy");
+		    }
 		});
 		$('.min-vh-100').addClass('popupoverlay');
 		$("#preferences-dialog").closest('.ui-dialog').css("top","60px");
-		$( "#preferences-dialog" ).dialog({
-			  close: function( event, ui ) {
-			  $('.min-vh-100').removeClass('popupoverlay');
-			  }
-			});
 }
 
 function closePreferencesDialog(){
-	$('#preferences-dialog').dialog("destroy");
+	$('#preferences-dialog').dialog("close").dialog("destroy");
 	$('.min-vh-100').removeClass('popupoverlay');
 }
 
