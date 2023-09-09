@@ -14,6 +14,8 @@
 
 package com.alepo.se.administrator.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.DataTableViewPreferences;
 import com.alepo.se.administrator.service.persistence.DataTableViewPreferencesPK;
 
@@ -53,7 +55,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface DataTableViewPreferencesLocalService
 	extends BaseLocalService, PersistedModelLocalService {
