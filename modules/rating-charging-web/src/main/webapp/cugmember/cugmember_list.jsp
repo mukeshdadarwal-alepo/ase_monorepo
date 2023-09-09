@@ -53,7 +53,7 @@
 	
 	<fnrender columnIndex="0"> 
 		return "<input type='checkbox' name='deleteItem1'" +  " value='cugId="+row['cugId']+"@@msisdnNumber="+row['msisdnNumber']+"'"+"
-		onClick=\"checkAllRev('deleteItem1','check','delete-button','oTableCugMember-table');\" />"
+		onClick=\"checkAllRev('deleteItem1','check','oTableCugMember_delete-button','oTableCugMember-table');\" />"
 	</fnrender>
 	
 	<actionHTML>
