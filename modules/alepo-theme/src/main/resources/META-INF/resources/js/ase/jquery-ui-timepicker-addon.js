@@ -93,6 +93,9 @@
 		},
 
 		setTime: function (format, $this) {
+			var clickedElement = event.target;
+			var dataHandlerValue = clickedElement.getAttribute('data-handler');
+			const currentDate = new Date();
 			var hour = '00';
 			var minuts = '00';
 			var second = '00';
@@ -112,6 +115,11 @@
 						if (arr.length > 1) minuts = arr[1];
 						if (arr.length > 2) second = arr[2];
 					}
+				}
+				if( dataHandlerValue && dataHandlerValue == 'today'){
+					hour = currentDate.getHours();
+					minuts = currentDate.getMinutes();
+					second = currentDate.getSeconds();
 				}
 			}
 			catch(err){
