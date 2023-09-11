@@ -117,9 +117,12 @@
 					}
 				}
 				if( dataHandlerValue && dataHandlerValue == 'today'){
-					hour = currentDate.getHours();
-					minuts = currentDate.getMinutes();
-					second = currentDate.getSeconds();
+					const currentHour = currentDate.getHours();
+					const currentMinute = currentDate.getMinutes();
+					const currentSecond = currentDate.getSeconds();
+					hour = currentHour?currentHour :hour;
+					minuts = currentMinute?currentMinute:minuts;
+					second = currentSecond?currentSecond:second;
 				}
 			}
 			catch(err){
