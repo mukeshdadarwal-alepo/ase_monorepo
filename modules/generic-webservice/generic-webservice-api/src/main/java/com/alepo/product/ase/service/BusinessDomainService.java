@@ -14,6 +14,7 @@
 
 package com.alepo.product.ase.service;
 
+import com.alepo.product.ase.exception.*;
 import com.alepo.product.ase.generic.Request;
 import com.alepo.product.ase.generic.Response;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -24,7 +25,6 @@ import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
 import com.liferay.portal.kernel.security.access.control.AccessControlled;
 import com.liferay.portal.kernel.service.BaseService;
 import com.liferay.portal.kernel.transaction.Isolation;
-import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 
 import java.util.Map;
@@ -45,7 +45,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface BusinessDomainService extends BaseService {
 
@@ -54,10 +57,11 @@ public interface BusinessDomainService extends BaseService {
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.product.ase.service.impl.BusinessDomainServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the business domain remote service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link BusinessDomainServiceUtil} if injection and service tracking are not available.
 	 */
+	@Transactional(enabled = false)
 	public Response ASE_BusinessService(Request request, String operation)
 		throws AlepoRollBackException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	@Transactional(enabled = false)
 	public Map<String, String> getConfigByGroup(String groupName);
 
 	/**

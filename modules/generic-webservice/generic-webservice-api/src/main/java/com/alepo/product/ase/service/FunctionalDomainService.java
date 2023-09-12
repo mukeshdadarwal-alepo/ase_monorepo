@@ -14,6 +14,7 @@
 
 package com.alepo.product.ase.service;
 
+import com.alepo.product.ase.exception.*;
 import com.alepo.product.ase.generic.Request;
 import com.alepo.product.ase.generic.Response;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -24,7 +25,6 @@ import com.liferay.portal.kernel.jsonwebservice.JSONWebService;
 import com.liferay.portal.kernel.security.access.control.AccessControlled;
 import com.liferay.portal.kernel.service.BaseService;
 import com.liferay.portal.kernel.transaction.Isolation;
-import com.liferay.portal.kernel.transaction.Propagation;
 import com.liferay.portal.kernel.transaction.Transactional;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -43,7 +43,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface FunctionalDomainService extends BaseService {
 
@@ -52,19 +55,21 @@ public interface FunctionalDomainService extends BaseService {
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.product.ase.service.impl.FunctionalDomainServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the functional domain remote service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link FunctionalDomainServiceUtil} if injection and service tracking are not available.
 	 */
+	@Transactional(enabled = false)
 	public Response addUserExt(Request argVO) throws AlepoRollBackException;
 
+	@Transactional(enabled = false)
 	public Response deleteUser(Request argVO)
 		throws AlepoRollBackException, Exception;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	@Transactional(enabled = false)
 	public Response getEnum(Request argVO) throws AlepoRollBackException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	@Transactional(enabled = false)
 	public Response getFailedLogins(Request argVO)
 		throws AlepoRollBackException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	@Transactional(enabled = false)
 	public Response getOnlineSessions(Request argVO)
 		throws AlepoRollBackException;
 
@@ -75,17 +80,22 @@ public interface FunctionalDomainService extends BaseService {
 	 */
 	public String getOSGiServiceIdentifier();
 
+	@Transactional(enabled = false)
 	public Response listAccountLog(Request argVO) throws AlepoRollBackException;
 
+	@Transactional(enabled = false)
 	public Response process(Request request, String operation)
 		throws AlepoRollBackException;
 
+	@Transactional(enabled = false)
 	public Response readUserDetailsExt(Request argVO)
 		throws AlepoRollBackException;
 
+	@Transactional(enabled = false)
 	public Response terminateSession(Request argVO)
 		throws AlepoRollBackException;
 
+	@Transactional(enabled = false)
 	public Response updateUserDetailsExt(Request argVO)
 		throws AlepoRollBackException;
 

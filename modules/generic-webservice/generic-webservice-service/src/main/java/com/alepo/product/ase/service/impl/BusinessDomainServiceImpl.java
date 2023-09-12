@@ -19,6 +19,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.transaction.Transactional;
 
 import java.util.Date;
 import java.util.Map;
@@ -52,13 +53,14 @@ public class BusinessDomainServiceImpl extends BusinessDomainServiceBaseImpl
      * @see com.alepo.product.ase.service.BusinessDomainService#ASE_BusinessService(com.
      * alepo.product.ase.generic.Request, java.lang.String)
      */
+    @Transactional(enabled = false)
     public Response ASE_BusinessService(Request request, String operation) throws AlepoRollBackException
     {
         request.setSalt("ALEPOSOAPSALT");
         return FunctionalDomainServiceUtil.process(request, operation);
     }
 
-
+    @Transactional(enabled = false)
     public Map<String, String> getConfigByGroup(String groupName)
     {
         Map<String, String> configuration = ConfUtil.getConfiguration("admin", "", groupName);
