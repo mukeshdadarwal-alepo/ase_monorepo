@@ -16,6 +16,7 @@ import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.product.ase.service.base.NotificationServiceBaseImpl;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.transaction.Transactional;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -40,6 +41,7 @@ import org.osgi.service.component.annotations.Component;
 public class NotificationServiceImpl extends NotificationServiceBaseImpl
 {
 
+    @Transactional(enabled = false)
     public TriggerResponse[] trigger(TriggerRequest[] events)
     {
         return NotificationServiceUtil.trigger(events);

@@ -63,6 +63,7 @@ public interface NotificationService extends BaseService {
 	 */
 	public String getOSGiServiceIdentifier();
 
+	@Transactional(enabled = false)
 	public TriggerResponse[] trigger(TriggerRequest[] events);
 
 }
