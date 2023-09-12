@@ -40,7 +40,7 @@ function addHistoryLink(id){
 
 jQuery(document).ready(function() {
 	// Options displayed in comma-separated list	
-	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	//var searchFileds = validateAndGetSearchData('oTableAuditTrail-search','actionTimeFromCheck','actionTimeToCheck','10');
 });
 
