@@ -377,7 +377,7 @@
 				</div>
 				<div class="row">
 					<div class="roleIdWrapper input-group" style="max-width: 93%;">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="multiple">					
+                           <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
 	                                 	String selected = "";
@@ -395,7 +395,7 @@
 			<div class="col-md-6 pb-2" dependson="firstName">
 				<div class="row">
 					<label>
-                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/> <font color="red">*</font>
+                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/>
                     </label>
 				</div>
 				<div class="row">
@@ -415,7 +415,7 @@
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/> <font color="red">*</font>
+                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/>
                     </label>
 				</div>
 				<div class="row">
@@ -425,7 +425,7 @@
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
+                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/>
                     </label>
 				</div>
 				<div class="row">
