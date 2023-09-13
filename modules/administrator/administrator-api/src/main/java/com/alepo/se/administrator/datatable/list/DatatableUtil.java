@@ -59,14 +59,14 @@ public class DatatableUtil
     public static String getCountQuery(String resultQuery)
     {
         // Compile a regular expression to match "select column1, column2 from"
-        Pattern pattern = Pattern.compile("select(.*?)from", Pattern.CASE_INSENSITIVE);
+        Pattern pattern = Pattern.compile("select(.*?)from ", Pattern.CASE_INSENSITIVE);
         String modifiedQuery = resultQuery;
         // Use a Matcher to find the first occurrence of the regular expression
         Matcher matcher = pattern.matcher(resultQuery.replace("\n", ""));
         if (matcher.find())
         {
             // Replace the matched substring with "select count(*) from"
-            modifiedQuery = matcher.replaceFirst("select count(*) from");
+            modifiedQuery = matcher.replaceFirst("select count(*) from ");
             // Output the modified query string
             System.out.println("Modified query: " + modifiedQuery);
         }
