@@ -124,7 +124,7 @@ function popupWithData(title, url,urlData){
 }
 function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
-		modalPopup(title, url);
+		modalPopup(title, url, _width,_height,dialogId);
 	}
 }
 function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
