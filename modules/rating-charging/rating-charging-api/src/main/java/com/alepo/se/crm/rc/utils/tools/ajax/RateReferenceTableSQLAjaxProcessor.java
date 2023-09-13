@@ -4,6 +4,8 @@
 package com.alepo.se.crm.rc.utils.tools.ajax;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
+import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
@@ -22,7 +24,7 @@ import org.apache.commons.lang.StringUtils;
  * The class RateReferenceTableSQLAjaxProcessor extends a SQL table AJAX processor class
  * to maintain the information about rate reference table.
  */
-public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
+public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
 {
 
     /** The Constant processorMap. */
@@ -43,25 +45,9 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
      * @return single instance of RateReferenceTableSQLAjaxProcessor
      * @throws Exception the exception
      */
-    public static synchronized RateReferenceTableSQLAjaxProcessor getInstance(String propertyFile, boolean blockMode) throws Exception
+    public static synchronized RateReferenceTableSQLAjaxProcessor getInstance() throws Exception
     {
-        String sqlConfigType = SystemConfigurationsLocalServiceUtil.get("LoadSqlFrom");
-        isDbType = (sqlConfigType != null && sqlConfigType.equals("DATABASE")) ? true : false;
-        RateReferenceTableSQLAjaxProcessor process = null;
-        if (isDbType)
-        {
-            process = new RateReferenceTableSQLAjaxProcessor();
-        }
-        else
-        {
-            process = processorMap.get(propertyFile);
-            if (process == null)
-            {
-                process = new RateReferenceTableSQLAjaxProcessor();
-                processorMap.put(propertyFile, process);
-            }
-        }
-        return process;
+    	return new RateReferenceTableSQLAjaxProcessor();
     }
 
 
@@ -71,22 +57,22 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
      * @see com.alepo.util.tools.ajax.SQLTableAjaxProcessor#buildQuery(javax.servlet.http.
      * HttpServletRequest, java.util.List, java.lang.String)
      */
-    public String buildQuery(HttpServletRequest request, List<String> columns, String query) throws AlepoCustomException
+    public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest) throws AlepoCustomException
     {
-        String resultQuery = query;
+    	String resultQuery = query;
         String criteria = "1=1";
-        resultQuery = isDbType ? resultQuery.replaceAll("WHERE_CLAUSE", criteria) : resultQuery;
+        resultQuery = resultQuery.replaceAll("WHERE_CLAUSE", criteria);
+        resultQuery = resultQuery.replace("[TABLE]", getTableName(request));
         String advancedCriteria = getAdvancedSearchCriteria(request, columns, criteria);
-        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true))
+        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true) && ParamUtil.getInteger(request, "draw") == 1)
         {
             logger.info("No advanced Search Criteria Present - DISPLAY ALL  is false.. Nothing will be displayed");
             return null;
         }
         criteria = advancedCriteria;
         criteria = getFilterCriteria(request, columns, criteria);
-        String orderBy = addColumnOrdering(request, columns);
+        String orderBy = addColumnOrdering(request, columns, dataTableRequest);
         resultQuery = resultQuery.replaceAll("1[\\s]*=[\\s]*1", Matcher.quoteReplacement(criteria));
-        resultQuery = resultQuery.replace("[TABLE]", getTableName(request));
         if (!StringUtils.isEmpty(orderBy))
         {
             resultQuery = resultQuery + " " + orderBy;
@@ -103,8 +89,6 @@ public class RateReferenceTableSQLAjaxProcessor extends SQLTableAjaxProcessor
      */
     private String getTableName(HttpServletRequest request)
     {
-        String tableName = "";
-        tableName = request.getParameter("rateReferenceTableName");
-        return tableName;
+        return ParamUtil.getString(request, "rateReferenceTableName");
     }
 }
