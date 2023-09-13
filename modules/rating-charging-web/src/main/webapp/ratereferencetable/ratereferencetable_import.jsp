@@ -2,13 +2,13 @@
 
 
 <%
-	String mode=request.getParameter("CMD");
-	PortletURL createURL = renderResponse.createActionURL();
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	createURL.setParameter("ENTITY", RateReferenceTables.class.getName());
 	createURL.setParameter("CMD", "process");
-	createURL.setParameter("struts_action", "/ase/ratereferencetable_view");
 	
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
 
@@ -101,7 +101,7 @@
 	}	
 </script>
 
-<form id="alepo-ratereferenceimport-form" class="crudform" name="<portlet:namespace/>bandwidthfm" action="<%= createURL %>" method="POST">
+<form id="alepo-ratereferenceimport-form" name="<portlet:namespace/>fm" action="<%= createURL %>" method="POST">
 	<input type="hidden" name="uniqueCheckColumns" value="referenceTableName">
 	<fieldset id="importNewTable">
 		<legend><alepo-core:message key="IMPORT_NEW_CONTENT_TYPE" /></legend>
