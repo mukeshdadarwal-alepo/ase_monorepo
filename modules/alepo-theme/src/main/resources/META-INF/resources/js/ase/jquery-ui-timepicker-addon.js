@@ -93,9 +93,6 @@
 		},
 
 		setTime: function (format, $this) {
-			var clickedElement = event.target;
-			var dataHandlerValue = clickedElement.getAttribute('data-handler');
-			const currentDate = new Date();
 			var hour = '00';
 			var minuts = '00';
 			var second = '00';
@@ -116,13 +113,19 @@
 						if (arr.length > 2) second = arr[2];
 					}
 				}
-				if( dataHandlerValue && dataHandlerValue == 'today'){
-					const currentHour = currentDate.getHours();
-					const currentMinute = currentDate.getMinutes();
-					const currentSecond = currentDate.getSeconds();
-					hour = currentHour?currentHour :hour;
-					minuts = currentMinute?currentMinute:minuts;
-					second = currentSecond?currentSecond:second;
+				try {
+					const currentDate = new Date();
+					var clickedElement = event.target;
+					var dataHandlerValue = clickedElement.getAttribute('data-handler');
+					if( dataHandlerValue && dataHandlerValue == 'today'){
+						const currentHour = currentDate.getHours();
+						const currentMinute = currentDate.getMinutes();
+						const currentSecond = currentDate.getSeconds();
+						hour = currentHour?currentHour :hour;
+						minuts = currentMinute?currentMinute:minuts;
+						second = currentSecond?currentSecond:second;
+					}
+				} catch (e) {
 				}
 			}
 			catch(err){
