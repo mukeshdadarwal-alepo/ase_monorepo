@@ -1,10 +1,5 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
 <%
-	actionURL.setParameter("struts_action", "/ase/ratereferencetable_view");
 	List<RateReferenceTables> rateRefereencetableList =  
 	    RateReferenceTablesLocalServiceUtil.getRateReferenceTableses(0, RateReferenceTablesLocalServiceUtil.getRateReferenceTablesesCount());
 	request.setAttribute("rateRefereencetableList", rateRefereencetableList);
@@ -41,91 +36,99 @@
 		}
 	}			
 </script>
-<form id="searchRateReferenceImport" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<fieldset>
-		<legend><alepo-core:message key="SEARCH" /></legend>
-		<div>
-			<table class="taglib-search-iterator" width="90%">
-				<alepo-core:tr valign="top">
-					<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr align="left">
-								<alepo-core:td>
-									<label><alepo-core:message key="RATE_REFERENCE_TABLE_NAME" /></label>
-									<br/>						
-									<alepo-core:select  id="rateReferenceTableName" name="rateReferenceTableName" style="width: 179px;">
+
+<form id="oTableRateReferenceImport-search" class="searchForm">
+<div class="accordion" id="alepo-RateReference-accordion">
+		<div class="card">
+			<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-RateReference" aria-expanded="false">
+				<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" href="#collapse-RateReference" aria-expanded="false">
+					<liferay-ui:message key="RATE_REFERENCE_SEARCH"/>
+				</a>
+			</div>
+			<div id="collapse-RateReference" class="collapse" data-parent="#alepo-RateReference-accordion" style="">
+				<div class="card-body">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row px-4">
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="RATE_REFERENCE_TABLE_NAME" />
+								</label>
+								<br/>
+								<alepo-core:select  id="rateReferenceTableName" name="rateReferenceTableName">
 										<c:forEach items="${rateRefereencetableList}" var="rateRefereencetableObj">
 											<option value="${rateRefereencetableObj.referenceTableName}">${rateRefereencetableObj.referenceTableName}</option>
 										</c:forEach>
-									</alepo-core:select>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr>
-								<alepo-core:td>
-									<label><alepo-core:message key="RATE_REFERENCE_IMPORT_CATEGORY" /></label>
-									<br />
-									<alepo-core:select id="category" name="category">
-										<option value="eq">Is</option>
-										<option value="sw">StartsWith</option>
-										<option value="ew">EndsWith</option>
-										<option value="like">Contains</option>
-									</alepo-core:select>
-									
-									<input class="search" type="text" size="12" name="table.category" searchCondition="category">
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr align="left">
-								<alepo-core:td>
-									<label><alepo-core:message key="RATE_REFERENCE_IMPORT_CONTENT_LABEL" /></label>
-									<br />
-									<alepo-core:select id="contentlabel" name="contentlabel">
-										<option value="eq">Is</option>
-										<option value="sw">StartsWith</option>
-										<option value="ew">EndsWith</option>
-										<option value="like">Contains</option>
-									</alepo-core:select>
-								
-									<input class="search" type="text" size="12" name="table.contentlabel" searchCondition="contentlabel">
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr>
-								<alepo-core:td>
-									<label><alepo-core:message key="RATE_REFERENCE_IMPORT_RATE" /></label>
-									<br />
-									<alepo-core:select id="rate" name="rate">
-										<option value="eq">Is</option>
-										<option value="sw">StartsWith</option>
-										<option value="ew">EndsWith</option>
-										<option value="like">Contains</option>
-									</alepo-core:select>
-									
-									<input class="search" type="text" size="12" name="table.rate" searchCondition="rate">
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
-			<br />
-			<input align="top" id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="appendTableName();" />
-			<input id="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableRateReferenceImport, 'searchRateReferenceImport');" />
+								</alepo-core:select>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="RATE_REFERENCE_IMPORT_CATEGORY" />
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<alepo-core:select id="category" name="category" style="width: 125px;">
+											<option value="eq">Is</option>
+											<option value="sw">StartsWith</option>
+											<option value="ew">EndsWith</option>
+											<option value="like">Contains</option>
+										</alepo-core:select>
+									</div>
+									<input class="search" type="text" size="25" name="table.category" searchCondition="category">
+								</div>
+							</alepo-core:div>
+						
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="RATE_REFERENCE_IMPORT_CONTENT_LABEL" />
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<alepo-core:select id="contentlabel" name="contentlabel">
+											<option value="eq">Is</option>
+											<option value="sw">StartsWith</option>
+											<option value="ew">EndsWith</option>
+											<option value="like">Contains</option>
+								 		</alepo-core:select>
+									</div>
+									<input class="search" type="text" size="25" name="table.contentlabel" searchCondition="contentlabel">
+								</div>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="row px-4">
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="RATE_REFERENCE_IMPORT_RATE" />
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<alepo-core:select id="rate" name="rate">
+											<option value="eq">Is</option>
+											<option value="sw">StartsWith</option>
+											<option value="ew">EndsWith</option>
+											<option value="like">Contains</option>
+										</alepo-core:select>
+									</div>
+									<input class="search" type="text" size="25" name="table.rate" searchCondition="rate">
+								</div>
+							</alepo-core:div>
+						</alepo-core:div>		
+					</alepo-core:div>
+					<br/>
+					<br/>
+					<alepo-core:div class="alepo-card-footer">
+						<input id="search-button" type="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="appendTableName();" />
+						<input id="reset-button" type="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableRateReferenceImport, 'searchRateReferenceImport');" />
+					</alepo-core:div>
+				</div>
+			</div>	
 		</div>
-	</fieldset>
-	<table class="taglib-search-iterator">
-		<alepo-core:tr valign="top">
-			<alepo-core:td>
-				<table class="taglib-search-iterator">
-					<alepo-core:tr>
-						<alepo-core:td>
-							<jsp:include page="ratereferencetable_importlist.jsp"></jsp:include>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-			</alepo-core:td>
-		</alepo-core:tr>
-	</table>	
+	</div>
+	<alepo-core:div>
+		<jsp:include page="ratereferencetable_importlist.jsp"></jsp:include>					
+	</alepo-core:div>
+	
 </form>
