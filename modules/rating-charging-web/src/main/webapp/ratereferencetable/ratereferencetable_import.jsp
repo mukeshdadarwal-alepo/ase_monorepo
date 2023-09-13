@@ -11,6 +11,7 @@
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
+	renderURL2.setParameter("mvcPath", "/ratereferencetable/ratereferencetable_template.jsp");
 
 %>
 <script type="text/javascript">
@@ -42,7 +43,7 @@
 
 	function showTemplate(){
 	   	var templateId = "addContentRate";
-	   	popup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId);
+	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId, '600', '400');
 	   	return false;
 	   }
 	
