@@ -3,6 +3,8 @@ package com.alepo.se.crm.provisioning.executor.factory;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
@@ -16,12 +18,15 @@ public class AsyncProvisioningThreadExecutor implements Runnable
 
     ProvisioningList commandList;
     String requestId;
+    UserThreadObject userThreadObject;
     private static Log logger = LogFactoryUtil.getLog(AsyncProvisioningThreadExecutor.class);
 
-    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId)
+
+    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, UserThreadObject userThreadObject)
     {
         this.commandList = commandList;
         this.requestId = requestId;
+        this.userThreadObject = userThreadObject;
     }
 
 
@@ -29,6 +34,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     public void run()
     {
         MDC.put("RequestId", requestId);
+        UserObjectThreadLocal.setObject(this.userThreadObject);
         while (!commandList.isEmpty())
         {
             try
