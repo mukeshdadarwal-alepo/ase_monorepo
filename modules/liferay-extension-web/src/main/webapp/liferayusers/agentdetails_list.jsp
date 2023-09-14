@@ -208,7 +208,7 @@
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
 	deleteCMD="processDelete"
-	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
 	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
