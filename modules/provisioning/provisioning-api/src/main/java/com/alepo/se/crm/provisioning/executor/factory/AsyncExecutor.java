@@ -3,6 +3,7 @@ package com.alepo.se.crm.provisioning.executor.factory;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -25,13 +26,15 @@ public class AsyncExecutor implements IExecutor
     /** The executor. */
     private static ExecutorService executor = Executors.newFixedThreadPool(threadCount, new AsyncProvisioningThreadFactory());
 
+
     @Override
     public void execute(ProvisioningList commandList)
     {
         try
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId);
+            AsyncProvisioningThreadExecutor execturorThread = new AsyncProvisioningThreadExecutor(commandList, requestId,
+                    UserObjectThreadLocal.getObject());
             executor.execute(execturorThread);
         }
         catch (RuntimeException ex)
@@ -48,6 +51,7 @@ public class AsyncExecutor implements IExecutor
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         /**
          * Instantiates a new provisioning thread factory.
@@ -69,6 +73,7 @@ public class AsyncExecutor implements IExecutor
             return new Thread(runnable, Thread.currentThread().getName() + "-Provisioning-Thread-" + integer.getAndIncrement());
         }
     }
+
 
     @Override
     public void execute(ProvisioningCommandVO provisioningCommandVO)
