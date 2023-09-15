@@ -1,3 +1,4 @@
+import java.text.SimpleDateFormat
 // Check GETTING_STARTED.markdown for information regarding usage.
 sourceCompatibility = '11.0'
 targetCompatibility = '11.0'
@@ -27,7 +28,8 @@ task copyDatabase(type: Copy) {
 }
 task copyRootGitProperties(type: Copy) {
 	doFirst {
-        def currentDate = new Date();
+		 def dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+        def currentDate = dateFormat.format(new Date())
 
         def propertiesFile = file("${project.buildDir}/resources/main/git.properties")
         if (propertiesFile.exists()) {
