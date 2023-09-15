@@ -31,6 +31,14 @@
 	function getAppFilterForTieredTariffPolicy(formId, data){
 		data['appFilter']="table.tieredtariffpolicy.IsPCRF:"+ 0;
  	}
+	
+	function getDefaultValue(val)
+    {
+    	if(val == null)
+    		return "";
+    	else
+    		return val;
+    }
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariffPolicy"	
@@ -76,7 +84,7 @@
 		return (row['accumulation']=="0") ? "Period Based" : (row['accumulation']=="1")? "Session Based" :"";
 	</fnrender>
 	<fnrender columnIndex="8">
-		return serviceUnitType.get(row['serviceUnitType']);
+		return getDefaultValue(serviceUnitType.get(row['serviceUnitType']));
 	</fnrender>
 	
 	<actionHTML>
