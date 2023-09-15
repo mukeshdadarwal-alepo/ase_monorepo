@@ -580,7 +580,7 @@
 					<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2" id="ipfromval">
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGFROM" />
