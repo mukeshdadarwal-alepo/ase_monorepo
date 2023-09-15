@@ -227,8 +227,7 @@ public class ScriptExecutor
     {
         List<String> list = getDataStoreEntitiesForPostProcessing(mapToBeParsed);
         Map<String, Object> entityMap = new LinkedHashMap<>();
-        ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil
-                .getServicesTransactions(provisioningVO.getServiceTransactionIndex());
+        ServicesTransactions servicesTransactions = waitForServiceTransaction(provisioningVO.getServiceTransactionIndex(), 3, 500);
         //
         entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
         if (list.contains("Subscriber"))
@@ -323,6 +322,66 @@ public class ScriptExecutor
             String[] valueArray = val.replace("@@TO_BE_REPLACED:", "").split("\\.");
             return valueArray.length > 0 ? valueArray[0] : "";
         }).distinct().collect(Collectors.toList());
+    }
+
+
+    public ServicesTransactions waitForServiceTransaction(long serviceTransactionIndex, int maxRetries, long retryDelayMillis)
+    {
+        logger.debug("Getting in servicesTransactions object with serviceTransactionIndex=" + serviceTransactionIndex + ", maxRetries=" + maxRetries
+                + ", retryDelayMillis=" + retryDelayMillis);
+        int retries = 0;
+        ServicesTransactions servicesTransactions = null;
+        while (retries < maxRetries)
+        {
+            try
+            {
+                servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                if (servicesTransactions != null)
+                {
+                    // Object found, exit the loop
+                    logger.trace("Object found in attempt=" + retries);
+                    break;
+                }
+                else
+                {
+                    logger.trace("null Object found in attempt=" + retries);
+                    // Object not found, wait and retry
+                    retries++;
+                    if (retries < maxRetries)
+                    {
+                        try
+                        {
+                            Thread.sleep(retryDelayMillis);
+                        }
+                        catch (InterruptedException e)
+                        {
+                            Thread.currentThread().interrupt();
+                            // Handle the interruption or log it
+                        }
+                    }
+                }
+            }
+            catch (SystemException | PortalException ex)
+            {
+                logger.trace("exception occurred in the first attempt=" + retries + " : " + ex.getMessage());
+                // Object not found, wait and retry
+                retries++;
+                if (retries < maxRetries)
+                {
+                    try
+                    {
+                        Thread.sleep(retryDelayMillis);
+                    }
+                    catch (InterruptedException e)
+                    {
+                        Thread.currentThread().interrupt();
+                        // Handle the interruption or log it
+                    }
+                }
+            }
+        }
+        logger.info("Object found in " + retries + "retry");
+        return servicesTransactions;
     }
 
 
