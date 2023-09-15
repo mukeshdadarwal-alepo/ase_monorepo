@@ -168,9 +168,9 @@
 	function openImportUsersPopup(){
 		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,250);
 	}
-	/* jQuery(document).ready(function() {
+	 jQuery(document).ready(function() {
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-	}); */
+	}); 
 </script>
 
 
