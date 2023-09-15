@@ -339,11 +339,12 @@ public class ScriptExecutor
                 if (servicesTransactions != null)
                 {
                     // Object found, exit the loop
-                    logger.trace("Object found in the first attempt !");
+                    logger.trace("Object found in attempt=" + retries);
                     break;
                 }
                 else
                 {
+                    logger.trace("null Object found in attempt=" + retries);
                     // Object not found, wait and retry
                     retries++;
                     if (retries < maxRetries)
@@ -362,6 +363,7 @@ public class ScriptExecutor
             }
             catch (SystemException | PortalException ex)
             {
+                logger.trace("exception occurred in the first attempt=" + retries + " : " + ex.getMessage());
                 // Object not found, wait and retry
                 retries++;
                 if (retries < maxRetries)
