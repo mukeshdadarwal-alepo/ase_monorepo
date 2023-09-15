@@ -26,6 +26,16 @@ task copyDatabase(type: Copy) {
 	into "${project.tomcatPath}/conf/ase/database"
 }
 task copyRootGitProperties(type: Copy) {
+	doFirst {
+        def currentDate = new Date();
+
+        def propertiesFile = file("${project.buildDir}/resources/main/git.properties")
+        if (propertiesFile.exists()) {
+            propertiesFile.append("git.build.time=${currentDate}\n")
+        } else {
+            propertiesFile.text = "git.build.time=${currentDate}\n"
+        }
+    }
 	from ('build/resources/main') {
 	include '**/*.properties'
 	}
