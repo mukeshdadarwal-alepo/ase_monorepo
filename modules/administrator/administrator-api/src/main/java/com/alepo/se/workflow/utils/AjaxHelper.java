@@ -58,8 +58,8 @@ public class AjaxHelper
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     //
-    private static final String apidateFormat = GetterUtil.getString(miscMap.get("api.date.format"));
-    private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"));
+    private static final String apidateFormat = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
+    private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
     //
     private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
