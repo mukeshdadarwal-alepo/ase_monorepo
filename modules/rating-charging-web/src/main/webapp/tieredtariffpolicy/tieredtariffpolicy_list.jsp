@@ -13,11 +13,7 @@
     
 %>
 <script type="text/javascript">
-	var serviceUnitType = new Map();
-	<%	for(Object key : serviceUnitTypeValue.keySet().toArray()) { %>
-			serviceUnitType.set('<%=key%>','<%= serviceUnitTypeValue.get(key)%>');
-	<% } %>
-	
+
 	function navigateToAddPage()
 	{
 		location.href='<%=addURL.toString()%>';
@@ -32,13 +28,14 @@
 		data['appFilter']="table.tieredtariffpolicy.IsPCRF:"+ 0;
  	}
 	
-	function getDefaultValue(val)
-    {
-    	if(val == null)
-    		return "";
-    	else
-    		return val;
-    }
+	function getServiceUnitType(serviceUnitTypeVal)
+	{
+		var serviceUnitType = new Map();
+		<%	for(Object key : serviceUnitTypeValue.keySet().toArray()) { %>
+		serviceUnitType.set('<%=key%>','<%= serviceUnitTypeValue.get(key)%>');
+		<% } %>
+		return serviceUnitType.get(serviceUnitTypeVal);
+	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariffPolicy"	
@@ -84,7 +81,7 @@
 		return (row['accumulation']=="0") ? "Period Based" : (row['accumulation']=="1")? "Session Based" :"";
 	</fnrender>
 	<fnrender columnIndex="8">
-		return getDefaultValue(serviceUnitType.get(row['serviceUnitType']));
+		return getServiceUnitType(row['serviceUnitType']);
 	</fnrender>
 	
 	<actionHTML>
