@@ -24,21 +24,20 @@
 <div class="card">
 			<% 
 			List<PluginPackage> packages = PluginPackageUtil.getInstalledPluginPackages();
-			File mainPropertiesFile = new File(PrefsPropsUtil.getString("auto.deploy." + "tomcat" + ".dest.dir")
-					+ File.separator + "ROOT" + "/WEB-INF/classes/version.properties");
+			File mainPropertiesFile = new File(PrefsPropsUtil.getString("liferay.home")	+ File.separator + "git.properties");
 			if (mainPropertiesFile.exists())
 			{
 				String propertiesString = FileUtil.read(mainPropertiesFile);
 				Properties props = PropertiesUtil.load(propertiesString);
 			%>
-  <h4 class="alepo-card-header generic-text-color"><%=props.getProperty("module.description") %></h4>
+  <h4 class="alepo-card-header generic-text-color"><%=PropsUtil.get("alepo.application.name") %></h4>
 	<div class="alepo-card-body">
 		<div class="row px-4">
 			<div class="col-md-4 pb-2">
 				<label><liferay-ui:message key="VERSION"/></label>
 			</div>
 			<div class="col-md-4 pb-2">
-				<H4><%=props.getProperty("module.label") %></H4>
+				<H4><%=props.getProperty("git.closest.tag.name") %></H4>
 			</div>
 		</div>
 		<div class="row px-4">
@@ -46,7 +45,7 @@
 				<label><liferay-ui:message key="REVISION"/></label>
 			</div>
 			<div class="col-md-4 pb-2">
-				<H4><%=props.getProperty("module.revision") %></H4>
+				<H4><%=props.getProperty("git.commit.id.abbrev") %></H4>
 			</div>
 		</div>
 		<div class="row px-4">
@@ -54,7 +53,15 @@
 				<label><liferay-ui:message key="REPOSITORY_BRANCH"/></label>
 			</div>
 			<div class="col-md-4 pb-2">
-				<H4><%=props.getProperty("module.branch") %></H4>
+				<H4><%=props.getProperty("git.branch") %></H4>
+			</div>
+		</div>
+		<div class="row px-4">
+			<div class="col-md-4 pb-2">
+				<label><liferay-ui:message key="TAG"/></label>
+			</div>
+			<div class="col-md-4 pb-2">
+				<H4><%=props.getProperty("git.tags").isEmpty()? props.getProperty("git.closest.tag.name") : props.getProperty("git.tags")  %></H4>
 			</div>
 		</div>
 		<div class="row px-4">
@@ -70,7 +77,7 @@
 				<label ><liferay-ui:message key="BUILD_DATE"/></label>
 			</div>
 			<div class="col-md-4 pb-2">
-				<H4><%=props.getProperty("build.date") %><H4>
+				<H4><%=props.getProperty("git.build.time") %><H4>
 			</div>
 		</div>
 		<%} %>
