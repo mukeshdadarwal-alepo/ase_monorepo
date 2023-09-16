@@ -270,6 +270,11 @@ public class TransactionHandlerLocalServiceWrapper
 		return _transactionHandlerLocalService.getPersistedModel(primaryKeyObj);
 	}
 
+	@Override
+	public com.liferay.portal.kernel.dao.orm.Session getSession() {
+		return _transactionHandlerLocalService.getSession();
+	}
+
 	/**
 	 * Returns the transaction handler with the primary key.
 	 *
