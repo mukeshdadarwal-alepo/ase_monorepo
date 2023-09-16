@@ -1,4 +1,4 @@
-package com.alepo.se.administrator.utils;
+package com.alepo.se.administrator.util.lock;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;

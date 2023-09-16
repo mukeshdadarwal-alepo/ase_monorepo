@@ -1,7 +1,7 @@
-package com.alepo.se.administrator.utils;
+package com.alepo.se.administrator.util.lock;
 
-import com.alepo.se.administrator.utils.CRMOperationLockImpl;
-import com.alepo.se.administrator.utils.OperationLockService;
+import com.alepo.se.administrator.util.lock.CRMOperationLockImpl;
+import com.alepo.se.administrator.util.lock.OperationLockService;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 
