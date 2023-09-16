@@ -166,7 +166,7 @@ public class GenericPortlet extends MVCPortlet
             DelegateResponse delegateResponse = new DelegateResponse();
             String operation = actionRequest.getParameter(StringPoolExt.CMD);
             final String KEYENTITYDEPENDENCY = operation + "_" + AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
-            Class concurrentProcessorClass = Class.forName("com.alepo.product.bulkprocess.util.ConcurrentProcessorUtil");
+            Class concurrentProcessorClass = Class.forName("com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil");
             Constructor constructor = concurrentProcessorClass
                     .getDeclaredConstructor(new Class[]{GenericPortlet.class, ActionRequest.class, String[].class});
             Runnable concurrentProcessor = (Runnable) constructor.newInstance(new Object[]{this, actionRequest, pKeys});
