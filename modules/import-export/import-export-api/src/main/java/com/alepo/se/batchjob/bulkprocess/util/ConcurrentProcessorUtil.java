@@ -91,7 +91,7 @@ public class ConcurrentProcessorUtil implements Runnable
      * @param companyId the company id
      * @throws SystemException
      */
-    public ConcurrentProcessorUtil(GenericPortlet genericAction, ActionRequest actionRequest, String[] pKeys) throws SystemException
+    public ConcurrentProcessorUtil(GenericPortlet genericPortlet, ActionRequest actionRequest, String[] pKeys) throws SystemException
     {
         BatchImportLogs importObj = BatchImportLogsLocalServiceUtil
                 .createBatchImportLogs(CounterLocalServiceUtil.increment(BatchImportLogs.class.getName()));

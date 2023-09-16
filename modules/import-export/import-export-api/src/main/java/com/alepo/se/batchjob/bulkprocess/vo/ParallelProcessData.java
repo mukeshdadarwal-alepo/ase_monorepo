@@ -1,10 +1,9 @@
 package com.alepo.se.batchjob.bulkprocess.vo;
 
-import javax.portlet.ActionRequest;
-
-import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil;
+
+import javax.portlet.ActionRequest;
 
 
 public class ParallelProcessData
