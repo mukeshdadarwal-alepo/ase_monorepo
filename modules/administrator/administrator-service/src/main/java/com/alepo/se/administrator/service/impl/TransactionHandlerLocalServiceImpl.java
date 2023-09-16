@@ -18,7 +18,8 @@ import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.TransactionHandlerLocalServiceBaseImpl;
 import com.alepo.se.administrator.specs.PipelineExecutorIntf;
-import com.alepo.se.administrator.utils.CustomerOperationLockService;
+import com.alepo.se.administrator.utils.OperationLockFactory;
+import com.alepo.se.administrator.utils.OperationLockService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
@@ -83,8 +84,7 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
         try
         {
             DelegateContext ctx = object.getContext();
-            // TODO: Implement operation lock service after subscriber module resolution
-            CustomerOperationLockService lockService = CustomerOperationLockService.getInstance();
+            OperationLockService lockService = OperationLockFactory.getLockObject();
             lockService.getUserOperationLock(ctx);
             if (handlerObject.getNextHandler() != null)
             {

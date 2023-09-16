@@ -26,12 +26,12 @@ import org.osgi.service.component.annotations.Component;
  * The class CustomerOperationLockService is used to create the lock object and lock the
  * operation service for a customer.
  */
-@Component(property = {"service.ranking:Integer=10"}, service = CustomerOperationLockService.class)
-public class CustomerOperationLockService
+@Component(property = {"service.ranking:Integer=10"}, service = OperationLockService.class)
+public class CRMOperationLockImpl implements OperationLockService
 {
 
     /** The instance. */
-    private static CustomerOperationLockService instance = new CustomerOperationLockService();
+    private static CRMOperationLockImpl instance = new CRMOperationLockImpl();
     /** The logger_. */
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
@@ -39,7 +39,7 @@ public class CustomerOperationLockService
     /**
      * Instantiates a new customer operation lock service.
      */
-    private CustomerOperationLockService()
+    private CRMOperationLockImpl()
     {
     }
 
@@ -49,7 +49,7 @@ public class CustomerOperationLockService
      *
      * @return single instance of CustomerOperationLockService
      */
-    public static CustomerOperationLockService getInstance()
+    protected static CRMOperationLockImpl getInstance()
     {
         return instance;
     }
@@ -84,6 +84,7 @@ public class CustomerOperationLockService
      *
      * @param ctx the ctx
      */
+    @Override
     public void createLockObject(DelegateContext ctx)
     {
         if (ctx.getOperationCode() != null && getOperationNames().contains(ctx.getOperationCode()))
@@ -191,6 +192,7 @@ public class CustomerOperationLockService
      * @param ctx the ctx
      * @return the user operation lock
      */
+    @Override
     public void getUserOperationLock(DelegateContext ctx)
     {
         if (ctx.getOperationCode() != null && getOperationNames().contains(ctx.getOperationCode()))

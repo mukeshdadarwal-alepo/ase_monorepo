@@ -13,7 +13,8 @@ import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
-import com.alepo.se.administrator.utils.CustomerOperationLockService;
+import com.alepo.se.administrator.utils.OperationLockFactory;
+import com.alepo.se.administrator.utils.OperationLockService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
@@ -39,7 +40,6 @@ import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 import com.liferay.portal.util.PropsValues;
 
 import java.sql.SQLException;
@@ -455,7 +455,7 @@ public class DelegateHandler implements DelegateHandlerService
      */
     private void createOperationLockRecord(DelegateContext ctx)
     {
-        CustomerOperationLockService lockService = CustomerOperationLockService.getInstance();
+        OperationLockService lockService = OperationLockFactory.getLockObject();
         lockService.createLockObject(ctx);
     }
 
