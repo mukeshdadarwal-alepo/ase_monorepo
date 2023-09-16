@@ -241,6 +241,10 @@ public class TransactionHandlerLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static com.liferay.portal.kernel.dao.orm.Session getSession() {
+		return getService().getSession();
+	}
+
 	/**
 	 * Returns the transaction handler with the primary key.
 	 *

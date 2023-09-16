@@ -18,6 +18,7 @@ import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.base.TransactionHandlerLocalServiceBaseImpl;
 import com.alepo.se.administrator.specs.PipelineExecutorIntf;
+import com.alepo.se.administrator.utils.CustomerOperationLockService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
@@ -31,6 +32,7 @@ import com.alepo.se.workflow.service.executor.PipelineErrorCodeExecutor;
 import com.alepo.se.workflow.service.executor.PipelineJavaProcessorExecutor;
 import com.alepo.se.workflow.service.executor.PipelineLoopExecutor;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -82,9 +84,8 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
         {
             DelegateContext ctx = object.getContext();
             // TODO: Implement operation lock service after subscriber module resolution
-            // CustomerOperationLockService lockService =
-            // CustomerOperationLockService.getInstance();
-            // lockService.getUserOperationLock(ctx);
+            CustomerOperationLockService lockService = CustomerOperationLockService.getInstance();
+            lockService.getUserOperationLock(ctx);
             if (handlerObject.getNextHandler() != null)
             {
                 if (handlerObject.getNextHandler().getProcessorIterator().hasNext())
@@ -263,5 +264,11 @@ public class TransactionHandlerLocalServiceImpl extends TransactionHandlerLocalS
             throw new AlepoRollBackException(BasicErrorCodes.KEY_INTERNAL_ERROR_IN_PROCESSING_REQUEST);
         }
         object.setResponse(oldResponse);
+    }
+
+
+    public Session getSession()
+    {
+        return transactionHandlerPersistence.openSession();
     }
 }

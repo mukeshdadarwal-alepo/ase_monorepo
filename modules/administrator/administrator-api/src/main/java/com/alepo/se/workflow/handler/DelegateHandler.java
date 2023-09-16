@@ -13,6 +13,7 @@ import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
+import com.alepo.se.administrator.utils.CustomerOperationLockService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
@@ -454,14 +455,8 @@ public class DelegateHandler implements DelegateHandlerService
      */
     private void createOperationLockRecord(DelegateContext ctx)
     {
-        /*
-         * Call implemented in DelegateHandler.createOperationLockRecord , is now moved to
-         * SubscriberRecordLockListener, to reduce the dependancy of the subscriber in
-         * administrator module /
-         * 
-         * /* CustomerOperationLockService lockService =
-         * CustomerOperationLockService.getInstance(); lockService.createLockObject(ctx);
-         */
+        CustomerOperationLockService lockService = CustomerOperationLockService.getInstance();
+        lockService.createLockObject(ctx);
     }
 
 
