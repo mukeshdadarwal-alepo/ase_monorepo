@@ -13,6 +13,10 @@
     
 %>
 <script type="text/javascript">
+	var serviceUnitTypeMap = new Map();
+	<%	for(Object key : serviceUnitTypeValue.keySet().toArray()) { %>
+		serviceUnitTypeMap.set('<%=key%>','<%= serviceUnitTypeValue.get(key)%>');
+	<% } %>
 
 	function navigateToAddPage()
 	{
@@ -30,11 +34,8 @@
 	
 	function getServiceUnitType(serviceUnitTypeVal)
 	{
-		var serviceUnitType = new Map();
-		<%	for(Object key : serviceUnitTypeValue.keySet().toArray()) { %>
-		serviceUnitType.set('<%=key%>','<%= serviceUnitTypeValue.get(key)%>');
-		<% } %>
-		return serviceUnitType.get(serviceUnitTypeVal);
+	 	var value = serviceUnitTypeMap.get(serviceUnitTypeVal);
+		return  value ?  value : "";
 	}
 </script>
 
