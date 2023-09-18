@@ -12,12 +12,14 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -166,6 +168,14 @@ public class ExternalAPIMethodCallFacade
         {
             jsonObject = this.executeCMPolicy();
         }
+        else if ("simulateRadius".equalsIgnoreCase(callMethod))
+        {
+            jsonObject = this.simulateRadius(ctx, provisioningTargets);
+        }
+        else
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_FAILED_TO_EXECUTE_COMMANDS, callMethod);
+        }
         json = (JSONObject) jsonObject;
         delegateResponse.setValue("operationSuccess", json);
         return delegateResponse;
@@ -260,6 +270,87 @@ public class ExternalAPIMethodCallFacade
     public JSONObject deleteSession(DelegateContext ctx) throws AlepoCustomException
     {
         return this.invoke(ctx, "sessions/", ProvisioningErrorKeys.KEY_FAILED_TO_DROP_SESSION);
+    }
+
+
+    /**
+     * This API is used to send a request to test radius request to the NAS *
+     * 
+     * @param ctx
+     * @param provisioningTargets
+     * @return
+     * @throws AlepoCustomException
+     *             https://demo.aaa.local:8080/aaa-ems/v10.0/users/{userid}/simulateauthentication
+     */
+    public JSONObject simulateRadius(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
+    {
+        String operation = ctx.getOperationCode();
+        JSONObject errorjson = null;
+        JSONObject json = JSONFactoryUtil.createJSONObject();
+        RestResponse response = new RestResponse(9001, "Status Not Set");
+        String nasName = (String) ctx.getValue("testRadiusIndex");
+        String subscriberId = (String) ctx.getValue("subscriberId");
+        String url = provisioningTargets.getWebServiceEndPoint() + "users/" + subscriberId + "/simulateauthentication";
+        logger.debug("Rest AAA URL : " + url);
+        // AlepoRESTClient alepoClient = getAuthClient(provisioningTargets);
+        if (alepoRest != null)
+        {
+            alepoRest.addParameter("ServerName", nasName);
+            logger.debug("Updated Rest AAA URL : " + url);
+            response = alepoRest.post(url);
+        }
+        else
+        {
+            logger.error("Alepo Rest client obj is null.");
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_FAILED_TO_EXECUTE_COMMANDS);
+        }
+        int statusCode = response.getStatusCode();
+        String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
+        if (statusCode == 200)
+        {
+            response.setStatusCode(0);
+            logger.debug(json.toString());
+            json.put("response", response.getResponseObject().toString());
+        }
+        else if (statusCode == 400)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+        }
+        else if (statusCode == 401)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+        }
+        else if (statusCode == 404)
+        {
+            json.put("statusCode", "404");
+            String errorJSONString = response.getResponseObject().toString();
+            try
+            {
+                errorjson = JSONFactoryUtil.createJSONObject(errorJSONString);
+                if (errorjson.getString("errorCode").equalsIgnoreCase("noRecords"))
+                {
+                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_RECORD_NOT_FOUND, statusMessage);
+                }
+                else
+                {
+                    throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_RESOURCE_NOT_FOUND, statusMessage);
+                }
+            }
+            catch (JSONException e)
+            {
+                throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_RESOURCE_NOT_FOUND, statusMessage);
+            }
+        }
+        else if (statusCode == 500)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_FAILED, statusMessage);
+        }
+        else
+        {
+            logger.error("Failed to simulate the radius StatusCode : " + statusCode);
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+        }
+        return json;
     }
 
 
