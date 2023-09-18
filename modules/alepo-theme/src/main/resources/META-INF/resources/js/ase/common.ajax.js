@@ -1283,3 +1283,21 @@ function openPoponLogin(){
 		}
 	);
 }
+
+//Function to parse query parameters from the URL
+function getQueryParameters() {
+  var queryParams = {};
+  var queryString = window.location.search.substring(1);
+  var params = queryString.split('&');
+  
+  for (var i = 0; i < params.length; i++) {
+    var param = params[i].split('=');
+    if(param[0] && param[1]){
+    var key = decodeURIComponent(param[0]);
+    var value = decodeURIComponent(param[1]);
+    queryParams[key] = value;
+    }
+  }
+  
+  return queryParams;
+}
