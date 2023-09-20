@@ -288,14 +288,14 @@ public class ExternalAPIMethodCallFacade
         JSONObject errorjson = null;
         JSONObject json = JSONFactoryUtil.createJSONObject();
         RestResponse response = new RestResponse(9001, "Status Not Set");
-        String nasName = (String) ctx.getValue("testRadiusIndex");
+        String testRadiusIndex = (String) ctx.getValue("testRadiusIndex");
         String subscriberId = (String) ctx.getValue("subscriberId");
-        String url = provisioningTargets.getWebServiceEndPoint() + "users/" + subscriberId + "/simulateauthentication";
+        String url = provisioningTargets.getWebServiceEndPoint() + "users/" + subscriberId + "/testRadiusAuthentication";
         logger.debug("Rest AAA URL : " + url);
         // AlepoRESTClient alepoClient = getAuthClient(provisioningTargets);
         if (alepoRest != null)
         {
-            alepoRest.addParameter("ServerName", nasName);
+            alepoRest.addParameter("testRadiusIndex", testRadiusIndex);
             logger.debug("Updated Rest AAA URL : " + url);
             response = alepoRest.post(url);
         }
