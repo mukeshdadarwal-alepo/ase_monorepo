@@ -374,12 +374,9 @@ public class ExternalAPIMethodCallFacade
             url = url + "aleposessionid/" + aleposessionid;
         }
         logger.debug("Updated Rest URL : " + url);
-        // As AAA EMS 11.0 uses post method for termination/deletion of session we have
-        // changed this to post method
-        // SER-8699 : Change the HTTP Method POST for Terminate Session
-        // NOTE : This will now work only with AAA 11.0 and will not be compatible with
-        // AAA 10.0
-        RestResponse response = alepoRest.post(url);
+        // NOTE : This will now work only with AAA 12.0 and will not be compatible with
+        // AAA EMS lower versionsss
+        RestResponse response = alepoRest.delete(url);
         int statusCode = response.getStatusCode();
         String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
         if (statusCode == 200)
