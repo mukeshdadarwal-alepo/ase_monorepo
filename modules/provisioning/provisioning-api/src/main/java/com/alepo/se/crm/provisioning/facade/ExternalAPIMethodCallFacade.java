@@ -374,8 +374,8 @@ public class ExternalAPIMethodCallFacade
             url = url + "aleposessionid/" + aleposessionid;
         }
         logger.debug("Updated Rest URL : " + url);
-        // NOTE : This will now work only with AAA 12.0 and will not be compatible with
-        // AAA EMS lower versionsss
+        // NOTE : This will now work only with AAA 12.x and will not be compatible with
+        // AAA EMS lower versions
         RestResponse response = alepoRest.delete(url);
         int statusCode = response.getStatusCode();
         String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
