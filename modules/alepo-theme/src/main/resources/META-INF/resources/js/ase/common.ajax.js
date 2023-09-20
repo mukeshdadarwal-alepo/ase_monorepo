@@ -82,9 +82,14 @@ function renewSession(){
 }
 
 function verifyAndSearch(oTable,formId){
-	$.each(Request.parameters(), function(key, value) {
-		$('[searchCondition=' + key + ']', '#' + formId).val(unescape(value));
-	});
+	var queryParams = getQueryParameters();
+	// Iterate over the query parameters and populate form fields
+	for (var key in queryParams) {
+	  if (queryParams.hasOwnProperty(key)) {
+	    var value = queryParams[key];
+	    $('[searchCondition=' + key + ']', '#' + formId).val(value);
+	  }
+	}
  
 	if($('#' + formId).valid()){
 		oTable.draw(true);
