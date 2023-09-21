@@ -158,6 +158,7 @@ public class GenericPortlet extends MVCPortlet
 
 
     // TODO: ConcurrentProcessorUtil from import-export needs to be resolved
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private ActionResponseClass processParallelly(ActionRequest actionRequest, Class<?> entity)
     {
         ActionResponseClass actionResponseClass = null;
@@ -165,7 +166,13 @@ public class GenericPortlet extends MVCPortlet
         {
             DelegateResponse delegateResponse = new DelegateResponse();
             String operation = actionRequest.getParameter(StringPoolExt.CMD);
-            final String KEYENTITYDEPENDENCY = operation + "_" + AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
+            // final String KEYENTITYDEPENDENCY = operation + "_" +
+            // AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
+            //
+            String entityName = GetterUtil.getString(entity.getSimpleName(), StringPool.BLANK);
+            entityName = entityName
+                    .replaceAll(String.format("%s|%s|%s", "(?<=[A-Z])(?=[A-Z][a-z])", "(?<=[^A-Z])(?=[A-Z])", "(?<=[A-Za-z])(?=[^A-Za-z])"), " ");
+            //
             Class concurrentProcessorClass = Class.forName("com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil");
             Constructor constructor = concurrentProcessorClass
                     .getDeclaredConstructor(new Class[]{GenericPortlet.class, ActionRequest.class, String[].class});
@@ -175,7 +182,7 @@ public class GenericPortlet extends MVCPortlet
             Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY);
             actionResponseClass = new ActionResponseClass();
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY,
-                    LanguageUtil.get(CommonUtils.getUserLocale(), KEYENTITYDEPENDENCY));
+                    LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
             actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
             actionResponseClass.setStatusCode(status.getStatusCode());
             JSONObject json = JSONFactoryUtil.createJSONObject();

@@ -405,7 +405,7 @@ public abstract class GenericEntityRequest extends RequestProcessorAbstract {
 	 * @return the delegate response
 	 * @throws AlepoCustomException the alepo custom exception
 	 */
-	protected void deleteData(DelegateContext ctx, Class<?> entity) throws AlepoCustomException {
+    protected void deleteData(DelegateContext ctx, Class<?> entity) throws AlepoCustomException {
 		try {
 			Object entityImplObj = UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
 			logger_.debug("Entity Object in (Delete) : " + entityImplObj);
