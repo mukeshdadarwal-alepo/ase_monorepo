@@ -120,6 +120,7 @@ Liferay.on('allPortletsReady', function() {
 		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
 		dateFormat: calendarDateFormat,
 		buttonImageOnly: false,
+		yearRange: "1900:2100",
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
 				var hour = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-hour')).val();
