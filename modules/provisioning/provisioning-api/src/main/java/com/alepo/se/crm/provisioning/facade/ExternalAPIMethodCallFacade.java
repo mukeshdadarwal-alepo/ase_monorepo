@@ -29,6 +29,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 
 
 /**
@@ -255,7 +256,7 @@ public class ExternalAPIMethodCallFacade
      */
     public JSONObject terminateSession(DelegateContext ctx) throws AlepoCustomException
     {
-        return this.invoke(ctx, "sessions/terminate/", ProvisioningErrorKeys.KEY_FAILED_TO_TERMINATE_SESSION);
+        return this.invoke(ctx, "sessions/terminate/", ProvisioningErrorKeys.KEY_FAILED_TO_TERMINATE_SESSION, "post");
     }
 
 
@@ -269,7 +270,7 @@ public class ExternalAPIMethodCallFacade
      */
     public JSONObject deleteSession(DelegateContext ctx) throws AlepoCustomException
     {
-        return this.invoke(ctx, "sessions/", ProvisioningErrorKeys.KEY_FAILED_TO_DROP_SESSION);
+        return this.invoke(ctx, "sessions/", ProvisioningErrorKeys.KEY_FAILED_TO_DROP_SESSION, "delete");
     }
 
 
@@ -354,7 +355,7 @@ public class ExternalAPIMethodCallFacade
     }
 
 
-    private JSONObject invoke(DelegateContext ctx, String uri, String errorKey) throws AlepoCustomException
+    private JSONObject invoke(DelegateContext ctx, String uri, String errorKey, String httpMethod) throws AlepoCustomException
     {
         String operation = ctx.getOperationCode();
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -374,9 +375,15 @@ public class ExternalAPIMethodCallFacade
             url = url + "aleposessionid/" + aleposessionid;
         }
         logger.debug("Updated Rest URL : " + url);
-        // NOTE : This will now work only with AAA 12.x and will not be compatible with
-        // AAA EMS lower versions
-        RestResponse response = alepoRest.delete(url);
+        RestResponse response;
+        if (Objects.nonNull(httpMethod) && httpMethod.equalsIgnoreCase("delete"))
+        {
+            response = alepoRest.delete(url);
+        }
+        else
+        {
+            response = alepoRest.post(url);
+        }
         int statusCode = response.getStatusCode();
         String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
         if (statusCode == 200)
