@@ -715,7 +715,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         String listFormId = tableIdentifier + "-list";
         String searchFormId = tableIdentifier + "-search";
         out.append("<script type=\"text/javascript\">");
-        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
+        if (Boolean.valueOf(searchVisible) || !StringUtils.isEmpty(getSearchColumns()))
         {
             out.append(String.format("hideSearch('#%s', '#%s');", searchFormId, listFormId));
         }
@@ -793,7 +793,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         //
         out.append("'drawCallback': function( settings ) { var api = new $.fn.dataTable.Api( settings ); datatableDrawCallback('" + tableId + "', '"
                 + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + ", settings," + themeDisplay.getUserId() + ");");
-        if (Boolean.valueOf(searchVisible) && !StringUtils.isEmpty(getSearchColumns()))
+        if (Boolean.valueOf(searchVisible) || !StringUtils.isEmpty(getSearchColumns()))
         {
             out.append(String.format(" if(api.rows().data().length == 0){  showSearch('#%s','#%s'); } ", searchFormId, listFormId));
             out.append(String.format(" else { hideSearch('#%s','#%s'); } ", searchFormId, listFormId));
