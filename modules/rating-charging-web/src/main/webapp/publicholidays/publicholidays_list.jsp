@@ -66,6 +66,14 @@
 		return returnRenderURL(row['publicHolidayIndex'],row['holidayTitle']);
 	</fnrender>
 	
+	<fnrender columnIndex="3">
+		var holidayDate = row['holidayDate'] ;
+		try{
+		 holidayDate = row['holidayDate'].split(' ')[0];
+		}catch(e){} 
+		return  holidayDate ;
+	</fnrender>
+	
 	<actionHTML>
 		<%if(mode.equals("form")){%>
 			<alepo-core:button id="add-button" class="add-button float-right" languageKey="PUBLICHOLIDAY_ADD" onClick="addPublicHolidays();" disabled="disabled" dependson="add-publicholidays-button"/>
