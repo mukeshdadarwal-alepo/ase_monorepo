@@ -17,7 +17,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -33,6 +32,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletRequest;
@@ -75,7 +75,7 @@ public final class UIHelper
      * @return the object
      * @throws AlepoCustomException the alepo custom exception
      */
-    public static Object getObject(PortletRequest portletRequest, Class clas) throws AlepoCustomException
+    public static Object getObject(PortletRequest portletRequest, Class<?> clas) throws AlepoCustomException
     {
         HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(portletRequest);
         return getObject(httpRequest, clas);
@@ -90,7 +90,7 @@ public final class UIHelper
      * @return the object
      * @throws AlepoCustomException the alepo custom exception
      */
-    public static Object getObject(Map<String, Object> propertyMap, Class clas) throws AlepoCustomException
+    public static Object getObject(Map<String, Object> propertyMap, Class<?> clas) throws AlepoCustomException
     {
         Object object = null;
         try
@@ -151,7 +151,7 @@ public final class UIHelper
      * @throws IllegalAccessException the illegal access exception
      * @throws InvocationTargetException the invocation target exception
      */
-    public static Object getObjectByType(Map<String, Object> propertyMap, Class clas)
+    public static Object getObjectByType(Map<String, Object> propertyMap, Class<?> clas)
             throws AlepoCustomException, NumberFormatException, IllegalArgumentException, IllegalAccessException, InvocationTargetException
     {
         return getObject(propertyMap, clas);
@@ -360,9 +360,12 @@ public final class UIHelper
                 }
             }
             // non context values copying done....
-            for (int i = 0; i < copyArgs.length; i++)
+            List<String> argumentList = Arrays.asList(copyArgs).stream().filter(item -> {
+                return methods.containsKey(item);
+            }).collect(Collectors.toList());
+            for (int i = 0; i < argumentList.size(); i++)
             {
-                String fieldName = copyArgs[i];
+                String fieldName = argumentList.get(i);
                 Method m = methods.get(fieldName);
                 if (m != null)
                 {
@@ -395,7 +398,7 @@ public final class UIHelper
     private static void setBeanProperties(Object destBean, Object sourceBean, String fieldName, boolean blankValueCheck)
             throws IllegalAccessException, InvocationTargetException, NoSuchMethodException, AlepoCustomException
     {
-        Class cls = PropertyUtils.getPropertyType(sourceBean, fieldName);
+        Class<?> cls = PropertyUtils.getPropertyType(sourceBean, fieldName);
         if (cls.getName().endsWith("Date"))
         {
             String dateValue = getValue(sourceBean, fieldName);
@@ -521,7 +524,7 @@ public final class UIHelper
                 continue;
             }
             String fieldName = String.valueOf(methodName.charAt(3)).toLowerCase(Locale.getDefault()) + methodName.substring(4);
-            Class type = PropertyUtils.getPropertyType(sourceBean, fieldName);
+            Class<?> type = PropertyUtils.getPropertyType(sourceBean, fieldName);
             if (type == null)
             {
                 continue;
@@ -735,7 +738,7 @@ public final class UIHelper
      */
     public static Map<String, Object> getObjectPropertiesAsMap(Object o) throws Exception
     {
-    	Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
         try
         {
          
@@ -1044,7 +1047,7 @@ public final class UIHelper
     }
 
 
-    public static Class returnEntityModelIMPL(Class<?> entity) throws ClassNotFoundException
+    public static Class<?> returnEntityModelIMPL(Class<?> entity) throws ClassNotFoundException
     {
         String implClass = entity.getPackage().getName() + ".impl." + entity.getSimpleName() + "ModelImpl";
         Bundle appBundle = FrameworkUtil.getBundle(UIHelper.class);
