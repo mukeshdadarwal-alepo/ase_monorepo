@@ -185,7 +185,9 @@ jQuery(document).ready(function() {
 		showUpdateLink="true" 
 		addUpdateWithPopup="true"
 		linkColumnIndex="1"
-		popupWidthHeight="550,450">
+		popupWidthHeight="550,450"
+		sortedColumnIndex="1"
+		aaSorting="[[1,'asc']]">
 	</alepo-datatable:datatable>
 	
 	

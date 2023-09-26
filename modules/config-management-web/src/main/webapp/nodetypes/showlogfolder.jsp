@@ -43,7 +43,9 @@
 	updateMvcPath="/nodetypes/addlog.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="true" showUpdateLink="false" 
-	linkColumnIndex="1">
+	linkColumnIndex="1"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="3">
 		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" onClick=\'return loadLogs("'+row['filename']+'")\'>';
         return checkboxHtml;

@@ -64,7 +64,9 @@ function loadShowTraceLogs(path){
 	deleteVisible="false" showUpdateLink="false" 
 	addUpdateWithPopup="false"
 	linkColumnIndex="1"
-	popupWidthHeight="600,550">
+	popupWidthHeight="600,550"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="3">
 		var checkboxHtml =  '<input type="button" class="btn btn-outline-primary btn-sm" value="View File" id="showtrace" onClick=\'return loadShowTraceLogs("'+row['filename']+'")\'>';

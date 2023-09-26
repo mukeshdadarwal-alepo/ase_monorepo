@@ -69,7 +69,9 @@ function confNodesListPushfunction(formId, data){
 	addUpdateWithPopup="false"
 	linkColumnIndex="1"
 	beforecallbackfunction="confNodesListPushfunction"
-	popupWidthHeight="600,550">
+	popupWidthHeight="600,550"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="2">
 		var checkboxHtml =  '<input type="button" value="View Log" id="confnodelist" onClick=\'loadLogs('+row['RECID']+');Liferay.Popup.close(this);\'>';	

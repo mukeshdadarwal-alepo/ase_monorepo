@@ -379,7 +379,9 @@ function editURL(row){
 	beforecallbackfunction="traceLogPushfunction"
 	deleteCMD="deletetrace"
 	addUpdateWithPopup="true"
-	linkColumnIndex="2">
+	linkColumnIndex="2"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="2">
 		return editURL(row);                  						
 	</fnrender>
