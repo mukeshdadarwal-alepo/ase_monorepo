@@ -72,7 +72,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     /** The b auto width. */
     protected String bAutoWidth = "false";
     /** The aa sorting. */
-    protected String aaSorting = "[[ 1, \"asc\" ]]";
+    protected String aaSorting = "[[ 2, \"asc\" ]]";
     /** The processor class. */
     protected String processorClass = SQLTableAjaxProcessor.class.getName();
     /** The datatable columns. */

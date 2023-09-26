@@ -143,7 +143,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             }
             else
             {
-                CollectionUtils.addAll(sortedColumns, StringUtils.split("1", ","));
+                CollectionUtils.addAll(sortedColumns, StringUtils.split("2", ","));
             }
         }
         catch (Throwable tx)
