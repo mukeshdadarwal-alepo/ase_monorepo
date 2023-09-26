@@ -2,7 +2,7 @@
 
 <%
 	String showAddButton=ParamUtil.getString(request, "showAddButton","true");
-	String eleID=ParamUtil.getString(request, "eleID","");
+	String eleID=request.getParameter("eleID");
 	PortletURL deleteCUG = actionURL;
 	deleteCUG.setParameter("CMD", "deleteCug");
 	deleteCUG.setParameter("ENTITY",CUG.class.getName());
