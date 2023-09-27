@@ -57,7 +57,7 @@ function returnRenderURL(dataId,textValue)
 	var renderURL = '<%=summaryURL.toString()%>';
 	renderURL.replace("recId_value", dataId);
 	var popup_url=renderURL.replace("recId_value", dataId);
-	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' ,500, 600)"';
+	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' ,500, 380)"';
 	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
 
 	if(textValue.length>100){

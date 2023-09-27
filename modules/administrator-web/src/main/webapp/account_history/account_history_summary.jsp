@@ -98,7 +98,8 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 </script>
 <div class="container-fluid">
 	<div class="row px-1 taglib-search-iterator">
-	<legend><big><liferay-ui:message key="OPERATION_HISTORY_TEXT"/> </big></legend>
+	<legend><big><liferay-ui:message key="OPERATION_HISTORY_TEXT"/></big></legend>
+	<br/>
 		<div class="col-sm-12" <%=getDisplay("nasName")%>>
 		<table class="taglib-search-iterator" width="90%" border="1"  id="textSummary" >
 			<tr class="portlet-section-header results-header">
@@ -112,6 +113,8 @@ renderBackURL.setParameter("struts_action",  "/ase/accounthistory_action");
 		</table>
 		</div>
 	</div>
+	<br/>
+	<br/>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>"  onclick="closePopup();" >
 	</div>
