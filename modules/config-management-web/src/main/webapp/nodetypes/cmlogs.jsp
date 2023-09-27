@@ -56,7 +56,9 @@ function pushFunctionCMLogs(formId, data){
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
 	popupWidthHeight="450,450"
-	beforecallbackfunction="pushFunctionCMLogs">
+	beforecallbackfunction="pushFunctionCMLogs"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<searchColumnCriterias columnName="table.c.configurationfile">
             eq=Equals,ne=Not Equals
 	</searchColumnCriterias>

@@ -27,5 +27,7 @@ resourceURL.setParameter("CMD", "managenodetype");
 	deleteVisible="false" showUpdateLink="true" 
 	addUpdateWithPopup="true"
 	linkColumnIndex="1"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]"
 	popupWidthHeight="600,305">
 </alepo-datatable:datatable>
