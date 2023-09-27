@@ -59,8 +59,6 @@ var titleLength = '';
 	titleLength = <%=inAppNotificationTitleLength%>;
 
 	jQuery(document).ready(function() {	
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });		
-		
 		jQuery("#eventtype").change(function(){
 				loadFieldInfo(jQuery(this).val());			
 		});
@@ -251,10 +249,8 @@ var titleLength = '';
 	addVisible="false"
 	entityClass="<%=Event.class.getName()%>">
 
-	<searchColumnCriterias columnName="table.eventtype.EVENTTYPEID">
-	</searchColumnCriterias>
 	<searchColumnValues columnName="table.eventtype.EVENTTYPEID">
-			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
+			[multiselect]<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
 	</searchColumnValues>
 	
 	<fnrender columnIndex="0"> 
