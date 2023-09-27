@@ -104,11 +104,13 @@ public class WSAuthProvider
             }
             else
             {
+                _log.error("Error Occurred, could not authnticatte ");
                 throw new AuthException("Failed to authenticate [subsystemId=" + subSystemId + ", password=" + subSystemPassword + "]");
             }
         }
         catch (NullPointerException | NoSuchUserException nsue)
         {
+            _log.error("Error Occurred " + nsue.getMessage());
             throw new AuthException("Failed to authenticate [subsystemId=" + subSystemId + ", password=" + subSystemPassword + "]");
         }
     }
