@@ -18,7 +18,7 @@
 		bottomLayer.append(html3);
 
 		$.datetimepicker.setTime(val, inst.input);
-		console.log('datetimepicker...');
+		
 		setTimeout(() => {
 			$('[data-handler="today"]').removeClass('ui-priority-secondary').addClass('ui-priority-primary');	
 		}, 0);
