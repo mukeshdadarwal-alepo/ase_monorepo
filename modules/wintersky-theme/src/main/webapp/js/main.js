@@ -123,10 +123,38 @@ Liferay.on('allPortletsReady', function() {
 		yearRange: "1900:2100",
 		onSelect: function(selectedDate) {
 			if (selectedDate != "") {
-				var hour = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-hour')).val();
-				var minuts = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-minuts')).val();
-				var second = jQuery(":selected", jQuery('.ui-datepicker .dateimepicker-second')).val();
-				var time = hour + ":" + minuts + ":" + second;
+				const currentDate = new Date();
+				var hour = jQuery('.ui-datepicker .dateimepicker-hour :selected').val() || currentDate.getHours();
+				var minutes = jQuery('.ui-datepicker .dateimepicker-minuts :selected').val() || currentDate.getMinutes();
+				var seconds = jQuery('.ui-datepicker .dateimepicker-second :selected').val() || currentDate.getSeconds();
+				
+				console.log('before hour', hour);
+				console.log('before minutes', minutes);
+				console.log('before seconds', seconds);
+
+				var clickedElement = event.target;
+				var dataHandlerValue = clickedElement.getAttribute('data-handler');
+				console.log('dataHandlerValue ', dataHandlerValue);
+				
+				if (dataHandlerValue && dataHandlerValue === 'today') {
+				  hour = currentDate.getHours();
+				  minutes = currentDate.getMinutes();
+				  seconds = currentDate.getSeconds();
+				}
+				
+				console.log('hour', hour);
+				console.log('minutes', minutes);
+				console.log('seconds', seconds);
+				
+				var hourString = hour.toString().padStart(2, '0');
+				var minString = minutes.toString().padStart(2, '0');
+				var secondString = seconds.toString().padStart(2, '0');
+				
+				jQuery('.ui-datepicker .dateimepicker-hour').val(hourString);
+				jQuery('.ui-datepicker .dateimepicker-minuts').val(minString);
+				jQuery('.ui-datepicker .dateimepicker-second').val(secondString);
+				var time = hourString + ":" + minString + ":" + secondString;
+				console.log('time ', time);
 				jQuery(this).val(selectedDate + " " + time);
 			} else {
 				jQuery(this).val("");
