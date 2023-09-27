@@ -18,7 +18,7 @@
 		bottomLayer.append(html3);
 
 		$.datetimepicker.setTime(val, inst.input);
-		
+		console.log('datetimepicker...');
 		setTimeout(() => {
 			$('[data-handler="today"]').removeClass('ui-priority-secondary').addClass('ui-priority-primary');	
 		}, 0);
@@ -112,20 +112,6 @@
 						if (arr.length > 1) minuts = arr[1];
 						if (arr.length > 2) second = arr[2];
 					}
-				}
-				try {
-					const currentDate = new Date();
-					var clickedElement = event.target;
-					var dataHandlerValue = clickedElement.getAttribute('data-handler');
-					if( dataHandlerValue && dataHandlerValue == 'today'){
-						const currentHour = currentDate.getHours();
-						const currentMinute = currentDate.getMinutes();
-						const currentSecond = currentDate.getSeconds();
-						hour = currentHour?currentHour :hour;
-						minuts = currentMinute?currentMinute:minuts;
-						second = currentSecond?currentSecond:second;
-					}
-				} catch (e) {
 				}
 			}
 			catch(err){
