@@ -130,7 +130,6 @@ background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
 <div class="container-fluid container-fluid-max-xl">
 <alepo-datatable:datatable tableIdentifier="oTableAccountingSummaryLog"
 	datatableColumns="
-	    null,
 		table.users.userId,
 		table.a.SubscriptionType,
 		table.a.SubscriptionIdentifier,
@@ -171,7 +170,8 @@ background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
 		table.a.CustomDate4,
 		table.a.CustomDate5,
 		table.a.ALEPOEDRID,
-		table.a.PARENTSESSIONID"
+		table.a.PARENTSESSIONID,
+		null"
 	searchColumns="
 		table.a.subscriberId,
 		table.a.SubscriptionIdentifier,
@@ -184,7 +184,7 @@ background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
 	languageKeyPrefix="SEARCH_LIST"
 	defaultDate="0" dataColumnToAddDefaultDateSerach="table.a.StartTime"
 	addVisible="false"
-	hidddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41"
+	hidddenColumnsIndex="6,7,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
 	sortedColumnIndex="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41"
 	aaSorting="[[ 1, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
@@ -204,10 +204,10 @@ background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
 	<searchColumnValues columnName="table.a.EventType">
 			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypes, true) %>
 	</searchColumnValues>
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="3">
 		return toDateTimeFormat(row['StartTime']);
 	</fnrender>
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="4">
 		return toDateTimeFormat(row['EndTime']);
 	</fnrender>
 

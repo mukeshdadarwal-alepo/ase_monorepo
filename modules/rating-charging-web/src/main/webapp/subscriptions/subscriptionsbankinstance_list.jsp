@@ -37,7 +37,9 @@
 	addVisible="false"
 	languageKeyPrefix=""
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="0,2">
+	hidddenColumnsIndex="0,2"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="3">
 	     if((row['balance'] != null) && (row['balance'] != "")){
