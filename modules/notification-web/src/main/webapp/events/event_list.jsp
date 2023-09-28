@@ -220,7 +220,11 @@ var titleLength = '';
 				jQuery(".custom4Field").html(obj.custom4.label);				
 				if (jQuery("#custom4").val() == null || jQuery("#custom4").val() == "") 
 				{
-					jQuery("#custom4").val(0);
+					if(obj.custom4.defaultValue !=null){
+						jQuery("#custom4").val(obj.custom4.defaultValue);
+					}else{
+						jQuery("#custom4").val(0);
+					}
 				}
 			} 
 			else 
