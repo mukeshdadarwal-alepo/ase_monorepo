@@ -159,7 +159,18 @@ Liferay.on('allPortletsReady', function() {
 			} else {
 				jQuery(this).val("");
 			}
-			jQuery(this).focus();
+			//jQuery(this).focus();
+			jQuery(".dateTime").closest(".row").click();
+			setTimeout(() => {
+				jQuery(".dateTime").closest(".row").click();
+			}, 10);
+		},
+		onClose: function(selectedDate, inst) {
+			jQuery(".dateTime").closest(".row").click();
+			setTimeout(() => {
+				jQuery(".dateTime").closest(".row").click();
+			}, 1000);
+			jQuery(jQuery(".dateTime").closest(".row")).focus();
 		}
 	});
 	//Following Is The Code For Go to Today Date
@@ -167,6 +178,7 @@ Liferay.on('allPortletsReady', function() {
 	$.datepicker._gotoToday = function(id) {
 	  old_goToToday.call(this,id)
 	  this._selectDate(id)
+	  jQuery(jQuery(".dateTime").closest(".row")).focus();
 	}
 	
 	var formid = "#" + jQuery('form').attr('id');
