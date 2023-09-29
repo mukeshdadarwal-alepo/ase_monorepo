@@ -36,7 +36,18 @@
 <script>
 	jQuery(document).ready(function()
 	{
-		makeAjaxSubmit("alepo-publicholidays-fm", true, true);	
+		makeAjaxSubmit("alepo-publicholidays-fm", false, true);	
+		
+		$(".datePicker").datepicker({
+			showButtonPanel : true,
+			changeMonth : true,
+			changeYear : true,
+			dateFormat : calendarDateFormat,
+			buttonImageOnly: false,
+			changeYear: true, 
+	        yearRange: "1900:2100",
+			minDate: new Date(),
+		});
 	});
 
 </script>
@@ -65,7 +76,7 @@
 						<label><alepo-core:message key="PUBLICHOLIDAY_DATE" dependson="holidayDate"/></label>
                     </div>
                     <div class="row">
-                       	<alepo-core:input type="text" name="holidayDate" readonly="readonly" size="20" id="holidayDate"  class="dateTime notPastDate" value="${date}"></alepo-core:input> 
+                       	<alepo-core:input type="text" name="holidayDate" readonly="readonly" size="20" id="holidayDate"  class="datePicker" value="${date}"></alepo-core:input> 
                     </div>
                 </alepo-core:div>
         	</div>
