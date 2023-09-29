@@ -75,6 +75,8 @@ boolean hasDistributionScope = false;
 	<%
 	//List<Role> roles = announcementsDisplayContext.getRoles();
 	List<Role> roles = RoleLocalServiceUtil.getRoles(1, "System Admin");
+	List<Role> roles1 = RoleLocalServiceUtil.getRoles(1, "Affiliate Admin");
+	roles.addAll(roles1);
 	%>
 	
 	<c:if test="<%= !roles.isEmpty() %>">
