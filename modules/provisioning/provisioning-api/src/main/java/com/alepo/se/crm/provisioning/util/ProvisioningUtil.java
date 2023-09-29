@@ -619,6 +619,10 @@ public class ProvisioningUtil
                 }
             }
         }
+        else
+        {
+            modelAttributes = UIHelper.convertPojoObjectToMap(obj);
+        }
         return modelAttributes;
     }
 }
