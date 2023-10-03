@@ -741,7 +741,6 @@ public final class UIHelper
         Map<String, Object> modelMap = new TreeMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
         try
         {
-         
             BaseModel<?> model = (BaseModel<?>) o;
             modelMap.putAll(model.getModelAttributes());
             return modelMap;
@@ -1053,5 +1052,36 @@ public final class UIHelper
         Bundle appBundle = FrameworkUtil.getBundle(UIHelper.class);
         Class<?> appClass = appBundle.loadClass(implClass);
         return appClass;
+    }
+
+
+    public static Map<String, Object> convertPojoObjectToMap(Object obj)
+    {
+        Map<String, Object> result = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        // Get all methods of the object's class
+        Method[] methods = obj.getClass().getMethods();
+        for (Method method : methods)
+        {
+            try
+            {
+                // Check if the method is a getter method (starts with "get" and has no
+                // parameters)
+                if (method.getName().startsWith(StringPoolExt.GET) && method.getParameterCount() == 0)
+                {
+                    // Extract the property name from the method name
+                    String propertyName = method.getName().substring(3); // Remove "get"
+                    propertyName = Character.toLowerCase(propertyName.charAt(0)) + propertyName.substring(1);
+                    // Invoke the getter method to get the property value
+                    Object propertyValue = method.invoke(obj);
+                    // Add the property name and value to the result map
+                    result.put(propertyName, propertyValue);
+                }
+            }
+            catch (Exception e)
+            {
+                _log.warn("Error occurred while getting value: " + e.getMessage());
+            }
+        }
+        return result;
     }
 }
