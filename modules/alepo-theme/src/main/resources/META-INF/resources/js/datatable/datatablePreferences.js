@@ -103,6 +103,10 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 					var visibleCheck = column.bVisible ? 'checked': '';
 					var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
 					var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
+					if((column.sName).indexOf("table.") == -1){
+						disableSearchCheck = 'disabled';
+						searchableCheck = '';
+					}
 					preferencesTable += '<div class="row">'+
 					'<div class="col">'+'<input class="showHideCheckbox" onChange="showHideColumn(this,\''+tableId+'\','+i+');" name="'+column.sName+'" '+visibleCheck+' type="checkbox">'+'</div>';
 					if(searchColumns){
