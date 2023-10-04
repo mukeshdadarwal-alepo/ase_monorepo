@@ -37,7 +37,7 @@ function showEditPopup(id){
 	addMvcPath="/nodetypes/addlog.jsp"
 	updateMvcPath="/nodetypes/addlog.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="false" 
 	addUpdateWithPopup="true"
 	beforecallbackfunction="loglistpushfunction"
 	linkColumnIndex="2"

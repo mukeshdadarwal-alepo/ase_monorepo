@@ -42,7 +42,7 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 	addMvcPath="/nodetypes/addconfig.jsp"
 	updateMvcPath="/nodetypes/addconfig.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="false" 
 	addUpdateWithPopup="false"
 	deleteKeyColumnIndex="1"
 	beforecallbackfunction="confFileListPushfunction"
