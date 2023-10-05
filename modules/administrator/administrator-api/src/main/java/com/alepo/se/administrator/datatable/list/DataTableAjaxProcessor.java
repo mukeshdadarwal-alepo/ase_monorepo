@@ -514,7 +514,7 @@ public class DataTableAjaxProcessor
     {
         String orderBy = null;
         List<DataTableColumnSpecs> sortableColumnList = dataTableRequest.getColumns().stream()
-                .filter(column -> (column.isOrderable() && StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
+                .filter(column -> (StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
         for (int i = 0; i < sortableColumnList.size(); i++)
         {
             logger.trace("DataTableRequest Columns : " + dataTableRequest.getOrder());
