@@ -100,7 +100,7 @@
 	sortedColumnIndex="1,2,3,4,5,6,7,8,9,10,11,15" 
 	addVisible="false"
 	updateMvcPath="/provisioninglogs/provisioninglogs_form.jsp"
-	aaSorting="[[ 1, 'desc' ]]"
+	aaSorting="[[ 0, 'desc' ]]"
 	deleteVisible="false" showUpdateLink="true"
 	addUpdateWithPopup="true" 
 	popupWidthHeight = "650,450"
