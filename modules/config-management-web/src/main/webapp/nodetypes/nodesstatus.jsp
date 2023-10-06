@@ -178,7 +178,9 @@ function pushfunction(formId, data){
 	deleteVisible="false" showUpdateLink="false" 
 	addUpdateWithPopup="true"
 	beforecallbackfunction="pushfunction"
-	linkColumnIndex="1">
+	linkColumnIndex="1"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="2">
 		return "<div id='statuscont" + row['recId'] + "'><div class='loading_node'>Loading</div></div>"+getStatus(row['recId']);                  						
 	</fnrender>

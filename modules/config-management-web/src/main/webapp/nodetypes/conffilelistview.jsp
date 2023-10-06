@@ -42,12 +42,14 @@ addConfig.setParameter("mvcPath", "/nodetypes/addconfig.jsp");
 	addMvcPath="/nodetypes/addconfig.jsp"
 	updateMvcPath="/nodetypes/addconfig.jsp"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	deleteVisible="true" showUpdateLink="true" 
+	deleteVisible="true" showUpdateLink="false" 
 	addUpdateWithPopup="false"
 	deleteKeyColumnIndex="1"
 	beforecallbackfunction="confFileListPushfunction"
 	linkColumnIndex="2"
-	popupWidthHeight="880,750">
+	popupWidthHeight="880,750"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="2">
 			return '<a href="javascript: ;;" onclick="updateURL(' + row['recId'] + ');">' + row['pathName'] + '</a>';
 	</fnrender>
