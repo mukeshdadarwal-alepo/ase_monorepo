@@ -7,11 +7,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Properties;
+import java.util.Set;
+import java.util.StringJoiner;
 import java.util.concurrent.TimeUnit;
 
 
@@ -24,18 +28,32 @@ public class StringHelper
 
     public static String removeFromCSV(String csvString, String toRemove)
     {
-        // TODO:
-        /*
-         * if (StringUtils.isEmpty(csvString)) { return StringPool.BLANK; } if
-         * (StringUtils.isEmpty(toRemove)) { return csvString; } Set<String> s =
-         * StringUtils .commaDelimitedListToSet(csvString); Set<String> toRemoveSet =
-         * org.springframework.util.StringUtils.commaDelimitedListToSet(toRemove);
-         * Iterator<String> toRemoveItr = toRemoveSet.iterator(); while
-         * (toRemoveItr.hasNext()) { String r = toRemoveItr.next(); if (s.contains(r)) {
-         * s.remove(r); } } return org.apache.commons.lang.StringUtils.join(s,
-         * StringPool.COMMA);
-         */
-        return "";
+    	if (csvString == null || csvString.isEmpty()) {
+            return "";
+        }
+        if (toRemove == null || toRemove.isEmpty()) {
+            return csvString;
+        }
+        
+        Set<String> csvSet = new HashSet<>();
+        String[] csvArray = csvString.split(",");
+        for (String item : csvArray) {
+            csvSet.add(item);
+        }
+        
+        String[] toRemoveArray = toRemove.split(",");
+        for (String item : toRemoveArray) {
+        	if (csvSet.contains(item)) {
+        		csvSet.remove(item);
+            }
+        }
+       
+        StringJoiner joiner = new StringJoiner(",");
+        for (String element : csvSet) {
+            joiner.add(element);
+        }
+        
+        return joiner.toString();
     }
 
 
