@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.rc.service.base;
 
+import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.RateReferenceTables;
 import com.alepo.se.crm.rc.service.RateReferenceTablesService;
 import com.alepo.se.crm.rc.service.RateReferenceTablesServiceUtil;

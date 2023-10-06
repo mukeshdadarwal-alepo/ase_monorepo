@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.rc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.CUGMembers;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
 
@@ -51,7 +53,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface CUGMembersLocalService
 	extends BaseLocalService, PersistedModelLocalService {

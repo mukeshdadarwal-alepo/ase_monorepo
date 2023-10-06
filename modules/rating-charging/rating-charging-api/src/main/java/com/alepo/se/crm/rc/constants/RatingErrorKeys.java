@@ -18,6 +18,12 @@ public interface RatingErrorKeys extends BasicErrorCodes
     /** The Constant KEY_DEACTIVATEBANK_FAILED. */
     public static final String KEY_DEACTIVATEBANK_FAILED = "DEACTIVATE_BANK_FAILED";
     
+    /** The Constant KEY_ACTIVATEBANK_SUCCESS. */
+    public static final String KEY_ACTIVATEBANK_SUCCESS = "ACTIVATE_BANK_SUCCESS";
+    
+    /** The Constant KEY_DEACTIVATEBANK_SUCCESS. */
+    public static final String KEY_DEACTIVATEBANK_SUCCESS = "DEACTIVATE_BANK_SUCCESS";
+    
     /** The Constant KEY_BANKTYPES_ASSOCIAED_WITH_SERVICE_OPTION. */
     public static final String KEY_BANKTYPES_ASSOCIAED_WITH_SERVICE_OPTION = "BANKTYPES_ASSOCIAED_WITH_SERVICE_OPTION";
     
