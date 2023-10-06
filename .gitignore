@@ -30,3 +30,4 @@ configs/*/*/conf/ase/**
 !**/tomcat*/bin
 **/content/*.properties
 **/*.bsh
+STC_CRM.properties

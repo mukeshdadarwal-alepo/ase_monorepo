@@ -224,3 +224,6 @@ gradlew sonarqube
 ### Build for environment
 gradlew distBundleTar -Pliferay.workspace.environment=prod
 gradlew distBundleTar -Pliferay.workspace.environment=prod -PskipCheck=true
+
+### Build revision files for customers| its only required for development purpose
+STC_CRM.properties
