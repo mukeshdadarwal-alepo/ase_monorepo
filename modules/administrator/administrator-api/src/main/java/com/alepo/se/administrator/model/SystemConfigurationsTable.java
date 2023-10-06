@@ -59,6 +59,8 @@ public class SystemConfigurationsTable
 	public final Column<SystemConfigurationsTable, Integer> whoCanUpdate =
 		createColumn(
 			"WhoCanUpdate", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<SystemConfigurationsTable, String> tags = createColumn(
+		"tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 	private SystemConfigurationsTable() {
 		super("systemconfigurations", SystemConfigurationsTable::new);

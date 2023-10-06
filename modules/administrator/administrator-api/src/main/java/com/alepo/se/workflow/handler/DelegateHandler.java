@@ -13,6 +13,8 @@ import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.service.TransactionHandlerLocalService;
 import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
+import com.alepo.se.administrator.util.lock.OperationLockFactory;
+import com.alepo.se.administrator.util.lock.OperationLockService;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.logger.PerformanceLogger;
@@ -36,6 +38,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.util.PropsValues;
 
@@ -45,6 +48,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Optional;
 import java.util.TreeMap;
 
@@ -73,6 +77,10 @@ public class DelegateHandler implements DelegateHandlerService
     /** Clustered Cache Manager **/
     @Reference
     ClusteredCacheManager clusteredCacheManager;
+    //
+    private static final Map<String, String> BACKWORD_COMPATIBILITY_KEYMAPPING = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+    //
+    private static boolean PROCESS_BACKWARD_COMPATIBILITY = false;
 
 
     // Following dependancy is required for initializing the module and initializing the
@@ -128,6 +136,14 @@ public class DelegateHandler implements DelegateHandlerService
                     delegateHandlerSingleTon.initializePipeline();
                 }
             }
+        }
+        PROCESS_BACKWARD_COMPATIBILITY = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.get("processBackwardCompatibility"), false);
+        if (PROCESS_BACKWARD_COMPATIBILITY)
+        {
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("subscriberIndex", "userIndex");
+            BACKWORD_COMPATIBILITY_KEYMAPPING.put("subscriberId", "userId");
         }
         return delegateHandlerSingleTon;
     }
@@ -319,12 +335,12 @@ public class DelegateHandler implements DelegateHandlerService
         catch (ErrorCodeProcessorException ae)
         {
             response.setStatus(ae);
-            _logger.error("Failed to perform operation :" + ae.getMessage());
+            _logger.error("Failed to perform operation :" + ae.getErrorMessage());
         }
         catch (AlepoRollBackException ae)
         {
             response.setStatus(ae);
-            _logger.error("Failed to perform operation :" + ae.getMessage());
+            _logger.error("Failed to perform operation :" + ae.getErrorMessage());
         }
         catch (Exception e)
         {
@@ -351,7 +367,7 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
-            _logger.info("Operation completed successfully!");
+            _logger.info("Operation successfully!" + response.getStatusMessage());
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
@@ -383,6 +399,7 @@ public class DelegateHandler implements DelegateHandlerService
     private void processContextBeforeExecutingRequest(String operation, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException
     {
+        processBackwardCompatibility(ctx);
         // Setting operation event in context
         addOperationEventInContext(ctx);
         setDataStampInContext(ctx);
@@ -395,6 +412,19 @@ public class DelegateHandler implements DelegateHandlerService
         createOperationLockRecord(ctx);
         // increment operation recurrence
         incrementRecurrence();
+    }
+
+
+    private void processBackwardCompatibility(DelegateContext ctx)
+    {
+        for (Entry<String, String> entry : BACKWORD_COMPATIBILITY_KEYMAPPING.entrySet())
+        {
+            if (ctx.getKeyparamMap().containsKey(entry.getKey()))
+            {
+                ctx.getKeyparamMap().put(entry.getValue(), ctx.getKeyparamMap().get(entry.getKey()));
+                // ctx.getKeyparamMap().remove(entry.getKey());
+            }
+        }
     }
 
 
@@ -425,10 +455,9 @@ public class DelegateHandler implements DelegateHandlerService
      */
     private void createOperationLockRecord(DelegateContext ctx)
     {
-        /*
-         * CustomerOperationLockService lockService =
-         * CustomerOperationLockService.getInstance(); lockService.createLockObject(ctx);
-         */}
+        OperationLockService lockService = OperationLockFactory.getLockObject();
+        lockService.createLockObject(ctx);
+    }
 
 
     /**

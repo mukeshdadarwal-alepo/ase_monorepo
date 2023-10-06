@@ -195,4 +195,19 @@ public interface SystemConfigurationsModel
 	 */
 	public void setWhoCanUpdate(int whoCanUpdate);
 
+	/**
+	 * Returns the tags of this system configurations.
+	 *
+	 * @return the tags of this system configurations
+	 */
+	@AutoEscape
+	public String getTags();
+
+	/**
+	 * Sets the tags of this system configurations.
+	 *
+	 * @param tags the tags of this system configurations
+	 */
+	public void setTags(String tags);
+
 }

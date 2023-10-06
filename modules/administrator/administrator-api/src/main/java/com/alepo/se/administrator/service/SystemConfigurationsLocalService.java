@@ -14,6 +14,8 @@
 
 package com.alepo.se.administrator.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.SystemConfigurations;
 import com.alepo.se.administrator.service.persistence.SystemConfigurationsPK;
 
@@ -54,7 +56,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface SystemConfigurationsLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -248,6 +253,11 @@ public interface SystemConfigurationsLocalService
 		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Map<String, String> getConfiguration(
+			String subSystemId, String configGroup, String tags_input)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -329,5 +339,7 @@ public interface SystemConfigurationsLocalService
 	public SystemConfigurations updateSystemConfigurations(
 			SystemConfigurations systemConfigurations)
 		throws SystemException;
+
+	public void updateSystemGlobalTags(String tags) throws SystemException;
 
 }

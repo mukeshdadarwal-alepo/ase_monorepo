@@ -11,7 +11,6 @@ import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
-import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -84,7 +83,6 @@ public class GenericPortlet extends MVCPortlet
         JSONObject obj = JSONFactoryUtil.createJSONObject();
         PortletURL url = actionResponse.createRedirectURL(Copy.ALL);
         String cmd = ParamUtil.getString(actionRequest, StringPoolExt.CMD);
-        logger.info("Initializing request processing for command : " + cmd);
         try
         {
             Class<?> entityClass = getEntityClass(actionRequest);
@@ -95,7 +93,6 @@ public class GenericPortlet extends MVCPortlet
             setJsonResponseEntity(actionResponseClass, obj);
             setJsonResponseAdditionalAttributes(actionResponseClass, obj);
             AuditTrailPostListener.genericActionAudit(cmd, parameterMap, actionResponseClass);
-            logger.info("actionRequest.getParameterMap()" + actionRequest.getParameterMap());
             actionResponse.getRenderParameterMap().putAll(actionRequest.getParameterMap());
         }
         catch (InvocationTargetException ie)
@@ -141,7 +138,7 @@ public class GenericPortlet extends MVCPortlet
     }
 
 
-    private ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
+    public ActionResponseClass processMultiple(ActionRequest actionRequest, PortletURL url, Class<?> entity)
     {
         String multipleParamName = ParamUtil.getString(actionRequest, "processParamName");
         pKeys = UIHelper.getStringValues(actionRequest, multipleParamName);
@@ -161,6 +158,7 @@ public class GenericPortlet extends MVCPortlet
 
 
     // TODO: ConcurrentProcessorUtil from import-export needs to be resolved
+    @SuppressWarnings({"unchecked", "rawtypes"})
     private ActionResponseClass processParallelly(ActionRequest actionRequest, Class<?> entity)
     {
         ActionResponseClass actionResponseClass = null;
@@ -168,8 +166,14 @@ public class GenericPortlet extends MVCPortlet
         {
             DelegateResponse delegateResponse = new DelegateResponse();
             String operation = actionRequest.getParameter(StringPoolExt.CMD);
-            final String KEYENTITYDEPENDENCY = operation + "_" + AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
-            Class concurrentProcessorClass = Class.forName("com.alepo.product.bulkprocess.util.ConcurrentProcessorUtil");
+            // final String KEYENTITYDEPENDENCY = operation + "_" +
+            // AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
+            //
+            String entityName = GetterUtil.getString(entity.getSimpleName(), StringPool.BLANK);
+            entityName = entityName
+                    .replaceAll(String.format("%s|%s|%s", "(?<=[A-Z])(?=[A-Z][a-z])", "(?<=[^A-Z])(?=[A-Z])", "(?<=[A-Za-z])(?=[^A-Za-z])"), " ");
+            //
+            Class concurrentProcessorClass = Class.forName("com.alepo.se.batchjob.bulkprocess.util.ConcurrentProcessorUtil");
             Constructor constructor = concurrentProcessorClass
                     .getDeclaredConstructor(new Class[]{GenericPortlet.class, ActionRequest.class, String[].class});
             Runnable concurrentProcessor = (Runnable) constructor.newInstance(new Object[]{this, actionRequest, pKeys});
@@ -178,7 +182,7 @@ public class GenericPortlet extends MVCPortlet
             Status status = StatusCodeUtil.getInstance().getStatusCodeAndMessage(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY);
             actionResponseClass = new ActionResponseClass();
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY,
-                    LanguageUtil.get(CommonUtils.getUserLocale(), KEYENTITYDEPENDENCY));
+                    LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
             actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
             actionResponseClass.setStatusCode(status.getStatusCode());
             JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -190,26 +194,31 @@ public class GenericPortlet extends MVCPortlet
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InstantiationException e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalAccessException e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalArgumentException e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InvocationTargetException e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
+            logger.info("Error in processParallelly" + e.getCause());
         }
         return actionResponseClass;
     }
@@ -229,6 +238,10 @@ public class GenericPortlet extends MVCPortlet
             DelegateContext ctx = createContext(actionRequest);
             ctx.getKeyparamMap().remove(multipleParamName);
             overrideDeleteContext(ctx, pKey);
+            if (pKey.contains("@@"))
+            {
+                processCompositePrimaryKey(ctx, pKey);
+            }
             actionResponseClass = processOperation(ctx);
             if (actionResponseClass.getStatusCode() == StatusCodeUtil.getInstance().getStatusCode(operation, AdminErrorCodes.KEY_SUCCESS))
             {
@@ -249,8 +262,10 @@ public class GenericPortlet extends MVCPortlet
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_RECORD_DELETED_SUCCESSFULLY, String.valueOf(deletedRecords),
                     LanguageUtil.get(CommonUtils.getUserLocale(), entityName));
         }
-        else if (pKeys.length == 1 && notDeletedRecords == 1 && operation.equals(PipelineOperationsConstants.DELETEAFFILIATES))
+        else if (pKeys.length == 1 && notDeletedRecords == 1)
         {
+            // TODO:CRM - this may be required for all cases - removed the operation check
+            // temporarily
             String statusMessage = StringUtils.join(errorMap.values(), ",");
             delegateResponse.setStatusKey(operation, AdminErrorCodes.KEY_FAIELD_TO_DELETE_ALL, notDeletedRecords + StringPool.BLANK, statusMessage);
         }
@@ -269,6 +284,18 @@ public class GenericPortlet extends MVCPortlet
         actionResponseClass.setStatusText(delegateResponse.getStatusMessage());
         actionResponseClass.setStatusCode(delegateResponse.getStatusCode());
         return actionResponseClass;
+    }
+
+
+    private void processCompositePrimaryKey(DelegateContext ctx, String pKey)
+    {
+        String[] split = pKey.split("@@");
+        for (String key : split)
+        {
+            String ctxKey = key.split("=")[0];
+            String ctxValue = GetterUtil.getString(key.split("=")[1], StringPool.BLANK);
+            ctx.setValue(ctxKey, ctxValue);
+        }
     }
 
 
@@ -309,27 +336,7 @@ public class GenericPortlet extends MVCPortlet
     {
         ThemeDisplay themeDisplay = (ThemeDisplay) request.getAttribute(WebKeys.THEME_DISPLAY);
         themeDisplay.setIncludePortletCssJs(true);
-        //
-        // Layout layout = ((Layout) request.getAttribute(WebKeys.LAYOUT));
-        //
-        long plid = themeDisplay.getPlid();
-        String portletId = themeDisplay.getPortletDisplay().getId();
-        String portletName = themeDisplay.getPortletDisplay().getPortletName();
-        String portletInstanceId = themeDisplay.getPortletDisplay().getInstanceId();
-        _log.info("portletId:" + portletId);
-        _log.info("portletName :" + portletName);
-        _log.info(" portletInstanceId :" + portletInstanceId);
-        // set service bean
-        // request.setAttribute("fooLocalService", "fooLocalService");
-        String portletContextName = request.getPortletContext().getPortletContextName();
-        String portletResource = ParamUtil.getString(request, "portletResource");
-        _log.info("GenericPortlet render" + plid + " portletResource. :" + portletResource + " portletContextName :" + portletContextName);
-        if (_log.isInfoEnabled())
-        {
-            _log.info("GenericPortlet render" + plid);
-        }
         renderSpecific(request, response);
-        // super.render(request, response);
     }
 
 
@@ -448,16 +455,15 @@ public class GenericPortlet extends MVCPortlet
     public void serveResource(ResourceRequest resourceRequest, ResourceResponse resourceResponse) throws IOException, PortletException
     {
         super.serveResource(resourceRequest, resourceResponse);
-        _log.info("serveResource...: ");
-        PrintWriter out = resourceResponse.getWriter();
-        try
+        if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
+                && StringUtils.isNotBlank(resourceRequest.getParameter("fileName")))
         {
-            if (StringUtils.isNotBlank(resourceRequest.getParameter("downloadRequest"))
-                    && StringUtils.isNotBlank(resourceRequest.getParameter("fileName")))
-            {
-                generateAndDownloadFile(resourceRequest, resourceResponse, null);
-            }
-            else
+            generateAndDownloadFile(resourceRequest, resourceResponse, null);
+        }
+        else
+        {
+            PrintWriter out = resourceResponse.getWriter();
+            try
             {
                 HttpServletRequest request = PortalUtil.getHttpServletRequest(resourceRequest);
                 resourceResponse.setContentType(ContentTypes.APPLICATION_JSON);
@@ -481,14 +487,14 @@ public class GenericPortlet extends MVCPortlet
                     out.print(processor.processRequest(request, request.getParameter("queryId")));
                 }
             }
-        }
-        catch (Exception e)
-        {
-            throw new PortletException(e.getMessage());
-        }
-        finally
-        {
-            out.close();
+            catch (Exception e)
+            {
+                throw new PortletException(e.getMessage());
+            }
+            finally
+            {
+                out.close();
+            }
         }
     }
 
@@ -534,7 +540,7 @@ public class GenericPortlet extends MVCPortlet
      * @throws Exception
      */
     public void generateAndDownloadFile(ResourceRequest actionRequest, ResourceResponse actionResponse, Map<String, Object> overriderRequest)
-            throws Exception
+            throws IOException
     {
         try
         {
@@ -584,7 +590,7 @@ public class GenericPortlet extends MVCPortlet
                 }
             }
         }
-        catch (Exception e)
+        catch (AlepoCustomException e)
         {
             logger.info(" Exception : " + e.getMessage());
         }
@@ -597,7 +603,7 @@ public class GenericPortlet extends MVCPortlet
      * @param fileName
      * @throws Exception
      */
-    public void downloadFile(ResourceResponse actionResponse, String fileName) throws Exception
+    public void downloadFile(ResourceResponse actionResponse, String fileName) throws AlepoCustomException
     {
         try
         {
@@ -617,10 +623,7 @@ public class GenericPortlet extends MVCPortlet
         catch (IOException e)
         {
             logger.info(" IOException : " + e.getMessage());
-        }
-        catch (Exception e)
-        {
-            logger.info(" Exception : " + e.getMessage());
+            throw new AlepoCustomException("downloadFile", AdminErrorCodes.KEY_FAILED_TO_DOWNLOAD, e.getMessage());
         }
     }
 

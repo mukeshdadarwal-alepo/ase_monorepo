@@ -21,7 +21,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
-import java.math.BigInteger;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -135,16 +134,14 @@ public class DataTableAjaxProcessor
                             selectClause.append(searchColumn.replace("@APPLICATION_DATE@", dbDate).replace("@", " AS ") + ", ");
                         }
                     }
-                    String tempSelectClause = selectClause.toString().trim();
-                    tempSelectClause = tempSelectClause.substring(0, tempSelectClause.lastIndexOf(","));
-                    query = query.replace("SELECT_CLAUSE", tempSelectClause);
+                    query = QueryBuilderHepler.replaceSelectClause(query, selectClause);
                 }
                 query = query.replace("@APPLICATION_DATE@", dbDate);
                 query = replaceParameters(request, query);
                 query = replaceCOMMA(query);
-                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE)
+                if (DBManagerUtil.getDB().getDBType() == DBType.ORACLE && query.contains("group_concat"))
                 {
-                    query = query.replace("group_concat", "wm_concat");
+                    query = QueryBuilderHepler.replaceGroupConcat(query);
                 }
                 logger.info(StringPool.NEW_LINE + queryId + " =  " + StringPool.NEW_LINE + query + StringPool.NEW_LINE);
                 QueryContext queryContext = new QueryContextImpl(queryId);
@@ -152,12 +149,18 @@ public class DataTableAjaxProcessor
                 queryContext.setStartCount(startIndex);
                 queryContext.setMaxCount(amount);
                 items = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, newQuery);
+                long totalRecords = getTotalMatchedRecordsCount(startIndex, amount, items.size(), queryId, query);
                 logger.trace("items : " + items);
                 result.put("data", getJSONOArray(request, sColumns, items, dataColumnName));
                 result.put("recordsTotal", totalRecords);
                 result.put("recordsFiltered", totalRecords);
-                // result.put("actual_records", startIndex + items.size());
+                result.put("draw", ParamUtil.getInteger(request, "draw"));
+            }
+            else
+            {
+                result.put("data", new JSONArray());
+                result.put("recordsTotal", 0);
+                result.put("recordsFiltered", 0);
                 result.put("draw", ParamUtil.getInteger(request, "draw"));
             }
         }
@@ -178,12 +181,7 @@ public class DataTableAjaxProcessor
         {
             try
             {
-                QueryContext queryContext = new QueryContextImpl(queryId);
-                queryContext.setCustomQuery(DatatableUtil.getCountQuery(newQuery));
-                queryContext.setStartCount(0);
-                queryContext.setMaxCount(1);
-                List<Object> queryResultSet = CustomQueryLocalServiceUtil.queryResultSet(queryContext);
-                totalRecords = ((BigInteger) queryResultSet.get(0)).longValue();
+                totalRecords = DatatableUtil.getTotalRecordsCount(queryId, newQuery);
             }
             catch (Exception e)
             {
@@ -281,7 +279,7 @@ public class DataTableAjaxProcessor
         String criteria = "1=1";
         resultQuery = isDbType ? resultQuery.replaceAll("WHERE_CLAUSE", criteria) : resultQuery;
         String advancedCriteria = getAdvancedSearchCriteria(request, columns, criteria);
-        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true))
+        if (advancedCriteria.equals(criteria) && !ParamUtil.getBoolean(request, "DISPLAY_ALL", true) && ParamUtil.getInteger(request, "draw") == 1)
         {
             logger.info("No advanced Search Criteria Present - DISPLAY ALL  is false.. Nothing will be displayed");
             return null;
@@ -516,7 +514,7 @@ public class DataTableAjaxProcessor
     {
         String orderBy = null;
         List<DataTableColumnSpecs> sortableColumnList = dataTableRequest.getColumns().stream()
-                .filter(column -> (column.isOrderable() && StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
+                .filter(column -> (StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
         for (int i = 0; i < sortableColumnList.size(); i++)
         {
             logger.trace("DataTableRequest Columns : " + dataTableRequest.getOrder());

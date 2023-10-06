@@ -17,6 +17,7 @@ package com.alepo.se.administrator.service;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.custom.exception.ErrorCodeProcessorException;
 import com.alepo.se.administrator.custom.exception.TransactionCommitExeception;
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.TransactionHandler;
 import com.alepo.se.administrator.pojo.TransactionCommitHandlerVO;
 
@@ -25,6 +26,7 @@ import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
+import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
@@ -56,7 +58,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface TransactionHandlerLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -225,6 +230,9 @@ public interface TransactionHandlerLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Session getSession();
+
 	/**
 	 * Returns the transaction handler with the primary key.
 	 *
@@ -262,7 +270,7 @@ public interface TransactionHandlerLocalService
 	 * Processes the request.
 	 *
 	 * @param handlerObject the handler object
-	 * @throws AlepoRollBackException      the alepo roll back exception
+	 * @throws AlepoRollBackException the alepo roll back exception
 	 * @throws TransactionCommitExeception the transaction commit exeception
 	 * @throws ErrorCodeProcessorException the error code processor exception
 	 */

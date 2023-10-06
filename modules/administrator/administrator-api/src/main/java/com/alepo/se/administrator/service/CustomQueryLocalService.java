@@ -14,6 +14,8 @@
 
 package com.alepo.se.administrator.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.CustomQuery;
 import com.alepo.se.administrator.specs.QueryContext;
 
@@ -55,7 +57,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface CustomQueryLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -200,13 +205,36 @@ public interface CustomQueryLocalService
 	/**
 	 * Executes the delete request.
 	 *
-	 * @param tableName    the table name
+	 * @param tableName the table name
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
 	 */
 	public int executeDelete(String tableName, Map<String, Object> filterClause)
 		throws SystemException;
+
+	/**
+	 * Executes the insert request.
+	 *
+	 * @param tableName the table name
+	 * @param columnList the column list
+	 * @param valueList the value list
+	 * @return the int
+	 */
+	public int executeInsert(
+		String tableName, String columnList, String[] valueList);
+
+	/**
+	 * Executes the update request.
+	 *
+	 * @param tableName the table name
+	 * @param values the values
+	 * @param filterClause the filter clause
+	 * @return the int
+	 */
+	public int executeUpdate(
+		String tableName, Map<String, Object> values,
+		Map<String, Object> filterClause);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public CustomQuery fetchCustomQuery(long queryId);
@@ -267,7 +295,7 @@ public interface CustomQueryLocalService
 	/**
 	 * Executes the query batch.
 	 *
-	 * @param queryList    the query list
+	 * @param queryList the query list
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
@@ -279,13 +307,25 @@ public interface CustomQueryLocalService
 	/**
 	 * Executes the query.
 	 *
-	 * @param customQuery  the custom query
+	 * @param customQuery the custom query
 	 * @param filterClause the filter clause
 	 * @return the int
 	 * @throws SystemException the system exception
 	 */
 	public int queryExecute(
 			String customQuery, Map<String, Object> filterClause)
+		throws SystemException;
+
+	/**
+	 * Executes the query by id.
+	 *
+	 * @param queryId the query id
+	 * @param filterClause the filter clause
+	 * @return the int
+	 * @throws SystemException the system exception
+	 */
+	public int queryExecuteById(
+			String queryId, Map<String, Object> filterClause)
 		throws SystemException;
 
 	/**
@@ -302,7 +342,7 @@ public interface CustomQueryLocalService
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param maxResult   the max result
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -313,8 +353,8 @@ public interface CustomQueryLocalService
 	 * Queries the result set.
 	 *
 	 * @param customQuery the custom query
-	 * @param startIndex  the start index
-	 * @param maxResult   the max result
+	 * @param startIndex the start index
+	 * @param maxResult the max result
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -325,9 +365,9 @@ public interface CustomQueryLocalService
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
 	 * @return the list
 	 * @throws SystemException the system exception
@@ -340,11 +380,11 @@ public interface CustomQueryLocalService
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param fetchSize    the fetch size
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -357,12 +397,12 @@ public interface CustomQueryLocalService
 	/**
 	 * Queries the result set.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startIndex   the start index
-	 * @param fetchSize    the fetch size
+	 * @param startIndex the start index
+	 * @param fetchSize the fetch size
 	 * @return the list
 	 * @throws SystemException the system exception
 	 */
@@ -375,12 +415,12 @@ public interface CustomQueryLocalService
 	/**
 	 * Queries the result set iterator.
 	 *
-	 * @param customQuery  the custom query
-	 * @param filters      the filters
-	 * @param entityMap    the entity map
+	 * @param customQuery the custom query
+	 * @param filters the filters
+	 * @param entityMap the entity map
 	 * @param filterClause the filter clause
-	 * @param startCount   the start count
-	 * @param endCount     the end count
+	 * @param startCount the start count
+	 * @param endCount the end count
 	 * @return the iterator
 	 * @throws SystemException the system exception
 	 */

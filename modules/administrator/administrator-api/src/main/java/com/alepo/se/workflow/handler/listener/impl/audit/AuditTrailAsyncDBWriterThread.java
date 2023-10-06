@@ -9,7 +9,6 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -25,6 +24,7 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+
 import org.apache.commons.lang.StringUtils;
 
 
@@ -150,8 +150,18 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         JSONObject object = JSONFactoryUtil.createJSONObject();
         try
         {
-            String looseSerialize = JSONFactoryUtil.looseSerialize(entityObject);
-            JSONObject jsonObject = JSONFactoryUtil.createJSONObject(looseSerialize);
+        	String jsonObjtoString = entityObject.toString();
+        	String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
+            String[] keyValuePairs = jsonSubString.split(",");
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+            for (String pair : keyValuePairs) {
+                String[] entry = pair.split("=");
+                if (entry.length >= 2) {
+                    String key = entry[0].trim();
+                    String value = entry[1].trim();
+                    jsonObject.put(key, value);
+                }
+            }
             Iterator<String> iterator = jsonObject.keys();
             while (iterator.hasNext())
             {
@@ -162,7 +172,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
                 }
             }
         }
-        catch (JSONException e)
+        catch (Exception e)
         {
             e.printStackTrace();
         }

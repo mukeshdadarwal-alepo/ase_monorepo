@@ -17,6 +17,7 @@ import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -69,8 +70,8 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                     "LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY", "TROUBLETICKETSHISTORY", "ENTITYLOCKS",
                     "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER", "USERBANKLOG");
             //
-            skipTableList = Arrays.asList(SystemConfigurationsLocalServiceUtil
-                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail").split(","));
+            skipTableList = Arrays.asList(GetterUtil.getString(SystemConfigurationsLocalServiceUtil
+                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail")).split(","));
             //
             defaultSkipOperationName = Arrays.asList("addSubscriberMigration");
         }

@@ -14,6 +14,8 @@
 
 package com.alepo.se.administrator.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.*;
 import com.alepo.se.administrator.model.PipelineOperations;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -53,7 +55,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface PipelineOperationsLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -282,8 +287,8 @@ public interface PipelineOperationsLocalService
 	 * Saves the pipeline operation.
 	 *
 	 * @param pipelineOperations the pipeline operations
-	 * @param addMode            the add mode
-	 * @param processorData      the processor data
+	 * @param addMode the add mode
+	 * @param processorData the processor data
 	 * @return the pipeline operations
 	 * @throws SystemException the system exception
 	 */
@@ -296,9 +301,9 @@ public interface PipelineOperationsLocalService
 	 * Saves the pipeline operation.
 	 *
 	 * @param pipelineOperations the pipeline operations
-	 * @param addMode            the add mode
-	 * @param processorData      the processor data
-	 * @param exportMode         the export mode
+	 * @param addMode the add mode
+	 * @param processorData the processor data
+	 * @param exportMode the export mode
 	 * @return the pipeline operations
 	 * @throws SystemException the system exception
 	 */
