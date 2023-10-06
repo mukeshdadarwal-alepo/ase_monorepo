@@ -168,9 +168,9 @@
 	function openImportUsersPopup(){
 		modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL.toString() %>',400,250);
 	}
-	jQuery(document).ready(function() {
+	 jQuery(document).ready(function() {
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-	});
+	}); 
 </script>
 
 
@@ -208,14 +208,14 @@
 	updateMvcPath="/liferayusers/agentdetails_form.jsp"
 	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
 	deleteCMD="processDelete"
-	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
 	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.user_.status">
-	=Select,1=Active,0=Inactive
+	=Select,0=Active,5=Inactive
 	</searchColumnValues>
 	<fnrender columnIndex="2">
 	    return editURL(row['userId'], row['screenName']);

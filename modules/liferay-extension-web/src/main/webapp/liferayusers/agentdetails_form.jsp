@@ -377,7 +377,7 @@
 				</div>
 				<div class="row">
 					<div class="roleIdWrapper input-group" style="max-width: 93%;">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required" id="liferayRoleId" multiple="multiple">					
+                           <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
 	                              <%	for (String roleName : applicationRoleMap.keySet()) 
 	                                 {	
 	                                 	String selected = "";
@@ -395,7 +395,7 @@
 			<div class="col-md-6 pb-2" dependson="firstName">
 				<div class="row">
 					<label>
-                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/> <font color="red">*</font>
+                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/>
                     </label>
 				</div>
 				<div class="row">
@@ -415,7 +415,7 @@
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/> <font color="red">*</font>
+                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/>
                     </label>
 				</div>
 				<div class="row">
@@ -425,11 +425,11 @@
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
+                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/>
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="required"/>
+					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
                 	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
@@ -456,7 +456,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="" />
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
                         <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
@@ -580,7 +580,7 @@
 					<textarea class="RegularExpression ipbidningfield" id="systemUserStaticIp" expression="^((((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\,?)*)-?)*$" name="<portlet:namespace/>staticIps" maxchars="500"><%=extendedUser.getStaticIps() %> </textarea>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2" id="ipfromval">
 				<div class="row">
 					<label>
 						   <alepo-core:message key="IPBINDINGFROM" />

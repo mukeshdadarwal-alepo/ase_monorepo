@@ -60,7 +60,7 @@ final Log logger = AseInfoLogger.getLogger();
 		for(Long userIndex:userids){
 		addUserIds[i++]=userIndex;
 		}
-		DynamicQuery queryGroup = DynamicQueryFactoryUtil.forClass(Group.class).add(PropertyFactoryUtil.forName("name").eq("admin"));
+		DynamicQuery queryGroup = GroupLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq("admin"));
 		List<Group> listGroup = (List)GroupLocalServiceUtil.dynamicQuery(queryGroup);
 		if(listGroup.size()>0){
 			groupId=listGroup.get(0).getGroupId();
