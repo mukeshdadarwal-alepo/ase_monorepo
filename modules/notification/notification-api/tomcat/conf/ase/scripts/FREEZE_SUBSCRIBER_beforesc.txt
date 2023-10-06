@@ -1,30 +1,32 @@
 import java.util.*;
-import com.alepo.notification.processors.vo.*;
-import com.alepo.product.ase.service.*;
 import com.liferay.portal.kernel.log.*;
-import com.liferay.portal.kernel.dao.orm.*;
-import com.alepo.product.ase.model.*;
-import com.alepo.security.EncoderAlgoIntf;
 import com.liferay.portal.kernel.util.*;
+import com.liferay.portal.kernel.dao.orm.*;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.administrator.security.EncoderAlgoIntf;
+import com.alepo.notification.processors.vo.*;
+
+String userId = (String) resultMap.get("subscriberId");
+Subscriber recordU = SubscriberLocalServiceUtil.getSubscriber(userId);
+String userIndex = String.valueOf(recordU.getSubscriberIndex());
 
 DataItem[] dataItems = request.getDataItems();
 DataItem[] newDataItems = new DataItem[dataItems.length + 1];
-String userIndex ="";
+
 int index = 0;
 for(DataItem item :dataItems) {
 	newDataItems[index] = item;
 	index++;
-	if(item.getKey().equalsIgnoreCase("userName")){
-		userIndex = item.getValue();	
-	}
 }
 newDataItems[index] = new DataItem("subscriberIndex",userIndex);
 request.setDataItems(newDataItems);	
 resultMap.put("subscriberIndex", userIndex);
 try {
 	//SMS Request
-	request.setEventName("SMS_100");
+	request.setEventName("FREEZE_SUBSCRIBER_SMS");
 	request.setSync(true);
 	TriggerRequest[] requestArr = new TriggerRequest[1];
 	requestArr[0] = request;
@@ -38,21 +40,7 @@ try {
 
 try {
 // Email Request
-	request.setEventName("EMAIL_100");
-	request.setSync(true);
-    TriggerRequest[] requestArr = new TriggerRequest[1];
-	requestArr[0] = request;
-	TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
-	if (respArray != null && respArray.length > 0) {
-		resultMap.put("returnCode", "" + respArray[0].getStatusCode());
-	}
-} catch(Exception ex) {
-	logger.error(ex.getMessage());
-}
-
-try {
-// Make Payement
-	request.setEventName("INVOKE_PAYMENT_AFTER_DATA_OFFER_RENEWAL");
+	request.setEventName("FREEZE_SUBSCRIBER_Email");
 	request.setSync(true);
     TriggerRequest[] requestArr = new TriggerRequest[1];
 	requestArr[0] = request;

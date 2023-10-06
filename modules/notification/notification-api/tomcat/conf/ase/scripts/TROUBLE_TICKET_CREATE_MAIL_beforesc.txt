@@ -1,11 +1,13 @@
 import org.apache.commons.lang.StringUtils;	
 import com.alepo.notification.processors.vo.*;
-import com.alepo.product.ase.service.*;
-import com.alepo.product.ase.model.*;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.tt.model.TroubleTickets;
+import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
+import com.alepo.se.extension.service.UserGroupExtendedLocalServiceUtil;
 import java.util.*;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
-import com.liferay.portal.model.*;
-import com.liferay.portal.service.*;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.liferay.portal.kernel.model.*;
+import com.liferay.portal.kernel.service.*;
 
 resultMap.put("departmentEmail","defaultDept@alepo.com"); 
 resultMap.put("AffiliateEmail","default@alepo.com"); 

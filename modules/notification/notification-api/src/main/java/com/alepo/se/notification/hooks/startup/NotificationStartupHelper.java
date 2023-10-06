@@ -22,9 +22,12 @@ import com.liferay.portal.kernel.messaging.MessageBusUtil;
 import com.liferay.portal.kernel.messaging.MessageListener;
 
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.charset.Charset;
 import java.util.List;
 import java.util.Properties;
@@ -43,7 +46,8 @@ public class NotificationStartupHelper extends Thread
     /** The logger. */
     protected static final Log _log = LogFactoryUtil.getLog(NotificationStartupHelper.class);
     /** Script path **/
-    private static final String SCRIPT_PATH = "/scripts/";
+    private File file = new File(
+            System.getProperties().getProperty("catalina.base") + File.separator + "conf" + File.separator + "ase" + File.separator + "scripts");
 
 
     /*
@@ -76,10 +80,13 @@ public class NotificationStartupHelper extends Thread
     {
         _log.info("NotificationStartupHelper.importScripts()");
         InputStream inputStreamProperty = null, extInputStreamProperty = null;
+        ClassLoader loader = null;
         try
         {
-            inputStreamProperty = this.getClass().getResourceAsStream(SCRIPT_PATH + "eventtypes.properties");
-            extInputStreamProperty = this.getClass().getResourceAsStream(SCRIPT_PATH + "eventtypes-ext.properties");
+            URL[] urls = {file.toURI().toURL()};
+            loader = new URLClassLoader(urls);
+            inputStreamProperty = loader.getResourceAsStream("eventtypes.properties");
+            extInputStreamProperty = loader.getResourceAsStream("eventtypes-ext.properties");
             Properties props = new Properties();
             if (inputStreamProperty != null)
             {
@@ -131,6 +138,7 @@ public class NotificationStartupHelper extends Thread
         {
             closeStream(inputStreamProperty);
             closeStream(extInputStreamProperty);
+            loader = null;
         }
         _log.info("All scripts imported successfully!");
     }
@@ -152,13 +160,13 @@ public class NotificationStartupHelper extends Thread
 
     private String readAfterScript(Event event)
     {
-        return readFile(SCRIPT_PATH + event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_aftersc.txt");
+        return readFile(event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_aftersc.txt");
     }
 
 
     private String readBeforeScript(Event event)
     {
-        return readFile(SCRIPT_PATH + event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_beforesc.txt");
+        return readFile(event.getEventname().replace(StringPool.SPACE, StringPool.UNDERLINE) + "_beforesc.txt");
     }
 
 
@@ -166,9 +174,12 @@ public class NotificationStartupHelper extends Thread
     {
         String content = StringPool.BLANK;
         BufferedReader reader = null;
+        ClassLoader loader = null;
         try
         {
-            InputStream resourceAsStream = this.getClass().getResourceAsStream(filepath);
+            URL[] urls = {file.toURI().toURL()};
+            loader = new URLClassLoader(urls);
+            InputStream resourceAsStream = loader.getResourceAsStream(filepath);
             if (resourceAsStream != null)
             {
                 reader = new BufferedReader(new InputStreamReader(resourceAsStream, Charset.defaultCharset()));

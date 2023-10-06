@@ -18,12 +18,14 @@ import com.alepo.se.workflow.helper.DynamicQueryHelper;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -126,9 +128,22 @@ public abstract class Notification
         }
         else
         {
-            Object userObj = DynamicQueryHelper.getObjectByColumnFilter("userIndex",
-                    GetterUtil.getLong(String.valueOf(getResultMap().get("CALLERUSER"))), Class.forName("com.alepo.aaa.ems.server.model.AAAUsers"));
-            userIndex = "" + UIHelper.getValue(userObj, "userIndex");
+            Class<?> userEntityClass = Class.forName(PropsUtil.get("alepo.application.user.entity"));
+            String userEntityPrimaryKey = StringPool.BLANK;
+            if ("EMS".equalsIgnoreCase(PropsUtil.get("alepo.application.name")))
+            {
+                userEntityPrimaryKey = "userIndex";
+                Object userObj = DynamicQueryHelper.getObjectByColumnFilter(userEntityPrimaryKey,
+                        GetterUtil.getLong(String.valueOf(getResultMap().get("CALLERUSER"))), userEntityClass);
+                userIndex = "" + UIHelper.getValue(userObj, userEntityPrimaryKey);
+            }
+            else
+            {
+                userEntityPrimaryKey = "subscriberIndex";
+                Object userObj = DynamicQueryHelper.getObjectByColumnFilter(userEntityPrimaryKey,
+                        GetterUtil.getLong(String.valueOf(getResultMap().get("CALLERUSER"))), userEntityClass);
+                userIndex = "" + UIHelper.getValue(userObj, userEntityPrimaryKey);
+            }
         }
         long eventLogIndex = CounterLocalServiceUtil.increment(OperationsEvent.class.getName());
         OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0);
@@ -221,7 +236,7 @@ public abstract class Notification
             for (DataItem item : request.getDataItems())
             {
                 getResultMap().put(item.getKey().toUpperCase(), item.getValue());
-                if (item.getKey().toUpperCase().equalsIgnoreCase("userIndex"))
+                if (item.getKey().toUpperCase().equalsIgnoreCase("userIndex") || item.getKey().toUpperCase().equalsIgnoreCase("subscriberIndex"))
                 {
                     getResultMap().put("userIndex", item.getValue());
                 }
@@ -415,33 +430,45 @@ public abstract class Notification
      */
     private void fetchEntityData(Set<String> entities)
     {
-        String entityName = "AAAUsers";
         try
         {
-            Object objectByColumnFilter = DynamicQueryHelper.getObjectByColumnFilter("userIndex",
-                    GetterUtil.getLong(String.valueOf(getResultMap().get("userIndex"))), Class.forName("com.alepo.aaa.ems.server.model.AAAUsers"));
-            populateObjectData(entityName, objectByColumnFilter);
+            Class<?> userEntityClass = Class.forName(PropsUtil.get("alepo.application.user.entity"));
+            String entityName = userEntityClass.getSimpleName();
+            String userEntityPrimaryKey = "EMS".equalsIgnoreCase(PropsUtil.get("alepo.application.name")) ? "userIndex" : "subscriberIndex";
+            // For primary entity
+            fetchEntityData(entities, entityName, userEntityPrimaryKey, PropsUtil.get("alepo.application.user.entity"));
+            // For other entities
+            fetchEntityData(entities, "Subscriptions", "subscriberIndex", "com.alepo.se.crm.rc.model.Subscriptions");
+            fetchEntityData(entities, "plan", "Subscriber.planIndex", "com.alepo.se.crm.pc.model.Plan");
+            fetchEntityData(entities, "SubscriberDetail", "userIndex", "com.alepo.se.crm.subscriber.model.SubscriberDetail");
+            fetchEntityData(entities, "ServicesTransactions", "ServiceTransactionIndex", "com.alepo.se.crm.subscriber.model.ServicesTransactions");
+            fetchEntityData(entities, "Services", "ServiceIndex", "com.alepo.se.crm.pc.model.Services");
+            fetchEntityData(entities, "TroubleTickets", "troubleTicketIndex", "com.alepo.se.crm.tt.model.TroubleTickets");
+            // TODO: CRM: Following is not yet handled
+            // fetchEntityData(entities, "SystemUser", "SystemUserIndex", "com.alepo.se.extension.model.SystemUserExtended");
+            // fetchEntityData(entities, "Agent", "AgentIndex", "com.alepo.se.extension.model.SystemUserExtended");
         }
-        catch (Exception ex)
+        catch (ClassNotFoundException e)
         {
-            logger.debug("Failed to retrieve [" + entityName + "] data [" + ex.getMessage() + "]");
+            logger.debug("Failed to retrieve data " + e.getMessage());
         }
-        entityName = "SystemUser";
-        try
+    }
+
+
+    private void fetchEntityData(Set<String> entities, String entityName, String userEntityPrimaryKey, String className)
+    {
+        if (entities.contains(entityName) && (className == null || getResultMap().containsKey(userEntityPrimaryKey)))
         {
-            if (entities.contains(entityName) && getResultMap().containsKey("SystemUserIndex"))
+            try
             {
-                Object userObj = UserLocalServiceUtil.getUser(GetterUtil.getLong(String.valueOf(getResultMap().get("SystemUserIndex"))));
-                populateObjectData(entityName, userObj);
-                // TODO: Compilation Fix
-                // Object extendedUserObj = SystemUserExtendedLocalServiceUtil
-                // .getSystemUserExtended(GetterUtil.getLong(String.valueOf(getResultMap().get("SystemUserIndex"))));
-                // populateObjectData(entityName, extendedUserObj);
+                Object objectByColumnFilter = DynamicQueryHelper.getObjectByColumnFilter(userEntityPrimaryKey,
+                        GetterUtil.getLong(String.valueOf(getResultMap().get(userEntityPrimaryKey))), Class.forName(className));
+                populateObjectData(entityName, objectByColumnFilter);
             }
-        }
-        catch (Exception ex)
-        {
-            logger.debug("Failed to retrieve [" + entityName + "] data [" + ex.getMessage() + "]");
+            catch (Exception ex)
+            {
+                logger.debug("Failed to retrieve [" + entityName + "] data [" + ex.getMessage() + "]");
+            }
         }
     }
 

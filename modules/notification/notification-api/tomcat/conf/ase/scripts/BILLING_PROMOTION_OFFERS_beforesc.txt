@@ -1,12 +1,12 @@
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.BillingAllowancePromotionLocalServiceUtil;
-import com.alepo.product.ase.model.BillingAllowancePromotion;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.BillingAllowancePromotionLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.BillingAllowancePromotion;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 
 String query="SELECT PROMOTIONINDEX FROM BILLINGALLOWANCEPROMOTION WHERE PROMOTIONAPPLIED=0 AND RETRYCOUNT < 3";
 List<Object> listOfActivePromotion = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
