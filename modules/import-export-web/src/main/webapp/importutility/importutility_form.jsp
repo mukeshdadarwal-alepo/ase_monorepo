@@ -105,10 +105,10 @@
           </div>
       </div>
       <div class="actions alepo-card-footer p-3 mx-2">
+      	<div id="importStatusDiv"></div>
         <input type="submit" id="import-button" value="<liferay-ui:message key="UPLOAD_AND_IMPORT"/>" />    
         <input type="button" style="display:none" class="cancel-button" id="cancel-import-button" value="<liferay-ui:message key="STOP_IMPORT"/>" />
         <input class="cancel-button" class="cancel btn btn-outline-secondary" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="location.href='<%=renderURL.toString()%>'"/>
       </div>
 </form>
 </div>
-<div id="importStatusDiv"></div>
