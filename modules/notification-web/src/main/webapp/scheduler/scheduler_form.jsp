@@ -64,7 +64,7 @@
 		return false;
 	}
 	function resetPrevField(field){
-		$(field).prev().prev().val("");
+		$(field).prev().val("");
 	}
 	function viewBuildPopup(){
 		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');

@@ -59,8 +59,6 @@ var titleLength = '';
 	titleLength = <%=inAppNotificationTitleLength%>;
 
 	jQuery(document).ready(function() {	
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });		
-		
 		jQuery("#eventtype").change(function(){
 				loadFieldInfo(jQuery(this).val());			
 		});
@@ -222,7 +220,11 @@ var titleLength = '';
 				jQuery(".custom4Field").html(obj.custom4.label);				
 				if (jQuery("#custom4").val() == null || jQuery("#custom4").val() == "") 
 				{
-					jQuery("#custom4").val(0);
+					if(obj.custom4.defaultValue !=null){
+						jQuery("#custom4").val(obj.custom4.defaultValue);
+					}else{
+						jQuery("#custom4").val(0);
+					}
 				}
 			} 
 			else 
@@ -251,10 +253,8 @@ var titleLength = '';
 	addVisible="false"
 	entityClass="<%=Event.class.getName()%>">
 
-	<searchColumnCriterias columnName="table.eventtype.EVENTTYPEID">
-	</searchColumnCriterias>
 	<searchColumnValues columnName="table.eventtype.EVENTTYPEID">
-			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
+			[multiselect]<%=SearchCriteriasHelper.getCriteriaByMap(eventTypeMap, true)%> 
 	</searchColumnValues>
 	
 	<fnrender columnIndex="0"> 
@@ -264,14 +264,14 @@ var titleLength = '';
  	<fnrender columnIndex="3">
  			var checkboxHtml ='-';
 			if(!($.inArray(row['eventname'],scheduledEvents) > -1)){						
-			 checkboxHtml ='<input type="checkbox" name="deleteItem"' +  ' value="'+ row['eventname'] + '"' + ' onClick="checkAllRev();" />';
+			 checkboxHtml ='<input type="checkbox" name="deleteItem" value="'+ row['eventname'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTableEvent_delete-button\',\'oTableEvent-table\');" />';
            	}
 
            	return checkboxHtml;
  	</fnrender>
 
 	<actionHTML>
-		<input id="deleteButton" type="Button" class="delete-button float-right"
+		<input id="deleteButton" type="Button" class="delete-button oTableEvent_delete-button float-right"
 			value="<liferay-ui:message key="EVENT_DELETE"/>"
 			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableEvent,'oTableEvent-list','','json');"  style="display: none;"/>
 	</actionHTML> 

@@ -37,6 +37,7 @@
 		table.notifications.responseCode"		
 	languageKeyPrefix="SCHEDULER"
 	addUpdateWithPopup="false"
+	sortedColumnIndex="2"
 	aaSorting="[[ 2, 'desc' ]]"	
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=NotificationObj.class.getName() %>"
