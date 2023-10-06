@@ -31,7 +31,7 @@ function getSearchDateFormat(){
 }
 function getDisplayDateFormat(){
 	try {
-		displayDateFormat = new SimpleDateFormat(dateFormat);
+		displayDateFormat = new SimpleDateFormat(globalDateFormat);
 	} catch (e) {
 		// TODO: handle exception
 		console.error(e);
@@ -82,9 +82,14 @@ function renewSession(){
 }
 
 function verifyAndSearch(oTable,formId){
-	$.each(Request.parameters(), function(key, value) {
-		$('[searchCondition=' + key + ']', '#' + formId).val(unescape(value));
-	});
+	var queryParams = getQueryParameters();
+	// Iterate over the query parameters and populate form fields
+	for (var key in queryParams) {
+	  if (queryParams.hasOwnProperty(key)) {
+	    var value = queryParams[key];
+	    $('[searchCondition=' + key + ']', '#' + formId).val(value);
+	  }
+	}
  
 	if($('#' + formId).valid()){
 		oTable.draw(true);
@@ -122,9 +127,9 @@ function popupWithData(title, url,urlData){
 		}
 	});
 }
-function validateAndPopup(formId,title, url){
+function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
-		modalPopup(title, url);
+		modalPopup(title, url, _width,_height,dialogId);
 	}
 }
 function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
@@ -247,22 +252,22 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 	    		}*/
 	    		
 			}catch(err){
-				
+				console.error('Error occurred ',err);
 			}
 		},
 		error : function(error) {
-			clearAlert();
-			showErrorAlert(formId, data.statusText);
-			$('#' + formId).find('.actions').html(actionHTML);
-			
 			try
     		{
+				clearAlert();
+				showErrorAlert(formId, data.statusText);
+				$('#' + formId).find('.actions').html(actionHTML);
+				
     			if(onErrorCallBack){
     				onErrorCallBack(error);
     			}
     		}
     		catch(err){
-    			
+    			console.error('Error occurred ',err);
     		}
 		}
 	});
@@ -496,34 +501,51 @@ function toDateTimeFormat(date){
 }
 function call_ajax_search(oTableLocal){
 	var oSettings = oTableLocal.settings().init();
+	const dtConstant = "[d]";
+	const ipConstant = "[ip]";
+	const aipConstant = "[aip]";
+	const cfConstant = "[cf]";
 	for ( iColumn = 0; iColumn < oSettings.aoColumns.length; iColumn ++){
 		{
 			var ooColumn = oSettings.aoColumns[iColumn];
-			var search = jQuery("#"+ooColumn.sName).val();
-			var reverse = jQuery("#"+ooColumn.sName+"Check").val();
-			if (typeof search == 'undefined'){
-				search = "";
+			var columnSname = ooColumn.sName ;
+			if(!columnSname){
+				continue;
 			}
-			if (reverse == "like"){
-				search = "~=" + search;
-			} else if(reverse == "equals"){
-				search = "==" + search;
-			} else if(reverse == "notequals"){
-				search = "!=" + search;
-			} else if(reverse == "lessthan"){
-				search = "<<" + search;
-			} else if(reverse == "lessthanequal"){
-				search = "<=" + search;
-			} else if(reverse == "greaterthan"){
-				search = ">>" + search;
-			} else if(reverse == "greaterthanequal"){
-				search = ">=" + search;
-			} else if(reverse == "isnull"){
-				search = "<>" + search;
-			} else if(reverse == "isnotnull"){
-				search = "><" + search;
-			} else {
-				search = "";
+			if (columnSname.startsWith(dtConstant) || columnSname.startsWith(ipConstant) || columnSname.startsWith(aipConstant) || columnSname.startsWith(cfConstant))
+		    {
+				columnSname = columnSname.replace(dtConstant,"").replace(ipConstant,"").replace(aipConstant,"").replace(cfConstant,"");
+		    }
+			try{
+
+				var search = jQuery("#"+columnSname).val();
+				var reverse = jQuery("#"+columnSname+"Check").val();
+				if (typeof search == 'undefined'){
+					search = "";
+				}
+				if (reverse == "like"){
+					search = "~=" + search;
+				} else if(reverse == "equals"){
+					search = "==" + search;
+				} else if(reverse == "notequals"){
+					search = "!=" + search;
+				} else if(reverse == "lessthan"){
+					search = "<<" + search;
+				} else if(reverse == "lessthanequal"){
+					search = "<=" + search;
+				} else if(reverse == "greaterthan"){
+					search = ">>" + search;
+				} else if(reverse == "greaterthanequal"){
+					search = ">=" + search;
+				} else if(reverse == "isnull"){
+					search = "<>" + search;
+				} else if(reverse == "isnotnull"){
+					search = "><" + search;
+				} else {
+					search = "";
+				}
+			}catch(error){
+				
 			}
 			//oSettings.aoPreSearchCols[ iColumn ].sSearch = search;
 			//oSettings.aoPreSearchCols[ iColumn ].bRegex = false;
@@ -631,7 +653,7 @@ function confirmAndDeleteMultiple(url, oTable) {
 }
 
 
-function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName ) {
+function confirmDelRecords(param, url, oTable, resultId, message, type,elementName, checkBoxName, extendSuccessAction, onSuccessCallBack ) {
 	if (typeof(elementName) == "undefined"){
 		elementName = "deleteItem";
 	}
@@ -695,18 +717,24 @@ function confirmDelRecords(param, url, oTable, resultId, message, type,elementNa
 						success:    function(data) {
 							clearAlert();
 							if (isSucceeded(data.statusCode)) {
-								showSuccessAlert(boundary, data.statusText);
+								if(extendSuccessAction){
+									try
+						    		{
+						    			onSuccessExecute(data);
+						    		}
+						    		catch(err){
+						    		}
+								}else if(onSuccessCallBack){
+									onSuccessCallBack(data);
+								}
+								else{
+									showSuccessAlert(boundary, data.statusText);	
+								}
+								
 							} else {
 								showErrorAlert(boundary, data.statusText);
 							}
 							oTable.draw(true);
-							try
-				    		{
-				    			onSuccessExecute(data);
-				    		}
-				    		catch(err){
-				    		}
-                            
 							$(boundary).find('.actions').html(actionHTML);
 							$('#delete-button').css('display', 'none');
 				   	   		$('.delete-button').css('display', 'none');
@@ -833,6 +861,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    			
    		}else{
    			$("#"+buttonIdToHideShow).show();
+   			$("."+buttonIdToHideShow).show();
    			if($(".import-button").length!=0){
    				$(".import-button").show();
 	   			$(".export-button").hide();
@@ -846,6 +875,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
    	   		
    		}else{
    			$("#"+buttonIdToHideShow).hide();
+   			$("."+buttonIdToHideShow).hide();
    		}
    		$(".export-button").hide();
    		$(".import-button").show();
@@ -855,7 +885,7 @@ function checkDeleteAll(elementName,buttonIdToHideShow,obj) {
 }
 
 
-function submitAjaxAction(actionURL, formId,extendSuccessAction){
+function submitAjaxAction(actionURL, formId, extendSuccessAction, onSuccessCallBack){
 	var actionHTML;
 	$.ajax( {
 		"dataType": 'json',
@@ -1216,4 +1246,63 @@ function currencyFormater(amount,decimalPlaces){
 
 function isSucceeded(statusCode){
 	return statusCode == 0 || statusCode == 200 
+}
+
+function setHiddenFiledValue(fieldName) {
+	var hiddenFieldName = fieldName + '_checkBox';
+
+	if ($("input[name='" + hiddenFieldName + "']").is(':checked')) {
+		$("input[name='" + fieldName + "']").val("true");
+	} else {
+		$("input[name='" + fieldName + "']").val("false");
+
+	}
+}
+
+function openPoponLogin(){
+	
+	var basePortletURL1 = "/group/admin/system-user?p_p_id=standardportlet_WAR_administrator&mvcPath=/loginpopup/popup.jsp";
+
+	var loginPopupURL1 = Liferay.Util.PortletURL.createRenderURL(basePortletURL1,{
+	      portletId: 'standardportlet_WAR_administrator',
+	      p_p_state: 'pop_up'
+	    });
+	
+	Liferay.Util.openWindow(
+		{
+			dialog: {
+				cssClass: 'container-fluid-max-sm',
+				destroyOnHide: true,
+				centered: true,
+				resizable : false,
+				modal : true,
+				height: 270,
+				width: 500
+			},
+			dialogIframe: {
+				bodyCssClass: 'custom-css-class'
+			},
+			id : 'loginDialog',
+			title: Liferay.Language.get("LoginPopup"),
+			uri: loginPopupURL1.toString()
+		}
+	);
+}
+
+//Function to parse query parameters from the URL
+function getQueryParameters() {
+  var queryParams = {};
+  var queryString = window.location.search.substring(1);
+  var params = queryString.split('&');
+  
+  for (var i = 0; i < params.length; i++) {
+    var param = params[i].split('=');
+    if(param[0] && param[1]){
+    var key = decodeURIComponent(param[0]);
+    var value = decodeURIComponent(param[1]);
+    queryParams[key] = value;
+    }
+  }
+  
+  return queryParams;
 }
