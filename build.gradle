@@ -1,51 +1,43 @@
+import java.text.SimpleDateFormat
 // Check GETTING_STARTED.markdown for information regarding usage.
 sourceCompatibility = '11.0'
 targetCompatibility = '11.0'
 buildscript {
 	repositories {
-		jcenter()
+		mavenLocal()
+		mavenCentral()
 		maven {
 		  url "https://plugins.gradle.org/m2/"
 		}
 	}
 	dependencies {
 		classpath "com.gorylenko.gradle-git-properties:gradle-git-properties:2.4.1"
+		classpath "nu.studer:gradle-credentials-plugin:3.0"
+		classpath "org.ajoberstar.grgit:grgit-gradle:3.0.0"
 	}
 }
-allprojects {
-   apply plugin: "com.gorylenko.gradle-git-properties"
-}
+apply from: "gradle/nexus.gradle"
+apply from: "gradle/dist.gradle"
 project.ext.set("tomcatPath", "${project.property('rootDir')}/configs/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("bundlePath", "${project.property('rootDir')}/bundles/${project.hasProperty('liferay.workspace.environment') ? project.property('liferay.workspace.environment') : 'local'}/${project.property('liferay.workspace.product.tomcat')}")
 project.ext.set("dbvendor", "${project.hasProperty('dbvendor') ? project.property('dbvendor') : 'MySQL'}")
 
-task copyPipelineFile(type: Copy) {
-     from ('modules/aaa-server/aaa-server-api/src/main/resources') {
-        include '*operations*.txt'
-     }
-	 from ('modules/administrator/administrator-api/src/main/resources') {
-        include '*operations*.txt'
-     }
-     into "${project.tomcatPath}/conf/ase/pipeline/mysql"
-}
-
-task copyLanguageAndErrorCodeFile(type: Copy) {
-	from ('modules/aaa-server/aaa-server-api/src/main/resources') {
-	exclude 'com'
-	include '**/*.properties'
-	}
-    //from ('modules/administrator/administrator-api/src/main/resources') {
-	//exclude 'com'
-	//include '**/*.properties'
-	//}
-	into "${project.tomcatPath}/webapps/ROOT/WEB-INF/classes"
-}
-
 task copyDatabase(type: Copy) {
-	from "modules/aaa_database/${project.dbvendor}"
+	from "modules/database/${project.dbvendor}"
 	into "${project.tomcatPath}/conf/ase/database"
 }
 task copyRootGitProperties(type: Copy) {
+	doFirst {
+		 def dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss")
+        def currentDate = dateFormat.format(new Date())
+
+        def propertiesFile = file("${project.buildDir}/resources/main/git.properties")
+        if (propertiesFile.exists()) {
+            propertiesFile.append("git.build.time=${currentDate}\n")
+        } else {
+            propertiesFile.text = "git.build.time=${currentDate}\n"
+        }
+    }
 	from ('build/resources/main') {
 	include '**/*.properties'
 	}
@@ -59,7 +51,7 @@ task copyWSDD(type: Copy) {
  	into "build/dist/osgi/modules/"
 }
 distBundle.finalizedBy copyWSDD
-distBundle.dependsOn(copyPipelineFile).dependsOn(copyLanguageAndErrorCodeFile).dependsOn(copyDatabase)
+distBundle.dependsOn(copyDatabase)
 distBundle.finalizedBy generateGitProperties
 generateGitProperties.finalizedBy copyRootGitProperties
 

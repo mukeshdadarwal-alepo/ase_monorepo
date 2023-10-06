@@ -1,0 +1,170 @@
+
+/*
+ ***************************
+ *  Distribution Profiles  *
+ ***************************
+ */
+
+def getTimeStampStr() {
+	new Date().format('yyyyMMddHHmmss')
+}
+
+def localBundleDir = project.properties['liferay.workspace.home.dir']
+
+task listDistProfiles {
+	doLast {
+		configurations.each { config ->
+			if (!config.name.startsWith("dist") && !config.name.startsWith("feature")) {
+				return;
+			}
+
+			def taskName = config.name.capitalize()
+			println config.name + " ->  tar$taskName , zip$taskName"
+		}
+	}
+}
+
+def tarProfiles = []
+def zipProfiles = []
+
+def distDependencySpec(boolean allowExternal, boolean allowProject) {
+	return new Spec<Dependency>() {
+		boolean isSatisfiedBy(Dependency element) {
+			if (element instanceof ExternalDependency && allowExternal) {
+				return true
+			}
+			else if (element instanceof ProjectDependency && allowProject) { 
+				return true
+			}
+			else {
+				return false
+			}
+		}
+	}
+}
+
+String distLocalMode = project.properties["distLocalMode"]
+
+if (distLocalMode == null && project.properties['nexus.release.mode'] == "true") {
+    distLocalMode = "false"
+}
+else if (distLocalMode == null && project.properties['gitSnapshotsBranch'] == false) {
+    distLocalMode = "false"
+}
+else if (distLocalMode == null) {
+    distLocalMode = "true"
+}
+
+println "** distLocalMode = ${distLocalMode}"
+
+task buildDistDepsMap() {	
+	doLast {
+		println "??????????"
+		configurations.each { config ->
+		println "?????????? : "+config.name
+			if (!config.name.startsWith("dist") && !config.name.startsWith("feature")) {
+				return;
+			}
+			
+			Configuration clone = null;
+						
+			if (distLocalMode == "true") {
+				clone = config.copy()
+			}
+			else {
+				clone = config.copy(distDependencySpec(true, false))
+			
+				config.dependencies.each { dep ->
+					if (dep instanceof ExternalDependency) {
+						// Already included
+					}
+					else if (dep instanceof ProjectDependency) {
+						ProjectDependency projectDependency = dep as ProjectDependency
+					
+						Project prj = projectDependency.getDependencyProject()
+					
+						String archivesBaseName = prj.properties["archivesBaseName"]
+						
+						clone.dependencies.add(dependencies.create("${projectDependency.group}:${archivesBaseName}:${projectDependency.version}"))
+					}
+					else {
+						println "??? ${dep}"
+					}
+				}
+			}
+	 		
+			def taskName = config.name.capitalize()
+			
+			Task zipTargetTask = tasks.getByName("zip$taskName")
+			
+			zipTargetTask.into("libs") {
+				from clone
+			}
+			
+			Task tarTargetTask = tasks.getByName("tar$taskName")
+			
+			tarTargetTask.into("libs") {
+				from clone
+			}
+		}
+	}
+}
+
+
+configurations.each { config ->
+	if (!config.name.startsWith("dist") && !config.name.startsWith("feature")) {
+		return;
+	}
+
+	//println config.name + ":" + config.visible
+
+	def taskName = config.name.capitalize()
+
+	tarProfiles.add("tar$taskName")
+	zipProfiles.add("zip$taskName")
+
+	task "tar$taskName"(type: Tar) {
+		description = "Build a tarball of runtime artifacts"
+		appendix = config.name
+		classifier = getTimeStampStr()
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		compression = Compression.GZIP
+		version = project.properties['product.version'] ?: "1.0.0"
+
+		if (distLocalMode == "true") {
+			dependsOn configurations.archives.artifacts
+			into("libs") {
+				from config
+			}
+		}
+		else {
+			dependsOn buildDistDepsMap
+		}
+	}
+
+	task "zip$taskName"(type: Zip) {
+		description = "Build a zip of runtime artifacts"
+		appendix = config.name
+		classifier = getTimeStampStr()
+		duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+		version = project.properties['product.version'] ?: "1.0.0"
+
+		if (distLocalMode == "true") {
+			dependsOn configurations.archives.artifacts
+			into("libs") {
+				from config
+			}
+		}
+		else {
+			dependsOn buildDistDepsMap
+		}
+	}
+}
+
+task tarDistAll() {
+	dependsOn tarProfiles
+}
+
+task zipDistAll() {
+	dependsOn zipProfiles
+}

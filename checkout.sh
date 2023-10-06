@@ -30,7 +30,12 @@ cloneRepos(){
    do
       line=$(echo $line | tr -d '\r') 
       IFS=: read -r module branch <<< "$line"
-      finalModuleName=$(echo $module | sed 's/_lbss//g')
+      if [[ $module == *"database"* ]]; then
+         finalModuleName="database"
+      else
+         IFS='_' read -r -a array <<< "$module"
+         finalModuleName=${array[0]}
+      fi
       echo "Cloning $module"
       git clone --branch $branch https://bitbucket.org/alepolab/$module ./modules/$finalModuleName
 	   git fetch  

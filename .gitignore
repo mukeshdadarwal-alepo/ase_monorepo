@@ -26,7 +26,8 @@ test-results
 /modules
 /modules/**
 /ext
-configs/*/*/conf/ase/pipeline
-configs/*/*/conf/ase/database
+configs/*/*/conf/ase/**
 !**/tomcat*/bin
-configs/*/*/webapps/ROOT/WEB-INF/classes/content/*.properties
+**/content/*.properties
+**/*.bsh
+STC_CRM.properties

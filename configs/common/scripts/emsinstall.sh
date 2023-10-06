@@ -104,7 +104,7 @@ backup(){
 }
 
 ###########################################################################################
-###Function to perform databse configuration
+###Function to perform databse configuration for MariaDB
 ###########################################################################################
 configuremariadb(){
 	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
@@ -158,24 +158,97 @@ configuremariadb(){
 }
 
 ###########################################################################################
+###Function to perform databse configuration for Oracle
+###########################################################################################
+configureoracledb(){
+	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
+	echo -en "Please enter Database IP: "
+		read DATABASE_IP
+	echo -en "Please enter Database Port: "
+		read DATABASE_PORT
+	echo -en "Please enter SID Name: "
+		read PRIMARY_SID_NAME
+
+	ORACLE_DB_URL="jdbc:oracle:thin:@${DATABASE_IP}:${DATABASE_PORT}/${PRIMARY_SID_NAME}"
+
+	`sed -i "s,WRITE_DB_URL,${ORACLE_DB_URL},g"  $SERVERXML_FILE`
+	`sed -i "s,READ_DB_URL,${ORACLE_DB_URL},g"  $SERVERXML_FILE`
+
+	echo -en "Please enter Database Username: "
+	read DATABASE_USER
+
+	`sed -i "s/WRITE_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
+	`sed -i "s/READ_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
+
+	echo -en "Please enter Database Password: "
+	read -s DATABASE_PWD
+
+	`sed -i "s/WRITE_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
+	`sed -i "s/READ_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
+	
+	echo -en "\nPlease enter Secondary Database IP: "
+	read DATABASE_IP
+
+	echo -en "Please enter Secondary Database Port: "
+	read DATABASE_PORT
+
+	echo -en "Please enter Secondary SID Name: "
+	read SECONDARY_SID_NAME
+
+	ORACLE_DB_URL="jdbc:oracle:thin:@${DATABASE_IP}:${DATABASE_PORT}/${SECONDARY_SID_NAME}"
+	`sed -i "s,SECONDARY_DB_URL,${ORACLE_DB_URL},g"  $SERVERXML_FILE`
+
+	echo -en "Please enter Secondary Database Username: "
+	read DATABASE_USER
+
+	`sed -i "s/SECONDARY_DB_USER/${DATABASE_USER}/g"  $SERVERXML_FILE`
+
+	echo -en "Please enter Secondry Database Password: "
+	read -s DATABASE_PWD
+
+	`sed -i "s/SECONDARY_DB_PASSWORD/${DATABASE_PWD}/g"  $SERVERXML_FILE`
+
+	echo -en "\nDatabase Properties Configured Successfully."
+}
+
+#####################################################
+#### Function to install database using liquibase
+#####################################################
+preparedatabase() {
+echo -en "Do you want to configure Database : [y/n]"
+read DB_CONF_FLAG
+if [ "$DB_CONF_FLAG" == "y" ]; then
+  echo -en "Please specify database vendor (MARIADB/ORACLE) :"
+  read DATABASE_VENDOR
+  
+  if [ "$DATABASE_VENDOR" == "MARIADB" ]; then
+    cp -rf "$EMS_HOME/conf/server.xml.MariaDB" "$EMS_HOME/conf/server.xml"
+    configuremariadb
+  elif [ "$DATABASE_VENDOR" == "ORACLE" ]; then
+    cp -rf "$EMS_HOME/conf/server.xml.Oracle" "$EMS_HOME/conf/server.xml"
+    configureoracledb
+  else
+    preparedatabase
+  fi
+fi  
+}
+
+
+###########################################################################################
 ###Function to perform all configuration task(Watchdog, entry in rc.local, log rotation)
 ###########################################################################################
 configure() {
 #Application server configuration 
-echo -en "Do you want to configure Server Port and Database Connection: [y/n]"
+echo -en "Do you want to configure Server Port : [y/n]"
 read SERV_CONF_FLAG
 #echo "Input for applicaiton server configuration starts "
 APPLICATION_PORT=""
-#setting WRITEDB 
-#setting SecondaryDB
-cp -rf ${EMS_HOME}/conf/server.xml.default ${EMS_HOME}/conf/server.xml
 if [ "$SERV_CONF_FLAG" == "y" ]; then
 	SERVERXML_FILE=${EMS_HOME}/conf/server.xml
     echo -en "Please enter the Application Port (Please enter the Port where you are planning to run the application): "
     read APP_PORT
 	APPLICATION_PORT=$APP_PORT
 	sed -i "s/port\=\"8080\"/port=\"${APP_PORT}\"/"   $SERVERXML_FILE
-	configuremariadb
 	
 	
 	##Capturing All the already configured crontab to preserver already configured crons
@@ -252,6 +325,7 @@ fi
 ########################################
 backup
 install
+preparedatabase
 configure
 
 ## Cleanup
