@@ -5,6 +5,7 @@ import com.alepo.crm.provisioning.client.GroovyConverter;
 import com.alepo.crm.provisioning.client.SoapResponse;
 import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.Tokens;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
@@ -25,6 +26,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -32,10 +34,12 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.File;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
@@ -78,17 +82,27 @@ public class ScriptExecutor
 
     public void executeProvisioning(ProvisioningCommandVO provisioningCommandVO)
     {
+        if (provisioningCommandVO.isSkipProvisioning())
+        {
+            // Provisioning can be skipped in case of serviceOptionChange for
+            // cancellation old services OR in plan change for old service
+            // cancellation.
+            return;
+        }
+        String jobName = StringPool.BLANK;
+        long statusCode = 9999;
+        String statusMessage = LanguageUtil.get(Locale.getDefault(), ProvisioningErrorKeys.KEY_UNABLE_TO_PARSE_PROVISIONING_COMMAND);
         try
         {
-            if (provisioningCommandVO.isSkipProvisioning())
-            {
-                // Provisioning can be skipped in case of serviceOptionChange for
-                // cancellation old services OR in plan change for old service
-                // cancellation.
-                return;
-            }
             //
             parseProvisioningCommandParameter(provisioningCommandVO);
+            //
+            if (provisioningCommandVO.getProvisioningParameterMap().entrySet().stream().filter(map -> map.getValue().startsWith("@@TO_BE_REPLACED:"))
+                    .count() > 0)
+            {
+                ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, 9999, statusMessage, null, this.currentDate);
+                throw new SystemException(statusMessage);
+            }
             //
             this.setTargetServerURL(provisioningCommandVO.getTargetServerURL());
             this.setTargetServerUser(provisioningCommandVO.getTargetServerUser());
@@ -97,33 +111,27 @@ public class ScriptExecutor
             this.setSubscriberIndex(provisioningCommandVO.getSubscriberIndex());
             //
             SoapResponse soapResponse = executeScript(provisioningCommandVO);
+            statusCode = soapResponse.getStatusCode();
+            statusMessage = soapResponse.getStatusMessage();
             //
-            Date currentDate = new Date();
-            //
-            String jobName = StringPool.BLANK;
-            try
+            jobName = soapResponse.getKeyparamMap().containsKey("jobName")
+                    ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
+                    : StringPool.BLANK;
+            boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
+            if (statusCode == 0 && deleteLogOnSuccess)
             {
-                jobName = soapResponse.getKeyparamMap().containsKey("jobName")
-                        ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
-                        : StringPool.BLANK;
-                boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
-                if (soapResponse.getStatusCode() == 0 && deleteLogOnSuccess)
-                {
-                    // In case of success no need to keep log
-                    ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
-                            provisioningCommandVO.getDateOfProvisioning().getTime());
-                }
-                else
-                {
-                    ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, soapResponse.getStatusCode(), soapResponse.getStatusMessage(),
-                            jobName, this.currentDate);
-                }
+                // In case of success no need to keep log
+                ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
+                        provisioningCommandVO.getDateOfProvisioning().getTime());
             }
-            catch (PortalException ex)
+            else
             {
-                ProvisioningUtil.createProvisioningLog(provisioningCommandVO, soapResponse.getStatusCode(), soapResponse.getStatusMessage(), jobName,
-                        currentDate);
+                ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, this.currentDate);
             }
+        }
+        catch (PortalException ex)
+        {
+            ProvisioningUtil.createProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, currentDate);
         }
         catch (SystemException ex)
         {
@@ -190,7 +198,8 @@ public class ScriptExecutor
                         .collect(Collectors.toMap(map -> map.getKey(), map -> map.getValue().replace("@@TO_BE_REPLACED:", "")));
                 //
                 Map<String, Object> entityMap = getEntityMapForPostListenerParsing(provisioningVO, mapToBeParsed);
-                //
+                // Change for optimizing the entity processing
+                Map<String, Map<String, Object>> mapOfEntityObjectAsMap = util.getMapOfEntityObjectAsMap(entityMap);
                 for (Entry<String, String> entry : mapToBeParsed.entrySet())
                 {
                     logger.info("Provisioning Parameter TO Be Parsed: " + entry.getKey() + " : " + entry.getValue());
@@ -201,7 +210,8 @@ public class ScriptExecutor
                     String defaultValue = dbStoreEntityAndColumn.length > 2 ? dbStoreEntityAndColumn[2] : StringPool.BLANK;
                     //
                     util.entityWiseMapProcessing(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap,
-                            provisioningVO.getProvisioningParameterMap(), true);
+                            provisioningVO.getProvisioningParameterMap(), true,
+                            mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap()));
                 }
             }
         }
@@ -217,8 +227,7 @@ public class ScriptExecutor
     {
         List<String> list = getDataStoreEntitiesForPostProcessing(mapToBeParsed);
         Map<String, Object> entityMap = new LinkedHashMap<>();
-        ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil
-                .getServicesTransactions(provisioningVO.getServiceTransactionIndex());
+        ServicesTransactions servicesTransactions = waitForServiceTransaction(provisioningVO.getServiceTransactionIndex(), 3, 500);
         //
         entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
         if (list.contains("Subscriber"))
@@ -313,6 +322,66 @@ public class ScriptExecutor
             String[] valueArray = val.replace("@@TO_BE_REPLACED:", "").split("\\.");
             return valueArray.length > 0 ? valueArray[0] : "";
         }).distinct().collect(Collectors.toList());
+    }
+
+
+    public ServicesTransactions waitForServiceTransaction(long serviceTransactionIndex, int maxRetries, long retryDelayMillis)
+    {
+        logger.debug("Getting in servicesTransactions object with serviceTransactionIndex=" + serviceTransactionIndex + ", maxRetries=" + maxRetries
+                + ", retryDelayMillis=" + retryDelayMillis);
+        int retries = 0;
+        ServicesTransactions servicesTransactions = null;
+        while (retries < maxRetries)
+        {
+            try
+            {
+                servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                if (servicesTransactions != null)
+                {
+                    // Object found, exit the loop
+                    logger.trace("ServicesTransactions Object found in attempt=" + retries);
+                    break;
+                }
+                else
+                {
+                    logger.trace("ServicesTransactions Object found null in attempt=" + retries);
+                    // Object not found, wait and retry
+                    retries++;
+                    if (retries < maxRetries)
+                    {
+                        try
+                        {
+                            Thread.sleep(retryDelayMillis);
+                        }
+                        catch (InterruptedException e)
+                        {
+                            Thread.currentThread().interrupt();
+                            // Handle the interruption or log it
+                        }
+                    }
+                }
+            }
+            catch (SystemException | PortalException ex)
+            {
+                logger.trace("ServicesTransactions Object found exception in attempt=" + retries + " : " + ex.getMessage());
+                // Object not found, wait and retry
+                retries++;
+                if (retries < maxRetries)
+                {
+                    try
+                    {
+                        Thread.sleep(retryDelayMillis);
+                    }
+                    catch (InterruptedException e)
+                    {
+                        Thread.currentThread().interrupt();
+                        // Handle the interruption or log it
+                    }
+                }
+            }
+        }
+        logger.info("Object found in " + retries + "retry");
+        return servicesTransactions;
     }
 
 

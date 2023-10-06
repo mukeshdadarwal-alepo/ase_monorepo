@@ -12,12 +12,14 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -27,6 +29,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Objects;
 
 
 /**
@@ -42,13 +45,14 @@ public class ExternalAPIMethodCallFacade
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
 
-    public ExternalAPIMethodCallFacade(String externalSystem) throws AlepoCustomException, NoSuchProvisioningTargetsException
+    public ExternalAPIMethodCallFacade(String externalSystem, String authType) throws AlepoCustomException, NoSuchProvisioningTargetsException
     {
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
             alepoRest = AlepoRestClientFactory.getInstance().getClient(getProvisioningTargets().getWebServiceEndPointUser(),
-                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName());
+                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName(),
+                    GetterUtil.getString(authType, "auth2"));
         }
         catch (NoSuchProvisioningTargetsException e)
         {
@@ -165,6 +169,14 @@ public class ExternalAPIMethodCallFacade
         {
             jsonObject = this.executeCMPolicy();
         }
+        else if ("simulateRadius".equalsIgnoreCase(callMethod))
+        {
+            jsonObject = this.simulateRadius(ctx, provisioningTargets);
+        }
+        else
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_FAILED_TO_EXECUTE_COMMANDS, callMethod);
+        }
         json = (JSONObject) jsonObject;
         delegateResponse.setValue("operationSuccess", json);
         return delegateResponse;
@@ -244,7 +256,7 @@ public class ExternalAPIMethodCallFacade
      */
     public JSONObject terminateSession(DelegateContext ctx) throws AlepoCustomException
     {
-        return this.invoke(ctx, "sessions/terminate/", ProvisioningErrorKeys.KEY_FAILED_TO_TERMINATE_SESSION);
+        return this.invoke(ctx, "sessions/terminate/", ProvisioningErrorKeys.KEY_FAILED_TO_TERMINATE_SESSION, "post");
     }
 
 
@@ -258,11 +270,92 @@ public class ExternalAPIMethodCallFacade
      */
     public JSONObject deleteSession(DelegateContext ctx) throws AlepoCustomException
     {
-        return this.invoke(ctx, "sessions/", ProvisioningErrorKeys.KEY_FAILED_TO_DROP_SESSION);
+        return this.invoke(ctx, "sessions/", ProvisioningErrorKeys.KEY_FAILED_TO_DROP_SESSION, "delete");
     }
 
 
-    private JSONObject invoke(DelegateContext ctx, String uri, String errorKey) throws AlepoCustomException
+    /**
+     * This API is used to send a request to test radius request to the NAS *
+     * 
+     * @param ctx
+     * @param provisioningTargets
+     * @return
+     * @throws AlepoCustomException
+     *             https://demo.aaa.local:8080/aaa-ems/v10.0/users/{userid}/simulateauthentication
+     */
+    public JSONObject simulateRadius(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
+    {
+        String operation = ctx.getOperationCode();
+        JSONObject errorjson = null;
+        JSONObject json = JSONFactoryUtil.createJSONObject();
+        RestResponse response = new RestResponse(9001, "Status Not Set");
+        String testRadiusIndex = (String) ctx.getValue("testRadiusIndex");
+        String subscriberId = (String) ctx.getValue("subscriberId");
+        String url = provisioningTargets.getWebServiceEndPoint() + "users/" + subscriberId + "/testRadiusAuthentication";
+        logger.debug("Rest AAA URL : " + url);
+        // AlepoRESTClient alepoClient = getAuthClient(provisioningTargets);
+        if (alepoRest != null)
+        {
+            alepoRest.addParameter("testRadiusIndex", testRadiusIndex);
+            logger.debug("Updated Rest AAA URL : " + url);
+            response = alepoRest.post(url);
+        }
+        else
+        {
+            logger.error("Alepo Rest client obj is null.");
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_FAILED_TO_EXECUTE_COMMANDS);
+        }
+        int statusCode = response.getStatusCode();
+        String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
+        if (statusCode == 200)
+        {
+            response.setStatusCode(0);
+            logger.debug(json.toString());
+            json.put("response", response.getResponseObject().toString());
+        }
+        else if (statusCode == 400)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+        }
+        else if (statusCode == 401)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+        }
+        else if (statusCode == 404)
+        {
+            json.put("statusCode", "404");
+            String errorJSONString = response.getResponseObject().toString();
+            try
+            {
+                errorjson = JSONFactoryUtil.createJSONObject(errorJSONString);
+                if (errorjson.getString("errorCode").equalsIgnoreCase("noRecords"))
+                {
+                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_RECORD_NOT_FOUND, statusMessage);
+                }
+                else
+                {
+                    throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_RESOURCE_NOT_FOUND, statusMessage);
+                }
+            }
+            catch (JSONException e)
+            {
+                throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_RESOURCE_NOT_FOUND, statusMessage);
+            }
+        }
+        else if (statusCode == 500)
+        {
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_FAILED, statusMessage);
+        }
+        else
+        {
+            logger.error("Failed to simulate the radius StatusCode : " + statusCode);
+            throw new AlepoCustomException(operation, ProvisioningErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+        }
+        return json;
+    }
+
+
+    private JSONObject invoke(DelegateContext ctx, String uri, String errorKey, String httpMethod) throws AlepoCustomException
     {
         String operation = ctx.getOperationCode();
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -281,13 +374,16 @@ public class ExternalAPIMethodCallFacade
             String aleposessionid = (String) ctx.getValue("aleposessionid");
             url = url + "aleposessionid/" + aleposessionid;
         }
-        logger.debug("Updated Rest PCRF URL : " + url);
-        // As AAA EMS 11.0 uses post method for termination/deletion of session we have
-        // changed this to post method
-        // SER-8699 : Change the HTTP Method POST for Terminate Session
-        // NOTE : This will now work only with AAA 11.0 and will not be compatible with
-        // AAA 10.0
-        RestResponse response = alepoRest.post(url);
+        logger.debug("Updated Rest URL : " + url);
+        RestResponse response;
+        if (Objects.nonNull(httpMethod) && httpMethod.equalsIgnoreCase("delete"))
+        {
+            response = alepoRest.delete(url);
+        }
+        else
+        {
+            response = alepoRest.post(url);
+        }
         int statusCode = response.getStatusCode();
         String statusMessage = GetterUtil.getString(response.getStatusMessage(), StringPool.BLANK);
         if (statusCode == 200)

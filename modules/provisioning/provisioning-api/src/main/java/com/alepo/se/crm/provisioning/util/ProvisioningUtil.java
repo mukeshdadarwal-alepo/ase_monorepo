@@ -14,7 +14,6 @@ import com.alepo.se.crm.provisioning.custom.model.Tokens;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
-import com.alepo.se.crm.provisioning.producer.ProvisioningCommandProducer;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningLogsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;
@@ -41,18 +40,23 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
+import java.lang.reflect.Method;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Map.Entry;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -64,7 +68,7 @@ import org.apache.log4j.MDC;
 public class ProvisioningUtil
 {
 
-    private static Log logger = LogFactoryUtil.getLog(ProvisioningCommandProducer.class);
+    private static Log logger = LogFactoryUtil.getLog(ProvisioningUtil.class);
     private String provisioningHook;
     private ProvisioningTargets provisioningTargets;
     private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
@@ -78,6 +82,7 @@ public class ProvisioningUtil
     }
 
 
+    @SuppressWarnings("unchecked")
     public void addExternalSystemIdentifierToContextIfExists(Long serviceTransactionIndex, Map<String, String> provisioningParameterMap)
     {
         try
@@ -278,6 +283,8 @@ public class ProvisioningUtil
             Map<Long, ParameterMapping> parameterMappingMap = ParameterMappingLocalServiceUtil
                     .getParameterMappingByProvisioningTarget(provisioningTargets.getProvisioningTargetIndex()).stream()
                     .collect(Collectors.toMap(ParameterMapping::getServiceParameterIndex, Function.identity()));
+            // Change for optimizing the entity processing
+            Map<String, Map<String, Object>> mapOfEntityObjectAsMap = getMapOfEntityObjectAsMap(entityMap);
             for (ServiceParameters serviceParameter : serviceParametersList)
             {
                 if (parameterMappingExist(serviceParameter, parameterMappingMap))
@@ -289,7 +296,8 @@ public class ProvisioningUtil
                     if (StringUtils.isNotEmpty(targetParameterName))
                     {
                         entityWiseMapProcessing(targetParameterName, serviceParameter.getDefaultValue(), dbStoreEntity, dbStoreColumn, entityMap,
-                                provisioningParameterMap, postListenerCall);
+                                provisioningParameterMap, postListenerCall,
+                                mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap()));
                     }
                 }
             }
@@ -302,7 +310,7 @@ public class ProvisioningUtil
 
 
     public void entityWiseMapProcessing(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
-            Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall)
+            Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall, Map<String, Object> objectAsMap)
     {
         // TODO: old service txn parameters to be considered
         boolean addOldServiceTransactionParsing = provisioningParameterMap.containsKey(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX);
@@ -320,59 +328,50 @@ public class ProvisioningUtil
         {
             if (addOldServiceTransactionParsing && dbStoreEntity.equalsIgnoreCase("ServicesTransactions"))
             {
-                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap);
+                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap,
+                        objectAsMap);
                 provisioningParameterMap.put("OLD_" + targetParameterName, parameterValue);
             }
             else if (dbStoreEntity.equalsIgnoreCase("Tokens") && SERVICE_TOKEN_KEY_SET.contains(dbStoreColumn))
             {
                 if (addOldServiceTransactionParsing)
                 {
-                    parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap);
+                    parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap,
+                            objectAsMap);
                     provisioningParameterMap.put("OLD_SERVICE_" + targetParameterName, parameterValue);
                 }
-                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap);
+                parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap, objectAsMap);
                 provisioningParameterMap.put("SERVICE_" + targetParameterName, parameterValue);
             }
-            parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap);
+            parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap, objectAsMap);
         }
         provisioningParameterMap.put(targetParameterName, parameterValue);
     }
 
 
     private String getEntityWiseParameterValue(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
-            Map<String, Object> entityMap)
+            Map<String, Object> entityMap, Map<String, Object> objectAsMap)
     {
+        String value = defaultValue;
         try
         {
-            String value = StringPool.BLANK;
-            Object object = entityMap.get(dbStoreEntity);
-            Map<String, Object> objectAsMap = UIHelper.getObjectPropertiesAsMap(object);
-            if (objectAsMap.get(dbStoreColumn) instanceof Date && StringUtils.isNotEmpty(provisioningTargets.getDateFormat()))
+            Object columnValue = objectAsMap.get(dbStoreColumn);
+            if (columnValue instanceof Date && !provisioningTargets.getDateFormat().isEmpty())
             {
-                logger.debug("Parsing Date Object According To Configured In Provisioning Target.");
-                try
-                {
-                    DateFormat dateFormat = new SimpleDateFormat(provisioningTargets.getDateFormat());
-                    Date date = (Date) objectAsMap.get(dbStoreColumn);
-                    value = dateFormat.format(date);
-                }
-                catch (IllegalArgumentException e)
-                {
-                    value = String.valueOf(objectAsMap.get(dbStoreColumn));
-                }
+                DateFormat dateFormat = new SimpleDateFormat(provisioningTargets.getDateFormat());
+                value = dateFormat.format((Date) columnValue);
             }
             else
             {
-                value = String.valueOf(objectAsMap.get(dbStoreColumn));
+                value = columnValue != null ? columnValue.toString() : defaultValue;
             }
             logger.info("Getting value for " + dbStoreEntity + "." + dbStoreColumn + " Got " + value);
-            return value;
         }
         catch (Exception e)
         {
             logger.warn("Valid value not found, assigning a default value !");
-            return defaultValue;
         }
+        return value;
     }
 
 
@@ -518,6 +517,7 @@ public class ProvisioningUtil
         proLog.setErrorCode((int) statusCode);
         proLog.setErrorMessage(statusMessage.toUpperCase() + ", operationName: " + provisioningCommandVO.getOperationName());
         proLog.setLastProvisionedDate(currentDate);
+        proLog.setDateOfProvisioning(currentDate);
         // Unique random UUID
         proLog.setProvisioningTransactionId(provisioningCommandVO.getProvisioningTransactionID());
         proLog.setRetryCount(provisioningCommandVO.getRetryCount());
@@ -573,5 +573,56 @@ public class ProvisioningUtil
             proLog.setJobName(jobName);
             ProvisioningLogsLocalServiceUtil.updateProvisioningLogs(proLog);
         }
+    }
+
+
+    public Map<String, Map<String, Object>> getMapOfEntityObjectAsMap(Map<String, Object> entityMap)
+    {
+        Map<String, Map<String, Object>> mapOfEntities = new LinkedHashMap<String, Map<String, Object>>();
+        for (Entry<String, Object> entry : entityMap.entrySet())
+        {
+            mapOfEntities.put(entry.getKey(), getObjectPropertiesAsMap(entry.getValue()));
+        }
+        return mapOfEntities;
+    }
+
+
+    public Map<String, Object> getObjectPropertiesAsMap(Object obj)
+    {
+        Map<String, Object> modelAttributes = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+        if (obj instanceof BaseModel)
+        {
+            BaseModel<?> model = (BaseModel<?>) obj;
+            Map<String, Object> attributes = model.getModelAttributes();
+            for (Entry<String, Object> entry : attributes.entrySet())
+            {
+                String key = entry.getKey();
+                Object value = entry.getValue();
+                if (key.startsWith("encrypted"))
+                {
+                    String columnKey = key.replace("encrypted", "");
+                    String getterName = "get" + columnKey;
+                    try
+                    {
+                        Method method = model.getModelClass().getMethod(getterName);
+                        Object propertyValue = method.invoke(obj);
+                        modelAttributes.put(columnKey, propertyValue);
+                    }
+                    catch (Exception e)
+                    {
+                        logger.warn("Error occurred while getting value: " + e.getMessage());
+                    }
+                }
+                else
+                {
+                    modelAttributes.put(key, value);
+                }
+            }
+        }
+        else
+        {
+            modelAttributes = UIHelper.convertPojoObjectToMap(obj);
+        }
+        return modelAttributes;
     }
 }

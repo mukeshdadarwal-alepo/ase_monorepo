@@ -57,6 +57,13 @@ public class ExternalRestCall
     private final Log logger = LogFactoryUtil.getLog(this.getClass());
     private AlepoRESTClient alepoRest = null;
     Map<String, String> configMap = ConfUtil.getConfiguration("admin", "", "convertDateFormatAAACRM");
+    String authType;
+
+
+    public ExternalRestCall(String authType)
+    {
+        this.authType = authType;
+    }
 
 
     public DelegateResponse processRequest(DelegateContext ctx, ProvisioningTargets provisioningTargets) throws AlepoCustomException
@@ -285,7 +292,8 @@ public class ExternalRestCall
     private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets)
     {
         alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(),
+                GetterUtil.getString(this.authType, "auth2"));
         return alepoRest;
     }
 
@@ -294,7 +302,7 @@ public class ExternalRestCall
     {
         alepoRest = getAuthClient(provisioningTargets);
         JSONObject json = JSONFactoryUtil.createJSONObject();
-        RestResponse response = null;
+        RestResponse response = new RestResponse(9001, "Status Not Set");
         String queryParameters = "";
         // http://172.16.101.106:8009/aaa-ems/v10.0/sessions/?externalSystem=AAA&FilterByUserId=Jack&methodType=get&process_dateStamp=09-Nov-2016
         // 18:23:23&resourceURL=sessions/&UserId=Jack
@@ -369,8 +377,8 @@ public class ExternalRestCall
             try
             {
                 // TODO:CRM - List result to be checked
-                List<Object> list = (List) CorrelationIdsLocalServiceUtil.dynamicQuery()
-                        .add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)).list();
+                List<Object> list = (List) CorrelationIdsLocalServiceUtil.dynamicQuery(
+                        CorrelationIdsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("externalSystemId", externalSystemId)));
                 logger.debug("list of correlations Id : " + list);
                 if (!list.isEmpty())
                 {
@@ -393,7 +401,7 @@ public class ExternalRestCall
             Integer userindex = 0;
             try
             {
-                userindex = (Integer) response.getResponseObject().get("userIndex");
+                userindex = GetterUtil.getInteger(response.getResponseObject().get("userIndex"));
                 resourceURL = resourceURL + "/userindex/" + userindex + "/userid";
             }
             catch (JSONException e)
