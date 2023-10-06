@@ -14,6 +14,8 @@
 
 package com.alepo.se.extension.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.extension.exception.*;
 import com.alepo.se.extension.model.UserGroupExtended;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -52,7 +54,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface UserGroupExtendedLocalService
 	extends BaseLocalService, PersistedModelLocalService {

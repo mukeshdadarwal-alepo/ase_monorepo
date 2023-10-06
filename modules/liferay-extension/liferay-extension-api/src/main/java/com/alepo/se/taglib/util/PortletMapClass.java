@@ -15,6 +15,10 @@ import java.util.concurrent.ConcurrentSkipListMap;
 public class PortletMapClass implements Serializable
 {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     /** The portlet field attr map. */
     private Map<String, String> portletFieldAttrMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
     /** The portlet field mandatory map. */

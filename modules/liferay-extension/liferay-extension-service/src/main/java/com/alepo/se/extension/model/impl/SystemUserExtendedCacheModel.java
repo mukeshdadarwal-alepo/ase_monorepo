@@ -63,7 +63,7 @@ public class SystemUserExtendedCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(63);
+		StringBundler sb = new StringBundler(65);
 
 		sb.append("{userId=");
 		sb.append(userId);
@@ -127,6 +127,8 @@ public class SystemUserExtendedCacheModel
 		sb.append(mobile);
 		sb.append(", deviceToken=");
 		sb.append(deviceToken);
+		sb.append(", keycloakId=");
+		sb.append(keycloakId);
 		sb.append("}");
 
 		return sb.toString();
@@ -284,6 +286,13 @@ public class SystemUserExtendedCacheModel
 			systemUserExtendedImpl.setDeviceToken(deviceToken);
 		}
 
+		if (keycloakId == null) {
+			systemUserExtendedImpl.setKeycloakId("");
+		}
+		else {
+			systemUserExtendedImpl.setKeycloakId(keycloakId);
+		}
+
 		systemUserExtendedImpl.resetOriginalValues();
 
 		return systemUserExtendedImpl;
@@ -332,8 +341,9 @@ public class SystemUserExtendedCacheModel
 		pushNotificationToken = objectInput.readUTF();
 		pin = objectInput.readUTF();
 
-		mobile = objectInput.readInt();
+		mobile = objectInput.readLong();
 		deviceToken = objectInput.readUTF();
+		keycloakId = objectInput.readUTF();
 	}
 
 	@Override
@@ -476,13 +486,20 @@ public class SystemUserExtendedCacheModel
 			objectOutput.writeUTF(pin);
 		}
 
-		objectOutput.writeInt(mobile);
+		objectOutput.writeLong(mobile);
 
 		if (deviceToken == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
 			objectOutput.writeUTF(deviceToken);
+		}
+
+		if (keycloakId == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(keycloakId);
 		}
 	}
 
@@ -515,7 +532,8 @@ public class SystemUserExtendedCacheModel
 	public long affiliateIndex;
 	public String pushNotificationToken;
 	public String pin;
-	public int mobile;
+	public long mobile;
 	public String deviceToken;
+	public String keycloakId;
 
 }

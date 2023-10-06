@@ -28,6 +28,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
@@ -83,7 +84,8 @@ public class SystemUserExtendedModelImpl
 		{"CustomNumField4", Types.INTEGER}, {"CustomNumField5", Types.INTEGER},
 		{"AffiliateIndex", Types.BIGINT},
 		{"PushNotificationToken", Types.VARCHAR}, {"Pin", Types.VARCHAR},
-		{"Mobile", Types.INTEGER}, {"DeviceToken", Types.VARCHAR}
+		{"Mobile", Types.BIGINT}, {"DeviceToken", Types.VARCHAR},
+		{"keycloakId", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -119,12 +121,13 @@ public class SystemUserExtendedModelImpl
 		TABLE_COLUMNS_MAP.put("AffiliateIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("PushNotificationToken", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("Pin", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("Mobile", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("Mobile", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("DeviceToken", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("keycloakId", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table SystemUserExtended (userId LONG not null primary key,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingOverrideGroup BOOLEAN,otpOverrideGroup BOOLEAN,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null,otp VARCHAR(75) null,OTPExpirationDate DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,AffiliateIndex LONG,PushNotificationToken VARCHAR(75) null,Pin VARCHAR(75) null,Mobile INTEGER,DeviceToken VARCHAR(75) null)";
+		"create table SystemUserExtended (userId LONG not null primary key,otpEnabled BOOLEAN,otpMethod VARCHAR(75) null,ipBindingOverrideGroup BOOLEAN,otpOverrideGroup BOOLEAN,ipBindingType VARCHAR(75) null,ipBindingFrom LONG,ipBindingTo LONG,staticIps VARCHAR(75) null,otp VARCHAR(75) null,OTPExpirationDate DATE null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,AffiliateIndex LONG,PushNotificationToken VARCHAR(75) null,Pin VARCHAR(75) null,Mobile LONG,DeviceToken VARCHAR(75) null,keycloakId VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table SystemUserExtended";
 
@@ -147,11 +150,17 @@ public class SystemUserExtendedModelImpl
 	public static final long DEVICETOKEN_COLUMN_BITMASK = 1L;
 
 	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long MOBILE_COLUMN_BITMASK = 2L;
+
+	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long USERID_COLUMN_BITMASK = 2L;
+	public static final long USERID_COLUMN_BITMASK = 4L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -468,7 +477,7 @@ public class SystemUserExtendedModelImpl
 		attributeGetterFunctions.put("mobile", SystemUserExtended::getMobile);
 		attributeSetterBiConsumers.put(
 			"mobile",
-			(BiConsumer<SystemUserExtended, Integer>)
+			(BiConsumer<SystemUserExtended, Long>)
 				SystemUserExtended::setMobile);
 		attributeGetterFunctions.put(
 			"deviceToken", SystemUserExtended::getDeviceToken);
@@ -476,6 +485,12 @@ public class SystemUserExtendedModelImpl
 			"deviceToken",
 			(BiConsumer<SystemUserExtended, String>)
 				SystemUserExtended::setDeviceToken);
+		attributeGetterFunctions.put(
+			"keycloakId", SystemUserExtended::getKeycloakId);
+		attributeSetterBiConsumers.put(
+			"keycloakId",
+			(BiConsumer<SystemUserExtended, String>)
+				SystemUserExtended::setKeycloakId);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1001,17 +1016,26 @@ public class SystemUserExtendedModelImpl
 	}
 
 	@Override
-	public int getMobile() {
+	public long getMobile() {
 		return _mobile;
 	}
 
 	@Override
-	public void setMobile(int mobile) {
+	public void setMobile(long mobile) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
 		_mobile = mobile;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public long getOriginalMobile() {
+		return GetterUtil.getLong(this.<Long>getColumnOriginalValue("Mobile"));
 	}
 
 	@Override
@@ -1040,6 +1064,25 @@ public class SystemUserExtendedModelImpl
 	@Deprecated
 	public String getOriginalDeviceToken() {
 		return getColumnOriginalValue("DeviceToken");
+	}
+
+	@Override
+	public String getKeycloakId() {
+		if (_keycloakId == null) {
+			return "";
+		}
+		else {
+			return _keycloakId;
+		}
+	}
+
+	@Override
+	public void setKeycloakId(String keycloakId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_keycloakId = keycloakId;
 	}
 
 	public long getColumnBitmask() {
@@ -1130,6 +1173,7 @@ public class SystemUserExtendedModelImpl
 		systemUserExtendedImpl.setPin(getPin());
 		systemUserExtendedImpl.setMobile(getMobile());
 		systemUserExtendedImpl.setDeviceToken(getDeviceToken());
+		systemUserExtendedImpl.setKeycloakId(getKeycloakId());
 
 		systemUserExtendedImpl.resetOriginalValues();
 
@@ -1385,6 +1429,14 @@ public class SystemUserExtendedModelImpl
 			systemUserExtendedCacheModel.deviceToken = null;
 		}
 
+		systemUserExtendedCacheModel.keycloakId = getKeycloakId();
+
+		String keycloakId = systemUserExtendedCacheModel.keycloakId;
+
+		if ((keycloakId != null) && (keycloakId.length() == 0)) {
+			systemUserExtendedCacheModel.keycloakId = null;
+		}
+
 		return systemUserExtendedCacheModel;
 	}
 
@@ -1487,8 +1539,9 @@ public class SystemUserExtendedModelImpl
 	private long _affiliateIndex;
 	private String _pushNotificationToken;
 	private String _pin;
-	private int _mobile;
+	private long _mobile;
 	private String _deviceToken;
+	private String _keycloakId;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1552,6 +1605,7 @@ public class SystemUserExtendedModelImpl
 		_columnOriginalValues.put("Pin", _pin);
 		_columnOriginalValues.put("Mobile", _mobile);
 		_columnOriginalValues.put("DeviceToken", _deviceToken);
+		_columnOriginalValues.put("keycloakId", _keycloakId);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1656,6 +1710,8 @@ public class SystemUserExtendedModelImpl
 		columnBitmasks.put("Mobile", 536870912L);
 
 		columnBitmasks.put("DeviceToken", 1073741824L);
+
+		columnBitmasks.put("keycloakId", 2147483648L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

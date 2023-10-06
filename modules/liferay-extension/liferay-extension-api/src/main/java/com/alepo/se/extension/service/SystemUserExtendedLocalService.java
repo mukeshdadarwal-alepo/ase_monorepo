@@ -14,6 +14,9 @@
 
 package com.alepo.se.extension.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.extension.exception.*;
+import com.alepo.se.extension.exception.NoSuchSystemUserExtendedException;
 import com.alepo.se.extension.model.SystemUserExtended;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -58,7 +61,10 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
+	rollbackFor = {
+		PortalException.class, SystemException.class,
+		AlepoRollBackException.class
+	}
 )
 public interface SystemUserExtendedLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -275,6 +281,16 @@ public interface SystemUserExtendedLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public SystemUserExtended getSystemUserExtended(long userId)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public SystemUserExtended getSystemUserExtendedByDeviceToken(
+			String deviceToken)
+		throws NoSuchSystemUserExtendedException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public SystemUserExtended getSystemUserExtendedByMobileNumber(
+			long mobileNumber)
+		throws NoSuchSystemUserExtendedException, SystemException;
 
 	/**
 	 * Returns a range of all the system user extendeds.

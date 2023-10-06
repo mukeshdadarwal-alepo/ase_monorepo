@@ -72,7 +72,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     /** The b auto width. */
     protected String bAutoWidth = "false";
     /** The aa sorting. */
-    protected String aaSorting = "[[ 1, \"asc\" ]]";
+    protected String aaSorting = "[[ 2, \"asc\" ]]";
     /** The processor class. */
     protected String processorClass = SQLTableAjaxProcessor.class.getName();
     /** The datatable columns. */
@@ -135,7 +135,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     private String dateRangeRestriction = StringPool.BLANK;
     private String deleteKeyColumnIndex = "0";
     private String popupWidthHeight = "450,630";
-
+    private boolean externalSearchEnabled = false;
 
     /**
      * Returns the table identifier.
@@ -1083,5 +1083,17 @@ public class DataTableTagAttributes extends BodyTagSupport
                 + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", pushVariables=" + pushVariables + ", defaultDate="
                 + defaultDate + ", dataColumnToAddDefaultDateSerach=" + dataColumnToAddDefaultDateSerach + ", addUpdateWithPopup="
                 + addUpdateWithPopup + ", showUpdateLink=" + showUpdateLink + ", autoAlignDates=" + autoAlignDates + "]";
+    }
+
+
+    public boolean isExternalSearchEnabled()
+    {
+        return externalSearchEnabled;
+    }
+
+
+    public void setExternalSearchEnabled(boolean externalSearchEnabled)
+    {
+        this.externalSearchEnabled = externalSearchEnabled;
     }
 }

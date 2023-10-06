@@ -119,7 +119,7 @@ public class LarImportAction
         }
         catch (Exception e)
         {
-            _logger.error("Failed to import Lar with reason" + e.getMessage());
+            _logger.error("Failed to import guest Lar with reason" + e.getMessage());
         }
     }
 

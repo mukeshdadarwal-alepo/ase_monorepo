@@ -88,6 +88,51 @@ public interface SystemUserExtendedPersistence
 	public int countByDeviceToken(String deviceToken);
 
 	/**
+	 * Returns the system user extended where mobile = &#63; or throws a <code>NoSuchSystemUserExtendedException</code> if it could not be found.
+	 *
+	 * @param mobile the mobile
+	 * @return the matching system user extended
+	 * @throws NoSuchSystemUserExtendedException if a matching system user extended could not be found
+	 */
+	public SystemUserExtended findByMobileNumber(long mobile)
+		throws NoSuchSystemUserExtendedException;
+
+	/**
+	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param mobile the mobile
+	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
+	 */
+	public SystemUserExtended fetchByMobileNumber(long mobile);
+
+	/**
+	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param mobile the mobile
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
+	 */
+	public SystemUserExtended fetchByMobileNumber(
+		long mobile, boolean useFinderCache);
+
+	/**
+	 * Removes the system user extended where mobile = &#63; from the database.
+	 *
+	 * @param mobile the mobile
+	 * @return the system user extended that was removed
+	 */
+	public SystemUserExtended removeByMobileNumber(long mobile)
+		throws NoSuchSystemUserExtendedException;
+
+	/**
+	 * Returns the number of system user extendeds where mobile = &#63;.
+	 *
+	 * @param mobile the mobile
+	 * @return the number of matching system user extendeds
+	 */
+	public int countByMobileNumber(long mobile);
+
+	/**
 	 * Caches the system user extended in the entity cache if it is enabled.
 	 *
 	 * @param systemUserExtended the system user extended

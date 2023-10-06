@@ -37,13 +37,8 @@ public class AuditTrailPreAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        Set<Entry<String, String[]>> entrySet = lifecycleEvent.getRequest().getParameterMap().entrySet();
-        for (Entry<String, String[]> entry : entrySet)
-        {
-            _log.trace("Key: " + entry.getKey() + " Value:" + entry.getValue());
-        } ;
         ThemeDisplay themeDisplay = (ThemeDisplay) lifecycleEvent.getRequest().getAttribute(WebKeys.THEME_DISPLAY);
-        _log.trace("ThemeDisplay IsSignedIn :" + themeDisplay.isSignedIn());
+        _log.trace("ThemeDisplay IsSignedIn : " + themeDisplay.isSignedIn() + " : current path " + lifecycleEvent.getRequest().getPathInfo());
         try
         {
             User user = PortalUtil.getUser(lifecycleEvent.getRequest());
@@ -51,6 +46,11 @@ public class AuditTrailPreAction implements LifecycleAction
             serviceContext.setUserId(user.getUserId());
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
+            //
+            if (themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/web/guest"))
+            {
+                lifecycleEvent.getResponse().sendRedirect("/group/admin");
+            }
         }
         catch (Exception e)
         {

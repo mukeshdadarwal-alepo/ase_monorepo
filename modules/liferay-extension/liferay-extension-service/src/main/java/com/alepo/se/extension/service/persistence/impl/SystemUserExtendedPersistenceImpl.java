@@ -343,6 +343,219 @@ public class SystemUserExtendedPersistenceImpl
 	private static final String _FINDER_COLUMN_DEVICETOKEN_DEVICETOKEN_3 =
 		"(systemUserExtended.deviceToken IS NULL OR systemUserExtended.deviceToken = '')";
 
+	private FinderPath _finderPathFetchByMobileNumber;
+	private FinderPath _finderPathCountByMobileNumber;
+
+	/**
+	 * Returns the system user extended where mobile = &#63; or throws a <code>NoSuchSystemUserExtendedException</code> if it could not be found.
+	 *
+	 * @param mobile the mobile
+	 * @return the matching system user extended
+	 * @throws NoSuchSystemUserExtendedException if a matching system user extended could not be found
+	 */
+	@Override
+	public SystemUserExtended findByMobileNumber(long mobile)
+		throws NoSuchSystemUserExtendedException {
+
+		SystemUserExtended systemUserExtended = fetchByMobileNumber(mobile);
+
+		if (systemUserExtended == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("mobile=");
+			sb.append(mobile);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchSystemUserExtendedException(sb.toString());
+		}
+
+		return systemUserExtended;
+	}
+
+	/**
+	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param mobile the mobile
+	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
+	 */
+	@Override
+	public SystemUserExtended fetchByMobileNumber(long mobile) {
+		return fetchByMobileNumber(mobile, true);
+	}
+
+	/**
+	 * Returns the system user extended where mobile = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param mobile the mobile
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching system user extended, or <code>null</code> if a matching system user extended could not be found
+	 */
+	@Override
+	public SystemUserExtended fetchByMobileNumber(
+		long mobile, boolean useFinderCache) {
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {mobile};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchByMobileNumber, finderArgs);
+		}
+
+		if (result instanceof SystemUserExtended) {
+			SystemUserExtended systemUserExtended = (SystemUserExtended)result;
+
+			if (mobile != systemUserExtended.getMobile()) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_SYSTEMUSEREXTENDED_WHERE);
+
+			sb.append(_FINDER_COLUMN_MOBILENUMBER_MOBILE_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(mobile);
+
+				List<SystemUserExtended> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchByMobileNumber, finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {mobile};
+							}
+
+							_log.warn(
+								"SystemUserExtendedPersistenceImpl.fetchByMobileNumber(long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					SystemUserExtended systemUserExtended = list.get(0);
+
+					result = systemUserExtended;
+
+					cacheResult(systemUserExtended);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (SystemUserExtended)result;
+		}
+	}
+
+	/**
+	 * Removes the system user extended where mobile = &#63; from the database.
+	 *
+	 * @param mobile the mobile
+	 * @return the system user extended that was removed
+	 */
+	@Override
+	public SystemUserExtended removeByMobileNumber(long mobile)
+		throws NoSuchSystemUserExtendedException {
+
+		SystemUserExtended systemUserExtended = findByMobileNumber(mobile);
+
+		return remove(systemUserExtended);
+	}
+
+	/**
+	 * Returns the number of system user extendeds where mobile = &#63;.
+	 *
+	 * @param mobile the mobile
+	 * @return the number of matching system user extendeds
+	 */
+	@Override
+	public int countByMobileNumber(long mobile) {
+		FinderPath finderPath = _finderPathCountByMobileNumber;
+
+		Object[] finderArgs = new Object[] {mobile};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_SYSTEMUSEREXTENDED_WHERE);
+
+			sb.append(_FINDER_COLUMN_MOBILENUMBER_MOBILE_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				queryPos.add(mobile);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String _FINDER_COLUMN_MOBILENUMBER_MOBILE_2 =
+		"systemUserExtended.mobile = ?";
+
 	public SystemUserExtendedPersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
 
@@ -393,6 +606,10 @@ public class SystemUserExtendedPersistenceImpl
 			_finderPathFetchByDeviceToken,
 			new Object[] {systemUserExtended.getDeviceToken()},
 			systemUserExtended);
+
+		finderCache.putResult(
+			_finderPathFetchByMobileNumber,
+			new Object[] {systemUserExtended.getMobile()}, systemUserExtended);
 	}
 
 	/**
@@ -467,6 +684,13 @@ public class SystemUserExtendedPersistenceImpl
 			_finderPathCountByDeviceToken, args, Long.valueOf(1));
 		finderCache.putResult(
 			_finderPathFetchByDeviceToken, args, systemUserExtendedModelImpl);
+
+		args = new Object[] {systemUserExtendedModelImpl.getMobile()};
+
+		finderCache.putResult(
+			_finderPathCountByMobileNumber, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchByMobileNumber, args, systemUserExtendedModelImpl);
 	}
 
 	/**
@@ -924,6 +1148,15 @@ public class SystemUserExtendedPersistenceImpl
 		_finderPathCountByDeviceToken = new FinderPath(
 			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByDeviceToken",
 			new String[] {String.class.getName()}, new String[] {"DeviceToken"},
+			false);
+
+		_finderPathFetchByMobileNumber = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchByMobileNumber",
+			new String[] {Long.class.getName()}, new String[] {"Mobile"}, true);
+
+		_finderPathCountByMobileNumber = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByMobileNumber",
+			new String[] {Long.class.getName()}, new String[] {"Mobile"},
 			false);
 	}
 
