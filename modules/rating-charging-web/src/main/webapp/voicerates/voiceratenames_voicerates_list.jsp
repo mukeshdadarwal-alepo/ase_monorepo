@@ -25,10 +25,18 @@
 %>
 <script type="text/javascript">
 	
+	function filterZoneRates(formId, data){
+		var zoneRateName = document.getElementById('zoneRateName').value;
+		if(zoneRateName != "")
+			data['appFilter']="table.zoneratenames.zoneRateName:"+ zoneRateName;
+		else
+			data['appFilter']="table.zoneratenames.zoneRateName:"+ "-1";
+	}
+	
 	function goToAddZoneRate()
 	{
 		var url = '<%=addVoiceRateURL.toString()%>';
-		url = url.replace('recId_value1',$("#zoneRateIdAdded").val());
+		url = url.replace('recId_value1',$("#zoneRateName").val());
 		location.href = url;
 	}
 	
@@ -43,16 +51,12 @@
 		return url;
 	}
 	
-	function filterByZoneRateName(formId, data){
-		var zonerateName=$('#zoneRateIdAdded').val();
-		zonerateName = zonerateName==""?0:zonerateName;	
-		data['appFilter']="table.zoneratenames.zoneRateName:"+ zonerateName;
-	}
-	
 	function getActionURL(actionType)
 	{
 		var url = '<%=actionURL%>';
-		if(actionType == 2){
+		if(actionType == 1){
+			url = url.replace('CMDVAL','deleteVoiceRate');
+		}else if(actionType == 2){
 			url = url.replace('CMDVAL','blockVoiceRate');
 		}else if(actionType == 3){
 			url = url.replace('CMDVAL','unblockVoiceRate');
@@ -102,6 +106,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableZoneRates"	
 	datatableColumns="
+		checkbox,
 		table.zonerates.zonerateId,	
 		table.zoneratenames.zoneRateName,
 		table.zonerates.numberPrefix,
@@ -113,52 +118,42 @@
 		table.zonerates.perMinFeeNextUnit,
 		table.zonerates.blockNumberPrefix,
 		table.zonerates.routeHints,
-		table.zonerates.destinationBanks, 
-		checkbox"
+		table.zonerates.destinationBanks"
 	queryId="zoneratesocs.list" 
-	beforecallbackfunction="filterByZoneRateName"	
+	beforecallbackfunction="filterZoneRates"	
 	languageKeyPrefix="ZONERATE"
 	entityClass="<%=ZoneRates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>" 		
-	hidddenColumnsIndex="0"
+	hidddenColumnsIndex="1"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"	
 	deleteVisible="false"
 	addVisible="false">
-	<fnrender columnIndex="2"> 
+	<fnrender columnIndex="3"> 
        return "<a onclick=\"getZonerateEditUrl(\'"+ row['numberPrefix'] + "\',\'" + row['zonerateId'] +"\');\">" + row['numberPrefix'] + "</a>";
 	</fnrender>
-	<fnrender columnIndex="9"> 
+	<fnrender columnIndex="10"> 
        return showStatus(row['blockNumberPrefix']);
 	</fnrender>
-	<fnrender columnIndex="11"> 
+	<fnrender columnIndex="12"> 
        return showBanks(row['destinationBanks']);
 	</fnrender>
-	<fnrender columnIndex="12"> 
-		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+",numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableZoneRates-table');\" />";
+	<fnrender columnIndex="0"> 
+		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+"@@numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','oTableZoneRates_delete-button','oTableZoneRates-table');\" />";
 		return checkBox;
 	</fnrender>
 	<actionHTML>
-		<alepo-core:button  id="add-voicerate" class="add-button" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" dependson="add-voicerate"/>
+		<alepo-core:button  id="add-voicerate" class="add-button float-right" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" dependson="add-voicerate"/>
 		<alepo-core:span >
-		<input type="Button" id="block-button" class="delete-button oTableZoneRates_delete-button"  style="display:none;" value="<liferay-ui:message key="ZONERATE_BLOCK"/>"
+		<input type="Button" id="block-button" class="delete-button oTableZoneRates_delete-button float-right"  style="display:none;" value="<liferay-ui:message key="ZONERATE_BLOCK"/>"
 		onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Block selected Voice Rates?','json','deleteItem1','check');"  />
 		
-		<input type="Button" id="unblock-button" class="delete-button oTableZoneRates_delete-button"  style="display:none;" value="<liferay-ui:message key="ZONERATE_UNBLOCK"/>"
+		<input type="Button" id="unblock-button" class="delete-button oTableZoneRates_delete-button float-right"  style="display:none;" value="<liferay-ui:message key="ZONERATE_UNBLOCK"/>"
 		onClick="javascript:confirmDelRecords('delmultiple',getActionURL(3),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Unblock selected Voice Rates?','json','deleteItem1','check');"  />
 		
-		<input type="Button" class="delete-button oTableZoneRates_delete-button" style="display:none;" value="<liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>" 
+		<input type="Button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" value="<liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>" 
     		   onClick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableZoneRates,'#oTableZoneRates-table','','json','deleteItem1','check');"  />
 		</alepo-core:span>
 	</actionHTML>
 </alepo-datatable:datatable>
-<style type="text/css">
-#block-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Lock.png") no-repeat scroll 5px 50% !important
-	}
-	#unblock-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Unlock.png") no-repeat scroll 5px 50% !important
-	}
-	#delete-voiceratename{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Trash.png") no-repeat scroll 5px 50% !important
-	}
-</style>

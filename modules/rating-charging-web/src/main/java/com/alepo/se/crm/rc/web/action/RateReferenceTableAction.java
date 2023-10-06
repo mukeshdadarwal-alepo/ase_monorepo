@@ -151,8 +151,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                     || request.getParameter("queryId") != null)
             {
                 String path = pc.getRealPath("/WEB-INF/sql/sql_queries.properties");
-                RateReferenceTableSQLAjaxProcessor processor = RateReferenceTableSQLAjaxProcessor.getInstance(path,
-                        ParamUtil.getBoolean(actionRequest, "BLOCK_MODE", false));
+                RateReferenceTableSQLAjaxProcessor processor = RateReferenceTableSQLAjaxProcessor.getInstance();
                 out.print(processor.processRequest(request, request.getParameter("queryId")));
             }
             else

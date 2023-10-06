@@ -548,53 +548,57 @@
 	{
 		var url = "<%= callRateURL%>";
 		url = url.replace("recIdValue", $("#zoneRateID1 option:selected").val());
-		popup('Call Rate', url);
+		modalPopup('Call Rate', url,1050,600);
 	}
 </script>
+<alepo-core:div class="container-fluid">
 <form id="alepo-rateplanperiod-updatefm" name="<portlet:namespace/>updatefm" action="${actionURL}" method="POST">
 	<input type="hidden" value="${serviceUnittype}" class="serviceUnitTypeUpdate">
 	<%	if(modeCMD.equals("edit")) { %>
 			<input type="hidden" name="<portlet:namespace/>ratePlanPeriodPrimaryKey" value="<%=ratePlanPeriodPrimaryKey %>" />
 	<%	} %>
-	<fieldset>
-		<legend>
-			 <alepo-core:message key="RATEPLANPERIOD"/>
+	<fieldset>	
+		<legend><label>
+			 <alepo-core:message key="RATEPLANPERIOD"/></label>
 		</legend>
-		<table class="taglib-search-iterator" width="100%" >
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr>
-							<alepo-core:td colspan="2">
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row">
+							<alepo-core:div class="col-md-6 pb-2">
 								<input type="hidden" name="<portlet:namespace/>ratePlanIndex" value="<%=ratePlanIndexRPP %>">
 								<input type="hidden" id="ratePeriodUpdateSpecifiedasValue" name="<portlet:namespace/>ratespecifiedas" value="<%=ratePlanPeriod.getRatespecifiedas()%>" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr>
-							<alepo-core:td>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:div class="col-md-6 pb-2">
 								<label>Rate Plan Name</label>
-							</alepo-core:td>
-							<alepo-core:td><b>${ratePlanName}</b></alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="holidayPolicyIndex">
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2"><b>${ratePlanName}</b></alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="row" dependson="holidayPolicyIndex">
+							<alepo-core:div class="col-md-12 pb-2">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="RATEPLANPERIOD_HOLIDAYPOLICYINDEX" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:select name="holidayPolicyIndex" id="holidayPolicyIndex" style="width: 170px;" onchange="enableDisableDaysOfWeekSection();">
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:select name="holidayPolicyIndex" id="holidayPolicyIndex" onchange="enableDisableDaysOfWeekSection();">
 									<option value="0">Regular Days</option>
 									<c:set var="holidayPolicyIndex" scope="request" value="${ratePlanPeriod.holidayPolicyIndex}"/>
 									<c:forEach var="holidayPolicyList" items="${holidayPolicyList}">
 										<option	value="${holidayPolicyList.holidayPolicyIndex}" <c:out value="${(holidayPolicyList.holidayPolicyIndex == holidayPolicyIndex)?'selected' : ''}" />>${holidayPolicyList.holidayPolicyName}</option>
 									</c:forEach>
 								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>	
-						<alepo-core:tr dependson="startTime">
-							<alepo-core:td>
+							</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>	
+						<alepo-core:div class="row" dependson="startTime">
+							<alepo-core:div class="col-md-12 pb-2">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="RATEPLANPERIOD_START_TIME" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<%	StringBuffer strBuffer = new StringBuffer("");
 								strBuffer.append(startTime);
 								int strLength = strBuffer.length();
@@ -622,7 +626,7 @@
 								}
 								%> 
 								
-								<alepo-core:select name="s_hourTime" id="s_hourTime" style="min-width: 50px; width:30px;" onchange="setStartTime()">
+								<alepo-core:select name="s_hourTime" id="s_hourTime" style="min-width: 45%; width:30px;" onchange="setStartTime()">
 								<%	for (int i = 0; i <= 24; i++) { %>
 								<%		if (i < 10) { %>
 											<% String selected = ((hrs.equals("0" + i)) ? "selected" : ""); %>
@@ -633,8 +637,8 @@
 								<%		}
 									}	%>
 								</alepo-core:select>
-								hrs &nbsp;&nbsp;&nbsp;
-								<alepo-core:select name="s_minuteTime" id="s_minuteTime" style="min-width: 50px; width:30px;" onchange="setStartTime()">
+								hrs&nbsp;
+								<alepo-core:select name="s_minuteTime" id="s_minuteTime" style="min-width: 40%; width:30px;" onchange="setStartTime()">
 								<%	for (int i = 0; i <= 59; i++) { %>
 								<%		if (i < 10) { %>
 											<%	String selected = ((mins.equals("0" + i)) ? "selected" : ""); %>
@@ -647,13 +651,16 @@
 								</alepo-core:select>
 								mins 
 								<input type="hidden" name="startTime" id="startTime" value ="${ratePlanPeriod.startTime}" />
-							</alepo-core:td>
-						</alepo-core:tr>		
-						<alepo-core:tr dependson="endTime">
-							<alepo-core:td>
+								
+							</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>	
+						<alepo-core:div class="row" dependson="endTime">
+							<alepo-core:div class="col-md-12 pb-2">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="RATEPLANPERIOD_END_TIME" /></label>
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 							<%	StringBuffer strBuffer1 = new StringBuffer("");
 								strBuffer1.append(endTime);
 								int strLength1 = strBuffer1.length();
@@ -681,7 +688,7 @@
 								}
 							%>
 								
-								<alepo-core:select name="e_hourTime" id="e_hourTime" style="min-width: 50px; width:30px;" onchange="setEndTime()">
+								<alepo-core:select name="e_hourTime" id="e_hourTime" style="min-width: 45%; width:30px;" onchange="setEndTime()">
 								<%	for (int i = 0; i <= 24; i++) { %>
 								<%		if (i < 10) { %>
 											<%	String selected = ((hrs1.equals("0" + i)) ? "selected" : ""); %>
@@ -692,8 +699,8 @@
 								<%		}	
 									}	%>
 								</alepo-core:select>
-								hrs &nbsp;&nbsp;&nbsp;
-								<select name="s_minuteTime" id="e_minuteTime" style="min-width: 50px; width:30px;" onchange="setEndTime()">
+								hrs &nbsp;
+								<select name="s_minuteTime" id="e_minuteTime" style="min-width: 40%; width:30px;" onchange="setEndTime()">
 								<%	for (int i = 0; i <= 59; i++) { %>
 								<%		if (i < 10) { %>
 											<%	String selected = ((mins1.equals("0" + i)) ? "selected" : ""); %>
@@ -706,98 +713,87 @@
 								</select>
 								mins
 								<input type="hidden" name="endTime" id="endTime" value ="${ratePlanPeriod.endTime}" />
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="usageSectionCode">
-							<alepo-core:td>
-								<label><alepo-core:message key="RATEPLAN_USAGESECTIONCODE" /></label> 
-							</alepo-core:td>
-							<alepo-core:td>
-								<alepo-core:select name="usageSectionCode"  id="usageSectionCode" style="width: 170px;">
+							</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="row px-1" dependson="usageSectionCode">
+							<alepo-core:div class="col-md-12 pb-2">
+								<alepo-core:div class="row">
+									<label><alepo-core:message key="RATEPLAN_USAGESECTIONCODE" /></label> 
+								</alepo-core:div>
+								<alepo-core:div class="row">
+								<alepo-core:select name="usageSectionCode"  id="usageSectionCode" >
 									<c:forEach items="${usageChargeMap}" var="entryusageSectionCode">
 										<option value="${entryusageSectionCode.key}" <c:out value="${usageSectionCodeIndex == entryusageSectionCode.key ? 'selected' : ''}"/>>${entryusageSectionCode.value}</option>
 									</c:forEach>
 								</alepo-core:select>
-							</alepo-core:td>
-						</alepo-core:tr>			
-					</table>
-				</alepo-core:td>
-				<alepo-core:td>
-					<table>
-						<alepo-core:tr >
-							<alepo-core:td>
-								<fieldset>
-									<legend>
-										<alepo-core:message key="RATEPLANPERIOD_DAYS_IN_WEEK" />
+								</alepo-core:div>
+							</alepo-core:div>	
+						</alepo-core:div>			
+					</alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div>
+						<alepo-core:div class="row px-8">
+							<alepo-core:div class="col-md-6 pb-2">
+									<legend><label>
+										<alepo-core:message key="RATEPLANPERIOD_DAYS_IN_WEEK" /></label>
 									</legend>
-									<table class="taglib-search-iterator">
-										<alepo-core:tr dependson="monday">
-											<alepo-core:td>
+									<alepo-core:div class="taglib-search-iterator">
+										<alepo-core:div class="row pb-2" dependson="monday">
 												<input type="checkbox" id="monday" name="<portlet:namespace/>monday" value="1" <%=(monday == 1) ? "checked" : ""%> onclick="frmSubmit();" />
 												<alepo-core:message key="RATEPLANPERIOD_MONDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="tuesday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="tuesday">
 												<input type="checkbox" id="tuesday" name="<portlet:namespace/>tuesday" value="2" <%=(tuesday == 1) ? "checked" : ""%> onclick="frmSubmit();" />
 												<alepo-core:message key="RATEPLANPERIOD_TUESDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="wednesday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="wednesday">
 												<input type="checkbox" id="wednesday" name="<portlet:namespace/>wednesday" value="3" <%=(wednesday == 1) ? "checked" : ""%> onclick="frmSubmit();" />
 												<alepo-core:message key="RATEPLANPERIOD_WEDNESDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="thursday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="thursday">
 												<input type="checkbox" id="thursday" name="<portlet:namespace/>thursday" value="4" <%=(thursday == 1) ? "checked" : ""%> onclick="frmSubmit();" />
 												<alepo-core:message key="RATEPLANPERIOD_THURSDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="friday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="friday">
 												<input type="checkbox" id="friday" name="<portlet:namespace/>friday" value="5" <%=(friday == 1) ? "checked" : ""%> onclick="frmSubmit();" /> 
 												<alepo-core:message key="RATEPLANPERIOD_FRIDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="saturday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="saturday">
 												<input type="checkbox" id="saturday" name="<portlet:namespace/>saturday" value="6" <%=(saturday == 1) ? "checked" : ""%> onclick="frmSubmit();" />
 												<alepo-core:message key="RATEPLANPERIOD_SATURDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr dependson="sunday">
-											<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row pb-2" dependson="sunday">
 												<input type="checkbox" id="sunday" name="<portlet:namespace/>sunday" value="0" <%=(sunday == 1) ? "checked" : ""%> onclick="frmSubmit();"/>
 												<alepo-core:message key="RATEPLANPERIOD_SUNDAY" />
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr>
-											<alepo-core:td>
-												<input type="Button" name="selectall" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
-												&nbsp;
-												<input type="Button" name="selectnone" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
-											</alepo-core:td>
-										</alepo-core:tr>
-									</table>
-								</fieldset>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>	
+										</alepo-core:div>
+										<alepo-core:div class="row pt-2">
+											<alepo-core:div class="col-md-6 pb-2">
+												<input type="Button" name="selectall" class="btn btn-secondary" value="<alepo-core:message key="ALL" />" onclick="javascript:funselectall();" id="buttonSelectAll"/>
+											</alepo-core:div>
+											<alepo-core:div class="col-md-6 pb-2">
+												<input type="Button" name="selectnone" class="btn btn-secondary" value="<alepo-core:message key="NONE" />" onclick="javascript:funselectnone();" id="buttonSelectNone"/>
+											</alepo-core:div>
+										</alepo-core:div>
+									</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>	
+			</alepo-core:div>	
+		</alepo-core:div>
+		</fieldset>	
 		<fieldset>
-			<legend>
-				<alepo-core:message key="RATEPLAN_BANKSTODEDUCT" />
+			<legend><label>
+				<alepo-core:message key="RATEPLAN_BANKSTODEDUCT" /></label>
 			</legend>
-			<table class="taglib-search-iterator" width="100%">
-				<alepo-core:tr>
-					<alepo-core:td dependson="fieldList">
+			<alepo-core:div class="taglib-search-iterator" >
+				<alepo-core:div class="row">
+					<alepo-core:div class="col-md-4 pb-2" dependson="fieldList">
 						<b><alepo-core:message key="RATEPLAN_BANKSTODEDUCT"/></b>
 						<br>
-						<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 280px;" multiple="multiple">
+						<select id="fieldList" name="<portlet:namespace/>fieldList" class="mulsel-ht" size="8" style="width: 280px;" multiple="multiple">
 						<%	String tempBankListRPP = "";
 							List<String> bankOptionsRPP = new ArrayList(); 
 							tempBankListRPP = ratePlanPeriod.getBanksToDeduct();
@@ -828,18 +824,18 @@
 								}
 							}	%>
 						</select>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-3 px-5 pt-3">
 						<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/>
 						<br/>
-						<input style="width:90px;" id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
+						<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add btn btn-secondary" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList"><br/>
 						<br/>
-						<input style="width:90px;" type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
-					</alepo-core:td>
-					<alepo-core:td dependson="banksToDeduct">
+						<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button btn-secondary" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+					</alepo-core:div>
+					<alepo-core:div class="col-md-4 pb-2" dependson="banksToDeduct">
 						<b><alepo-core:message key="Selected Banks"/></b>
 						<br>
-						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit">
+						<select id="banksToDeduct" name="<portlet:namespace/>banksToDeduct" size="8" style="width: 280px;" multiple="multiple" class="bankTodeductRPPEdit mulsel-ht">
 						<%	String tempBankListRPP = "";
 							String[] selectdeBankOpeionsRPP = {}; 
 							if(ratePlanPeriod != null)
@@ -857,44 +853,47 @@
 						<%		}
 							}	%>
 						</select>
-					</alepo-core:td>
-					<alepo-core:td align="center">
-						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-1 pt-5">
+<%-- 						<img src="<%=ctxPath %>/images/Up.png" class="btn-up" to="<portlet:namespace/>banksToDeduct"/> --%>
+						<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>banksToDeduct"></i>
 						<br/>
 						<br/>
-						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
+<%-- 						<img src="<%=ctxPath %>/images/Down.png" class="btn-down" to="<portlet:namespace/>banksToDeduct"/>			 --%>
+						<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>banksToDeduct"></i>			
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
 		</fieldset>
 		<fieldset>
-			<legend>
-				<alepo-core:message key="RATEPLANPERIOD_USAGERATE" />
+			<legend><label>
+				<alepo-core:message key="RATEPLANPERIOD_USAGERATE" /></label>
 			</legend>
-			<table class="taglib-search-iterator" width="100%" >
-				<alepo-core:tr>
-					<alepo-core:td colspan="2">
-						<table>
-							<alepo-core:tr> 
-								<alepo-core:td colspan="3"> 
+			<alepo-core:div class="taglib-search-iterator">
+				<alepo-core:div class="row px-4">
+					<alepo-core:div class="col-md-12 pb-2">
+						<alepo-core:div>
+							<alepo-core:div class="row pb-2"> 
 									<h4><alepo-core:message key="RATEPLAN_CHARGINGMONETARYBALANCE"/></h4>
 									<br/>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="rate">
-								<alepo-core:td valign="top" colspan="2">
-									<input type="radio" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 1 ? "checked" : "") : "checked" %> 
-									onclick="chkChargingMonetaryBalance('flatRateRadioRatePlanPeriodUpdate', 'callRateRadioRatePlanPeriodUpdate', 'ratePlanPeriodRateUpdate', 'ratePlanPeriodRateDisplayunitUpdate', 'ratePlanPeriodCallrateUpdate')"  
-									class="flatRateRadioRatePlanPeriodUpdate" value="1" />
-									<b for="ratePlanPeriodRateAdd"><alepo-core:message key="RATEPLAN_FLATRATE"/></b>
-								</alepo-core:td>
-								<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row" dependson="rate">
+								<alepo-core:div class="col-md-3 pb-2">
+									<alepo-core:div class="row pt-1">
+										<input type="radio" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas() == 1 ? "checked" : "") : "checked" %> 
+										onclick="chkChargingMonetaryBalance('flatRateRadioRatePlanPeriodUpdate', 'callRateRadioRatePlanPeriodUpdate', 'ratePlanPeriodRateUpdate', 'ratePlanPeriodRateDisplayunitUpdate', 'ratePlanPeriodCallrateUpdate')"  
+										class="flatRateRadioRatePlanPeriodUpdate" value="1" />
+										<b for="ratePlanPeriodRateAdd"><alepo-core:message key="RATEPLAN_FLATRATE"/></b>
+									</alepo-core:div>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-9 pb-2">
 									<div>
 										<input type="checkbox" id="enablePulseRatingInPeriod" onchange="javascript:callEnablePluseRatingInPeriod()" class="" <%=ratePlanPeriod != null ? (ratePlanPeriod.getEnablePulseRating() == 1 ? "checked" : "") : "" %>/>
 										<input type="hidden" name="<portlet:namespace/>enablePulseRating" class="enablePulseRatingInPeriod" value="<%= ratePlanPeriod != null ? ratePlanPeriod.getEnablePulseRating() : 0%>"/>
 										<b><alepo-core:message key="ENABLE_PULSE_RATING" /></b>
 									</div>
 									<br/>
+									<alepo-core:div class="row px-3 pt-2 pb-2">
 									<alepo-core:span><b>${currencySymbol}&nbsp; </b></alepo-core:span>
 									<input id="rate1" type="text" name="<portlet:namespace/>rate" value="<%=convertedRateValue != null ? convertedRateValue : ""%>" style="width: 50px;" class="ratePlanPeriodRateUpdate" />
 									<b>/</b>
@@ -944,17 +943,20 @@
 											<option value="5">Event</option>
 									<%	} %>
 									</select>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr class="showhidecallrates">
-								<alepo-core:td valign="top" colspan="2" dependson="ratespecifiedas">
-									<input type="radio" name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas()==2?"checked":"") : "" %> 
-									onclick="chkChargingMonetaryBalance('flatRateRadioRatePlanPeriodUpdate', 'callRateRadioRatePlanPeriodUpdate', 'ratePlanPeriodRateUpdate', 'ratePlanPeriodRateDisplayunitUpdate', 'ratePlanPeriodCallrateUpdate')"  
-									class="callRateRadioRatePlanPeriodUpdate" value="2"/>
-									<b><alepo-core:message key="RATEPLAN_CALLRATENAME" /> </b>				
-								</alepo-core:td>
-								<alepo-core:td dependson="zoneRateID1">
-									<select name="<portlet:namespace/>zoneRateID" style="width: 170px;" id="zoneRateID1" onChange="hideShowLink()" class="ratePlanPeriodCallrateUpdate" > 
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row showhidecallrates">
+								<alepo-core:div class="col-md-3 pb-2" dependson="ratespecifiedas">
+									<alepo-core:div class="row pt-1">
+										<input type="radio" name="ratespecifiedas" <%=ratePlanPeriod != null ? (ratePlanPeriod.getRatespecifiedas()==2?"checked":"") : "" %> 
+										onclick="chkChargingMonetaryBalance('flatRateRadioRatePlanPeriodUpdate', 'callRateRadioRatePlanPeriodUpdate', 'ratePlanPeriodRateUpdate', 'ratePlanPeriodRateDisplayunitUpdate', 'ratePlanPeriodCallrateUpdate')"  
+										class="callRateRadioRatePlanPeriodUpdate" value="2"/>
+										<b><alepo-core:message key="RATEPLAN_CALLRATENAME" /> </b>				
+									</alepo-core:div>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-9 pb-2" dependson="zoneRateID1">
+									<select name="<portlet:namespace/>zoneRateID" id="zoneRateID1" onChange="hideShowLink()" class="ratePlanPeriodCallrateUpdate" > 
 									<% 	int zoneRateValRPP =  0;
 										if(ratePlanPeriod != null && ratePlanPeriod.getZoneRateID() != null)
 										{
@@ -971,24 +973,23 @@
 									<span id="callRateV1iewLink">
 											<a href="#" onClick="javascript:getCallRateUrl();" ><liferay-ui:message key="VIEW"/></a>
 										</span>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr>
-								<alepo-core:td valign="top" colspan="2" dependson="ratespecifiedas">									
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:div class="col-md-3 pb-2" dependson="ratespecifiedas">									
 									<label for="ratePlanPeriodRatequeryAdd"><alepo-core:message key="RATEPLAN_RATEQUERY"/></label>
-								</alepo-core:td>
-								<alepo-core:td dependson="rateQuery">
-									<textarea id="rateQueryId1" name="<portlet:namespace/>rateQuery" style="width: 300px; height: 48px;" class="ratePlanPeriodRatequeryUpdate selectQueryOnly"><%=ratePlanPeriod != null ? ratePlanPeriod.getRateQuery() : ""%></textarea>
-								</alepo-core:td>
-							</alepo-core:tr>		
-						</table>
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-9 pb-2" dependson="rateQuery">
+									<textarea id="rateQueryId1" name="<portlet:namespace/>rateQuery" class="ratePlanPeriodRatequeryUpdate selectQueryOnly"><%=ratePlanPeriod != null ? ratePlanPeriod.getRateQuery() : ""%></textarea>
+								</alepo-core:div>
+							</alepo-core:div>	
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
 		</fieldset>
-		<hr/>
-		<br/>
-	    <div class="actions">
+		
+	    <div class="actions alepo-card-footer p-3 mx-2">
 	 	<%if("cloneRatePlanPeriod".equals(modeCMD)){ %>
 			<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" onclick="return frmSubmitCheckEdit(); chkSelectedBanksRPPEdit();"/>
 		<%}else{ %>
@@ -996,5 +997,5 @@
 		<%} %>	
 		<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />"  onclick="Liferay.Popup.close(this);"/>		
 		</div>
-	</fieldset>
 </form>
+</alepo-core:div>

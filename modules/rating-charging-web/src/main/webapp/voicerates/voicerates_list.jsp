@@ -124,6 +124,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableZoneRates"	
 	datatableColumns="
+		checkbox,
 		table.zonerates.zonerateId,	
 		table.zoneratenames.zoneRateName,
 		table.zonerates.numberPrefix,
@@ -135,8 +136,7 @@
 		table.zonerates.perMinFeeNextUnit,
 		table.zonerates.blockNumberPrefix,
 		table.zonerates.routeHints,
-		table.zonerates.destinationBanks, 
-		checkbox"
+		table.zonerates.destinationBanks"
 	searchColumns="table.zoneratenames.zoneRateName,
 	table.zonerates.numberPrefix,
 	table.zonerates.area,
@@ -144,8 +144,9 @@
 	queryId="zoneratesocs.list" 
 	languageKeyPrefix="ZONERATE"
 	entityClass="<%=ZoneRates.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 		
-	hidddenColumnsIndex="0" 
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 	
+	deleteKeyColumnIndex="1"	
+	hidddenColumnsIndex="1" 
 	deleteVisible="false"
 	addVisible="false">
 	<searchColumnCriterias columnName="table.zonerates.blockNumberPrefix">
@@ -153,49 +154,35 @@
 	<searchColumnValues columnName="table.zonerates.blockNumberPrefix">
        <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
 	 </searchColumnValues>
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="2"> 
 		return getZoneRateNameEditUrl(row['zonerateId'], row['zoneRateName']);
 	</fnrender>
-	<fnrender columnIndex="2"> 
+	<fnrender columnIndex="3"> 
 		return "<a onclick=\"getZonerateEditUrl(\'"+ row['numberPrefix'] + "\',\'" + row['zonerateId'] +"\');\">" + row['numberPrefix'] + "</a>";
 	</fnrender>
-	<fnrender columnIndex="9"> 
+	<fnrender columnIndex="10"> 
 		return showStatus(row['blockNumberPrefix']);
 	</fnrender>
-	<fnrender columnIndex="11"> 
+	<fnrender columnIndex="12"> 
 		return showBanks(row['destinationBanks']);
 	</fnrender>
-	<fnrender columnIndex="12"> 
-		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+",numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','delete-button','oTableZoneRates-table');\" />";
+	<fnrender columnIndex="0"> 
+		var checkBox = "<input type='checkbox' name='deleteItem1' value='zoneRateID="+row['zonerateId']+"@@numberPrefix="+row['numberPrefix']+"'"+" onclick=\"checkAllRev('deleteItem1','check','oTableZoneRates_delete-button','oTableZoneRates-table');\" />";
 		return checkBox;
 	</fnrender>
 	<actionHTML>
-		<alepo-core:button  id="add-voiceratename" class="add-button" languageKey="ZONERATENAMES_ADD_ZONE_RATE_NAMES" onClick="goToAddZoneRateName()" dependson="add-voiceratename"/>
-		<alepo-core:button  id="add-voicerate" class="add-button" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" dependson="add-voicerate"/>
-		<alepo-core:button  id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button" onClick="deleteZoneRateName()" languageKey="ZONERATENAMES_DELETE_ZONE_RATE_NAMES" style="width:150px;display:none;" dependson="delete-voiceratename"/>
+		<alepo-core:button  id="add-voiceratename" class="add-button float-right" languageKey="ZONERATENAMES_ADD_ZONE_RATE_NAMES" onClick="goToAddZoneRateName()" dependson="add-voiceratename"/>
+		<alepo-core:button  id="add-voicerate" class="add-button float-right" languageKey="ZONERATES_ADD" onClick="goToAddZoneRate()" dependson="add-voicerate"/>
+		<alepo-core:button  id="delete-voiceratename" class="delete-button delete-voiceratename oTableZoneRates_delete-button float-right" onClick="deleteZoneRateName()" languageKey="ZONERATENAMES_DELETE_ZONE_RATE_NAMES" style="width:150px;display:none;" dependson="delete-voiceratename"/>
 		<alepo-core:span >
-		<input type="Button" id="block-button" class="delete-button oTableZoneRates_delete-button"  style="display:none;" value="<liferay-ui:message key="ZONERATE_BLOCK"/>"
+		<input type="Button" id="block-button" class="delete-button oTableZoneRates_delete-button float-right"  style="display:none;" value="<liferay-ui:message key="ZONERATE_BLOCK"/>"
 			onClick="javascript:confirmDelRecords('delmultiple',getActionURL(2),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Block selected Voice Rates?','json','deleteItem1','check');"  />
 		
-		<input type="Button" id="unblock-button" class="delete-button oTableZoneRates_delete-button"  style="display:none;" value="<liferay-ui:message key="ZONERATE_UNBLOCK"/>"
+		<input type="Button" id="unblock-button" class="delete-button oTableZoneRates_delete-button float-right"  style="display:none;" value="<liferay-ui:message key="ZONERATE_UNBLOCK"/>"
 			onClick="javascript:confirmDelRecords('delmultiple',getActionURL(3),oTableZoneRates,'#oTableZoneRates-table','Are you sure you want to Unblock selected Voice Rates?','json','deleteItem1','check');"  />
 			
-		<input type="Button" class="delete-button oTableZoneRates_delete-button" style="display:none;" value="<liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>" 
+		<input type="Button" class="delete-button oTableZoneRates_delete-button float-right" style="display:none;" value="<liferay-ui:message key="ZONERATE_DELETE_ZONE_RATE"/>" 
 			onClick="javascript:confirmDelRecords('delmultiple',getActionURL(1),oTableZoneRates,'#oTableZoneRates-table','','json','deleteItem1','check');"  />
 		</alepo-core:span>	
 	</actionHTML>
 </alepo-datatable:datatable>
-
-<style type="text/css">
-	#block-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Lock.png") no-repeat scroll 5px 50% !important;
-		padding-left: 25px!important;
-	}
-	#unblock-button{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Unlock.png") no-repeat scroll 5px 50%!important;
-		padding-left: 25px!important;
-	}
-	#delete-voiceratename{
-		background:#ff3d57 url("/o/alepo-theme/images/ase/Trash.png") no-repeat scroll 5px 50% 
-	}
-</style>

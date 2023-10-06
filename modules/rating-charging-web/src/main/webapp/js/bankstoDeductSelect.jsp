@@ -1,4 +1,4 @@
-<script type="text/javascript">
+ <script type="text/javascript">
 $(document).ready(function() {
     $('.btn-add').click(function(){
 		var to = $(this).attr('to');
@@ -56,7 +56,7 @@ $(document).ready(function() {
     $('.btn-down').bind('click', function() {
     	var to = $(this).attr('to');
         var from = $(this).attr('from');
-        var countOptions = $('[name=' + to + '] option').size();
+        var countOptions = document.getElementById("banksToDeduct").options.length;
         $('[name=' + to + '] option:selected').each( function() {
             var newPos = $('[name=' + to + '] option').index(this) + 1;
             if (newPos < countOptions) {

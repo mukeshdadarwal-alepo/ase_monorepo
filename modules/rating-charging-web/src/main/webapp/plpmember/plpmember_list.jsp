@@ -2,10 +2,10 @@
 
 <alepo-datatable:datatable tableIdentifier="oTablePlpMember"	
 	datatableColumns="
+		checkbox,
 	    table.plpmember.plpmember,
 		table.plpmember.subscriptionIndex,
-		table.plpmember.ExpiryDate,
-		checkbox"	
+		table.plpmember.ExpiryDate"	
 	searchColumns="
 		table.plpmember.plpmember,
 		table.plpmember.subscriptionIndex"

@@ -2,7 +2,7 @@
 
 <%
 	String showAddButton=ParamUtil.getString(request, "showAddButton","true");
-	String eleID=ParamUtil.getString(request, "eleID","");
+	String eleID=request.getParameter("eleID");
 	PortletURL deleteCUG = actionURL;
 	deleteCUG.setParameter("CMD", "deleteCug");
 	deleteCUG.setParameter("ENTITY",CUG.class.getName());
@@ -26,9 +26,9 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableCug"	
 	datatableColumns="
+		checkbox,
 		table.cug.cugId,
-		table.cug.cugDescription,
-		checkbox"
+		table.cug.cugDescription"
 	searchColumns="
 		table.cug.cugId"	
 	queryId="CUGOCS.LIST" 	
@@ -36,16 +36,17 @@
 	entityClass="<%=CUG.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="<%=showAddButton%>"
+	deleteKeyColumnIndex="1"
 	addMvcPath="/cug/cug_form.jsp"
 	updateMvcPath="/cug/cug_form.jsp"  
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false" >		
-	<fnrender columnIndex="0"> 
+	<fnrender columnIndex="1"> 
 		return getUpdateLink(row,"<%=showAddButton%>","<%=eleID%>","<%=editURL%>");
 	</fnrender>	
 	
 	<actionHTML>
 		<%if("true".equalsIgnoreCase(showAddButton)){ %>
-		 <input id="oTableCug_delete-button" class="delete-button" type="Button" value="<liferay-ui:message key="CUG_DELETE_CUG"/>" onClick="deleteCUG();" style="display: none;" />
+		 <input id="oTableCug_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="CUG_DELETE_CUG"/>" onClick="deleteCUG();" style="display: none;" />
 		 <%} %>
 	</actionHTML>
 </alepo-datatable:datatable>

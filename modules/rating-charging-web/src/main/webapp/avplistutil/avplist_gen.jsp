@@ -10,70 +10,77 @@
 	String FormId = "";
 	String formName = GetterUtil.getString(request.getParameter("formName"));
 	
-	List<Object> aaaVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
-	List<Object> ocsVendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
-	
 	List<Object> vendorList = null;
 	
 	if(formName.equals("aaaForm"))
 	{
-	    vendorList = aaaVendorList;
+		//aaaVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(5);
 	}
 	else if(formName.equals("chargeableEventForm"))
 	{
-	    vendorList = ocsVendorList;
+		//ocsVendorList
+	    vendorList = MessageAttributesLocalServiceUtil.getDistinctVendorListByFormId(4);
 	}
 	else
 	{
 	    vendorList = vendors;
 	}
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"avputil_WAR_ratingcharging");
-	PortletURL portletURL = PortletURLFactoryUtil.create(request,"avputil_WAR_ratingcharging", plidVal, PortletRequest.RENDER_PHASE);
-	portletURL.setWindowState(LiferayWindowState.POP_UP);
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, "avputil_WAR_ratingcharging", plidVal, PortletRequest.RENDER_PHASE);
+	portletURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	portletURL.setParameter("mvcPath", "/avplistutil/avplist_treeview.jsp");
 	
 	
 %>
+
+<div class="contianer-fluid">
+<fieldset style="margin-left: 0px !important;">
 <%	if(formName.equals("requestType")) { %>
-		<legend>
-			<liferay-ui:message key="REQUESTTYPE_CLASSIFICATION_CRITERIA" />
-		</legend>
+		
+			<legend>
+				<label><liferay-ui:message key="REQUESTTYPE_CLASSIFICATION_CRITERIA" /></label>
+			</legend>
 <%	} else if(formName.equals("chargeableEventForm")) { %>
-		<legend>
-		    <liferay-ui:message key="BUILD_EVENT_AVP_LIST" />
-		</legend>
+		
+			<legend>
+				<label><liferay-ui:message key="BUILD_EVENT_AVP_LIST" /></label>
+			</legend>		
 <%	} else  {%>
-		<legend>
-    		<liferay-ui:message key="BUILD_AVP_LIST" />
-   		</legend>
+		
+			<legend>
+    			<label><liferay-ui:message key="BUILD_AVP_LIST" /></label>
+   			</legend>   		
 <%	} %>
 
-	<div id="mydiv">
-		<table class="taglib-search-iterator">
+	<div class="row px-3" id="mydiv">
+		
 	<%	if(request.getParameter("mode") == null) { %>
-			<tr>
-			    <td colspan="3">
-					<table width="100%">
-						<alepo-core:tr id="VendorRow" dependson="avpvendor">
-							<alepo-core:td width="1%"><label><liferay-ui:message key="TARGET_VENDOR" /></label></alepo-core:td>
-							<alepo-core:td >
-								<select id="avpvendor" onchange="loadVendorAttributes(this.value)" >
-								<% 	for(Object vendor : vendorList) {
-										String vendorName = (String) vendor;	
-								%>
+			
+						<alepo-core:div class="col-md-6 pb-2" id="VendorRow" dependson="avpvendor">
+								<div class="row">
+									<label><liferay-ui:message key="TARGET_VENDOR" /></label>
+								</div>
+								<div class="row">
+									<select id="avpvendor" onchange="loadVendorAttributes(this.value)">
+									<%
+									for (Object vendor : vendorList) {
+										String vendorName = (String) vendor;
+									%>
 										<option value="<%=vendorName%>"><%=vendorName%></option>
-								<% 	} %>
-								</select>					
-							</alepo-core:td>		
-						</alepo-core:tr>		
-					</table>	
-				</td>								
-			</tr>
-			<tr>
-			    <td width="33%">		   	
+									<%
+									}
+									%>
+								</select>
+								</div>
+						</alepo-core:div>
+				
+			<div class="col-md-12 pb-2">	
+			<div class="row">
+			    <div class="col-md-4 pb-2">			   	
 					<div id="avptreepane"></div>	
-				</td>	
-				<td  width="16%">
+				</div>	
+				<div class="col-md-4 pb-2">	
 					<div id="includeFile">
 					<%	if(formName.trim().equalsIgnoreCase("requestType") || formName.trim().equalsIgnoreCase("chargeableEventForm")) { %>
 							<%@include file="avplist_requesttype_controls.jsp"%>
@@ -83,17 +90,17 @@
 							<%@include file="avplist_defualt_controls.jsp"%>
 					<%	} %>
 					</div>	
-				</td>
+				</div>
 	<%	} %>
-				<td  width="33%">
-					<textarea readonly wrap="off" id="attributeListField" name="<portlet:namespace/>avplist" style="border:#ddd 1px solid;height:300px;width:100%;"></textarea>
-					<br/>
-					<br/>
+				<div class="col-md-4 pb-2">	
+					<textarea readonly wrap="off" id="attributeListField" class="required" name="<portlet:namespace/>avplist" style="border:#ddd 1px solid;height:300px;width:100%;"></textarea>
 					<div style="text-align: right"><a href="#" onclick="return clearAVPField();">Clear Field</a> </div>
-				</td>							
-			</tr>
-		</table>
-	</div>
+				</div>							
+			</div></div>
+		
+		</div>
+</fieldset>
+</div>	
 
 <div id="loadingdivcontent" style="display:none;">
 	<div class="loadingdiv" style="text-align:center">

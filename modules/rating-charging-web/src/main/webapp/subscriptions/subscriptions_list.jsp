@@ -1,4 +1,5 @@
 <%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"%>
 <%
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -67,10 +68,11 @@
 	entityClass="<%=Subscriptions.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix=""
-	sortedColumnIndex="0,7,31"
+	sortedColumnIndex="0,1,7,31"
 	hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
 	addVisible="false"
-	usePostMethod="true">
+	usePostMethod="true"
+	aaSorting="[[1,'asc']]">
 	<searchColumnCriterias columnName="table.U.USERID">
         eq=Is,like=Contains
 	</searchColumnCriterias>
@@ -88,6 +90,9 @@
 	<searchColumnCriterias columnName="table.S.SUBSCRIPTIONCATEGORY">
         eq=Is,like=Contains
 	</searchColumnCriterias>
+	<searchColumnValues columnName="table.S.SUBSCRIPTIONCATEGORY">
+        <%=SearchCriteriasHelper.getCriteriaByMap(UserCategoryMap, true) %>
+	</searchColumnValues>
 		<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
         eq=Is,like=Contains
 	</searchColumnCriterias>

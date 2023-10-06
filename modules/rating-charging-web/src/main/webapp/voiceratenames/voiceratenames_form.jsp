@@ -24,58 +24,49 @@
 <% if("fromRatePlan".equals(mode)) { %>
 	<div style="height:550px;width:1000px;">
 <% } %>
-<fieldset>
-	<legend>
-		<alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" />
-	</legend>
-	<form id="alepo-zoneratenames-fm" name="<portlet:namespace/>fm" action="<%=createURL%>" method="POST">
-		<table class="taglib-search-iterator" width="90%">
-			<input type="hidden" name="<portlet:namespace/>zoneRateID" value="${zoneRateNames.zoneRateID}"/>
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<alepo-core:tr dependson="zoneRateName">
-							<alepo-core:td>
-								<label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" dependson="zoneRateName"/></label>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block;">
-								<alepo-core:input size="39" name="zoneRateName" value="${zoneRateNames.zoneRateName }" maxlength="20" class=""/>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="zoneRateDescription">
-							<alepo-core:td>
-								<label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_DESCRIPTION" /></label>
-							</alepo-core:td>
-							<alepo-core:td style="display: inline-block;">
-								<alepo-core:textarea name="zoneRateDescription" style="height: 48px;" maxchars="255" class="">${zoneRateNames.zoneRateDescription}</alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<hr/>
-		<br/>
-		<alepo-core:div class="actions">
-			<c:if test="${recId == 0}">
-				<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save-voiceratenames-button"></alepo-core:submit>
-				<alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" onClick="resetForm(\"alepo-zoneratenames-fm\")"/>
-			</c:if>
-			<c:if test="${recId != 0}">
-				<alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button"/>
-				<input id="close" class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="Liferay.Popup.close(this);" style="display:none;">
-			</c:if>
-			<alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL" onClick="goToAddVoiceRatesPage()"/>
-		</alepo-core:div>
-	</form>
-</fieldset>
-<fieldset>
-	<legend><alepo-core:message key="ZONERATE_ZONE_RATELIST"/></legend>
-	<alepo-core:div>
-		<input type="hidden" id="zoneRateIdAdded" value="${zoneRateNames.zoneRateName}" />
-		<jsp:include page="/voicerates/voiceratenames_voicerates_list.jsp"></jsp:include>
-	</alepo-core:div>
-</fieldset>
+<div class="card">	
+       <form id="alepo-zoneratenames-fm" name="<portlet:namespace/>fm" action="<%=createURL%>" method="POST">
+        <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" /></h4>
+        <input type="hidden" name="<portlet:namespace/>zoneRateID" value="${zoneRateNames.zoneRateID}"/>
+            <div class="alepo-card-body border-bottom card-border-color">
+                <div class="row px-4 taglib-search-iterator">
+                   <alepo-core:div  class="col-md-6 pb-2" dependson="zoneRateName">
+                        <div class="row">
+                            <label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_NAME" dependson="zoneRateName"/></label>
+                        </div>
+                        <div class="row">
+                            <alepo-core:input size="39" id="zoneRateName" name="zoneRateName" value="${zoneRateNames.zoneRateName }" maxlength="20" class=""/>
+                        </div>
+                    </alepo-core:div>
+                    <alepo-core:div  class="col-md-6 pb-2" dependson="zoneRateDescription">
+                        <div class="row">
+                            <label><alepo-core:message key="ZONERATENAMES_ZONE_RATE_DESCRIPTION" /></label>
+                        </div>
+                        <div class="row">
+                            <alepo-core:textarea name="zoneRateDescription" style="height: 48px;" maxchars="255" class="">${zoneRateNames.zoneRateDescription}</alepo-core:textarea>
+                        </div>
+                    </alepo-core:div>
+                </div>
+            </div>
+            <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+                <c:if test="${recId == 0}">
+                    <alepo-core:submit id="save-button" languageKey="SAVE" dependson="save-voiceratenames-button"></alepo-core:submit>
+                    <alepo-core:button  id="reset-button" type="reset" class="reset-button" languageKey="RESET" onClick="resetForm(\"alepo-zoneratenames-fm\")"/>
+                </c:if>
+                <c:if test="${recId != 0}">
+                    <alepo-core:submit id="update-button" languageKey="UPDATE" class="voiceRateUpdate" dependson="update-voiceratenames-button"/>
+                    <input id="close" class="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="Liferay.Popup.close(this);" style="display:none;">
+                </c:if>
+                <alepo-core:button id="cancel-button" class="cancel-button voiceRateback" languageKey="CANCEL" onClick="goToAddVoiceRatesPage()"/>
+            </alepo-core:div>
+        </form>
+</div>
+<h4 class="generic-text-color"><alepo-core:message key="ZONERATE_ZONE_RATELIST"/></h4>
+<alepo-core:div>
+	<input type="hidden" id="zoneRateIdAdded" value="${zoneRateNames.zoneRateName}" />
+	<jsp:include page="/voicerates/voiceratenames_voicerates_list.jsp"></jsp:include>
+</alepo-core:div>
+
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		var recId = "${recId}";
@@ -91,15 +82,15 @@
 			$("#zoneRateName").attr('readonly','readonly');
 			makeAjaxSubmit('alepo-zoneratenames-fm', false, true);
 		} else {
-			makeAjaxSubmit('alepo-zoneratenames-fm', true, true);
+			makeAjaxSubmit('alepo-zoneratenames-fm', false, true);
 			$("#add-voicerate").attr('disabled','disabled');	
 		}		
 	});
 	
 	function onSuccessExecute(data){
-		$("#zoneRateIdAdded").val(data.entity.ZoneRateName);
 		$("#add-voicerate").removeAttr('disabled');
-		
+		$("#zoneRateName").attr('readonly','readonly');
+		oTableZoneRates.draw(true);
 	}
 	
 	function goToAddVoiceRatesPage(){

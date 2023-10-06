@@ -30,7 +30,6 @@
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath", "/tieredtariff/tieredtariff_form.jsp");
 	addURL.setParameter("CMD","tieredtariffform");
-	addURL.setParameter("tieredTariffPolicyIndex","recordId");
 	addURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 
@@ -62,63 +61,55 @@
         	tier = parseInt(timeOnline);
         }
 		var renderURL = '<%=editURL.toString()%>';
+		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
+		renderURL = renderURL +'&recordId=' +tieredTariffPolicyIndex;
 		renderURL = renderURL.replace("recId_value", recId);
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'550\',\'480\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'680\',\'550\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
 	}
    
-	function getValue()
-	{
-		var recId = "<%= recordId %>";
-		if(recId == "" || recId == "-1") 
-		{
-			recId =$("#tieredTariffPolicyIndex").val();
-			if(recId == null || recId == "")
-			{
-				return -1;
-			}
-		}
-		return recId;		
-	}
-	
 	function addRecIdtoUrl()
 	{
+		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		var url = "<%= addURL %>";
-		url = url.replace("recordId",$("#tieredTariffPolicyIndex").val());
-		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'550','480');
+		url = url +'&recordId=' +tieredTariffPolicyIndex;
+		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'680','550');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
-		data['appFilter']="table.tieredtariff.tieredTariffPolicyIndex:"+ getValue();
+		var tieredTariffPolicyIndex = $("#tieredTariffPolicyIndex").val() == "" ? "-1" : $("#tieredTariffPolicyIndex").val();
+		data['appFilter']="table.tieredtariff.tieredTariffPolicyIndex:"+ tieredTariffPolicyIndex;
 	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTieredTariff"	
 	datatableColumns="
+		checkbox,
 		table.tieredtariff.tieredTariffIndex,
 		table.tieredtariffpolicy.name,
 		table.tieredtariff.tier,
 		table.tieredtariff.tierUnit,
-		table.rateplan.name,
-		table.tieredtariff.fixedCharge,
-		checkbox"
+		table.rateplan.name@ratePlanName,
+		table.tieredtariff.fixedCharge"
+		
 	queryId="TIEREDTARIFF.LIST" 	
 	languageKeyPrefix="TIEREDTARIFF_TIEREDTARIFFLIST"
 	entityClass="<%=TieredTariff.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getAppFilterForTieredTariff"
-	hidddenColumnsIndex="0"
-	aaSorting="[[ 0, 'asc' ]]"
+	hidddenColumnsIndex="1"
+	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
 	deleteVisible="true"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deleteTieredTariff">
 	
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="3">
 		return returnRenderURL(row['tieredTariffIndex'],row['tier'],row['tierUnit']);
 	</fnrender>
-	<fnrender columnIndex="3">
-		if(row['tieredTariffIndex']==0)
+	<fnrender columnIndex="4">
+		if(row['tierUnit']==0)
 		{								
 			return 'Hours';								
 		}else if(row['tierUnit']==1){								
@@ -136,9 +127,9 @@
 	
 	<actionHTML>
     	<%if(mode.equals("form")){%>
-			<alepo-core:button id="add-button" class="add-button" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();" disabled="disabled"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();" disabled="disabled"/>
 		<%}else{ %>
-			<alepo-core:button id="add-button" class="add-button" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();"/>
+			<alepo-core:button id="add-button" class="add-button float-right" languageKey="TIEREDTARIFF_ADD_TIERED_TARRIF" onClick="addRecIdtoUrl();"/>
 		<%}%>
     </actionHTML>
 		

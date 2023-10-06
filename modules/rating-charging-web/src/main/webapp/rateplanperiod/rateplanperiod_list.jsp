@@ -2,19 +2,24 @@
 
 <%
 	String ratePlanIndex = request.getParameter("recId");
-
-	PortletURL formRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rateplanperiod_WAR_ratingcharging");
+	PortletURL formRPPURL = PortletURLFactoryUtil.create(request, "rateplanperiod_WAR_ratingcharging",plidVal, PortletRequest.RENDER_PHASE);
 	formRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_form.jsp");
 	formRPPURL.setParameter("CMD", "form");
 	formRPPURL.setParameter("recId", ratePlanIndex);
+	formRPPURL.setParameter("ENTITY",RatePlanPeriod.class.getName());
 	formRPPURL.setWindowState(LiferayWindowState.POP_UP);
 
-	PortletURL editRPPURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
-			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL editRPPURL = PortletURLFactoryUtil.create(request, "rateplanperiod_WAR_ratingcharging",plidVal, PortletRequest.RENDER_PHASE);
 	editRPPURL.setParameter("mvcPath", "/rateplanperiod/rateplanperiod_edit.jsp");
 	editRPPURL.setParameter("CMD", "edit");
 	editRPPURL.setWindowState(LiferayWindowState.POP_UP);
+	
+	PortletURL deleteRatePlanPeriod = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	deleteRatePlanPeriod.setParameter("CMD", "deleteRatePlanPeriod");
+	deleteRatePlanPeriod.setParameter("ENTITY",RatePlanPeriod.class.getName());
 %>
 <script type="text/javascript">
 	
@@ -125,40 +130,44 @@
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableRatePlanPeriod"	
 	datatableColumns="
+		checkbox,
 		table.rateplanperiod.RATEPLANINDEX,
 		table.rateplanperiod.DAYSINWEEK@DAYSINWEEK1,
 		table.rateplanperiod.DAYSINWEEK@DAYS_IN_WEEK,
 		table.rateplanperiod.STARTTIME@START_TIME,
 		table.rateplanperiod.ENDTIME,
 		table.rateplanperiod.USAGESECTIONCODE,
-		table.rateplanperiod.HOLIDAYPOLICYINDEX,
-		deleteParam,
-		checkbox"
+		table.rateplanperiod.HOLIDAYPOLICYINDEX"
 	queryId="rateplanperiod.list" 	
-	deleteCMD="deleteRatePlanPeriod"	
 	languageKeyPrefix="RATEPLANPERIOD"
 	entityClass="<%=RatePlanPeriod.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getRatePlanId"
-	hidddenColumnsIndex="0,7" 
+	hidddenColumnsIndex="1"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="false" 	
-	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
-	<fnrender columnIndex="2">	
+	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
+	<fnrender columnIndex="3">	
 		 return showDaysInWeek(row['DAYSINWEEK@DAYS_IN_WEEK'], row['RATEPLANINDEX'], row['STARTTIME@START_TIME'], row['HOLIDAYPOLICYINDEX']) ;
 	</fnrender>
-	<fnrender columnIndex="3">	
+	<fnrender columnIndex="4">	
 		return showTime(row['STARTTIME@START_TIME']) ;
     </fnrender>
-    <fnrender columnIndex="4">	
+    <fnrender columnIndex="5">	
     	return showTime(row['ENDTIME']) ;
     </fnrender>
-	<fnrender columnIndex="7">	
-		return "ratePlanIndex="+row['RATEPLANINDEX']+",daysInWeek="+row['DAYSINWEEK@DAYSINWEEK1']+",startTime="+row['STARTTIME@START_TIME']+",holidayPolicyIndex="+row['HOLIDAYPOLICYINDEX']; 
- 	</fnrender>
+ 	<fnrender columnIndex="0"> 
+		return "<input type='checkbox' name='deleteItem1'" + " value='ratePlanIndex="+row['RATEPLANINDEX']+"@@daysInWeek="+row['DAYSINWEEK@DAYSINWEEK1']+"@@startTime="+row['STARTTIME@START_TIME']+"@@holidayPolicyIndex="+row['HOLIDAYPOLICYINDEX']+"'"+" 
+		onclick=\"checkAllRev('deleteItem1','check','oTableRatePlanPeriod_delete-button','oTableRatePlanPeriod-table');\" />";
+	</fnrender>
  	
  	<actionHTML>
-		<input type="button" id="add-button" class="addbutton" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
+		<input type="button" id="add-button" class="addbutton float-right" value='<liferay-ui:message key="RATEPLANPERIOD_ADD"/>' onClick="javascript:getRatePlanPeriodUrl();"/>
+		
+		<input id="oTableRatePlanPeriod_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATEPLANPERIOD_DELETE"/>"
+		onClick="javascript:confirmDelRecords('delmultiple', '<%=deleteRatePlanPeriod.toString()%>', oTableRatePlanPeriod,'','','json','deleteItem1','');" style="display: none;" />
     </actionHTML>
    
 </alepo-datatable:datatable>

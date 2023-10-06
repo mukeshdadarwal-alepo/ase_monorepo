@@ -11,22 +11,23 @@ function showRoute(route)
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableZoneRateNames"
 	datatableColumns="	
+	checkBox,
 	table.zoneratenames.zoneRateID,
 	table.zoneratenames.zoneRateName,
 	table.zoneratenames.zoneRateDescription,
 	table.zoneratenames.affiliateIndex,
-	table.zoneratenames.isRoute,
-	checkBox"
+	table.zoneratenames.isRoute"
 	queryId="ZONERATENAMES.LIST"
 	addVisible="false"
 	deleteVisible="true" 
 	languageKeyPrefix="ZONERATENAMES"
 	deleteCMD="deleteVoiceRateName"
+	deleteKeyColumnIndex="1"
 	entityClass="<%=ZoneRateNames.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	
-	<fnrender columnIndex="4"> 
+	<fnrender columnIndex="5"> 
        return showRoute(row['isRoute']);
 	</fnrender>	
 </alepo-datatable:datatable>

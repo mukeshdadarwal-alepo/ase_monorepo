@@ -13,6 +13,7 @@ function isBankActive(row)
 
 <alepo-datatable:datatable tableIdentifier="oTableBankTypes"	
 	datatableColumns="
+		checkbox,
 		table.BANKTYPES.bankTypeIndex,
 		table.BANKTYPES.bankName,
 		table.BANKTYPES.bankDescription,
@@ -22,8 +23,7 @@ function isBankActive(row)
 		table.BANKTYPES.isSharedBank,
 		table.BANKTYPES.creditLimitTokenLabel,
 		table.BANKTYPES.usageMonitorKey,
-		table.BANKTYPES.glCodeForOverageUsage,
-		checkbox"
+		table.BANKTYPES.glCodeForOverageUsage"
 	searchColumns="
 		table.BANKTYPES.bankName,
 		table.BANKTYPES.isActive,
@@ -33,8 +33,10 @@ function isBankActive(row)
 	languageKeyPrefix="BANKTYPES"
 	entityClass="<%=BankTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,7,8,9" 
+	hidddenColumnsIndex="1,8,9,10"
+	deleteKeyColumnIndex="1" 
 	addVisible="true"
+	linkColumnIndex="2"
 	addMvcPath="/banktypes/banktypes_form.jsp"
 	updateMvcPath="/banktypes/banktypes_form.jsp" 
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
@@ -60,24 +62,24 @@ function isBankActive(row)
         <%=SearchCriteriasHelper.getCriteriaByMap(bankCategoryMap, true) %>
 	</searchColumnValues>
 	
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="6">
 		return isBankActive(row);
 	</fnrender>
-	<fnrender columnIndex="6">
+	<fnrender columnIndex="7">
 		if(row['isSharedBank'] == '1')
 			return 'Yes';
 		else return 'No';
 	</fnrender>
-	<fnrender columnIndex="3"> 
+	<fnrender columnIndex="4"> 
 		   return getCategoryValue(row['bankCategory']);
 	</fnrender>
-	<fnrender columnIndex="10"> 
+	<fnrender columnIndex="0"> 
 		   return '<input type="checkbox" name="deleteItem" value="'+ row['bankTypeIndex'] + '-' + isBankActive(row) + '" onClick="checksAllRev();" />';
 	</fnrender>
 	
     <actionHTML>
-    	<alepo-core:button id="activate-button" class="update-button" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
-	  	<alepo-core:button id="deactivate-button"   class="update-button" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
+    	<alepo-core:button id="activate-button" class="update-button float-right" style="display:none;" languageKey="ACTIVATE_BANK"  onClick="javascript:activateDeActivateBankTypes(\"activateBank\");"/>
+	  	<alepo-core:button id="deactivate-button"   class="update-button float-right" style="display:none;" languageKey="DEACTIVATE_BANK" onClick="javascript:activateDeActivateBankTypes(\"deActivateBank\");"/>
     </actionHTML>
     
 </alepo-datatable:datatable>
