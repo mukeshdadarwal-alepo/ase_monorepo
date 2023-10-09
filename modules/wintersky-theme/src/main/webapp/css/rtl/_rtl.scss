@@ -90,3 +90,11 @@
 .rtl #navbar-wrapper .fa-solid.fa-caret-right.fa-xs{
     transform: rotate(180deg) !important;
 }
+
+.rtl body header .user-personal-bar .user-avatar-link .panel-notifications-count {
+    padding-left:0.6rem;
+}
+
+.rtl .badge-item-expand{
+	min-width:1rem;
+}
