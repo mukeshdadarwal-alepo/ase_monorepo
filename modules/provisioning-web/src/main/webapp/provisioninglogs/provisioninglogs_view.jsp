@@ -28,6 +28,10 @@
 	}
 	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
 	String title = LanguageUtil.get(themeDisplay.getLocale(), "EXECUTE_PROVISIONING");
+	//
+	actionURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
+	actionURL.setParameter("CMD", "provisioningCommandExecute");
+	actionURL.setParameter("bulkrecords", "true");
 %>
 <script type="text/javascript">
 	
@@ -72,9 +76,59 @@
 			data['appFilter']= "table.ProvisioningLogs.userIndex:<%=userIndex%>";
 		<%}%>
 	}
+	function checkDeleteAll() 
+	{
+		var items = document.getElementsByName("deleteItem");
+		checkedCount = 0;
+		for (i = 0; i < items.length; i++)
+		{
+	        if(items[i].checked)
+	        {
+	            checkedCount += 1;
+	        }
+		}
+       	if(checkedCount >= 1)
+       	{
+			$('#execute').css("display","");
+			$('.execute').css("display","");
+       	}
+       	else
+       	{
+       		$('#execute').css("display","none");
+       		$('.execute').css("display","none");
+       	}
+		return false;
+	}
+	function wrapFunction(){
+		checkAllRev(undefined,undefined,undefined,'oTableProvisioningLogs');
+		checkDeleteAll();
+	}
+	function checkAllRev(elementName, checkBoxName, buttonIdToHideShow,tableId) {
+		if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
+			elementName = "deleteItem";
+			}
+		if(typeof(checkBoxName) == "undefined"){
+				checkBoxName = "check";
+		}
+		
+		var items = document.getElementsByName(elementName);
+		size = items.length;
+		
+		if(size == getCheckedCount(elementName)) 
+		{
+			$('[name="'+checkBoxName+'"]').prop('checked', true);
+		} 
+		else 
+		{    
+			$('[name="'+checkBoxName+'"]').prop('checked', false);
+		}
+		
+		checkDeleteAll(elementName,buttonIdToHideShow);
+	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningLogs"	
 	datatableColumns="
+		checkbox,
 		table.ProvisioningLogs.provisioningLogIndex,
 		table.ProvisioningLogs.provisioningLogIdentifier,
 		table.userId,
@@ -96,11 +150,11 @@
 	languageKeyPrefix="PROVISIONING"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=ProvisioningLogs.class.getName()%>"
-	hidddenColumnsIndex="1,2,5,6,7,8,12,13,14,16"
-	sortedColumnIndex="1,2,3,4,5,6,7,8,9,10,11,15" 
+	hidddenColumnsIndex="1,2,6,7,8,9,13,15,16"
+	sortedColumnIndex="2,3,4,5,6,7,8,9,10,11,12,16" 
 	addVisible="false"
 	updateMvcPath="/provisioninglogs/provisioninglogs_form.jsp"
-	aaSorting="[[ 0, 'desc' ]]"
+	aaSorting="[[ 1, 'desc' ]]"
 	deleteVisible="false" showUpdateLink="true"
 	addUpdateWithPopup="true" 
 	popupWidthHeight = "650,450"
@@ -120,26 +174,37 @@
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
             eq=Equals
     </searchColumnCriterias>
-    <fnrender columnIndex="1">
-		return row['provisioningLogIdentifier'];
-	</fnrender>
-	<fnrender columnIndex="2">
+    <fnrender columnIndex="0">
+    	if(row['errorCode'] == 0){
+    		return '';
+    	}else{
+    		return '<input type="checkbox" name="deleteItem"' + ' value="'+ row['provisioningLogIndex'] +'@'+ row['dateOfProvisioning'] +'@'+ row['userIndex'] + '" onClick="wrapFunction()" />';
+    	}
+    </fnrender>
+    <fnrender columnIndex="3">
 		if(row['errorCode'] == 0){
-			return '<div style="width:320px;word-wrap:break-word"> Provisioning Successful - Subscriber :'+ row['userId']+'</div>';
+			return '<div style="width:250px;word-wrap:break-word"> Provisioning Successful - Subscriber :'+ row['userId']+'</div>';
 		}
 		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word"> Retry Failed Provisioning - Subscriber :'+ row['userId']+ '</div></a>';
 	</fnrender>
-	<fnrender columnIndex="5">
+	<fnrender columnIndex="6">
 		if(row['userId']==""){
 			return 'Manual Provisioning';
 		}
 		return 'UserId : '+row['userId'];
 	</fnrender>
-	<fnrender columnIndex="10">
+	<fnrender columnIndex="11">
 		return provisioningStatus(row['errorCode']);
 	</fnrender>	
 	<rowGroupingJS columnName="userId">
 			return group +' ('+rows.count()+')' ;
 	</rowGroupingJS>
-	
+	<actionHTML>
+		<div  id="execute-button">
+			<span class="actions">
+				<input id="save-button" class="execute float-right" type="Button" value="<liferay-ui:message key="PROVISIONINGLOGS_EXECUTE"/>"
+				onClick="javascript:confirmDelRecords('delmultiple','<%=actionURL.toString()%>',oTableProvisioningLogs,'#alepo-provisioninglog-fm','Are you sure you want to execute selected provisionig commands?','json');" style="display:none"/>
+			</span>
+		</div>
+	</actionHTML>
 </alepo-datatable:datatable>
