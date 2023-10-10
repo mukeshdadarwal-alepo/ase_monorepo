@@ -177,17 +177,17 @@ function savePreferences(){
 	var tableId= $('#tableId').val();
 	var userId= $('#liferayuserId').val();
 	var hiddenColumns = "";
-	$("[type=checkbox].showHideCheckbox",$('#datatable-preferences-fm').find('#preferenesContainer')).each(function(){
-		if(!$(this).is(":checked")){
-			hiddenColumns +=hiddenColumns==""?$(this).attr("name"):","+$(this).attr("name");
-		}					
+	$("[type=checkbox].showHideCheckbox").each(function() {
+		if (!$(this).is(":checked")) {
+			hiddenColumns += hiddenColumns == "" ? $(this).attr("name") : "," + $(this).attr("name");
+		}
 	});
-	
+
 	var searchColumns = "";
-	$("[type=checkbox].searchCheckbox",$('#datatable-preferences-fm').find('#preferenesContainer')).each(function(){
-		if($(this).is(":checked") && !$(this).is(":disabled")){
-			searchColumns +=searchColumns==""?$(this).attr("name"):","+$(this).attr("name");
-		}					
+	$("[type=checkbox].searchCheckbox").each(function() {
+		if ($(this).is(":checked") && !$(this).is(":disabled")) {
+			searchColumns += searchColumns == "" ? $(this).attr("name") : "," + $(this).attr("name");
+		}
 	});
 	//
 	var dataObj = new Array();
