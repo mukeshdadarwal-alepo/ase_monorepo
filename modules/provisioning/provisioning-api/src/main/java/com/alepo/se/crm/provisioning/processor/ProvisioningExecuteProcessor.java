@@ -19,11 +19,13 @@ import com.alepo.se.crm.provisioning.util.ProvisioningUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -33,7 +35,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.Instant;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -82,6 +83,10 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         if (ctx.containsKey("queryId"))
         {
             return retryWithQueryId(ctx);
+        }
+        else if (ctx.containsKey("bulkrecords"))
+        {
+            return retryMultipleProvisioningFromList(ctx);
         }
         else
         {
@@ -152,6 +157,64 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_RETRY_PROVISIONING, ctx.getStringValue("queryId"));
         }
         return response;
+    }
+
+
+    private DelegateResponse retryMultipleProvisioningFromList(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        logger_.info("Retrying provisionings form list");
+        try
+        {
+            // cron execution
+            int failedCount = 0;
+            String[] deleteItems = UIHelper.getStringValues(ctx.getKeyparamMap(), StringPoolExt.DELETEITEM);
+            reverseArray(deleteItems);
+            for (String primaryKey : deleteItems)
+            {
+                try
+                {
+                    String logIndex = StringPool.BLANK, provisioningDate = StringPool.BLANK, subscriberIndex = StringPool.BLANK;
+                    String[] itemupdates = primaryKey.split("@");
+                    //
+                    logIndex = String.valueOf(itemupdates[0]);
+                    provisioningDate = String.valueOf(itemupdates[1]);
+                    subscriberIndex = String.valueOf(itemupdates[2]);
+                    logger.info(" Retrying provisioning for subscriberIndex:" + subscriberIndex);
+                    Date dateOfProvisioning = AjaxHelper.parseDate(provisioningDate);
+                    retryProvisioningLog(Long.parseLong(logIndex), dateOfProvisioning, new HashMap<>());
+                }
+                catch (AlepoCustomException | PortalException | RuntimeException | ParseException ex)
+                {
+                    logger.error("Failed to process record because of :" + ex.getMessage());
+                    failedCount++;
+                }
+            }
+            response.setStatusKey(ctx.getOperationCode(), ProvisioningErrorKeys.KEY_SUCCESS, String.valueOf(failedCount));
+        }
+        catch (RuntimeException e)
+        {
+            logger.error("Failed to trigger provisioning retry!");
+            response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_RETRY_PROVISIONING, ctx.getStringValue("queryId"));
+        }
+        return response;
+    }
+
+
+    // Function to reverse an array
+    public void reverseArray(String[] arr)
+    {
+        int start = 0;
+        int end = arr.length - 1;
+        while (start < end)
+        {
+            // Swap elements at start and end positions
+            String temp = arr[start];
+            arr[start] = arr[end];
+            arr[end] = temp;
+            start++;
+            end--;
+        }
     }
 
 
