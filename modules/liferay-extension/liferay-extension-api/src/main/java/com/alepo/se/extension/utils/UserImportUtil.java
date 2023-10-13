@@ -786,10 +786,11 @@ public class UserImportUtil
                     if (daysDifference > noOfDays)
                     {
                         // Lock the user
-                        user.setComments(user.getComments() + "Deactivate Reason: User is in-active for more than " + noOfDays + " days");
-                        UserLocalServiceUtil.updateStatus(user.getUserId(), 5, ServiceContextThreadLocal.getServiceContext());
+                        String comments = "Deactivate Reason: User is in-active for more than " + noOfDays + " days";
+                        user.setComments(user.getComments() + comments);
+                        UserLocalServiceUtil.updateStatus(user.getUserId(), 5, new ServiceContext());
                         UserLocalServiceUtil.updateUser(user);
-                        logger.info("User " + user.getUserId() + " has been locked out.");
+                        logger.info("User " + user.getScreenName() + " has been de-activated ." + comments);
                     }
                 }
             }
