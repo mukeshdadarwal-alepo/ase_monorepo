@@ -1,5 +1,6 @@
 package com.alepo.se.extension.utils;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.extension.model.SystemUserExtended;
@@ -36,6 +37,7 @@ import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroup;
 import com.liferay.portal.kernel.model.Website;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.ListTypeServiceUtil;
@@ -48,6 +50,8 @@ import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
+import com.liferay.portal.kernel.util.OrderByComparator;
+import com.liferay.portal.kernel.util.OrderByComparatorFactoryUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.TimeZoneUtil;
@@ -57,6 +61,7 @@ import com.liferay.portal.model.impl.PhoneImpl;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -751,5 +756,49 @@ public class UserImportUtil
             logger.trace(e);
         }
         return 0;
+    }
+
+
+    public void lockOutInactiveUsers()
+    {
+        int status = 0;// Active users
+        int start = 0;// Start Count
+        int noOfDays = GetterUtil.getInteger(ConfUtil.get("lockoutafterdays", "90")); // noOfDays
+        long companyId = CompanyThreadLocal.getCompanyId();// Company Id
+        boolean defaultUser = false; // non-default user
+        int end = UserLocalServiceUtil.getUsersCount(companyId, defaultUser, status);
+        OrderByComparator<User> orderByComparator = OrderByComparatorFactoryUtil.create("User", "firstName", true);
+        List<User> users = UserLocalServiceUtil.getUsers(companyId, defaultUser, status, start, end, orderByComparator);
+        //
+        for (User user : users)
+        {
+            try
+            {
+                Date lastLoginDate = user.getLastLoginDate();
+                if (lastLoginDate != null)
+                {
+                    Date currentDate = new Date();
+                    long timeDifference = currentDate.getTime() - lastLoginDate.getTime();
+                    long daysDifference = timeDifference / (1000 * 60 * 60 * 24); // Convert
+                                                                                  // milliseconds
+                                                                                  // to
+                                                                                  // days
+                    if (daysDifference > noOfDays)
+                    {
+                        // Lock the user
+                        String comments = "Deactivate Reason: User is in-active for more than " + noOfDays + " days";
+                        user.setComments(user.getComments() + comments);
+                        UserLocalServiceUtil.updateStatus(user.getUserId(), 5, new ServiceContext());
+                        UserLocalServiceUtil.updateUser(user);
+                        logger.info("User " + user.getScreenName() + " has been de-activated ." + comments);
+                    }
+                }
+            }
+            catch (PortalException e)
+            {
+                logger.info("Failed to deactivate.");
+                e.printStackTrace();
+            }
+        }
     }
 }

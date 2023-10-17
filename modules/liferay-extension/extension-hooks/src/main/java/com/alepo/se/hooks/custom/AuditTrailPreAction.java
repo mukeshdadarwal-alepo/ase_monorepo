@@ -14,9 +14,6 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 
-import java.util.Map.Entry;
-import java.util.Set;
-
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
@@ -47,14 +44,33 @@ public class AuditTrailPreAction implements LifecycleAction
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             //
-            if (themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/web/guest"))
+            if (themeDisplay.isSignedIn()
+                    && (PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/web/guest/home")
+                            || PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).equalsIgnoreCase("/"))
+                    && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
             {
                 lifecycleEvent.getResponse().sendRedirect("/group/admin");
             }
         }
         catch (Exception e)
         {
-            // TODO: handle exception
+            try
+            {
+                if (!themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/group/admin"))
+                {
+                    lifecycleEvent.getResponse().sendRedirect(PortalUtil.getPortalURL(lifecycleEvent.getRequest()) + "/c/portal/logout");
+                    lifecycleEvent.getRequest().setAttribute(WebKeys.LOGOUT, true);
+                }
+                else if (!themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).equalsIgnoreCase("/")
+                        && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
+                {
+                    lifecycleEvent.getResponse().sendRedirect("/web/guest");
+                }
+            }
+            catch (Exception e2)
+            {
+                // TODO: handle exception
+            }
         }
     }
 
