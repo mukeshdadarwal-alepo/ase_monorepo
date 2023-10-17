@@ -64,7 +64,7 @@
 												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
 							</div>
 							<div class="autofit-col pl-1">
-								<@liferay.user_personal_bar />
+								<a class="alepo-theme-color url-font" href="${sign_out_url}">Sign Out</a>
 							</div>
 							<div class="autofit-col pl-1">
 								<a title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
