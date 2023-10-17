@@ -55,7 +55,7 @@ public class DefaultLandingPage implements LifecycleAction
     {
         if (_log.isInfoEnabled())
         {
-            _log.info("Logout Post Action");
+            _log.info("DefaultLandingPage Action");
         }
         run(lifecycleEvent.getRequest(), lifecycleEvent.getResponse());
     }
