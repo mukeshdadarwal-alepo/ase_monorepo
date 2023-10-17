@@ -44,9 +44,10 @@ public class AuditTrailPreAction implements LifecycleAction
             UserObjectThreadLocal.setObject(
                     new UserThreadObject(user, serviceContext.getHeaders().getOrDefault("x-forwarded-for", serviceContext.getRemoteAddr())));
             //
-            if (themeDisplay.isSignedIn()
-                    && (PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/web/guest/home")
-                            || PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).equalsIgnoreCase("/"))
+            String currentURL = PortalUtil.getCurrentURL(lifecycleEvent.getRequest());
+            currentURL = currentURL.startsWith("/ar") ? currentURL.replaceFirst("/ar", "") : currentURL;
+            currentURL = currentURL.startsWith("/en") ? currentURL.replaceFirst("/en", "") : currentURL;
+            if (themeDisplay.isSignedIn() && (currentURL.startsWith("/web/guest/home") || currentURL.equalsIgnoreCase("/"))
                     && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
             {
                 lifecycleEvent.getResponse().sendRedirect("/group/admin");
@@ -56,13 +57,15 @@ public class AuditTrailPreAction implements LifecycleAction
         {
             try
             {
-                if (!themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).startsWith("/group/admin"))
+                String currentURL = PortalUtil.getCurrentURL(lifecycleEvent.getRequest());
+                currentURL = currentURL.startsWith("/ar") ? currentURL.replaceFirst("/ar", "") : currentURL;
+                currentURL = currentURL.startsWith("/en") ? currentURL.replaceFirst("/en", "") : currentURL;
+                if (!themeDisplay.isSignedIn() && currentURL.startsWith("/group/admin"))
                 {
                     lifecycleEvent.getResponse().sendRedirect(PortalUtil.getPortalURL(lifecycleEvent.getRequest()) + "/c/portal/logout");
                     lifecycleEvent.getRequest().setAttribute(WebKeys.LOGOUT, true);
                 }
-                else if (!themeDisplay.isSignedIn() && PortalUtil.getCurrentURL(lifecycleEvent.getRequest()).equalsIgnoreCase("/")
-                        && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
+                else if (!themeDisplay.isSignedIn() && currentURL.equalsIgnoreCase("/") && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
                 {
                     lifecycleEvent.getResponse().sendRedirect("/web/guest");
                 }
