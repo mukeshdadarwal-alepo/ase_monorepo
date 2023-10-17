@@ -198,7 +198,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     {
         try
         {
-            return user.getRoles().stream().map(role -> role.getName()).collect(Collectors.joining(","));
+            return user.getRoles().stream().filter(role -> !role.getName().equalsIgnoreCase("User")).map(role -> role.getName())
+                    .collect(Collectors.joining(","));
         }
         catch (Exception e)
         {
