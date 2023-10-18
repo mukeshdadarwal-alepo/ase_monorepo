@@ -71,10 +71,10 @@
 							</div>
 							<div class="autofit-col p-1">
 								<span class="inline-item">
-                                (<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
+                                (<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=${p_l_id}&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
                                     id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu__english_2d_united_2d_states__1">
                                     EN</a> | 
-								<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin&amp;languageId=ar_SA" target="_self"
+								<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=${p_l_id}&amp;redirect=%2Fgroup%2Fadmin&amp;languageId=ar_SA" target="_self"
                                     id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu___2d___1">
                                     AR</a>)
                             </span>
