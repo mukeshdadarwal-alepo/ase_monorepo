@@ -2,7 +2,7 @@
 
 <#include init />
 
-<html class="${root_css_class}" dir="<@liferay.language key=" lang.dir" />" lang="${w3c_language_id}">
+<html class="${root_css_class}" dir="<@liferay.language key="lang.dir" />" lang="${w3c_language_id}">
 
 <head>
     <title>${html_title}</title>
@@ -28,8 +28,8 @@
         globalTimeFormat = '${globalTimeFormat}';
         globalServerDateTime = '${globalServerDateTime}';
         calendarDateFormat = '${calendarDateFormat}';
-		</#if >
-            $(document).ready(function () {
+		</#if>
+            $(document).ready(function(){
                 $('[data-toggle="popover"]').popover();
             });
     </script>
@@ -44,34 +44,44 @@
                     <div class="navbar navbar-classic navbar-top py-3 px-0" id="header-wrapper">
                         <div class="container-fluid user-personal-bar nav_ht">
                             <div class="align-items-center autofit-row">
-                                <a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md"
-                                    href="${themeDisplay.getPortalURL()}/group/admin"
-                                    title="<@liferay.language_format arguments="" key=" go-to-x" />">
+                                <a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
                                 <img alt="${logo_description}" class="mr-2" height="40" src="${site_logo}" />
 
                                 <#if show_site_name>
-                                    <h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">
-                                        ${site_name}</h2>
+                                    <h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
                                 </#if>
                                 </a>
 
-                                <#assign preferences=freeMarkerPortletPreferences.getPreferences({"portletSetupPortletDecoratorId": "barebone", "destination" : "/search" }) />
+                                <#assign preferences = freeMarkerPortletPreferences.getPreferences({"portletSetupPortletDecoratorId": "barebone", "destination": "/search"}) />
 
-                                <div class="autofit-col autofit-col-expand">
+							<div class="autofit-col autofit-col-expand">
+								
+							</div>
+							
+							<div class="autofit-col p-1 vertical-bar">
+								<span class="inline-item">
+								<a class="alepo-theme-color url-font" title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">${user_name}</a>
+								</span>
+							</div>
 
-                                </div>
-                                <div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
-                                    <@liferay_portlet["runtime"] defaultPreferences=default_preferences portletProviderAction=portletProviderAction.VIEW portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry" />
-                                </div>
-                                <div class="autofit-col pl-1">
-                                    <a class="alepo-theme-color url-font" href="${sign_out_url}">Sign Out</a>
-                                </div>
-                                <div class="autofit-col pl-1">
-                                    <a title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key=" last.login.time" /> : </b><br> ${last_login_time}"> <label>${user_name}</label></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+							<div class="autofit-col p-1 vertical-bar">
+								<span class="inline-item">
+									<a class="alepo-theme-color url-font" href="${sign_out_url}"><@liferay.language key="custom_sign-out" /></a>
+								</span>
+							</div>
+							<div class="autofit-col p-1">
+								<span class="inline-item">
+                                (<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
+                                    id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu__english_2d_united_2d_states__1">
+                                    EN</a> | 
+								<a class="alepo-theme-color url-font pr-1 pl-1"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin&amp;languageId=ar_SA" target="_self"
+                                    id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu___2d___1">
+                                    AR</a>)
+                            </span>
+							</div>
+						</div>
+					</div>
+				</div>
 
                     <div class="navbar navbar-classic navbar-expand-md navbar-light pb-3 px-0" id="navbar-wrapper">
                         <div class="container-fluid px-0">
@@ -112,11 +122,9 @@
                         <div class="row px-2">
                             <div class="col-md-5 text-center text-md-left">
                                 <@liferay.language key="footer-copyright" />
-                                <a class="footer-text-color" target="_blank" href="<@liferay.language key="
-                                    footer.company.url" />" rel="external">
+                                <a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external">
                                 <@liferay.language key="footer.company" /></a>&nbsp;
-                                <@liferay.language key="footer.year" />&nbsp;
-                                | &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html"
+                                <@liferay.language key="footer.year" />&nbsp;| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html"
                                     target="popup"
                                     onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;">
                                     <@liferay.language key="footer.company.agreement" />
