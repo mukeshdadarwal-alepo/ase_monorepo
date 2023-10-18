@@ -90,3 +90,7 @@
 .rtl #navbar-wrapper .fa-solid.fa-caret-right.fa-xs{
     transform: rotate(180deg) !important;
 }
+
+.rtl label.error {
+    direction: ltr; 
+}
