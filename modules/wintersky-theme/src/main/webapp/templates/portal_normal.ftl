@@ -58,10 +58,18 @@
 								
 							</div>
 							<div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
-								<@liferay_portlet["runtime"]
-												defaultPreferences=default_preferences
-												portletProviderAction=portletProviderAction.VIEW
-												portletProviderClassName="com.liferay.portal.kernel.servlet.taglib.ui.LanguageEntry"/>
+								<span class="inline-item">
+                                    <a class="alepo-theme-color url-font"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin&amp;languageId=ar_SA" target="_self"
+                                    id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu___2d___1"
+                                    role="menuitem" tabindex="0">
+                                    <span class="taglib-text-icon">AR</span>
+                                </a>|
+                                <a class="alepo-theme-color url-font"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
+                                    id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu__english_2d_united_2d_states__1"
+                                    role="menuitem" tabindex="0">
+                                    <span class="taglib-text-icon">EN</span>
+                                </a>
+                            </span>
 							</div>
 							<div class="autofit-col pl-1">
 								<@liferay.user_personal_bar />
