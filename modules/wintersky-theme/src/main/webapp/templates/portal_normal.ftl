@@ -57,9 +57,23 @@
 							<div class="autofit-col autofit-col-expand">
 								
 							</div>
-							<div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
+							
+							<div class="autofit-col p-1 vertical-bar">
 								<span class="inline-item">
-                                <a class="alepo-theme-color url-font"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
+								<a class="alepo-theme-color url-font" title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
+								<label>${user_name}</label>
+								</a>
+								</span>
+							</div>
+
+							<div class="autofit-col p-1 vertical-bar">
+								<span class="inline-item">
+									<a class="alepo-theme-color url-font" href="${sign_out_url}"><@liferay.language key="custom_sign-out" /></a>
+								</span>
+							</div>
+							<div class="autofit-col p-1">
+								<span class="inline-item">
+                                ( <a class="alepo-theme-color url-font"  href="/c/portal/update_language?p_l_id=13&amp;redirect=%2Fgroup%2Fadmin%2F&amp;languageId=en_US" target="_self"
                                     id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu__english_2d_united_2d_states__1"
                                     role="menuitem" tabindex="0">
                                     <span class="taglib-text-icon p-1">EN</span>
@@ -68,16 +82,8 @@
                                     id="_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet_kldx______menu___2d___1"
                                     role="menuitem" tabindex="0">
                                     <span class="taglib-text-icon p-1">AR</span>
-                                </a>
+                                </a>)
                             </span>
-							</div>
-							<div class="autofit-col pl-1">
-								<@liferay.user_personal_bar />
-							</div>
-							<div class="autofit-col pl-1">
-								<a title="${user_name}<br><br><h6>${user_roles}</h6>" data-toggle="popover" data-html="true" data-trigger="hover" data-placement="bottom" data-content="<b><@liferay.language key="last.login.time" /> : </b><br> ${last_login_time}">
-								<label>${user_name}</label>
-								</a>
 							</div>
 						</div>
 					</div>
