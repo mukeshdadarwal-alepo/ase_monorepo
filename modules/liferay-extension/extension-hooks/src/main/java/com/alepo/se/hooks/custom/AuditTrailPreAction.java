@@ -67,7 +67,7 @@ public class AuditTrailPreAction implements LifecycleAction
                 }
                 else if (!themeDisplay.isSignedIn() && currentURL.equalsIgnoreCase("/") && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
                 {
-                    lifecycleEvent.getResponse().sendRedirect("/web/guest");
+                    lifecycleEvent.getResponse().sendRedirect("/web/guest/home");
                 }
             }
             catch (Exception e2)
