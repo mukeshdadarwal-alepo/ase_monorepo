@@ -4,14 +4,11 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.Layout;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.module.framework.ModuleServiceLifecycle;
-import com.liferay.portal.kernel.service.LayoutLocalServiceUtil;
 import com.liferay.portal.kernel.template.TemplateContextContributor;
 import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -83,22 +80,6 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
         }
-        contextObjects.put("p_l_id", getPlID(httpServletRequest, themeDisplay));
-    }
-
-
-    private Object getPlID(HttpServletRequest httpServletRequest, ThemeDisplay themeDisplay)
-    {
-        String plid = StringPool.BLANK;
-        try
-        {
-            Layout layout = LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/home");
-            plid = String.valueOf(layout.getPlid());
-        }
-        catch (PortalException e)
-        {
-        }
-        return plid;
     }
 
 
