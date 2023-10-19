@@ -1,6 +1,5 @@
 package com.alepo.se.theme;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -81,7 +80,6 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
         }
-        contextObjects.put("p_l_id", ConfUtil.get("p_l_id"));
     }
 
 
