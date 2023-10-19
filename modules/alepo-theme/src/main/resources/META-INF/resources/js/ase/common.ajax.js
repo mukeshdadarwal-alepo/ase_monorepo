@@ -1261,7 +1261,7 @@ function setHiddenFiledValue(fieldName) {
 
 function openPoponLogin(){
 	
-	var basePortletURL1 = "/group/admin/system-user?p_p_id=standardportlet_WAR_administrator&mvcPath=/loginpopup/popup.jsp";
+	var basePortletURL1 = "/group/admin/home?p_p_id=standardportlet_WAR_administrator&mvcPath=/loginpopup/popup.jsp";
 
 	var loginPopupURL1 = Liferay.Util.PortletURL.createRenderURL(basePortletURL1,{
 	      portletId: 'standardportlet_WAR_administrator',
