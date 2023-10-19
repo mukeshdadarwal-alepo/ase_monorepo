@@ -75,6 +75,8 @@ function doReset(datatableName, formId){
 function resetForm(formId){
 	// multiselect
 	
+	let checkBoxes = $('.multiSelectOptions input[type="checkbox"]');
+	checkBoxes.prop('checked', false);
 	$('#hiddenCriteria').remove();
     formId = '#' + formId;
     $(':text, :password, :file, textarea', formId).each(function(){
