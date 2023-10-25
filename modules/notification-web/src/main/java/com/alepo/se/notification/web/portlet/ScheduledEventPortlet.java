@@ -159,10 +159,10 @@ public class ScheduledEventPortlet extends GenericPortlet
         String jobName = GetterUtil.getString(req.getParameter("jobId"));
         Calendar calendar = Calendar.getInstance();
         calendar.add(Calendar.SECOND, 1);
-    	Date startDate = calendar.getTime();
-    	calendar.add(Calendar.SECOND, 1);
-    	Date endDate = calendar.getTime();
-    	factory.scheduleEvent(jobName, CRON_TEXT, startDate, endDate, EVENT_PROCESSING_CLASS);
+        Date startDate = calendar.getTime();
+        calendar.add(Calendar.SECOND, 1);
+        Date endDate = calendar.getTime();
+        factory.scheduleEvent(jobName, CRON_TEXT, startDate, endDate, EVENT_PROCESSING_CLASS, true);
         return new ActionResponseClass(0, "Executed Successfully");
     }
 
