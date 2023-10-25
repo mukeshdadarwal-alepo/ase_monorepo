@@ -9,7 +9,6 @@ import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.messaging.Message;
-import com.liferay.portal.kernel.messaging.MessageBusUtil;
 import com.liferay.portal.kernel.scheduler.SchedulerEngineHelperUtil;
 import com.liferay.portal.kernel.scheduler.SchedulerException;
 import com.liferay.portal.kernel.scheduler.StorageType;
@@ -111,7 +110,7 @@ public final class NotificationSchedulerFactory
      * @param eventProcessingClass the event processing class
      * @throws SchedulerException the scheduler exception
      */
-    public void scheduleEvent(String eventIdentifier, String cronText, Date startDate, Date endDate, String eventProcessingClass)
+    public void scheduleEvent(String eventIdentifier, String cronText, Date startDate, Date endDate, String eventProcessingClass, boolean triggerNow)
             throws SchedulerException
     {
         Trigger trigger = TriggerFactoryUtil.createTrigger(UUID.randomUUID().toString(), this.GROUPNAME, startDate, endDate, cronText);
@@ -119,8 +118,16 @@ public final class NotificationSchedulerFactory
         message.put("EventId", eventIdentifier);
         message.put("EventProcessingClass", eventProcessingClass);
         message.put("cronText", cronText);
+        message.put("TriggerNow", triggerNow);
         SchedulerEngineHelperUtil.schedule(trigger, StorageType.PERSISTED, "Sample description for event job: " + eventIdentifier, DESTINATION_NAME,
                 message, EXCEPTIONS_MAX_SIZE);
+    }
+
+
+    public void scheduleEvent(String eventIdentifier, String cronText, Date startDate, Date endDate, String eventProcessingClass)
+            throws SchedulerException
+    {
+        scheduleEvent(eventIdentifier, cronText, startDate, endDate, eventProcessingClass, false);
     }
 
 
