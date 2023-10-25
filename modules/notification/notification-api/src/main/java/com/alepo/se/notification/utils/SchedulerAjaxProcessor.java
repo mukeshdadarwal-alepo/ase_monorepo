@@ -12,6 +12,7 @@ import com.alepo.se.administrator.datatable.list.PaginationCriteria;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.DateUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -127,6 +128,11 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
             for (SchedulerRequestNotification item : items_)
             {
                 SchedulerRequestNotification obj = item;
+                logger.info("TriggerNow value :" + GetterUtil.getBoolean(obj.getMessageBodyMap().get("TriggerNow"), false));
+                if (obj.getMessageBodyMap().containsKey("TriggerNow") && GetterUtil.getBoolean(obj.getMessageBodyMap().get("TriggerNow"), false))
+                {
+                    continue;
+                }
                 JSONObject jsonObject = new JSONObject();
                 for (int i = 0; i < sColumns.size(); i++)
                 {
