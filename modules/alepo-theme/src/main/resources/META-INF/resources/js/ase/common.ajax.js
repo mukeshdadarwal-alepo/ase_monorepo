@@ -136,6 +136,7 @@ function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
+	checkUserLoggedStatus();
 	Liferay.Util.openWindow(
 		{
 			dialog: {
@@ -336,7 +337,7 @@ function resetProgressAlert(formId){
  * @param statusText
  * @returns
  */
-function showSuccessAlert(formId, statusText) {
+function showSuccessAlert(formId, statusText, toastTime) {
 	/*console.log('showSuccessAlert',formId, statusText);
 	$(formId)
 			.before(
@@ -348,7 +349,7 @@ function showSuccessAlert(formId, statusText) {
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: 5000,
+			autoClose: toastTime || 5000,
 		},
 		type: 'success',
 	});
@@ -360,7 +361,7 @@ function showSuccessAlert(formId, statusText) {
  * @param statusText
  * @returns
  */
-function showErrorAlert(formId, statusText) {
+function showErrorAlert(formId, statusText, toastTime) {
 	/*$(formId)
 			.before(
 					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
@@ -371,7 +372,7 @@ function showErrorAlert(formId, statusText) {
 		title: 'Error:',
 		message: statusText,
 		toastProps: {
-			autoClose: 5000,
+			autoClose: toastTime || 5000,
 		},
 		type: 'danger',
 	});
@@ -1306,3 +1307,40 @@ function getQueryParameters() {
   
   return queryParams;
 }
+function checkUserLoggedStatus(){
+	Liferay.Service(
+			  '/user/get-current-user',
+			  {},
+			  function(response) {
+			    if (response && response.userId) {
+			      console.log("User is still logged in.");
+			    } else {
+					showErrorAlert(null, "User is not logged in or session has expired.",10000);
+					console.log("User is not logged in or session has expired.");
+			      	window.location='/c/portal/logout';
+			    }
+			  },
+			  function(error) {
+			    showErrorAlert(null, "User is not logged in or session has expired.",10000);
+				console.log("Error checking user status:", error);
+			    window.location='/c/portal/logout';
+			  }
+			);
+}
+(function(open) {
+    XMLHttpRequest.prototype.open = function(method, url, async, user, pass) {
+        //console.log("request is being intercepted for URL:", url);  // Intercepting request before it's made
+		
+        this.addEventListener("readystatechange", function() {
+            if (this.readyState == 4) {  // When request is complete
+                console.log("Request completed to URL:", url);
+				console.log("Request completed this response:", this);
+				if(this.responseURL.indexOf("/c/portal/logout")!=-1){
+					checkUserLoggedStatus();
+				}
+                // You can inspect 'this.responseText' if you want to see the content.
+            }
+        }, false);
+        open.call(this, method, url, async, user, pass);
+    };
+})(XMLHttpRequest.prototype.open);

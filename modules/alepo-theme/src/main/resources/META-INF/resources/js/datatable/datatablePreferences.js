@@ -78,7 +78,8 @@ function toggelSearchColumn(tableId,index){
 }
 
 function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
-		
+		//Check if the user is logged in or not, if not then logout
+		checkUserLoggedStatus();
 		var aoColumns = dt.context[0].aoColumns;
 		if(tableId!='oTableScheduler-table'){
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
