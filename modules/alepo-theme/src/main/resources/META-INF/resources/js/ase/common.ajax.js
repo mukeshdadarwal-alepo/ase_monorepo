@@ -1316,13 +1316,13 @@ function checkUserLoggedStatus(){
 			      console.log("User is still logged in.");
 			    } else {
 					showErrorAlert(null, "User is not logged in or session has expired.",10000);
-					console.log("User is not logged in or session has expired.");
+					//console.log("User is not logged in or session has expired.");
 			      	window.location='/c/portal/logout';
 			    }
 			  },
 			  function(error) {
 			    showErrorAlert(null, "User is not logged in or session has expired.",10000);
-				console.log("Error checking user status:", error);
+				//console.log("Error checking user status:", error);
 			    window.location='/c/portal/logout';
 			  }
 			);
@@ -1333,8 +1333,8 @@ function checkUserLoggedStatus(){
 		
         this.addEventListener("readystatechange", function() {
             if (this.readyState == 4) {  // When request is complete
-                console.log("Request completed to URL:", url);
-				console.log("Request completed this response:", this);
+                //console.log("Request completed to URL:", url);
+				//console.log("Request completed this response:", this);
 				if(this.responseURL.indexOf("/c/portal/logout")!=-1){
 					checkUserLoggedStatus();
 				}
