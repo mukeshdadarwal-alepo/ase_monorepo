@@ -78,7 +78,8 @@ function toggelSearchColumn(tableId,index){
 }
 
 function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId, searchColumns, preferredSearchColumn) {
-		
+		//Check if the user is logged in or not, if not then logout
+		checkUserLoggedStatus();
 		var aoColumns = dt.context[0].aoColumns;
 		if(tableId!='oTableScheduler-table'){
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
@@ -101,8 +102,8 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 				var column = aoColumns[i];
 				if(column.sName){
 					var visibleCheck = column.bVisible ? 'checked': '';
-					var searchableCheck = mergedColumns.includes(column.sName) ? 'checked': '';
-					var disableSearchCheck = searchColumns.includes(column.sName) ? 'disabled': '';
+					var searchableCheck = (mergedColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0 ) ? 'checked': '';
+					var disableSearchCheck = (searchColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0)  ? 'disabled': '';
 					if((column.sName).indexOf("table.") == -1){
 						disableSearchCheck = 'disabled';
 						searchableCheck = '';

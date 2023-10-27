@@ -1548,6 +1548,84 @@ jQuery.validator.addMethod("regex", function(value, element, regexval) {
 jQuery.validator.addClassRules("RegularExpression", {
 	regex: true
 });
+jQuery.validator.addMethod("numberStringandcolon", function(value, element, regexval) {	
+	  return this.optional(element) || /^[NONE|ALL0-9\:]+$/.test(value);
+}, "<br />Invalid Value");	
+jQuery.validator.addClassRules("numberStringandcolon", {
+	numberStringandcolon: true
+});
+jQuery.validator.addMethod("numberandcolon", function(value, element, regexval) {	
+	  return this.optional(element) || /^[0-9\:]+$/.test(value);
+}, "<br />Invalid number");		
+jQuery.validator.addClassRules("numberandcolon", {
+	numberandcolon: true
+});
+jQuery.validator.addMethod("notaNumber", function(value, element, regexval) {
+	var flag = true;
+	var bbreak= false;
+	$(".notaNumber").each(function(index){
+		var valueOF=$(this).val();
+		if(valueOF==""){
+			
+		}else
+		if(isNaN(valueOF))
+		{
+			flag = false;
+			return bbreak;
+		}else{
+			if(valueOF<0){
+				flag = false;
+				return bbreak;
+			}
+		}
+	});			
+	if(!flag){
 
+		$('.notaNumber-errorHolder').html("<label class='error' style='display: inline;'>Please enter a valid number.</label>");
+		
+	}else{
+		
+		$('.notaNumber-errorHolder').html("");
+		
+	}
+	return flag ; 
+	
+}, "");		
+jQuery.validator.addClassRules("notaNumber", {
+	notaNumber: true
+});	
+jQuery.validator.addMethod("noRepeatValue", function(value, element, regexval) {	
+	   $currentForm = $(element).parents("form:first");
+	   var selects1 = $('.noRepeatValue',$currentForm);			
+		var currentValToCheck = value;
+		for(var j=0;j<selects1.length;j++){
+			if(element != selects1[j]){	
+				var currentVal = $(selects1[j]).val();
+				if(currentValToCheck!="" && currentValToCheck!="0" && currentVal!=""){
+					if(currentValToCheck==currentVal){
+						return false;
+					}
+				}
+			}
+	}
+	return true;
+}, "<br />Value already selected");		
+jQuery.validator.addClassRules("noRepeatValue", {
+	noRepeatValue: true
+});
+
+jQuery.validator.addMethod("selectQueryOnly", function(value, element, regexval) {
+	var sqlrule =value;
+		var szPattern = /select\s+(.*)\s+from\s+(.*)/i;
+		var regExp = new RegExp(szPattern);
+		var validPattern = regExp.test(sqlrule);
+		if(!validPattern) {
+			return false;
+		}
+	return true;
+}, "<br />Select query only");		
+jQuery.validator.addClassRules("selectQueryOnly", {
+	selectQueryOnly: true
+});	
 return $;
 }));
