@@ -37,6 +37,9 @@ for(EventType et: eventType) {
 
 <script type="text/javascript">
 
+jQuery(document).ready(function() {
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+}); 
 var scheduledEvents =new Array();
 <%
 List<SchedulerRequestNotification> scheduledEvents = NotificationSchedulerFactory.getInstance().getScheduledEvents();
