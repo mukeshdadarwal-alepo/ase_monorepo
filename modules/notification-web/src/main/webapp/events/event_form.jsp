@@ -182,6 +182,7 @@
 
 	function CopyHTML()
 	{	
+		checkUserLoggedStatus(); //checking login status before proceeding
 		if (tinyMCE.get(tinymceid)) {    
 			$('#'+tinymceid).val(tinyMCE.get(tinymceid).getContent());
 		}
