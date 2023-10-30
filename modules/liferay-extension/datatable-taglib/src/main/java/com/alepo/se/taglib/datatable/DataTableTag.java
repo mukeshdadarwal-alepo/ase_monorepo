@@ -1219,7 +1219,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         if (Boolean.valueOf(addVisible))
         {
             addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button float-right "
-                    + formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
+                    + formId + "_addbutton\" onclick=\"checkUserLoggedStatus();" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
                     + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
