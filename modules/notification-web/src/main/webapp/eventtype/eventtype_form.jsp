@@ -18,7 +18,8 @@
 	jQuery(document).ready(function() {		
 		$('#variables-fm').ajaxForm({
 			dataType: 'json',
-			beforeSubmit: function(){				
+			beforeSubmit: function(){		
+				checkUserLoggedStatus(); //checking login status before proceeding
 				$('.response').remove();
 				if($('#variables-fm').valid()){
 					$('[type=submit]').attr("disabled","disabled");
