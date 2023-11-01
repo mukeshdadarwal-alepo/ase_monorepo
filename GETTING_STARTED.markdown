@@ -227,3 +227,10 @@ gradlew distBundleTar -Pliferay.workspace.environment=prod -PskipCheck=true
 
 ### Build revision files for customers| its only required for development purpose
 STC_CRM.properties
+gradlew :modules:stcupgrade:crm-artifacts:copyArtifacts -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
+gradlew deploy -PskipCheck=true -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
+
+### For patch 
+gradlew :modules:stcupgrade:crm-artifacts:copyArtifacts -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
+./gradlew distBundle -PskipCheck=true -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
+sh createPatch.sh CRM oracle v12.2.1 v12.2.2
