@@ -117,7 +117,8 @@
 	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"
 	deleteVisible="false" 
 	addVisible="false"
-	entityClass="<%=Event.class.getName()%>">
+	entityClass="<%=Event.class.getName()%>"
+	showSearchColumnPreferences="false">
 	
 	<fnrender columnIndex="8">
 		var link ='';
