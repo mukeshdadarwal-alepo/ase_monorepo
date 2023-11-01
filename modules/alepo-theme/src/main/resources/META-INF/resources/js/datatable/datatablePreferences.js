@@ -81,7 +81,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 		//Check if the user is logged in or not, if not then logout
 		checkUserLoggedStatus();
 		var aoColumns = dt.context[0].aoColumns;
-		if(tableId!='oTableScheduler-table'){
 			var mergedColumns = searchColumns +","+preferredSearchColumn;
 			var parameterContainer = '<input type="hidden" id="command" name="command">'+ 
 				'<input type="hidden" id="plid" name="plid" value="'+plid+'">'+
@@ -125,9 +124,6 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 			
 			$("#preferenesContainer").append(parameterContainer);
 			$("#preferenesContainer").append(preferencesTable);
-		}else{
-			$("#preferences-dialog").html('<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>Preferences are not available for this table</div></div></div></div></div>');
-		}
 		//$("#preferences-dialog").dialog("open" );
 		$( "#preferences-dialog" ).dialog({
 		    title: Liferay.Language.get('PREFERENCES'),
