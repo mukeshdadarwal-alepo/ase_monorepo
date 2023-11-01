@@ -136,6 +136,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     private String deleteKeyColumnIndex = "0";
     private String popupWidthHeight = "450,630";
     private boolean externalSearchEnabled = false;
+    private boolean showSearchColumnPreferences = true;
 
     /**
      * Returns the table identifier.
@@ -1095,5 +1096,16 @@ public class DataTableTagAttributes extends BodyTagSupport
     public void setExternalSearchEnabled(boolean externalSearchEnabled)
     {
         this.externalSearchEnabled = externalSearchEnabled;
+    }
+    
+    public boolean showSearchColumnPreferences()
+    {
+        return showSearchColumnPreferences;
+    }
+
+
+    public void setShowSearchColumnPreferences(boolean showSearchColumnPreferences)
+    {
+        this.showSearchColumnPreferences = showSearchColumnPreferences;
     }
 }
