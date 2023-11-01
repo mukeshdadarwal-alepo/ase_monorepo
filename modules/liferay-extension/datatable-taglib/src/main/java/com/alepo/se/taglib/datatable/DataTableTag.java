@@ -732,11 +732,15 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         out.append("'fnFormatNumber': function ( iIn ) {return iIn + '';},");
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
-        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'},"
-                + "{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
-                + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
-                + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
-                + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}" + "],");
+        out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'}");
+        if(showSearchColumnPreferences() == true)
+        {
+        	out.append(",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                    + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
+                    + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
+                    + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
+        }
+        out.append("],");
         out.append("'colReorder': true,");
         out.append(String.format("'pagingType': '%s','dom': '%s','autoWidth':%s,'order':%s ,", sPaginationType, getsDom(), bAutoWidth, aaSorting));
         out.append(String.format("'sTaglibTable': '%s' ,", sTaglibTable));
