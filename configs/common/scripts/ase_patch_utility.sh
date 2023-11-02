@@ -80,9 +80,5 @@ rm -rf $LIFERAY_HOME/deploy/* 2>/dev/null
 backup
 install
 
-echo  -en "Clean up for Log4j vulnerabilities ..\n"
-zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
-zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/net/JndiManager.class
-
 echo "Patch applied successfully" 
 
