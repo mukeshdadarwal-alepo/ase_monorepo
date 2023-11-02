@@ -37,7 +37,7 @@ cloneRepos(){
          finalModuleName=${array[0]}
       fi
       echo "Cloning $module"
-      git clone --branch $branch https://bitbucket.org/alepolab/$module ./modules/$finalModuleName
+      git clone --branch $branch git@bitbucket.org:alepolab/$module ./modules/$finalModuleName
 	   git fetch  
       ((COUNT=COUNT+1))
    done < "$input"

@@ -333,8 +333,7 @@ echo  -en "Cleaning up add-on liferay plugins..\n"
 sh $LIFERAY_HOME/scripts/remove_commerce_bundle_and_clean_osgi_state.sh
 
 echo  -en "Clean up for Log4j vulnerabilities ..\n"
-zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/lookup/JndiLookup.class
-zip -q -d $LIFERAY_HOME/elasticsearch7/lib/log4j-core-2.11.1.jar org/apache/logging/log4j/core/net/JndiManager.class
+sh $LIFERAY_HOME/scripts/remove_log4j_vulnerabilities.sh
 
 echo  -en "Installation completed successfully..\n"
 
