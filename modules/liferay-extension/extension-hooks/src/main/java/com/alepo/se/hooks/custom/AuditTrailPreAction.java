@@ -48,7 +48,7 @@ public class AuditTrailPreAction implements LifecycleAction
             currentURL = currentURL.startsWith("/ar") ? currentURL.replaceFirst("/ar", "") : currentURL;
             currentURL = currentURL.startsWith("/en") ? currentURL.replaceFirst("/en", "") : currentURL;
             if (themeDisplay.isSignedIn() && (currentURL.startsWith("/web/guest/home") || currentURL.equalsIgnoreCase("/"))
-                    && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
+                    && themeDisplay.getSiteGroupName().equalsIgnoreCase(themeDisplay.getCompany().getName()))
             {
                 lifecycleEvent.getResponse().sendRedirect("/group/admin");
             }
