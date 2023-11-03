@@ -65,7 +65,8 @@ public class AuditTrailPreAction implements LifecycleAction
                     lifecycleEvent.getResponse().sendRedirect(PortalUtil.getPortalURL(lifecycleEvent.getRequest()) + "/c/portal/logout");
                     lifecycleEvent.getRequest().setAttribute(WebKeys.LOGOUT, true);
                 }
-                else if (!themeDisplay.isSignedIn() && currentURL.equalsIgnoreCase("/") && themeDisplay.getSiteGroupName().equalsIgnoreCase("alepo"))
+                else if (!themeDisplay.isSignedIn() && currentURL.equalsIgnoreCase("/")
+                        && themeDisplay.getSiteGroupName().equalsIgnoreCase(themeDisplay.getCompany().getName()))
                 {
                     lifecycleEvent.getResponse().sendRedirect("/web/guest/home");
                 }
