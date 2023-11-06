@@ -1,8 +1,10 @@
 package com.alepo.jmx.helper;
 
+import com.alepo.jmx.beans.AlepoConfiguration;
 import com.alepo.jmx.process.BeanShellExecuter;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -34,7 +36,7 @@ public class CommandHelper
     private Queue<Map<String, Object>> queue = new ConcurrentLinkedQueue<Map<String, Object>>();
     PropertiesConfiguration config;
     private String operationFileFolder;
-    private static Log log = LogFactoryUtil.getLog(CommandHelper.class);
+    private static  Logger log = Logger.getLogger(CommandHelper.class.getName());
 
 
     private CommandHelper()
@@ -45,7 +47,7 @@ public class CommandHelper
         }
         catch (Exception e)
         {
-            log.error(e);
+            log.severe(e.getMessage());
         }
         try
         {
@@ -56,7 +58,7 @@ public class CommandHelper
         }
         catch (Exception e)
         {
-            log.error(e);
+            log.severe(e.getMessage());
         }
     }
 
@@ -80,9 +82,9 @@ public class CommandHelper
             String filePath = operationFileFolder + (String) map.get("OPERATION_FILEPATH");
             String operationName = (String) map.get("OPERATION_OPERATIONNAME");
             String operationType = (String) map.get("OPERATION_OPERATIONTYPE");
-            log.debug("Operation file path: " + filePath);
-            log.debug("Operation type : " + operationType);
-            log.debug("Operation name : " + operationName);
+            log.fine("Operation file path: " + filePath);
+            log.fine("Operation type : " + operationType);
+            log.fine("Operation name : " + operationName);
             if (operationType.trim().equalsIgnoreCase("shell"))
             {
                 try
@@ -90,7 +92,7 @@ public class CommandHelper
                     status = BeanShellExecuter.getInstance().executeShell(filePath);
                     if (status.toString().contains("<statuscode>1</statuscode>"))
                     {
-                        log.debug("Return statusCode=1 as failure occured");
+                        log.fine("Return statusCode=1 as failure occured");
                         resultMap.put("statusCode", "1");
                     }
                     else
@@ -102,7 +104,7 @@ public class CommandHelper
                 {
                     resultMap.put("statusCode", "99999");
                     resultMap.put("statusText", e.getMessage());
-                    log.error("Exception occured while executing the command " + e.getMessage());
+                    log.severe("Exception occured while executing the command " + e.getMessage());
                 }
             }
             else if (operationType.trim().equalsIgnoreCase("java"))
@@ -116,7 +118,7 @@ public class CommandHelper
                 {
                     resultMap.put("statusCode", "99999");
                     resultMap.put("statusText", e.getMessage());
-                    log.error("Exception occured while executing the command " + e.getMessage());
+                    log.severe("Exception occured while executing the command " + e.getMessage());
                 }
             }
         }
@@ -125,7 +127,7 @@ public class CommandHelper
             status = "<font color='red'>COULD NOT RECEIVE RESPONSE</font>";
         }
         resultMap.put("STATUS", status.toString());
-        log.debug("command execution result map : " + resultMap);
+        log.fine("command execution result map : " + resultMap);
         return resultMap;
     }
 
@@ -141,8 +143,8 @@ public class CommandHelper
         Map<String, Object> resultMap = new HashMap<String, Object>();
         String installPath = map.get("NODETYPE_INSTALLATIONPATH");
         String serverType = map.get("NODE_SERVERTYPE");
-        log.debug("NODETYPE_INSTALLATIONPATH : " + installPath);
-        log.debug("NODE_SERVERTYPE : " + installPath);
+        log.fine("NODETYPE_INSTALLATIONPATH : " + installPath);
+        log.fine("NODE_SERVERTYPE : " + installPath);
         File installedPath = new File(installPath);
         if (!installedPath.exists())
         {
@@ -155,18 +157,18 @@ public class CommandHelper
             {
                 try
                 {
-                    log.debug("Executing comand = " + installPath + "/rbsserver --version");
+                    log.fine("Executing comand = " + installPath + "/rbsserver --version");
                     status = BeanShellExecuter.getInstance().getApplicationVersion(installPath + "/rbsserver --version");
                     // status = "RBS 8.10 (Build 0.0.1700.04)";
                     Map<String, Object> dataMap = new HashMap<String, Object>();
-                    log.debug("output of comand = " + status);
+                    log.fine("output of comand = " + status);
                     if (status != null && !status.isEmpty() && !status.contains("Error"))
                     {
                         StringTokenizer token = new StringTokenizer(status.trim());
-                        log.debug("String token count " + token.countTokens());
-                        log.debug("RBS Name==  " + status.substring(0, 3));
-                        log.debug("RBS Version==  " + status.substring(4, status.indexOf("(")));
-                        log.debug("RBS Build==  " + status.substring(status.indexOf("(") + 1, status.length() - 1));
+                        log.fine("String token count " + token.countTokens());
+                        log.fine("RBS Name==  " + status.substring(0, 3));
+                        log.fine("RBS Version==  " + status.substring(4, status.indexOf("(")));
+                        log.fine("RBS Build==  " + status.substring(status.indexOf("(") + 1, status.length() - 1));
                         dataMap.put("module.name", checkIfNull(status.substring(0, 3)));
                         dataMap.put("module.label", checkIfNull(status.substring(4, status.indexOf("("))));
                         dataMap.put("module.revision", checkIfNull(status.substring(status.indexOf("(") + 1, status.length() - 1)));
@@ -178,20 +180,20 @@ public class CommandHelper
                 }
                 catch (IOException e)
                 {
-                    log.error("Exception occured while executing the command " + e.getMessage());
+                    log.severe("Exception occured while executing the command " + e.getMessage());
                 }
             }
             else
             {
                 if (installPath != null && !installPath.isEmpty())
                 {
-                    log.debug("Instance installation path : " + installPath);
+                    log.fine("Instance installation path : " + installPath);
                     File dir = new File(installPath, "webapps");
                     String[] children = dir.list();
                     if (children == null)
                     {
-                        log.error("Error with " + installPath);
-                        log.error("Either directory does not exist or is not a directory");
+                        log.severe("Error with " + installPath);
+                        log.severe("Either directory does not exist or is not a directory");
                     }
                     else
                     {
@@ -202,9 +204,9 @@ public class CommandHelper
                             String newInstallationPath = installPath + System.getProperty("file.separator") + "webapps";
                             if ((new File(newInstallationPath, filename)).isDirectory())
                             {
-                                log.debug("Directories : " + newInstallationPath + System.getProperty("file.separator") + filename
+                                log.fine("Directories : " + newInstallationPath + System.getProperty("file.separator") + filename
                                         + System.getProperty("file.separator") + "WEB-INF" + System.getProperty("file.separator"));
-                                log.debug(newInstallationPath + System.getProperty("file.separator") + filename);
+                                log.fine(newInstallationPath + System.getProperty("file.separator") + filename);
                                 String filePath = newInstallationPath + System.getProperty("file.separator") + filename
                                         + System.getProperty("file.separator") + "WEB-INF" + System.getProperty("file.separator");
                                 File versionFile = new File(filePath + "version.properties");
@@ -221,7 +223,7 @@ public class CommandHelper
                                 }
                                 if (filename.equalsIgnoreCase("ROOT"))
                                 {
-                                    log.debug("Reading ROOT module's version: " + filename);
+                                    log.fine("Reading ROOT module's version: " + filename);
                                     filePath = filePath + "classes";
                                     // System.getProperty("file.separator") + "classes";
                                     File rootVersionFile = new File(filePath, "version.properties");
@@ -276,14 +278,15 @@ public class CommandHelper
             {
                 if (changePermissions)
                 {
-                    log.info((Object) "Assigning all permissions to file");
+                    // log.info((Object) "Assigning all permissions to file");
                     Runtime.getRuntime().exec("chmod o+rwx " + localfile.getAbsolutePath()).destroy();
                     Runtime.getRuntime().exec("dos2unix " + localfile.getAbsolutePath()).destroy();
                 }
             }
             catch (Exception ex)
             {
-                log.error((Object) "Error while assinging permissions to file", (Throwable) ex);
+                log.log(Level.SEVERE,"Error while assigning permissions to file", ex);
+
             }
             return true;
         }
@@ -294,7 +297,7 @@ public class CommandHelper
                 localfile.delete();
             }
             backupFile.renameTo(localfile);
-            log.error((Object) ("Error in Saving the file " + e.getMessage()));
+            log.severe("Error in Saving the file " + e.getMessage());
             return false;
         }
     }
@@ -308,28 +311,28 @@ public class CommandHelper
             Properties propertiesFile = new Properties();
             propertiesFile.load(new FileInputStream(filePath));
             dataMap.put("module.name", checkIfNull(fileName));
-            log.debug("Value for module.name is : " + checkIfNull(fileName));
+            log.fine("Value for module.name is : " + checkIfNull(fileName));
             dataMap.put("module.name", checkIfNull(fileName));
             String lable = propertiesFile.getProperty("module.label");
-            log.debug("Value for module.label is : " + checkIfNull(lable));
+            log.fine("Value for module.label is : " + checkIfNull(lable));
             dataMap.put("module.label", checkIfNull(lable));
             String revision = propertiesFile.getProperty("module.revision");
-            log.debug("Value for module.revision is : " + checkIfNull(revision));
+            log.fine("Value for module.revision is : " + checkIfNull(revision));
             dataMap.put("module.revision", checkIfNull(revision));
             String branch = propertiesFile.getProperty("module.branch");
-            log.debug("Value for module.branch is : " + checkIfNull(branch));
+            log.fine("Value for module.branch is : " + checkIfNull(branch));
             dataMap.put("module.branch", checkIfNull(branch));
             String buildDate = propertiesFile.getProperty("build.date");
-            log.debug("Value for build.date is : " + checkIfNull(buildDate));
+            log.fine("Value for build.date is : " + checkIfNull(buildDate));
             dataMap.put("build.date", checkIfNull(buildDate));
         }
         catch (FileNotFoundException fnf)
         {
-            log.error("Cannot find the target file " + fnf.getMessage());
+            log.severe("Cannot find the target file " + fnf.getMessage());
         }
         catch (IOException io)
         {
-            log.error("Cannot find the target file " + io.getMessage());
+            log.severe("Cannot find the target file " + io.getMessage());
         }
         return dataMap;
     }
@@ -341,8 +344,8 @@ public class CommandHelper
         // backup old file and
         File localfile = new File(filePath);
         File backupFile = new File(localfile.getParent(), localfile.getName() + "_" + System.currentTimeMillis() + "_backup");
-        log.debug("Input contents are : " + contents);
-        log.debug("Input file: " + localfile);
+        log.fine("Input contents are : " + contents);
+        log.fine("Input file: " + localfile);
         try
         {
             if (localfile.exists())
@@ -367,7 +370,7 @@ public class CommandHelper
             }
             catch (Exception ex)
             {
-                log.error("Error while assinging permissions to file", ex);
+                log.severe("Error while assinging permissions to file"+ex.getMessage());
             }
             return true;
         }
@@ -376,7 +379,7 @@ public class CommandHelper
             if (localfile.exists())
                 localfile.delete();
             backupFile.renameTo(localfile);
-            log.error("Error in Saving the file " + e.getMessage());
+            log.severe("Error in Saving the file " + e.getMessage());
             return false;
         }
     }
@@ -420,7 +423,7 @@ public class CommandHelper
             if (!dontHavePermission)
             {
                 // if file read contents and add staring to map object
-                log.debug("Configuration to be queued is : " + fileContents);
+                log.fine("Configuration to be queued is : " + fileContents);
                 map.put("OPERATION_FILE_CONTENTS", fileContents);
                 getQueue().offer(map);
             }
@@ -432,7 +435,7 @@ public class CommandHelper
         }
         catch (Exception e)
         {
-            log.error("Error while Queuing the configuration " + e.getMessage());
+            log.severe("Error while Queuing the configuration " + e.getMessage());
             return false;
         }
         return true;
@@ -459,7 +462,7 @@ public class CommandHelper
             if (cmd.equals("Operation"))
             {
                 Map<String, String> resp = this.executeCommand(confObj);
-                log.debug("Command execution response " + resp);
+                log.fine("Command execution response " + resp);
             }
             else if (cmd.equals("Configuration"))
             {
@@ -492,7 +495,7 @@ public class CommandHelper
                             log.info("Command Execution Opereation");
                             Map<String, Object> opsMap = (Map<String, Object>) confObj.get("OPERATIONS_" + opsId);
                             Map<String, String> resp = this.executeCommand(opsMap);
-                            log.debug("Command execution response " + resp);
+                            log.fine("Command execution response " + resp);
                         }
                         Thread.sleep(1000 * 20);
                     }
@@ -506,7 +509,7 @@ public class CommandHelper
                 }
                 catch (Exception e)
                 {
-                    log.error(e);
+                    log.severe(e.getMessage());
                 }
             }
             else
@@ -523,7 +526,7 @@ public class CommandHelper
 
     public boolean isConfigurationUpdated(long configId)
     {
-        log.debug("Checking isupdated flag for configuration id: " + configId);
+        log.fine("Checking isupdated flag for configuration id: " + configId);
         try
         {
             boolean updated = config.getBoolean("conf." + configId);
@@ -533,7 +536,7 @@ public class CommandHelper
         }
         catch (Exception e)
         {
-            log.error("Error while checking isupdated flag for configuration id: " + configId);
+            log.severe("Error while checking isupdated flag for configuration id: " + configId);
             return false;
         }
     }
@@ -558,7 +561,7 @@ public class CommandHelper
             }
             catch (Exception e)
             {
-                log.error(e);
+                log.severe(e.getMessage());
                 contents.append(e.toString());
             }
         }
@@ -576,7 +579,7 @@ public class CommandHelper
         String licenseInfoPath = ConfigFileHelper.getConfigObj().getString("cm.license.infopath");
         String installPath = (String) map.get("NODETYPE_INSTALLATIONPATH");
         String line = null;
-        log.debug("Installation Path: " + installPath);
+        log.fine("Installation Path: " + installPath);
         BufferedReader reader = new BufferedReader(new StringReader(stream));
         FileWriter foutstream = new FileWriter(installPath + System.getProperty("file.separator") + licenseInfoPath);
         BufferedWriter out = new BufferedWriter(foutstream);
@@ -587,7 +590,7 @@ public class CommandHelper
         try
         {
             int i = 0;
-            log.debug("Reading and dividing the licence files");
+            log.fine("Reading and dividing the licence files");
             while ((line = reader.readLine()) != null)
             {
                 line = line.replaceAll("#", "");
@@ -607,25 +610,25 @@ public class CommandHelper
                     i++;
                     foutstreamsh.write("sed -i 's/.*" + "RegKey" + i + ".*/" + line + "/g' " + installPath + System.getProperty("file.separator")
                             + rbsfile + " \n");
-                    log.debug("Adding command to file updateLicense.sh : " + "sed -i 's/.*" + "RegKey" + i + ".*/" + line + "/g' " + installPath
+                    log.fine("Adding command to file updateLicense.sh : " + "sed -i 's/.*" + "RegKey" + i + ".*/" + line + "/g' " + installPath
                             + System.getProperty("file.separator") + rbsfile);
                 }
             }
             if (i < 2)
             {
                 statusCode = false;
-                log.error("Not a valid License file.");
+                log.severe("Not a valid License file.");
             }
             out.close();
             foutstreamsh.close();
             if (statusCode && commandFile.exists())
             {
                 BeanShellExecuter.getInstance().executeShell(installPath + System.getProperty("file.separator") + "updateLicense.sh");
-                log.debug("Deleting file : " + installPath + System.getProperty("file.separator") + "updateLicense.sh");
+                log.fine("Deleting file : " + installPath + System.getProperty("file.separator") + "updateLicense.sh");
                 commandFile.delete();
             }
             log.info("Calling RBS merge operation after updating the RBS conf file licence key");
-            log.debug("Executing the file 14MergeRBSConf.sh located at " + operationFileFolder + "14MergeRBSConf.sh");
+            log.fine("Executing the file 14MergeRBSConf.sh located at " + operationFileFolder + "14MergeRBSConf.sh");
             BeanShellExecuter.getInstance().executeShell(operationFileFolder + "14MergeRBSConf.sh");
             log.info("Calling RBS STOP Operation");
             BeanShellExecuter.getInstance().executeShell(installPath + System.getProperty("file.separator") + "rbsisp stopone rbsserver");
@@ -634,7 +637,7 @@ public class CommandHelper
         }
         catch (IOException ex)
         {
-            log.error(ex);
+            log.severe(ex.getMessage());
             statusCode = false;
             throw ex;
         }
@@ -653,7 +656,7 @@ public class CommandHelper
             }
             catch (IOException ignore)
             {
-                log.error(ignore);
+                log.severe(ignore.getMessage());
                 statusCode = false;
             }
         }
@@ -701,7 +704,7 @@ public class CommandHelper
         }
         catch (IOException ioe)
         {
-            log.error(ioe.getMessage());
+            log.severe(ioe.getMessage());
         }
     }
 }
