@@ -412,6 +412,7 @@ function validateAndGetSearchData(searchFordId, fromField, toField, daysToRestri
 	output['SEARCH_COLUMNS'] = columns;
 	output['SEARCH_VALUES'] = values;
 	output['SEARCH_CONDITIONS'] = conditions;
+	output['RESTRICT'] = !restrictionResult;	
 	return output;
 }
 function setDefaultSearchDate(searchFordId, fromField, toField,days){
