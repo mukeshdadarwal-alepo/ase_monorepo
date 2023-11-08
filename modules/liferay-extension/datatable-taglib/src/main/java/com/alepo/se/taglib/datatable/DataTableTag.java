@@ -789,6 +789,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 dateRestrictionBuffer.append("data['searchColumns'] = search['SEARCH_COLUMNS'];");
                 dateRestrictionBuffer.append("data['searchValues'] = search['SEARCH_VALUES'];");
                 dateRestrictionBuffer.append("data['searchConditions'] = search['SEARCH_CONDITIONS'];");
+                dateRestrictionBuffer.append("data['RESTRICT'] = search['RESTRICT'];");
                 dateRestrictionBuffer.append("data['DISPLAY_ALL']='false';");
             }
         }
