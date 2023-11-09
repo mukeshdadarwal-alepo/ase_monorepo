@@ -16,6 +16,8 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.pojo.Subsystem;
@@ -171,13 +173,37 @@ public class ProvisioningAdviceUtil
         try
         {
             DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
-            entityMap.put(Subscriber.class.getSimpleName(), context.getValue(Subscriber.class.getName()));
-            entityMap.put(SubscriberDetail.class.getSimpleName(), context.getValue(SubscriberDetail.class.getName()));
+            Subscriber subscriber = getSubscriberIfNotExistInContext(context, entityMap);
+            entityMap.put(Subscriber.class.getSimpleName(), subscriber);
+            entityMap.put(SubscriberDetail.class.getSimpleName(), getSubscriberDetailIfNotExistInContext(context, subscriber));
         }
         catch (Exception e)
         {
-            logger.debug("Error occurred while populateSubscriberData : " + e.getMessage());
+            logger.debug("Error occurred while populateSubscriberData , provisioning will not be succedded : " + e.getMessage());
         }
+    }
+
+
+    private static Subscriber getSubscriberIfNotExistInContext(DelegateContext context, Map<String, Object> entityMap) throws PortalException
+    {
+        Subscriber subscriber = (Subscriber) context.getValue(Subscriber.class.getName());
+        if (subscriber == null)
+        {
+            ServicesTransactions servicesTransactions = (ServicesTransactions) entityMap.get(ServicesTransactions.class.getSimpleName());
+            subscriber = SubscriberLocalServiceUtil.getSubscriber(servicesTransactions.getUserIndex());
+        }
+        return subscriber;
+    }
+
+
+    private static Object getSubscriberDetailIfNotExistInContext(DelegateContext context, Subscriber subscriber) throws PortalException
+    {
+        SubscriberDetail subscriberDetail = (SubscriberDetail) context.getValue(SubscriberDetail.class.getName());
+        if (subscriberDetail == null)
+        {
+            subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+        }
+        return subscriberDetail;
     }
 
 
