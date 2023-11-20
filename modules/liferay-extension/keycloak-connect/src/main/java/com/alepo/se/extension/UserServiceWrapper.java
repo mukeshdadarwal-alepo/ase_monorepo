@@ -2,6 +2,11 @@ package com.alepo.se.extension;
 
 import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
+import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadObject;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -13,8 +18,15 @@ import com.liferay.portal.kernel.service.UserLocalService;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceWrapper;
 
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ThreadFactory;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
@@ -59,6 +71,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(1, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -85,6 +105,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(1, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -104,6 +132,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(1, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (RuntimeException e)
@@ -129,6 +165,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
             SystemUserExtended extendedUser = null;
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(1, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "addUserWithWorkflow", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (RuntimeException e)
@@ -154,6 +198,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
                     groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
             KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(2, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -181,6 +233,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
                     twitterSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
             KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(2, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -188,7 +248,6 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             throw e;
         }
     }
-    
     
     @Override
     public User updatePassword(long userId, String password1, String password2, boolean passwordReset)
@@ -200,6 +259,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = UserLocalServiceUtil.getUser(userId);
             KeycloakUtil.getInstance().changePassword(user, password1, false);
             user = super.updatePassword(userId, password1, password2, passwordReset);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(2, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updatePassword", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -217,6 +284,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             _logger.trace("UserServiceWrapper.deleteUser ");
             User user = super.deleteUser(userId);
             KeycloakUtil.getInstance().deleteUser(user);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(3, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "deleteUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -234,6 +309,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             _logger.trace("UserServiceWrapper.deleteUser ");
             user = super.deleteUser(user);
             KeycloakUtil.getInstance().deleteUser(user);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(3, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "deleteUser", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -251,6 +334,14 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.updateStatus(userId, status, serviceContext);
             boolean isActive = status == 0 ? true : false;
             KeycloakUtil.getInstance().updateUserStatus(user, isActive);
+            //
+            AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
+            threadObect.add(Map.of(2, user));
+            Map<String, String> dummyMap = new HashMap<String, String>();
+            List<String> dummyList = new ArrayList<>();
+            Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updateStatus", MDCHelper.get("RequestId"), dummyMap,
+                    UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
+            executor.execute(thread);
             return user;
         }
         catch (PortalException e)
@@ -258,4 +349,20 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             throw e;
         }
     }
+
+    private static class AsyncThreadFactory implements ThreadFactory
+    {
+
+        /** The integer. */
+        private final AtomicInteger integer = new AtomicInteger(1);
+
+
+        @Override
+        public Thread newThread(Runnable runnable)
+        {
+            return new Thread(runnable, Thread.currentThread().getName() + "SystemUser-AuditTrail-Thread-" + integer.getAndIncrement());
+        }
+    }
+
+    private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
 }
