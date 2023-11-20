@@ -597,11 +597,11 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         catch (PortalException e)
         {
-            logger.trace("DataTable" + e.getMessage(), e);
+            logger.trace("DataTable" + e.getMessage());
         }
         catch (SystemException e)
         {
-            logger.trace("DataTable" + e.getMessage(), e);
+            logger.trace("DataTable" + e.getMessage());
         }
         return null;
     }
