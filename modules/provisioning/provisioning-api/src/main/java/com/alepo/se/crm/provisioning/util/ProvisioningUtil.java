@@ -135,10 +135,10 @@ public class ProvisioningUtil
                     commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
                 case ProvisioningConstants.SERVICESONUPDATECOMMAND :
-                    commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                    commandFileName = service.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
                 case ProvisioningConstants.SERVICESONREMOVECOMMAND :
-                    commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                    commandFileName = service.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
             }
         }
