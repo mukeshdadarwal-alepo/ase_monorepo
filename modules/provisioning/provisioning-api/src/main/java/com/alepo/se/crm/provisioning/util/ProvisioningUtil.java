@@ -55,6 +55,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentHashMap;
@@ -134,10 +135,10 @@ public class ProvisioningUtil
                     commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
                 case ProvisioningConstants.SERVICESONUPDATECOMMAND :
-                    commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                    commandFileName = service.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
                 case ProvisioningConstants.SERVICESONREMOVECOMMAND :
-                    commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                    commandFileName = service.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName());
                     break;
             }
         }
@@ -404,19 +405,26 @@ public class ProvisioningUtil
             String operationName) throws PortalException, SystemException
     {
         Map<String, String> provisioningParameterMap = new LinkedHashMap<>();
-        Subscriber subscriber = (Subscriber) entityMap.get(Subscriber.class.getSimpleName());
+        if (entityMap.size() > 0)
+        {
+            Subscriber subscriber = (Subscriber) entityMap.get(Subscriber.class.getSimpleName());
+            provisioningParameterMap.put("SUBSCRIBERSTATE", subscriber.getState().toString());
+            provisioningParameterMap.put("SUBSCRIBERID", subscriber.getSubscriberId());
+            provisioningParameterMap.put("USERID", subscriber.getSubscriberId());
+        }
         provisioningParameterMap.put("OPERATIONNAME", operationName);
-        provisioningParameterMap.put("SUBSCRIBERSTATE", subscriber.getState().toString());
         provisioningParameterMap.put("PROVISIONING_HOOK", provisioningHook);
-        provisioningParameterMap.put("SUBSCRIBERID", subscriber.getSubscriberId());
-        provisioningParameterMap.put("USERID", subscriber.getSubscriberId());
-        provisioningParameterMap.put(ProvisioningConstants.SERVICETRANSACTIONINDEX,
-                String.valueOf(servicesTransactions.getServiceTransactionIndex()));
-        provisioningParameterMap.put(ProvisioningConstants.SERVICESINDEX, String.valueOf(servicesTransactions.getServiceIndex()));
-        provisioningParameterMap.put(ProvisioningConstants.SERVICESTATE, String.valueOf(servicesTransactions.getState()));
-        provisioningParameterMap.put(ProvisioningConstants.SERVICETYPE, String.valueOf(servicesTransactions.fetchService().getServiceType()));
-        provisioningParameterMap.put(ProvisioningConstants.SERVICENAME, String.valueOf(servicesTransactions.fetchService().getServiceName()));
-        provisioningParameterMap.put(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX, String.valueOf(servicesTransactions.getLastHistoryIndex()));
+        if (Objects.nonNull(servicesTransactions))
+        {
+            provisioningParameterMap.put(ProvisioningConstants.SERVICETRANSACTIONINDEX,
+                    String.valueOf(servicesTransactions.getServiceTransactionIndex()));
+            provisioningParameterMap.put(ProvisioningConstants.SERVICESINDEX, String.valueOf(servicesTransactions.getServiceIndex()));
+            provisioningParameterMap.put(ProvisioningConstants.SERVICESTATE, String.valueOf(servicesTransactions.getState()));
+            provisioningParameterMap.put(ProvisioningConstants.SERVICETYPE, String.valueOf(servicesTransactions.fetchService().getServiceType()));
+            provisioningParameterMap.put(ProvisioningConstants.SERVICENAME, String.valueOf(servicesTransactions.fetchService().getServiceName()));
+            provisioningParameterMap.put(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX,
+                    String.valueOf(servicesTransactions.getLastHistoryIndex()));
+        }
         return provisioningParameterMap;
     }
 

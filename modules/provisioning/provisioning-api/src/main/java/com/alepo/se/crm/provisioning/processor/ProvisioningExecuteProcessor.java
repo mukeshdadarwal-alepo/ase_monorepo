@@ -41,9 +41,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
+import org.json.JSONObject;
 
 
 // TODO: Auto-generated Javadoc
@@ -270,32 +272,49 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
         //
         ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName());
+        ProvisioningCommandVO provisioningCommandVO = null;
+        ServicesTransactions servicesTransactions = null;
         // Create provisioning command
-        ServicesTransactions servicesTransactions = ServicesTransactionsLocalServiceUtil
-                .getServicesTransactions(provisioningLog.getServiceTransactionIndex());
+        int serviceIndex = 0;
+        try
+        {
+            servicesTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(provisioningLog.getServiceTransactionIndex());
+            serviceIndex = servicesTransactions.getServiceIndex();
+        }
+        catch (Exception e)
+        {
+            JSONObject jsonObject = new JSONObject(provisioningLog.getCommand());
+            serviceIndex = GetterUtil.getInteger(jsonObject.getString("servicesIndex"));
+        }
         //
-        String scriptFilePath = util.getScriptFilePath(servicesTransactions.getServiceIndex());
+        String scriptFilePath = util.getScriptFilePath(serviceIndex);
         // Get service parameter list
-        List<ServiceParameters> serviceParametersList = ServiceParametersLocalServiceUtil.getAllParameters(servicesTransactions.getServiceIndex(),
-                servicesTransactions.getServiceOptionIndex());
-        //
         Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
-        entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
-        // Add subscriber to context
-        Subscriber subscriber = util.addSubscriberToContext(provisioningLog.getUserIndex(), entityMap);
+        List<ServiceParameters> serviceParametersList = null;
         // Create default required parameter map to context
         Map<String, String> provisioningParameterMap = new LinkedHashMap<>();
         provisioningParameterMap = util.addRequiredParametersToContext(entityMap, servicesTransactions, provisioningLog.getOperationName());
-        // Add external system identifier to context
-        util.addExternalSystemIdentifierToContextIfExists(servicesTransactions.getServiceTransactionIndex(), provisioningParameterMap);
-        // Add parent Subscriber to context
-        util.addParentSubscriberIDsToContextIfExists(subscriber, entityMap, provisioningParameterMap);
+        if (Objects.nonNull(servicesTransactions))
+        {
+            serviceParametersList = ServiceParametersLocalServiceUtil.getAllParameters(servicesTransactions.getServiceIndex(),
+                    servicesTransactions.getServiceOptionIndex());
+            entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
+            // Add subscriber to context
+            Subscriber subscriber = util.addSubscriberToContext(provisioningLog.getUserIndex(), entityMap);
+            // Add parent Subscriber to context
+            util.addParentSubscriberIDsToContextIfExists(subscriber, entityMap, provisioningParameterMap);
+        }
         //
-        util.populateEntityMap(entityMap, provisioningParameterMap, serviceParametersList);
+        // Add external system identifier to context
+        util.addExternalSystemIdentifierToContextIfExists(provisioningLog.getServiceTransactionIndex(), provisioningParameterMap);
+        //
+        if (Objects.nonNull(serviceParametersList))
+            util.populateEntityMap(entityMap, provisioningParameterMap, serviceParametersList);
         if (httpRequestParameterMap.size() == 0)
         {
             // Forcefully transformServiceParameters as this is the retry call
-            util.transformServiceParameters(provisioningTarget, entityMap, provisioningParameterMap, serviceParametersList, true);
+            if (Objects.nonNull(serviceParametersList))
+                util.transformServiceParameters(provisioningTarget, entityMap, provisioningParameterMap, serviceParametersList, true);
         }
         else
         {
@@ -303,8 +322,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             provisioningParameterMap.putAll(httpRequestParameterMap);
         }
         //
-        ProvisioningCommandVO provisioningCommandVO = createProvisioningCommandVOForRetry(provisioningTarget, provisioningLog,
-                provisioningParameterMap, scriptFilePath);
+        provisioningCommandVO = createProvisioningCommandVOForRetry(provisioningTarget, provisioningLog, provisioningParameterMap, scriptFilePath);
         // As this is the manual retry request, we are setting it as sync forcefully.
         IExecutor executor = ExecutorFactory.getInstance(false);
         executor.execute(provisioningCommandVO);
