@@ -10,6 +10,7 @@ dependencies {
 	//
 	compileOnly project(":modules:administrator:administrator-api")
 	compileOnly project(":modules:utils")
+	compileOnly project(":modules:reports:reports-api")
 	compileOnly 'commons-io:commons-io:2.8.0'
 	//
 	extraLibs fileTree("./libs") {include "*.jar"}

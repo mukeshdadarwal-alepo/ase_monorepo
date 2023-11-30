@@ -24,9 +24,6 @@ import org.eclipse.birt.report.engine.api.IReportEngine;
 import org.eclipse.birt.report.engine.api.IReportEngineFactory;
 
 
-
-
-
 public class BirtEngine
 {
 
@@ -69,8 +66,7 @@ public class BirtEngine
                     level = Level.FINER;
                 if (log.isTraceEnabled())
                     level = Level.ALL;
-                config.setLogConfig(System.getProperty("catalina.base") + File.separator + "logs" + File.separator
-                        + "reports", level);
+                config.setLogConfig(System.getProperty("catalina.base") + File.separator + "logs" + File.separator + "reports", level);
             }
             config.setEngineHome("");
             config.setEngineHome(System.getProperty("catalina.base") + "/webapps/ROOT/platform");
@@ -89,8 +85,7 @@ public class BirtEngine
             {
                 e.printStackTrace();
             }
-            IReportEngineFactory factory = (IReportEngineFactory) Platform
-                    .createFactoryObject(IReportEngineFactory.EXTENSION_REPORT_ENGINE_FACTORY);
+            IReportEngineFactory factory = (IReportEngineFactory) Platform.createFactoryObject(IReportEngineFactory.EXTENSION_REPORT_ENGINE_FACTORY);
             birtEngine = factory.createReportEngine(config);
         }
         return birtEngine;
@@ -186,8 +181,7 @@ public class BirtEngine
 
     private static String[] toArray(String parameter)
     {
-        String[] valueArray =
-            {parameter};
+        String[] valueArray = {parameter};
         return valueArray;
     }
 }

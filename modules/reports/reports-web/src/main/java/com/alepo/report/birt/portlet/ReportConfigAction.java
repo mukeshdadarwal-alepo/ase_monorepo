@@ -1,10 +1,16 @@
 package com.alepo.report.birt.portlet;
 
+import com.alepo.report.birt.model.ReportRoleMapping;
+import com.alepo.report.birt.model.Reports;
+import com.alepo.report.birt.service.ReportRoleMappingLocalServiceUtil;
+import com.alepo.report.birt.service.ReportsLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -12,6 +18,7 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.File;
@@ -31,7 +38,7 @@ public class ReportConfigAction extends GenericPortlet
 
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
-        String cmd = req.getParameter("CMD");
+        String cmd = ParamUtil.getString(req, StringPoolExt.CMD);
         ActionResponseClass actionResponseClass = new ActionResponseClass();
         if (cmd != null && cmd.equals("saveReport"))
         {
@@ -55,7 +62,7 @@ public class ReportConfigAction extends GenericPortlet
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         parameterMap.putAll(req.getParameterMap());
         String message = "";
-        Reports report = new ReportsImpl();
+        Reports report = ReportsLocalServiceUtil.createReports(0L);
         File rptDestFile = null;
         File rptsource = null;
         try
@@ -77,7 +84,7 @@ public class ReportConfigAction extends GenericPortlet
             String rptFileName = uploadRequest.getFileName("rptFileName");
             rptDestFile = new File(reportFilePath + rptFileName.toLowerCase());
             String reportName = parameterMap.get("reportLanguageKey")[0];
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(Reports.class);
+            DynamicQuery query = ReportsLocalServiceUtil.dynamicQuery();
             List<Object> reportsList = ReportsLocalServiceUtil.dynamicQuery(query);
             for (Object obj : reportsList)
             {
@@ -118,10 +125,8 @@ public class ReportConfigAction extends GenericPortlet
             report.setRptFileName(rptFileName);
             report.setIconPath(iconDestFile.getName());
             report.setTabLanguageKey(parameterMap.get("tabLanguageKey")[0]);
-            String loggedInUser = PortalUtil.getHttpServletRequest(req).getSession().getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)
-                    + StringPool.BLANK;
             report.setEnabled(GetterUtil.getBoolean(parameterMap.get("enabled")[0]));
-            report.setLastUpdatedBy(loggedInUser);
+            report.setLastUpdatedBy(String.valueOf(UserObjectThreadLocal.getObject().getUser().getUserId()));
             report.setLastUpdatedOn(new Date());
             ReportsLocalServiceUtil.addReports(report);
             if (parameterMap.get("liferayRoleId") != null)
@@ -131,7 +136,7 @@ public class ReportConfigAction extends GenericPortlet
                     if (!roleId.equalsIgnoreCase(""))
                     {
                         logger.info("roleId >> " + roleId);
-                        ReportRoleMapping roleMapping = new ReportRoleMappingImpl();
+                        ReportRoleMapping roleMapping = ReportRoleMappingLocalServiceUtil.createReportRoleMapping(0L);
                         roleMapping.setPrimaryKey(CounterLocalServiceUtil.increment(ReportRoleMapping.class.getName()));
                         roleMapping.setRoleId(GetterUtil.getLong(roleId));
                         roleMapping.setReportIndex(reportIndex);
@@ -225,14 +230,14 @@ public class ReportConfigAction extends GenericPortlet
                 }
             }
             String reportName = parameterMap.get("reportLanguageKey")[0];
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(Reports.class).add(RestrictionsFactoryUtil.eq("reportLanguageKey", reportName));
+            DynamicQuery query = ReportsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("reportLanguageKey", reportName));
             List<Object> reportsList = ReportsLocalServiceUtil.dynamicQuery(query);
             if (reportsList.size() != 0)
             {
                 for (Object obj : reportsList)
                 {
                     Reports rpt = (Reports) obj;
-                    if (!rpt.getReportIndex().equals(report.getReportIndex()) && rpt.getReportLanguageKey().equals(reportName))
+                    if (rpt.getReportIndex() != report.getReportIndex() && rpt.getReportLanguageKey().equals(reportName))
                         throw new AlepoCustomException("Report with this name already exists!");
                 }
             }
@@ -263,9 +268,7 @@ public class ReportConfigAction extends GenericPortlet
             }
             report.setReportLanguageKey(reportName);
             report.setTabLanguageKey(parameterMap.get("tabLanguageKey")[0]);
-            String loggedInUser = PortalUtil.getHttpServletRequest(req).getSession().getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)
-                    + StringPool.BLANK;
-            report.setLastUpdatedBy(loggedInUser);
+            report.setLastUpdatedBy(String.valueOf(UserObjectThreadLocal.getObject().getUser().getUserId()));
             report.setLastUpdatedOn(new Date());
             report.setEnabled(GetterUtil.getBoolean(parameterMap.get("enabled")[0]));
             ReportsLocalServiceUtil.updateReports(report);
@@ -277,7 +280,7 @@ public class ReportConfigAction extends GenericPortlet
                 {
                     if (!roleId.equalsIgnoreCase(""))
                     {
-                        ReportRoleMapping roleMapping = new ReportRoleMappingImpl();
+                        ReportRoleMapping roleMapping = ReportRoleMappingLocalServiceUtil.createReportRoleMapping(0L);
                         roleMapping.setPrimaryKey(CounterLocalServiceUtil.increment(ReportRoleMapping.class.getName()));
                         roleMapping.setRoleId(GetterUtil.getLong(roleId));
                         roleMapping.setReportIndex(report.getReportIndex());
@@ -325,7 +328,7 @@ public class ReportConfigAction extends GenericPortlet
         logger.debug("In deleteReports action of ReportConfigAction .....");
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         parameterMap.putAll(req.getParameterMap());
-        String[] pKeysDelete = req.getParameterValues("deleteItem");
+        String[] pKeysDelete = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
         String message = "";
         int successCount = 0, failureCount = 0;
         try
@@ -378,7 +381,7 @@ public class ReportConfigAction extends GenericPortlet
     {
         try
         {
-            DynamicQuery deleteQuery = DynamicQueryFactoryUtil.forClass(ReportRoleMapping.class)
+            DynamicQuery deleteQuery = ReportRoleMappingLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("reportIndex").eq(reportIndex));
             List<Object> deleteRoleMapping = ReportRoleMappingLocalServiceUtil.dynamicQuery(deleteQuery);
             for (Object deleteRoleMappingObj : deleteRoleMapping)
