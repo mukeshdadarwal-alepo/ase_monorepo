@@ -1,0 +1,4 @@
+Bundle-Name: reports-web
+Bundle-SymbolicName: com.alepo.report.birt
+Bundle-Version: 1.0.0
+Export-Package: com.alepo.report.birt.constants
