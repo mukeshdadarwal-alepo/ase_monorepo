@@ -63,6 +63,7 @@ public class ScriptExecutor
     private Long subscriberIndex;
     private static Map<String, ExecutionInstance> executors = new HashMap<String, ExecutionInstance>();
     private static Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
+    private int retryInterval = GetterUtil.getInteger(provisionConfMap.get("retryInterval"), 200);
     String scriptFilePath;
     Date currentDate;
 
@@ -110,24 +111,9 @@ public class ScriptExecutor
             this.setOperationName(provisioningCommandVO.getOperationName());
             this.setSubscriberIndex(provisioningCommandVO.getSubscriberIndex());
             //
-            SoapResponse soapResponse = executeScript(provisioningCommandVO);
-            statusCode = soapResponse.getStatusCode();
-            statusMessage = soapResponse.getStatusMessage();
-            //
-            jobName = soapResponse.getKeyparamMap().containsKey("jobName")
-                    ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
-                    : StringPool.BLANK;
-            boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
-            if (statusCode == 0 && deleteLogOnSuccess)
-            {
-                // In case of success no need to keep log
-                ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
-                        provisioningCommandVO.getDateOfProvisioning().getTime());
-            }
-            else
-            {
-                ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, this.currentDate);
-            }
+            int retryCount = 0;
+            int maxRetryCount = GetterUtil.getInteger(provisionConfMap.get("maxRetryCount"), 3);
+            extecuteScriptOrRetry(provisioningCommandVO, statusCode, statusMessage, jobName, retryCount, maxRetryCount);
         }
         catch (PortalException ex)
         {
@@ -138,6 +124,42 @@ public class ScriptExecutor
             logger.error("Error while executing provionining");
             logger.error(ex.getMessage());
             logger.debug(ex);
+        }
+    }
+
+
+    private void extecuteScriptOrRetry(ProvisioningCommandVO provisioningCommandVO, long statusCode, String statusMessage, String jobName,
+            int retryCount, int maxRetryCount) throws SystemException, PortalException
+    {
+        SoapResponse soapResponse = executeScript(provisioningCommandVO);
+        statusCode = soapResponse.getStatusCode();
+        statusMessage = soapResponse.getStatusMessage();
+        //
+        jobName = soapResponse.getKeyparamMap().containsKey("jobName")
+                ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
+                : StringPool.BLANK;
+        boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
+        if (statusCode == 0 && deleteLogOnSuccess)
+        {
+            // In case of success no need to keep log
+            ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
+                    provisioningCommandVO.getDateOfProvisioning().getTime());
+        }
+        else
+        {
+            if (retryCount < maxRetryCount)
+            {
+                try
+                {
+                    Thread.sleep(retryInterval);
+                }
+                catch (InterruptedException e)
+                {
+                    e.printStackTrace();
+                }
+                extecuteScriptOrRetry(provisioningCommandVO, statusCode, statusMessage, jobName, ++retryCount, maxRetryCount);
+            }
+            ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, this.currentDate);
         }
     }
 
