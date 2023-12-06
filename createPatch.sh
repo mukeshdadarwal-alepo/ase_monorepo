@@ -1,6 +1,7 @@
 #!/bin/bash
 RED='\033[0;31m'
 GREEN='\033[0;32m'
+ORANGE='\033[0;33m'
 NC='\033[0m' # No Color
 PRODUCT=$1
 DBVENDOR=$2
@@ -130,12 +131,9 @@ for module in "${moduleList[@]}"; do
                                                 echo "${TOMCAT_VERSION}/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
 												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
 										elif [[ $changedFile == *.lar ]];then
-                                                printf "LAR file changed : $changedFile \n"
-                                                mkdir -p $PATCH_LAR
 												FILE_NAME=$(basename $changedFile)
-                                                printf "Copying file $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/menu/${GREEN}$FILE_NAME${NC} $PATCH_LAR/ \n"
-                                                cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/menu/$FILE_NAME $PATCH_LAR/
-                                                echo "${TOMCAT_VERSION}/conf/ase/menu/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
+                                                printf "LAR file changed : ${GREEN}$FILE_NAME${NC} \n"
+                                                printf "${ORANGE}There is change in LAR file, provide it separately as manual import of LAR is needed. Hence excluding it from patch tar file${NC} \n"
 												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
 										elif [[ $changedFile == *beforesc.txt || $changedFile == *aftersc.txt ]];then
                                                 printf "Event Script file changed : $changedFile \n"
