@@ -120,7 +120,7 @@ for module in "${moduleList[@]}"; do
                                                 printf "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR/${GREEN}$FILE_NAME${NC} $PATCH_PIPELINE/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/pipeline/$DBVENDOR/$FILE_NAME $PATCH_PIPELINE/
                                                 echo "${TOMCAT_VERSION}/conf/ase/pipeline/$DBVENDOR/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
-												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					        printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
                                         elif [[ $changedFile == *.properties && $changedFile == *content*  ]];then
                                                 printf "prop file changed : $changedFile \n"
                                                 mkdir -p $PATCH_CONTENT
@@ -129,28 +129,28 @@ for module in "${moduleList[@]}"; do
                                                 printf "Copying files $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/${GREEN}$FILE_NAME${NC} $PATCH_CONTENT/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME $PATCH_CONTENT/
                                                 echo "${TOMCAT_VERSION}/webapps/ROOT/WEB-INF/classes/content/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
-												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
-										elif [[ $changedFile == *.lar ]];then
-												FILE_NAME=$(basename $changedFile)
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *.lar ]];then
+						FILE_NAME=$(basename $changedFile)
                                                 printf "LAR file changed : ${GREEN}$FILE_NAME${NC} \n"
                                                 printf "${ORANGE}There is change in LAR file, provide it separately as manual import of LAR is needed. Hence excluding it from patch tar file${NC} \n"
-												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
-										elif [[ $changedFile == *beforesc.txt || $changedFile == *aftersc.txt ]];then
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *beforesc.txt || $changedFile == *aftersc.txt ]];then
                                                 printf "Event Script file changed : $changedFile \n"
                                                 mkdir -p $PATCH_EVENT_SCRIPT
-												FILE_NAME=$(basename $changedFile)
+						FILE_NAME=$(basename $changedFile)
                                                 printf "Copying file $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/scripts/${GREEN}$FILE_NAME${NC} $PATCH_EVENT_SCRIPT/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/scripts/$FILE_NAME $PATCH_EVENT_SCRIPT/
                                                 echo "${TOMCAT_VERSION}/conf/ase/scripts/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
-												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
-										elif [[ $changedFile == *.bsh ]];then
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+					elif [[ $changedFile == *.bsh ]];then
                                                 printf "Provisioning Script file changed : $changedFile \n"
                                                 mkdir -p $PATCH_PROV_SCRIPT
-												FILE_NAME=$(basename $changedFile)
+						FILE_NAME=$(basename $changedFile)
                                                 printf "Copying file $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script/${GREEN}$FILE_NAME${NC} $PATCH_PROV_SCRIPT/ \n"
                                                 cp $BUILD_DIST_PATH/$TOMCAT_VERSION/conf/ase/templates/provisioning_script/$FILE_NAME $PATCH_PROV_SCRIPT/
                                                 echo "${TOMCAT_VERSION}/conf/ase/templates/provisioning_script/$FILE_NAME" >> $PATCH_PATH/backup-file-list.txt
-												printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
+						printf "${GREEN}-------------------------------------------------------------------------------------------------------------------------------${NC} \n"
                                         fi
                                 fi
                         else
