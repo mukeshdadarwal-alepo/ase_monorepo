@@ -4,7 +4,7 @@
 <service-builder dependency-injector="ds" package-path="com.alepo.se.crm.pc">
 	<namespace>productcatalog</namespace>
 	<entity name="DiscountPolicies" table="discountpolicies" local-service="true" cache-enabled="true">
-		<column name="discountPolicyIndex" type="Long" primary="true" db-name="DiscountPolicyIndex" />
+		<column name="discountPolicyIndex" type="long" primary="true" db-name="DiscountPolicyIndex" />
 		<column name="discountPolicyName" type="String" db-name="DiscountPolicyName" />
 		<column name="active" type="boolean" db-name="Active" />
 		<column name="description" type="String" db-name="Description" />
@@ -34,7 +34,7 @@
 
 	<entity name="TaxTypes" table="taxtypes" local-service="true"
 		cache-enabled="true">
-		<column name="taxTypeIndex" type="Long" primary="true" db-name="TaxTypeIndex" /> <!--Not Null -->
+		<column name="taxTypeIndex" type="long" primary="true" db-name="TaxTypeIndex" /> <!--Not Null -->
 		<column name="name" type="String" db-name="Name" />  <!--Not Null -->
 		<column name="state" type="String" db-name="State" />
 		<column name="taxOneDesc" type="String" db-name="Tax1Desc"
@@ -58,7 +58,7 @@
 		</finder>
 	</entity>
 	<entity name="BillingPolicy" table="billingPolicies" local-service="true" cache-enabled="true">
-		<column name="billingPolicyIndex" type="Long" primary="true" />
+		<column name="billingPolicyIndex" type="long" primary="true" />
 		<column name="billingPolicyName" type="String" />
 		<column name="description" type="String" />
 		<column name="isWithdrawn" type="boolean" />
@@ -111,7 +111,7 @@
 	</entity>
 	<entity name="Plan" table="plans" local-service="true"
 		cache-enabled="true">
-		<column name="planIndex" type="Long" primary="true" />
+		<column name="planIndex" type="long" primary="true" />
 		<column name="planName" type="String" />
 		<column name="description" type="String" />
 		<column name="billingPolicyIndex" type="long" />
@@ -223,7 +223,7 @@
 	</entity>
 	<entity name="PromotionalOffer" table="promotionalOffer"
 		local-service="true" cache-enabled="true">
-		<column name="promotionalOfferIndex" type="Long" primary="true"
+		<column name="promotionalOfferIndex" type="long" primary="true"
 			db-name="PromotionalOfferIndex" />
 		<column name="promotionalOfferName" type="String" db-name="PromotionalOfferName" />
 		<column name="offerDescription" type="String" db-name="OfferDescription" />
@@ -237,7 +237,7 @@
 	</entity>
 	<entity name="Services" table="services" local-service="true"
 		cache-enabled="true">
-		<column name="serviceIndex" type="Long" primary="true" db-name="ServiceIndex" />
+		<column name="serviceIndex" type="long" primary="true" db-name="ServiceIndex" />
 		<column name="serviceName" type="String" db-name="ServiceName" />
 		<column name="description" type="String" db-name="Description" />
 		<column name="serviceType" type="int" db-name="ServiceType" />
@@ -259,7 +259,7 @@
 	</entity>
 	<entity name="ServiceParameters" table="ServiceParameters"
 		local-service="true" cache-enabled="true">
-		<column name="serviceParameterIndex" type="Long" primary="true" />
+		<column name="serviceParameterIndex" type="long" primary="true" />
 		<column name="serviceIndex" type="int" />
 		<column name="serviceOptionIndex" type="int" />
 		<column name="eventType" type="int" />
@@ -296,8 +296,7 @@
 		<finder name="ServiceAndOptionIndex" return-type="ServiceParameters">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionIndex" />
-			<finder-column name="serviceTransactionColumn"
-				comparator="LIKE" />
+			<finder-column name="serviceTransactionColumn"/>
 		</finder>
 		<finder name="InventoryType" return-type="Collection">
 			<finder-column name="inventoryTypeIndex" />
@@ -312,7 +311,7 @@
 	</entity>
 	<entity name="ServiceOptions" table="serviceoptions"
 		local-service="true" cache-enabled="true">
-		<column name="serviceOptionIndex" type="Long" primary="true"
+		<column name="serviceOptionIndex" type="long" primary="true"
 			db-name="ServiceOptionIndex" />
 		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
 		<column name="active" type="boolean" db-name="Active" />
@@ -399,7 +398,7 @@
 	
 	<entity name="CreditTransferPolicy" table="creditTransferPolicy"
 		local-service="true" cache-enabled="true">
-		<column name="creditTransferPolicyIndex" type="Long" primary="true"
+		<column name="creditTransferPolicyIndex" type="long" primary="true"
 			db-name="CreditTransferPolicyIndex" />
 		<column name="policyName" type="String" 
 			db-name="PolicyName" />
@@ -425,7 +424,7 @@
 	
 	<entity name="CreditTransferLimits" table="creditTransferLimits"
 		local-service="true" cache-enabled="true">
-		<column name="creditTransferLimitIndex" type="Long" primary="true" db-name="CREDITTRANSFERLIMITINDEX" />
+		<column name="creditTransferLimitIndex" type="long" primary="true" db-name="CREDITTRANSFERLIMITINDEX" />
 		<column name="creditTransferPolicyIndex" type="Long" db-name="CREDITTRANSFERPOLICYINDEX" />
 		<column name="bankTypeIndex" type="Long" db-name="BANKTYPEINDEX" />
 		<column name="limitType" type="Integer" db-name="LIMITTYPE" />
@@ -478,7 +477,7 @@
 	</entity>
 	<entity name="ProductLocation" table="productLocation"
 		local-service="true" cache-enabled="true">
-		<column name="productlocationindex" type="Long" primary="true"
+		<column name="productlocationindex" type="long" primary="true"
 			db-name="productlocationindex" />
 		<column name="planIndex" type="Long" db-name="PlanIndex" />
 		<column name="locationIndex" type="int" db-name="locationIndex" />
@@ -652,7 +651,7 @@
 	</entity>
 	
 	<entity name="ServiceOptionsFees" table="serviceOptionsFees" local-service="true" cache-enabled="true">
-		<column name="serviceOptionFeeIndex" type="Long" primary="true" db-name="ServiceOptionFeeIndex"/>
+		<column name="serviceOptionFeeIndex" type="long" primary="true" db-name="ServiceOptionFeeIndex"/>
 		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex"/>
 		<column name="feeTypeIndex" type="long" db-name="FeeTypeIndex"></column>
 		<column name="feeType" type="boolean" db-name="FeeType"></column>
