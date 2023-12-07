@@ -1,0 +1,10 @@
+Bundle-Name: product-catalog-api
+Bundle-SymbolicName: com.alepo.se.crm.pc.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.pc.exception,\
+	com.alepo.se.crm.pc.model,\
+	com.alepo.se.crm.pc.service,\
+	com.alepo.se.crm.pc.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../product-catalog-service/service.xml

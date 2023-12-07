@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:product-catalog:product-catalog-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../product-catalog-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.pc"
