@@ -1,0 +1,81 @@
+<%@ include file="../../init.jsp"%>
+
+<%
+	String strutsPath = "/ase/products_action";
+	String checkbox = "<input type='checkbox' name='check' onClick=" + 
+	"checkAll(this,'associateItem','associateContract-button');></input>";
+	
+	PortletURL associateContractURL = renderResponse.createActionURL();
+	associateContractURL.setParameter("struts_action", strutsPath);
+	associateContractURL.setParameter("CMD", "associateContract");
+	associateContractURL.setParameter("planIndex", "PLAN_INDEX");
+	associateContractURL.setParameter("ENTITY", PlanContractMapping.class.getName());
+%>
+<script type="text/javascript">
+	jQuery(document).ready(function() 
+	{
+		jQuery("#accordion").accordion({
+			header : 'h5',
+			autoHeight : false,
+			collapsible: true,
+		});
+		
+		$('input[name=check]').click(function () 
+		{
+		    if($("input[name=check]").is(':checked')){
+		        $('#associateContract-button').show();
+		    }else{
+		        $('#associateContract-button').hide();
+		    }
+		});
+	});
+	
+	function onSuccessExecute(data)
+	{
+		oTableAvailableContract.fnDraw(true);
+		oTablePlanContract.fnDraw(true);
+	}
+	
+	function availableContract(searchFormId,aoData)
+	{
+		var planindex=$('#planIndex').val();
+		if(planindex != '')
+		{
+			aoData.push({ 'name':'appFilter','value':'table.pmc.planIndex:'+planindex});
+		}
+	}
+	
+	function associateContract()
+	{
+		var planIndex = $("#planIndex").val();
+		console.log("Call associateContract");
+		var actionContractUrl = "<%=associateContractURL%>";
+		actionContractUrl = actionContractUrl.replace("PLAN_INDEX", planIndex);
+		confirmDelRecords('delmultiple', actionContractUrl, oTableAvailableContract, '', 'Are you sure you want to associate this contract to plan '+ planName +'?','json','associateItem','check'); 
+		oTablePlanContract.fnDraw(true);
+	}
+</script>
+
+<alepo-datatable:datatable tableIdentifier="oTableAvailableContract" 
+	datatableColumns="table.contract.contractIndex,
+	table.contract.name,
+	table.contract.tenure,
+	[d]table.contract.availableFrom,
+	[d]table.contract.withdrawOn,
+	table.contract.description,
+	checkbox"
+	queryId="contractNotAssociatedWithPlan.list"
+	deleteVisible="false"
+	languageKeyPrefix="PlanContractMapping"
+	entityClass="<%=PlanContractMapping.class.getName() %>"
+	hidddenColumnsIndex="0"
+	beforecallbackfunction="availableContract"
+	addVisible="false">
+	<actionHTML>
+		<input id="associateContract-button" class="associate-button" type="Button" value="<liferay-ui:message key='ASSOCIATE_WITH_CONTRACT'/>" 
+		onClick="javascript: associateContract();" style='display:none'/>
+	</actionHTML>
+	<fnrender columnIndex="6">
+		return "<input type='checkbox' name='associateItem' value='"+ oObj.aData[0] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";
+	</fnrender>
+</alepo-datatable:datatable>

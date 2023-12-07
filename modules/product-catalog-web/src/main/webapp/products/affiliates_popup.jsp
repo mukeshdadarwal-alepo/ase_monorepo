@@ -1,0 +1,115 @@
+<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+<%@ include file="../init.jsp"%>
+<%
+	String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";
+    String eleSelector=ParamUtil.getString(request, "affiliateELE");
+    String displaySelector=ParamUtil.getString(request, "affiliateDisplayELE");
+    String affiliateQuery = "select \\'All\\',\\'@All\\',1 union select affiliates.affiliateName,affiliates.affiliateIndex,1 from affiliates where  WHERE_CLAUSE" ;	
+%>
+<script type="text/javascript">
+var eleSelector= ""	;
+var displaySelector= ""	;
+var affIndexes = "";  
+var affNames = "";  
+
+function selectAffiliates()	
+{	 
+  var values=$(eleSelector).val();  
+  var names=$(displaySelector).val();  
+  $("#oTableAffiliates-table input[name=deleteItem]:checked").each(function(i, obj) {
+         var val = $(this).val().replace("@","");	  
+		  if(!values.includes(val+",") && !values.includes(","+val))
+		  {
+			values += ","+val;  			
+		  }          
+		  if(!names.includes($(this).attr("affiliateName")+",") && !names.includes(","+$(this).attr("affiliateName")))
+		  {
+			names += ","+$(this).attr("affiliateName");		                			
+		  }
+	});
+     if(values.charAt(0) == ",")	
+	 {
+		values = values.slice(1);
+	 }
+	 if(names.charAt(0) == ",")	
+	 {
+		names = names.slice(1);
+	 }
+	$(eleSelector).val(values);	
+	$(displaySelector).val(names);		
+	$('.ui-dialog-titlebar-close').click();
+}
+
+
+jQuery(document).ready(function() {
+	 eleSelector="<%=eleSelector%>";
+	 displaySelector="<%=displaySelector%>";
+	 affIndexes = $(eleSelector).val();
+	 affNames = $(displaySelector).val();	
+});
+
+function checkAffiliate(ele)
+{
+  if(ele.checked)
+  {return;}
+  var values=$(eleSelector).val();  
+  var names=$(displaySelector).val();  
+  var val = $(ele).val().replace("@","");
+  var name = $(ele).attr("affiliateName");
+  if(values.includes(val+",")) 
+  {
+	 values = values.replace(val+",","");  
+  }	  
+  else if (values.includes(","+val))
+  {
+	  values = values.replace(","+val,"");
+  }
+  else
+  {
+	  values = values.replace(val,"");
+  }
+  if(names.includes(name+",")) 
+  {
+		names = names.replace(name+",","");  
+  }	  
+  else if (names.includes(","+name))
+  {
+	  names = names.replace(","+name,"");  
+  }
+  else 
+  {
+	 names = names.replace(name,"");  
+  }	 
+  $(eleSelector).val(values);  
+  $(displaySelector).val(names); 
+}
+</script>
+<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+	datatableColumns="	   
+	   table.affiliates.affiliateName,
+	   table.affiliates.affiliateIndex,
+	   checkbox"
+	searchColumns="
+		table.affiliates.affiliateName"
+	queryId="<%=affiliateQuery%>" 	
+	languageKeyPrefix="AFFILIATES"
+	entityClass="<%=Affiliates.class.getName()%>" 
+	pushVariables="<%=pushVariables%>"
+	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
+	<fnrender columnIndex="2"> 	    
+	    if(affNames.includes(oObj.aData[0])){
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+oObj.aData[1]+'" affiliateName="'+oObj.aData[0]+'">'	
+		}
+		else
+		{
+			return '<input type="checkbox" name="deleteItem"  value="'+oObj.aData[1]+'" affiliateName="'+oObj.aData[0]+'">'	
+		}
+	</fnrender>	
+	
+</alepo-datatable:datatable>
+<div class="actions" >
+<hr>
+<br>
+<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+<alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
+</div>

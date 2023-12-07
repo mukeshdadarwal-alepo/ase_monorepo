@@ -1,0 +1,81 @@
+package com.alepo.delegate.processor;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.GenericEntityProcessor;
+import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
+import com.alepo.product.ase.model.Services;
+import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
+import com.liferay.portal.SystemException;
+
+
+public class CreateServiceProcessor extends GenericEntityProcessor
+{
+
+    public CreateServiceProcessor(String configurationParam) throws AlepoCustomException
+    {
+        super(configurationParam);
+    }
+
+
+    @Override
+    public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
+    {
+        if(!ctx.containsKey("serviceDisplayName") || StringUtils.isEmpty(ctx.getStringValue("serviceDisplayName"))){
+            ctx.setValue("serviceDisplayName", ctx.getStringValue("serviceName"));
+        }
+        DelegateResponse response = super.processCreate(ctx, entity);
+        Services service = (Services) ctx.getValue("entity");
+        if (response.getStatusCode() == 0)
+        {
+            if (StringUtils.isNotBlank((String) ctx.getValue("serviceTag")))
+            {
+                try
+                {
+                    TagsAndTokensLocalServiceUtil.addTagsAndTokens(service.getServiceIndex(), Services.class, (String) ctx.getValue("serviceTag"));
+                    logger_.debug("Tags and tokens entry add successfully for service::" + service.getServiceName() + " tags "
+                            + ctx.getValue("serviceTag").toString());
+                }
+                catch (SystemException e)
+                {
+                    response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_FAIED_ADD_SERVICE_TAG);
+                }
+            }
+        }
+        response.setValue("entity", service);
+        return response;
+    }
+
+
+    @Override
+    public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
+    {
+        // TODO Auto-generated method stub
+
+        if(ctx.containsKey("serviceDisplayName") && StringUtils.isEmpty(ctx.getStringValue("serviceDisplayName"))){
+            ctx.setValue("serviceDisplayName", ctx.getStringValue("serviceName"));
+        }
+
+        DelegateResponse response = super.processUpdate(ctx, entityClass_);
+        Services service = (Services) ctx.getValue("entity");
+        if (response.getStatusCode() == 0)
+        {
+            try
+            {
+                TagsAndTokensLocalServiceUtil.deleteTags(Services.class, service.getServiceIndex());
+                logger_.debug("Tags and tokens entry deleted successfully for service::" + service.getServiceName());
+                TagsAndTokensLocalServiceUtil.addTagsAndTokens(service.getServiceIndex(), Services.class, ctx.getValue("serviceTag").toString());
+                logger_.debug("Tags and tokens entry updated successfully for service::" + service.getServiceName());
+            }
+            catch (SystemException e)
+            {
+                response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_FAIED_UPDATE_SERVICE_TAG);
+            }
+        }
+        response.setValue("entity", service);
+        return response;
+    }
+}

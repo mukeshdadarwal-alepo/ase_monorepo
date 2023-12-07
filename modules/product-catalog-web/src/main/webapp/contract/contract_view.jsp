@@ -1,0 +1,1 @@
+<jsp:directive.include file="contract_list.jsp" />

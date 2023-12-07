@@ -1,0 +1,1 @@
+<jsp:directive.include file="paymentpromotion_list.jsp" />
