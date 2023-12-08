@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.action;
+package com.alepo.se.crm.pc.web.portlet;
 
 import com.alepo.action.GenericAction;
 import com.alepo.constants.FeesTypeGLCodeConstant;

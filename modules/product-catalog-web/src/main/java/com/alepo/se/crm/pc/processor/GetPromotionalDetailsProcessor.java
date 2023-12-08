@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.pc.processor;
 
 import com.alepo.product.ase.model.DiscountPolicies;
 import com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil;

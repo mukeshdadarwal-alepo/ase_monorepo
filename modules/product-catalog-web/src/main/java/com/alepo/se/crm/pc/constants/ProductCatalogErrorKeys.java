@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.base;
+package com.alepo.se.crm.pc.constants;
 
 // TODO: Auto-generated Javadoc
 /**

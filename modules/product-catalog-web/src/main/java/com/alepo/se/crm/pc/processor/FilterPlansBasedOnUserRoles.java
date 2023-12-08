@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.pc.processor;
 
 import com.alepo.product.ase.model.Plan;
 import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;

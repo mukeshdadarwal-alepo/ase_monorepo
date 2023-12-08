@@ -10,7 +10,7 @@
 <%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.delegate.processor.channel.ListChannelFacade"%>
+<%@page import="com.alepo.se.crm.pc.delegate.processor.ListChannelFacade"%>
 
 <%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 
