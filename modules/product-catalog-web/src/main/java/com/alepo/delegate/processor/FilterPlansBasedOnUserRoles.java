@@ -1,5 +1,15 @@
 package com.alepo.delegate.processor;
 
+import com.alepo.product.ase.model.Plan;
+import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -8,19 +18,6 @@ import java.util.Map;
 import java.util.StringTokenizer;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.product.ase.model.Plan;
-import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.model.Role;
-import com.liferay.portal.model.User;
 
 
 public class FilterPlansBasedOnUserRoles extends RequestProcessor

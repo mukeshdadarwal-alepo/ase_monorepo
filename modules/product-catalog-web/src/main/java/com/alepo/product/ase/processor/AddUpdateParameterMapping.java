@@ -3,24 +3,24 @@
  */
 package com.alepo.product.ase.processor;
 
+import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
+import com.alepo.product.ase.model.ParameterMapping;
+import com.alepo.product.ase.model.ServiceParameters;
+import com.alepo.product.ase.model.impl.ParameterMappingImpl;
+import com.alepo.product.ase.service.ParameterMappingLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.product.ase.model.ParameterMapping;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.model.impl.ParameterMappingImpl;
-import com.alepo.product.ase.service.ParameterMappingLocalServiceUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 
 // TODO: Auto-generated Javadoc
