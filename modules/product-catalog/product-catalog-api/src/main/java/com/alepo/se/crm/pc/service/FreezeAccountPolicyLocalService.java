@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -205,6 +207,16 @@ public interface FreezeAccountPolicyLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	/**
+	 * This method is used to fetch all Active Freeze Policies.
+	 *
+	 * @param active
+	 * @return
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<FreezeAccountPolicy> getActiveFreezePolicies();
+
+	/**
 	 * Returns a range of all the freeze account policies.
 	 *
 	 * <p>
@@ -226,6 +238,16 @@ public interface FreezeAccountPolicyLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getFreezeAccountPoliciesCount();
+
+	/**
+	 * This method is used to fetch Freeze Account policy.
+	 *
+	 * @param active
+	 * @return
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public FreezeAccountPolicy getFreezeAccountPolicy();
 
 	/**
 	 * Returns the freeze account policy with the primary key.

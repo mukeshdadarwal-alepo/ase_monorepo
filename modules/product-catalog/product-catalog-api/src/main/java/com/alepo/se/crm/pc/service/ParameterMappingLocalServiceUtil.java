@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ParameterMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -58,6 +61,10 @@ public class ParameterMappingLocalServiceUtil {
 		ParameterMapping parameterMapping) {
 
 		return getService().addParameterMapping(parameterMapping);
+	}
+
+	public static void clearCache() {
+		getService().clearCache();
 	}
 
 	/**
@@ -213,6 +220,21 @@ public class ParameterMappingLocalServiceUtil {
 		return getService().fetchParameterMapping(parameterMappingIndex);
 	}
 
+	public static ParameterMapping findByProvisioningTargetAndServiceParameter(
+			long provisioningTargetIndex, long serviceParameterIndex)
+		throws SystemException {
+
+		return getService().findByProvisioningTargetAndServiceParameter(
+			provisioningTargetIndex, serviceParameterIndex);
+	}
+
+	public static List<ParameterMapping> findByServiceParameter(
+			long serviceParameterIndex)
+		throws SystemException {
+
+		return getService().findByServiceParameter(serviceParameterIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -247,6 +269,25 @@ public class ParameterMappingLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getParameterMapping(parameterMappingIndex);
+	}
+
+	public static List<ParameterMapping>
+			getParameterMappingByProvisioningTarget(
+				long provisioningTargetIndex)
+		throws SystemException {
+
+		return getService().getParameterMappingByProvisioningTarget(
+			provisioningTargetIndex);
+	}
+
+	public static List<ParameterMapping>
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws SystemException {
+
+		return getService().
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				provisioningTargetIndex, serviceParameterIndex);
 	}
 
 	/**

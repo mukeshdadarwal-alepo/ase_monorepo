@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -42,10 +41,12 @@ public class TaxTypesLocalServiceWrapper
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.TaxTypes addTaxTypes(
-		com.alepo.se.crm.pc.model.TaxTypes taxTypes) {
+			com.alepo.se.crm.pc.model.TaxTypes taxTypes)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _taxTypesLocalService.addTaxTypes(taxTypes);
 	}
@@ -112,10 +113,15 @@ public class TaxTypesLocalServiceWrapper
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.TaxTypes deleteTaxTypes(
-		com.alepo.se.crm.pc.model.TaxTypes taxTypes) {
+			com.alepo.se.crm.pc.model.TaxTypes taxTypes)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _taxTypesLocalService.deleteTaxTypes(taxTypes);
 	}
@@ -267,6 +273,13 @@ public class TaxTypesLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _taxTypesLocalService.getTaxTypes(taxTypeIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.TaxTypes getTaxTypes(String name)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _taxTypesLocalService.getTaxTypes(name);
 	}
 
 	/**

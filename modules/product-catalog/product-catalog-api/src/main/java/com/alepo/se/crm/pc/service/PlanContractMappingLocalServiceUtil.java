@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.PlanContractMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -58,6 +61,14 @@ public class PlanContractMappingLocalServiceUtil {
 		PlanContractMapping planContractMapping) {
 
 		return getService().addPlanContractMapping(planContractMapping);
+	}
+
+	public static PlanContractMapping createContractAssociationWithPlan(
+			long planIndex, com.alepo.se.crm.pc.model.Contract contractObj)
+		throws SystemException {
+
+		return getService().createContractAssociationWithPlan(
+			planIndex, contractObj);
 	}
 
 	/**
@@ -213,10 +224,22 @@ public class PlanContractMappingLocalServiceUtil {
 		return getService().fetchPlanContractMapping(planContractMappingIndex);
 	}
 
+	public static List<PlanContractMapping> findByPlan(long planIndex)
+		throws SystemException {
+
+		return getService().findByPlan(planIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static List<com.alepo.se.crm.pc.model.Contract> getContractsByPlan(
+		long planIndex) {
+
+		return getService().getContractsByPlan(planIndex);
 	}
 
 	public static

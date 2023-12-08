@@ -16,6 +16,7 @@ package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;

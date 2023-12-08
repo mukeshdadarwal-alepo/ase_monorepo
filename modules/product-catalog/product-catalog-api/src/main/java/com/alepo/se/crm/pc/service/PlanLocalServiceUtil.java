@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.Plan;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -56,6 +59,13 @@ public class PlanLocalServiceUtil {
 	 */
 	public static Plan addPlan(Plan plan) {
 		return getService().addPlan(plan);
+	}
+
+	public static void clearCache()
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   SystemException {
+
+		getService().clearCache();
 	}
 
 	/**
@@ -112,8 +122,14 @@ public class PlanLocalServiceUtil {
 	 *
 	 * @param plan the plan
 	 * @return the plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static Plan deletePlan(Plan plan) {
+	public static Plan deletePlan(Plan plan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().deletePlan(plan);
 	}
 
@@ -208,6 +224,13 @@ public class PlanLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static List<Plan> getAllNonConfigRewordPolicyPlans()
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   SystemException {
+
+		return getService().getAllNonConfigRewordPolicyPlans();
+	}
+
 	public static
 		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 			getIndexableActionableDynamicQuery() {
@@ -244,6 +267,24 @@ public class PlanLocalServiceUtil {
 		return getService().getPlan(planIndex);
 	}
 
+	public static Plan getPlan(String planName) throws SystemException {
+		return getService().getPlan(planName);
+	}
+
+	/**
+	 * Returns the plan name.
+	 *
+	 * @param planIndex the plan index
+	 * @return Plan name
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static String getPlanName(Long planIndex)
+		throws PortalException, SystemException {
+
+		return getService().getPlanName(planIndex);
+	}
+
 	/**
 	 * Returns a range of all the plans.
 	 *
@@ -260,12 +301,41 @@ public class PlanLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the plan details based on billing policy index.
+	 *
+	 * @param billingIndex the billing index
+	 * @return Plan Object
+	 * @throws SystemException the system exception
+	 * @throws NoSuchPlanException the no such plan exception
+	 */
+	public static List<Plan> getPlansByBillingPolicy(long billingIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   SystemException {
+
+		return getService().getPlansByBillingPolicy(billingIndex);
+	}
+
+	/**
 	 * Returns the number of plans.
 	 *
 	 * @return the number of plans
 	 */
 	public static int getPlansCount() {
 		return getService().getPlansCount();
+	}
+
+	/**
+	 * Checks whether the given plan index is auto-approved or not.
+	 *
+	 * @param planIndex the plan index
+	 * @return true or false
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	public static boolean isPlanAutoApprove(Long planIndex)
+		throws PortalException, SystemException {
+
+		return getService().isPlanAutoApprove(planIndex);
 	}
 
 	/**

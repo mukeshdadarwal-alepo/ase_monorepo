@@ -14,6 +14,8 @@
 
 package com.alepo.se.crm.pc.model.impl;
 
+import java.util.Calendar;
+
 /**
  * The extended model implementation for the BillingPolicy service. Represents a row in the &quot;billingPolicies&quot; database table, with each column mapped to a property of this class.
  *

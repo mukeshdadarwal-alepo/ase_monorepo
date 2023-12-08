@@ -1,14 +1,17 @@
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.Plan;
-import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -42,7 +45,7 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessor
     private DelegateResponse getUsageChargeList(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        String planTag = ctx.containsKey("planTag") ? String.valueOf(ctx.getValue("planTag")) : StringPool.BLANK;
+		String planTag = ctx.containsKey("planTag") ? String.valueOf(ctx.getValue("planTag")) : StringPool.BLANK;
         try
         {
             if (ctx.containsKey("rowMap"))

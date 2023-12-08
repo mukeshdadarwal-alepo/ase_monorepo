@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,7 +34,9 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
+import java.util.Map;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -234,6 +237,18 @@ public interface AccountsSwitchFeesLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getAccountsSwitchFeesesCount();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<AccountsSwitchFees> getAccountsSwitchFeess(
+			Map<String, Object> ctxMap, int productIndex, int destProductIndex,
+			String operationCode)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public AccountsSwitchFees getAccountSwithingFee(
+			Map<String, Object> ctxMap, int productIndex, int destProductIndex,
+			String OperationCode)
+		throws PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();

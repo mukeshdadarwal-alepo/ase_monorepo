@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException;
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceOptions;
@@ -25,7 +26,10 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -119,7 +123,7 @@ public class PlanServiceOptionsLocalServiceImpl
         {
             logger.error("No PlanServiceOptions found");
         }
-        return planServiceOptionsPersistence.update(planServiceOptions, false);
+        return planServiceOptionsPersistence.update(planServiceOptions);
     }
 
 

@@ -1,16 +1,16 @@
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.PaymentPromotionPolicy;
-import com.alepo.product.ase.model.PaymentPromotionPolicyDetail;
-import com.alepo.product.ase.service.PaymentPromotionPolicyDetailLocalServiceUtil;
-import com.alepo.product.ase.service.persistence.PaymentPromotionPolicyDetailUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
+import com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail;
+import com.alepo.se.crm.pc.service.PaymentPromotionPolicyDetailLocalServiceUtil;
+import com.alepo.se.crm.pc.service.persistence.PaymentPromotionPolicyDetailUtil;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
-import com.liferay.counter.service.persistence.CounterUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -69,7 +69,7 @@ public class PaymentPromotionPolicyProcessor extends GenericEntityProcessor
     private void addPromotionPolicyDetailForRewardPoints(long promotionIndex, String amount, String rewardPoint) throws SystemException
     {
         PaymentPromotionPolicyDetail paymentPromotionPolicyDetail = PaymentPromotionPolicyDetailUtil
-                .create(CounterUtil.increment(PaymentPromotionPolicyDetail.class.getName()));
+                .create(CounterLocalServiceUtil.increment(PaymentPromotionPolicyDetail.class.getName()));
         paymentPromotionPolicyDetail.setPromotionIndex(promotionIndex);
         paymentPromotionPolicyDetail.setMinAmount(GetterUtil.getDouble(amount));
         paymentPromotionPolicyDetail.setRewardPoints(GetterUtil.getInteger(rewardPoint));
@@ -81,7 +81,7 @@ public class PaymentPromotionPolicyProcessor extends GenericEntityProcessor
             throws SystemException
     {
         PaymentPromotionPolicyDetail paymentPromotionPolicyDetail = PaymentPromotionPolicyDetailUtil
-                .create(CounterUtil.increment(PaymentPromotionPolicyDetail.class.getName()));
+                .create(CounterLocalServiceUtil.increment(PaymentPromotionPolicyDetail.class.getName()));
         paymentPromotionPolicyDetail.setPromotionIndex(promotionIndex);
         paymentPromotionPolicyDetail.setMinAmount(GetterUtil.getDouble(minAmount));
         paymentPromotionPolicyDetail.setMaxAmount(GetterUtil.getDouble(maxAmount));

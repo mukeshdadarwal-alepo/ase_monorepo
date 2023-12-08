@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -100,10 +102,12 @@ public interface CreditTransferPolicyLocalService
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public CreditTransferPolicy deleteCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy);
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException;
 
 	/**
 	 * Deletes the credit transfer policy with the primary key from the database. Also notifies the appropriate model listeners.
@@ -227,6 +231,10 @@ public interface CreditTransferPolicyLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getCreditTransferPoliciesCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<CreditTransferPolicy> getCreditTransferPolicy()
+		throws SystemException;
+
 	/**
 	 * Returns the credit transfer policy with the primary key.
 	 *
@@ -238,6 +246,35 @@ public interface CreditTransferPolicyLocalService
 	public CreditTransferPolicy getCreditTransferPolicy(
 			long creditTransferPolicyIndex)
 		throws PortalException;
+
+	/**
+	 * Retrieves a CreditTransferPolicy based on gifter and giftee plans.
+	 *
+	 * @param gifterPlan The plan of the gifter.
+	 * @param gifteePlan The plan of the giftee.
+	 * @return The CreditTransferPolicy, or null if not found.
+	 * @throws NoSuchCreditTransferPolicyException If the policy is not found.
+	 * @throws SystemException If a system error occurs.
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public CreditTransferPolicy getGiftPolicyByGifterAndGifteePlan(
+			String gifterPlan, String gifteePlan)
+		throws SystemException;
+
+	/**
+	 * Retrieves the credit transfer policy based on the source and destination plan. This
+	 * method iterates through various combinations of gifter and giftee plans to find an
+	 * active policy.
+	 *
+	 * @param srcPlanIndex Plan index of the gifter.
+	 * @param destPlanIndex Plan index of the giftee.
+	 * @return The credit transfer policy if found; otherwise, null.
+	 * @throws SystemException If an error occurs during the process.
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public CreditTransferPolicy getGiftPolicyForTransaction(
+			String srcPlanIndex, String destPlanIndex)
+		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
@@ -258,6 +295,19 @@ public interface CreditTransferPolicyLocalService
 		throws PortalException;
 
 	/**
+	 * Checks if a credit transfer policy is currently active based on its start and end
+	 * dates.
+	 *
+	 * @param creditTransferPolicy The credit transfer policy to be checked.
+	 * @return true if the policy is currently active, false otherwise.
+	 * @throws SystemException if there's an error in the system.
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isActiveCreditTransfer(
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException;
+
+	/**
 	 * Updates the credit transfer policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -266,9 +316,11 @@ public interface CreditTransferPolicyLocalService
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public CreditTransferPolicy updateCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy);
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException;
 
 }

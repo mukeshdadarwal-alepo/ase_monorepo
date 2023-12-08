@@ -3,12 +3,11 @@
  */
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.ParameterMapping;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.model.impl.ParameterMappingImpl;
-import com.alepo.product.ase.service.ParameterMappingLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.ParameterMapping;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -206,7 +205,7 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
         {
             try
             {
-                ParameterMapping parameterMapping = new ParameterMappingImpl();
+                ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(0L);
                 parameterMapping.setParameterMappingIndex(CounterLocalServiceUtil.increment(ParameterMapping.class.getName()));
                 parameterMapping.setServiceParameterIndex(serviceParameters.getServiceParameterIndex());
                 parameterMapping.setProvisioningTargetIndex(provisioningTargetIndex);

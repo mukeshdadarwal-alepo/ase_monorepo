@@ -16,6 +16,7 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchPromotionalPolicyException;
 import com.alepo.se.crm.pc.model.PromotionalPolicy;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

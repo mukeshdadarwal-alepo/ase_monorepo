@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -120,6 +122,10 @@ public interface PaymentPromotionPolicyDetailLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public PaymentPromotionPolicyDetail deletePaymentPromotionPolicyDetail(
 		PaymentPromotionPolicyDetail paymentPromotionPolicyDetail);
+
+	public void deletePaymentPromotionPolicyDetailByPromotionIndex(
+			long promotionIndex)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -225,6 +231,17 @@ public interface PaymentPromotionPolicyDetailLocalService
 	public PaymentPromotionPolicyDetail getPaymentPromotionPolicyDetail(
 			long promotionDetailIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<PaymentPromotionPolicyDetail>
+			getPaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public PaymentPromotionPolicyDetail
+			getPaymentPromotionPolicyDetailByPromotionIndex(
+				long promotionDetailIndex, long promotionIndex)
+		throws SystemException;
 
 	/**
 	 * Returns a range of all the payment promotion policy details.

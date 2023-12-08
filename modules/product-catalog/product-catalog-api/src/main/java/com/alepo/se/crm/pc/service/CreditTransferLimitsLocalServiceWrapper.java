@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,12 +42,14 @@ public class CreditTransferLimitsLocalServiceWrapper
 	 *
 	 * @param creditTransferLimits the credit transfer limits
 	 * @return the credit transfer limits that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.CreditTransferLimits
-		addCreditTransferLimits(
-			com.alepo.se.crm.pc.model.CreditTransferLimits
-				creditTransferLimits) {
+			addCreditTransferLimits(
+				com.alepo.se.crm.pc.model.CreditTransferLimits
+					creditTransferLimits)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _creditTransferLimitsLocalService.addCreditTransferLimits(
 			creditTransferLimits);
@@ -235,6 +236,38 @@ public class CreditTransferLimitsLocalServiceWrapper
 
 		return _creditTransferLimitsLocalService.fetchCreditTransferLimits(
 			creditTransferLimitIndex);
+	}
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.CreditTransferLimits>
+			findByCreditTransferPolicyIndex(long creditTransferPolicyIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _creditTransferLimitsLocalService.
+			findByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+	}
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @param limitType
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.CreditTransferLimits
+		findByPolicyLimitypeAndBank(
+			long creditTransferPolicyIndex, int limitType, long bankTypeIndex) {
+
+		return _creditTransferLimitsLocalService.findByPolicyLimitypeAndBank(
+			creditTransferPolicyIndex, limitType, bankTypeIndex);
 	}
 
 	@Override

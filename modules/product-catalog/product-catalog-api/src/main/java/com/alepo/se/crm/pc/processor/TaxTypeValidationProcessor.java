@@ -1,9 +1,9 @@
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.TaxTypes;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.TaxTypes;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;

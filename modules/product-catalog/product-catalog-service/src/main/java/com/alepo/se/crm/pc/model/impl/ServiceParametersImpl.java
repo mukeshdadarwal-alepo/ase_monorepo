@@ -16,12 +16,14 @@ package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 
 /**
@@ -104,7 +106,7 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl {
             for (Services service1 : servicesList)
             {
                 identifierParameterSet
-                        .addAll(ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameterNameSet(service1.getServiceIndex().intValue()));
+                        .addAll(ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameterNameSet((int)service1.getServiceIndex()));
             }
             isIdentifierForAddon = (identifierParameterSet.contains(this.getParameterName().toLowerCase()) && !this.isServiceIdentifier());
         }

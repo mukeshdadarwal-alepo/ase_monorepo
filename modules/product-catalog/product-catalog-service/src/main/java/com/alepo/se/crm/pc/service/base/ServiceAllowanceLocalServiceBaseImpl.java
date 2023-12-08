@@ -119,11 +119,13 @@ public abstract class ServiceAllowanceLocalServiceBaseImpl
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public ServiceAllowance addServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		serviceAllowance.setNew(true);
 
@@ -170,11 +172,13 @@ public abstract class ServiceAllowanceLocalServiceBaseImpl
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public ServiceAllowance deleteServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		return serviceAllowancePersistence.remove(serviceAllowance);
 	}
@@ -410,11 +414,13 @@ public abstract class ServiceAllowanceLocalServiceBaseImpl
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public ServiceAllowance updateServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		return serviceAllowancePersistence.update(serviceAllowance);
 	}

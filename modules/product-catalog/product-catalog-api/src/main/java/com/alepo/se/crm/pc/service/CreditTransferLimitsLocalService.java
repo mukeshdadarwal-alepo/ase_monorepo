@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.CreditTransferLimits;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,10 +72,12 @@ public interface CreditTransferLimitsLocalService
 	 *
 	 * @param creditTransferLimits the credit transfer limits
 	 * @return the credit transfer limits that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public CreditTransferLimits addCreditTransferLimits(
-		CreditTransferLimits creditTransferLimits);
+			CreditTransferLimits creditTransferLimits)
+		throws SystemException;
 
 	/**
 	 * Creates a new credit transfer limits with the primary key. Does not add the credit transfer limits to the database.
@@ -200,6 +204,26 @@ public interface CreditTransferLimitsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public CreditTransferLimits fetchCreditTransferLimits(
 		long creditTransferLimitIndex);
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	public List<CreditTransferLimits> findByCreditTransferPolicyIndex(
+			long creditTransferPolicyIndex)
+		throws PortalException, SystemException;
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @param limitType
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	public CreditTransferLimits findByPolicyLimitypeAndBank(
+		long creditTransferPolicyIndex, int limitType, long bankTypeIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();

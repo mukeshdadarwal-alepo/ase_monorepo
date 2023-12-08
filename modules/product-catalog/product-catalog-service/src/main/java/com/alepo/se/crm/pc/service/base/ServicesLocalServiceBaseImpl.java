@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ServicesLocalService;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
@@ -118,10 +119,11 @@ public abstract class ServicesLocalServiceBaseImpl
 	 *
 	 * @param services the services
 	 * @return the services that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public Services addServices(Services services) {
+	public Services addServices(Services services) throws SystemException {
 		services.setNew(true);
 
 		return servicesPersistence.update(services);
@@ -165,10 +167,15 @@ public abstract class ServicesLocalServiceBaseImpl
 	 *
 	 * @param services the services
 	 * @return the services that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public Services deleteServices(Services services) {
+	public Services deleteServices(Services services)
+		throws AlepoRollBackException, PortalException, SystemException {
+
 		return servicesPersistence.remove(services);
 	}
 
@@ -393,10 +400,11 @@ public abstract class ServicesLocalServiceBaseImpl
 	 *
 	 * @param services the services
 	 * @return the services that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public Services updateServices(Services services) {
+	public Services updateServices(Services services) throws SystemException {
 		return servicesPersistence.update(services);
 	}
 

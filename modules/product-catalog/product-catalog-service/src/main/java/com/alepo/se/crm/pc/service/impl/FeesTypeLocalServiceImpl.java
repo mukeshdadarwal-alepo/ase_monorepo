@@ -19,6 +19,7 @@ import com.alepo.se.crm.pc.model.FeesType;
 import com.alepo.se.crm.pc.service.base.FeesTypeLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;

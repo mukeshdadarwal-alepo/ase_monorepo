@@ -204,6 +204,16 @@ public class ServiceAllowanceWrapper
 	}
 
 	/**
+	 * Returns the integer value for boolean field.
+	 *
+	 * @return int
+	 */
+	@Override
+	public int getUnlimited() {
+		return model.getUnlimited();
+	}
+
+	/**
 	 * Returns the validity of this service allowance.
 	 *
 	 * @return the validity of this service allowance

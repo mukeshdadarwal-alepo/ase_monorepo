@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,11 +56,29 @@ public class PlanServiceOptionsLocalServiceUtil {
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static PlanServiceOptions addPlanServiceOptions(
-		PlanServiceOptions planServiceOptions) {
+			PlanServiceOptions planServiceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().addPlanServiceOptions(planServiceOptions);
+	}
+
+	/**
+	 * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
+	 */
+	public static void clonePlanServiceOption(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		getService().clonePlanServiceOption(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -80,6 +101,17 @@ public class PlanServiceOptionsLocalServiceUtil {
 		long planServiceOptionIndex) {
 
 		return getService().createPlanServiceOptions(planServiceOptionIndex);
+	}
+
+	public static PlanServiceOptions createServiceOptionAssociationWithPlan(
+			long planIndex,
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().createServiceOptionAssociationWithPlan(
+			planIndex, serviceOption);
 	}
 
 	/**
@@ -119,9 +151,14 @@ public class PlanServiceOptionsLocalServiceUtil {
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static PlanServiceOptions deletePlanServiceOptions(
-		PlanServiceOptions planServiceOptions) {
+			PlanServiceOptions planServiceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deletePlanServiceOptions(planServiceOptions);
 	}
@@ -259,6 +296,34 @@ public class PlanServiceOptionsLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the plan service option entity based on plan index, service index and service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	public static PlanServiceOptions getPlanServiceOptions(
+			long planIndex, long serviceIndex, long serviceOptionIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   SystemException {
+
+		return getService().getPlanServiceOptions(
+			planIndex, serviceIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the plan service option entity based on service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	public static List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(
+			long serviceOptionIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   SystemException {
+
+		return getService().getPlanServiceOptionsByServiceOption(
+			serviceOptionIndex);
+	}
+
+	/**
 	 * Returns a range of all the plan service optionses.
 	 *
 	 * <p>
@@ -282,6 +347,25 @@ public class PlanServiceOptionsLocalServiceUtil {
 	 */
 	public static int getPlanServiceOptionsesCount() {
 		return getService().getPlanServiceOptionsesCount();
+	}
+
+	/**
+	 * Returns the plan service option entity based on plan index
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	public static List<PlanServiceOptions> getPlanServiceOptionsListByPlan(
+			long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   SystemException {
+
+		return getService().getPlanServiceOptionsListByPlan(planIndex);
+	}
+
+	public static boolean isServiceAssociated(long serviceIndex)
+		throws SystemException {
+
+		return getService().isServiceAssociated(serviceIndex);
 	}
 
 	/**

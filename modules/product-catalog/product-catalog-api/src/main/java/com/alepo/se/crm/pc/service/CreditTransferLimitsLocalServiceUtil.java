@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.CreditTransferLimits;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,9 +56,11 @@ public class CreditTransferLimitsLocalServiceUtil {
 	 *
 	 * @param creditTransferLimits the credit transfer limits
 	 * @return the credit transfer limits that was added
+	 * @throws SystemException
 	 */
 	public static CreditTransferLimits addCreditTransferLimits(
-		CreditTransferLimits creditTransferLimits) {
+			CreditTransferLimits creditTransferLimits)
+		throws SystemException {
 
 		return getService().addCreditTransferLimits(creditTransferLimits);
 	}
@@ -213,6 +218,34 @@ public class CreditTransferLimitsLocalServiceUtil {
 		long creditTransferLimitIndex) {
 
 		return getService().fetchCreditTransferLimits(creditTransferLimitIndex);
+	}
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	public static List<CreditTransferLimits> findByCreditTransferPolicyIndex(
+			long creditTransferPolicyIndex)
+		throws PortalException, SystemException {
+
+		return getService().findByCreditTransferPolicyIndex(
+			creditTransferPolicyIndex);
+	}
+
+	/**
+	 * @param creditTransferPolicyIndex
+	 * @param limitType
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	public static CreditTransferLimits findByPolicyLimitypeAndBank(
+		long creditTransferPolicyIndex, int limitType, long bankTypeIndex) {
+
+		return getService().findByPolicyLimitypeAndBank(
+			creditTransferPolicyIndex, limitType, bankTypeIndex);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

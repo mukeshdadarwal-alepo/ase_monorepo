@@ -386,6 +386,16 @@ public class BillingPolicyWrapper
 	}
 
 	/**
+	 * Returns the number of days in a billing cycle duration.
+	 *
+	 * @return the billing policy duration
+	 */
+	@Override
+	public int getBillingPolicyDuration() {
+		return model.getBillingPolicyDuration();
+	}
+
+	/**
 	 * Returns the billing policy index of this billing policy.
 	 *
 	 * @return the billing policy index of this billing policy

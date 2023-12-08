@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -92,9 +95,11 @@ public class CreditTransferPolicyLocalServiceUtil {
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was removed
+	 * @throws SystemException
 	 */
 	public static CreditTransferPolicy deleteCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy) {
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException {
 
 		return getService().deleteCreditTransferPolicy(creditTransferPolicy);
 	}
@@ -248,6 +253,12 @@ public class CreditTransferPolicyLocalServiceUtil {
 		return getService().getCreditTransferPoliciesCount();
 	}
 
+	public static List<CreditTransferPolicy> getCreditTransferPolicy()
+		throws SystemException {
+
+		return getService().getCreditTransferPolicy();
+	}
+
 	/**
 	 * Returns the credit transfer policy with the primary key.
 	 *
@@ -260,6 +271,41 @@ public class CreditTransferPolicyLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getCreditTransferPolicy(creditTransferPolicyIndex);
+	}
+
+	/**
+	 * Retrieves a CreditTransferPolicy based on gifter and giftee plans.
+	 *
+	 * @param gifterPlan The plan of the gifter.
+	 * @param gifteePlan The plan of the giftee.
+	 * @return The CreditTransferPolicy, or null if not found.
+	 * @throws NoSuchCreditTransferPolicyException If the policy is not found.
+	 * @throws SystemException If a system error occurs.
+	 */
+	public static CreditTransferPolicy getGiftPolicyByGifterAndGifteePlan(
+			String gifterPlan, String gifteePlan)
+		throws SystemException {
+
+		return getService().getGiftPolicyByGifterAndGifteePlan(
+			gifterPlan, gifteePlan);
+	}
+
+	/**
+	 * Retrieves the credit transfer policy based on the source and destination plan. This
+	 * method iterates through various combinations of gifter and giftee plans to find an
+	 * active policy.
+	 *
+	 * @param srcPlanIndex Plan index of the gifter.
+	 * @param destPlanIndex Plan index of the giftee.
+	 * @return The credit transfer policy if found; otherwise, null.
+	 * @throws SystemException If an error occurs during the process.
+	 */
+	public static CreditTransferPolicy getGiftPolicyForTransaction(
+			String srcPlanIndex, String destPlanIndex)
+		throws SystemException {
+
+		return getService().getGiftPolicyForTransaction(
+			srcPlanIndex, destPlanIndex);
 	}
 
 	public static
@@ -288,6 +334,21 @@ public class CreditTransferPolicyLocalServiceUtil {
 	}
 
 	/**
+	 * Checks if a credit transfer policy is currently active based on its start and end
+	 * dates.
+	 *
+	 * @param creditTransferPolicy The credit transfer policy to be checked.
+	 * @return true if the policy is currently active, false otherwise.
+	 * @throws SystemException if there's an error in the system.
+	 */
+	public static boolean isActiveCreditTransfer(
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException {
+
+		return getService().isActiveCreditTransfer(creditTransferPolicy);
+	}
+
+	/**
 	 * Updates the credit transfer policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -296,9 +357,11 @@ public class CreditTransferPolicyLocalServiceUtil {
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was updated
+	 * @throws SystemException
 	 */
 	public static CreditTransferPolicy updateCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy) {
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException {
 
 		return getService().updateCreditTransferPolicy(creditTransferPolicy);
 	}

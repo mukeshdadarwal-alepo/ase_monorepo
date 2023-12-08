@@ -3,12 +3,13 @@
  */
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
-import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -16,7 +17,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
-import jdk.vm.ci.services.Services;
 
 
 // TODO: Auto-generated Javadoc

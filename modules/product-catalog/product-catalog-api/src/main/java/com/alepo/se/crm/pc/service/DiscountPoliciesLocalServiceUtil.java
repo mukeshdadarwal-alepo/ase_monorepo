@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.DiscountPolicies;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,9 +56,11 @@ public class DiscountPoliciesLocalServiceUtil {
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was added
+	 * @throws SystemException
 	 */
 	public static DiscountPolicies addDiscountPolicies(
-		DiscountPolicies discountPolicies) {
+			DiscountPolicies discountPolicies)
+		throws SystemException {
 
 		return getService().addDiscountPolicies(discountPolicies);
 	}
@@ -91,9 +96,14 @@ public class DiscountPoliciesLocalServiceUtil {
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static DiscountPolicies deleteDiscountPolicies(
-		DiscountPolicies discountPolicies) {
+			DiscountPolicies discountPolicies)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteDiscountPolicies(discountPolicies);
 	}
@@ -220,6 +230,18 @@ public class DiscountPoliciesLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the active discount policies. If no active discount policy is available, returns the empty list
+	 *
+	 * @return active discount policies list
+	 * @throws SystemException
+	 */
+	public static List<DiscountPolicies> getActiveDiscountPolicies()
+		throws SystemException {
+
+		return getService().getActiveDiscountPolicies();
+	}
+
+	/**
 	 * Returns the discount policies with the primary key.
 	 *
 	 * @param discountPolicyIndex the primary key of the discount policies
@@ -230,6 +252,20 @@ public class DiscountPoliciesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getDiscountPolicies(discountPolicyIndex);
+	}
+
+	public static DiscountPolicies getDiscountPolicies(
+			String discountPolicyName)
+		throws SystemException {
+
+		return getService().getDiscountPolicies(discountPolicyName);
+	}
+
+	public static DiscountPolicies getDiscountPoliciesByNoOfRentals(
+			int noOfRentals)
+		throws SystemException {
+
+		return getService().getDiscountPoliciesByNoOfRentals(noOfRentals);
 	}
 
 	/**
@@ -281,6 +317,37 @@ public class DiscountPoliciesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Check given disount policy has advance payment promotion type
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static boolean isAdvancePaymentPromotionType(
+			long discountPolicyIndex)
+		throws PortalException, SystemException {
+
+		return getService().isAdvancePaymentPromotionType(discountPolicyIndex);
+	}
+
+	/**
+	 * Checks whether the given discount policy index is of same type (discount type means REFERRAL or FLAT). Returns true if discount policy index is
+	 * of same type else returns false.
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws NumberFormatException the number format exception
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static boolean isDuplicateDiscoutType(String discountPolicyIndex)
+		throws NumberFormatException, SystemException {
+
+		return getService().isDuplicateDiscoutType(discountPolicyIndex);
 	}
 
 	/**

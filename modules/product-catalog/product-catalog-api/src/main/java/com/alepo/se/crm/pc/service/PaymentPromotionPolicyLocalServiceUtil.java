@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -276,6 +279,16 @@ public class PaymentPromotionPolicyLocalServiceUtil {
 		return getService().getPaymentPromotionPolicy(promotionIndex);
 	}
 
+	public static PaymentPromotionPolicy
+			getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
+		throws com.alepo.se.crm.pc.exception.
+			NoSuchPaymentPromotionPolicyException,
+			   SystemException {
+
+		return getService().getPaymentPromotionPolicyByPaymentMethod(
+			paymentMethod);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -283,6 +296,14 @@ public class PaymentPromotionPolicyLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static boolean isPaymentPromotionPolicyAvailable(int paymentMethod)
+		throws com.alepo.se.crm.pc.exception.
+			NoSuchPaymentPromotionPolicyException,
+			   SystemException {
+
+		return getService().isPaymentPromotionPolicyAvailable(paymentMethod);
 	}
 
 	/**

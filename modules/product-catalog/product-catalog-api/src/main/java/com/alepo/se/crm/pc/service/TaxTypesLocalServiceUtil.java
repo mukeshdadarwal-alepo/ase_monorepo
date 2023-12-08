@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.TaxTypes;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,8 +56,11 @@ public class TaxTypesLocalServiceUtil {
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was added
+	 * @throws SystemException
 	 */
-	public static TaxTypes addTaxTypes(TaxTypes taxTypes) {
+	public static TaxTypes addTaxTypes(TaxTypes taxTypes)
+		throws SystemException {
+
 		return getService().addTaxTypes(taxTypes);
 	}
 
@@ -114,8 +120,14 @@ public class TaxTypesLocalServiceUtil {
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
-	public static TaxTypes deleteTaxTypes(TaxTypes taxTypes) {
+	public static TaxTypes deleteTaxTypes(TaxTypes taxTypes)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
 		return getService().deleteTaxTypes(taxTypes);
 	}
 
@@ -246,6 +258,10 @@ public class TaxTypesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getTaxTypes(taxTypeIndex);
+	}
+
+	public static TaxTypes getTaxTypes(String name) throws SystemException {
+		return getService().getTaxTypes(name);
 	}
 
 	/**

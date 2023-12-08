@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -42,12 +41,19 @@ public class ServicesLocalServiceWrapper
 	 *
 	 * @param services the services
 	 * @return the services that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.Services addServices(
-		com.alepo.se.crm.pc.model.Services services) {
+			com.alepo.se.crm.pc.model.Services services)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _servicesLocalService.addServices(services);
+	}
+
+	@Override
+	public void clearCache() {
+		_servicesLocalService.clearCache();
 	}
 
 	/**
@@ -112,10 +118,17 @@ public class ServicesLocalServiceWrapper
 	 *
 	 * @param services the services
 	 * @return the services that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.Services deleteServices(
-		com.alepo.se.crm.pc.model.Services services) {
+			com.alepo.se.crm.pc.model.Services services)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _servicesLocalService.deleteServices(services);
 	}
@@ -270,6 +283,38 @@ public class ServicesLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the service object.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.Services getServices(String serviceName)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _servicesLocalService.getServices(serviceName);
+	}
+
+	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Services>
+			getServicesBySubscriptionType(String subscriptionType)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _servicesLocalService.getServicesBySubscriptionType(
+			subscriptionType);
+	}
+
+	/**
 	 * Returns a range of all the serviceses.
 	 *
 	 * <p>
@@ -298,6 +343,23 @@ public class ServicesLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean isSubscriptionTypePresent(
+			long serviceIndex, String subscriptionType)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _servicesLocalService.isSubscriptionTypePresent(
+			serviceIndex, subscriptionType);
+	}
+
+	/**
 	 * Updates the services in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -306,10 +368,12 @@ public class ServicesLocalServiceWrapper
 	 *
 	 * @param services the services
 	 * @return the services that was updated
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.Services updateServices(
-		com.alepo.se.crm.pc.model.Services services) {
+			com.alepo.se.crm.pc.model.Services services)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _servicesLocalService.updateServices(services);
 	}

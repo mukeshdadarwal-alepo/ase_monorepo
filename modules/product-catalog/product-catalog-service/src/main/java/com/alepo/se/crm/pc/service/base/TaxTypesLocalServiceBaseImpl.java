@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.TaxTypes;
 import com.alepo.se.crm.pc.service.TaxTypesLocalService;
 import com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil;
@@ -118,10 +119,11 @@ public abstract class TaxTypesLocalServiceBaseImpl
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public TaxTypes addTaxTypes(TaxTypes taxTypes) {
+	public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException {
 		taxTypes.setNew(true);
 
 		return taxTypesPersistence.update(taxTypes);
@@ -165,10 +167,14 @@ public abstract class TaxTypesLocalServiceBaseImpl
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public TaxTypes deleteTaxTypes(TaxTypes taxTypes) {
+	public TaxTypes deleteTaxTypes(TaxTypes taxTypes)
+		throws AlepoRollBackException, SystemException {
+
 		return taxTypesPersistence.remove(taxTypes);
 	}
 

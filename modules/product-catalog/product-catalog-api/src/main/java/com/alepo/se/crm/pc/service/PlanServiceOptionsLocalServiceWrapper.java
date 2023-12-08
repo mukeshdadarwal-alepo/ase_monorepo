@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,13 +42,32 @@ public class PlanServiceOptionsLocalServiceWrapper
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.PlanServiceOptions addPlanServiceOptions(
-		com.alepo.se.crm.pc.model.PlanServiceOptions planServiceOptions) {
+			com.alepo.se.crm.pc.model.PlanServiceOptions planServiceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _planServiceOptionsLocalService.addPlanServiceOptions(
 			planServiceOptions);
+	}
+
+	/**
+	 * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
+	 */
+	@Override
+	public void clonePlanServiceOption(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_planServiceOptionsLocalService.clonePlanServiceOption(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -76,6 +94,19 @@ public class PlanServiceOptionsLocalServiceWrapper
 
 		return _planServiceOptionsLocalService.createPlanServiceOptions(
 			planServiceOptionIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.PlanServiceOptions
+			createServiceOptionAssociationWithPlan(
+				long planIndex,
+				com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planServiceOptionsLocalService.
+			createServiceOptionAssociationWithPlan(planIndex, serviceOption);
 	}
 
 	/**
@@ -119,11 +150,16 @@ public class PlanServiceOptionsLocalServiceWrapper
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.PlanServiceOptions
-		deletePlanServiceOptions(
-			com.alepo.se.crm.pc.model.PlanServiceOptions planServiceOptions) {
+			deletePlanServiceOptions(
+				com.alepo.se.crm.pc.model.PlanServiceOptions planServiceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _planServiceOptionsLocalService.deletePlanServiceOptions(
 			planServiceOptions);
@@ -286,6 +322,36 @@ public class PlanServiceOptionsLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the plan service option entity based on plan index, service index and service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.PlanServiceOptions getPlanServiceOptions(
+			long planIndex, long serviceIndex, long serviceOptionIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planServiceOptionsLocalService.getPlanServiceOptions(
+			planIndex, serviceIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the plan service option entity based on service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.PlanServiceOptions>
+			getPlanServiceOptionsByServiceOption(long serviceOptionIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planServiceOptionsLocalService.
+			getPlanServiceOptionsByServiceOption(serviceOptionIndex);
+	}
+
+	/**
 	 * Returns a range of all the plan service optionses.
 	 *
 	 * <p>
@@ -312,6 +378,29 @@ public class PlanServiceOptionsLocalServiceWrapper
 	@Override
 	public int getPlanServiceOptionsesCount() {
 		return _planServiceOptionsLocalService.getPlanServiceOptionsesCount();
+	}
+
+	/**
+	 * Returns the plan service option entity based on plan index
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.PlanServiceOptions>
+			getPlanServiceOptionsListByPlan(long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planServiceOptionsLocalService.getPlanServiceOptionsListByPlan(
+			planIndex);
+	}
+
+	@Override
+	public boolean isServiceAssociated(long serviceIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _planServiceOptionsLocalService.isServiceAssociated(
+			serviceIndex);
 	}
 
 	/**

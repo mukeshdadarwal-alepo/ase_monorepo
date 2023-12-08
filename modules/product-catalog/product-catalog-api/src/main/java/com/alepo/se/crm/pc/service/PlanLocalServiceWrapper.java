@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -46,6 +45,14 @@ public class PlanLocalServiceWrapper
 		com.alepo.se.crm.pc.model.Plan plan) {
 
 		return _planLocalService.addPlan(plan);
+	}
+
+	@Override
+	public void clearCache()
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_planLocalService.clearCache();
 	}
 
 	/**
@@ -108,10 +115,15 @@ public class PlanLocalServiceWrapper
 	 *
 	 * @param plan the plan
 	 * @return the plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.Plan deletePlan(
-		com.alepo.se.crm.pc.model.Plan plan) {
+			com.alepo.se.crm.pc.model.Plan plan)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _planLocalService.deletePlan(plan);
 	}
@@ -223,6 +235,15 @@ public class PlanLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Plan>
+			getAllNonConfigRewordPolicyPlans()
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planLocalService.getAllNonConfigRewordPolicyPlans();
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -264,6 +285,29 @@ public class PlanLocalServiceWrapper
 		return _planLocalService.getPlan(planIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.pc.model.Plan getPlan(String planName)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _planLocalService.getPlan(planName);
+	}
+
+	/**
+	 * Returns the plan name.
+	 *
+	 * @param planIndex the plan index
+	 * @return Plan name
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public String getPlanName(Long planIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planLocalService.getPlanName(planIndex);
+	}
+
 	/**
 	 * Returns a range of all the plans.
 	 *
@@ -283,6 +327,23 @@ public class PlanLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the plan details based on billing policy index.
+	 *
+	 * @param billingIndex the billing index
+	 * @return Plan Object
+	 * @throws SystemException the system exception
+	 * @throws NoSuchPlanException the no such plan exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Plan>
+			getPlansByBillingPolicy(long billingIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planLocalService.getPlansByBillingPolicy(billingIndex);
+	}
+
+	/**
 	 * Returns the number of plans.
 	 *
 	 * @return the number of plans
@@ -290,6 +351,22 @@ public class PlanLocalServiceWrapper
 	@Override
 	public int getPlansCount() {
 		return _planLocalService.getPlansCount();
+	}
+
+	/**
+	 * Checks whether the given plan index is auto-approved or not.
+	 *
+	 * @param planIndex the plan index
+	 * @return true or false
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	@Override
+	public boolean isPlanAutoApprove(Long planIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _planLocalService.isPlanAutoApprove(planIndex);
 	}
 
 	/**

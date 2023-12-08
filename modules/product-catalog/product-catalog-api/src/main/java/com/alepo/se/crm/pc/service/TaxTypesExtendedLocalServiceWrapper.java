@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -230,6 +229,13 @@ public class TaxTypesExtendedLocalServiceWrapper
 
 		return _taxTypesExtendedLocalService.fetchTaxTypesExtended(
 			taxTypeExtendedIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.TaxTypesExtended findByTaxTypeIndex(
+		long taxTypeIndex) {
+
+		return _taxTypesExtendedLocalService.findByTaxTypeIndex(taxTypeIndex);
 	}
 
 	@Override

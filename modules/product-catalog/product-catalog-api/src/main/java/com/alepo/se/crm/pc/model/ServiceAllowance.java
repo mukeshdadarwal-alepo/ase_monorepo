@@ -58,4 +58,11 @@ public interface ServiceAllowance
 
 			};
 
+	/**
+	 * Returns the integer value for boolean field.
+	 *
+	 * @return int
+	 */
+	public int getUnlimited();
+
 }

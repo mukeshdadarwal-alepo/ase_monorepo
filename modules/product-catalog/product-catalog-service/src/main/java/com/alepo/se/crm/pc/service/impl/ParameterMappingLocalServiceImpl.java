@@ -19,8 +19,10 @@ import com.alepo.se.crm.pc.service.base.ParameterMappingLocalServiceBaseImpl;
 import com.alepo.se.crm.pc.service.persistence.ParameterMappingUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 

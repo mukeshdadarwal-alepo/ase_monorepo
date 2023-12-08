@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -218,6 +217,19 @@ public class FeesTypeLocalServiceWrapper
 	@Override
 	public com.alepo.se.crm.pc.model.FeesType fetchFeesType(long feeTypeIndex) {
 		return _feesTypeLocalService.fetchFeesType(feeTypeIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.FeesType findByGLCode(int glCode) {
+		return _feesTypeLocalService.findByGLCode(glCode);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.FeesType findByName(String name)
+		throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _feesTypeLocalService.findByName(name);
 	}
 
 	@Override

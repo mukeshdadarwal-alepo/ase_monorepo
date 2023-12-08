@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalService;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
@@ -118,10 +119,15 @@ public abstract class BillingPolicyLocalServiceBaseImpl
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy) {
+	public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, NumberFormatException, SystemException {
+
 		billingPolicy.setNew(true);
 
 		return billingPolicyPersistence.update(billingPolicy);
@@ -167,10 +173,15 @@ public abstract class BillingPolicyLocalServiceBaseImpl
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) {
+	public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, PortalException, SystemException {
+
 		return billingPolicyPersistence.remove(billingPolicy);
 	}
 
@@ -399,10 +410,15 @@ public abstract class BillingPolicyLocalServiceBaseImpl
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy) {
+	public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, NumberFormatException, SystemException {
+
 		return billingPolicyPersistence.update(billingPolicy);
 	}
 

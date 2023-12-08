@@ -28,7 +28,10 @@ import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -67,9 +70,10 @@ public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
     public Plan deletePlan(Plan plan) throws SystemException, AlepoRollBackException
     {
         DependentCheckUtil.getInstance().validateDependencies("plan", plan.getPlanName(), plan);
-        planPersistence.remove(plan);
+        Plan plan1 = planPersistence.remove(plan);
         TagsAndTokensLocalServiceUtil.deleteTags(Plan.class, plan.getPlanIndex());
         _logger.debug("Deleted tags and tokens associated with plan:: " + plan.getPlanName());
+        return plan1;
     }
 
 

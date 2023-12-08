@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -63,6 +62,14 @@ public class AffiliatePlanLocalServiceWrapper
 
 		return _affiliatePlanLocalService.createAffiliatePlan(
 			affiliatePlanIndex);
+	}
+
+	@Override
+	public void createAffiliatePlanMaping(long planIndex, String affiliateIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_affiliatePlanLocalService.createAffiliatePlanMaping(
+			planIndex, affiliateIndex);
 	}
 
 	/**
@@ -268,6 +275,14 @@ public class AffiliatePlanLocalServiceWrapper
 		return _affiliatePlanLocalService.getAffiliatePlans(start, end);
 	}
 
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.AffiliatePlan>
+			getAffiliatePlans(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _affiliatePlanLocalService.getAffiliatePlans(planIndex);
+	}
+
 	/**
 	 * Returns the number of affiliate plans.
 	 *
@@ -276,6 +291,13 @@ public class AffiliatePlanLocalServiceWrapper
 	@Override
 	public int getAffiliatePlansCount() {
 		return _affiliatePlanLocalService.getAffiliatePlansCount();
+	}
+
+	@Override
+	public java.util.List<Long> getAffiliates(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _affiliatePlanLocalService.getAffiliates(planIndex);
 	}
 
 	@Override
@@ -304,6 +326,13 @@ public class AffiliatePlanLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _affiliatePlanLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public void removeAffiliatePlanMapping(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_affiliatePlanLocalService.removeAffiliatePlanMapping(planIndex);
 	}
 
 	/**

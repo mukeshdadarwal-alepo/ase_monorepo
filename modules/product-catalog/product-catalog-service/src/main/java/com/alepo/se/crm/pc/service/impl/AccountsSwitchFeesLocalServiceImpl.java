@@ -17,7 +17,7 @@ package com.alepo.se.crm.pc.service.impl;
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
 import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.AccountsSwitchFeesLocalServiceBaseImpl;
-import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -26,6 +26,7 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
@@ -64,7 +65,7 @@ public class AccountsSwitchFeesLocalServiceImpl
         {
             dynamicQuery = dynamicQuery.add(RestrictionsFactoryUtil.eq("adminImmediate", true));
         }
-        else if (operationCode.equalsIgnoreCase("switchProductEOP") && DelegateContext.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
+        else if (operationCode.equalsIgnoreCase("switchProductEOP") && StringPoolExt.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
         {
             dynamicQuery = dynamicQuery.add(RestrictionsFactoryUtil.eq("userPeriodEnd", true));
         }
@@ -72,7 +73,7 @@ public class AccountsSwitchFeesLocalServiceImpl
         {
             dynamicQuery = dynamicQuery.add(RestrictionsFactoryUtil.eq("adminPeriodEnd", true));
         }
-        else if (operationCode.equalsIgnoreCase("SwitchProduct") && DelegateContext.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
+        else if (operationCode.equalsIgnoreCase("SwitchProduct") && StringPoolExt.SOURCE_WSRC.equalsIgnoreCase(ContextHelperUtil.getSubsystem()))
         {
             dynamicQuery = dynamicQuery.add(RestrictionsFactoryUtil.eq("userImmediate", true));
         }

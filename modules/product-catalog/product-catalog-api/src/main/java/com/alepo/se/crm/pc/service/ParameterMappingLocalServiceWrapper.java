@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -50,6 +49,11 @@ public class ParameterMappingLocalServiceWrapper
 
 		return _parameterMappingLocalService.addParameterMapping(
 			parameterMapping);
+	}
+
+	@Override
+	public void clearCache() {
+		_parameterMappingLocalService.clearCache();
 	}
 
 	/**
@@ -233,6 +237,26 @@ public class ParameterMappingLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.pc.model.ParameterMapping
+			findByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _parameterMappingLocalService.
+			findByProvisioningTargetAndServiceParameter(
+				provisioningTargetIndex, serviceParameterIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ParameterMapping>
+			findByServiceParameter(long serviceParameterIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _parameterMappingLocalService.findByServiceParameter(
+			serviceParameterIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -271,6 +295,27 @@ public class ParameterMappingLocalServiceWrapper
 
 		return _parameterMappingLocalService.getParameterMapping(
 			parameterMappingIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ParameterMapping>
+			getParameterMappingByProvisioningTarget(
+				long provisioningTargetIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _parameterMappingLocalService.
+			getParameterMappingByProvisioningTarget(provisioningTargetIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ParameterMapping>
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _parameterMappingLocalService.
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				provisioningTargetIndex, serviceParameterIndex);
 	}
 
 	/**

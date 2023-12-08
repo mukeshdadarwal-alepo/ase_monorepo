@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -59,6 +62,17 @@ public class ServiceOptionContractFeesLocalServiceUtil {
 
 		return getService().addServiceOptionContractFees(
 			serviceOptionContractFees);
+	}
+
+	/**
+	 * clone existing ServiceOptionContractFees from existing ServiceOption to new ServiceOption
+	 */
+	public static void cloneServiceOptionContractFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws PortalException, SystemException {
+
+		getService().cloneServiceOptionContractFees(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -128,6 +142,14 @@ public class ServiceOptionContractFeesLocalServiceUtil {
 
 		return getService().deleteServiceOptionContractFees(
 			serviceOptionContractFees);
+	}
+
+	public static void deleteServiceOptionContractFeesByServiceOption(
+			long serviceOptionIndex)
+		throws PortalException, SystemException {
+
+		getService().deleteServiceOptionContractFeesByServiceOption(
+			serviceOptionIndex);
 	}
 
 	public static <T> T dslQuery(DSLQuery dslQuery) {
@@ -216,6 +238,29 @@ public class ServiceOptionContractFeesLocalServiceUtil {
 
 		return getService().fetchServiceOptionContractFees(
 			serviceOptionContractFeeIndex);
+	}
+
+	/**
+	 * This method return contract specific charge for the given service option and GL code.
+	 *
+	 * @param serviceOptionIndex
+	 * @param glCode
+	 * @param contractIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	public static ServiceOptionContractFees findByContractSpecificFee(
+			long serviceOptionIndex, long glCode, long contractIndex)
+		throws SystemException {
+
+		return getService().findByContractSpecificFee(
+			serviceOptionIndex, glCode, contractIndex);
+	}
+
+	public static List<ServiceOptionContractFees> findByServiceOption(
+		long serviceOptionIndex) {
+
+		return getService().findByServiceOption(serviceOptionIndex);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

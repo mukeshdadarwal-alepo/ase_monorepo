@@ -3,11 +3,13 @@
  */
 package com.alepo.se.crm.pc.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ProductCatalogErrorKeys provides information on product catalog error codes along with the error message keys.
  */
-public class ProductCatalogErrorKeys extends BasicErrorCodes
+public interface ProductCatalogErrorKeys extends BasicErrorCodes
 {
 
     /** The Constant KEY_FAIED_ADD_SERVICEOPTION_TAG. */
@@ -134,4 +136,5 @@ public class ProductCatalogErrorKeys extends BasicErrorCodes
     public static final String KEY_CANNOT_DELETE_ROLLOVERPOLICY = "CANNOT_DELETE_ROLLOVERPOLICY";
     
 	public static final String KEY_DUPLICATE_ROLLOVER_POLICY_NAME = "DUPLICATE_ROLLOVER_POLICY_NAME";
+	public static final String KEY_FAILED_TO_ASSOCIATE_DISCOUNT_POLICY = "FAILED_TO_ASSOCIATE_DISCOUNT_POLICY";
 }

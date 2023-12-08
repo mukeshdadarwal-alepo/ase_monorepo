@@ -23,7 +23,10 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -92,7 +95,7 @@ public class ServiceOptionContractFeesLocalServiceImpl
     }
 
 
-    public ServiceOptionContractFeesByServiceOption deleteServiceOptionContractFeesByServiceOption(long serviceOptionIndex) throws SystemException, PortalException
+    public void deleteServiceOptionContractFeesByServiceOption(long serviceOptionIndex) throws SystemException, PortalException
     {
         List<ServiceOptionContractFees> optionFeesList = ServiceOptionContractFeesLocalServiceUtil.findByServiceOption(serviceOptionIndex);
         if (optionFeesList != null && !optionFeesList.isEmpty())

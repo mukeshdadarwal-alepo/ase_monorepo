@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceOptions;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,11 +56,30 @@ public class ServiceOptionsLocalServiceUtil {
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was added
+	 * @throws SystemException
 	 */
 	public static ServiceOptions addServiceOptions(
-		ServiceOptions serviceOptions) {
+			ServiceOptions serviceOptions)
+		throws SystemException {
 
 		return getService().addServiceOptions(serviceOptions);
+	}
+
+	/**
+	 * This method clone serviceOption
+	 *
+	 * @param newServiceOptionName
+	 * @param oldServiceOptionIndex
+	 * @return clone service Options with new Name
+	 * @throws SystemException
+	 * @throws PortalException
+	 */
+	public static ServiceOptions cloneServiceOption(
+			String newServiceOptionName, long oldServiceOptionIndex)
+		throws PortalException, SystemException {
+
+		return getService().cloneServiceOption(
+			newServiceOptionName, oldServiceOptionIndex);
 	}
 
 	/**
@@ -116,9 +138,14 @@ public class ServiceOptionsLocalServiceUtil {
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ServiceOptions deleteServiceOptions(
-		ServiceOptions serviceOptions) {
+			ServiceOptions serviceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteServiceOptions(serviceOptions);
 	}
@@ -240,6 +267,25 @@ public class ServiceOptionsLocalServiceUtil {
 	}
 
 	/**
+	 * @param serviceTxnEndDate
+	 * @param serviceOption
+	 * @param rateCutterPriority
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 * @throws AlepoRollBackException
+	 */
+	public static String getPriorityTokensJSON(
+			java.util.Date serviceTxnEndDate, ServiceOptions serviceOption)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
+		return getService().getPriorityTokensJSON(
+			serviceTxnEndDate, serviceOption);
+	}
+
+	/**
 	 * Returns the service options with the primary key.
 	 *
 	 * @param serviceOptionIndex the primary key of the service options
@@ -250,6 +296,46 @@ public class ServiceOptionsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getServiceOptions(serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the service option object based on service option name.
+	 *
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws NoSuchServiceOptionsException the no such service options exception
+	 * @throws SystemException               the system exception
+	 */
+	public static ServiceOptions getServiceOptions(String serviceOptionName)
+		throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException,
+			   SystemException {
+
+		return getService().getServiceOptions(serviceOptionName);
+	}
+
+	/**
+	 * Returns the service options on the basis of service name and service option
+	 * name.
+	 *
+	 * @param serviceName       the service name
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public static ServiceOptions getServiceOptions(
+			String serviceName, String serviceOptionName)
+		throws PortalException, SystemException {
+
+		return getService().getServiceOptions(serviceName, serviceOptionName);
+	}
+
+	public static List<Object> getServiceOptionsAssociatedWithPlan(
+			Long planIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return getService().getServiceOptionsAssociatedWithPlan(planIndex);
 	}
 
 	/**
@@ -276,6 +362,21 @@ public class ServiceOptionsLocalServiceUtil {
 		return getService().getServiceOptionsesCount();
 	}
 
+	public static boolean isServiceAssociated(Long serviceIndex)
+		throws SystemException {
+
+		return getService().isServiceAssociated(serviceIndex);
+	}
+
+	public static void isServiceOptionAvailableToUser(
+			String serviceName, String serviceOptionName, Long subscriberIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		getService().isServiceOptionAvailableToUser(
+			serviceName, serviceOptionName, subscriberIndex);
+	}
+
 	/**
 	 * Updates the service options in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -290,6 +391,33 @@ public class ServiceOptionsLocalServiceUtil {
 		ServiceOptions serviceOptions) {
 
 		return getService().updateServiceOptions(serviceOptions);
+	}
+
+	public static void validatePurchaseCount(
+			ServiceOptions serviceOptions, Long subscriberIndex,
+			java.util.Date currentDate)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		getService().validatePurchaseCount(
+			serviceOptions, subscriberIndex, currentDate);
+	}
+
+	/**
+	 * Validates the services and checks whether the user tokens matches with
+	 * service tokens.
+	 *
+	 * @param serviceOptions  the service options
+	 * @param subscriberToken the subscriber token
+	 * @return boolean
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	public static void validateServices(
+			ServiceOptions serviceOptions, String subscriberToken)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		getService().validateServices(serviceOptions, subscriberToken);
 	}
 
 	public static ServiceOptionsLocalService getService() {

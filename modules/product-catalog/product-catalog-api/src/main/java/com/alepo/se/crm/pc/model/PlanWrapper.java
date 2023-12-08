@@ -146,6 +146,40 @@ public class PlanWrapper
 		}
 	}
 
+	@Override
+	public BillingPolicy billingPolicy()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.billingPolicy();
+	}
+
+	@Override
+	public void checkIfBillingPolicyIsWithdrawn()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		model.checkIfBillingPolicyIsWithdrawn();
+	}
+
+	@Override
+	public void checkPlanIsAvailableToPurchaseByDate()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		model.checkPlanIsAvailableToPurchaseByDate();
+	}
+
+	@Override
+	public void checkPlanIsAvailableToPurchaseByDay()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		model.checkPlanIsAvailableToPurchaseByDay();
+	}
+
 	/**
 	 * Returns the active of this plan.
 	 *
@@ -469,6 +503,14 @@ public class PlanWrapper
 	@Override
 	public void setStartDate(Date startDate) {
 		model.setStartDate(startDate);
+	}
+
+	@Override
+	public void validatePlanForPurchase()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		model.validatePlanForPurchase();
 	}
 
 	@Override

@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.LocationPlanMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -90,6 +92,16 @@ public interface LocationPlanMappingLocalService
 	 */
 	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Creates the plan location mapping. Adds multiple entry for same plan index for various location.
+	 *
+	 * @param planIndex the plan index
+	 * @param locations the locations
+	 * @throws SystemException the system exception
+	 */
+	public void createPlanLocationMapping(long planIndex, String locations)
+		throws SystemException;
 
 	/**
 	 * Deletes the location plan mapping from the database. Also notifies the appropriate model listeners.
@@ -242,6 +254,9 @@ public interface LocationPlanMappingLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getLocationPlanMappingsCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Long> getLocations(long planIndex) throws SystemException;
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -256,6 +271,26 @@ public interface LocationPlanMappingLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Returns the list of location plan mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @return the plan location list
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<LocationPlanMapping> getPlanLocationList(long planIndex)
+		throws SystemException;
+
+	/**
+	 * Deletes all the plan location mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @throws SystemException the system exception
+	 */
+	public void removePlanLocationMapping(long planIndex)
+		throws SystemException;
 
 	/**
 	 * Updates the location plan mapping in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

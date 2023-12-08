@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -54,6 +53,19 @@ public class ServiceOptionContractFeesLocalServiceWrapper
 
 		return _serviceOptionContractFeesLocalService.
 			addServiceOptionContractFees(serviceOptionContractFees);
+	}
+
+	/**
+	 * clone existing ServiceOptionContractFees from existing ServiceOption to new ServiceOption
+	 */
+	@Override
+	public void cloneServiceOptionContractFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceOptionContractFeesLocalService.cloneServiceOptionContractFees(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -132,6 +144,16 @@ public class ServiceOptionContractFeesLocalServiceWrapper
 
 		return _serviceOptionContractFeesLocalService.
 			deleteServiceOptionContractFees(serviceOptionContractFees);
+	}
+
+	@Override
+	public void deleteServiceOptionContractFeesByServiceOption(
+			long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceOptionContractFeesLocalService.
+			deleteServiceOptionContractFeesByServiceOption(serviceOptionIndex);
 	}
 
 	@Override
@@ -238,6 +260,33 @@ public class ServiceOptionContractFeesLocalServiceWrapper
 
 		return _serviceOptionContractFeesLocalService.
 			fetchServiceOptionContractFees(serviceOptionContractFeeIndex);
+	}
+
+	/**
+	 * This method return contract specific charge for the given service option and GL code.
+	 *
+	 * @param serviceOptionIndex
+	 * @param glCode
+	 * @param contractIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptionContractFees
+			findByContractSpecificFee(
+				long serviceOptionIndex, long glCode, long contractIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionContractFeesLocalService.findByContractSpecificFee(
+			serviceOptionIndex, glCode, contractIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceOptionContractFees>
+		findByServiceOption(long serviceOptionIndex) {
+
+		return _serviceOptionContractFeesLocalService.findByServiceOption(
+			serviceOptionIndex);
 	}
 
 	@Override

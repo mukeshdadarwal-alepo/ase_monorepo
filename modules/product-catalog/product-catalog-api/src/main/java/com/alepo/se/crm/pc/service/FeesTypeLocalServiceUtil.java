@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.FeesType;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -202,6 +205,17 @@ public class FeesTypeLocalServiceUtil {
 
 	public static FeesType fetchFeesType(long feeTypeIndex) {
 		return getService().fetchFeesType(feeTypeIndex);
+	}
+
+	public static FeesType findByGLCode(int glCode) {
+		return getService().findByGLCode(glCode);
+	}
+
+	public static FeesType findByName(String name)
+		throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException,
+			   SystemException {
+
+		return getService().findByName(name);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

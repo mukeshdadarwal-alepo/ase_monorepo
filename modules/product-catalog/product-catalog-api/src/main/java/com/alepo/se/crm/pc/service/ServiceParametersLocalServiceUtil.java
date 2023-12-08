@@ -15,14 +15,19 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceParameters;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Provides the local service utility for ServiceParameters. This utility wraps
@@ -53,11 +58,39 @@ public class ServiceParametersLocalServiceUtil {
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ServiceParameters addServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().addServiceParameters(serviceParameters);
+	}
+
+	public static void clearCache() {
+		getService().clearCache();
+	}
+
+	/**
+	 * Clones the service parameters.
+	 *
+	 * @param olServiceParameters the ol service parameters
+	 * @param serviceIndex        the new service index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	public static void clonedServiceParameters(
+			List<ServiceParameters> olServiceParameters, Long serviceIndex,
+			Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		getService().clonedServiceParameters(
+			olServiceParameters, serviceIndex, serviceOptionIndex);
 	}
 
 	/**
@@ -80,6 +113,24 @@ public class ServiceParametersLocalServiceUtil {
 		long serviceParameterIndex) {
 
 		return getService().createServiceParameters(serviceParameterIndex);
+	}
+
+	/**
+	 * Delete the overRidden service parameter
+	 *
+	 * @param service Index
+	 * @param service option index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	public static void deleteOverriddenServiceParameter(
+			int serviceIndex, Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		getService().deleteOverriddenServiceParameter(
+			serviceIndex, serviceOptionIndex);
 	}
 
 	/**
@@ -119,9 +170,14 @@ public class ServiceParametersLocalServiceUtil {
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ServiceParameters deleteServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().deleteServiceParameters(serviceParameters);
 	}
@@ -213,10 +269,64 @@ public class ServiceParametersLocalServiceUtil {
 		return getService().fetchServiceParameters(serviceParameterIndex);
 	}
 
+	/**
+	 * @param serviceIndex
+	 * @param targetParamName
+	 * @param taregetIndex
+	 * @return
+	 * @throws SystemException
+	 * @throws PortalException
+	 * @throws AlepoRollBackException
+	 fetches default value configured in the
+	 service parameter which is mapped to a give
+	 provisioningTarget and provisioningTarget
+	 Parameter
+	 */
+	public static String fetchValueByProvisioningTargetAndTargetParam(
+			int serviceIndex, String targetParamName, int taregetIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
+		return getService().fetchValueByProvisioningTargetAndTargetParam(
+			serviceIndex, targetParamName, taregetIndex);
+	}
+
+	public static ServiceParameters findParameterServiceAndServiceOptions(
+			String serviceParam, int serviceIndex, int serviceOptionIndex)
+		throws SystemException {
+
+		return getService().findParameterServiceAndServiceOptions(
+			serviceParam, serviceIndex, serviceOptionIndex);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static List<ServiceParameters> getAllParameters(
+			int serviceIndex, int serviceOptionIndex)
+		throws SystemException {
+
+		return getService().getAllParameters(serviceIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the merged list of service parameters for service & service option
+	 * name. The service level service parameter will get overridden with service
+	 * option level service parameter.
+	 *
+	 * @param serviceOption the service option
+	 * @return HashMap<String, ServiceParameters>
+	 * @throws SystemException the system exception
+	 */
+	public static Map<String, ServiceParameters> getAllServiceParameter(
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
+		throws SystemException {
+
+		return getService().getAllServiceParameter(serviceOption);
 	}
 
 	public static
@@ -236,12 +346,52 @@ public class ServiceParametersLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the list of service overridden parameters.
+	 *
+	 * @param serviceIndex       the service index
+	 * @param serviceOptionIndex the service option index
+	 * @return the overriden service paramters
+	 * @throws SystemException the system exception
+	 */
+	public static List<ServiceParameters> getOverridenServiceParamters(
+			int serviceIndex, int serviceOptionIndex)
+		throws SystemException {
+
+		return getService().getOverridenServiceParamters(
+			serviceIndex, serviceOptionIndex);
+	}
+
+	/**
 	 * @throws PortalException
 	 */
 	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Returns the service parameter object, if exists with the service at service
+	 * level or overrides the parameter which has service transaction column
+	 * containing input date value or returns null if not.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @param inputData          the input data
+	 * @return the service parameter
+	 */
+	public static ServiceParameters getServiceParameter(
+		int serviceOptionIndex, int serviceIndex, String inputData) {
+
+		return getService().getServiceParameter(
+			serviceOptionIndex, serviceIndex, inputData);
+	}
+
+	public static List<ServiceParameters> getServiceParameterByInventoryType(
+			int inventoryTypeIndex)
+		throws SystemException {
+
+		return getService().getServiceParameterByInventoryType(
+			inventoryTypeIndex);
 	}
 
 	/**
@@ -285,6 +435,52 @@ public class ServiceParametersLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the list of service parameters.
+	 *
+	 * @param serviceIndex the service index
+	 * @return the service paramters
+	 * @throws SystemException the system exception
+	 */
+	public static List<ServiceParameters> getServiceParamters(int serviceIndex)
+		throws SystemException {
+
+		return getService().getServiceParamters(serviceIndex);
+	}
+
+	/**
+	 * Returns the list of subscription identifier name.
+	 *
+	 * @throws SystemException the system exception
+	 */
+	public static Set<String> getSubscriptionIdentifierParameterNameSet() {
+		return getService().getSubscriptionIdentifierParameterNameSet();
+	}
+
+	public static Set<String> getSubscriptionIdentifierParameterNameSet(
+		int serviceIndex) {
+
+		return getService().getSubscriptionIdentifierParameterNameSet(
+			serviceIndex);
+	}
+
+	public static List<ServiceParameters> getSubscriptionIdentifierParameters()
+		throws SystemException {
+
+		return getService().getSubscriptionIdentifierParameters();
+	}
+
+	public static boolean isAnyOtherSubscriptionIdentifierAlreadyExist(
+			int serviceIndex, int serviceOptionIndex,
+			long serviceParameterIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().isAnyOtherSubscriptionIdentifierAlreadyExist(
+			serviceIndex, serviceOptionIndex, serviceParameterIndex);
+	}
+
+	/**
 	 * Updates the service parameters in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -293,9 +489,14 @@ public class ServiceParametersLocalServiceUtil {
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	public static ServiceParameters updateServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
 
 		return getService().updateServiceParameters(serviceParameters);
 	}

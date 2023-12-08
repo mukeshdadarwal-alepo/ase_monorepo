@@ -113,6 +113,26 @@ public class ServicesWrapper
 	}
 
 	/**
+	 * Fetches the service type value of given service type.
+	 *
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.liferay.portal.kernel.json.JSONObject fetchServiceTypeValue()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.fetchServiceTypeValue();
+	}
+
+	@Override
+	public String getAddCommmandByTarget(String targetSystem) {
+		return model.getAddCommmandByTarget(targetSystem);
+	}
+
+	/**
 	 * Returns the description of this services.
 	 *
 	 * @return the description of this services
@@ -160,6 +180,11 @@ public class ServicesWrapper
 	@Override
 	public long getPrimaryKey() {
 		return model.getPrimaryKey();
+	}
+
+	@Override
+	public String getRemoveCommmandByTarget(String targetSystem) {
+		return model.getRemoveCommmandByTarget(targetSystem);
 	}
 
 	/**
@@ -210,6 +235,19 @@ public class ServicesWrapper
 	@Override
 	public String getSubscriptionType() {
 		return model.getSubscriptionType();
+	}
+
+	@Override
+	public String getUpdateCommmandByTarget(String targetSystem) {
+		return model.getUpdateCommmandByTarget(targetSystem);
+	}
+
+	@Override
+	public boolean isExternalActivationRequired()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.isExternalActivationRequired();
 	}
 
 	@Override

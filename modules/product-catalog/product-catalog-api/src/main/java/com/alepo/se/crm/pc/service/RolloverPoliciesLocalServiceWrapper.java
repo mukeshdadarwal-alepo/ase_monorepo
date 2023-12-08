@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -230,6 +229,13 @@ public class RolloverPoliciesLocalServiceWrapper
 
 		return _rolloverPoliciesLocalService.fetchRolloverPolicies(
 			rolloverPolicyIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.RolloverPolicies
+		findByRolloverPoliciesName(String name) {
+
+		return _rolloverPoliciesLocalService.findByRolloverPoliciesName(name);
 	}
 
 	@Override

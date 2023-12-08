@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ParameterMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -74,6 +76,8 @@ public interface ParameterMappingLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public ParameterMapping addParameterMapping(
 		ParameterMapping parameterMapping);
+
+	public void clearCache();
 
 	/**
 	 * Creates a new parameter mapping with the primary key. Does not add the parameter mapping to the database.
@@ -198,6 +202,14 @@ public interface ParameterMappingLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ParameterMapping fetchParameterMapping(long parameterMappingIndex);
 
+	public ParameterMapping findByProvisioningTargetAndServiceParameter(
+			long provisioningTargetIndex, long serviceParameterIndex)
+		throws SystemException;
+
+	public List<ParameterMapping> findByServiceParameter(
+			long serviceParameterIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
@@ -221,6 +233,17 @@ public interface ParameterMappingLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ParameterMapping getParameterMapping(long parameterMappingIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ParameterMapping> getParameterMappingByProvisioningTarget(
+			long provisioningTargetIndex)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ParameterMapping>
+			getParameterMappingByProvisioningTargetAndServiceParameter(
+				long provisioningTargetIndex, long serviceParameterIndex)
+		throws SystemException;
 
 	/**
 	 * Returns a range of all the parameter mappings.

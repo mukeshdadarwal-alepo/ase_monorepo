@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceAllowance;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,11 +56,28 @@ public class ServiceAllowanceLocalServiceUtil {
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was added
+	 * @throws SystemException
 	 */
 	public static ServiceAllowance addServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		return getService().addServiceAllowance(serviceAllowance);
+	}
+
+	public static void clearCache() {
+		getService().clearCache();
+	}
+
+	/**
+	 * clone existing serviceOption bank with update service Options
+	 */
+	public static void cloneServiceAllowance(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws SystemException {
+
+		getService().cloneServiceAllowance(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -119,9 +139,11 @@ public class ServiceAllowanceLocalServiceUtil {
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was removed
+	 * @throws SystemException
 	 */
 	public static ServiceAllowance deleteServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		return getService().deleteServiceAllowance(serviceAllowance);
 	}
@@ -285,6 +307,69 @@ public class ServiceAllowanceLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the banks associated with service options based on bank type index. Only
+	 * one bank type can be associated with one service option.
+	 *
+	 * @param bankTyeIndex the bank tye index
+	 * @param serviceOptionIndex the service option index
+	 * @return the service bank
+	 * @throws SystemException the system exception
+	 */
+	public static ServiceAllowance getServiceBank(
+			Long bankTyeIndex, Long serviceOptionIndex)
+		throws SystemException {
+
+		return getService().getServiceBank(bankTyeIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the list of banks associated with service options.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @return the service option banks
+	 * @throws SystemException the system exception
+	 */
+	public static List<ServiceAllowance> getServiceOptionBanks(
+			long serviceOptionIndex)
+		throws SystemException {
+
+		return getService().getServiceOptionBanks(serviceOptionIndex);
+	}
+
+	/**
+	 * Adds the service allowance for service option bank value accepted as
+	 * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
+	 * .
+	 *
+	 * @param bankValue the bank value
+	 * @param serviceOptionIndex the service option index
+	 * @return the service allowance
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws PortalException the portal exception
+	 */
+	public static ServiceAllowance serviceBankAdd(
+			String bankValue, Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
+		return getService().serviceBankAdd(bankValue, serviceOptionIndex);
+	}
+
+	/**
+	 * Deletes all the banks associated with service option.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @throws SystemException the system exception
+	 */
+	public static void serviceBanksDelete(Long serviceOptionIndex)
+		throws SystemException {
+
+		getService().serviceBanksDelete(serviceOptionIndex);
+	}
+
+	/**
 	 * Updates the service allowance in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -293,9 +378,11 @@ public class ServiceAllowanceLocalServiceUtil {
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was updated
+	 * @throws SystemException
 	 */
 	public static ServiceAllowance updateServiceAllowance(
-		ServiceAllowance serviceAllowance) {
+			ServiceAllowance serviceAllowance)
+		throws SystemException {
 
 		return getService().updateServiceAllowance(serviceAllowance);
 	}

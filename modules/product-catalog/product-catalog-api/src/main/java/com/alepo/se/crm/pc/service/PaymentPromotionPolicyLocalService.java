@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException;
 import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -248,6 +251,11 @@ public interface PaymentPromotionPolicyLocalService
 	public PaymentPromotionPolicy getPaymentPromotionPolicy(long promotionIndex)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(
+			int paymentMethod)
+		throws NoSuchPaymentPromotionPolicyException, SystemException;
+
 	/**
 	 * @throws PortalException
 	 */
@@ -255,6 +263,10 @@ public interface PaymentPromotionPolicyLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isPaymentPromotionPolicyAvailable(int paymentMethod)
+		throws NoSuchPaymentPromotionPolicyException, SystemException;
 
 	/**
 	 * Updates the payment promotion policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

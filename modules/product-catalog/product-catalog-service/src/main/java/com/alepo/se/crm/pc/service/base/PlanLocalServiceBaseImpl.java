@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.PlanLocalService;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
@@ -165,10 +166,14 @@ public abstract class PlanLocalServiceBaseImpl
 	 *
 	 * @param plan the plan
 	 * @return the plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
-	public Plan deletePlan(Plan plan) {
+	public Plan deletePlan(Plan plan)
+		throws AlepoRollBackException, SystemException {
+
 		return planPersistence.remove(plan);
 	}
 

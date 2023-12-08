@@ -14,8 +14,10 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
@@ -32,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -59,6 +62,8 @@ public interface TagsAndTokensLocalService
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.TagsAndTokensLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the tags and tokens local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link TagsAndTokensLocalServiceUtil} if injection and service tracking are not available.
 	 */
+	public void addTagsAndTokens(long entityIndex, Class<?> entity, String tags)
+		throws SystemException;
 
 	/**
 	 * Adds the tags and tokens to the database. Also notifies the appropriate model listeners.
@@ -94,6 +99,9 @@ public interface TagsAndTokensLocalService
 	@Override
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
 		throws PortalException;
+
+	public void deleteTags(Class<?> enitity, long entityIndex)
+		throws SystemException;
 
 	/**
 	 * Deletes the tags and tokens from the database. Also notifies the appropriate model listeners.
@@ -210,6 +218,19 @@ public interface TagsAndTokensLocalService
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<String> getServiceTagsAndTokensListByPlan(String planName)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getTag(long entityIndex, Class<?> entity)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TagsAndTokens> getTagsAndTokens(
+			long entityIndex, Class<?> entity)
+		throws SystemException;
+
 	/**
 	 * Returns the tags and tokens with the primary key.
 	 *
@@ -242,6 +263,15 @@ public interface TagsAndTokensLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getTagsAndTokensesCount();
+
+	/**
+	 * Returns the tags and tokens based on plan index
+	 *
+	 * @throws NoSuchTagsAndTokensException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex)
+		throws NoSuchTagsAndTokensException, SystemException;
 
 	/**
 	 * Updates the tags and tokens in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

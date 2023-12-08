@@ -14,7 +14,10 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
 import com.alepo.se.crm.pc.model.ServiceOptions;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +36,8 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
+import java.util.Date;
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,9 +75,24 @@ public interface ServiceOptionsLocalService
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public ServiceOptions addServiceOptions(ServiceOptions serviceOptions);
+	public ServiceOptions addServiceOptions(ServiceOptions serviceOptions)
+		throws SystemException;
+
+	/**
+	 * This method clone serviceOption
+	 *
+	 * @param newServiceOptionName
+	 * @param oldServiceOptionIndex
+	 * @return clone service Options with new Name
+	 * @throws SystemException
+	 * @throws PortalException
+	 */
+	public ServiceOptions cloneServiceOption(
+			String newServiceOptionName, long oldServiceOptionIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -120,9 +140,12 @@ public interface ServiceOptionsLocalService
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public ServiceOptions deleteServiceOptions(ServiceOptions serviceOptions);
+	public ServiceOptions deleteServiceOptions(ServiceOptions serviceOptions)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -218,6 +241,20 @@ public interface ServiceOptionsLocalService
 		throws PortalException;
 
 	/**
+	 * @param serviceTxnEndDate
+	 * @param serviceOption
+	 * @param rateCutterPriority
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 * @throws AlepoRollBackException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getPriorityTokensJSON(
+			Date serviceTxnEndDate, ServiceOptions serviceOption)
+		throws AlepoRollBackException, PortalException, SystemException;
+
+	/**
 	 * Returns the service options with the primary key.
 	 *
 	 * @param serviceOptionIndex the primary key of the service options
@@ -227,6 +264,37 @@ public interface ServiceOptionsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ServiceOptions getServiceOptions(long serviceOptionIndex)
 		throws PortalException;
+
+	/**
+	 * Returns the service option object based on service option name.
+	 *
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws NoSuchServiceOptionsException the no such service options exception
+	 * @throws SystemException               the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ServiceOptions getServiceOptions(String serviceOptionName)
+		throws NoSuchServiceOptionsException, SystemException;
+
+	/**
+	 * Returns the service options on the basis of service name and service option
+	 * name.
+	 *
+	 * @param serviceName       the service name
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ServiceOptions getServiceOptions(
+			String serviceName, String serviceOptionName)
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Object> getServiceOptionsAssociatedWithPlan(Long planIndex)
+		throws AlepoRollBackException;
 
 	/**
 	 * Returns a range of all the service optionses.
@@ -250,6 +318,15 @@ public interface ServiceOptionsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getServiceOptionsesCount();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isServiceAssociated(Long serviceIndex)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public void isServiceOptionAvailableToUser(
+			String serviceName, String serviceOptionName, Long subscriberIndex)
+		throws AlepoRollBackException;
+
 	/**
 	 * Updates the service options in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -262,5 +339,23 @@ public interface ServiceOptionsLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceOptions updateServiceOptions(ServiceOptions serviceOptions);
+
+	public void validatePurchaseCount(
+			ServiceOptions serviceOptions, Long subscriberIndex,
+			Date currentDate)
+		throws AlepoRollBackException;
+
+	/**
+	 * Validates the services and checks whether the user tokens matches with
+	 * service tokens.
+	 *
+	 * @param serviceOptions  the service options
+	 * @param subscriberToken the subscriber token
+	 * @return boolean
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	public void validateServices(
+			ServiceOptions serviceOptions, String subscriberToken)
+		throws AlepoRollBackException;
 
 }

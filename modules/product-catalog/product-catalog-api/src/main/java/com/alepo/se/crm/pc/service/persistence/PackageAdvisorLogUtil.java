@@ -14,13 +14,14 @@
 
 package com.alepo.se.crm.pc.service.persistence;
 
-import com.alepo.se.crm.pc.exception.NoSuchPackageAdvisorLogException;
 import com.alepo.se.crm.pc.model.PackageAdvisorLog;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

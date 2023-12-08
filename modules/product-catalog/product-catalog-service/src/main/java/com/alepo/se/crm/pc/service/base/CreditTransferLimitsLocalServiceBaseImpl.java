@@ -119,11 +119,13 @@ public abstract class CreditTransferLimitsLocalServiceBaseImpl
 	 *
 	 * @param creditTransferLimits the credit transfer limits
 	 * @return the credit transfer limits that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public CreditTransferLimits addCreditTransferLimits(
-		CreditTransferLimits creditTransferLimits) {
+			CreditTransferLimits creditTransferLimits)
+		throws SystemException {
 
 		creditTransferLimits.setNew(true);
 

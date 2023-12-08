@@ -302,6 +302,85 @@ public class ServiceOptionsWrapper
 	}
 
 	/**
+	 * Calculates the priority tokens based on service end date.
+	 *
+	 * @param serviceEndDate
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 * @throws AlepoRollBackException
+	 */
+	@Override
+	public String calaculateProrityTokens(Date serviceEndDate)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.calaculateProrityTokens(serviceEndDate);
+	}
+
+	@Override
+	public String calculateRatingTokens()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.calculateRatingTokens();
+	}
+
+	@Override
+	public String calculateRatingTokensForCUGService(
+			String oldRatingToken, String cugId)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.calculateRatingTokensForCUGService(oldRatingToken, cugId);
+	}
+
+	@Override
+	public String calculateServiceTokensForCUGService(
+		String oldServiceToken, String cugId) {
+
+		return model.calculateServiceTokensForCUGService(
+			oldServiceToken, cugId);
+	}
+
+	/**
+	 * Returns the service option's bank credit tokens.
+	 *
+	 * @return the credit limit token
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public String fetchCreditLimitToken()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.fetchCreditLimitToken();
+	}
+
+	/**
+	 * Fetches the service and returns the service object on which service option is
+	 * linked.
+	 *
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	@Override
+	public Services fetchService()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.fetchService();
+	}
+
+	/**
 	 * Returns the active of this service options.
 	 *
 	 * @return the active of this service options
@@ -571,6 +650,11 @@ public class ServiceOptionsWrapper
 		return model.getServiceIndex();
 	}
 
+	@Override
+	public String getServiceName() {
+		return model.getServiceName();
+	}
+
 	/**
 	 * Returns the service option display name of this service options.
 	 *
@@ -599,6 +683,23 @@ public class ServiceOptionsWrapper
 	@Override
 	public String getServiceOptionName() {
 		return model.getServiceOptionName();
+	}
+
+	/**
+	 * Returns the service option type. The possible value are AutoRenew,
+	 * ExpireAfterCycles, FixedValidity or Perpetual.
+	 *
+	 * @return AotuRenew,ExpierAfterCycles,fixedValidity
+	 * @throws NoSuchServiceOptionsException the no such service options exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.constants.ServiceOptionType
+			getServiceOptionType()
+		throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.getServiceOptionType();
 	}
 
 	/**
@@ -649,6 +750,24 @@ public class ServiceOptionsWrapper
 	@Override
 	public int getValidityHours() {
 		return model.getValidityHours();
+	}
+
+	/**
+	 * Returns true, if service option has bank associated with it.
+	 *
+	 * @return true or false
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean hasBank()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return model.hasBank();
+	}
+
+	@Override
+	public boolean hasInventoryParameter() {
+		return model.hasInventoryParameter();
 	}
 
 	/**
@@ -1096,6 +1215,19 @@ public class ServiceOptionsWrapper
 	@Override
 	public void setValidityHours(int validityHours) {
 		model.setValidityHours(validityHours);
+	}
+
+	/**
+	 * Validates whether the service option is active and available for use.
+	 *
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Override
+	public void validate()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		model.validate();
 	}
 
 	@Override

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,10 +42,17 @@ public class BillingPolicyLocalServiceWrapper
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.BillingPolicy addBillingPolicy(
-		com.alepo.se.crm.pc.model.BillingPolicy billingPolicy) {
+			com.alepo.se.crm.pc.model.BillingPolicy billingPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException,
+			   NumberFormatException {
 
 		return _billingPolicyLocalService.addBillingPolicy(billingPolicy);
 	}
@@ -85,10 +91,17 @@ public class BillingPolicyLocalServiceWrapper
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.BillingPolicy deleteBillingPolicy(
-		com.alepo.se.crm.pc.model.BillingPolicy billingPolicy) {
+			com.alepo.se.crm.pc.model.BillingPolicy billingPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _billingPolicyLocalService.deleteBillingPolicy(billingPolicy);
 	}
@@ -228,11 +241,41 @@ public class BillingPolicyLocalServiceWrapper
 			billingPolicyIndex);
 	}
 
+	/**
+	 * This method is used to fetch freeze policy associated with the billing policy.
+	 *
+	 * @param billingPolicyIndex
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.FreezeAccountPolicy
+		fetchFreezeAccountPolicy(long billingPolicyIndex) {
+
+		return _billingPolicyLocalService.fetchFreezeAccountPolicy(
+			billingPolicyIndex);
+	}
+
 	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _billingPolicyLocalService.getActionableDynamicQuery();
+	}
+
+	/**
+	 * This method will return list of active billing policies.
+	 *
+	 * @return list of Billing Policy
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.ArrayList<com.alepo.se.crm.pc.model.BillingPolicy>
+			getActiveBillingPolicies()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getActiveBillingPolicies();
 	}
 
 	/**
@@ -279,6 +322,93 @@ public class BillingPolicyLocalServiceWrapper
 	}
 
 	@Override
+	public com.alepo.se.crm.pc.model.BillingPolicy getBillingPolicy(
+			String billingPolicyName)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getBillingPolicy(billingPolicyName);
+	}
+
+	/**
+	 * This method will give Billing Policy details according to the TaxType Index.
+	 *
+	 * @param taxTypeIndex the tax type index
+	 * @return Billing Policy Object
+	 * @throws SystemException the system exception
+	 * @throws NoSuchBillingPolicyException the no such billing policy exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.BillingPolicy>
+			getBillingPolicyByTaxType(int taxTypeIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getBillingPolicyByTaxType(
+			taxTypeIndex);
+	}
+
+	/**
+	 * purpose of this function to return billing policy name on the base of billing index.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return billing policy name
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public String getBillingPolicyName(Long billingPolicyIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getBillingPolicyName(
+			billingPolicyIndex);
+	}
+
+	/**
+	 * This method will give Billing Policy details according to the billing Policy Name.
+	 *
+	 * @param billingPolicyName
+	 * @return
+	 * @throws SystemException
+	 * @throws NoSuchBillingPolicyException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.BillingPolicy getBillingPolicyName(
+			String billingPolicyName)
+		throws com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getBillingPolicyName(
+			billingPolicyName);
+	}
+
+	@Override
+	public java.util.Date getEndDate(
+			long accountIndex,
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOption,
+			java.util.Date startDate, java.util.Date dateStamp)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getEndDate(
+			accountIndex, serviceOption, startDate, dateStamp);
+	}
+
+	@Override
+	public java.util.Date getEndDateOfRenewOption(
+			int cycleDuration, int cyclesBeforeInvoicing,
+			boolean billOnAnniversary, int cycleDate, boolean autoRenew,
+			int recurringFeeCycle, java.util.Date startDate,
+			java.util.Date dateStamp)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getEndDateOfRenewOption(
+			cycleDuration, cyclesBeforeInvoicing, billOnAnniversary, cycleDate,
+			autoRenew, recurringFeeCycle, startDate, dateStamp);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
 		getIndexableActionableDynamicQuery() {
 
@@ -307,6 +437,72 @@ public class BillingPolicyLocalServiceWrapper
 	}
 
 	/**
+	 * This method calculate proratedCofficent as per service start date and end date
+	 *
+	 * @param proratedCofficent
+	 * @return
+	 * @throws SystemException
+	 * @throws PortalException
+	 */
+	@Override
+	public double getProrateCoefficient(
+			long billingPolicyIndex, java.util.Date servicEndDate,
+			long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.getProrateCoefficient(
+			billingPolicyIndex, servicEndDate, serviceOptionIndex);
+	}
+
+	/**
+	 * Purpose of this function is to check given billing policy contain advance advance payment discount type.
+	 *
+	 * @param billingPolicy the billing policy
+	 * @return true or false
+	 */
+	@Override
+	public boolean hasAdvancePaymentPromotionType(
+		com.alepo.se.crm.pc.model.BillingPolicy billingPolicy) {
+
+		return _billingPolicyLocalService.hasAdvancePaymentPromotionType(
+			billingPolicy);
+	}
+
+	/**
+	 * purpose of this function is to check wither given billing policy index is associated with subscriber.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Override
+	public void isBillingPolicyAssociateWithSubscriber(Long billingPolicyIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_billingPolicyLocalService.isBillingPolicyAssociateWithSubscriber(
+			billingPolicyIndex);
+	}
+
+	/**
+	 * purpose of this function is to check wither given billing policy is cyclic.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return cyclic or not
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean isCyclic(Long billingPolicyIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _billingPolicyLocalService.isCyclic(billingPolicyIndex);
+	}
+
+	/**
 	 * Updates the billing policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -315,10 +511,17 @@ public class BillingPolicyLocalServiceWrapper
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.BillingPolicy updateBillingPolicy(
-		com.alepo.se.crm.pc.model.BillingPolicy billingPolicy) {
+			com.alepo.se.crm.pc.model.BillingPolicy billingPolicy)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException,
+			   NumberFormatException {
 
 		return _billingPolicyLocalService.updateBillingPolicy(billingPolicy);
 	}

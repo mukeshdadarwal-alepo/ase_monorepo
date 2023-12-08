@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.DiscountPolicies;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,10 +73,12 @@ public interface DiscountPoliciesLocalService
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public DiscountPolicies addDiscountPolicies(
-		DiscountPolicies discountPolicies);
+			DiscountPolicies discountPolicies)
+		throws SystemException;
 
 	/**
 	 * Creates a new discount policies with the primary key. Does not add the discount policies to the database.
@@ -99,10 +104,13 @@ public interface DiscountPoliciesLocalService
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public DiscountPolicies deleteDiscountPolicies(
-		DiscountPolicies discountPolicies);
+			DiscountPolicies discountPolicies)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * Deletes the discount policies with the primary key from the database. Also notifies the appropriate model listeners.
@@ -202,6 +210,16 @@ public interface DiscountPoliciesLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	/**
+	 * Returns the active discount policies. If no active discount policy is available, returns the empty list
+	 *
+	 * @return active discount policies list
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<DiscountPolicies> getActiveDiscountPolicies()
+		throws SystemException;
+
+	/**
 	 * Returns the discount policies with the primary key.
 	 *
 	 * @param discountPolicyIndex the primary key of the discount policies
@@ -211,6 +229,14 @@ public interface DiscountPoliciesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public DiscountPolicies getDiscountPolicies(long discountPolicyIndex)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public DiscountPolicies getDiscountPolicies(String discountPolicyName)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public DiscountPolicies getDiscountPoliciesByNoOfRentals(int noOfRentals)
+		throws SystemException;
 
 	/**
 	 * Returns a range of all the discount policieses.
@@ -251,6 +277,32 @@ public interface DiscountPoliciesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Check given disount policy has advance payment promotion type
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isAdvancePaymentPromotionType(long discountPolicyIndex)
+		throws PortalException, SystemException;
+
+	/**
+	 * Checks whether the given discount policy index is of same type (discount type means REFERRAL or FLAT). Returns true if discount policy index is
+	 * of same type else returns false.
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws NumberFormatException the number format exception
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isDuplicateDiscoutType(String discountPolicyIndex)
+		throws NumberFormatException, SystemException;
 
 	/**
 	 * Updates the discount policies in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

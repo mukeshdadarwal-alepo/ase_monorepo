@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -74,6 +76,13 @@ public interface ServiceOptionContractFeesLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceOptionContractFees addServiceOptionContractFees(
 		ServiceOptionContractFees serviceOptionContractFees);
+
+	/**
+	 * clone existing ServiceOptionContractFees from existing ServiceOption to new ServiceOption
+	 */
+	public void cloneServiceOptionContractFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -127,6 +136,10 @@ public interface ServiceOptionContractFeesLocalService
 	@Indexable(type = IndexableType.DELETE)
 	public ServiceOptionContractFees deleteServiceOptionContractFees(
 		ServiceOptionContractFees serviceOptionContractFees);
+
+	public void deleteServiceOptionContractFeesByServiceOption(
+			long serviceOptionIndex)
+		throws PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -200,6 +213,22 @@ public interface ServiceOptionContractFeesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ServiceOptionContractFees fetchServiceOptionContractFees(
 		long serviceOptionContractFeeIndex);
+
+	/**
+	 * This method return contract specific charge for the given service option and GL code.
+	 *
+	 * @param serviceOptionIndex
+	 * @param glCode
+	 * @param contractIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	public ServiceOptionContractFees findByContractSpecificFee(
+			long serviceOptionIndex, long glCode, long contractIndex)
+		throws SystemException;
+
+	public List<ServiceOptionContractFees> findByServiceOption(
+		long serviceOptionIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();

@@ -56,4 +56,93 @@ public interface ServiceOptions extends PersistedModel, ServiceOptionsModel {
 
 		};
 
+	/**
+	 * Returns true, if service option has bank associated with it.
+	 *
+	 * @return true or false
+	 * @throws SystemException the system exception
+	 */
+	public boolean hasBank()
+		throws com.liferay.portal.kernel.exception.SystemException;
+
+	/**
+	 * Fetches the service and returns the service object on which service option is
+	 * linked.
+	 *
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	public Services fetchService()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	/**
+	 * Returns the service option type. The possible value are AutoRenew,
+	 * ExpireAfterCycles, FixedValidity or Perpetual.
+	 *
+	 * @return AotuRenew,ExpierAfterCycles,fixedValidity
+	 * @throws NoSuchServiceOptionsException the no such service options exception
+	 * @throws SystemException the system exception
+	 */
+	public com.alepo.se.crm.pc.constants.ServiceOptionType
+			getServiceOptionType()
+		throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	/**
+	 * Validates whether the service option is active and available for use.
+	 *
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	public void validate()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException;
+
+	/**
+	 * Returns the service option's bank credit tokens.
+	 *
+	 * @return the credit limit token
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	public String fetchCreditLimitToken()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	public String getServiceName();
+
+	public String calculateRatingTokens()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	/**
+	 * Calculates the priority tokens based on service end date.
+	 *
+	 * @param serviceEndDate
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 * @throws AlepoRollBackException
+	 */
+	public String calaculateProrityTokens(java.util.Date serviceEndDate)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	public String calculateServiceTokensForCUGService(
+		String oldServiceToken, String cugId);
+
+	public String calculateRatingTokensForCUGService(
+			String oldRatingToken, String cugId)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	public boolean hasInventoryParameter();
+
 }

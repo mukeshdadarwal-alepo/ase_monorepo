@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.TaxTypes;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,9 +73,10 @@ public interface TaxTypesLocalService
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public TaxTypes addTaxTypes(TaxTypes taxTypes);
+	public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -119,9 +123,12 @@ public interface TaxTypesLocalService
 	 *
 	 * @param taxTypes the tax types
 	 * @return the tax types that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public TaxTypes deleteTaxTypes(TaxTypes taxTypes);
+	public TaxTypes deleteTaxTypes(TaxTypes taxTypes)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -225,6 +232,9 @@ public interface TaxTypesLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public TaxTypes getTaxTypes(long taxTypeIndex) throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public TaxTypes getTaxTypes(String name) throws SystemException;
 
 	/**
 	 * Returns a range of all the tax typeses.

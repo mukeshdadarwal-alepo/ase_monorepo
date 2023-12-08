@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -241,6 +240,20 @@ public class FreezeAccountPolicyLocalServiceWrapper
 	}
 
 	/**
+	 * This method is used to fetch all Active Freeze Policies.
+	 *
+	 * @param active
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.FreezeAccountPolicy>
+		getActiveFreezePolicies() {
+
+		return _freezeAccountPolicyLocalService.getActiveFreezePolicies();
+	}
+
+	/**
 	 * Returns a range of all the freeze account policies.
 	 *
 	 * <p>
@@ -267,6 +280,20 @@ public class FreezeAccountPolicyLocalServiceWrapper
 	@Override
 	public int getFreezeAccountPoliciesCount() {
 		return _freezeAccountPolicyLocalService.getFreezeAccountPoliciesCount();
+	}
+
+	/**
+	 * This method is used to fetch Freeze Account policy.
+	 *
+	 * @param active
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.FreezeAccountPolicy
+		getFreezeAccountPolicy() {
+
+		return _freezeAccountPolicyLocalService.getFreezeAccountPolicy();
 	}
 
 	/**

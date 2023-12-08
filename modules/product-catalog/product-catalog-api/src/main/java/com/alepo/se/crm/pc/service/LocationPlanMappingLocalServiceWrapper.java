@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -76,6 +75,21 @@ public class LocationPlanMappingLocalServiceWrapper
 
 		return _locationPlanMappingLocalService.createPersistedModel(
 			primaryKeyObj);
+	}
+
+	/**
+	 * Creates the plan location mapping. Adds multiple entry for same plan index for various location.
+	 *
+	 * @param planIndex the plan index
+	 * @param locations the locations
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public void createPlanLocationMapping(long planIndex, String locations)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_locationPlanMappingLocalService.createPlanLocationMapping(
+			planIndex, locations);
 	}
 
 	/**
@@ -293,6 +307,13 @@ public class LocationPlanMappingLocalServiceWrapper
 		return _locationPlanMappingLocalService.getLocationPlanMappingsCount();
 	}
 
+	@Override
+	public java.util.List<Long> getLocations(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _locationPlanMappingLocalService.getLocations(planIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -313,6 +334,34 @@ public class LocationPlanMappingLocalServiceWrapper
 
 		return _locationPlanMappingLocalService.getPersistedModel(
 			primaryKeyObj);
+	}
+
+	/**
+	 * Returns the list of location plan mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @return the plan location list
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.LocationPlanMapping>
+			getPlanLocationList(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _locationPlanMappingLocalService.getPlanLocationList(planIndex);
+	}
+
+	/**
+	 * Deletes all the plan location mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public void removePlanLocationMapping(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_locationPlanMappingLocalService.removePlanLocationMapping(planIndex);
 	}
 
 	/**

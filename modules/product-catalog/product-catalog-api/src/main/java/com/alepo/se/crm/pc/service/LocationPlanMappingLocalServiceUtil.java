@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.LocationPlanMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -80,6 +83,20 @@ public class LocationPlanMappingLocalServiceUtil {
 		throws PortalException {
 
 		return getService().createPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Creates the plan location mapping. Adds multiple entry for same plan index for various location.
+	 *
+	 * @param planIndex the plan index
+	 * @param locations the locations
+	 * @throws SystemException the system exception
+	 */
+	public static void createPlanLocationMapping(
+			long planIndex, String locations)
+		throws SystemException {
+
+		getService().createPlanLocationMapping(planIndex, locations);
 	}
 
 	/**
@@ -266,6 +283,12 @@ public class LocationPlanMappingLocalServiceUtil {
 		return getService().getLocationPlanMappingsCount();
 	}
 
+	public static List<Long> getLocations(long planIndex)
+		throws SystemException {
+
+		return getService().getLocations(planIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -282,6 +305,31 @@ public class LocationPlanMappingLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Returns the list of location plan mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @return the plan location list
+	 * @throws SystemException the system exception
+	 */
+	public static List<LocationPlanMapping> getPlanLocationList(long planIndex)
+		throws SystemException {
+
+		return getService().getPlanLocationList(planIndex);
+	}
+
+	/**
+	 * Deletes all the plan location mapping.
+	 *
+	 * @param planIndex the plan index
+	 * @throws SystemException the system exception
+	 */
+	public static void removePlanLocationMapping(long planIndex)
+		throws SystemException {
+
+		getService().removePlanLocationMapping(planIndex);
 	}
 
 	/**

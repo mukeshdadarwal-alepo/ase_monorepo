@@ -14,7 +14,12 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +38,9 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,9 +78,13 @@ public interface BillingPolicyLocalService
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was added
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy);
+	public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, NumberFormatException, SystemException;
 
 	/**
 	 * Creates a new billing policy with the primary key. Does not add the billing policy to the database.
@@ -98,9 +110,13 @@ public interface BillingPolicyLocalService
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy);
+	public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, PortalException, SystemException;
 
 	/**
 	 * Deletes the billing policy with the primary key from the database. Also notifies the appropriate model listeners.
@@ -196,8 +212,30 @@ public interface BillingPolicyLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public BillingPolicy fetchBillingPolicy(long billingPolicyIndex);
 
+	/**
+	 * This method is used to fetch freeze policy associated with the billing policy.
+	 *
+	 * @param billingPolicyIndex
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public FreezeAccountPolicy fetchFreezeAccountPolicy(
+		long billingPolicyIndex);
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	/**
+	 * This method will return list of active billing policies.
+	 *
+	 * @return list of Billing Policy
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ArrayList<BillingPolicy> getActiveBillingPolicies()
+		throws SystemException;
 
 	/**
 	 * Returns a range of all the billing policies.
@@ -233,6 +271,59 @@ public interface BillingPolicyLocalService
 		throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public BillingPolicy getBillingPolicy(String billingPolicyName)
+		throws SystemException;
+
+	/**
+	 * This method will give Billing Policy details according to the TaxType Index.
+	 *
+	 * @param taxTypeIndex the tax type index
+	 * @return Billing Policy Object
+	 * @throws SystemException the system exception
+	 * @throws NoSuchBillingPolicyException the no such billing policy exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<BillingPolicy> getBillingPolicyByTaxType(int taxTypeIndex)
+		throws NoSuchBillingPolicyException, SystemException;
+
+	/**
+	 * purpose of this function to return billing policy name on the base of billing index.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return billing policy name
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getBillingPolicyName(Long billingPolicyIndex)
+		throws PortalException, SystemException;
+
+	/**
+	 * This method will give Billing Policy details according to the billing Policy Name.
+	 *
+	 * @param billingPolicyName
+	 * @return
+	 * @throws SystemException
+	 * @throws NoSuchBillingPolicyException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public BillingPolicy getBillingPolicyName(String billingPolicyName)
+		throws NoSuchBillingPolicyException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Date getEndDate(
+			long accountIndex, ServiceOptions serviceOption, Date startDate,
+			Date dateStamp)
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Date getEndDateOfRenewOption(
+			int cycleDuration, int cyclesBeforeInvoicing,
+			boolean billOnAnniversary, int cycleDate, boolean autoRenew,
+			int recurringFeeCycle, Date startDate, Date dateStamp)
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -251,6 +342,52 @@ public interface BillingPolicyLocalService
 		throws PortalException;
 
 	/**
+	 * This method calculate proratedCofficent as per service start date and end date
+	 *
+	 * @param proratedCofficent
+	 * @return
+	 * @throws SystemException
+	 * @throws PortalException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public double getProrateCoefficient(
+			long billingPolicyIndex, Date servicEndDate,
+			long serviceOptionIndex)
+		throws PortalException, SystemException;
+
+	/**
+	 * Purpose of this function is to check given billing policy contain advance advance payment discount type.
+	 *
+	 * @param billingPolicy the billing policy
+	 * @return true or false
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean hasAdvancePaymentPromotionType(BillingPolicy billingPolicy);
+
+	/**
+	 * purpose of this function is to check wither given billing policy index is associated with subscriber.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public void isBillingPolicyAssociateWithSubscriber(Long billingPolicyIndex)
+		throws AlepoRollBackException, SystemException;
+
+	/**
+	 * purpose of this function is to check wither given billing policy is cyclic.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return cyclic or not
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isCyclic(Long billingPolicyIndex)
+		throws PortalException, SystemException;
+
+	/**
 	 * Updates the billing policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -259,8 +396,12 @@ public interface BillingPolicyLocalService
 	 *
 	 * @param billingPolicy the billing policy
 	 * @return the billing policy that was updated
+	 * @throws AlepoRollBackException
+	 * @throws NumberFormatException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy);
+	public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy)
+		throws AlepoRollBackException, NumberFormatException, SystemException;
 
 }

@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.Services;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -53,9 +56,16 @@ public class ServicesLocalServiceUtil {
 	 *
 	 * @param services the services
 	 * @return the services that was added
+	 * @throws SystemException
 	 */
-	public static Services addServices(Services services) {
+	public static Services addServices(Services services)
+		throws SystemException {
+
 		return getService().addServices(services);
+	}
+
+	public static void clearCache() {
+		getService().clearCache();
 	}
 
 	/**
@@ -114,8 +124,15 @@ public class ServicesLocalServiceUtil {
 	 *
 	 * @param services the services
 	 * @return the services that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
-	public static Services deleteServices(Services services) {
+	public static Services deleteServices(Services services)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
 		return getService().deleteServices(services);
 	}
 
@@ -249,6 +266,35 @@ public class ServicesLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the service object.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	public static Services getServices(String serviceName)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   SystemException {
+
+		return getService().getServices(serviceName);
+	}
+
+	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	public static List<Services> getServicesBySubscriptionType(
+			String subscriptionType)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   SystemException {
+
+		return getService().getServicesBySubscriptionType(subscriptionType);
+	}
+
+	/**
 	 * Returns a range of all the serviceses.
 	 *
 	 * <p>
@@ -273,6 +319,22 @@ public class ServicesLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	public static boolean isSubscriptionTypePresent(
+			long serviceIndex, String subscriptionType)
+		throws com.alepo.se.crm.pc.exception.NoSuchServicesException,
+			   SystemException {
+
+		return getService().isSubscriptionTypePresent(
+			serviceIndex, subscriptionType);
+	}
+
+	/**
 	 * Updates the services in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -281,8 +343,11 @@ public class ServicesLocalServiceUtil {
 	 *
 	 * @param services the services
 	 * @return the services that was updated
+	 * @throws SystemException
 	 */
-	public static Services updateServices(Services services) {
+	public static Services updateServices(Services services)
+		throws SystemException {
+
 		return getService().updateServices(services);
 	}
 

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -276,6 +275,28 @@ public class AccountsSwitchFeesLocalServiceWrapper
 	@Override
 	public int getAccountsSwitchFeesesCount() {
 		return _accountsSwitchFeesLocalService.getAccountsSwitchFeesesCount();
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.AccountsSwitchFees>
+			getAccountsSwitchFeess(
+				java.util.Map<String, Object> ctxMap, int productIndex,
+				int destProductIndex, String operationCode)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _accountsSwitchFeesLocalService.getAccountsSwitchFeess(
+			ctxMap, productIndex, destProductIndex, operationCode);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.AccountsSwitchFees getAccountSwithingFee(
+			java.util.Map<String, Object> ctxMap, int productIndex,
+			int destProductIndex, String OperationCode)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _accountsSwitchFeesLocalService.getAccountSwithingFee(
+			ctxMap, productIndex, destProductIndex, OperationCode);
 	}
 
 	@Override

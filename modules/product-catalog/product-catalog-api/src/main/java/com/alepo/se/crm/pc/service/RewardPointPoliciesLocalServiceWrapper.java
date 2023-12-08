@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -271,6 +270,26 @@ public class RewardPointPoliciesLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the redemption policy based on plan.
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.RewardPointPolicies
+			getRedemptionPoliciesByPlan(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _rewardPointPoliciesLocalService.getRedemptionPoliciesByPlan(
+			planIndex);
+	}
+
+	@Override
+	public Integer getRewardPointCost(double offerCost, long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _rewardPointPoliciesLocalService.getRewardPointCost(
+			offerCost, planIndex);
+	}
+
+	/**
 	 * Returns the reward point policies with the primary key.
 	 *
 	 * @param rewardPointPolicyIndex the primary key of the reward point policies
@@ -313,6 +332,14 @@ public class RewardPointPoliciesLocalServiceWrapper
 	@Override
 	public int getRewardPointPoliciesesCount() {
 		return _rewardPointPoliciesLocalService.getRewardPointPoliciesesCount();
+	}
+
+	@Override
+	public boolean isRewardPointPolicyDefine(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _rewardPointPoliciesLocalService.isRewardPointPolicyDefine(
+			planIndex);
 	}
 
 	/**

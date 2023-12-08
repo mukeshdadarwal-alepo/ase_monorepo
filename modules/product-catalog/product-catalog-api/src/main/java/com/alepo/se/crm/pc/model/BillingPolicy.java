@@ -56,4 +56,11 @@ public interface BillingPolicy extends BillingPolicyModel, PersistedModel {
 
 		};
 
+	/**
+	 * Returns the number of days in a billing cycle duration.
+	 *
+	 * @return the billing policy duration
+	 */
+	public int getBillingPolicyDuration();
+
 }

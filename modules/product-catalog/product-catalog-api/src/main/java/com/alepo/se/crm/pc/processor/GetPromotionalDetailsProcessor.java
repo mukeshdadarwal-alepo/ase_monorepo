@@ -3,10 +3,10 @@
  */
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.DiscountPolicies;
-import com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.pc.model.DiscountPolicies;
+import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -28,20 +28,19 @@ import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
-import org.springframework.core.CollectionFactory;
 import org.springframework.util.CollectionUtils;
+import org.springframework.util.LinkedCaseInsensitiveMap;
 
 //TODO: Auto-generated Javadoc
 /**
-* The class GetPromotionalDetailsProcessor extends a request processor class which fetches
-* the discount policy information.
-*/
-public class GetPromotionalDetailsProcessor extends RequestProcessor  
-{
-	
+ * The class GetPromotionalDetailsProcessor extends a request processor class
+ * which fetches the discount policy information.
+ */
+public class GetPromotionalDetailsProcessor extends RequestProcessor {
+
 	protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
-	public GetPromotionalDetailsProcessor()	throws AlepoCustomException {
+	public GetPromotionalDetailsProcessor() throws AlepoCustomException {
 		super(null, false);
 	}
 
@@ -49,57 +48,61 @@ public class GetPromotionalDetailsProcessor extends RequestProcessor
 	protected DelegateResponse processRequest(DelegateContext ctx) {
 		return processResponse(ctx);
 	}
-	private DelegateResponse processResponse(DelegateContext ctx) {
-		
+
+	private DelegateResponse processResponse(DelegateContext ctx) {
+
 		DelegateResponse response = getNewResponseObject();
-		
+
 		Set<Integer> configKeySet = new HashSet<>();
-		
+
 		Map<String, Object> responseMap = new HashMap<String, Object>();
-		
+
 		try {
-			
-			if(ctx.getValue("discountType") == null && ctx.getValue("discountTypeName") == null){
-				response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "discountType or discountTypeName");
+
+			if (ctx.getValue("discountType") == null && ctx.getValue("discountTypeName") == null) {
+				response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+						"discountType or discountTypeName");
 				return response;
 			}
-			
-			Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","Discounts");
-			
+
+			Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin",
+					"Discounts");
+
 			configKeySet.addAll(getConfigKeyBasedOnPromotionType(ctx, configuration));
-			
+
 			String discountType = (String) ctx.getValue("discountType");
 
-			if(StringUtils.isNotBlank(discountType)){
+			if (StringUtils.isNotBlank(discountType)) {
 				String[] type = discountType.split(",");
-				
+
 				for (String typeInString : type)
-					if(NumberUtils.isNumber(typeInString)){
+					if (NumberUtils.isNumber(typeInString)) {
 						configKeySet.add(Integer.valueOf(typeInString));
 					}
 			}
-			
-			if(CollectionUtils.isEmpty(configKeySet)){
+
+			if (CollectionUtils.isEmpty(configKeySet)) {
 				response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
 				return response;
 			}
-			
+
 			DynamicQuery query = DynamicQueryFactoryUtil.forClass(DiscountPolicies.class)
 					.add(PropertyFactoryUtil.forName("active").eq(Boolean.TRUE))
 					.add(PropertyFactoryUtil.forName("type").in(configKeySet));
-			
+
 			List<DiscountPolicies> result = (List) DiscountPoliciesLocalServiceUtil.dynamicQuery(query);
-			
-			if(CollectionUtils.isEmpty(result)){
+
+			if (CollectionUtils.isEmpty(result)) {
 				response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
 				return response;
 			}
-			
+
 			int i = 0;
-            Map<String, String>[] rowMap = new Map[result.size()];
-			
+			Map<String, String>[] rowMap = new Map[result.size()];
+
 			for (DiscountPolicies discountPolicies : result) {
-				Map tempMap = CollectionFactory.createLinkedCaseInsensitiveMapIfPossible(result.size());
+				// TODO: To case insensitive
+				Map tempMap = new LinkedCaseInsensitiveMap<>(result.size()); // CollectionFactory.createLinkedCaseInsensitiveMapIfPossible(result.size());
 				tempMap.put("discountPolicyIndex", discountPolicies.getDiscountPolicyIndex());
 				tempMap.put("discountPolicyName", discountPolicies.getDiscountPolicyName());
 				tempMap.put("discountPolicyType", configuration.get(String.valueOf(discountPolicies.getType())));
@@ -115,29 +118,28 @@ public class GetPromotionalDetailsProcessor extends RequestProcessor
 		return response;
 	}
 
+	private Set<Integer> getConfigKeyBasedOnPromotionType(DelegateContext ctx, Map<String, String> configuration)
+			throws SystemException {
 
-	private Set<Integer> getConfigKeyBasedOnPromotionType(DelegateContext ctx, Map<String, String> configuration) throws SystemException {
-		
 		Set<Integer> configKey = new HashSet<>();
-		
+
 		String discountPolicy = (String) ctx.getValue("discountTypeName");
-		
-		if(StringUtils.isBlank(discountPolicy)){
+
+		if (StringUtils.isBlank(discountPolicy)) {
 			return configKey;
 		}
-		
+
 		List<String> discountPolicyNamesList = Arrays.asList(discountPolicy.split(","));
-		
+
 		for (Entry<String, String> map : configuration.entrySet()) {
 			discountPolicyNamesList.stream().forEach(dPolicy -> {
-				if(dPolicy.trim().equalsIgnoreCase(map.getValue())){
+				if (dPolicy.trim().equalsIgnoreCase(map.getValue())) {
 					configKey.add(Integer.parseInt(map.getKey()));
 				}
 			});
 		}
-		
+
 		return configKey;
 	}
-	
 
 }

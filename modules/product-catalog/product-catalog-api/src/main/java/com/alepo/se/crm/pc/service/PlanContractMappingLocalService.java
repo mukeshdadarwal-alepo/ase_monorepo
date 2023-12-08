@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.crm.pc.model.Contract;
 import com.alepo.se.crm.pc.model.PlanContractMapping;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -74,6 +77,10 @@ public interface PlanContractMappingLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public PlanContractMapping addPlanContractMapping(
 		PlanContractMapping planContractMapping);
+
+	public PlanContractMapping createContractAssociationWithPlan(
+			long planIndex, Contract contractObj)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -201,8 +208,14 @@ public interface PlanContractMappingLocalService
 	public PlanContractMapping fetchPlanContractMapping(
 		long planContractMappingIndex);
 
+	public List<PlanContractMapping> findByPlan(long planIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Contract> getContractsByPlan(long planIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,13 +42,44 @@ public class ServiceParametersLocalServiceWrapper
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceParameters addServiceParameters(
-		com.alepo.se.crm.pc.model.ServiceParameters serviceParameters) {
+			com.alepo.se.crm.pc.model.ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceParametersLocalService.addServiceParameters(
 			serviceParameters);
+	}
+
+	@Override
+	public void clearCache() {
+		_serviceParametersLocalService.clearCache();
+	}
+
+	/**
+	 * Clones the service parameters.
+	 *
+	 * @param olServiceParameters the ol service parameters
+	 * @param serviceIndex        the new service index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	@Override
+	public void clonedServiceParameters(
+			java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+				olServiceParameters,
+			Long serviceIndex, Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceParametersLocalService.clonedServiceParameters(
+			olServiceParameters, serviceIndex, serviceOptionIndex);
 	}
 
 	/**
@@ -76,6 +106,25 @@ public class ServiceParametersLocalServiceWrapper
 
 		return _serviceParametersLocalService.createServiceParameters(
 			serviceParameterIndex);
+	}
+
+	/**
+	 * Delete the overRidden service parameter
+	 *
+	 * @param service Index
+	 * @param service option index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	@Override
+	public void deleteOverriddenServiceParameter(
+			int serviceIndex, Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceParametersLocalService.deleteOverriddenServiceParameter(
+			serviceIndex, serviceOptionIndex);
 	}
 
 	/**
@@ -119,10 +168,15 @@ public class ServiceParametersLocalServiceWrapper
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceParameters deleteServiceParameters(
-		com.alepo.se.crm.pc.model.ServiceParameters serviceParameters) {
+			com.alepo.se.crm.pc.model.ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceParametersLocalService.deleteServiceParameters(
 			serviceParameters);
@@ -232,11 +286,76 @@ public class ServiceParametersLocalServiceWrapper
 			serviceParameterIndex);
 	}
 
+	/**
+	 * @param serviceIndex
+	 * @param targetParamName
+	 * @param taregetIndex
+	 * @return
+	 * @throws SystemException
+	 * @throws PortalException
+	 * @throws AlepoRollBackException
+	 fetches default value configured in the
+	 service parameter which is mapped to a give
+	 provisioningTarget and provisioningTarget
+	 Parameter
+	 */
+	@Override
+	public String fetchValueByProvisioningTargetAndTargetParam(
+			int serviceIndex, String targetParamName, int taregetIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.
+			fetchValueByProvisioningTargetAndTargetParam(
+				serviceIndex, targetParamName, taregetIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceParameters
+			findParameterServiceAndServiceOptions(
+				String serviceParam, int serviceIndex, int serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.
+			findParameterServiceAndServiceOptions(
+				serviceParam, serviceIndex, serviceOptionIndex);
+	}
+
 	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _serviceParametersLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+			getAllParameters(int serviceIndex, int serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.getAllParameters(
+			serviceIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the merged list of service parameters for service & service option
+	 * name. The service level service parameter will get overridden with service
+	 * option level service parameter.
+	 *
+	 * @param serviceOption the service option
+	 * @return HashMap<String, ServiceParameters>
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.Map<String, com.alepo.se.crm.pc.model.ServiceParameters>
+			getAllServiceParameter(
+				com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.getAllServiceParameter(
+			serviceOption);
 	}
 
 	@Override
@@ -258,6 +377,24 @@ public class ServiceParametersLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the list of service overridden parameters.
+	 *
+	 * @param serviceIndex       the service index
+	 * @param serviceOptionIndex the service option index
+	 * @return the overriden service paramters
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+			getOverridenServiceParamters(
+				int serviceIndex, int serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.getOverridenServiceParamters(
+			serviceIndex, serviceOptionIndex);
+	}
+
+	/**
 	 * @throws PortalException
 	 */
 	@Override
@@ -266,6 +403,32 @@ public class ServiceParametersLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _serviceParametersLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Returns the service parameter object, if exists with the service at service
+	 * level or overrides the parameter which has service transaction column
+	 * containing input date value or returns null if not.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @param inputData          the input data
+	 * @return the service parameter
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceParameters getServiceParameter(
+		int serviceOptionIndex, int serviceIndex, String inputData) {
+
+		return _serviceParametersLocalService.getServiceParameter(
+			serviceOptionIndex, serviceIndex, inputData);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+			getServiceParameterByInventoryType(int inventoryTypeIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.
+			getServiceParameterByInventoryType(inventoryTypeIndex);
 	}
 
 	/**
@@ -314,6 +477,62 @@ public class ServiceParametersLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the list of service parameters.
+	 *
+	 * @param serviceIndex the service index
+	 * @return the service paramters
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+			getServiceParamters(int serviceIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.getServiceParamters(serviceIndex);
+	}
+
+	/**
+	 * Returns the list of subscription identifier name.
+	 *
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.Set<String> getSubscriptionIdentifierParameterNameSet() {
+		return _serviceParametersLocalService.
+			getSubscriptionIdentifierParameterNameSet();
+	}
+
+	@Override
+	public java.util.Set<String> getSubscriptionIdentifierParameterNameSet(
+		int serviceIndex) {
+
+		return _serviceParametersLocalService.
+			getSubscriptionIdentifierParameterNameSet(serviceIndex);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceParameters>
+			getSubscriptionIdentifierParameters()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.
+			getSubscriptionIdentifierParameters();
+	}
+
+	@Override
+	public boolean isAnyOtherSubscriptionIdentifierAlreadyExist(
+			int serviceIndex, int serviceOptionIndex,
+			long serviceParameterIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceParametersLocalService.
+			isAnyOtherSubscriptionIdentifierAlreadyExist(
+				serviceIndex, serviceOptionIndex, serviceParameterIndex);
+	}
+
+	/**
 	 * Updates the service parameters in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -322,10 +541,15 @@ public class ServiceParametersLocalServiceWrapper
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceParameters updateServiceParameters(
-		com.alepo.se.crm.pc.model.ServiceParameters serviceParameters) {
+			com.alepo.se.crm.pc.model.ServiceParameters serviceParameters)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceParametersLocalService.updateServiceParameters(
 			serviceParameters);

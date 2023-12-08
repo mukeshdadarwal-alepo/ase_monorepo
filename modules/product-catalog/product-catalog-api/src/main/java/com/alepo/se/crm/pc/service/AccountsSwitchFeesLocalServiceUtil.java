@@ -15,14 +15,18 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.AccountsSwitchFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
+import java.util.Map;
 
 /**
  * Provides the local service utility for AccountsSwitchFees. This utility wraps
@@ -251,6 +255,24 @@ public class AccountsSwitchFeesLocalServiceUtil {
 	 */
 	public static int getAccountsSwitchFeesesCount() {
 		return getService().getAccountsSwitchFeesesCount();
+	}
+
+	public static List<AccountsSwitchFees> getAccountsSwitchFeess(
+			Map<String, Object> ctxMap, int productIndex, int destProductIndex,
+			String operationCode)
+		throws SystemException {
+
+		return getService().getAccountsSwitchFeess(
+			ctxMap, productIndex, destProductIndex, operationCode);
+	}
+
+	public static AccountsSwitchFees getAccountSwithingFee(
+			Map<String, Object> ctxMap, int productIndex, int destProductIndex,
+			String OperationCode)
+		throws PortalException, SystemException {
+
+		return getService().getAccountSwithingFee(
+			ctxMap, productIndex, destProductIndex, OperationCode);
 	}
 
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery

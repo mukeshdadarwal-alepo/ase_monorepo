@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,12 +42,33 @@ public class ServiceOptionsLocalServiceWrapper
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceOptions addServiceOptions(
-		com.alepo.se.crm.pc.model.ServiceOptions serviceOptions) {
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceOptionsLocalService.addServiceOptions(serviceOptions);
+	}
+
+	/**
+	 * This method clone serviceOption
+	 *
+	 * @param newServiceOptionName
+	 * @param oldServiceOptionIndex
+	 * @return clone service Options with new Name
+	 * @throws SystemException
+	 * @throws PortalException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptions cloneServiceOption(
+			String newServiceOptionName, long oldServiceOptionIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsLocalService.cloneServiceOption(
+			newServiceOptionName, oldServiceOptionIndex);
 	}
 
 	/**
@@ -116,10 +136,15 @@ public class ServiceOptionsLocalServiceWrapper
 	 *
 	 * @param serviceOptions the service options
 	 * @return the service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceOptions deleteServiceOptions(
-		com.alepo.se.crm.pc.model.ServiceOptions serviceOptions) {
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceOptionsLocalService.deleteServiceOptions(serviceOptions);
 	}
@@ -264,6 +289,28 @@ public class ServiceOptionsLocalServiceWrapper
 	}
 
 	/**
+	 * @param serviceTxnEndDate
+	 * @param serviceOption
+	 * @param rateCutterPriority
+	 * @return
+	 * @throws PortalException
+	 * @throws SystemException
+	 * @throws AlepoRollBackException
+	 */
+	@Override
+	public String getPriorityTokensJSON(
+			java.util.Date serviceTxnEndDate,
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOption)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsLocalService.getPriorityTokensJSON(
+			serviceTxnEndDate, serviceOption);
+	}
+
+	/**
 	 * Returns the service options with the primary key.
 	 *
 	 * @param serviceOptionIndex the primary key of the service options
@@ -277,6 +324,53 @@ public class ServiceOptionsLocalServiceWrapper
 
 		return _serviceOptionsLocalService.getServiceOptions(
 			serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the service option object based on service option name.
+	 *
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws NoSuchServiceOptionsException the no such service options exception
+	 * @throws SystemException               the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptions getServiceOptions(
+			String serviceOptionName)
+		throws com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsLocalService.getServiceOptions(serviceOptionName);
+	}
+
+	/**
+	 * Returns the service options on the basis of service name and service option
+	 * name.
+	 *
+	 * @param serviceName       the service name
+	 * @param serviceOptionName the service option name
+	 * @return the service options
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptions getServiceOptions(
+			String serviceName, String serviceOptionName)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsLocalService.getServiceOptions(
+			serviceName, serviceOptionName);
+	}
+
+	@Override
+	public java.util.List<Object> getServiceOptionsAssociatedWithPlan(
+			Long planIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return _serviceOptionsLocalService.getServiceOptionsAssociatedWithPlan(
+			planIndex);
 	}
 
 	/**
@@ -307,6 +401,23 @@ public class ServiceOptionsLocalServiceWrapper
 		return _serviceOptionsLocalService.getServiceOptionsesCount();
 	}
 
+	@Override
+	public boolean isServiceAssociated(Long serviceIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsLocalService.isServiceAssociated(serviceIndex);
+	}
+
+	@Override
+	public void isServiceOptionAvailableToUser(
+			String serviceName, String serviceOptionName, Long subscriberIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		_serviceOptionsLocalService.isServiceOptionAvailableToUser(
+			serviceName, serviceOptionName, subscriberIndex);
+	}
+
 	/**
 	 * Updates the service options in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
@@ -322,6 +433,37 @@ public class ServiceOptionsLocalServiceWrapper
 		com.alepo.se.crm.pc.model.ServiceOptions serviceOptions) {
 
 		return _serviceOptionsLocalService.updateServiceOptions(serviceOptions);
+	}
+
+	@Override
+	public void validatePurchaseCount(
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions,
+			Long subscriberIndex, java.util.Date currentDate)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		_serviceOptionsLocalService.validatePurchaseCount(
+			serviceOptions, subscriberIndex, currentDate);
+	}
+
+	/**
+	 * Validates the services and checks whether the user tokens matches with
+	 * service tokens.
+	 *
+	 * @param serviceOptions  the service options
+	 * @param subscriberToken the subscriber token
+	 * @return boolean
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Override
+	public void validateServices(
+			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions,
+			String subscriberToken)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		_serviceOptionsLocalService.validateServices(
+			serviceOptions, subscriberToken);
 	}
 
 	@Override

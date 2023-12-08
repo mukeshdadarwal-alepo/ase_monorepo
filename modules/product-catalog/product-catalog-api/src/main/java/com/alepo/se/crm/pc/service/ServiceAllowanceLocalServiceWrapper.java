@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,13 +42,32 @@ public class ServiceAllowanceLocalServiceWrapper
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceAllowance addServiceAllowance(
-		com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance) {
+			com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceAllowanceLocalService.addServiceAllowance(
 			serviceAllowance);
+	}
+
+	@Override
+	public void clearCache() {
+		_serviceAllowanceLocalService.clearCache();
+	}
+
+	/**
+	 * clone existing serviceOption bank with update service Options
+	 */
+	@Override
+	public void cloneServiceAllowance(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceAllowanceLocalService.cloneServiceAllowance(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -119,10 +137,12 @@ public class ServiceAllowanceLocalServiceWrapper
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was removed
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceAllowance deleteServiceAllowance(
-		com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance) {
+			com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceAllowanceLocalService.deleteServiceAllowance(
 			serviceAllowance);
@@ -313,6 +333,77 @@ public class ServiceAllowanceLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the banks associated with service options based on bank type index. Only
+	 * one bank type can be associated with one service option.
+	 *
+	 * @param bankTyeIndex the bank tye index
+	 * @param serviceOptionIndex the service option index
+	 * @return the service bank
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceAllowance getServiceBank(
+			Long bankTyeIndex, Long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceAllowanceLocalService.getServiceBank(
+			bankTyeIndex, serviceOptionIndex);
+	}
+
+	/**
+	 * Returns the list of banks associated with service options.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @return the service option banks
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceAllowance>
+			getServiceOptionBanks(long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceAllowanceLocalService.getServiceOptionBanks(
+			serviceOptionIndex);
+	}
+
+	/**
+	 * Adds the service allowance for service option bank value accepted as
+	 * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
+	 * .
+	 *
+	 * @param bankValue the bank value
+	 * @param serviceOptionIndex the service option index
+	 * @return the service allowance
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws PortalException the portal exception
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceAllowance serviceBankAdd(
+			String bankValue, Long serviceOptionIndex)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceAllowanceLocalService.serviceBankAdd(
+			bankValue, serviceOptionIndex);
+	}
+
+	/**
+	 * Deletes all the banks associated with service option.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public void serviceBanksDelete(Long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceAllowanceLocalService.serviceBanksDelete(serviceOptionIndex);
+	}
+
+	/**
 	 * Updates the service allowance in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -321,10 +412,12 @@ public class ServiceAllowanceLocalServiceWrapper
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was updated
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.ServiceAllowance updateServiceAllowance(
-		com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance) {
+			com.alepo.se.crm.pc.model.ServiceAllowance serviceAllowance)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _serviceAllowanceLocalService.updateServiceAllowance(
 			serviceAllowance);

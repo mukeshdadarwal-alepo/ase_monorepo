@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -89,12 +88,14 @@ public class CreditTransferPolicyLocalServiceWrapper
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was removed
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.CreditTransferPolicy
-		deleteCreditTransferPolicy(
-			com.alepo.se.crm.pc.model.CreditTransferPolicy
-				creditTransferPolicy) {
+			deleteCreditTransferPolicy(
+				com.alepo.se.crm.pc.model.CreditTransferPolicy
+					creditTransferPolicy)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _creditTransferPolicyLocalService.deleteCreditTransferPolicy(
 			creditTransferPolicy);
@@ -274,6 +275,14 @@ public class CreditTransferPolicyLocalServiceWrapper
 			getCreditTransferPoliciesCount();
 	}
 
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.CreditTransferPolicy>
+			getCreditTransferPolicy()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _creditTransferPolicyLocalService.getCreditTransferPolicy();
+	}
+
 	/**
 	 * Returns the credit transfer policy with the primary key.
 	 *
@@ -288,6 +297,45 @@ public class CreditTransferPolicyLocalServiceWrapper
 
 		return _creditTransferPolicyLocalService.getCreditTransferPolicy(
 			creditTransferPolicyIndex);
+	}
+
+	/**
+	 * Retrieves a CreditTransferPolicy based on gifter and giftee plans.
+	 *
+	 * @param gifterPlan The plan of the gifter.
+	 * @param gifteePlan The plan of the giftee.
+	 * @return The CreditTransferPolicy, or null if not found.
+	 * @throws NoSuchCreditTransferPolicyException If the policy is not found.
+	 * @throws SystemException If a system error occurs.
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.CreditTransferPolicy
+			getGiftPolicyByGifterAndGifteePlan(
+				String gifterPlan, String gifteePlan)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _creditTransferPolicyLocalService.
+			getGiftPolicyByGifterAndGifteePlan(gifterPlan, gifteePlan);
+	}
+
+	/**
+	 * Retrieves the credit transfer policy based on the source and destination plan. This
+	 * method iterates through various combinations of gifter and giftee plans to find an
+	 * active policy.
+	 *
+	 * @param srcPlanIndex Plan index of the gifter.
+	 * @param destPlanIndex Plan index of the giftee.
+	 * @return The credit transfer policy if found; otherwise, null.
+	 * @throws SystemException If an error occurs during the process.
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.CreditTransferPolicy
+			getGiftPolicyForTransaction(
+				String srcPlanIndex, String destPlanIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _creditTransferPolicyLocalService.getGiftPolicyForTransaction(
+			srcPlanIndex, destPlanIndex);
 	}
 
 	@Override
@@ -321,6 +369,23 @@ public class CreditTransferPolicyLocalServiceWrapper
 	}
 
 	/**
+	 * Checks if a credit transfer policy is currently active based on its start and end
+	 * dates.
+	 *
+	 * @param creditTransferPolicy The credit transfer policy to be checked.
+	 * @return true if the policy is currently active, false otherwise.
+	 * @throws SystemException if there's an error in the system.
+	 */
+	@Override
+	public boolean isActiveCreditTransfer(
+			com.alepo.se.crm.pc.model.CreditTransferPolicy creditTransferPolicy)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _creditTransferPolicyLocalService.isActiveCreditTransfer(
+			creditTransferPolicy);
+	}
+
+	/**
 	 * Updates the credit transfer policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -329,12 +394,14 @@ public class CreditTransferPolicyLocalServiceWrapper
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was updated
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.CreditTransferPolicy
-		updateCreditTransferPolicy(
-			com.alepo.se.crm.pc.model.CreditTransferPolicy
-				creditTransferPolicy) {
+			updateCreditTransferPolicy(
+				com.alepo.se.crm.pc.model.CreditTransferPolicy
+					creditTransferPolicy)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _creditTransferPolicyLocalService.updateCreditTransferPolicy(
 			creditTransferPolicy);

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -50,6 +49,18 @@ public class ServiceOptionsFeesLocalServiceWrapper
 
 		return _serviceOptionsFeesLocalService.addServiceOptionsFees(
 			serviceOptionsFees);
+	}
+
+	/**
+	 * clone existing ServiceOptionFees from existing ServiceOption to new ServiceOption
+	 */
+	@Override
+	public void cloneServiceOptionFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_serviceOptionsFeesLocalService.cloneServiceOptionFees(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -234,6 +245,34 @@ public class ServiceOptionsFeesLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.ServiceOptionsFees>
+		findByServiceOption(long serviceOptionIndex) {
+
+		return _serviceOptionsFeesLocalService.findByServiceOption(
+			serviceOptionIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptionsFees
+			findByServiceOptionAndFeeType(
+				long serviceOptionIndex, long feeTypeIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsFeesLocalService.findByServiceOptionAndFeeType(
+			serviceOptionIndex, feeTypeIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptionsFees
+			findByServiceOptionAndFeeTypeGLCode(
+				long serviceOptionIndex, int glCode)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsFeesLocalService.
+			findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex, glCode);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -267,6 +306,14 @@ public class ServiceOptionsFeesLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _serviceOptionsFeesLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public java.util.List<Object> getReferenceColumns(String referenceTable)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsFeesLocalService.getReferenceColumns(
+			referenceTable);
 	}
 
 	/**
@@ -312,6 +359,19 @@ public class ServiceOptionsFeesLocalServiceWrapper
 	@Override
 	public int getServiceOptionsFeesesCount() {
 		return _serviceOptionsFeesLocalService.getServiceOptionsFeesesCount();
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.ServiceOptionsFees
+			updateServiceOptionsFees(
+				long serviceOptionIndex, long feeTypeIndex, double feeAmount,
+				String optionFeePriceColumn, double feeMultiplier,
+				boolean formulateFeeFlag, int feeCategory)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _serviceOptionsFeesLocalService.updateServiceOptionsFees(
+			serviceOptionIndex, feeTypeIndex, feeAmount, optionFeePriceColumn,
+			feeMultiplier, formulateFeeFlag, feeCategory);
 	}
 
 	/**

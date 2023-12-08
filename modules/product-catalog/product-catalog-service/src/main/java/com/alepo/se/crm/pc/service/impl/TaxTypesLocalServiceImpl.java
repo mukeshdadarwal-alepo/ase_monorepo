@@ -24,6 +24,7 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
@@ -59,7 +60,7 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
      * @throws SystemException the system exception
      * @throws NoSuchTaxTypesException the no such tax types exception
      */
-    public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException, NoSuchTaxTypesException
+    public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException
     {
         logger.info("Adding " + taxTypes + "tax policy into the system");
         taxTypes = super.addTaxTypes(taxTypes);
@@ -78,7 +79,7 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
     {
         logger.info("Checking" + taxTypes + " Tax Types association with billing policy before deletion");
         DependentCheckUtil.getInstance().validateDependencies("taxTypes", taxTypes.getName(), taxTypes);
-        taxTypesPersistence.remove(taxTypes);
+       return taxTypesPersistence.remove(taxTypes);
     }
 
 
@@ -86,7 +87,7 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
      * @see com.alepo.product.ase.service.TaxTypesLocalService#getTaxTypes(java.lang.String)
      */
     @Override
-    public TaxTypes getTaxTypes(String name) throws NoSuchTaxTypesException
+    public TaxTypes getTaxTypes(String name) throws SystemException
     {
         try
         {
@@ -95,7 +96,7 @@ public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
         }
         catch (Exception ex)
         {
-            throw new NoSuchTaxTypesException(ex);
+            throw new SystemException(ex);
         }
     }
 }

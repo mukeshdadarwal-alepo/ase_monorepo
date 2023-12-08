@@ -56,4 +56,25 @@ public interface Services extends PersistedModel, ServicesModel {
 
 		};
 
+	public String getAddCommmandByTarget(String targetSystem);
+
+	public String getUpdateCommmandByTarget(String targetSystem);
+
+	public String getRemoveCommmandByTarget(String targetSystem);
+
+	/**
+	 * Fetches the service type value of given service type.
+	 *
+	 * @return
+	 * @throws SystemException
+	 */
+	public com.liferay.portal.kernel.json.JSONObject fetchServiceTypeValue()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	public boolean isExternalActivationRequired()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
 }

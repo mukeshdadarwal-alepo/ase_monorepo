@@ -22,7 +22,9 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -82,7 +84,7 @@ public class LocationPlanMappingLocalServiceImpl
      */
     private void createMapping(String locationIndex, long planIndex) throws SystemException
     {
-        LocationPlanMapping locationPlanMapping = LocationPlanMappingLocalServiceUtil.createLocationPlanMapping(/* TODO: FIX PRIMARY KEY*/);
+        LocationPlanMapping locationPlanMapping = LocationPlanMappingLocalServiceUtil.createLocationPlanMapping(0L);
         locationPlanMapping.setLocationPlanMappingIndex(CounterLocalServiceUtil.increment(LocationPlanMapping.class.getName()));
         locationPlanMapping.setLocationIndex(Long.parseLong(locationIndex));
         locationPlanMapping.setPlanIndex(planIndex);

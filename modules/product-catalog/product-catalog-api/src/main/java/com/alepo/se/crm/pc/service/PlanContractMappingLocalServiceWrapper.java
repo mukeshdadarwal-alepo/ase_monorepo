@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -50,6 +49,16 @@ public class PlanContractMappingLocalServiceWrapper
 
 		return _planContractMappingLocalService.addPlanContractMapping(
 			planContractMapping);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.PlanContractMapping
+			createContractAssociationWithPlan(
+				long planIndex, com.alepo.se.crm.pc.model.Contract contractObj)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _planContractMappingLocalService.
+			createContractAssociationWithPlan(planIndex, contractObj);
 	}
 
 	/**
@@ -234,10 +243,25 @@ public class PlanContractMappingLocalServiceWrapper
 	}
 
 	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.PlanContractMapping>
+			findByPlan(long planIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _planContractMappingLocalService.findByPlan(planIndex);
+	}
+
+	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
 		return _planContractMappingLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Contract>
+		getContractsByPlan(long planIndex) {
+
+		return _planContractMappingLocalService.getContractsByPlan(planIndex);
 	}
 
 	@Override

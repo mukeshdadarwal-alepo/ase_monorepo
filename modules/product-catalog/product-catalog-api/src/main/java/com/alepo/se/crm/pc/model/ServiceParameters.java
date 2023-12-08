@@ -58,4 +58,10 @@ public interface ServiceParameters
 
 			};
 
+	public String getDefaultValue();
+
+	public void setDefaultValue(String value_);
+
+	public boolean isIdentifierForAddon();
+
 }

@@ -14,7 +14,10 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.NoSuchPlanException;
 import com.alepo.se.crm.pc.model.Plan;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +36,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -73,6 +77,8 @@ public interface PlanLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Plan addPlan(Plan plan);
+
+	public void clearCache() throws NoSuchPlanException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -119,9 +125,12 @@ public interface PlanLocalService
 	 *
 	 * @param plan the plan
 	 * @return the plan that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public Plan deletePlan(Plan plan);
+	public Plan deletePlan(Plan plan)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -199,6 +208,10 @@ public interface PlanLocalService
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Plan> getAllNonConfigRewordPolicyPlans()
+		throws NoSuchPlanException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
 	/**
@@ -226,6 +239,21 @@ public interface PlanLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Plan getPlan(long planIndex) throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Plan getPlan(String planName) throws SystemException;
+
+	/**
+	 * Returns the plan name.
+	 *
+	 * @param planIndex the plan index
+	 * @return Plan name
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String getPlanName(Long planIndex)
+		throws PortalException, SystemException;
+
 	/**
 	 * Returns a range of all the plans.
 	 *
@@ -241,12 +269,36 @@ public interface PlanLocalService
 	public List<Plan> getPlans(int start, int end);
 
 	/**
+	 * Returns the plan details based on billing policy index.
+	 *
+	 * @param billingIndex the billing index
+	 * @return Plan Object
+	 * @throws SystemException the system exception
+	 * @throws NoSuchPlanException the no such plan exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Plan> getPlansByBillingPolicy(long billingIndex)
+		throws NoSuchPlanException, SystemException;
+
+	/**
 	 * Returns the number of plans.
 	 *
 	 * @return the number of plans
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getPlansCount();
+
+	/**
+	 * Checks whether the given plan index is auto-approved or not.
+	 *
+	 * @param planIndex the plan index
+	 * @return true or false
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isPlanAutoApprove(Long planIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * Updates the plan in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

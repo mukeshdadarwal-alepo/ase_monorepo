@@ -14,7 +14,11 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException;
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +37,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,10 +75,20 @@ public interface PlanServiceOptionsLocalService
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public PlanServiceOptions addPlanServiceOptions(
-		PlanServiceOptions planServiceOptions);
+			PlanServiceOptions planServiceOptions)
+		throws AlepoRollBackException, SystemException;
+
+	/**
+	 * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
+	 */
+	public void clonePlanServiceOption(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -90,6 +105,10 @@ public interface PlanServiceOptionsLocalService
 	@Transactional(enabled = false)
 	public PlanServiceOptions createPlanServiceOptions(
 		long planServiceOptionIndex);
+
+	public PlanServiceOptions createServiceOptionAssociationWithPlan(
+			long planIndex, ServiceOptions serviceOption)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -123,10 +142,13 @@ public interface PlanServiceOptionsLocalService
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public PlanServiceOptions deletePlanServiceOptions(
-		PlanServiceOptions planServiceOptions);
+			PlanServiceOptions planServiceOptions)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -234,6 +256,26 @@ public interface PlanServiceOptionsLocalService
 		throws PortalException;
 
 	/**
+	 * Returns the plan service option entity based on plan index, service index and service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public PlanServiceOptions getPlanServiceOptions(
+			long planIndex, long serviceIndex, long serviceOptionIndex)
+		throws NoSuchPlanServiceOptionsException, SystemException;
+
+	/**
+	 * Returns the plan service option entity based on service option index.
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(
+			long serviceOptionIndex)
+		throws NoSuchPlanServiceOptionsException, SystemException;
+
+	/**
 	 * Returns a range of all the plan service optionses.
 	 *
 	 * <p>
@@ -254,6 +296,20 @@ public interface PlanServiceOptionsLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getPlanServiceOptionsesCount();
+
+	/**
+	 * Returns the plan service option entity based on plan index
+	 *
+	 * @throws NoSuchPlanServiceOptionsException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<PlanServiceOptions> getPlanServiceOptionsListByPlan(
+			long planIndex)
+		throws NoSuchPlanServiceOptionsException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isServiceAssociated(long serviceIndex)
+		throws SystemException;
 
 	/**
 	 * Updates the plan service options in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

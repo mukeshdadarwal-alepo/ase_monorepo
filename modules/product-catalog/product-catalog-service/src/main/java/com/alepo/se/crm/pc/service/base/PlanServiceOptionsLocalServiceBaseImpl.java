@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.PlanServiceOptions;
 import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalService;
 import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil;
@@ -119,11 +120,14 @@ public abstract class PlanServiceOptionsLocalServiceBaseImpl
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public PlanServiceOptions addPlanServiceOptions(
-		PlanServiceOptions planServiceOptions) {
+			PlanServiceOptions planServiceOptions)
+		throws AlepoRollBackException, SystemException {
 
 		planServiceOptions.setNew(true);
 
@@ -173,11 +177,14 @@ public abstract class PlanServiceOptionsLocalServiceBaseImpl
 	 *
 	 * @param planServiceOptions the plan service options
 	 * @return the plan service options that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public PlanServiceOptions deletePlanServiceOptions(
-		PlanServiceOptions planServiceOptions) {
+			PlanServiceOptions planServiceOptions)
+		throws AlepoRollBackException, SystemException {
 
 		return planServiceOptionsPersistence.remove(planServiceOptions);
 	}

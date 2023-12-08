@@ -223,6 +223,11 @@ public class ServiceParametersWrapper
 		return model.getActionLink();
 	}
 
+	@Override
+	public String getDefaultValue() {
+		return model.getDefaultValue();
+	}
+
 	/**
 	 * Returns the display order of this service parameters.
 	 *
@@ -423,6 +428,11 @@ public class ServiceParametersWrapper
 		return model.getValueInputControl();
 	}
 
+	@Override
+	public boolean isIdentifierForAddon() {
+		return model.isIdentifierForAddon();
+	}
+
 	/**
 	 * Returns <code>true</code> if this service parameters is service identifier.
 	 *
@@ -456,6 +466,11 @@ public class ServiceParametersWrapper
 	@Override
 	public void setActionLink(String actionLink) {
 		model.setActionLink(actionLink);
+	}
+
+	@Override
+	public void setDefaultValue(String value_) {
+		model.setDefaultValue(value_);
 	}
 
 	/**

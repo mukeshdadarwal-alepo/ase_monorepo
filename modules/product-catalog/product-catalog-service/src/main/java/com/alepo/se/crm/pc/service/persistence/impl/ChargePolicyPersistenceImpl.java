@@ -21,6 +21,7 @@ import com.alepo.se.crm.pc.model.impl.ChargePolicyImpl;
 import com.alepo.se.crm.pc.model.impl.ChargePolicyModelImpl;
 import com.alepo.se.crm.pc.service.persistence.ChargePolicyPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
+
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -43,7 +44,9 @@ import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.InvocationHandler;
+
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;

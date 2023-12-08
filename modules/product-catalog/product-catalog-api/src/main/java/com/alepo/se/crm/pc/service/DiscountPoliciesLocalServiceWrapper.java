@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -43,10 +42,12 @@ public class DiscountPoliciesLocalServiceWrapper
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was added
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.DiscountPolicies addDiscountPolicies(
-		com.alepo.se.crm.pc.model.DiscountPolicies discountPolicies) {
+			com.alepo.se.crm.pc.model.DiscountPolicies discountPolicies)
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _discountPoliciesLocalService.addDiscountPolicies(
 			discountPolicies);
@@ -87,10 +88,15 @@ public class DiscountPoliciesLocalServiceWrapper
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.pc.model.DiscountPolicies deleteDiscountPolicies(
-		com.alepo.se.crm.pc.model.DiscountPolicies discountPolicies) {
+			com.alepo.se.crm.pc.model.DiscountPolicies discountPolicies)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _discountPoliciesLocalService.deleteDiscountPolicies(
 			discountPolicies);
@@ -240,6 +246,20 @@ public class DiscountPoliciesLocalServiceWrapper
 	}
 
 	/**
+	 * Returns the active discount policies. If no active discount policy is available, returns the empty list
+	 *
+	 * @return active discount policies list
+	 * @throws SystemException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.DiscountPolicies>
+			getActiveDiscountPolicies()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _discountPoliciesLocalService.getActiveDiscountPolicies();
+	}
+
+	/**
 	 * Returns the discount policies with the primary key.
 	 *
 	 * @param discountPolicyIndex the primary key of the discount policies
@@ -253,6 +273,24 @@ public class DiscountPoliciesLocalServiceWrapper
 
 		return _discountPoliciesLocalService.getDiscountPolicies(
 			discountPolicyIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.DiscountPolicies getDiscountPolicies(
+			String discountPolicyName)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _discountPoliciesLocalService.getDiscountPolicies(
+			discountPolicyName);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.DiscountPolicies
+			getDiscountPoliciesByNoOfRentals(int noOfRentals)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _discountPoliciesLocalService.getDiscountPoliciesByNoOfRentals(
+			noOfRentals);
 	}
 
 	/**
@@ -310,6 +348,42 @@ public class DiscountPoliciesLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _discountPoliciesLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * Check given disount policy has advance payment promotion type
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean isAdvancePaymentPromotionType(long discountPolicyIndex)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _discountPoliciesLocalService.isAdvancePaymentPromotionType(
+			discountPolicyIndex);
+	}
+
+	/**
+	 * Checks whether the given discount policy index is of same type (discount type means REFERRAL or FLAT). Returns true if discount policy index is
+	 * of same type else returns false.
+	 *
+	 * @param discountPolicyIndex the discount policy index
+	 * @return true or false
+	 * @throws NumberFormatException the number format exception
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Override
+	public boolean isDuplicateDiscoutType(String discountPolicyIndex)
+		throws com.liferay.portal.kernel.exception.SystemException,
+			   NumberFormatException {
+
+		return _discountPoliciesLocalService.isDuplicateDiscoutType(
+			discountPolicyIndex);
 	}
 
 	/**

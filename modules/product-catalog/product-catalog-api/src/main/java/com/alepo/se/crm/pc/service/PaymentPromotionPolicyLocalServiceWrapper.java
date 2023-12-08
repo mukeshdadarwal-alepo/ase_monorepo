@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -309,6 +308,17 @@ public class PaymentPromotionPolicyLocalServiceWrapper
 			promotionIndex);
 	}
 
+	@Override
+	public com.alepo.se.crm.pc.model.PaymentPromotionPolicy
+			getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
+		throws com.alepo.se.crm.pc.exception.
+			NoSuchPaymentPromotionPolicyException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentPromotionPolicyLocalService.
+			getPaymentPromotionPolicyByPaymentMethod(paymentMethod);
+	}
+
 	/**
 	 * @throws PortalException
 	 */
@@ -319,6 +329,16 @@ public class PaymentPromotionPolicyLocalServiceWrapper
 
 		return _paymentPromotionPolicyLocalService.getPersistedModel(
 			primaryKeyObj);
+	}
+
+	@Override
+	public boolean isPaymentPromotionPolicyAvailable(int paymentMethod)
+		throws com.alepo.se.crm.pc.exception.
+			NoSuchPaymentPromotionPolicyException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentPromotionPolicyLocalService.
+			isPaymentPromotionPolicyAvailable(paymentMethod);
 	}
 
 	/**

@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.Contract;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -195,6 +197,15 @@ public interface ContractLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Contract fetchContract(long contractIndex);
 
+	/**
+	 * Returns the contract object based on contract name.
+	 *
+	 * @param name
+	 * @return
+	 * @throws SystemException
+	 */
+	public Contract findByName(String name) throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
@@ -221,6 +232,23 @@ public interface ContractLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<Contract> getContracts(int start, int end);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Contract> getContractsByName(String name)
+		throws SystemException;
+
+	/**
+	 * This method return the contract list which is associated with service option. But
+	 * Service option must be associated with any plan otherwise this method return null.
+	 *
+	 * @param serviceOptionIndex
+	 * @return list
+	 * @throws SystemException
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Contract> getContractsByServiceOptionPlan(
+			long serviceOptionIndex)
+		throws SystemException;
 
 	/**
 	 * Returns the number of contracts.

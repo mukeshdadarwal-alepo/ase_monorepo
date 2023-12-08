@@ -21,6 +21,7 @@ import com.alepo.se.crm.pc.model.impl.LocationPlanMappingImpl;
 import com.alepo.se.crm.pc.model.impl.LocationPlanMappingModelImpl;
 import com.alepo.se.crm.pc.service.persistence.LocationPlanMappingPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
+
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,7 +43,9 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.InvocationHandler;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

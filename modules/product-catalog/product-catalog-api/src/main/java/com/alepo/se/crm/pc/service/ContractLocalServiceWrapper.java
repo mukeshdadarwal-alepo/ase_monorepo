@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -222,6 +221,20 @@ public class ContractLocalServiceWrapper
 		return _contractLocalService.fetchContract(contractIndex);
 	}
 
+	/**
+	 * Returns the contract object based on contract name.
+	 *
+	 * @param name
+	 * @return
+	 * @throws SystemException
+	 */
+	@Override
+	public com.alepo.se.crm.pc.model.Contract findByName(String name)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _contractLocalService.findByName(name);
+	}
+
 	@Override
 	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
@@ -259,6 +272,31 @@ public class ContractLocalServiceWrapper
 		int start, int end) {
 
 		return _contractLocalService.getContracts(start, end);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Contract>
+			getContractsByName(String name)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _contractLocalService.getContractsByName(name);
+	}
+
+	/**
+	 * This method return the contract list which is associated with service option. But
+	 * Service option must be associated with any plan otherwise this method return null.
+	 *
+	 * @param serviceOptionIndex
+	 * @return list
+	 * @throws SystemException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.Contract>
+			getContractsByServiceOptionPlan(long serviceOptionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _contractLocalService.getContractsByServiceOptionPlan(
+			serviceOptionIndex);
 	}
 
 	/**

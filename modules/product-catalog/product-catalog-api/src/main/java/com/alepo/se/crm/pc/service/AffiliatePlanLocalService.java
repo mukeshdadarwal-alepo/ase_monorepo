@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.AffiliatePlan;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -82,6 +84,9 @@ public interface AffiliatePlanLocalService
 	 */
 	@Transactional(enabled = false)
 	public AffiliatePlan createAffiliatePlan(long affiliatePlanIndex);
+
+	public void createAffiliatePlanMaping(long planIndex, String affiliateIndex)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -224,6 +229,10 @@ public interface AffiliatePlanLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<AffiliatePlan> getAffiliatePlans(int start, int end);
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<AffiliatePlan> getAffiliatePlans(long planIndex)
+		throws SystemException;
+
 	/**
 	 * Returns the number of affiliate plans.
 	 *
@@ -231,6 +240,9 @@ public interface AffiliatePlanLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getAffiliatePlansCount();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Long> getAffiliates(long planIndex) throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
@@ -249,6 +261,9 @@ public interface AffiliatePlanLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	public void removeAffiliatePlanMapping(long planIndex)
+		throws SystemException;
 
 	/**
 	 * Updates the affiliate plan in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

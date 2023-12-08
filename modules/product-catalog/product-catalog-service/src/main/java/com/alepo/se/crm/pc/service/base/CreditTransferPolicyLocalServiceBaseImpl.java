@@ -175,11 +175,13 @@ public abstract class CreditTransferPolicyLocalServiceBaseImpl
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public CreditTransferPolicy deleteCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy) {
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException {
 
 		return creditTransferPolicyPersistence.remove(creditTransferPolicy);
 	}
@@ -423,11 +425,13 @@ public abstract class CreditTransferPolicyLocalServiceBaseImpl
 	 *
 	 * @param creditTransferPolicy the credit transfer policy
 	 * @return the credit transfer policy that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public CreditTransferPolicy updateCreditTransferPolicy(
-		CreditTransferPolicy creditTransferPolicy) {
+			CreditTransferPolicy creditTransferPolicy)
+		throws SystemException {
 
 		return creditTransferPolicyPersistence.update(creditTransferPolicy);
 	}

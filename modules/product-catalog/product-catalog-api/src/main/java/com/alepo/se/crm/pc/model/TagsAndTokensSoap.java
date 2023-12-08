@@ -17,6 +17,7 @@ package com.alepo.se.crm.pc.model;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.List;
 

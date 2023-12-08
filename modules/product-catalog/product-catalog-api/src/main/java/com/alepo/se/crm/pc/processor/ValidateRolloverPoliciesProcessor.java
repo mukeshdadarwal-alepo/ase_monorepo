@@ -1,9 +1,9 @@
 package com.alepo.se.crm.pc.processor;
 
-import com.alepo.product.ase.model.RolloverPolicies;
-import com.alepo.product.ase.service.RolloverPoliciesLocalServiceUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.RolloverPolicies;
+import com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;

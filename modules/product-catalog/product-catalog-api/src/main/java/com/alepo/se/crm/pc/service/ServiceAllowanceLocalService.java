@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.ServiceAllowance;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,10 +73,21 @@ public interface ServiceAllowanceLocalService
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceAllowance addServiceAllowance(
-		ServiceAllowance serviceAllowance);
+			ServiceAllowance serviceAllowance)
+		throws SystemException;
+
+	public void clearCache();
+
+	/**
+	 * clone existing serviceOption bank with update service Options
+	 */
+	public void cloneServiceAllowance(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -121,10 +135,12 @@ public interface ServiceAllowanceLocalService
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was removed
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public ServiceAllowance deleteServiceAllowance(
-		ServiceAllowance serviceAllowance);
+			ServiceAllowance serviceAllowance)
+		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -253,6 +269,56 @@ public interface ServiceAllowanceLocalService
 	public int getServiceAllowancesCount();
 
 	/**
+	 * Returns the banks associated with service options based on bank type index. Only
+	 * one bank type can be associated with one service option.
+	 *
+	 * @param bankTyeIndex the bank tye index
+	 * @param serviceOptionIndex the service option index
+	 * @return the service bank
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ServiceAllowance getServiceBank(
+			Long bankTyeIndex, Long serviceOptionIndex)
+		throws SystemException;
+
+	/**
+	 * Returns the list of banks associated with service options.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @return the service option banks
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceAllowance> getServiceOptionBanks(long serviceOptionIndex)
+		throws SystemException;
+
+	/**
+	 * Adds the service allowance for service option bank value accepted as
+	 * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
+	 * .
+	 *
+	 * @param bankValue the bank value
+	 * @param serviceOptionIndex the service option index
+	 * @return the service allowance
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws PortalException the portal exception
+	 */
+	public ServiceAllowance serviceBankAdd(
+			String bankValue, Long serviceOptionIndex)
+		throws AlepoRollBackException, PortalException, SystemException;
+
+	/**
+	 * Deletes all the banks associated with service option.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @throws SystemException the system exception
+	 */
+	public void serviceBanksDelete(Long serviceOptionIndex)
+		throws SystemException;
+
+	/**
 	 * Updates the service allowance in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -261,9 +327,11 @@ public interface ServiceAllowanceLocalService
 	 *
 	 * @param serviceAllowance the service allowance
 	 * @return the service allowance that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceAllowance updateServiceAllowance(
-		ServiceAllowance serviceAllowance);
+			ServiceAllowance serviceAllowance)
+		throws SystemException;
 
 }

@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.TagsAndTokens;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -43,6 +46,12 @@ public class TagsAndTokensLocalServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.TagsAndTokensLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
+	public static void addTagsAndTokens(
+			long entityIndex, Class<?> entity, String tags)
+		throws SystemException {
+
+		getService().addTagsAndTokens(entityIndex, entity, tags);
+	}
 
 	/**
 	 * Adds the tags and tokens to the database. Also notifies the appropriate model listeners.
@@ -89,6 +98,12 @@ public class TagsAndTokensLocalServiceUtil {
 		throws PortalException {
 
 		return getService().deletePersistedModel(persistedModel);
+	}
+
+	public static void deleteTags(Class<?> enitity, long entityIndex)
+		throws SystemException {
+
+		getService().deleteTags(enitity, entityIndex);
 	}
 
 	/**
@@ -232,6 +247,26 @@ public class TagsAndTokensLocalServiceUtil {
 		return getService().getPersistedModel(primaryKeyObj);
 	}
 
+	public static List<String> getServiceTagsAndTokensListByPlan(
+			String planName)
+		throws SystemException {
+
+		return getService().getServiceTagsAndTokensListByPlan(planName);
+	}
+
+	public static String getTag(long entityIndex, Class<?> entity)
+		throws SystemException {
+
+		return getService().getTag(entityIndex, entity);
+	}
+
+	public static List<TagsAndTokens> getTagsAndTokens(
+			long entityIndex, Class<?> entity)
+		throws SystemException {
+
+		return getService().getTagsAndTokens(entityIndex, entity);
+	}
+
 	/**
 	 * Returns the tags and tokens with the primary key.
 	 *
@@ -269,6 +304,18 @@ public class TagsAndTokensLocalServiceUtil {
 	 */
 	public static int getTagsAndTokensesCount() {
 		return getService().getTagsAndTokensesCount();
+	}
+
+	/**
+	 * Returns the tags and tokens based on plan index
+	 *
+	 * @throws NoSuchTagsAndTokensException
+	 */
+	public static List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException,
+			   SystemException {
+
+		return getService().getTagsAndTokensListByPlan(planIndex);
 	}
 
 	/**

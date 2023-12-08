@@ -14,7 +14,10 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceParameters;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,7 +36,10 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import org.osgi.annotation.versioning.ProviderType;
 
@@ -70,10 +76,28 @@ public interface ServiceParametersLocalService
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceParameters addServiceParameters(
-		ServiceParameters serviceParameters);
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException;
+
+	public void clearCache();
+
+	/**
+	 * Clones the service parameters.
+	 *
+	 * @param olServiceParameters the ol service parameters
+	 * @param serviceIndex        the new service index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	public void clonedServiceParameters(
+			List<ServiceParameters> olServiceParameters, Long serviceIndex,
+			Long serviceOptionIndex)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -90,6 +114,18 @@ public interface ServiceParametersLocalService
 	@Transactional(enabled = false)
 	public ServiceParameters createServiceParameters(
 		long serviceParameterIndex);
+
+	/**
+	 * Delete the overRidden service parameter
+	 *
+	 * @param service Index
+	 * @param service option index
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 * @throws SystemException        the system exception
+	 */
+	public void deleteOverriddenServiceParameter(
+			int serviceIndex, Long serviceOptionIndex)
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * @throws PortalException
@@ -122,10 +158,13 @@ public interface ServiceParametersLocalService
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public ServiceParameters deleteServiceParameters(
-		ServiceParameters serviceParameters);
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -199,8 +238,49 @@ public interface ServiceParametersLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ServiceParameters fetchServiceParameters(long serviceParameterIndex);
 
+	/**
+	 * @param serviceIndex
+	 * @param targetParamName
+	 * @param taregetIndex
+	 * @return
+	 * @throws SystemException
+	 * @throws PortalException
+	 * @throws AlepoRollBackException
+	 fetches default value configured in the
+	 service parameter which is mapped to a give
+	 provisioningTarget and provisioningTarget
+	 Parameter
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public String fetchValueByProvisioningTargetAndTargetParam(
+			int serviceIndex, String targetParamName, int taregetIndex)
+		throws AlepoRollBackException, PortalException, SystemException;
+
+	public ServiceParameters findParameterServiceAndServiceOptions(
+			String serviceParam, int serviceIndex, int serviceOptionIndex)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceParameters> getAllParameters(
+			int serviceIndex, int serviceOptionIndex)
+		throws SystemException;
+
+	/**
+	 * Returns the merged list of service parameters for service & service option
+	 * name. The service level service parameter will get overridden with service
+	 * option level service parameter.
+	 *
+	 * @param serviceOption the service option
+	 * @return HashMap<String, ServiceParameters>
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Map<String, ServiceParameters> getAllServiceParameter(
+			ServiceOptions serviceOption)
+		throws SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
@@ -213,12 +293,43 @@ public interface ServiceParametersLocalService
 	public String getOSGiServiceIdentifier();
 
 	/**
+	 * Returns the list of service overridden parameters.
+	 *
+	 * @param serviceIndex       the service index
+	 * @param serviceOptionIndex the service option index
+	 * @return the overriden service paramters
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceParameters> getOverridenServiceParamters(
+			int serviceIndex, int serviceOptionIndex)
+		throws SystemException;
+
+	/**
 	 * @throws PortalException
 	 */
 	@Override
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	/**
+	 * Returns the service parameter object, if exists with the service at service
+	 * level or overrides the parameter which has service transaction column
+	 * containing input date value or returns null if not.
+	 *
+	 * @param serviceOptionIndex the service option index
+	 * @param inputData          the input data
+	 * @return the service parameter
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ServiceParameters getServiceParameter(
+		int serviceOptionIndex, int serviceIndex, String inputData);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceParameters> getServiceParameterByInventoryType(
+			int inventoryTypeIndex)
+		throws SystemException;
 
 	/**
 	 * Returns the service parameters with the primary key.
@@ -254,6 +365,39 @@ public interface ServiceParametersLocalService
 	public int getServiceParametersesCount();
 
 	/**
+	 * Returns the list of service parameters.
+	 *
+	 * @param serviceIndex the service index
+	 * @return the service paramters
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceParameters> getServiceParamters(int serviceIndex)
+		throws SystemException;
+
+	/**
+	 * Returns the list of subscription identifier name.
+	 *
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Set<String> getSubscriptionIdentifierParameterNameSet();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Set<String> getSubscriptionIdentifierParameterNameSet(
+		int serviceIndex);
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<ServiceParameters> getSubscriptionIdentifierParameters()
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isAnyOtherSubscriptionIdentifierAlreadyExist(
+			int serviceIndex, int serviceOptionIndex,
+			long serviceParameterIndex)
+		throws AlepoRollBackException, SystemException;
+
+	/**
 	 * Updates the service parameters in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -262,9 +406,12 @@ public interface ServiceParametersLocalService
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceParameters updateServiceParameters(
-		ServiceParameters serviceParameters);
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException;
 
 }

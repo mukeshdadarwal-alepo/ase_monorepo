@@ -56,4 +56,26 @@ public interface Plan extends PersistedModel, PlanModel {
 
 		};
 
+	public void validatePlanForPurchase()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException;
+
+	public void checkPlanIsAvailableToPurchaseByDay()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException;
+
+	public void checkPlanIsAvailableToPurchaseByDate()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException;
+
+	public void checkIfBillingPolicyIsWithdrawn()
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
+	public BillingPolicy billingPolicy()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
 }

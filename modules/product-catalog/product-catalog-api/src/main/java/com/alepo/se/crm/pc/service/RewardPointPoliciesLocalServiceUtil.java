@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.RewardPointPolicies;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -245,6 +248,22 @@ public class RewardPointPoliciesLocalServiceUtil {
 	}
 
 	/**
+	 * Returns the redemption policy based on plan.
+	 */
+	public static RewardPointPolicies getRedemptionPoliciesByPlan(
+			long planIndex)
+		throws SystemException {
+
+		return getService().getRedemptionPoliciesByPlan(planIndex);
+	}
+
+	public static Integer getRewardPointCost(double offerCost, long planIndex)
+		throws SystemException {
+
+		return getService().getRewardPointCost(offerCost, planIndex);
+	}
+
+	/**
 	 * Returns the reward point policies with the primary key.
 	 *
 	 * @param rewardPointPolicyIndex the primary key of the reward point policies
@@ -282,6 +301,12 @@ public class RewardPointPoliciesLocalServiceUtil {
 	 */
 	public static int getRewardPointPoliciesesCount() {
 		return getService().getRewardPointPoliciesesCount();
+	}
+
+	public static boolean isRewardPointPolicyDefine(long planIndex)
+		throws SystemException {
+
+		return getService().isRewardPointPolicyDefine(planIndex);
 	}
 
 	/**

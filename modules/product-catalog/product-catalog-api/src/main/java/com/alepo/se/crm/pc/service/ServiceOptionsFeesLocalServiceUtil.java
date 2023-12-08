@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -58,6 +61,17 @@ public class ServiceOptionsFeesLocalServiceUtil {
 		ServiceOptionsFees serviceOptionsFees) {
 
 		return getService().addServiceOptionsFees(serviceOptionsFees);
+	}
+
+	/**
+	 * clone existing ServiceOptionFees from existing ServiceOption to new ServiceOption
+	 */
+	public static void cloneServiceOptionFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws SystemException {
+
+		getService().cloneServiceOptionFees(
+			oldServiceOptionIndex, newServiceOptionIndex);
 	}
 
 	/**
@@ -213,6 +227,28 @@ public class ServiceOptionsFeesLocalServiceUtil {
 		return getService().fetchServiceOptionsFees(serviceOptionFeeIndex);
 	}
 
+	public static List<ServiceOptionsFees> findByServiceOption(
+		long serviceOptionIndex) {
+
+		return getService().findByServiceOption(serviceOptionIndex);
+	}
+
+	public static ServiceOptionsFees findByServiceOptionAndFeeType(
+			long serviceOptionIndex, long feeTypeIndex)
+		throws SystemException {
+
+		return getService().findByServiceOptionAndFeeType(
+			serviceOptionIndex, feeTypeIndex);
+	}
+
+	public static ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(
+			long serviceOptionIndex, int glCode)
+		throws SystemException {
+
+		return getService().findByServiceOptionAndFeeTypeGLCode(
+			serviceOptionIndex, glCode);
+	}
+
 	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
 		getActionableDynamicQuery() {
 
@@ -242,6 +278,12 @@ public class ServiceOptionsFeesLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static List<Object> getReferenceColumns(String referenceTable)
+		throws SystemException {
+
+		return getService().getReferenceColumns(referenceTable);
 	}
 
 	/**
@@ -282,6 +324,17 @@ public class ServiceOptionsFeesLocalServiceUtil {
 	 */
 	public static int getServiceOptionsFeesesCount() {
 		return getService().getServiceOptionsFeesesCount();
+	}
+
+	public static ServiceOptionsFees updateServiceOptionsFees(
+			long serviceOptionIndex, long feeTypeIndex, double feeAmount,
+			String optionFeePriceColumn, double feeMultiplier,
+			boolean formulateFeeFlag, int feeCategory)
+		throws SystemException {
+
+		return getService().updateServiceOptionsFees(
+			serviceOptionIndex, feeTypeIndex, feeAmount, optionFeePriceColumn,
+			feeMultiplier, formulateFeeFlag, feeCategory);
 	}
 
 	/**

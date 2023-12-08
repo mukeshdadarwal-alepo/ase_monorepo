@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -74,6 +76,13 @@ public interface ServiceOptionsFeesLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public ServiceOptionsFees addServiceOptionsFees(
 		ServiceOptionsFees serviceOptionsFees);
+
+	/**
+	 * clone existing ServiceOptionFees from existing ServiceOption to new ServiceOption
+	 */
+	public void cloneServiceOptionFees(
+			long oldServiceOptionIndex, long newServiceOptionIndex)
+		throws SystemException;
 
 	/**
 	 * @throws PortalException
@@ -201,6 +210,17 @@ public interface ServiceOptionsFeesLocalService
 	public ServiceOptionsFees fetchServiceOptionsFees(
 		long serviceOptionFeeIndex);
 
+	public List<ServiceOptionsFees> findByServiceOption(
+		long serviceOptionIndex);
+
+	public ServiceOptionsFees findByServiceOptionAndFeeType(
+			long serviceOptionIndex, long feeTypeIndex)
+		throws SystemException;
+
+	public ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(
+			long serviceOptionIndex, int glCode)
+		throws SystemException;
+
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
@@ -221,6 +241,10 @@ public interface ServiceOptionsFeesLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Object> getReferenceColumns(String referenceTable)
+		throws SystemException;
 
 	/**
 	 * Returns the service options fees with the primary key.
@@ -254,6 +278,12 @@ public interface ServiceOptionsFeesLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getServiceOptionsFeesesCount();
+
+	public ServiceOptionsFees updateServiceOptionsFees(
+			long serviceOptionIndex, long feeTypeIndex, double feeAmount,
+			String optionFeePriceColumn, double feeMultiplier,
+			boolean formulateFeeFlag, int feeCategory)
+		throws SystemException;
 
 	/**
 	 * Updates the service options fees in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

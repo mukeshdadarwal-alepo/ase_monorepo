@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -32,6 +31,13 @@ public class TagsAndTokensLocalServiceWrapper
 		TagsAndTokensLocalService tagsAndTokensLocalService) {
 
 		_tagsAndTokensLocalService = tagsAndTokensLocalService;
+	}
+
+	@Override
+	public void addTagsAndTokens(long entityIndex, Class<?> entity, String tags)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_tagsAndTokensLocalService.addTagsAndTokens(entityIndex, entity, tags);
 	}
 
 	/**
@@ -85,6 +91,13 @@ public class TagsAndTokensLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _tagsAndTokensLocalService.deletePersistedModel(persistedModel);
+	}
+
+	@Override
+	public void deleteTags(Class<?> enitity, long entityIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_tagsAndTokensLocalService.deleteTags(enitity, entityIndex);
 	}
 
 	/**
@@ -249,6 +262,30 @@ public class TagsAndTokensLocalServiceWrapper
 		return _tagsAndTokensLocalService.getPersistedModel(primaryKeyObj);
 	}
 
+	@Override
+	public java.util.List<String> getServiceTagsAndTokensListByPlan(
+			String planName)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _tagsAndTokensLocalService.getServiceTagsAndTokensListByPlan(
+			planName);
+	}
+
+	@Override
+	public String getTag(long entityIndex, Class<?> entity)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _tagsAndTokensLocalService.getTag(entityIndex, entity);
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens>
+			getTagsAndTokens(long entityIndex, Class<?> entity)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _tagsAndTokensLocalService.getTagsAndTokens(entityIndex, entity);
+	}
+
 	/**
 	 * Returns the tags and tokens with the primary key.
 	 *
@@ -291,6 +328,20 @@ public class TagsAndTokensLocalServiceWrapper
 	@Override
 	public int getTagsAndTokensesCount() {
 		return _tagsAndTokensLocalService.getTagsAndTokensesCount();
+	}
+
+	/**
+	 * Returns the tags and tokens based on plan index
+	 *
+	 * @throws NoSuchTagsAndTokensException
+	 */
+	@Override
+	public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens>
+			getTagsAndTokensListByPlan(long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _tagsAndTokensLocalService.getTagsAndTokensListByPlan(planIndex);
 	}
 
 	/**

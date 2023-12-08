@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalService;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
@@ -119,11 +120,14 @@ public abstract class ServiceParametersLocalServiceBaseImpl
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was added
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public ServiceParameters addServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException {
 
 		serviceParameters.setNew(true);
 
@@ -172,11 +176,14 @@ public abstract class ServiceParametersLocalServiceBaseImpl
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public ServiceParameters deleteServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException {
 
 		return serviceParametersPersistence.remove(serviceParameters);
 	}
@@ -414,11 +421,14 @@ public abstract class ServiceParametersLocalServiceBaseImpl
 	 *
 	 * @param serviceParameters the service parameters
 	 * @return the service parameters that was updated
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public ServiceParameters updateServiceParameters(
-		ServiceParameters serviceParameters) {
+			ServiceParameters serviceParameters)
+		throws AlepoRollBackException, SystemException {
 
 		return serviceParametersPersistence.update(serviceParameters);
 	}

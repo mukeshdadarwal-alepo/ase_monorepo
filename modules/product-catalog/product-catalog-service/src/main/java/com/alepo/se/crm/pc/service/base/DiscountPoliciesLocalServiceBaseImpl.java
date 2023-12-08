@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.DiscountPolicies;
 import com.alepo.se.crm.pc.service.DiscountPoliciesLocalService;
 import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
@@ -119,11 +120,13 @@ public abstract class DiscountPoliciesLocalServiceBaseImpl
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public DiscountPolicies addDiscountPolicies(
-		DiscountPolicies discountPolicies) {
+			DiscountPolicies discountPolicies)
+		throws SystemException {
 
 		discountPolicies.setNew(true);
 
@@ -170,11 +173,14 @@ public abstract class DiscountPoliciesLocalServiceBaseImpl
 	 *
 	 * @param discountPolicies the discount policies
 	 * @return the discount policies that was removed
+	 * @throws AlepoRollBackException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public DiscountPolicies deleteDiscountPolicies(
-		DiscountPolicies discountPolicies) {
+			DiscountPolicies discountPolicies)
+		throws AlepoRollBackException, SystemException {
 
 		return discountPoliciesPersistence.remove(discountPolicies);
 	}

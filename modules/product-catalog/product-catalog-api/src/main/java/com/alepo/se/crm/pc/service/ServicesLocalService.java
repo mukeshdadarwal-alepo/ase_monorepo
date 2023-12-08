@@ -14,7 +14,10 @@
 
 package com.alepo.se.crm.pc.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.exception.NoSuchServicesException;
 import com.alepo.se.crm.pc.model.Services;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +36,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -70,9 +74,12 @@ public interface ServicesLocalService
 	 *
 	 * @param services the services
 	 * @return the services that was added
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public Services addServices(Services services);
+	public Services addServices(Services services) throws SystemException;
+
+	public void clearCache();
 
 	/**
 	 * @throws PortalException
@@ -119,9 +126,13 @@ public interface ServicesLocalService
 	 *
 	 * @param services the services
 	 * @return the services that was removed
+	 * @throws AlepoRollBackException
+	 * @throws PortalException
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public Services deleteServices(Services services);
+	public Services deleteServices(Services services)
+		throws AlepoRollBackException, PortalException, SystemException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public <T> T dslQuery(DSLQuery dslQuery);
@@ -227,6 +238,28 @@ public interface ServicesLocalService
 	public Services getServices(long serviceIndex) throws PortalException;
 
 	/**
+	 * Returns the service object.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Services getServices(String serviceName)
+		throws NoSuchServicesException, SystemException;
+
+	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Services> getServicesBySubscriptionType(String subscriptionType)
+		throws NoSuchServicesException, SystemException;
+
+	/**
 	 * Returns a range of all the serviceses.
 	 *
 	 * <p>
@@ -249,6 +282,18 @@ public interface ServicesLocalService
 	public int getServicesesCount();
 
 	/**
+	 * Returns the true when subscription type found.
+	 *
+	 * @param serviceName the service name
+	 * @return services Object
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public boolean isSubscriptionTypePresent(
+			long serviceIndex, String subscriptionType)
+		throws NoSuchServicesException, SystemException;
+
+	/**
 	 * Updates the services in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -257,8 +302,9 @@ public interface ServicesLocalService
 	 *
 	 * @param services the services
 	 * @return the services that was updated
+	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public Services updateServices(Services services);
+	public Services updateServices(Services services) throws SystemException;
 
 }

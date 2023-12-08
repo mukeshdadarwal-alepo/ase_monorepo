@@ -22,7 +22,9 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.ArrayList;
+import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -78,7 +80,7 @@ public class AffiliatePlanLocalServiceImpl
      */
     private void createMapping(String affiliateId, long planIndex) throws SystemException
     {
-        AffiliatePlan affiliatePlan = AffiliatePlanLocalServiceUtil.createAffiliatePlan(/* TODO: FIX PRIMARY KEY*/);
+        AffiliatePlan affiliatePlan = AffiliatePlanLocalServiceUtil.createAffiliatePlan(0L);
         affiliatePlan.setAffiliatePlanIndex(CounterLocalServiceUtil.increment(AffiliatePlan.class.getName()));
         affiliatePlan.setPlanIndex(planIndex);
         affiliatePlan.setAffiliateIndex(Long.parseLong(affiliateId));

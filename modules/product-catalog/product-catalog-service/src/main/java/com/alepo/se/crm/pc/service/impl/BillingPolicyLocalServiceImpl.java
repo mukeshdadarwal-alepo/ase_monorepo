@@ -16,6 +16,8 @@ package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.exception.NoSuchBillingPolicyException;
 import com.alepo.se.crm.pc.exception.NoSuchPlanException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
@@ -29,16 +31,22 @@ import com.alepo.se.crm.pc.service.base.BillingPolicyLocalServiceBaseImpl;
 import com.alepo.se.utils.billing.BillingHelper;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.GregorianCalendar;
+import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -76,7 +84,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws PortalException the portal exception
      */
     public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy)
-            throws SystemException, AlepoRollBackException, NumberFormatException, PortalException
+            throws SystemException, AlepoRollBackException, NumberFormatException
     {
         if (!StringUtils.isEmpty(billingPolicy.getDiscountPolicyIndexes()))
         {
@@ -96,7 +104,7 @@ public class BillingPolicyLocalServiceImpl
      * 
      * @see com.alepo.product.ase.service.BillingPolicyLocalService#getBillingPolicy(java.lang .String)
      */
-    public BillingPolicy getBillingPolicy(String billingPolicyName) throws NoSuchBillingPolicyException
+    public BillingPolicy getBillingPolicy(String billingPolicyName) throws SystemException
     {
         try
         {
@@ -106,7 +114,7 @@ public class BillingPolicyLocalServiceImpl
         }
         catch (Exception ex)
         {
-            throw new NoSuchBillingPolicyException(ex);
+        	throw new SystemException(ex);
         }
     }
 
@@ -122,7 +130,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws PortalException the portal exception
      */
     public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy)
-            throws SystemException, AlepoRollBackException, NumberFormatException, PortalException
+            throws SystemException, AlepoRollBackException, NumberFormatException
     {
         if (!StringUtils.isEmpty(billingPolicy.getDiscountPolicyIndexes()))
         {
@@ -173,7 +181,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws NoSuchPlanException the no such plan exception
      * @throws PortalException the portal exception
      */
-    public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NoSuchPlanException, PortalException
+    public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException,  PortalException
     {
         DependentCheckUtil.getInstance().validateDependencies("billingpolicy", billingPolicy.getBillingPolicyName(), billingPolicy);
         return super.deleteBillingPolicy(billingPolicy);

@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.exception.NoSuchDiscountPoliciesException;
 import com.alepo.se.crm.pc.model.DiscountPolicies;
 import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
@@ -26,6 +27,8 @@ import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -65,14 +68,22 @@ public class DiscountPoliciesLocalServiceImpl
      * @throws PortalException the portal exception
      * @throws SystemException the system exception
      */
-    public boolean isDuplicateDiscoutType(String discountPolicyIndex) throws NumberFormatException, PortalException, SystemException
+    public boolean isDuplicateDiscoutType(String discountPolicyIndex) throws NumberFormatException, SystemException
     {
         String[] dPolicyIndex = discountPolicyIndex.split(",");
         int referralTypeCount = 0;
         int flatTypeCount = 0;
         for (String index : dPolicyIndex)
         {
-            int type = DiscountPoliciesLocalServiceUtil.getDiscountPolicies(Long.parseLong(index)).getType();
+            int type = 0;
+            try
+        	{
+        		type = DiscountPoliciesLocalServiceUtil.getDiscountPolicies(Long.parseLong(index)).getType();
+        	}
+        	catch(PortalException ex)
+        	{
+        		throw new AlepoRollBackException(ProductCatalogErrorKeys.KEY_FAILED_TO_ASSOCIATE_DISCOUNT_POLICY);
+        	}
             if (type == REFERRAL)
             {
                 referralTypeCount++;
@@ -130,7 +141,7 @@ public class DiscountPoliciesLocalServiceImpl
      * deleteDiscountPolicies(com.alepo.product.ase.model.DiscountPolicies)
      */
     @Override
-    public DiscountPolicies deleteDiscountPolicies(DiscountPolicies discountPolicies) throws PortalException, SystemException, AlepoRollBackException
+    public DiscountPolicies deleteDiscountPolicies(DiscountPolicies discountPolicies) throws  SystemException, AlepoRollBackException
     {
         DependentCheckUtil.getInstance().validateDependencies("discountPolicies", discountPolicies.getDiscountPolicyName(), discountPolicies);
         return super.deleteDiscountPolicies(discountPolicies);

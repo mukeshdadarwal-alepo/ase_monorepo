@@ -15,13 +15,16 @@
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.AffiliatePlan;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -66,6 +69,13 @@ public class AffiliatePlanLocalServiceUtil {
 	 */
 	public static AffiliatePlan createAffiliatePlan(long affiliatePlanIndex) {
 		return getService().createAffiliatePlan(affiliatePlanIndex);
+	}
+
+	public static void createAffiliatePlanMaping(
+			long planIndex, String affiliateIndex)
+		throws SystemException {
+
+		getService().createAffiliatePlanMaping(planIndex, affiliateIndex);
 	}
 
 	/**
@@ -240,6 +250,12 @@ public class AffiliatePlanLocalServiceUtil {
 		return getService().getAffiliatePlans(start, end);
 	}
 
+	public static List<AffiliatePlan> getAffiliatePlans(long planIndex)
+		throws SystemException {
+
+		return getService().getAffiliatePlans(planIndex);
+	}
+
 	/**
 	 * Returns the number of affiliate plans.
 	 *
@@ -247,6 +263,12 @@ public class AffiliatePlanLocalServiceUtil {
 	 */
 	public static int getAffiliatePlansCount() {
 		return getService().getAffiliatePlansCount();
+	}
+
+	public static List<Long> getAffiliates(long planIndex)
+		throws SystemException {
+
+		return getService().getAffiliates(planIndex);
 	}
 
 	public static
@@ -272,6 +294,12 @@ public class AffiliatePlanLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static void removeAffiliatePlanMapping(long planIndex)
+		throws SystemException {
+
+		getService().removeAffiliatePlanMapping(planIndex);
 	}
 
 	/**

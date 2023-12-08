@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.pc.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -120,6 +119,15 @@ public class PaymentPromotionPolicyDetailLocalServiceWrapper
 
 		return _paymentPromotionPolicyDetailLocalService.
 			deletePaymentPromotionPolicyDetail(paymentPromotionPolicyDetail);
+	}
+
+	@Override
+	public void deletePaymentPromotionPolicyDetailByPromotionIndex(
+			long promotionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		_paymentPromotionPolicyDetailLocalService.
+			deletePaymentPromotionPolicyDetailByPromotionIndex(promotionIndex);
 	}
 
 	/**
@@ -281,6 +289,28 @@ public class PaymentPromotionPolicyDetailLocalServiceWrapper
 
 		return _paymentPromotionPolicyDetailLocalService.
 			getPaymentPromotionPolicyDetail(promotionDetailIndex);
+	}
+
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail>
+				getPaymentPromotionPolicyDetailByPromotionIndex(
+					long promotionIndex)
+			throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentPromotionPolicyDetailLocalService.
+			getPaymentPromotionPolicyDetailByPromotionIndex(promotionIndex);
+	}
+
+	@Override
+	public com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail
+			getPaymentPromotionPolicyDetailByPromotionIndex(
+				long promotionDetailIndex, long promotionIndex)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _paymentPromotionPolicyDetailLocalService.
+			getPaymentPromotionPolicyDetailByPromotionIndex(
+				promotionDetailIndex, promotionIndex);
 	}
 
 	/**

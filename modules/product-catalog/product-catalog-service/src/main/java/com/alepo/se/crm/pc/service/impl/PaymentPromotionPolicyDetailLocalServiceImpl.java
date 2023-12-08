@@ -20,6 +20,8 @@ import com.alepo.se.crm.pc.service.base.PaymentPromotionPolicyDetailLocalService
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.List;
+
 import org.osgi.service.component.annotations.Component;
 
 /**
@@ -62,7 +64,7 @@ public class PaymentPromotionPolicyDetailLocalServiceImpl
     }
 
 
-    public PaymentPromotionPolicyDetailByPromotionIndex deletePaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
+    public void deletePaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
     {
         List<PaymentPromotionPolicyDetail> findByPromotionDetails = this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex);
         for (PaymentPromotionPolicyDetail paymentPromotionPolicyDetail : findByPromotionDetails)
