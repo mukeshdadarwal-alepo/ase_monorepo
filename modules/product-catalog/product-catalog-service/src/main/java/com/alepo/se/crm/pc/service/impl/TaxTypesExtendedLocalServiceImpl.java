@@ -40,9 +40,11 @@ import org.osgi.service.component.annotations.Component;
 public class TaxTypesExtendedLocalServiceImpl
 	extends TaxTypesExtendedLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.TaxTypesExtendedLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.TaxTypesExtendedLocalServiceUtil</code>.
-	 */
+	public TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex) {
+		try {
+			return taxTypesExtendedPersistence.findByTaxTypeIndex(taxTypeIndex);
+		} catch (NoSuchTaxTypesExtendedException | SystemException e) {
+			return null;
+		}
+	}
 }

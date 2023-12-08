@@ -40,9 +40,21 @@ import org.osgi.service.component.annotations.Component;
 public class PaymentPromotionPolicyLocalServiceImpl
 	extends PaymentPromotionPolicyLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil</code>.
-	 */
+    public PaymentPromotionPolicy getPaymentPromotionPolicyByPaymentMethod(int paymentMethod)
+            throws NoSuchPaymentPromotionPolicyException, SystemException
+    {
+        return paymentPromotionPolicyPersistence.findByPaymentMethod(paymentMethod);
+    }
+
+
+    public boolean isPaymentPromotionPolicyAvailable(int paymentMethod) throws NoSuchPaymentPromotionPolicyException, SystemException
+    {
+        PaymentPromotionPolicy paymentPromotionPolicy;
+        paymentPromotionPolicy = getPaymentPromotionPolicyByPaymentMethod(paymentMethod);
+        if (paymentPromotionPolicy != null)
+        {
+            return true;
+        }
+        return false;
+    }
 }

@@ -39,10 +39,13 @@ import org.osgi.service.component.annotations.Component;
 )
 public class RolloverPoliciesLocalServiceImpl
 	extends RolloverPoliciesLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.RolloverPoliciesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil</code>.
-	 */
+	
+	public RolloverPolicies findByRolloverPoliciesName(String name) {
+		try {
+			return this.rolloverPoliciesPersistence.findByRolloverPoliciesName(name);
+		} catch (Exception e) {
+			return null;
+		} 
+	}
+	
 }

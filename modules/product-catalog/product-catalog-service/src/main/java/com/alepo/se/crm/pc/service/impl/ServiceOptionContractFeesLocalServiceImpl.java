@@ -40,9 +40,77 @@ import org.osgi.service.component.annotations.Component;
 public class ServiceOptionContractFeesLocalServiceImpl
 	extends ServiceOptionContractFeesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil</code>.
-	 */
+    private static Log logger = LogFactoryUtil.getLog(ServiceOptionContractFeesLocalServiceImpl.class);
+
+
+    public List<ServiceOptionContractFees> findByServiceOption(long serviceOptionIndex)
+    {
+        List<ServiceOptionContractFees> optionFeesList = null;
+        try
+        {
+            return (List) this.serviceOptionContractFeesPersistence.findByServiceOption(serviceOptionIndex);
+        }
+        catch (SystemException e)
+        {
+            optionFeesList = null;
+        }
+        return optionFeesList;
+    }
+
+
+    /**
+     * This method return contract specific charge for the given service option and GL code.
+     * 
+     * @param serviceOptionIndex
+     * @param glCode
+     * @param contractIndex
+     * @return
+     * @throws SystemException
+     */
+    public ServiceOptionContractFees findByContractSpecificFee(long serviceOptionIndex, long glCode, long contractIndex) throws SystemException
+    {
+        FeesType feesTypeObj = FeesTypeLocalServiceUtil.findByGLCode((int) glCode);
+        List<ServiceOptionContractFees> findByContractAndFeeType = this.serviceOptionContractFeesPersistence
+                .findByContractSpecificFee(serviceOptionIndex, feesTypeObj.getFeeTypeIndex(), contractIndex);
+        if (findByContractAndFeeType != null && !findByContractAndFeeType.isEmpty())
+        {
+            logger.debug(
+                    "Service contract Fee found for service option " + serviceOptionIndex + " and fee type index " + feesTypeObj.getFeeTypeIndex());
+            return findByContractAndFeeType.get(0);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    public ServiceOptionContractFeesByServiceOption deleteServiceOptionContractFeesByServiceOption(long serviceOptionIndex) throws SystemException, PortalException
+    {
+        List<ServiceOptionContractFees> optionFeesList = ServiceOptionContractFeesLocalServiceUtil.findByServiceOption(serviceOptionIndex);
+        if (optionFeesList != null && !optionFeesList.isEmpty())
+        {
+            for (ServiceOptionContractFees obj : optionFeesList)
+            {
+                ServiceOptionContractFeesLocalServiceUtil.deleteServiceOptionContractFees(obj.getServiceOptionContractFeeIndex());
+            }
+        }
+    }
+    
+    /**
+     * clone existing ServiceOptionContractFees from existing ServiceOption to new ServiceOption
+     */
+    public void cloneServiceOptionContractFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException, PortalException
+    {
+        List<ServiceOptionContractFees> optionFeesList = ServiceOptionContractFeesLocalServiceUtil.findByServiceOption(oldServiceOptionIndex);
+       
+        for (ServiceOptionContractFees obj : optionFeesList)
+        {
+            ServiceOptionContractFees cloneServiceOptionsFees = (ServiceOptionContractFees) obj.clone();
+            cloneServiceOptionsFees.setServiceOptionContractFeeIndex(Long.valueOf(CounterLocalServiceUtil.increment(ServiceOptionContractFees.class.getName())));
+            cloneServiceOptionsFees.setServiceOptionIndex(Long.valueOf(newServiceOptionIndex));
+            ServiceOptionContractFeesLocalServiceUtil.addServiceOptionContractFees(cloneServiceOptionsFees);
+        }
+        
+    }
 }

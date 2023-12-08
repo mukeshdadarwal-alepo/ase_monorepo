@@ -40,9 +40,37 @@ import org.osgi.service.component.annotations.Component;
 public class RewardPointPoliciesLocalServiceImpl
 	extends RewardPointPoliciesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.RewardPointPoliciesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil</code>.
-	 */
+    /**
+     * Returns the redemption policy based on plan. 
+     */
+    public RewardPointPolicies getRedemptionPoliciesByPlan(long planIndex) throws SystemException
+    {
+        return rewardPointPoliciesPersistence.findByPlanIndex(planIndex).get(0);
+    }
+
+
+    public boolean isRewardPointPolicyDefine(long planIndex) throws SystemException
+    {
+        List<RewardPointPolicies> rewardPointPolicies = rewardPointPoliciesPersistence.findByPlanIndex(planIndex);
+        if (rewardPointPolicies.isEmpty())
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+
+    public Integer getRewardPointCost(double offerCost, long planIndex) throws SystemException
+    {
+        RewardPointPolicies rewardPointPolicy = getRedemptionPoliciesByPlan(planIndex);
+        int pointsThreshold = rewardPointPolicy.getRewardPoints();
+        float dollarThreshold = rewardPointPolicy.getAmount();
+        return (int) ((offerCost / dollarThreshold) * pointsThreshold);
+    }
+
+
+    
 }

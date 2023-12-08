@@ -40,9 +40,116 @@ import org.osgi.service.component.annotations.Component;
 public class ServiceOptionsFeesLocalServiceImpl
 	extends ServiceOptionsFeesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil</code>.
-	 */
+    protected final Log logger = LogFactoryUtil.getLog(this.getClass());
+
+
+    public List<Object> getReferenceColumns(String referenceTable) throws SystemException
+    {
+        List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable, 1000);
+        // List<String> columns = new ArrayList<>();
+        if (columnList_ != null && !columnList_.isEmpty())
+        {
+            /*
+             * for (Object columnMeta : columnList_) { logger.info(columnMeta+
+             * "columnMeta"); Object[] columnMetaValues = (Object[]) columnMeta; String
+             * columnName = String.valueOf(columnMetaValues[0]); columns.add(columnName);
+             * }
+             */
+            return columnList_;
+        }
+        return null;
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<ServiceOptionsFees> findByServiceOption(long serviceOptionIndex)
+    {
+        List<ServiceOptionsFees> optionFeesList = null;
+        try
+        {
+            return (List) this.serviceOptionsFeesPersistence.findByServiceOption(serviceOptionIndex);
+        }
+        catch (SystemException e)
+        {
+            optionFeesList = null;
+        }
+        return optionFeesList;
+    }
+
+
+    public ServiceOptionsFees findByServiceOptionAndFeeType(long serviceOptionIndex, long feeTypeIndex) throws SystemException
+    {
+        try
+        {
+            logger.trace("Service Option Fee found for service option " + serviceOptionIndex + " and fee type index " + feeTypeIndex);
+            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeType(serviceOptionIndex, feeTypeIndex);
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
+
+
+    public ServiceOptionsFees findByServiceOptionAndFeeTypeGLCode(long serviceOptionIndex, int glCode) throws SystemException
+    {
+        FeesType feesTypeObj = FeesTypeLocalServiceUtil.findByGLCode(glCode);
+        return findByServiceOptionAndFeeType(serviceOptionIndex, feesTypeObj.getFeeTypeIndex());
+    }
+
+
+    public ServiceOptionsFees updateServiceOptionsFees(long serviceOptionIndex, long feeTypeIndex, double feeAmount, String optionFeePriceColumn,
+            double feeMultiplier, boolean formulateFeeFlag, int feeCategory) throws SystemException
+    {
+        ServiceOptionsFees serviceOptionsFeesObj = findByServiceOptionAndFeeType(serviceOptionIndex, feeTypeIndex);
+        boolean isNew = false;
+        if (serviceOptionsFeesObj == null)
+        {
+            logger.info("New Service option fee type found, So we will add this.");
+            isNew = true;
+            serviceOptionsFeesObj = createServiceOptionsFees(CounterLocalServiceUtil.increment(ServiceOptionsFees.class.getName()));
+            serviceOptionsFeesObj.setServiceOptionIndex(serviceOptionIndex);
+            serviceOptionsFeesObj.setFeeTypeIndex(feeTypeIndex);
+            serviceOptionsFeesObj.setFeeAmount(feeAmount);
+        }
+        else
+        {
+            logger.info("Update Service option fee type amount.");
+            serviceOptionsFeesObj.setFeeAmount(feeAmount);
+        }
+        if (optionFeePriceColumn != null && serviceOptionsFeesObj != null)
+        {
+            logger.info("Update Service option fee price identifier.");
+            serviceOptionsFeesObj.setReferenceColumn(optionFeePriceColumn);
+            serviceOptionsFeesObj.setFeeMultiplier(feeMultiplier);
+        }
+        serviceOptionsFeesObj.setFeeType(formulateFeeFlag);
+        serviceOptionsFeesObj.setFeeCategory(feeCategory);
+        if (isNew)
+        {
+            logger.debug("New Service option added for fee type index " + feeTypeIndex + " and amount will be " + feeAmount);
+            return ServiceOptionsFeesLocalServiceUtil.addServiceOptionsFees(serviceOptionsFeesObj);
+        }
+        else
+        {
+            logger.debug("Update Service option fee type with amount. " + feeAmount);
+            return ServiceOptionsFeesLocalServiceUtil.updateServiceOptionsFees(serviceOptionsFeesObj);
+        }
+    }
+
+
+    /**
+     * clone existing ServiceOptionFees from existing ServiceOption to new ServiceOption
+     */
+    public void cloneServiceOptionFees(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
+    {
+        List<ServiceOptionsFees> serviceOptionsFees = this.serviceOptionsFeesPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex));
+        for (ServiceOptionsFees serviceOptionsFee : serviceOptionsFees)
+        {
+            ServiceOptionsFees cloneServiceOptionsFees = (ServiceOptionsFees) serviceOptionsFee.clone();
+            cloneServiceOptionsFees.setServiceOptionFeeIndex(Long.valueOf(CounterLocalServiceUtil.increment(ServiceOptionsFees.class.getName())));
+            cloneServiceOptionsFees.setServiceOptionIndex(Long.valueOf(newServiceOptionIndex));
+            ServiceOptionsFeesLocalServiceUtil.addServiceOptionsFees(cloneServiceOptionsFees);
+        }
+    }
 }

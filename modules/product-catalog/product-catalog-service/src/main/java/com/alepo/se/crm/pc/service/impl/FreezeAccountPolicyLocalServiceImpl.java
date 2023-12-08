@@ -39,10 +39,56 @@ import org.osgi.service.component.annotations.Component;
 )
 public class FreezeAccountPolicyLocalServiceImpl
 	extends FreezeAccountPolicyLocalServiceBaseImpl {
+    protected static final Log logger = LogFactoryUtil.getLog(FreezeAccountPolicyLocalServiceImpl.class);
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.FreezeAccountPolicyLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.FreezeAccountPolicyLocalServiceUtil</code>.
-	 */
+    /**
+     * This method is used to fetch Freeze Account policy.
+     * 
+     * @param active
+     * @return
+     * @throws SystemException
+     */
+    public FreezeAccountPolicy getFreezeAccountPolicy()
+    {
+        FreezeAccountPolicy freezeAccountPolicy = null;
+        List<FreezeAccountPolicy> freezeAccountPolicyList;
+        try
+        {
+            freezeAccountPolicyList = (List) FreezeAccountPolicyLocalServiceUtil.getFreezeAccountPolicies(0,
+                    FreezeAccountPolicyLocalServiceUtil.getFreezeAccountPoliciesCount());
+            if (freezeAccountPolicyList != null)
+            {
+                freezeAccountPolicy = freezeAccountPolicyList.get(0);
+            }
+        }
+        catch (SystemException e)
+        {
+            freezeAccountPolicy = null;
+        }
+        return freezeAccountPolicy;
+    }
+    
+    /**
+     * This method is used to fetch all Active Freeze Policies.
+     * 
+     * @param active
+     * @return
+     * @throws SystemException
+     */
+    
+    public List<FreezeAccountPolicy> getActiveFreezePolicies()
+    {
+        List<FreezeAccountPolicy> activeFreezePolicies = null;
+        try
+        {
+            logger.debug("fetch all Active Freeze Policies");
+            activeFreezePolicies = freezeAccountPolicyPersistence.findByActiveFreezePolicies(true);
+        }
+        catch (SystemException e)
+        {
+            logger.debug(e.getMessage());
+            logger.error(e);
+        }
+        return activeFreezePolicies;
+    }
 }

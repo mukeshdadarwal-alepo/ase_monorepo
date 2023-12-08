@@ -24,13 +24,83 @@ package com.alepo.se.crm.pc.model.impl;
  * @author Brian Wing Shun Chan
  */
 public class ServiceParametersImpl extends ServiceParametersBaseImpl {
+    
+    /** The Constant serialVersionUID. */
+    private static final long serialVersionUID = 1L;
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a service parameters model instance should use the {@link com.alepo.se.crm.pc.model.ServiceParameters} interface instead.
-	 */
-	public ServiceParametersImpl() {
-	}
+    /**
+     * Instantiates a new service parameters impl.
+     */
+    public ServiceParametersImpl()
+    {
+    }
 
-}
+    /* Returns the default value.
+     * @see com.alepo.product.ase.model.ServiceParameters#getDefaultValue()
+     */
+    public String getDefaultValue()
+    {
+        try
+        {
+            if(this.getValueInputControl()==9||this.getValueInputControl()==10){
+                
+                EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+                return algo.decrypt(this.getValue());
+            }
+            return this.getValue();
+        }
+        catch (Exception e)
+        {
+            // _log.debug("Decryption Error"+e);
+            return null;
+        }
+    }
+
+    /* Sets the default value.
+     * @see com.alepo.product.ase.model.ServiceParameters#setDefaultValue(java.lang.String)
+     */
+    public void setDefaultValue(String value_)
+    {
+        try
+        {
+            if(this.getValueInputControl()==9||this.getValueInputControl()==10){
+                EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+                String encryptedValue = algo.encrypt(value_);
+                if (encryptedValue != null && !encryptedValue.equals(algo.getAlgoConstantString()))
+                {
+                    this.setValue(encryptedValue);
+                }
+            }else{
+                this.setValue(value_);
+            }
+            
+        }
+        catch (Exception e)
+        {
+            // _log.info("Error while setting the encrypted password"+e.getMessage());
+        }
+        
+    }
+
+
+    public boolean isIdentifierForAddon()
+    {
+        boolean isIdentifierForAddon = false;
+        try
+        {
+            Services service = ServicesLocalServiceUtil.getServices((long) this.getServiceIndex());
+            List<Services> servicesList = ServicesLocalServiceUtil.getServicesBySubscriptionType(service.getSubscriptionType());
+            Set<String> identifierParameterSet = new LinkedHashSet<>();
+            for (Services service1 : servicesList)
+            {
+                identifierParameterSet
+                        .addAll(ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameterNameSet(service1.getServiceIndex().intValue()));
+            }
+            isIdentifierForAddon = (identifierParameterSet.contains(this.getParameterName().toLowerCase()) && !this.isServiceIdentifier());
+        }
+        catch (PortalException | SystemException e)
+        {
+        }
+        return isIdentifierForAddon;
+    }
+}

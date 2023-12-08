@@ -39,9 +39,97 @@ import org.osgi.service.component.annotations.Component;
 )
 public class PlanLocalServiceImpl extends PlanLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.PlanLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.PlanLocalServiceUtil</code>.
-	 */
+    /** The Constant _logger. */
+    private static final Log _logger = LogFactoryUtil.getLog(PlanLocalServiceImpl.class);
+
+
+    /**
+     * Deletes the plan if not associated with subscriber.
+     * 
+     * @param plan the plan
+     * @return AlepoRollBack Exception if subscriber is associated with plan, else delete
+     *         the plan
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     */
+    public Plan deletePlan(Plan plan) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("plan", plan.getPlanName(), plan);
+        planPersistence.remove(plan);
+        TagsAndTokensLocalServiceUtil.deleteTags(Plan.class, plan.getPlanIndex());
+        _logger.debug("Deleted tags and tokens associated with plan:: " + plan.getPlanName());
+    }
+
+
+    public Plan getPlan(String planName) throws SystemException
+    {
+        return planPersistence.fetchByplanName(planName);
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<Plan> getAllNonConfigRewordPolicyPlans() throws SystemException, NoSuchPlanException
+    {
+        List<Plan> planList = null;
+        DynamicQuery queryRewardPointPolicies = RewardPointPoliciesLocalServiceUtil.dynamicQuery();
+        DynamicQuery queryAllNonConfigRewordPolicyPlans = PlanLocalServiceUtil.dynamicQuery().add(
+                PropertyFactoryUtil.forName("planIndex").notIn(queryRewardPointPolicies.setProjection(ProjectionFactoryUtil.property("planIndex"))));
+        planList = (List) PlanLocalServiceUtil.dynamicQuery(queryAllNonConfigRewordPolicyPlans);
+        return planList;
+    }
+
+
+    /**
+     * Returns the plan details based on billing policy index.
+     * 
+     * @param billingIndex the billing index
+     * @return Plan Object
+     * @throws SystemException the system exception
+     * @throws NoSuchPlanException the no such plan exception
+     */
+    public List<Plan> getPlansByBillingPolicy(long billingIndex) throws SystemException, NoSuchPlanException
+    {
+        return this.planPersistence.findByBillingIndex(billingIndex);
+    }
+
+
+    /**
+     * Returns the plan name.
+     * 
+     * @param planIndex the plan index
+     * @return Plan name
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    public String getPlanName(Long planIndex) throws PortalException, SystemException
+    {
+        return PlanLocalServiceUtil.getPlan(planIndex).getPlanName();
+    }
+
+
+    /**
+     * Checks whether the given plan index is auto-approved or not.
+     * 
+     * @param planIndex the plan index
+     * @return true or false
+     * @throws SystemException the system exception
+     * @throws PortalException the portal exception
+     */
+    public boolean isPlanAutoApprove(Long planIndex) throws SystemException, PortalException
+    {
+        if (getPlan(planIndex).getAutoApprove() == true)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+
+    public void clearCache() throws SystemException, NoSuchPlanException
+    {
+        _logger.debug("Clearing Plan cache ....");
+    }
 }

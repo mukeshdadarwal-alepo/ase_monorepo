@@ -25,12 +25,20 @@ package com.alepo.se.crm.pc.model.impl;
  */
 public class ServiceAllowanceImpl extends ServiceAllowanceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a service allowance model instance should use the {@link com.alepo.se.crm.pc.model.ServiceAllowance} interface instead.
-	 */
-	public ServiceAllowanceImpl() {
-	}
-
-}
+    /**
+     * Returns the integer value for boolean field.
+     *
+     * @return int
+     */
+    public int getUnlimited()
+    {
+        if (this.getIsUnlimited())
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+}

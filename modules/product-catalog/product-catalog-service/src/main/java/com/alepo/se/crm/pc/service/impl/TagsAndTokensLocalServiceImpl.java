@@ -40,9 +40,99 @@ import org.osgi.service.component.annotations.Component;
 public class TagsAndTokensLocalServiceImpl
 	extends TagsAndTokensLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.TagsAndTokensLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil</code>.
-	 */
+    /*
+     * Deletes the tags.
+     * @see com.alepo.product.ase.service.TagsAndTokensLocalService#deleteTags(java.lang.Class,long)
+     */
+    public Tags deleteTags(Class<?> enitity, long entityIndex) throws SystemException
+    {
+        List<TagsAndTokens> tags = getTagsAndTokens(entityIndex, enitity);
+        if (tags.size() > 0)
+        {
+            for (TagsAndTokens tag : tags)
+            {
+                return super.deleteTagsAndTokens(tag);
+            }
+        }
+    }
+
+
+    /*
+     * Returns the tags.
+     * @see com.alepo.product.ase.service.TagsAndTokensLocalService#getTag(long,java.lang.Class)
+     */
+    public String getTag(long entityIndex, Class<?> entity) throws SystemException
+    {
+        String tags = "";
+        List<TagsAndTokens> list = getTagsAndTokens(entityIndex, entity);
+        List<String> listTag = new ArrayList<String>();
+        for (TagsAndTokens tagAndToken : list)
+        {
+            tags = tagAndToken.getTagToken();
+            listTag.add(tags);
+        }
+        return StringUtils.join(listTag.toArray(), ",");
+    }
+
+
+    /*
+     * Returns the tags and tokens.
+     * 
+     * @see com.alepo.product.ase.service.TagsAndTokensLocalService#getTagsAndTokens(long,java.lang.Class)
+     */
+    @SuppressWarnings("unchecked")
+    public List<TagsAndTokens> getTagsAndTokens(long entityIndex, Class<?> entity) throws SystemException
+    {
+        DynamicQuery queryToFatchTags = TagsAndTokensLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("primaryKey.entityIndex").eq(entityIndex))
+                .add(PropertyFactoryUtil.forName("primaryKey.entity").eq(entity.getName())).add(PropertyFactoryUtil.forName("type").eq(0));
+        return (List) TagsAndTokensLocalServiceUtil.dynamicQuery(queryToFatchTags);
+    }
+    
+
+    /**
+     * Returns the tags and tokens based on plan index
+     * 
+     * @throws NoSuchTagsAndTokensException
+     */
+    public List<TagsAndTokens> getTagsAndTokensListByPlan(long planIndex) throws SystemException, NoSuchTagsAndTokensException
+    {
+        return (List<TagsAndTokens>) this.tagsAndTokensPersistence.findByTagsAndTokensByPlan(planIndex);
+    }
+
+
+    /*
+     * Adds the tags and tokens.
+     * 
+     * @see com.alepo.product.ase.service.TagsAndTokensLocalService#addTagsAndTokens(long, java.lang.Class, java.lang.String)
+     */
+    public void addTagsAndTokens(long entityIndex, Class<?> entity, String tags) throws SystemException
+    {
+        if(!StringUtils.isEmpty(tags)){
+            String[] tags1 = tags.split(",");
+            for (String tag : tags1)
+            {
+                TagsAndTokens tagAndTokens = TagsAndTokensLocalServiceUtil.createTagsAndTokens(/* TODO: FIX PRIMARY KEY*/);
+                tagAndTokens.setEntityIndex(entityIndex);
+                tagAndTokens.setEntity(entity.getName());
+                tagAndTokens.setType(0);
+                tagAndTokens.setTagToken(tag);
+                TagsAndTokensLocalServiceUtil.addTagsAndTokens(tagAndTokens);
+            }
+        }
+        
+    }
+
+
+    public List<String> getServiceTagsAndTokensListByPlan(String planName) throws SystemException
+    {
+        //
+        List<String> tokenList = new ArrayList<>();
+        //
+        String sqlRoleQuery = SqlQueriesUtil.getInstance().getQuery("PLANS.SERVICETOKENS");
+        Map<String, Object> filterClause = new HashMap<>();
+        filterClause.put("planName", planName);
+        tokenList = (List) CustomQueryLocalServiceUtil.queryResultSet(sqlRoleQuery, null, null, filterClause);
+        return tokenList;
+    }
 }

@@ -40,9 +40,49 @@ import org.osgi.service.component.annotations.Component;
 public class CreditTransferLimitsLocalServiceImpl
 	extends CreditTransferLimitsLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.CreditTransferLimitsLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.CreditTransferLimitsLocalServiceUtil</code>.
-	 */
+    public CreditTransferLimits addCreditTransferLimits(CreditTransferLimits creditTransferLimits) throws SystemException
+    {
+        DynamicQuery dynamicQuery = CreditTransferLimitsLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("creditTransferPolicyIndex").eq(creditTransferLimits.getCreditTransferPolicyIndex()))
+                .add(PropertyFactoryUtil.forName("limitType").eq(creditTransferLimits.getLimitType()))
+                .add(PropertyFactoryUtil.forName("bankTypeIndex").eq(creditTransferLimits.getBankTypeIndex()));
+        List<CreditTransferLimits> list = (List) CreditTransferLimitsLocalServiceUtil.dynamicQuery(dynamicQuery, 0, 1);
+        if (list != null && list.size() > 0)
+        {
+            throw new SystemException();
+        }
+        return super.addCreditTransferLimits(creditTransferLimits);
+    }
+
+
+    /**
+     * @param creditTransferPolicyIndex
+     * @return
+     * @throws PortalException
+     * @throws SystemException
+     */
+    public List<CreditTransferLimits> findByCreditTransferPolicyIndex(long creditTransferPolicyIndex) throws PortalException, SystemException
+    {
+        return this.creditTransferLimitsPersistence.findByCreditTransferPolicyIndex(creditTransferPolicyIndex);
+    }
+
+
+    /**
+     * @param creditTransferPolicyIndex
+     * @param limitType
+     * @return
+     * @throws PortalException
+     * @throws SystemException
+     */
+    public CreditTransferLimits findByPolicyLimitypeAndBank(long creditTransferPolicyIndex, int limitType, long bankTypeIndex)
+    {
+        try
+        {
+            return this.creditTransferLimitsPersistence.findByPolicyLimitypeAndBank(creditTransferPolicyIndex, limitType, bankTypeIndex);
+        }
+        catch (NoSuchCreditTransferLimitsException | SystemException e)
+        {
+            return null;
+        }
+    }
 }

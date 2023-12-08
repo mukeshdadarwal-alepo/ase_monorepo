@@ -40,9 +40,32 @@ import org.osgi.service.component.annotations.Component;
 public class PaymentPromotionPolicyDetailLocalServiceImpl
 	extends PaymentPromotionPolicyDetailLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyDetailLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.PaymentPromotionPolicyDetailLocalServiceUtil</code>.
-	 */
+    public List<PaymentPromotionPolicyDetail> getPaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
+    {
+        return this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex);
+    }
+
+
+    public PaymentPromotionPolicyDetail getPaymentPromotionPolicyDetailByPromotionIndex(long promotionDetailIndex, long promotionIndex)
+            throws SystemException
+    {
+        try
+        {
+            return this.paymentPromotionPolicyDetailPersistence.findByPromotionAndDetail(promotionDetailIndex, promotionIndex);
+        }
+        catch (NoSuchPaymentPromotionPolicyDetailException e)
+        {
+            return null;
+        }
+    }
+
+
+    public PaymentPromotionPolicyDetailByPromotionIndex deletePaymentPromotionPolicyDetailByPromotionIndex(long promotionIndex) throws SystemException
+    {
+        List<PaymentPromotionPolicyDetail> findByPromotionDetails = this.paymentPromotionPolicyDetailPersistence.findByPromotionIndex(promotionIndex);
+        for (PaymentPromotionPolicyDetail paymentPromotionPolicyDetail : findByPromotionDetails)
+        {
+            deletePaymentPromotionPolicyDetail(paymentPromotionPolicyDetail);
+        }
+    }
 }

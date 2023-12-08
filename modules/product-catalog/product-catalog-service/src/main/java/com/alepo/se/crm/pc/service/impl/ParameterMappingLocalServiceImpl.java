@@ -40,9 +40,101 @@ import org.osgi.service.component.annotations.Component;
 public class ParameterMappingLocalServiceImpl
 	extends ParameterMappingLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.ParameterMappingLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil</code>.
-	 */
+    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersLocalServiceImpl.class);
+    private static Map<String, ParameterMapping> allParameterMapping = new ConcurrentHashMap<String, ParameterMapping>();
+    private static Map<String, List<ParameterMapping>> allParameterMappingList = new ConcurrentHashMap<String, List<ParameterMapping>>();
+    private static Map<Long, List<ParameterMapping>> parameterMappingByTarget = new ConcurrentHashMap<Long, List<ParameterMapping>>();
+
+    /*
+     * Finds the parameter mapping based on provisioning target and service parameters.
+     * 
+     * @see com.alepo.product.ase.service.ParameterMappingLocalService#
+     * findByProvisioningTargetAndServiceParameter(long, long)
+     */
+    public ParameterMapping findByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+            throws SystemException
+    {
+        String parameterKey = provisioningTargetIndex + "_" + serviceParameterIndex;
+        if (allParameterMapping.isEmpty() || !allParameterMapping.containsKey(parameterKey))
+        {
+            synchronized (allParameterMapping)
+            {
+                List<ParameterMapping> parameterMappingList = ParameterMappingUtil
+                        .findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+                if (parameterMappingList.size() > 0)
+                {
+                    allParameterMapping.put(parameterKey, parameterMappingList.get(0));
+                }
+            }
+        }
+        if(allParameterMapping.get(parameterKey) == null)
+        {
+            throw new SystemException("ParameterMapping doesn't exist with this combination, provisioningTargetIndex:" + provisioningTargetIndex
+                    + ",  serviceParameterIndex:" + serviceParameterIndex);
+        }
+            
+        return allParameterMapping.get(parameterKey);
+    }
+
+
+    public List<ParameterMapping> getParameterMappingByProvisioningTargetAndServiceParameter(long provisioningTargetIndex, long serviceParameterIndex)
+            throws SystemException
+    {
+        String parameterKey = provisioningTargetIndex + "_" + serviceParameterIndex;
+        if (allParameterMappingList.isEmpty() || !allParameterMappingList.containsKey(parameterKey))
+        {
+            synchronized (allParameterMappingList)
+            {
+                List<ParameterMapping> parameterMappingList = ParameterMappingUtil
+                        .findByProvisioningTargetAndServiceParameter(provisioningTargetIndex, serviceParameterIndex);
+                allParameterMappingList.put(parameterKey, parameterMappingList);
+            }
+        }
+        return allParameterMappingList.get(parameterKey);
+    }
+
+
+    /*
+     * Finds the parameter mapping based on service parameter.
+     * 
+     * @see
+     * com.alepo.product.ase.service.ParameterMappingLocalService#findByServiceParameter(
+     * long)
+     */
+    public List<ParameterMapping> findByServiceParameter(long serviceParameterIndex) throws SystemException
+    {
+        return ParameterMappingUtil.findByServiceParameter(serviceParameterIndex);
+    }
+
+
+    public List<ParameterMapping> getParameterMappingByProvisioningTarget(long provisioningTargetIndex) throws SystemException
+    {
+        if (parameterMappingByTarget.isEmpty() || !parameterMappingByTarget.containsKey(provisioningTargetIndex))
+        {
+            synchronized (parameterMappingByTarget)
+            {
+                parameterMappingByTarget.put(Long.valueOf(provisioningTargetIndex),
+                        ParameterMappingUtil.findByProvisioningTargetIndex(provisioningTargetIndex));
+            }
+        }
+        return parameterMappingByTarget.get(provisioningTargetIndex);
+    }
+
+
+    public void clearCache()
+    {
+        logger.debug("Clearing ParameterMapping cache...");
+        synchronized (allParameterMapping)
+        {
+            allParameterMapping.clear();
+        }
+        synchronized (allParameterMappingList)
+        {
+            allParameterMappingList.clear();
+        }
+        synchronized (parameterMappingByTarget)
+        {
+            parameterMappingByTarget.clear();
+        }
+    }
 }

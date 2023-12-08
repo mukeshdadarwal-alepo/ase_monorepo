@@ -40,9 +40,94 @@ import org.osgi.service.component.annotations.Component;
 public class LocationPlanMappingLocalServiceImpl
 	extends LocationPlanMappingLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.LocationPlanMappingLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.LocationPlanMappingLocalServiceUtil</code>.
-	 */
+    /**
+     * Creates the plan location mapping. Adds multiple entry for same plan index for various location. 
+     *
+     * @param planIndex the plan index
+     * @param locations the locations
+     * @throws SystemException the system exception
+     */
+    public void createPlanLocationMapping(long planIndex, String locations) throws SystemException
+    {
+        if (StringUtils.isNotBlank(locations))
+        {
+            String[] loactionIndexces = locations.split(",");
+            for (String locationIndex : loactionIndexces)
+            {
+                if ("ALL".equalsIgnoreCase(locationIndex))
+                {
+                    createMapping("0", planIndex);
+                    break;
+                }
+                else
+                {
+                    createMapping(locationIndex, planIndex);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Creates the mapping.
+     *
+     * @param locationIndex the location index
+     * @param planIndex the plan index
+     * @throws SystemException the system exception
+     */
+    private void createMapping(String locationIndex, long planIndex) throws SystemException
+    {
+        LocationPlanMapping locationPlanMapping = LocationPlanMappingLocalServiceUtil.createLocationPlanMapping(/* TODO: FIX PRIMARY KEY*/);
+        locationPlanMapping.setLocationPlanMappingIndex(CounterLocalServiceUtil.increment(LocationPlanMapping.class.getName()));
+        locationPlanMapping.setLocationIndex(Long.parseLong(locationIndex));
+        locationPlanMapping.setPlanIndex(planIndex);
+        super.addLocationPlanMapping(locationPlanMapping);
+    }
+
+
+    /**
+     * Deletes all the plan location mapping.
+     *
+     * @param planIndex the plan index
+     * @throws SystemException the system exception
+     */
+    public void removePlanLocationMapping(long planIndex) throws SystemException
+    {
+        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+        if (!plansLocations.isEmpty())
+        {
+            for (LocationPlanMapping locationPlanMapping : plansLocations)
+            {
+                super.deleteLocationPlanMapping(locationPlanMapping);
+            }
+        }
+    }
+
+
+    /**
+     * Returns the list of location plan mapping.
+     *
+     * @param planIndex the plan index
+     * @return the plan location list
+     * @throws SystemException the system exception
+     */
+    public List<LocationPlanMapping> getPlanLocationList(long planIndex) throws SystemException
+    {
+        return this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+    }
+
+
+    /* Returns the location.
+     * @see com.alepo.product.ase.service.LocationPlanMappingLocalService#getLocations(long)
+     */
+    public List<Long> getLocations(long planIndex) throws SystemException
+    {
+        List<Long> locationList = new ArrayList<Long>();
+        List<LocationPlanMapping> plansLocations = this.locationPlanMappingPersistence.findByPlanLocations(planIndex);
+        for (LocationPlanMapping locationPlan : plansLocations)
+        {
+            locationList.add(locationPlan.getLocationIndex());
+        }
+        return locationList;
+    }
 }

@@ -40,9 +40,83 @@ import org.osgi.service.component.annotations.Component;
 public class AffiliatePlanLocalServiceImpl
 	extends AffiliatePlanLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.AffiliatePlanLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.AffiliatePlanLocalServiceUtil</code>.
-	 */
+    /* Creates the affiliate plan mapping.
+     * @see com.alepo.product.ase.service.AffiliatePlanLocalService#createAffiliatePlanMaping(long, java.lang.String)
+     */
+    public void createAffiliatePlanMaping(long planIndex, String affiliateIndex) throws SystemException
+    {
+        if (StringUtils.isNotBlank(affiliateIndex))
+        {
+            String[] affiliateIndexices = affiliateIndex.split(",");
+            for (String affiliateId : affiliateIndexices)
+            {
+                if ("ALL".equalsIgnoreCase(affiliateId))
+                {
+                    createMapping("0", planIndex);
+                    break;
+                }
+                else
+                {
+                    createMapping(affiliateId, planIndex);
+                }
+            }
+        }
+    }
+
+
+    /**
+     * Creates the mapping.
+     *
+     * @param affiliateId the affiliate id
+     * @param planIndex the plan index
+     * @throws SystemException the system exception
+     */
+    private void createMapping(String affiliateId, long planIndex) throws SystemException
+    {
+        AffiliatePlan affiliatePlan = AffiliatePlanLocalServiceUtil.createAffiliatePlan(/* TODO: FIX PRIMARY KEY*/);
+        affiliatePlan.setAffiliatePlanIndex(CounterLocalServiceUtil.increment(AffiliatePlan.class.getName()));
+        affiliatePlan.setPlanIndex(planIndex);
+        affiliatePlan.setAffiliateIndex(Long.parseLong(affiliateId));
+        super.addAffiliatePlan(affiliatePlan);
+    }
+
+
+    /* Removes the affiliate plan mapping.
+     * @see com.alepo.product.ase.service.AffiliatePlanLocalService#removeAffiliatePlanMapping(long)
+     */
+    public void removeAffiliatePlanMapping(long planIndex) throws SystemException
+    {
+        List<AffiliatePlan> affiliatePlans = getAffiliatePlans(planIndex);
+        if (!affiliatePlans.isEmpty())
+        {
+            for (AffiliatePlan affilaitePlan : affiliatePlans)
+            {
+                super.deleteAffiliatePlan(affilaitePlan);
+            }
+        }
+    }
+
+
+    /* Returns the affiliate plan.
+     * @see com.alepo.product.ase.service.AffiliatePlanLocalService#getAffiliatePlans(long)
+     */
+    public List<AffiliatePlan> getAffiliatePlans(long planIndex) throws SystemException
+    {
+        return this.affiliatePlanPersistence.findByAffiliatePlans(planIndex);
+    }
+
+
+    /* Returns the affiliate list.
+     * @see com.alepo.product.ase.service.AffiliatePlanLocalService#getAffiliates(long)
+     */
+    public List<Long> getAffiliates(long planIndex) throws SystemException
+    {
+        List<Long> affiliateList = new ArrayList<Long>();
+        List<AffiliatePlan> affiliatePlans = getAffiliatePlans(planIndex);
+        for (AffiliatePlan affilaitePlan : affiliatePlans)
+        {
+            affiliateList.add(affilaitePlan.getAffiliateIndex());
+        }
+        return affiliateList;
+    }
 }

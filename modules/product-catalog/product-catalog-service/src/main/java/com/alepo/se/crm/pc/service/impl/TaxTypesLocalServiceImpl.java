@@ -39,9 +39,55 @@ import org.osgi.service.component.annotations.Component;
 )
 public class TaxTypesLocalServiceImpl extends TaxTypesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.TaxTypesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil</code>.
-	 */
+    /** The logger. */
+    private static Log logger = LogFactoryUtil.getLog(TaxTypesLocalServiceImpl.class);
+
+
+    /**
+     * Adds the tax policy with given tax policy object.
+     *
+     * @param taxTypes the tax types
+     * @return taxTypes
+     * @throws SystemException the system exception
+     * @throws NoSuchTaxTypesException the no such tax types exception
+     */
+    public TaxTypes addTaxTypes(TaxTypes taxTypes) throws SystemException, NoSuchTaxTypesException
+    {
+        logger.info("Adding " + taxTypes + "tax policy into the system");
+        taxTypes = super.addTaxTypes(taxTypes);
+        return getTaxTypes(taxTypes.getName());
+    }
+
+
+    /**
+     * Deletes the tax policy with given tax policy object, if it's not associated with any billing policy.
+     *
+     * @param taxTypes the tax types
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     */
+    public TaxTypes deleteTaxTypes(TaxTypes taxTypes) throws SystemException, AlepoRollBackException
+    {
+        logger.info("Checking" + taxTypes + " Tax Types association with billing policy before deletion");
+        DependentCheckUtil.getInstance().validateDependencies("taxTypes", taxTypes.getName(), taxTypes);
+        taxTypesPersistence.remove(taxTypes);
+    }
+
+
+    /* Returns the tax types.
+     * @see com.alepo.product.ase.service.TaxTypesLocalService#getTaxTypes(java.lang.String)
+     */
+    @Override
+    public TaxTypes getTaxTypes(String name) throws NoSuchTaxTypesException
+    {
+        try
+        {
+            DynamicQuery query = TaxTypesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(name));
+            return (TaxTypes) TaxTypesLocalServiceUtil.dynamicQuery(query).get(0);
+        }
+        catch (Exception ex)
+        {
+            throw new NoSuchTaxTypesException(ex);
+        }
+    }
 }

@@ -25,12 +25,138 @@ package com.alepo.se.crm.pc.model.impl;
  */
 public class ServicesImpl extends ServicesBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a services model instance should use the {@link com.alepo.se.crm.pc.model.Services} interface instead.
-	 */
-	public ServicesImpl() {
-	}
+    /** The Constant logger. */
+    private static final Log logger = LogFactoryUtil.getLog(ServicesImpl.class);
 
-}
+
+    /*
+     * Returns the add command based on target.
+     * 
+     * @see com.alepo.product.ase.model.Services#getAddCommmandByTarget(java.lang.String)
+     */
+    public String getAddCommmandByTarget(String targetSystem)
+    {
+        return getCommandForTarget(targetSystem, "OnAddCommand");
+    }
+
+
+    /*
+     * Updates the command based on target.
+     * 
+     * @see
+     * com.alepo.product.ase.model.Services#getUpdateCommmandByTarget(java.lang.String)
+     */
+    public String getUpdateCommmandByTarget(String targetSystem)
+    {
+        return getCommandForTarget(targetSystem, "OnUpdateCommand");
+    }
+
+
+    /*
+     * Removes the command based on target.
+     * 
+     * @see
+     * com.alepo.product.ase.model.Services#getRemoveCommmandByTarget(java.lang.String)
+     */
+    public String getRemoveCommmandByTarget(String targetSystem)
+    {
+        return getCommandForTarget(targetSystem, "OnRemoveCommand");
+    }
+
+
+    /**
+     * Fetches the service type value of given service type.
+     * 
+     * @return
+     * @throws SystemException
+     */
+    public JSONObject fetchServiceTypeValue() throws SystemException, AlepoRollBackException
+    {
+        String serviceTypeValue = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "serviceType",
+                String.valueOf(getServiceType()));
+        logger.debug("Service type :" + serviceTypeValue);
+        try
+        {
+            return JSONFactoryUtil.createJSONObject(serviceTypeValue);
+        }
+        catch (JSONException je)
+        {
+            throw new AlepoRollBackException(ProductCatalogErrorKeys.KEY_UNABLE_TO_CONVERT_SERVICE_TYPE_VALUE_IN_JSON, je.getMessage());
+        }
+    }
+
+
+    
+    /**
+     * Returns the command for target.
+     * 
+     * @param targetSystem the target system
+     * @param event the event
+     * @return the command for target
+     */
+    private String getCommandForTarget(String targetSystem, String event)
+    {
+        String finalCommand = "";
+        try
+        {
+            String[] onCommand = null;
+            if (event.equals("OnAddCommand"))
+            {
+                onCommand = getOnAddCommand().split("#");
+            }
+            else if (event.equals("OnUpdateCommand"))
+            {
+                onCommand = getOnUpdateCommand().split("#");
+            }
+            else if (event.equals("OnRemoveCommand"))
+            {
+                onCommand = getOnRemoveCommand().split("#");
+            }
+            if (onCommand != null)
+            {
+                for (String commandStr : onCommand)
+                {
+                    commandStr = commandStr.trim();
+                    if ((!commandStr.equals("")) && (commandStr.startsWith(targetSystem)) && (commandStr.split(targetSystem + ":").length == 2))
+                    {
+                        finalCommand = commandStr.split(targetSystem + ":")[1];
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error(e.getMessage());
+            logger.error(e);
+        }
+        return finalCommand.trim();
+    }
+
+
+    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    {
+        boolean isExtenalActivationRequired = false;
+        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
+                "SubscriptionTagsForActivationWorkFlow");
+        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        {
+            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            if (configuredTokenList.contains(this.getSubscriptionType()))
+            {
+                isExtenalActivationRequired = true;
+            }
+        }
+        return isExtenalActivationRequired;
+    }
+    
+    /** The Constant SERVICE_BASE_. */
+    public static final int SERVICE_BASE_ = 1;
+    /** The Constant SERVICE_DEVICE_. */
+    public static final int SERVICE_DEVICE_ = 2;
+    /** The Constant SERVICE_ADD_ON_. */
+    public static final int SERVICE_ADD_ON_ = 3;
+    /** The Constant SERVICE_CUG_. */
+    public static final int SERVICE_CUG_ = 4;
+    /** The Constant SERVICE_CONTENT_. */
+    public static final int SERVICE_CONTENT_ = 5;
+}

@@ -39,9 +39,67 @@ import org.osgi.service.component.annotations.Component;
 )
 public class ContractLocalServiceImpl extends ContractLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.ContractLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.ContractLocalServiceUtil</code>.
-	 */
+    private static final Log logger = LogFactoryUtil.getLog(ContractLocalServiceImpl.class);
+
+    /**
+     * Returns the contract object based on contract name.
+     * 
+     * @param name
+     * @return
+     * @throws SystemException
+     */
+    public Contract findByName(String name) throws SystemException
+    {
+        return this.contractPersistence.fetchByName(name);
+    }
+
+
+    /**
+     * This method return the contract list which is associated with service option. But
+     * Service option must be associated with any plan otherwise this method return null.
+     * 
+     * @param serviceOptionIndex
+     * @return list
+     * @throws SystemException
+     */
+    public List<Contract> getContractsByServiceOptionPlan(long serviceOptionIndex) throws SystemException
+    {
+        List<Contract> contractList = null;
+        List<PlanServiceOptions> planObjectList = null;
+        List<PlanContractMapping> planContractObjectList = null;
+        try
+        {
+            planObjectList = PlanServiceOptionsLocalServiceUtil.getPlanServiceOptionsByServiceOption(serviceOptionIndex);
+        }
+        catch (NoSuchPlanServiceOptionsException e)
+        {
+            logger.error("No Such Plan and service option mapping.");
+        }
+        if (null != planObjectList && CollectionUtils.isNotEmpty(planObjectList))
+        {
+            Set<Long> planSet = planObjectList.stream().map(PlanServiceOptions::getPlanIndex).collect(Collectors.toSet());
+            DynamicQuery queryPlanContractMapping = PlanContractMappingLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("planIndex").in(planSet));
+            planContractObjectList = (List) PlanContractMappingLocalServiceUtil.dynamicQuery(queryPlanContractMapping);
+            if (null != planContractObjectList && CollectionUtils.isNotEmpty(planContractObjectList))
+            {
+                Set<Long> contractSet = planContractObjectList.stream().map(PlanContractMapping::getContractIndex).collect(Collectors.toSet());
+                DynamicQuery queryContract = ContractLocalServiceUtil.dynamicQuery()
+                        .add(PropertyFactoryUtil.forName("contractIndex").in(contractSet));
+                contractList = (List) ContractLocalServiceUtil.dynamicQuery(queryContract);
+            }
+        }
+        logger.debug("Plan Contract list : " + contractList);
+        return contractList;
+    }
+
+
+    public List<Contract> getContractsByName(String name) throws SystemException
+    {
+        List<Contract> contractList = null;
+        DynamicQuery contract = ContractLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(name));
+        contractList = (List) ContractLocalServiceUtil.dynamicQuery(contract);
+        logger.debug("Contract list : " + contractList);
+        return contractList;
+    }
 }

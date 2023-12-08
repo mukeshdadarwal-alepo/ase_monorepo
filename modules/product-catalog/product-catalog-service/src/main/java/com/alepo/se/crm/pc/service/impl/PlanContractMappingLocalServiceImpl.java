@@ -40,9 +40,43 @@ import org.osgi.service.component.annotations.Component;
 public class PlanContractMappingLocalServiceImpl
 	extends PlanContractMappingLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.PlanContractMappingLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.PlanContractMappingLocalServiceUtil</code>.
-	 */
+    private static final Log logger = LogFactoryUtil.getLog(PlanContractMappingLocalServiceImpl.class);
+
+
+    public List<PlanContractMapping> findByPlan(long planIndex) throws SystemException
+    {
+        return this.planContractMappingPersistence.findByPlanContracts(planIndex);
+    }
+
+
+    public List<Contract> getContractsByPlan(long planIndex)
+    {
+        List<Contract> listContract = null;
+        List<PlanContractMapping> findByPlanList;
+        try
+        {
+            findByPlanList = findByPlan(planIndex);
+            if (findByPlanList != null && !findByPlanList.isEmpty())
+            {
+                logger.debug("List found plan are accociated with contract");
+                listContract = new ArrayList<Contract>();
+                for (PlanContractMapping obj : findByPlanList)
+                    listContract.add(ContractLocalServiceUtil.getContract(obj.getContractIndex()));
+            }
+        }
+        catch (SystemException | PortalException e)
+        {
+            logger.debug("No contract found with this planindex : " + planIndex);
+            logger.error(e.getMessage());
+        }
+        return listContract;
+    }
+    
+    public PlanContractMapping createContractAssociationWithPlan(long planIndex, Contract contractObj) throws SystemException
+    {
+        PlanContractMapping planContractMappingObj = createPlanContractMapping(CounterLocalServiceUtil.increment(PlanContractMapping.class.getName()));
+        planContractMappingObj.setPlanIndex(planIndex);
+        planContractMappingObj.setContractIndex(contractObj.getContractIndex());
+        return super.addPlanContractMapping(planContractMappingObj);
+    }
 }

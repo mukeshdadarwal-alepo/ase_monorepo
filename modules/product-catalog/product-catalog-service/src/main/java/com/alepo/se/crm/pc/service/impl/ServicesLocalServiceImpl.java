@@ -39,9 +39,112 @@ import org.osgi.service.component.annotations.Component;
 )
 public class ServicesLocalServiceImpl extends ServicesLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.ServicesLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.ServicesLocalServiceUtil</code>.
-	 */
+    private static Map<String, Services> allServiceMap = new ConcurrentHashMap<String, Services>();
+    private static final Log logger = LogFactoryUtil.getLog(ServicesLocalServiceImpl.class);
+
+
+    /**
+     * Returns the service object.
+     * 
+     * @param serviceName the service name
+     * @return services Object
+     * @throws SystemException the system exception
+     */
+    public Services getServices(String serviceName) throws SystemException, NoSuchServicesException
+    {
+        if (allServiceMap.isEmpty() || !allServiceMap.containsKey(serviceName))
+        {
+            synchronized (allServiceMap)
+            {
+                allServiceMap.put(serviceName, servicesPersistence.findByServiceName(serviceName));
+            }
+        }
+        return allServiceMap.get(serviceName);
+    }
+
+
+    /**
+     * Returns the true when subscription type found.
+     * 
+     * @param serviceName the service name
+     * @return services Object
+     * @throws SystemException the system exception
+     */
+    public boolean isSubscriptionTypePresent(long serviceIndex, String subscriptionType) throws SystemException, NoSuchServicesException
+    {
+        try
+        {
+            if (servicesPersistence.findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex) == null)
+            {
+                return false;
+            }
+            return true;
+        }
+        catch (Exception e)
+        {
+            return false;
+        }
+    }
+
+
+    /**
+     * Returns the true when subscription type found.
+     * 
+     * @param serviceName the service name
+     * @return services Object
+     * @throws SystemException the system exception
+     */
+    public List<Services> getServicesBySubscriptionType(String subscriptionType) throws SystemException, NoSuchServicesException
+    {
+        List<Services> servicesList = Collections.emptyList();
+        try
+        {
+            servicesList = servicesPersistence.findBySubscriptionType(subscriptionType);
+        }
+        catch (SystemException e)
+        {
+            logger.warn("Subscription identifiers not found for service!");
+        }
+        return servicesList;
+    }
+
+
+    /*
+     * Deletes the services.
+     * 
+     * @see com.alepo.product.ase.service.base.ServicesLocalServiceBaseImpl#deleteServices( com.alepo.product.ase.model.Services)
+     */
+    public Services deleteServices(Services service) throws PortalException, SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("services", service.getServiceName(), service);
+        return super.deleteServices(service);
+        TagsAndTokensLocalServiceUtil.deleteTags(Services.class, service.getServiceIndex());
+        clearCache();
+    }
+
+
+    @Override
+    public Services addServices(Services services) throws SystemException, NoSuchServicesException
+    {
+        clearCache();
+        return super.addServices(services);
+    }
+
+
+    @Override
+    public Services updateServices(Services services) throws SystemException
+    {
+        clearCache();
+        return super.updateServices(services);
+    }
+
+
+    public void clearCache()
+    {
+        logger.debug("Clearing Service cache...");
+        synchronized (allServiceMap)
+        {
+            allServiceMap.clear();
+        }
+    }
 }

@@ -25,12 +25,26 @@ package com.alepo.se.crm.pc.model.impl;
  */
 public class BillingPolicyImpl extends BillingPolicyBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a billing policy model instance should use the {@link com.alepo.se.crm.pc.model.BillingPolicy} interface instead.
-	 */
-	public BillingPolicyImpl() {
-	}
-
-}
+    /**
+     * Returns the number of days in a billing cycle duration.
+     * 
+     * @return the billing policy duration
+     */
+    public int getBillingPolicyDuration()
+    {
+        int billingDuration = getCycleDuration();
+        if (billingDuration == 2)
+        {
+            return 7;
+        }
+        else if (billingDuration == 3)
+        {
+            Calendar now = Calendar.getInstance();
+            return now.getActualMaximum(Calendar.DAY_OF_MONTH);
+        }
+        else
+        {
+            return 0;
+        }
+    }
+}

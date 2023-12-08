@@ -39,9 +39,25 @@ import org.osgi.service.component.annotations.Component;
 )
 public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.pc.service.FeesTypeLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil</code>.
-	 */
+    protected final Log logger = LogFactoryUtil.getLog(this.getClass());
+
+
+    public FeesType findByName(String name) throws NoSuchFeesTypeException, SystemException
+    {
+        return this.feesTypePersistence.findByName(name);
+    }
+
+
+    public FeesType findByGLCode(int glCode)
+    {
+        try
+        {
+            return this.feesTypePersistence.findByGLCode(glCode);
+        }
+        catch (NoSuchFeesTypeException | SystemException e)
+        {
+            logger.trace(e.getCause());
+            return null;
+        }
+    }
 }
