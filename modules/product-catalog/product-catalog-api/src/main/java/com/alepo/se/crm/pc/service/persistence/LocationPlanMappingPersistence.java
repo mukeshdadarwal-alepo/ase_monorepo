@@ -16,7 +16,6 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchLocationPlanMappingException;
 import com.alepo.se.crm.pc.model.LocationPlanMapping;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

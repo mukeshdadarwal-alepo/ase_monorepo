@@ -16,7 +16,6 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchAffiliatePlanException;
 import com.alepo.se.crm.pc.model.AffiliatePlan;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

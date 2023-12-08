@@ -16,7 +16,6 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchTaxTypesException;
 import com.alepo.se.crm.pc.model.TaxTypes;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

@@ -21,7 +21,6 @@ import com.alepo.se.crm.pc.model.impl.InternetUsageActivityImpl;
 import com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl;
 import com.alepo.se.crm.pc.service.persistence.InternetUsageActivityPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,7 +41,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

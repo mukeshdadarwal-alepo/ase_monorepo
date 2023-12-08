@@ -18,7 +18,6 @@ import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.model.TagsAndTokensModel;
 import com.alepo.se.crm.pc.model.TagsAndTokensSoap;
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
@@ -29,12 +28,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
-
 import java.sql.Types;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

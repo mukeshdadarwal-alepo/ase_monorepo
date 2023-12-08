@@ -15,7 +15,6 @@
 package com.alepo.se.crm.pc.model;
 
 import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK;
-
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 

@@ -16,7 +16,6 @@ package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
 import com.alepo.se.crm.pc.model.TagsAndTokens;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;

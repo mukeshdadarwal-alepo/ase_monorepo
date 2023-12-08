@@ -15,7 +15,6 @@
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.crm.pc.model.PromotionalPolicy;
-
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;

@@ -54,7 +54,6 @@ import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPersistence;
 import com.alepo.se.crm.pc.service.persistence.TaxTypesExtendedPersistence;
 import com.alepo.se.crm.pc.service.persistence.TaxTypesPersistence;
 import com.alepo.se.crm.pc.service.persistence.UsageActivityRangePersistence;
-
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;

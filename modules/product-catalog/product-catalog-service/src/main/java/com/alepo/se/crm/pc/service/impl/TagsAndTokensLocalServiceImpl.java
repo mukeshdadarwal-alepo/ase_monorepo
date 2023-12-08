@@ -14,11 +14,24 @@
 
 package com.alepo.se.crm.pc.service.impl;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException;
+import com.alepo.se.crm.pc.model.TagsAndTokens;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.pc.service.base.TagsAndTokensLocalServiceBaseImpl;
-
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
+
+import io.swagger.v3.oas.annotations.tags.Tags;
 
 /**
  * The implementation of the tags and tokens local service.

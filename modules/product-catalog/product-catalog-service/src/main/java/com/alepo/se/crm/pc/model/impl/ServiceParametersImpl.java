@@ -14,6 +14,16 @@
 
 package com.alepo.se.crm.pc.model.impl;
 
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
+
 /**
  * The extended model implementation for the ServiceParameters service. Represents a row in the &quot;ServiceParameters&quot; database table, with each column mapped to a property of this class.
  *

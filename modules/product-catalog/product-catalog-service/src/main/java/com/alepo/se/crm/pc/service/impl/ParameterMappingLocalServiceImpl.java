@@ -14,9 +14,15 @@
 
 package com.alepo.se.crm.pc.service.impl;
 
+import com.alepo.se.crm.pc.model.ParameterMapping;
 import com.alepo.se.crm.pc.service.base.ParameterMappingLocalServiceBaseImpl;
-
+import com.alepo.se.crm.pc.service.persistence.ParameterMappingUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.osgi.service.component.annotations.Component;
 

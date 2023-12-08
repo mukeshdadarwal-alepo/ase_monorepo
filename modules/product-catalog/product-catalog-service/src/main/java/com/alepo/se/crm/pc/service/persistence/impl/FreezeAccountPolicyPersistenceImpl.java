@@ -21,7 +21,6 @@ import com.alepo.se.crm.pc.model.impl.FreezeAccountPolicyImpl;
 import com.alepo.se.crm.pc.model.impl.FreezeAccountPolicyModelImpl;
 import com.alepo.se.crm.pc.service.persistence.FreezeAccountPolicyPersistence;
 import com.alepo.se.crm.pc.service.persistence.impl.constants.productcatalogPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -44,9 +43,7 @@ import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
