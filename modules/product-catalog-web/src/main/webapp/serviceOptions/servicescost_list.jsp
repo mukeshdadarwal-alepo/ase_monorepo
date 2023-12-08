@@ -1,20 +1,20 @@
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.TagsAndTokens"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceOptions"/>
-<jsp:directive.page import="com.liferay.portal.tools.sql.DBUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 
 <%
@@ -36,27 +36,27 @@
 	logger.info("mode --- " +mode);
 		
 	String strutsPath = "/ase/servicescost_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deleteServiceOption");
 	actionURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	
 	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 	
-	PortletURL editURL = renderResponse.createRenderURL();
-	editURL.setParameter("struts_action",strutsPath);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	editURL.setParameter("mvcPath",strutsPath);
 	editURL.setParameter("CMD","update");
 	editURL.setParameter("recId","recId_value");
 	editURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	editURL.setParameter("isOptionAddEvent","1");
 	
-	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action",strutsPath);
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath",strutsPath);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
 	addURL.setParameter("CMD","form360");
 	addURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	
-	PortletURL cloneURL = renderResponse.createRenderURL();
-	cloneURL.setParameter("struts_action",strutsPath);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cloneURL.setParameter("mvcPath",strutsPath);
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 	
@@ -78,18 +78,18 @@
     
      int countColumn=0;
      int countColumns=1;    
-    	 PortletURL actionURLAjax = renderResponse.createActionURL();
- 		actionURLAjax.setParameter("struts_action","/ase/products_tag");
+    	 PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+ 		actionURLAjax.setParameter("mvcPath","/ase/products_tag");
  		actionURLAjax.setParameter("CMD","getTokens");
  		actionURLAjax.setParameter("serviceOptionIndex","test");
     
  		 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
 		 
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.serviceOptions.serviceIndex:"+request.getParameter("recId"));
 	
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(TagsAndTokens.class).add(PropertyFactoryUtil.forName("type").eq(0));
+	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
     List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
 	
 	List<ServiceOptions> serviceOptionsList=ServiceOptionsLocalServiceUtil.getServiceOptionses(0,ServiceOptionsLocalServiceUtil.getServiceOptionsesCount());
@@ -181,6 +181,9 @@ function addNameToUrl()
 	deleteVisible="false"
     languageKeyPrefix="serviceOptions"
     entityClass="<%=ServiceOptions.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0,1,5,5,9,10,11,12,13,14,15,16,17"
 	sAjaxSource="<%=resourceURL.toString()%>"
 	addVisible="false">
@@ -337,37 +340,37 @@ function addNameToUrl()
 		</searchColumnValues>
 	 
 	<fnrender columnIndex="2"> 
-		return '<a id="'+oObj.aData[0]+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+oObj.aData[0]+'") >'+(oObj.aData[2])+'</a>';
+		return '<a id="'+row[0]+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+row[0]+'") >'+(row[2])+'</a>';
 	</fnrender>	
 	<fnrender columnIndex="4"> 
-	if(oObj.aData[14] == "0" && oObj.aData[13] == "0" && oObj.aData[12] == "0" && oObj.aData[11] == "0" && oObj.aData[15] != "0" ) 
+	if(row[14] == "0" && row[13] == "0" && row[12] == "0" && row[11] == "0" && row[15] != "0" ) 
 		{
 			return "Perpetual service";	
 		}
-        else if(oObj.aData[14] != "0" && oObj.aData[13] == "0" && oObj.aData[12] == "0" && oObj.aData[11] == "0") 
+        else if(row[14] != "0" && row[13] == "0" && row[12] == "0" && row[11] == "0") 
         {
-		   return "Expires after "+oObj.aData[14] + " "+ "cycle(s)";
+		   return "Expires after "+row[14] + " "+ "cycle(s)";
 	    }
-		else if(oObj.aData[11] != "" && oObj.aData[13] == "0" && oObj.aData[12] == "0" && oObj.aData[14] == "0") 
+		else if(row[11] != "" && row[13] == "0" && row[12] == "0" && row[14] == "0") 
 		{
-			return "Expires after "+oObj.aData[11] + " "+ "days";
+			return "Expires after "+row[11] + " "+ "days";
 		}
-		else if(oObj.aData[12] != "" && oObj.aData[13] == "0" && oObj.aData[11] == "0" && oObj.aData[14] == "0")
+		else if(row[12] != "" && row[13] == "0" && row[11] == "0" && row[14] == "0")
 		{
-			return "Expires after "+oObj.aData[12] + " "+ "hours";
+			return "Expires after "+row[12] + " "+ "hours";
 		}
-		else if(oObj.aData[13] != "")
+		else if(row[13] != "")
 		{
-			return "Renew after "+oObj.aData[13]+" cycle(s)";
+			return "Renew after "+row[13]+" cycle(s)";
 		}
 	</fnrender>	
 	
 	<fnrender columnIndex="18"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+oObj.aData[0]+'")>Clone</a>';
+        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row[0]+'")>Clone</a>';
     </fnrender>	
 	
 	<fnrender columnIndex="19"> 
-        var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value="'+(oObj.aData[0])+'" />';
+        var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value="'+(row[0])+'" />';
         return checkboxHtml;
     </fnrender>	
     

@@ -1,27 +1,27 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="java.util.Date"%>
 
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies" />
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
+
+
+
+
+
+
 
 <%@ include file="../init.jsp"%>
 <jsp:include page="../js/banktypes.js.jsp"/>
-<script src="${pageContext.request.contextPath}/html/js/discountPolicy.js?t=<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/discountPolicy.js?t=<%=new Date()%>"></script>
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=<%=new Date()%>"></script>
 
 <portlet:actionURL var="createURL">
-	<portlet:param name="struts_action" value="/ase/discountpolicies_action"/>
+	<portlet:param name="mvcPath" value="/ase/discountpolicies_action"/>
 	<portlet:param name="CMD" value="addDiscountPolicy"/>
-	<portlet:param name="ENTITY" value="com.alepo.product.ase.model.DiscountPolicies"/>
+	<portlet:param name="ENTITY" value="com.alepo.se.crm.pc.model.DiscountPolicies"/>
 	<portlet:param name="generatePrimaryKey" value="true"/>
 </portlet:actionURL>
 
 <%
-	PortletURL postRequest = renderResponse.createActionURL();
-	postRequest.setParameter("struts_action","/ase/discountpolicies_action");
+	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	postRequest.setParameter("mvcPath","/ase/discountpolicies_action");
 	postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
     
 	Map<String, String> currencySymbolMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Constants");
@@ -39,12 +39,12 @@
 	{
 	    document.getElementById('alepo-discountpolicies-fm').reset();  
 	    onChangeDiscountType($("#type").val());
-	    otablediscountpolicies.fnDraw(true);
+	    otablediscountpolicies.draw(true);
 	}
 
 	function onfailureExecute(data)
 	{
-		otablediscountpolicies.fnDraw(true);
+		otablediscountpolicies.draw(true);
 	} 
 
 	$("#reset-button").click(function() {

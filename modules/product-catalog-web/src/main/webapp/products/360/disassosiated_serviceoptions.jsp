@@ -1,17 +1,17 @@
-<%@page import="com.alepo.product.ase.model.Services"%>
-<%@page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServiceOptions"%>
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.TagsAndTokens"%>
-<%@page import="com.liferay.portal.tools.sql.DBUtil"%>
-<%@ page import="com.alepo.product.ase.model.Plan" %>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
+
+
+
+
+
+
+<%@ page import="com.alepo.se.crm.pc.model.Plan" %>
+
+
+
+
+
+
+
 <%@ include file="../../init.jsp"%>
 
 <%
@@ -19,22 +19,22 @@
 	String checkbox = "<input type='checkbox' name='checkServiceOptions' onClick=" + 
 	"checkAll(this,'soIndex','assosiateServiceOption-button');></input>";
 	
-	PortletURL assosiateServiceOptionURL = renderResponse.createActionURL();
-	assosiateServiceOptionURL.setParameter("struts_action", strutsPath);
+	PortletURL assosiateServiceOptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	assosiateServiceOptionURL.setParameter("mvcPath", strutsPath);
 	assosiateServiceOptionURL.setParameter("CMD", "associateProducts");
 	assosiateServiceOptionURL.setParameter("planIndex", "PLAN_INDEX");
 	assosiateServiceOptionURL.setParameter("ENTITY", PlanServiceOptions.class.getName());
 	
 	List<BillingPolicy> accountTypesList = BillingPolicyLocalServiceUtil.getBillingPolicies(0, BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
 	
-	PortletURL actionURLAjax = renderResponse.createActionURL();
-	actionURLAjax.setParameter("struts_action", "/ase/products_tag");
+	PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURLAjax.setParameter("mvcPath", "/ase/products_tag");
 	actionURLAjax.setParameter("CMD", "getTokens");
 	actionURLAjax.setParameter("serviceOptionIndex", "test");
 	
 	boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);	
 	
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(TagsAndTokens.class).add(PropertyFactoryUtil.forName("type").eq(0));
+	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
 	List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
 	
 	List<ServiceOptions> serviceOptionsList = ServiceOptionsLocalServiceUtil.getServiceOptionses(0, ServiceOptionsLocalServiceUtil.getServiceOptionsesCount());
@@ -50,7 +50,7 @@
 		urledit.setPortletId('services_WAR_productcatalog5231');
 		urledit.setParameter("CMD","update");
 		urledit.setPortletMode("view");
-		urledit.setParameter("struts_action","/ase/servicescost_action");
+		urledit.setParameter("mvcPath","/ase/servicescost_action");
 		urledit.setParameter("ENTITY",'<%=ServiceOptions.class.getName()%>');
 		urledit.setParameter("recId",pKey);
 		urledit.setParameter("serviceIndex",serviceIndex);
@@ -67,7 +67,7 @@
 		urledit.setPortletId('services_WAR_productcatalog5231');
 		urledit.setParameter("CMD","update360");
 		urledit.setPortletMode("view");
-		urledit.setParameter("struts_action","/ase/services_action");
+		urledit.setParameter("mvcPath","/ase/services_action");
 		urledit.setParameter("ENTITY",'<%=Services.class.getName()%>');
 		urledit.setParameter("recId",pKey);
 		//window.location=urledit;
@@ -98,7 +98,7 @@
 		var actionUrl = "<%=assosiateServiceOptionURL%>";
 		actionUrl = actionUrl.replace("PLAN_INDEX", planIndex);
 		confirmDelRecords('delmultiple', actionUrl, oTableDisPlanServicesCost,'', 'Are you sure you want to associate this service option to plan '+ planName +' ?','json','soIndex','check'); 
-		oTablePlanServicesCost.fnDraw(true);
+		oTablePlanServicesCost.draw(true);
 	}
 
 	function pushfunctionInDisassociate(searchFormId,aoData)
@@ -129,6 +129,9 @@
 	beforecallbackfunction="pushfunctionInDisassociate"
 	languageKeyPrefix="DisassociatedServices"
 	entityClass="<%=ServiceOptions.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,1"
 	addVisible="false" >
 	<actionHTML>
@@ -162,22 +165,22 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="1">
-		return oObj.aData[1];
+		return row[1];
 	</fnrender>
 	
 	<fnrender columnIndex="2">
-		return '<a href="javascript:;;" onclick=getEditUrl("'+oObj.aData[0]+'") >'+oObj.aData[2]+'</a>';
+		return '<a href="javascript:;;" onclick=getEditUrl("'+row[0]+'") >'+row[2]+'</a>';
 	</fnrender>	
 	
 	<fnrender columnIndex="3">
-		return '<a href="javascript:;;" onclick=getEditUrl1("'+oObj.aData[1]+'","'+oObj.aData[0]+'")>'+(oObj.aData[3])+'</a>';
+		return '<a href="javascript:;;" onclick=getEditUrl1("'+row[1]+'","'+row[0]+'")>'+(row[3])+'</a>';
 	</fnrender>	
 	
 
 	
 	<fnrender columnIndex="6"> 
 	
-		return "<input type='checkbox' name='soIndex'" +  " value='"+ oObj.aData[1] + "'" + " 
+		return "<input type='checkbox' name='soIndex'" +  " value='"+ row[1] + "'" + " 
 		onClick=\"checkAllRev('soIndex','check' ,'assosiateServiceOption-button');\" />";
 	</fnrender>	
 </alepo-datatable:datatable>

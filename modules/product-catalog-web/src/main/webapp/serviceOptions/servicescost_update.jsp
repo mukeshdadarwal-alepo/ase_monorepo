@@ -1,23 +1,23 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.CUG"/>
-<jsp:directive.page import="com.alepo.product.ase.service.CUGLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.RatePlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.RatePlan"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ChargeableEvent"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServicesTransactions" />
-<jsp:directive.page import="com.alepo.product.ase.service.ChargeableEventLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 
 <%
@@ -49,7 +49,7 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	{
 		serviceName = request.getParameter("serviceIndex");
 		logger.debug("Service Name :"+serviceName);
-		List<Object> serviceList=ServicesLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(Services.class).add(RestrictionsFactoryUtil.eq("serviceName",serviceName)).setProjection(ProjectionFactoryUtil.property("serviceIndex")));
+		List<Object> serviceList=ServicesLocalServiceUtil.dynamicQuery(ServicesLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("serviceName",serviceName)).setProjection(ProjectionFactoryUtil.property("serviceIndex")));
 		logger.debug("serviceList : "+serviceList.size());
 		if(serviceList.size()!=0)
 		{
@@ -58,37 +58,37 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 		}
 	}
    
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath","/ase/services_action");
 	backURL.setParameter("CMD", "update360");
 	backURL.setParameter("recId", serviceOptions.getServiceIndex()+"");
 	backURL.setParameter("commingFromServiceOption", "back");
 	
 	String strutsPath = "/ase/servicescost_action";
-	PortletURL serviceOptionFormURL = renderResponse.createRenderURL();
-	serviceOptionFormURL.setParameter("struts_action",strutsPath);
+	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	serviceOptionFormURL.setParameter("mvcPath",strutsPath);
 	serviceOptionFormURL.setParameter("CMD","updateInclude");
 	serviceOptionFormURL.setParameter("recId", request.getParameter("recId"));
 	serviceOptionFormURL.setParameter("mode", mode);
 	serviceOptionFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
 	
-	PortletURL planIncludeFormURL = renderResponse.createRenderURL();
-	planIncludeFormURL.setParameter("struts_action",strutsPath);
+	PortletURL planIncludeFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	planIncludeFormURL.setParameter("mvcPath",strutsPath);
 	planIncludeFormURL.setParameter("CMD","planInclude");
 	planIncludeFormURL.setParameter("serviceIndex",serviceIndex);	
 	planIncludeFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
 	String strutsPath1 = "/ase/services_action";
-	PortletURL overrideviewURL = renderResponse.createRenderURL();
-	overrideviewURL.setParameter("struts_action",strutsPath1);
+	PortletURL overrideviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	overrideviewURL.setParameter("mvcPath",strutsPath1);
 	overrideviewURL.setParameter("CMD","overrideview"); 
 	overrideviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	overrideviewURL.setParameter("serviceIndex",serviceIndex );
 	
     
-	PortletURL feeAndChargesURL = renderResponse.createRenderURL();
-	feeAndChargesURL.setParameter("struts_action","/ase/servicescost_action");
+	PortletURL feeAndChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	feeAndChargesURL.setParameter("mvcPath","/ase/servicescost_action");
 	feeAndChargesURL.setParameter("CMD","feeAndCharge"); 
 	feeAndChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	feeAndChargesURL.setParameter("serviceIndex",serviceIndex);
@@ -96,8 +96,8 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	feeAndChargesURL.setParameter("serviceOptionName",serviceOptions.getServiceOptionName());
 	feeAndChargesURL.setParameter("mode",mode);	
 	
-	PortletURL contractSpecificChargesURL = renderResponse.createRenderURL();
-	contractSpecificChargesURL.setParameter("struts_action", "/ase/servicescost_action");
+	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	contractSpecificChargesURL.setParameter("mvcPath", "/ase/servicescost_action");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
 	contractSpecificChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	contractSpecificChargesURL.setParameter("serviceIndex", serviceIndex);
@@ -106,8 +106,8 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	contractSpecificChargesURL.setParameter("mode", mode);
 	
 	String serviceCostAction = "/ase/servicescost_action";
-	PortletURL updateURL = renderResponse.createActionURL();
-	updateURL.setParameter("struts_action",serviceCostAction);	
+	PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	updateURL.setParameter("mvcPath",serviceCostAction);	
 	updateURL.setParameter("recId",recId);
 	updateURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	if(mode.equals("update")){
@@ -148,7 +148,7 @@ function onSuccessExecute(data)	{
 
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
 
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
     jQuery(document).ready(function(){
   		$('#tab-1').attr( "href", "<%=serviceOptionFormURL%>" );
@@ -179,4 +179,3 @@ function onSuccessExecute(data)	{
 	</div>
 </div>
 </form>
-

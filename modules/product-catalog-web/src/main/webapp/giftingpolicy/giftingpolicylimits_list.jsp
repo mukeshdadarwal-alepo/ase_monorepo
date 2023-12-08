@@ -1,12 +1,12 @@
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.CreditTransferPolicy" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
+
+
+
+
+
+
 <%
 	    
     String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
@@ -14,8 +14,8 @@
 	String pushVariables ="appFilter=table.cdtl.CREDITTRANSFERPOLICYINDEX:" + policyRecordId;
 	
 	
-	PortletURL addURL = renderResponse.createRenderURL();
-    addURL.setParameter("struts_action","/ase/giftingpolicy_action");    
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath","/ase/giftingpolicy_action");    
 	addURL.setParameter("CMD", "addLimit");
 	addURL.setParameter("policyIndex", policyRecordId+"");
     addURL.setWindowState(LiferayWindowState.POP_UP);
@@ -56,7 +56,7 @@
 		%>
 		
 		function CreditTransferLimits_addRecord(){
-			popup("Add Limits",'<%=addURL.toString()%>');
+			modalPopup("Add Limits",'<%=addURL.toString()%>');
 			return false;
 	    }
 		
@@ -68,7 +68,7 @@
 	function CreditTransferLimits_updateRecord(policyIndex){			
 			var link="<%=addURL%>";
 			link = link + "&&creditLimitsRecId="+policyIndex;	
-			popup("Update Limits",link);
+			modalPopup("Update Limits",link);
 	}
 	
 	function updateLink(policyIndex,bankName)
@@ -97,6 +97,9 @@
 	queryId="CREDITTRANSFERLIMITS.LIST"	
 	deleteCMD="deleteCreditTransferLimits"
 	entityClass="<%=CreditTransferLimits.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="CreditTransferLimits"	 
 	showUpdateLink="false" 
@@ -106,13 +109,13 @@
 	deleteVisible="true" 
 	addUpdateWithPopup="false">	
 	<fnrender columnIndex="1"> 		
-		var CREDITTRANSFERLIMITINDEX = oObj.aData[0];		
-		return updateLink(CREDITTRANSFERLIMITINDEX,oObj.aData[1]);
+		var CREDITTRANSFERLIMITINDEX = row[0];		
+		return updateLink(CREDITTRANSFERLIMITINDEX,row[1]);
 	</fnrender>
 	<fnrender columnIndex="3"> 		
-		return getUnits(oObj.aData[0]);
+		return getUnits(row[0]);
 	</fnrender>
 	<fnrender columnIndex="4"> 		
-		return oObj.aData[4] == 0.0?'NA':oObj.aData[4]
+		return row[4] == 0.0?'NA':row[4]
 	</fnrender>
 </alepo-datatable:datatable>

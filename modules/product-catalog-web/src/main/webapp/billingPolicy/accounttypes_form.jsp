@@ -1,24 +1,24 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="org.apache.axis.utils.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.impl.BillingPolicyImpl"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
 
 <%
 	Log logger=LogFactoryUtil.getLog("accounttypes_form.jsp");
     String recId = (String) request.getParameter("recId");
     String clone = (String) request.getParameter("CMD");
-    BillingPolicy accountType = new BillingPolicyImpl();
+    BillingPolicy accountType = BillingPolicyLocalServiceUtil.createBillingPolicy(/* TODO: FIX PRIMARY KEY*/);
     accountType.setBillingPolicyIndex(0L);
     boolean newAccountType = true;
     if (!StringUtils.isEmpty(recId))
@@ -35,7 +35,7 @@
             recId = "";
         }
     }
-    actionURL.setParameter("struts_action", "/ase/accounttypes9_1_view");
+    actionURL.setParameter("mvcPath", "/ase/accounttypes9_1_view");
     logger.info("newAccountType : " + newAccountType);
     if (newAccountType)
     {

@@ -1,31 +1,31 @@
 
-<%@page import="com.alepo.product.ase.service.TaxTypesService"%>
-<%@page import="com.alepo.product.ase.service.TaxTypesLocalServiceUtil"%>
 
-<jsp:directive.page import= "com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.OrderFactoryUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Arrays"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import="com.alepo.product.ase.model.TaxTypes"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.plugin.PluginPackageUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.plugin.PluginPackage"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page import="com.alepo.product.ase.service.FreezeAccountPolicyService" />
-<jsp:directive.page import="com.alepo.product.ase.service.FreezeAccountPolicyLocalServiceUtil" />
+
+
 <%
 	Log logger=LogFactoryUtil.getLog("accounttypes_general.jsp");
 	

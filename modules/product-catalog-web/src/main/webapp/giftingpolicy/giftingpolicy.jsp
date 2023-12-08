@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
 <%
     String struts_path = "/ase/giftingpolicy_action";
-    actionURL.setParameter("struts_action", struts_path);
+    actionURL.setParameter("mvcPath", struts_path);
     actionURL.setParameter("ENTITY", CreditTransferPolicy.class.getName());
     
     String sd = ""; 
@@ -274,7 +274,7 @@
 	});
 	
 	function onSuccessExecute(data) {
-		oTableCreditTransferPolicy.fnDraw(true);
+		oTableCreditTransferPolicy.draw(true);
 		setDefaultValues();
 	}
 </script>

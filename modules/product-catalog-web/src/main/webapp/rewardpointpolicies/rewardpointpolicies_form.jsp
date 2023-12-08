@@ -1,12 +1,12 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <%
 	
 
 	String struts_path = "/ase/rewardpointpolicies_action";
-	actionURL.setParameter("struts_action", struts_path);
+	actionURL.setParameter("mvcPath", struts_path);
 	actionURL.setParameter("CMD", "addRewardPointPolicies");
 	actionURL.setParameter("ENTITY", RewardPointPolicies.class.getName());
 

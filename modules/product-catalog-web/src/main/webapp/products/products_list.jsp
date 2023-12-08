@@ -1,34 +1,34 @@
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.tools.sql.DBUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="org.apache.axis.utils.StringUtils"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.TagsAndTokens"/>
-<jsp:directive.page import="com.alepo.ase.utils.CommonUtils"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
 
 <%
 	String strutsPath = "/ase/products_action";
 	
 	String strutsPath1 = "/ase/products_view";
-	PortletURL addTagUrl = renderResponse.createRenderURL();
-	addTagUrl.setParameter("struts_action",strutsPath1);
+	PortletURL addTagUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addTagUrl.setParameter("mvcPath",strutsPath1);
 	addTagUrl.setParameter("CMD","addtag");
 	addTagUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	String checkBox = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	
-	PortletURL editURL = renderResponse.createRenderURL();
-	editURL.setParameter("struts_action", strutsPath);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	editURL.setParameter("mvcPath", strutsPath);
 	editURL.setParameter("CMD", "360edit");
 	editURL.setParameter("planrecId", "recId_value");	
 		
@@ -36,21 +36,21 @@
 	
 	List<Plan> autoRegAccountsList=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
 	
-	PortletURL actionURLAjax = renderResponse.createActionURL();
-	actionURLAjax.setParameter("struts_action","/ase/products_tag");
+	PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURLAjax.setParameter("mvcPath","/ase/products_tag");
 	actionURLAjax.setParameter("CMD","ajaxcall");
 	actionURLAjax.setParameter("planIndex","test");
 	
 	 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
 	 
-	PortletURL cloneURL = renderResponse.createRenderURL();
-    cloneURL.setParameter("struts_action", strutsPath);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    cloneURL.setParameter("mvcPath", strutsPath);
     cloneURL.setParameter("CMD", "360edit");
     cloneURL.setParameter("planrecId", "recId_value");
 	cloneURL.setParameter("clone", "cloned");
 	 
 	 
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(TagsAndTokens.class).add(PropertyFactoryUtil.forName("type").eq(0));
+	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
     List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
 	StringBuilder avaibilityOnDays = new StringBuilder();
 	avaibilityOnDays.append("=ALL");
@@ -61,11 +61,11 @@
 	    avaibilityOnDays.append(LanguageUtil.get(pageContext, "PRODUCT_DAY_"+i));
 	}
 	
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deletePlan");
 	actionURL.setParameter("ENTITY", Plan.class.getName());
 %>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+
 
 <script type="text/javascript">
 
@@ -233,6 +233,9 @@ getSearchCriteria = planSearchCriteria;
 	deleteVisible="false"
     languageKeyPrefix="PLAN"
     entityClass="<%=Plan.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0,6,9"
 	sortedColumnIndex="0,1,3,10"
 	addVisible="true" addUpdateWithPopup="false">	
@@ -270,19 +273,19 @@ getSearchCriteria = planSearchCriteria;
 	
 	
 	<fnrender columnIndex="1"> 
-        return '<a  href="javascript: ;;" onclick=getEditUrl("'+oObj.aData[0]+'") >'+(oObj.aData[1])+'</a>';
+        return '<a  href="javascript: ;;" onclick=getEditUrl("'+row[0]+'") >'+(row[1])+'</a>';
     </fnrender>	
 	
 	<fnrender columnIndex="2"> 
-         return '<div style= "word-wrap: break-word; width: 200px">'+oObj.aData[2]+'</div>'
+         return '<div style= "word-wrap: break-word; width: 200px">'+row[2]+'</div>'
     </fnrender>	
 	
 	<fnrender columnIndex="8"> 
-        return getAvailableDays(oObj.aData[8]);
+        return getAvailableDays(row[8]);
     </fnrender>	
     
 	<fnrender columnIndex="4"> 
-         if((oObj.aData[4])=="1"){
+         if((row[4])=="1"){
 			return "True";
 			}else {
 			return "False";
@@ -290,25 +293,25 @@ getSearchCriteria = planSearchCriteria;
     </fnrender>	
 	
 	<fnrender columnIndex="5"> 
-        return removeLastZeroOfDate(oObj.aData[5]);
+        return removeLastZeroOfDate(row[5]);
     </fnrender>	
 	
 	<fnrender columnIndex="6"> 
-        return removeLastZeroOfDate(oObj.aData[6]);
+        return removeLastZeroOfDate(row[6]);
     </fnrender>	
 
 	
 	<fnrender columnIndex="7"> 
-         if((oObj.aData[7])==""){
+         if((row[7])==""){
 			return "All";
-			}else if((oObj.aData[7])=="1"){
+			}else if((row[7])=="1"){
 			return "Prepaid";
 			}else {
 			return "Postpaid";
 			}
     </fnrender>
     <fnrender columnIndex="10"> 
-         if((oObj.aData[10])=="1"){
+         if((row[10])=="1"){
 				return "Yes";
 			}else{
 				return "No";
@@ -316,7 +319,7 @@ getSearchCriteria = planSearchCriteria;
     </fnrender>	
     
     <fnrender columnIndex="11"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+oObj.aData[0]+'") >Clone</a>';
+        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row[0]+'") >Clone</a>';
     </fnrender>
     
     <actionHTML> <alepo-core:span dependson="delete">

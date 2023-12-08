@@ -1,15 +1,15 @@
-<%@page import="com.alepo.product.ase.model.Plan"%>
-<%@page import="com.alepo.product.ase.model.Services"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.ServiceOptions"%>
-<%@page import="com.alepo.product.ase.model.PlanServiceOptions"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../../init.jsp"%>
 
 <%
@@ -27,9 +27,9 @@
 	}
 	String serviceOptionIndex = request.getParameter("serviceoptionindex");
 	
-	PortletURL deleteUrl = renderResponse.createActionURL();
+	PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	String strutsPath = "/ase/services_plan_action";
-	deleteUrl.setParameter("struts_action", strutsPath);
+	deleteUrl.setParameter("mvcPath", strutsPath);
 	deleteUrl.setParameter("CMD","deleteProductAssociation");
 	deleteUrl.setParameter("planrecId","ServiceOption");
 	deleteUrl.setParameter("ENTITY",PlanServiceOptions.class.getName());
@@ -46,7 +46,7 @@
 		urledit.setPortletId('services_WAR_productcatalog5231');
 		urledit.setParameter("CMD","update360");
 		urledit.setPortletMode("view");
-		urledit.setParameter("struts_action","/ase/services_action");
+		urledit.setParameter("mvcPath","/ase/services_action");
 		urledit.setParameter("ENTITY",'<%=Services.class.getName()%>');
 		urledit.setParameter("recId",pKey);
 		window.open(urledit, '_blank');
@@ -60,7 +60,7 @@
 		urledit.setPortletId('services_WAR_productcatalog5231');
 		urledit.setParameter("CMD","update");
 		urledit.setPortletMode("view");
-		urledit.setParameter("struts_action","/ase/servicescost_action");
+		urledit.setParameter("mvcPath","/ase/servicescost_action");
 		urledit.setParameter("ENTITY",'<%=ServiceOptions.class.getName()%>');
 		urledit.setParameter("recId",pKey);
 		urledit.setParameter("serviceIndex",serviceIndex);
@@ -76,7 +76,7 @@
 		url.setPortletId('services_WAR_productcatalog5231');
 		url.setParameter("CMD","form360");
 		url.setPortletMode("view");
-		url.setParameter("struts_action","/ase/servicescost_action");
+		url.setParameter("mvcPath","/ase/servicescost_action");
 		url.setParameter("ENTITY",'<%=ServiceOptions.class.getName()%>');
 		url.setParameter("serviceName","");
 		url.setParameter("serviceIndex","-1");
@@ -102,7 +102,7 @@
 		url.setParameter("CMD","assasoisiatedServiceOptions");
 		url.setPortletMode("view");
 		url.setParameter('recId',"<%=request.getParameter("planrecId")%>");
-		url.setParameter("struts_action","/ase/products_action");
+		url.setParameter("mvcPath","/ase/products_action");
 		return url;
 	}
 
@@ -113,7 +113,7 @@
 		$('#serviceOptionName').html(data.entity.ServiceOptionName);
 		$('#serviceOptionIndex').val(data.entity.ServiceOptionIndex);
 		$("#serviceOptionCreatePageHolder").html("");
-		oTablePlanServicesCost.fnDraw(true);	   
+		oTablePlanServicesCost.draw(true);	   
 	}
 
 	function bindBackButton(result)
@@ -135,7 +135,7 @@
 		   	$('#resultMessage').hide();
 		}
 		
-		oTablePlanServicesCost.fnDraw(true);
+		oTablePlanServicesCost.draw(true);
 	}
 
 
@@ -145,8 +145,8 @@
 		var count=getCheckedcount();
 		confirmDelRecords('delmultiple', '<%=deleteUrl.toString()%>',oTablePlanServicesCost,' ',count +' Record(s) selected. Are you sure to disassociate?','json');
 		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
-		oTableDisPlanServicesCost.fnDraw(true);
-		oTablePlanServicesCost.fnDraw(true);
+		oTableDisPlanServicesCost.draw(true);
+		oTablePlanServicesCost.draw(true);
 	}  
  
 
@@ -220,6 +220,9 @@
 					deleteVisible="false"
 					languageKeyPrefix="AssociatedServices"
 					entityClass="<%=ServiceOptions.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 					hidddenColumnsIndex="0,1,2,3,5,7"
 					beforecallbackfunction="pushfunction"
 					addVisible="false">
@@ -249,20 +252,20 @@
 				
 					
 					<fnrender columnIndex="1"> 
-						return oObj.aData[1];
+						return row[1];
 					</fnrender>
 				
 					<fnrender columnIndex="4"> 
-						return '<a href="javascript:;;" onclick=getEditUrl("'+oObj.aData[1]+'") >'+oObj.aData[4]+'</a>';
+						return '<a href="javascript:;;" onclick=getEditUrl("'+row[1]+'") >'+row[4]+'</a>';
 					</fnrender>	
 			
 					<fnrender columnIndex="6"> 
-						return '<div id="'+oObj.aData[0]+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+oObj.aData[3]+'","'+oObj.aData[1]+'")>'+(oObj.aData[6])+'</a></div>';
+						return '<div id="'+row[0]+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row[3]+'","'+row[1]+'")>'+(row[6])+'</a></div>';
 					</fnrender>	
 			
 					<fnrender columnIndex="9"> 
 						
-						return '<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[0] + '"' + ' onClick="checkAllRev();" />';
+						return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row[0] + '"' + ' onClick="checkAllRev();" />';
 					</fnrender>	
 				</alepo-datatable:datatable>
 			</div> 

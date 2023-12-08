@@ -1,15 +1,15 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@ page import="com.alepo.product.ase.model.RolloverPolicies"%>
+
+
+<%@ page import="com.alepo.se.crm.pc.model.RolloverPolicies"%>
 <%
 	Log logger = LogFactoryUtil.getLog(RolloverPolicies.class);
     String struts_path = "/ase/rollover_action";
-    PortletURL searchURL = renderResponse.createRenderURL();
-    searchURL.setParameter("struts_action", struts_path);
+    PortletURL searchURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    searchURL.setParameter("mvcPath", struts_path);
     searchURL.setParameter("CMD", "search");
-    PortletURL addURL = renderResponse.createRenderURL();
-    addURL.setParameter("struts_action", struts_path);
+    PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath", struts_path);
     addURL.setParameter("CMD", "form");
 %>
 

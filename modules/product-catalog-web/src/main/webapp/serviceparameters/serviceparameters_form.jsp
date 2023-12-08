@@ -1,35 +1,35 @@
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.json.JSONObject"/>
-<jsp:directive.page import="com.alepo.utils.UIHelper"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.provisioning.helper.ProvisioningHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetParametersLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargetParameters"/>
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargets"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceParametersLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceParameters"/>
-<jsp:directive.page import="com.liferay.portal.kernel.language.LanguageUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.Order"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="javax.portlet.PortletRequest"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="org.apache.commons.lang.StringEscapeUtils"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="content-tab">
 
 <%
@@ -45,7 +45,7 @@
 	request.setAttribute("serviceIndex", serviceIndex);
 	String ParameterUpdateEvent=request.getParameter("isParameterUpdateEvent");
 	actionURL.setParameter("ENTITY",ServiceParameters.class.getName());
-	actionURL.setParameter("struts_action", "/ase/servicesparameters_action");
+	actionURL.setParameter("mvcPath", "/ase/servicesparameters_action");
 	String languageKey="";
 	if(serviceParameterIndex==0){
 	    actionURL.setParameter("CMD", "createServiceParameter");
@@ -67,16 +67,16 @@
 	}
 	request.setAttribute("languageKey",languageKey);
 	request.setAttribute("serviceParametersEntity", serviceParametersEntity);
-	PortletURL externalSystemList = renderResponse.createRenderURL();
+	PortletURL externalSystemList = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
-	externalSystemList.setParameter("struts_action","/ase/servicesparameters_action");
+	externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
 	externalSystemList.setParameter("CMD","externalSystemList");
 
 	String pInventoryName = "inventoryrepository_WAR_inventorymanagement5231";
 	long plidInventoryVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
 	PortletURL inventoryListURL = new PortletURLImpl(request, pInventoryName, plidInventoryVal, PortletRequest.RENDER_PHASE);
 	inventoryListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	inventoryListURL.setParameter("struts_action","/ase/inventoryrepository_action");
+	inventoryListURL.setParameter("mvcPath","/ase/inventoryrepository_action");
 	inventoryListURL.setParameter("CMD","popup");
 	inventoryListURL.setParameter("serviceOptionIndex","0");
 	
@@ -84,14 +84,14 @@
 	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	cugListURL.setParameter("struts_action","/ase/cug_action");
+	cugListURL.setParameter("mvcPath","/ase/cug_action");
 	cugListURL.setParameter("showAddButton","false");
 	
 	String portletPLPName = "plp_WAR_ratingcharging5231";
 	long plidPLPVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"plp_WAR_ratingcharging5231");
 	PortletURL plpListURL = new PortletURLImpl(request, portletPLPName, plidPLPVal, PortletRequest.RENDER_PHASE);
 	plpListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	plpListURL.setParameter("struts_action","/ase/plp_action");
+	plpListURL.setParameter("mvcPath","/ase/plp_action");
 	plpListURL.setParameter("showAddButton","false");
 	
 	Map<String, String> serviceParamDataSourceMap = ConfUtil.getInstance().getKeyValues("[ServiceParameterDatasourceEntityColumn]","admin.conf");
@@ -108,24 +108,24 @@
 	Map<Long,Map<Long,String>> targetMap=ProvisioningHelper.getProvisionigTargetParameterMapByService(serviceIndex);
 	List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
 	
-	PortletURL getServiceNameURL = renderResponse.createActionURL();
+	PortletURL getServiceNameURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getServiceNameURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getServiceNameURL.setParameter("struts_action","/ase/servicesparameters_action");
+	getServiceNameURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getServiceNameURL.setParameter("operationIdentifer","getServiceList");
 	
-	PortletURL getServiceParamNameURL = renderResponse.createActionURL();
+	PortletURL getServiceParamNameURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getServiceParamNameURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getServiceParamNameURL.setParameter("struts_action","/ase/servicesparameters_action");
+	getServiceParamNameURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getServiceParamNameURL.setParameter("operationIdentifer","getServiceParamList");
 	
-	PortletURL getChannelListURL = renderResponse.createRenderURL();
+	PortletURL getChannelListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	getChannelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getChannelListURL.setParameter("struts_action","/ase/servicesparameters_action");
+	getChannelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getChannelListURL.setParameter("CMD","channellist");
 	
-	PortletURL getPackageListURL = renderResponse.createRenderURL();
+	PortletURL getPackageListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	getPackageListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getPackageListURL.setParameter("struts_action","/ase/servicesparameters_action");
+	getPackageListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getPackageListURL.setParameter("CMD","packagelist");
 	
 	String actionLink = serviceParametersEntity.getActionLink();
@@ -145,7 +145,7 @@
 	boolean flag=ServiceParametersLocalServiceUtil.isAnyOtherSubscriptionIdentifierAlreadyExist((int)serviceIndex, serviceOptionIndex,serviceParameterIndex);
 	
 %>
-<script src="${pageContext.request.contextPath}/html/js/service_parameter.js?t=<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_parameter.js?t=<%=new Date()%>"></script>
 <script type="text/javascript">
 var isSubscriptionIdentifierExist='<%=flag %>';
 var getServiceNameURL='<%=getServiceNameURL%>';
@@ -260,7 +260,7 @@ function onSuccessExecute(data)	{
 		serviceParamDataSourceMap.remove(selectedDataSourceEntity);	
 		serviceParamDataSourceMap.set(selectedDataSourceEntity,finalStringToSet);
 	}
-	oTableServiceParameters.fnDraw(true);
+	oTableServiceParameters.draw(true);
 }
 
 function openExternalPopup(){
@@ -645,7 +645,7 @@ function setActionLinkAndValdiationText(){
 									style="width: 145px; margin-right: 120px;">
 									<option value="">None</option>
 									<%
-										ParameterMapping parameterMapping = new ParameterMappingImpl();
+										ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(/* TODO: FIX PRIMARY KEY*/);
 														try
 														{
 															parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(

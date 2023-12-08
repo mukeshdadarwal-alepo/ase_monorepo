@@ -1,32 +1,32 @@
-<%@page import="com.alepo.product.ase.model.Plan"%>
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.TagsAndTokens"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="com.liferay.portal.tools.sql.DBUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="java.util.List"%>
-<%@page import="javax.portlet.PortletURL"%>
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+
 <%
 	String strutsPath = "/ase/products_action";
 	String checkBox1 = "<input type='checkbox' name='checkProducts' onClick=" + "checkAll(this,'productIndex','assosiateProduct-button');></input>";
-	PortletURL assosiatePlanURL = renderResponse.createActionURL();
-	assosiatePlanURL.setParameter("struts_action", strutsPath);
+	PortletURL assosiatePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	assosiatePlanURL.setParameter("mvcPath", strutsPath);
 	assosiatePlanURL.setParameter("CMD", "assoicateService");
 	assosiatePlanURL.setParameter("serviceOptionIndex","SERVICE_OPTION_INDEX");
 	assosiatePlanURL.setParameter("ENTITY",PlanServiceOptions.class.getName());
 	List<BillingPolicy> accountTypesList=BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
 	
 	
-	PortletURL actionURLAjax = renderResponse.createActionURL();
-	actionURLAjax.setParameter("struts_action","/ase/products_tag");
+	PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURLAjax.setParameter("mvcPath","/ase/products_tag");
 	actionURLAjax.setParameter("CMD","ajaxcall");
 	actionURLAjax.setParameter("planIndex","test");
 	
-	DynamicQuery query = DynamicQueryFactoryUtil.forClass(TagsAndTokens.class).add(PropertyFactoryUtil.forName("type").eq(0));
+	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
     List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
 	
 	boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
@@ -55,7 +55,7 @@
 		urledit.setPortletId('Products_WAR_productcatalog5231');
 		urledit.setParameter("CMD","360edit");
 		urledit.setPortletMode("edit");
-		urledit.setParameter("struts_action","/ase/products_action");
+		urledit.setParameter("mvcPath","/ase/products_action");
 		urledit.setParameter("ENTITY",'<%=Plan.class.getName()%>');
 		urledit.setParameter("planrecId",pKey);
 		window.open(urledit, '_blank');
@@ -118,6 +118,9 @@ function getAccountName(accountIndex)
 			deleteVisible="false"
 			languageKeyPrefix="productsNotAssosiated"
 			entityClass="<%=Plan.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 			beforecallbackfunction="pushnew"
 			hidddenColumnsIndex="0,2,3"
 			addVisible="false">
@@ -173,21 +176,21 @@ function getAccountName(accountIndex)
 		
 		
 			<fnrender columnIndex="1"> 
-				return '<a href="javascript:;;" onclick=getEditUrl("'+oObj.aData[0]+'") >'+oObj.aData[1]+'</a>';
+				return '<a href="javascript:;;" onclick=getEditUrl("'+row[0]+'") >'+row[1]+'</a>';
 			</fnrender>	
 	
 			<fnrender columnIndex="3"> 
-				return getAccountName(oObj.aData[3]);
+				return getAccountName(row[3]);
 			</fnrender>	
 
 			
 			<fnrender columnIndex="8"> 
-				return "<input type='checkbox' name='productIndex'" +  " value='"+ oObj.aData[0] + "'" + " onClick=\"checkAllRev('productIndex', 'check','assosiateProduct-button');\" />";
+				return "<input type='checkbox' name='productIndex'" +  " value='"+ row[0] + "'" + " onClick=\"checkAllRev('productIndex', 'check','assosiateProduct-button');\" />";
 			</fnrender>	
 			
 			
 			<fnrender columnIndex="5"> 
-			 if((oObj.aData[5])=="1"){
+			 if((row[5])=="1"){
 				return "Prepaid";
 				}else {
 				return "Postpaid";
@@ -195,7 +198,7 @@ function getAccountName(accountIndex)
 			</fnrender>
 			
 			<fnrender columnIndex="4"> 
-			 if((oObj.aData[4])=="1"){
+			 if((row[4])=="1"){
 				return "True";
 				}else {
 				return "False";

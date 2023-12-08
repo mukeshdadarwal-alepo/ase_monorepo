@@ -1,16 +1,16 @@
-<%@page import="com.liferay.portal.security.auth.UserObjectThreadLocal"%>
-<%@page import="java.text.DateFormat"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<jsp:directive.page isELIgnored="false" />
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.PaymentPromotionPolicy" />
-<jsp:directive.page import="com.alepo.product.ase.service.PaymentPromotionPolicyLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.PaymentPromotionPolicyDetail" />
-<jsp:directive.page import="com.alepo.product.ase.service.PaymentPromotionPolicyDetailLocalServiceUtil" />
-<jsp:directive.page import="org.apache.commons.lang.StringUtils" />
-<jsp:directive.page import="com.alepo.product.ase.model.impl.PaymentPromotionPolicyImpl" />
+
+
+
+
+
+
+
 <%
 
 	String lblForEvery=LanguageUtil.get(locale, "FOR_EVERY");
@@ -29,7 +29,7 @@
 	String ed = "";
 	DateFormat df=new SimpleDateFormat(AjaxHelper.getAlepoDateFormat());
 	String strutsActionPath = "/ase/paymentpromotion_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", PaymentPromotionPolicy.class.getName());
 	PaymentPromotionPolicy paymentPromotionPolicy = null;
 	PaymentPromotionPolicyDetail paymentPromotionPolicyDetail = null;
@@ -43,7 +43,7 @@
 	{
 		actionURL.setParameter("CMD", "addPaymentPromotion");
 		actionURL.setParameter("generatePrimaryKey", "true");
-		paymentPromotionPolicy = new PaymentPromotionPolicyImpl();
+		paymentPromotionPolicy = PaymentPromotionPolicyLocalServiceUtil.createPaymentPromotionPolicy(/* TODO: FIX PRIMARY KEY*/);
 	} 
 	else
 	{
@@ -98,8 +98,8 @@
 	}
 	
 	
-	PortletURL createURL = renderResponse.createRenderURL();
-	createURL.setParameter("struts_action",strutsActionPath);
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	createURL.setParameter("mvcPath",strutsActionPath);
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
 	

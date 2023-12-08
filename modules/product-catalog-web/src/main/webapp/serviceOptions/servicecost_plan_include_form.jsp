@@ -1,40 +1,40 @@
-<%@page import="com.alepo.product.ase.model.Plan"%>
-<%@page import="au.id.jericho.lib.html.Logger"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.PlanServiceOptions"%>
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
     String serviceIndex=request.getParameter("serviceIndex");
-	PortletURL deleteUrl = renderResponse.createActionURL();
+	PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	String strutsPath = "/ase/services_plan_action";
-	deleteUrl.setParameter("struts_action", strutsPath);
+	deleteUrl.setParameter("mvcPath", strutsPath);
 	deleteUrl.setParameter("CMD","deleteServiceAssoication");
 	deleteUrl.setParameter("planrecId","Plan");
 	deleteUrl.setParameter("ENTITY",PlanServiceOptions.class.getName());
 	
-	PortletURL planCreatePageUrl = renderResponse.createRenderURL();
+	PortletURL planCreatePageUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	String strutsPathForProductsCreatePage = "/ase/products_action";
-	planCreatePageUrl.setParameter("struts_action",strutsPathForProductsCreatePage);
+	planCreatePageUrl.setParameter("mvcPath",strutsPathForProductsCreatePage);
 	planCreatePageUrl.setParameter("CMD","form");
 	planCreatePageUrl.setParameter("ENTITY",Plan.class.getName());
 	planCreatePageUrl.setParameter("openingthrough360","serviceOption");
 	planCreatePageUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL planViewPageUrl = renderResponse.createRenderURL();
+	PortletURL planViewPageUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	String strutsPathForProductsViewPage = "/ase/products_action";
-	planViewPageUrl.setParameter("struts_action",strutsPathForProductsViewPage);
+	planViewPageUrl.setParameter("mvcPath",strutsPathForProductsViewPage);
 	planViewPageUrl.setParameter("CMD","productselection");
 	planViewPageUrl.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	 PortletURL backURL = renderResponse.createRenderURL();
-	 	backURL.setParameter("struts_action","/ase/services_action");
+	 PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	 	backURL.setParameter("mvcPath","/ase/services_action");
 	 	backURL.setParameter("CMD", "update360");
 	 	backURL.setWindowState(LiferayWindowState.NORMAL);
 		 if(serviceIndex!=null ){
@@ -69,7 +69,7 @@ function getEditUrl(pKey)
 		urledit.setPortletId('Products_WAR_productcatalog5231');
 		urledit.setParameter("CMD","360edit");
 		urledit.setPortletMode("view");
-		urledit.setParameter("struts_action","/ase/products_action");
+		urledit.setParameter("mvcPath","/ase/products_action");
 		urledit.setParameter("ENTITY",'<%=Plan.class.getName()%>');
 		urledit.setParameter("planrecId",pKey);
 		window.open(urledit, '_blank');
@@ -83,7 +83,7 @@ function getPlanCreatePageUrl(){
 	url.setPortletId('Products_WAR_productcatalog5231');
 	url.setParameter("CMD","form");
 	url.setPortletMode("view");
-	url.setParameter("struts_action","/ase/products_action");
+	url.setParameter("mvcPath","/ase/products_action");
 	url.setParameter("ENTITY",'<%=Plan.class.getName()%>');
 	url.setParameter("openingthrough360", "serviceOption");
 	//displayPage(url.toString());
@@ -110,7 +110,7 @@ function onSuccessOfPlanServiceCost(){
 	/* $("#planCreatePageHolder").html("");
 	$("#planCreatePageHolder").hide("");
 	$("#planservicescostHolder").show();
-	oTablePlanServicesCost.fnDraw(true); */
+	oTablePlanServicesCost.draw(true); */
 		
 	/*$("#planservicescost").before("<span class='response portlet-msg-success'> Plan Created And Assosiated Successfully. </span>");*/
 	} 
@@ -124,7 +124,7 @@ function bindBackButton(){
 		$("#planCreatePageHolder").hide();
 		$("#planListPageHolder").hide("");
 		$("#delete-button").hide();
-		oTableDisPlanServicesCost.fnDraw(true);
+		oTableDisPlanServicesCost.draw(true);
 	});
 	
 }
@@ -220,6 +220,9 @@ function testpushnew(searchFormId,aoData){
 			deleteVisible="false"
 			languageKeyPrefix="plansServices"
 			entityClass="<%=PlanServiceOptions.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 			beforecallbackfunction="testpushnew"
 			hidddenColumnsIndex="0,1"
 			
@@ -241,11 +244,11 @@ function testpushnew(searchFormId,aoData){
 			</searchColumnCriterias>
 			
 			<fnrender columnIndex="2"> 
-				return '<a href="javascript:;;" onclick=getEditUrl("'+oObj.aData[1]+'") >'+oObj.aData[2]+'</a>';
+				return '<a href="javascript:;;" onclick=getEditUrl("'+row[1]+'") >'+row[2]+'</a>';
 			</fnrender>	
 	
 			<fnrender columnIndex="4"> 
-				return '<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[0] + '"' + ' onClick="checkAllRev();" />';
+				return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row[0] + '"' + ' onClick="checkAllRev();" />';
 			</fnrender>	
 	
 		</alepo-datatable:datatable>
@@ -258,4 +261,3 @@ function testpushnew(searchFormId,aoData){
 	
 <div id="planCreatePageHolder"> </div>
 <div id="planListPageHolder"> </div>
-

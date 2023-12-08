@@ -1,12 +1,12 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../../init.jsp"%>
 <%@ include file="../../resultMessage.jsp"%>
@@ -20,7 +20,7 @@ boolean flag=false;
 	
 if (mode.equals("edit")|| mode.equals("360edit")){
 	String[] rec = {(String) request.getAttribute("planrecId")};
-	DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(PackageAdvisor.class).add(
+	DynamicQuery dynamicQuery = PackageAdvisorLocalServiceUtil.dynamicQuery().add(
 			PropertyFactoryUtil.forName("planID").eq(Integer.valueOf(rec[0])));
 	List<PackageAdvisor> packageAdvisorList = (List) PackageAdvisorLocalServiceUtil.dynamicQuery(dynamicQuery);
 	if (!packageAdvisorList.isEmpty()) {
@@ -43,14 +43,14 @@ else
 {
 	actionURL.setParameter("CMD", "process");
 }
-actionURL.setParameter("struts_action", "/ase/plan_indicator_action");
+actionURL.setParameter("mvcPath", "/ase/plan_indicator_action");
 actionURL.setParameter("ENTITY", PackageAdvisor.class.getName());
 actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
-renderURL.setParameter("struts_action", "/ase/plan_indicator_action");
+renderURL.setParameter("mvcPath", "/ase/plan_indicator_action");
 renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
-PortletURL backURL = renderResponse.createRenderURL();
-backURL.setParameter("struts_action", "/ase/products_action");
+PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+backURL.setParameter("mvcPath", "/ase/products_action");
 
 %>
 <script type="text/javascript">

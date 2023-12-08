@@ -4,9 +4,9 @@
 	String checkbox = "<input type='checkbox' name='check' onClick=" + 
     	"checkAll(this,'deleteItem','openContractFirst');></input>";
 
-	PortletURL deleteContractProductAssociationUrl = renderResponse.createActionURL();
+	PortletURL deleteContractProductAssociationUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	String strutsPath = "/ase/services_plan_action";
-	deleteContractProductAssociationUrl.setParameter("struts_action", strutsPath);
+	deleteContractProductAssociationUrl.setParameter("mvcPath", strutsPath);
 	deleteContractProductAssociationUrl.setParameter("CMD", "disassociateContractFromProduct");
 	deleteContractProductAssociationUrl.setParameter("ENTITY", PlanContractMapping.class.getName());
 	
@@ -49,8 +49,8 @@
 	
 	function bindBackButton(result)
 	{
-		oTablePlanContract.fnDraw(true);
-		oTableAvailableContract.fnDraw(true);
+		oTablePlanContract.draw(true);
+		oTableAvailableContract.draw(true);
 	}
 	
 	function disassociteContract()
@@ -58,8 +58,8 @@
 		var count = getSelectedContractCount();
 		confirmDelRecords('delmultiple', '<%=deleteContractProductAssociationUrl.toString()%>',oTablePlanContract,' ','Are you sure to disassociate?','json','deleteItem','check');
 		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
-		oTableAvailableContract.fnDraw(true);
-		oTablePlanContract.fnDraw(true);
+		oTableAvailableContract.draw(true);
+		oTablePlanContract.draw(true);
 	}
 	
 	function getSelectedContractCount() 
@@ -83,7 +83,7 @@
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "contract_WAR_productcatalog5231")%>');
 		url.setPortletId('contract_WAR_productcatalog5231');
 		url.setPortletMode("view");
-		url.setParameter("struts_action", "/ase/contract_action");
+		url.setParameter("mvcPath", "/ase/contract_action");
 		url.setParameter("CMD", "form");
 		url.setParameter("ENTITY", '<%=Contract.class.getName()%>');
 		url.setParameter("pIndex", $('#planIndex').val());
@@ -98,7 +98,7 @@
 	function afferContractAdded(data)
 	{
 		$("#contractCreatePageHolder").html("");
-		oTablePlanContract.fnDraw(true);	   
+		oTablePlanContract.draw(true);	   
 	}
 </script>
 
@@ -119,6 +119,9 @@
 					deleteVisible="false"
 					languageKeyPrefix="PlanContractMapping"
 					entityClass="<%=PlanContractMapping.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 					hidddenColumnsIndex="0"
 					beforecallbackfunction="associatedContract"
 					addVisible="false">
@@ -128,7 +131,7 @@
 						<input class="delete-button" id="deleteContractAssociation" type="Button" style="display: none;" value='<liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>' onclick="disassociteContract();"/>
 					</actionHTML>
 					<fnrender columnIndex="6"> 
-						return "<input type='checkbox' name='deleteItem' value='"+ oObj.aData[0] + "' onClick='checkAllRev()' />";
+						return "<input type='checkbox' name='deleteItem' value='"+ row[0] + "' onClick='checkAllRev()' />";
 					</fnrender>
 				</alepo-datatable:datatable>
 			</div>

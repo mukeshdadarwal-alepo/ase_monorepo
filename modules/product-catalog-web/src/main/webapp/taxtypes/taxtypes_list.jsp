@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.TaxTypes"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.model.Region" />
-<jsp:directive.page import="com.liferay.portal.service.RegionServiceUtil" />
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
 <%
     List<Region> regions = RegionServiceUtil.getRegions();
 			Map<Long, String> regionsMap = new HashMap<Long, String>();
@@ -53,6 +53,9 @@
 	languageKeyPrefix="TAXTYPES"
 	deleteCMD="deleteTaxTypes"
 	entityClass="<%=TaxTypes.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,13,14,15,16,17,18,19,20,21,22" 
 	addVisible="true" 
 	deleteVisible="true" 
@@ -68,13 +71,13 @@
   	 </searchColumnValues>
 	
 	<fnrender columnIndex="2">
-			return regionIdNameMap.get(oObj.aData[2]); 
+			return regionIdNameMap.get(row[2]); 
 	</fnrender>
 </alepo-datatable:datatable>
 <script>
 function onfailureExecute()
 {
-	oTableTaxPolicy.fnDraw(true);
+	oTableTaxPolicy.draw(true);
 	
 }
 </script>

@@ -1,16 +1,16 @@
-<jsp:directive.page  import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
 <%@ include file="../init.jsp"%>
 <%  
 	String strutsPath = "/ase/services_action";
-    PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+    PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("ENTITY",Services.class.getName());
 	addURL.setWindowState(LiferayWindowState.EXCLUSIVE);	
 %>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
     jQuery(document).ready(function(){
     	loadTabs("servicetabs");

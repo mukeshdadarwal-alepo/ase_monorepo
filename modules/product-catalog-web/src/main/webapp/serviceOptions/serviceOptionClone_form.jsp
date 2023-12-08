@@ -1,17 +1,17 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/servicescost_action";
-PortletURL editURL = renderResponse.createRenderURL();
+PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 editURL.setWindowState(LiferayWindowState.NORMAL);
-editURL.setParameter("struts_action",strutsPath);
+editURL.setParameter("mvcPath",strutsPath);
 editURL.setParameter("CMD","update");
 editURL.setParameter("recId","recId_value");
 editURL.setParameter("ENTITY",ServiceOptions.class.getName());
 editURL.setParameter("isOptionAddEvent","1");
 editURL.setParameter("serviceIndex","service_Index");
 
-actionURL2.setParameter("struts_action",strutsPath);
+actionURL2.setParameter("mvcPath",strutsPath);
 actionURL2.setParameter("ENTITY",ServiceOptions.class.getName());
 actionURL2.setParameter("CMD","cloneServiceOption");
 %>

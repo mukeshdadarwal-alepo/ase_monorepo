@@ -1,16 +1,16 @@
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 
@@ -20,8 +20,8 @@
 <%
 	Log logger = LogFactoryUtil.getLog("channelList_popup_jsp");
 
-	PortletURL fetchPackage = renderResponse.createActionURL();
-	fetchPackage.setParameter("struts_action", "/ase/servicesparameters_action");
+	PortletURL fetchPackage = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	fetchPackage.setParameter("mvcPath", "/ase/servicesparameters_action");
 	fetchPackage.setParameter("CMD", "getAllPCOffers");
 
 	String itemOffersTags = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PCTAGS", "itemOffers");
@@ -200,7 +200,7 @@
 <input type="hidden" id ="index" name="indexData">
 <fieldset style="overflow:auto; height:500px">
 		<legend>Package List</legend>
-		<jsp:include page="/html/serviceparameters/packagelist_search.jsp" />
+		<jsp:include page="/serviceparameters/packagelist_search.jsp" />
 <table class="display" id="pcPackageTable alepo-table">
 	<thead>
 	<tr class="portlet-section-header results-header">		

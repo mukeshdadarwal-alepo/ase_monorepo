@@ -1,19 +1,19 @@
 <%@include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%
 String strutsPath = "/ase/products_action";
-PortletURL addURL = renderResponse.createRenderURL();
-addURL.setParameter("struts_action", strutsPath);
+PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+addURL.setParameter("mvcPath", strutsPath);
 addURL.setParameter("CMD", "form");
 addURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
-PortletURL associatedServiceOptionURL = renderResponse.createRenderURL();
-associatedServiceOptionURL.setParameter("struts_action", strutsPath);
+PortletURL associatedServiceOptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+associatedServiceOptionURL.setParameter("mvcPath", strutsPath);
 associatedServiceOptionURL.setParameter("CMD", "assasoisiatedServiceOptions");
 associatedServiceOptionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
-PortletURL planIndicatorURL = renderResponse.createRenderURL();
-planIndicatorURL.setParameter("struts_action", strutsPath);
+PortletURL planIndicatorURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+planIndicatorURL.setParameter("mvcPath", strutsPath);
 planIndicatorURL.setParameter("CMD", "planIndicator");
 planIndicatorURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 %>

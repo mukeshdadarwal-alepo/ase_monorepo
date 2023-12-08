@@ -1,7 +1,7 @@
-<%@page import="org.apache.commons.collections.ListUtils"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
 <%@include file="../init.jsp" %>
-<jsp:directive.page isELIgnored="false"/>
+
 
 <%
 	String serviceOptionIndex = request.getParameter("serviceOptionIndex");
@@ -13,8 +13,8 @@
 		serviceOptionIndex = request.getParameter("recId");
 	}
 	
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath","/ase/services_action");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceIndex));
@@ -53,7 +53,7 @@
 		margin-bottom:5px !important;
 	}
 </style>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
 <input type="hidden" name="serviceOptionIndex" value="<%=serviceOptionIndex %>" />
 <input type="hidden" name="serviceOptionContractFeeJSON" id="serviceOptionContractFeeJSON" value="" />

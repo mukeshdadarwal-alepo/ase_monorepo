@@ -1,13 +1,13 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.Map.Entry" />
-<jsp:directive.page import="com.alepo.product.ase.model.TaxTypes" />
-<jsp:directive.page import="com.alepo.product.ase.service.TaxTypesLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.TaxTypesExtended" />
-<jsp:directive.page import="com.alepo.product.ase.service.TaxTypesExtendedLocalServiceUtil" />
-<jsp:directive.page import="com.liferay.portal.model.Region" />
-<jsp:directive.page import="com.liferay.portal.service.RegionServiceUtil" />
+
+
+
+
+
+
+
 
 <%
     String mode = request.getParameter("CMD");
@@ -38,7 +38,7 @@
 	}
 %>
 
-<script src="${pageContext.request.contextPath}/html/js/taxtypes.js?"></script>
+<script src="${pageContext.request.contextPath}/js/taxtypes.js?"></script>
 
 <script>
 
@@ -156,9 +156,9 @@ width:100%
     <c:when test="${param.CMD == 'form'}">
 
         <portlet:actionURL var="actionURLajx">
-            <portlet:param name="struts_action" value="/ase/taxtypes_action" />
+            <portlet:param name="mvcPath" value="/ase/taxtypes_action" />
             <portlet:param name="CMD" value="addTaxTypes" />
-            <portlet:param name="ENTITY" value="com.alepo.product.ase.model.TaxTypes" />
+            <portlet:param name="ENTITY" value="com.alepo.se.crm.pc.model.TaxTypes" />
             <portlet:param name="generatePrimaryKey" value="true" />
         </portlet:actionURL>
 
@@ -167,9 +167,9 @@ width:100%
     <c:when test="${param.CMD == 'edit'}">
 
         <portlet:actionURL var="actionEditURLajx">
-            <portlet:param name="struts_action" value="/ase/taxtypes_action" />
+            <portlet:param name="mvcPath" value="/ase/taxtypes_action" />
             <portlet:param name="CMD" value="updateTaxTypes" />
-            <portlet:param name="ENTITY" value="com.alepo.product.ase.model.TaxTypes" />
+            <portlet:param name="ENTITY" value="com.alepo.se.crm.pc.model.TaxTypes" />
             <portlet:param name="recId" value="${taxTypes.taxTypeIndex}" />
         </portlet:actionURL>
 
@@ -178,7 +178,7 @@ width:100%
 </c:choose>
 
 <portlet:renderURL var="renderURLajx">
-	<portlet:param name="struts_action" value="/ase/taxtypes_action"/>
+	<portlet:param name="mvcPath" value="/ase/taxtypes_action"/>
 	<portlet:param name="CMD" value="mode"/>
 	<portlet:param name="AJAX_CMD" value="duplicatecheck"/>
 	<portlet:param name="recId" value="recId"/>

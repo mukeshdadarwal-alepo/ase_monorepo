@@ -1,15 +1,15 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp"%>
 <%
 String strutsPath = "/ase/products_action";
-PortletURL editURL = renderResponse.createRenderURL();
+PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 editURL.setWindowState(LiferayWindowState.NORMAL);
-editURL.setParameter("struts_action",strutsPath);
+editURL.setParameter("mvcPath",strutsPath);
 editURL.setParameter("CMD","360edit");
 editURL.setParameter("planrecId","recId_value");
 editURL.setParameter("ENTITY",Plan.class.getName());
 
-actionURL2.setParameter("struts_action",strutsPath);
+actionURL2.setParameter("mvcPath",strutsPath);
 actionURL2.setParameter("ENTITY",Plan.class.getName());
 actionURL2.setParameter("CMD","clonePlan");
 actionURL.setParameter("generatePrimaryKey", String.valueOf(true));

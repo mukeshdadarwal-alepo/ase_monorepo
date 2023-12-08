@@ -1,12 +1,12 @@
-<%@page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServiceParameters"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <jsp:include page="serviceparameters.js.jsp"></jsp:include>
 <%	
@@ -41,19 +41,19 @@
 	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
     String serviceparamsStrutsPath = "/ase/servicesparameters_action";
-    actionURL.setParameter("struts_action", serviceparamsStrutsPath);
+    actionURL.setParameter("mvcPath", serviceparamsStrutsPath);
 	actionURL.setParameter("CMD","deleteOverrideServiceParameter");
 	actionURL.setParameter("deletOverride","deletOverride");
 	actionURL.setParameter("ENTITY",ServiceParameters.class.getName());
 
-	PortletURL overrideURL = renderResponse.createRenderURL();
-	overrideURL.setParameter("struts_action", "/ase/services_action");
+	PortletURL overrideURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	overrideURL.setParameter("mvcPath", "/ase/services_action");
 	overrideURL.setParameter("CMD", "edit");
 	overrideURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
 	
-	PortletURL overrideUpdateURL = renderResponse.createRenderURL();
-	overrideUpdateURL.setParameter("struts_action", "/ase/services_action");
+	PortletURL overrideUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	overrideUpdateURL.setParameter("mvcPath", "/ase/services_action");
 	overrideUpdateURL.setParameter("CMD", "edit");
 	overrideUpdateURL.setParameter("isParameterUpdateEvent","1");
 	overrideUpdateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -79,7 +79,7 @@
 			}else{
 				$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');	
 			}
-			oTableServiceParameters.fnDraw(true);
+			oTableServiceParameters.draw(true);
 			return false;
 		});
 	}
@@ -205,6 +205,9 @@
 	hidddenColumnsIndex="0"
     languageKeyPrefix="ServiceParameters"
     entityClass="<%=ServiceParameters.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	beforecallbackfunction="testpush"
 	addVisible="false" >
 	
@@ -220,23 +223,23 @@
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="2"> 
-		return oObj.aData[2];
+		return row[2];
 	</fnrender>	
 	<fnrender columnIndex="6"> 
-		return serviceParameterAccessModeArray[oObj.aData[6]];
+		return serviceParameterAccessModeArray[row[6]];
     </fnrender>	
 	<fnrender columnIndex="12"> 
-        var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(oObj.aData[0])+'"  />';
-							    		if(oObj.aData[11] != 0){
-										return '<a href="javascript: ;;" onclick=getUpdateUrl("'+oObj.aData[0]+'","'+oObj.aData[11]+'") >Update</a>/' 
+        var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(row[0])+'"  />';
+							    		if(row[11] != 0){
+										return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row[0]+'","'+row[11]+'") >Update</a>/' 
 											+ '' 
-											+ '<a href="javascript: ;;" onclick="return getDeleteUrl('+oObj.aData[0]+')" >Delete</a>'
+											+ '<a href="javascript: ;;" onclick="return getDeleteUrl('+row[0]+')" >Delete</a>'
 											+ checkboxHtml ;
 										}else{
-										return '<a href="javascript: ;;" class="override" onclick=getOverrideUrl("'+oObj.aData[0]+'","'+oObj.aData[11]+'") >Override</a>';
+										return '<a href="javascript: ;;" class="override" onclick=getOverrideUrl("'+row[0]+'","'+row[11]+'") >Override</a>';
 										}
     </fnrender>	
 	<fnrender columnIndex="1"> 
-			return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+oObj.aData[0]+')" />';
+			return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')" />';
 	</fnrender>	
 </alepo-datatable:datatable>		

@@ -1,20 +1,20 @@
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+
+
 <%@include file="../init.jsp" %>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceOptions"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargets"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryRepository"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
  
 <div class="content-tab">
 <%
@@ -30,8 +30,8 @@
 	String readonly = "";
 	
 	String strutsPath1 = "/ase/servicescost_action";
-	PortletURL servicecost_viewURL = renderResponse.createRenderURL();
-	servicecost_viewURL.setParameter("struts_action", strutsPath1);
+	PortletURL servicecost_viewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	servicecost_viewURL.setParameter("mvcPath", strutsPath1);
 	servicecost_viewURL.setParameter("CMD", "view");
 	servicecost_viewURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	servicecost_viewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -40,16 +40,16 @@
 	servicecost_viewURL.setParameter("isOptionAddEvent","1");
 	
 	String strutsPath2 = "/ase/services_action";
-	PortletURL serviceparameterviewURL = renderResponse.createRenderURL();
-	serviceparameterviewURL.setParameter("struts_action", strutsPath2);
+	PortletURL serviceparameterviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	serviceparameterviewURL.setParameter("mvcPath", strutsPath2);
 	serviceparameterviewURL.setParameter("CMD", "viewparameter");
 	serviceparameterviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	serviceparameterviewURL.setParameter("serviceName","serviceNameValue");
 	serviceparameterviewURL.setParameter("recId","serviceIndexValue");
 	serviceparameterviewURL.setParameter("isOptionAddEvent","1");
    
-    PortletURL createURL = renderResponse.createActionURL();
-    createURL.setParameter("struts_action", "/ase/services_action");
+    PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    createURL.setParameter("mvcPath", "/ase/services_action");
     createURL.setParameter("CMD", "createServiceDefinition");
     createURL.setParameter("ENTITY",Services.class.getName());
     createURL.setParameter("generatePrimaryKey", String.valueOf(true));
@@ -77,7 +77,7 @@
     	actionURL.setParameter("recId", recId);
     }
 	
-    renderURL.setParameter("struts_action","/ase/services_action");
+    renderURL.setParameter("mvcPath","/ase/services_action");
 	List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
 	Map<String, String> serviceType = ConfUtil.getInstance().getKeyValues("[serviceType]", "Message.properties");
     Map<String, String> subscriptionType = ConfUtil.getInstance().getKeyValues("[SubscriptionTypes]", "Message.properties");
@@ -335,4 +335,3 @@
 </fieldset>
 </body>
 </div>
-

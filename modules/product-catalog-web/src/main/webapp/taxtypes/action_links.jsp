@@ -1,5 +1,5 @@
 <%
- 	renderURL.setParameter("struts_action", strutsPath);		
+ 	renderURL.setParameter("mvcPath", strutsPath);		
  	renderURL.setParameter("CMD", "form");
 %>
 

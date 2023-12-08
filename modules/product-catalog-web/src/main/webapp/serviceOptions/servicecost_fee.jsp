@@ -1,13 +1,13 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@include file="../init.jsp" %>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.TaxTypes" />
-<jsp:directive.page import="com.alepo.product.ase.service.TaxTypesLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.RateReferenceTablesLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Arrays"/>
+
+
+
+
+
+
+
+
 <%
 	Log logger = LogFactoryUtil.getLog("servicecost_fee.jsp");
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "GLCode","Message.properties");
@@ -15,15 +15,15 @@
 	
 	boolean formulateFee = false;
 	String itemTable = "";
-	PortletURL fetchChannel = renderResponse.createActionURL();
-	fetchChannel.setParameter("struts_action", "/ase/servicesparameters_action");
+	PortletURL fetchChannel = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	fetchChannel.setParameter("mvcPath", "/ase/servicesparameters_action");
 	fetchChannel.setParameter("CMD", "getPCChannelList");
 	
 	Map<String,String> chargeableEventMap = new HashMap<String,String>();
 	List<RatePlan> ratePlanList = RatePlanLocalServiceUtil.getRatePlans(0, 
 	RatePlanLocalServiceUtil.getRatePlansCount());
 	
-	DynamicQuery chargeableEventQuery = DynamicQueryFactoryUtil.forClass(ChargeableEvent.class).add(
+	DynamicQuery chargeableEventQuery = ChargeableEventLocalServiceUtil.dynamicQuery().add(
 		RestrictionsFactoryUtil.isNotNull("chargingEventLabel")).setProjection(
 		ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("chargingEventLabel")));
 		
@@ -128,14 +128,14 @@
 	request.setAttribute("formulateFee", formulateFee);
 	request.setAttribute("itemTable", itemTable);
 
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath","/ase/services_action");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceOption.getServiceIndex()));
 	
-	PortletURL renderURL2 = renderResponse.createRenderURL();
-	renderURL2.setParameter("struts_action","/ase/servicescost_action");
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL2.setParameter("mvcPath","/ase/servicescost_action");
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
 	
@@ -157,7 +157,7 @@
 		width: 70px;
 	}
 </style>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script type="text/javascript">
 	function Close()
 	{
@@ -383,7 +383,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	popup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
+	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    

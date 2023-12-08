@@ -1,7 +1,7 @@
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
-<jsp:directive.page import="java.util.Set" />
+
+
+
 <%@include file="../init.jsp"%>
 
 
@@ -15,9 +15,9 @@
 	request.setAttribute("taxTypes",taxTypes );
 	request.setAttribute("gLcodeMap", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "GLCode"));
 
-    actionURL.setParameter("struts_action", "/ase/onetimecharge_action");
+    actionURL.setParameter("mvcPath", "/ase/onetimecharge_action");
 	actionURL.setParameter("CMD", "addChargePolicy");
-	actionURL.setParameter("ENTITY", "com.alepo.product.ase.model.ChargePolicy");
+	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.ChargePolicy");
 	actionURL.setParameter("generatePrimaryKey", "true");
 
 %>
@@ -32,13 +32,13 @@
 				{
 					$('#alepo-onetimecharge-fm').find('#cancel-button').click();
 					$('#oTableOneTimeCharge-list').before('<span class="response portlet-msg-success"> '+ data.statusText +'</span>');
-					oTableOneTimeCharge.fnDraw(true);
+					oTableOneTimeCharge.draw(true);
 				}
 				else
 				{
 					$('#alepo-onetimecharge-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
 					$('#alepo-onetimecharge-fm').find('#cancel-button').click();
-					oTableOneTimeCharge.fnDraw(true);
+					oTableOneTimeCharge.draw(true);
 				}
 	}
 	

@@ -1,6 +1,6 @@
-<jsp:directive.page  import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
+
+
+
 <%@ include file="../init.jsp"%>
 <%
 	session.setAttribute("selectedTab","SERVICE_PARAMETER_LIST");
@@ -8,23 +8,23 @@
 	String mode=request.getParameter("CMD");
 	
     String strutsPath = "/ase/services_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD","deleteServiceDefination");
 	actionURL.setParameter("ENTITY",Services.class.getName());
 	
-	PortletURL editURL = renderResponse.createRenderURL();
-	editURL.setParameter("struts_action",strutsPath);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	editURL.setParameter("mvcPath",strutsPath);
 	editURL.setParameter("CMD","update360");
 	editURL.setParameter("recId","recId_value");
 	editURL.setParameter("ENTITY",Services.class.getName());
 	
-	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form360");
 	addURL.setParameter("ENTITY",Services.class.getName());
 	
-	PortletURL cloneURL = renderResponse.createRenderURL();
-    cloneURL.setParameter("struts_action", strutsPath);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    cloneURL.setParameter("mvcPath", strutsPath);
     cloneURL.setParameter("CMD", "update360");
     cloneURL.setParameter("recId", "recId_value");
 	cloneURL.setParameter("clone", "cloned");
@@ -32,7 +32,7 @@
     Map<String, String> subscriptionType = ConfUtil.getInstance().getKeyValues("[SubscriptionTypes]", "Message.properties");
 	
 %>
-<alepo-core:help name="service-guide"/>
+
 <script type="text/javascript">
 	function getUrl(pKey,operationName)
 	{
@@ -47,7 +47,7 @@
 	}
 	
  function onfailureExecute(data){
-	 oTableServices.fnDraw(true);
+	 oTableServices.draw(true);
  }
  
  function openAddServicePage()
@@ -73,6 +73,9 @@
 	queryId="services.list"
     languageKeyPrefix="services"
     entityClass="<%=Services.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0,2"
 	addVisible="false"
 	sortedColumnIndex="0,1"
@@ -89,11 +92,11 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="1"> 
-        return '<a href="javascript:;;"  onclick=getUrl("'+oObj.aData[0]+'","update") >'+oObj.aData[1]+'</a>';
+        return '<a href="javascript:;;"  onclick=getUrl("'+row[0]+'","update") >'+row[1]+'</a>';
     </fnrender>	
 	
 	<fnrender columnIndex="4"> 
-	    return '<a href="javascript:;;"  onclick=getUrl("'+oObj.aData[0]+'","clone") >Clone</a>';
+	    return '<a href="javascript:;;"  onclick=getUrl("'+row[0]+'","clone") >Clone</a>';
     </fnrender>	
 	
 	<actionHTML>

@@ -1,15 +1,15 @@
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceParametersLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceParameters"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <jsp:include page="serviceparameters.js.jsp"></jsp:include>
 <%	
@@ -40,24 +40,24 @@
 	logger.debug("serviceIndex+++++++++++++++++++++++++++++"+serviceIndex);
 	String strutsPath = "/ase/services_action";
 	
-    PortletURL addParameterURL = renderResponse.createRenderURL();
-    addParameterURL.setParameter("struts_action", strutsPath);
+    PortletURL addParameterURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addParameterURL.setParameter("mvcPath", strutsPath);
     addParameterURL.setParameter("CMD", "popup");
     addParameterURL.setParameter("ENTITY", ServiceParameters.class.getName());
     addParameterURL.setParameter("serviceIndex","SERVICE_INDEX");
     addParameterURL.setWindowState(LiferayWindowState.POP_UP);
     
     String serviceparamsStrutsPath = "/ase/servicesparameters_action";
-    actionURL.setParameter("struts_action", serviceparamsStrutsPath);
+    actionURL.setParameter("mvcPath", serviceparamsStrutsPath);
 	actionURL.setParameter("CMD","deleteServiceParameter");
 	actionURL.setParameter("ENTITY",ServiceParameters.class.getName());
 	
-	PortletURL parameterupdateURL = renderResponse.createRenderURL();
-	parameterupdateURL.setParameter("struts_action", "/ase/services_action");
+	PortletURL parameterupdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	parameterupdateURL.setParameter("mvcPath", "/ase/services_action");
 	parameterupdateURL.setParameter("CMD", "edit");
 	parameterupdateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.serviceparameters.serviceIndex:"+request.getParameter("recId"));
 	
@@ -77,7 +77,7 @@
 
 
 	function addServiceIndex(){
-		popup('<liferay-ui:message key="SERVICE_PARAMETER_ADD"/>',"<%=addParameterURL.toString()%>".replace("SERVICE_INDEX",$("#serviceIndex").val()),850,700);
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_ADD"/>',"<%=addParameterURL.toString()%>".replace("SERVICE_INDEX",$("#serviceIndex").val()),850,700);
 	}
 	
 				
@@ -180,6 +180,9 @@
 			deleteVisible="false"
 			languageKeyPrefix="serviceparameters"
 			entityClass="<%=ServiceParameters.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 			hidddenColumnsIndex="0,3,6,9,12"
 			addVisible="false" sAjaxSource="<%=resourceURL.toString()%>">
 	
@@ -282,46 +285,46 @@
 		</searchColumnValues>
 		
 		<fnrender columnIndex="2"> 
-				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+oObj.aData[0]+'") >'+oObj.aData[2]+'</a>';
+				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row[0]+'") >'+row[2]+'</a>';
 		</fnrender>	
 		
 		<fnrender columnIndex="6"> 
-				return serviceParameterAccessModeArray[oObj.aData[6]];
+				return serviceParameterAccessModeArray[row[6]];
 		</fnrender>	
 		
 		<fnrender columnIndex="8"> 
-				if(parseInt(oObj.aData[8])==1)
+				if(parseInt(row[8])==1)
 					return "Textbox - Plain Text";
-				else if(parseInt(oObj.aData[8])==9)
+				else if(parseInt(row[8])==9)
 					return "Textbox - Encrypted";
-				else if(parseInt(oObj.aData[8])==11)
+				else if(parseInt(row[8])==11)
 					return "Select from Popup List";
-				else if(parseInt(oObj.aData[8])==0)
+				else if(parseInt(row[8])==0)
 					return "Select from Dropdown";
-				else if(parseInt(oObj.aData[8])==12)
+				else if(parseInt(row[8])==12)
 					return "Textarea";
-				else if(parseInt(oObj.aData[8])==2)
+				else if(parseInt(row[8])==2)
 					return "MultiSelect List";
-				else if(parseInt(oObj.aData[8])==10)
+				else if(parseInt(row[8])==10)
 					return "Textbox - Auto Generated";
 		</fnrender>	
 		
 		<fnrender columnIndex="9"> 
-				if(oObj.aData[9]==1)
+				if(row[9]==1)
 					return "Updatable";
-				else if(parseInt(oObj.aData[9])==2)
+				else if(parseInt(row[9])==2)
 					return "Admin Updatable";
-				else if(parseInt(oObj.aData[9])==3)
+				else if(parseInt(row[9])==3)
 					return "Read Only";
-				else if(parseInt(oObj.aData[9])==4)
+				else if(parseInt(row[9])==4)
 					return "Hidden";
 		</fnrender>	
 		
 		
 		<fnrender columnIndex="11"> 
-				return "<input type='checkbox' class='deleteItem' name='deleteParameter'" +  " value='"+ oObj.aData[0] + "'" + " onClick=\"checkAllRev('deleteParameter','check' ,'serviceParameterDeleteButton');\" />";
+				return "<input type='checkbox' class='deleteItem' name='deleteParameter'" +  " value='"+ row[0] + "'" + " onClick=\"checkAllRev('deleteParameter','check' ,'serviceParameterDeleteButton');\" />";
 		</fnrender>
 		<fnrender columnIndex="1"> 
-				return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+oObj.aData[0]+')" />';
+				return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')" />';
 		</fnrender>	
 </alepo-datatable:datatable>

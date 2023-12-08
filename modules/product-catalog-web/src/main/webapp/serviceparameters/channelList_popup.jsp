@@ -1,18 +1,18 @@
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.se.crm.pc.delegate.processor.ListChannelFacade"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 

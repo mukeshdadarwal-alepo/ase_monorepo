@@ -1,14 +1,14 @@
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
-<jsp:directive.page import="java.util.Set" />
+
+
+
 <%@include file="../init.jsp"%>
 
 <%
 	
-	actionURL.setParameter("ENTITY", "com.alepo.product.ase.model.ChargePolicy");
+	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.ChargePolicy");
 	actionURL.setParameter("CMD", "updateChargePolicy");
-	actionURL.setParameter("struts_action", "/ase/onetimecharge_action");
+	actionURL.setParameter("mvcPath", "/ase/onetimecharge_action");
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("chargePolicyIndex", request.getParameter("recId"));
 	
@@ -23,8 +23,8 @@
 	ChargePolicy oneTimeCharge = ChargePolicyLocalServiceUtil.getChargePolicy(Long.valueOf(request.getParameter("recId")));
 	request.setAttribute("oneTimeCharge",oneTimeCharge);
 	
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action", "/ase/onetimecharge_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath", "/ase/onetimecharge_action");
 	
 %>
 <script type="text/javascript">

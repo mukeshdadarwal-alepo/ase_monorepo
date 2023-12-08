@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.model.RewardPointPolicies"%>
+
+
+
+
 
 <%
 	List<Plan> planList = PlanLocalServiceUtil.getPlans(0, PlanLocalServiceUtil.getPlansCount());
@@ -20,7 +20,10 @@
 		table.rewardPlan.planName"
 	queryId="REWARDPOINTPOLICIES.LIST"
 	languageKeyPrefix="REWARDPOINTPOLICIES"
-	entityClass="<%=RewardPointPolicies.class.getName()%>" 		
+	entityClass="<%=RewardPointPolicies.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 		
 	hidddenColumnsIndex="0"
 	deleteCMD="deleteRewardPointPolicies" 
 	addVisible="true"

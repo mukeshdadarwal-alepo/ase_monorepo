@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp"/>
 
 <alepo-datatable:datatable tableIdentifier="oTableContract"	
@@ -37,6 +37,9 @@
 	languageKeyPrefix="Contract"
 	addVisible="true" 
 	entityClass="<%= Contract.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	showUpdateLink="true"
 	hidddenColumnsIndex="0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
 	addUpdateWithPopup="false">

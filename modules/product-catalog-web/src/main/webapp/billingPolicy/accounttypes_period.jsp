@@ -1,13 +1,13 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.service.AccountsSwitchFeesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.AccountsSwitchFees"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
 <%
 	Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues( "[GLCode]","Message.properties");
@@ -400,7 +400,7 @@ jQuery(document).ready(function()
 					<alepo-core:select name="newAccountIndex"  class=""  id="newAccountIndexId"  >
 					<option value="0" <=0==accountType.getNewAccountIndex()? "selected" : "" %>>None</option>
 				<   List<Long> destAccountIndexList=new ArrayList<Long>();						
-					 List<Object> accountsSwitchFeesList= AccountsSwitchFeesLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(AccountsSwitchFees.class).
+					 List<Object> accountsSwitchFeesList= AccountsSwitchFeesLocalServiceUtil.dynamicQuery(AccountsSwitchFeesLocalServiceUtil.dynamicQuery().
 					add(PropertyFactoryUtil.forName("adminPeriodEnd").eq(true)).setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("destAccountIndex"))));
 					  System.out.println("accountsSwitchFeesList------------"+accountsSwitchFeesList);	
 					 for(Object rowObj : accountsSwitchFeesList)
@@ -412,9 +412,9 @@ jQuery(document).ready(function()
 					 DynamicQuery dq=null;
 					 if(destAccountIndexList.size()>0) {
 					 	if(destAccountIndexList.contains((long)0)){
-					 		dq = DynamicQueryFactoryUtil.forClass(Plan.class).setProjection(ProjectionFactoryUtil.projectionList().add(ProjectionFactoryUtil.property("planIndex")).add(ProjectionFactoryUtil.property("planName")));
+					 		dq = PlanLocalServiceUtil.dynamicQuery().setProjection(ProjectionFactoryUtil.projectionList().add(ProjectionFactoryUtil.property("planIndex")).add(ProjectionFactoryUtil.property("planName")));
 					 	}else{
-					 		dq = DynamicQueryFactoryUtil.forClass(Plan.class).
+					 		dq = PlanLocalServiceUtil.dynamicQuery().
 							  add(PropertyFactoryUtil.forName("planIndex").in(destAccountIndexList)).setProjection(ProjectionFactoryUtil.projectionList(). add(ProjectionFactoryUtil.property("planIndex")).add(ProjectionFactoryUtil.property("planName")));
 					 	}
 					  

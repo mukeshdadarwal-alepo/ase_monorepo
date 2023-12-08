@@ -1,23 +1,23 @@
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="org.apache.commons.lang.StringEscapeUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import="com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
 
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp"%>
 <jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 
 <%
-	PortletURL postRequest = renderResponse.createActionURL();
-	postRequest.setParameter("struts_action","/ase/discountpolicies_action");
+	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	postRequest.setParameter("mvcPath","/ase/discountpolicies_action");
 	postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
 	String sd = ""; 
 	String ed = ""; 
@@ -25,17 +25,17 @@
 	DiscountPolicies discountPolicies = DiscountPoliciesLocalServiceUtil.getDiscountPolicies(Long.parseLong(recId));
 	request.setAttribute("discountPolicies",discountPolicies);
 	
-	PortletURL updateURL = renderResponse.createActionURL();
+	PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	updateURL.setParameter("ENTITY", DiscountPolicies.class.getName());
 	updateURL.setParameter("CMD", "updateDiscountPolicy");
-	updateURL.setParameter("struts_action", "/ase/discountpolicies_action");
+	updateURL.setParameter("mvcPath", "/ase/discountpolicies_action");
 	
 	Map<String, String> currencySymbolMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
 	request.setAttribute("discountsMap",ConfUtil.getInstance().getKeyValues( "[Discounts]","rbs.conf"));
 	request.setAttribute("gLcodeMap",ConfUtil.getInstance().getKeyValues( "[GLCode]","Message.properties"));
 	String currencySymbol = currencySymbolMap.get("CurrencySymbol");
 %>
-<script src="${pageContext.request.contextPath}/html/js/discountPolicy.js?t=<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/discountPolicy.js?t=<%=new Date()%>"></script>
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=<%=new Date()%>"></script>
 <script type="text/javascript">
 	var postRequest ="<%=postRequest%>";
@@ -56,7 +56,7 @@
 	
 	function onSuccessExecute(data)
 	{
-		otablediscountpolicies.fnDraw(true);
+		otablediscountpolicies.draw(true);
 	}
 	
 	$(function() {

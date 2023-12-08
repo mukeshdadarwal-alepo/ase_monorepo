@@ -1,8 +1,8 @@
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.CreditTransferPolicy" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
 <%
 	String strutsPath = "/ase/credittransferpolicy_action";
 	List<Plan> planList=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
@@ -77,22 +77,25 @@
 	languageKeyPrefix="CREDITTRANSFERPOLICY"
 	deleteCMD="deleteGiftingPolicy"
 	entityClass="<%=CreditTransferPolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,1" showUpdateLink="true" addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="2"> 		
-		var planName = oObj.aData[2];
-		var link = oObj.aData[1].replace('"></','">'+planName+'</');
+		var planName = row[2];
+		var link = row[1].replace('"></','">'+planName+'</');
 		return link;
 	</fnrender>
 	<fnrender columnIndex="3"> 
-		return oObj.aData[3] == ""?'All':oObj.aData[3];
+		return row[3] == ""?'All':row[3];
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		return getAllowedTransferNames(oObj.aData[4]);
+		return getAllowedTransferNames(row[4]);
 	</fnrender>
 	<fnrender columnIndex="5"> 
-		return getAllowedPlanNames(oObj.aData[5]);
+		return getAllowedPlanNames(row[5]);
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		return getAllowedPlanNames(oObj.aData[6]);
+		return getAllowedPlanNames(row[6]);
 	</fnrender>	 
 </alepo-datatable:datatable>

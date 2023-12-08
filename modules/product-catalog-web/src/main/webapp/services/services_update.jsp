@@ -1,11 +1,11 @@
-<%@page import="org.json.JSONObject"%>
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningTargets"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page isELIgnored="false" />
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp"%>
 <div class="content-tab">
@@ -16,14 +16,14 @@
    
     Services entityImpl = ServicesLocalServiceUtil.getServices(Long.valueOf(recId)); 
     
-    PortletURL updateURL = renderResponse.createActionURL();
-    updateURL.setParameter("struts_action", "/ase/services_action");
+    PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    updateURL.setParameter("mvcPath", "/ase/services_action");
     updateURL.setParameter("CMD","updateServiceDefinition");
     updateURL.setParameter("recId",recId);
     updateURL.setParameter("ENTITY",Services.class.getName());
     
-	PortletURL cloneURL = renderResponse.createActionURL();
-	cloneURL.setParameter("struts_action", "/ase/services_action");
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	cloneURL.setParameter("mvcPath", "/ase/services_action");
     cloneURL.setParameter("CMD","cloneServiceDefinition");
 	cloneURL.setParameter("clone","cloned");
     cloneURL.setParameter("recId",recId);
@@ -48,7 +48,7 @@
     request.setAttribute("tags", tags);
 %>
 
-<%@page	import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
+
 
 
 <script type="text/javascript">
@@ -299,6 +299,5 @@ function convertCommand(){
 </fieldset>
 	</div>
 </body>
-
 
 

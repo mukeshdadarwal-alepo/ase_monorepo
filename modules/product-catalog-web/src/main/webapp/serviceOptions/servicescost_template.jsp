@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<jsp:directive.page import="com.alepo.product.ase.service.ServiceOptionsFeesLocalServiceUtil" />
+
+
+
 <%
 	String referencetable = ParamUtil.getString(request,"referencetable",StringUtils.EMPTY);
 	List<Object> columns =  ServiceOptionsFeesLocalServiceUtil.getReferenceColumns(referencetable);

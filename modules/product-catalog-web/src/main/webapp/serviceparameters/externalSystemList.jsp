@@ -1,18 +1,18 @@
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.util.tools.ajax.WebServiceTableAjaxProcessor"%>
-<%@page import="java.util.Set"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="java.util.HashMap"%>
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
 	Log logger = LogFactoryUtil.getLog("External System List");
 	logger.info("operation >> "+request.getParameter("operation"));
 	String eleID=request.getParameter("eleID");
-	ResourceURL url = renderResponse.createResourceURL();
+	ResourceURL url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	url.setParameter("MODE", "REMOTE");
 	url.setParameter("REMOTE_COMMAND", request.getParameter("operation"));
 %>
@@ -48,8 +48,8 @@
 					"aoColumnDefs": [
 										{"sName" : "table.groupName" , "bVisible": true, "bSortable": false, "aTargets": [0], 
 											"fnRender": function ( oObj ) {
-												return '<a href="javascript: ;;" onclick=selectDefaultValue("'+oObj.aData[0]+'") >'+oObj.aData[0]+'</a>';
-												jQuery('#groupSelect').append('<option value="'+oObj.aData[0]+'">'+oObj.aData[1]+'</option>');
+												return '<a href="javascript: ;;" onclick=selectDefaultValue("'+row[0]+'") >'+row[0]+'</a>';
+												jQuery('#groupSelect').append('<option value="'+row[0]+'">'+row[1]+'</option>');
 											}
 										},
 										{"sName" : "table.groupIndex" , "bVisible": false, "bSortable": false, "aTargets": [1]},

@@ -1,18 +1,18 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.model.PaymentPromotionPolicy"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="java.util.Set"/>
+
+
+
+
+
+
+
+
+
 <%
 	Map<String, String> paymentMethodMap = ConfUtil.getInstance().getKeyValues("paymentmethods", "admin.conf");
 	paymentMethodMap.remove("10");
-	renderURL.setParameter("struts_action","/ase/paymentpromotion_action");
+	renderURL.setParameter("mvcPath","/ase/paymentpromotion_action");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("recId", "RECORD_ID");
 %>
@@ -46,20 +46,23 @@ function returnRenderURL(paymentMethod, promotionIndex)
 	languageKeyPrefix="PaymentPromotionPolicy"
 	addVisible="true" 
 	entityClass="<%= PaymentPromotionPolicy.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	showUpdateLink="true"
 	hidddenColumnsIndex="0"
 	addUpdateWithPopup="false">
 	
 	 <fnrender columnIndex="1">
- 		return returnRenderURL(oObj.aData[1],oObj.aData[0]);
+ 		return returnRenderURL(row[1],row[0]);
     </fnrender>
 
     <fnrender columnIndex="5">
-     	if(oObj.aData[5] == 1)
+     	if(row[5] == 1)
      	{
      		return "Cashback";
      	}
-     	else if(oObj.aData[5] == 2)
+     	else if(row[5] == 2)
      	{
      		return "Reward Points";
      	}

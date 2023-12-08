@@ -1,19 +1,19 @@
-<%@page import="com.liferay.portal.SystemException"%>
-<%@page import="com.alepo.product.ase.service.ServiceAllowanceLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServiceAllowance"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
 
-<%@page import="com.alepo.product.ase.model.ServiceOptions"%>
-<%@page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"%>
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil" />
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 <jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.model.RolloverPolicies"%>
+
+
 <%
 	List<Object> bankTypeList = null;
 	List<ServiceAllowance> serviceOptionBanks=null;
@@ -46,7 +46,7 @@
 	
 	%>
 	<%
-	DynamicQuery activeBankType = DynamicQueryFactoryUtil.forClass(BankTypes.class).add(PropertyFactoryUtil.forName("isActive").eq(GetterUtil.getInteger("1"))).add(PropertyFactoryUtil.forName("isExternalBank").ne(GetterUtil.getInteger("2")));
+	DynamicQuery activeBankType = BankTypesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("isActive").eq(GetterUtil.getInteger("1"))).add(PropertyFactoryUtil.forName("isExternalBank").ne(GetterUtil.getInteger("2")));
 	bankTypeList = BankTypesLocalServiceUtil.dynamicQuery(activeBankType);
 	
 	Map<Long, Integer> bankTypeMap = new HashMap<Long, Integer>();
@@ -80,7 +80,7 @@
 	request.setAttribute("categoryRolloverPolicyMap", categoryRolloverPolicyMap);
  
 %>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
 <script type="text/javascript">
 

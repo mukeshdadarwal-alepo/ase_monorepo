@@ -1,12 +1,12 @@
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies" />
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
 <%@ include file="../init.jsp"%>
 
-<script src="/rating-charging-5.2.3.1/html/js/bankHelper.js?" />
-<script src="/product-catalog-5.2.3.1/html/js/discountPolicy.js?" />
+<script src="/rating-charging-5.2.3.1/js/bankHelper.js?" />
+<script src="/product-catalog-5.2.3.1/js/discountPolicy.js?" />
 
-<alepo-core:help name="billingPromotions-guide"/>
+
 
 <%
 	Map<String,String> discounts =  SystemConfigurationsLocalServiceUtil.getConfiguration("admin","Discounts");
@@ -42,6 +42,9 @@
 	queryId="discountpolicies.list"
 	languageKeyPrefix="DISCOUNT"
 	entityClass="<%=DiscountPolicies.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,6" 
 	addVisible="true" 
 	deleteVisible="true"
@@ -49,7 +52,7 @@
     addUpdateWithPopup="false"
 	showUpdateLink="true">
 	<fnrender columnIndex="5"> 
-    	return  getDiscountType(oObj.aData[5])
+    	return  getDiscountType(row[5])
 	</fnrender>
 	
 	<searchColumnCriterias columnName="table.discountpolicies.type">

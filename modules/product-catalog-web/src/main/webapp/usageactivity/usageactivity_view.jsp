@@ -7,4 +7,3 @@
 	<jsp:include page="usageactivity_list.jsp"></jsp:include>
 </fieldset>
 
-

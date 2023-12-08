@@ -1,12 +1,12 @@
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+
+
+
 <jsp:directive.include file="../init.jsp"/>
-<alepo-core:help name="billing-guide"/>
+
 <script type="text/javascript">
 	function onfailureExecute(data)
 	{
-		oTableBillingPolicy.fnDraw(true);
+		oTableBillingPolicy.draw(true);
 	} 
 	
 	function cloneRecord(billingIndex){
@@ -17,7 +17,7 @@
 		url.setPortletId('BillingPolicy_WAR_productcatalog5231');
 		url.setParameter("CMD","clone");
 		url.setPortletMode("view");
-		url.setParameter("struts_action","/ase/accounttypes9_1_view");
+		url.setParameter("mvcPath","/ase/accounttypes9_1_view");
 		url.setParameter("ENTITY",'<%=BillingPolicy.class.getName()%>');
 		url.setParameter("recId",billingIndex);
 		displayPage(url,'view-content-panel','showPageData','search-list-panel');return false;
@@ -77,7 +77,10 @@
 	queryId="billingPolicy.list" 
 	deleteCMD="deleteBillingPolicy"	
 	languageKeyPrefix="BILLINGPOLICY"
-	entityClass="<%=BillingPolicy.class.getName()%>" 		
+	entityClass="<%=BillingPolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 		
 	hidddenColumnsIndex="0" 
 	addVisible="true" 
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false"> 
@@ -107,41 +110,41 @@
 	
 	
 	<fnrender columnIndex="3"> 
-		return findBillingCycle(oObj.aData[3]);
+		return findBillingCycle(row[3]);
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		if(oObj.aData[6]==1){
+		if(row[6]==1){
 		  	return "true";		
 		}else{
 			return 'false';
 		}
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		if(oObj.aData[7]==1){
+		if(row[7]==1){
 		  	return "NonCyclic";		
 		}else{
 			return 'Cyclic';
 		}
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		if(oObj.aData[4]==1){
+		if(row[4]==1){
 		  	return "Active";		
 		}else{
 			return 'Inactive';
 		}
 	</fnrender>
 	<fnrender columnIndex="5">
-		if(oObj.aData[3] == 'Daily') {
+		if(row[3] == 'Daily') {
 			 return 'Daily';
-		} else if(oObj.aData[3] == 'Weekly On') {
-			return findDayOfWeek(oObj.aData[5]);
-		} else if(oObj.aData[3] == 'Monthly On' || oObj.aData[3] == 'Semi-Annually On' || oObj.aData[3] == 'Annually On' || oObj.aData[3] == 'Quarterly On') {
-			return findCycleDate(oObj.aData[5]);
+		} else if(row[3] == 'Weekly On') {
+			return findDayOfWeek(row[5]);
+		} else if(row[3] == 'Monthly On' || row[3] == 'Semi-Annually On' || row[3] == 'Annually On' || row[3] == 'Quarterly On') {
+			return findCycleDate(row[5]);
 		} else {
 			return 'None';
 		}
 	</fnrender>
 	<fnrender columnIndex="8">
-	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+oObj.aData[0]+'") >Clone</a>';
+	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+row[0]+'") >Clone</a>';
 	</fnrender>
 </alepo-datatable:datatable>

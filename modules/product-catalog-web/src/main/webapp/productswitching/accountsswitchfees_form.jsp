@@ -1,9 +1,9 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.AccountsSwitchFees" />
-<jsp:directive.page  import="com.alepo.product.ase.service.AccountsSwitchFeesLocalServiceUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
+
+
 
 
 <%
@@ -13,7 +13,7 @@
 	String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	Long accountSwitchFeesIndex = GetterUtil.getLong(request.getParameter("recId"));
 	String strutsActionPath = "/ase/accountsswitchfees_view";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	if(accountSwitchFeesIndex == 0L)
 	{
 	    accountSwitchfees = AccountsSwitchFeesLocalServiceUtil.createAccountsSwitchFees(accountSwitchFeesIndex);
@@ -41,7 +41,7 @@
 	});
 	
 	function afterswitchingSuccess(){
-		oTableAccountSwitchFees.fnDraw(true);
+		oTableAccountSwitchFees.draw(true);
 	}
 </script>
 

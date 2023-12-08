@@ -1,16 +1,16 @@
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServicesTransactions"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <head>
 	<meta http-equiv="X-UA-Compatible" content="IE=8">
@@ -22,8 +22,8 @@
 	
 	if(packageName == null)
 		packageName = "";
-	PortletURL fetchChannel = renderResponse.createActionURL();
-	fetchChannel.setParameter("struts_action", "/ase/servicesparameters_action");
+	PortletURL fetchChannel = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	fetchChannel.setParameter("mvcPath", "/ase/servicesparameters_action");
 	fetchChannel.setParameter("CMD", "getPCChannelList");
 
 	Long userIndex = 0L;
@@ -403,7 +403,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "bSortable": false,                
                 "aTargets": [<%=Index%>],
 				"fnRender": function(oObj) {
-				  return ImagesMap.get(oObj.aData[1]);
+				  return ImagesMap.get(row[1]);
                 }				
             },{
                 "sName": "table.CONTENTLABEL",
@@ -417,8 +417,8 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "bSortable": false,
                 "aTargets": [<%=++Index%>],
 				"fnRender": function(oObj) {					
-				  var amount= getTotalFeeAmount(oObj.aData[<%=Index%>],'<%=feesColumnsInfo.get(0)[1]%>');
-				  var chan1 = oObj.aData[1].replaceAll(' ','');
+				  var amount= getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(0)[1]%>');
+				  var chan1 = row[1].replaceAll(' ','');
 				  return createFeesHTML(amount,"PeriodFee_"+chan1);
                 }				
             },<%}
@@ -429,8 +429,8 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "bSortable": false,
                 "aTargets": [<%=++Index%>],
 				"fnRender": function(oObj) {
-				  var amount =getTotalFeeAmount(oObj.aData[<%=Index%>],'<%=feesColumnsInfo.get(1)[1]%>');
-				  var chan2 = oObj.aData[1].replaceAll(' ','');
+				  var amount =getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(1)[1]%>');
+				  var chan2 = row[1].replaceAll(' ','');
 				  return createFeesHTML(amount,"SetupFee_"+chan2);
                 }				
             },<%} 
@@ -441,8 +441,8 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "bSortable": false,
                 "aTargets": [<%=++Index%>] ,
 				"fnRender": function(oObj) {
-				  var amount =getTotalFeeAmount(oObj.aData[<%=Index%>],'<%=feesColumnsInfo.get(2)[1]%>');
-				  var chan3 = oObj.aData[1].replaceAll(' ','');
+				  var amount =getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(2)[1]%>');
+				  var chan3 = row[1].replaceAll(' ','');
 				  return createFeesHTML(amount,"DepositFee_"+chan3);
                 }					
             }, 
@@ -457,7 +457,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "bSortable": false,
                 "aTargets": [<%=++Index%>] ,
 				"fnRender": function(oObj) {
-				  var amount =getTotalFeeAmount(oObj.aData[<%=Index%>],'<%=feesColumnsInfo.get(i)[1]%>');
+				  var amount =getTotalFeeAmount(row[<%=Index%>],'<%=feesColumnsInfo.get(i)[1]%>');
 				  return amount;
                 }					
             }, 			
@@ -489,18 +489,18 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
                 "aTargets": [<%=++Index%>],
                 "fnRender": function(oObj) {
 					var isSelected = '';
-					if(channels.includes(oObj.aData[1]) || selectedData.includes(oObj.aData[1]))
+					if(channels.includes(row[1]) || selectedData.includes(row[1]))
 					{
 						isSelected ='checked';
 					}
-					channelsName=oObj.aData[1].replaceAll(' ','').toLowerCase();
+					channelsName=row[1].replaceAll(' ','').toLowerCase();
 					var checkBoxHtml ="";
 					var itemList = "<%=itemList%>";
-					if(itemList.includes(oObj.aData[1])){
-						checkBoxHtml = '<td><input type="checkbox" name="selectChannel" id="channelsName_'+channelsName+'" value="'+oObj.aData[1]+'" '+isSelected+' onclick="selectedChannelPopups()" disabled=disabled/></td>';
+					if(itemList.includes(row[1])){
+						checkBoxHtml = '<td><input type="checkbox" name="selectChannel" id="channelsName_'+channelsName+'" value="'+row[1]+'" '+isSelected+' onclick="selectedChannelPopups()" disabled=disabled/></td>';
 					}
 					else{
-						checkBoxHtml = '<td><input type="checkbox" name="selectChannel" id="channelsName_'+channelsName+'" value="'+oObj.aData[1]+'" '+isSelected+' onclick="selectedChannelPopups()"/></td>';
+						checkBoxHtml = '<td><input type="checkbox" name="selectChannel" id="channelsName_'+channelsName+'" value="'+row[1]+'" '+isSelected+' onclick="selectedChannelPopups()"/></td>';
 					}
 					return checkBoxHtml;
                 }
@@ -537,7 +537,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 						
 					}  
 					$(ele).html(downloading);
-					oTablepcChannels.fnDraw(true);
+					oTablepcChannels.draw(true);
 				},
 				error: function(data)
 				{				  
@@ -556,7 +556,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 				else
 				{
 					setDefaultCategory();
-					oTablepcChannels.fnDraw(true);                      
+					oTablepcChannels.draw(true);                      
 				}			
 		}
 
@@ -716,7 +716,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 		   $("#tab-"+categoryIndex).attr("class","current");
 	   }
 	   
-	   oTablepcChannels.fnDraw(true);   
+	   oTablepcChannels.draw(true);   
    }
    
    function setDefaultCategory()
@@ -727,7 +727,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
           $("#tab-0").attr("class","current");
           $("#specificCategory").attr("value","All");  
        }
-	   oTablepcChannels.fnDraw(true);
+	   oTablepcChannels.draw(true);
    }
    
 </script>

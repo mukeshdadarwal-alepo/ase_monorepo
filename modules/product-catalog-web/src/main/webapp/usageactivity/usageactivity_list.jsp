@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
+
 
 <%
 	Map<String, String> activityGroupMap = new TreeMap<String, String>();
@@ -47,6 +47,9 @@
 	queryId="internetusage.list" 	
 	languageKeyPrefix="INTERNETUSAGEACTIVITY"
 	entityClass="<%=InternetUsageActivity.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	deleteCMD="deleteInternetUsageActivity"	
 	hidddenColumnsIndex="0,2,5,7,8" 
 	addVisible="true" 
@@ -55,25 +58,25 @@
  		 { "name": "ADD_NO_SELECT",   "value": "ADD_NO_SELECT"},
  	</fnServerDataAdditionalJS>
 	<fnrender columnIndex="2">
-		return '<div style= "word-wrap: break-word; width: 200px">'+ oObj.aData[2]+'</div>'
+		return '<div style= "word-wrap: break-word; width: 200px">'+ row[2]+'</div>'
 	</fnrender>	
 	<fnrender columnIndex="3">
-		return getGroupId(oObj.aData[3]);
+		return getGroupId(row[3]);
 	</fnrender>
 	<fnrender columnIndex="6">
-		return oObj.aData[6]+' '+oObj.aData[5];
+		return row[6]+' '+row[5];
 	</fnrender>	
 	<fnrender columnIndex="7">
-		return oObj.aData[7]+' '+oObj.aData[4];
+		return row[7]+' '+row[4];
 	</fnrender>
 	<fnrender columnIndex="8">
-		return oObj.aData[8]+' '+oObj.aData[4];
+		return row[8]+' '+row[4];
 	</fnrender>	
 	<fnrender columnIndex="9">
-		return oObj.aData[9]+' '+oObj.aData[4];
+		return row[9]+' '+row[4];
 	</fnrender>	
 	<fnrender columnIndex="10">
-		return (oObj.aData[10] == 0) ? "No" : "Yes";
+		return (row[10] == 0) ? "No" : "Yes";
 	</fnrender>
 	<searchColumnCriterias columnName="table.internetusageactivity.activityGroup">
     </searchColumnCriterias>

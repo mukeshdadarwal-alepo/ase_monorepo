@@ -1,7 +1,7 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil" />
+
+
+
+
 <jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 <%@include file="../init.jsp"%>
 
@@ -35,9 +35,9 @@
     }
     request.setAttribute("categoryBankTypeMap", categoryBankTypeMap);
 
-    actionURL.setParameter("struts_action", "/ase/rollover_action");
+    actionURL.setParameter("mvcPath", "/ase/rollover_action");
 	actionURL.setParameter("CMD", "addRolloverPolicy");
-	actionURL.setParameter("ENTITY", "com.alepo.product.ase.model.RolloverPolicies");
+	actionURL.setParameter("ENTITY", "com.alepo.se.crm.pc.model.RolloverPolicies");
 	actionURL.setParameter("generatePrimaryKey", "true");
 
 %>

@@ -1,27 +1,27 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="java.util.Set"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.RatePlan"%>
-<%@page import="com.alepo.product.ase.model.TieredTariffPolicy"%>
-<%@page import="com.alepo.product.ase.service.TieredTariffPolicyLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%><div class="content-tab">
-<%@page import="com.alepo.product.ase.model.impl.ServiceOptionsImpl"%>
-<%@page import="com.alepo.product.ase.model.ServiceOptions"%>
-<%@page import="com.alepo.product.ase.model.TagsAndTokens"%>
-<%@page import="com.alepo.product.ase.model.impl.TagsAndTokensImpl"%>
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="content-tab">
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <%  
 
@@ -41,14 +41,14 @@ String serviceIndex=serviceOptions.getServiceIndex()+"";
 	}              
 	
 	
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath","/ase/services_action");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", serviceIndex);
 	
-	PortletURL cloneServiceOption = renderResponse.createRenderURL();
-	cloneServiceOption.setParameter("struts_action","/ase/servicescost_action");
+	PortletURL cloneServiceOption = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cloneServiceOption.setParameter("mvcPath","/ase/servicescost_action");
 	cloneServiceOption.setParameter("CMD", "cloneServiceOption");
 	cloneServiceOption.setWindowState(LiferayWindowState.POP_UP);
 	cloneServiceOption.setParameter("recId", serviceIndex);
@@ -62,7 +62,7 @@ String serviceIndex=serviceOptions.getServiceIndex()+"";
 		
 
 %>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
 <script>
 

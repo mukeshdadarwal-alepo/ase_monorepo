@@ -1,7 +1,7 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<jsp:directive.page isELIgnored="false" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
+
 <%
 	long recordId = GetterUtil.getInteger(request.getParameter("recId"));
 	long planIndex = 0;
@@ -12,7 +12,7 @@
 	}
 	
 	String strutsActionPath = "/ase/contract_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", Contract.class.getName());
 	
 	Contract contract = null;

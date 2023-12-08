@@ -1,13 +1,13 @@
-<%@page import="com.alepo.product.ase.model.ServiceOptions"%>
+
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@taglib uri="http://www.alepo.com/core" prefix="alepo"%>
-<jsp:directive.page isELIgnored="false"/>
+
 <%
     
 	String strutsPath = "/ase/servicescost_action";
-	PortletURL serviceOptionFormURL = renderResponse.createRenderURL();
-	serviceOptionFormURL.setParameter("struts_action",strutsPath);
+	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	serviceOptionFormURL.setParameter("mvcPath",strutsPath);
 	serviceOptionFormURL.setParameter("CMD","form");
 	serviceOptionFormURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	serviceOptionFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -16,37 +16,37 @@
 	serviceOptionFormURL.setParameter("isOptionAddEvent","1");
 %>
 <%
-	PortletURL planIncludeFormURL = renderResponse.createRenderURL();
-	planIncludeFormURL.setParameter("struts_action",strutsPath);
+	PortletURL planIncludeFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	planIncludeFormURL.setParameter("mvcPath",strutsPath);
 	planIncludeFormURL.setParameter("CMD","planInclude");
 	planIncludeFormURL.setParameter("serviceIndex","serviceIndexValue");	
 	planIncludeFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 %>
 <%
 	String strutsPath1 = "/ase/services_action";
-	PortletURL overrideviewURL = renderResponse.createRenderURL();
-	overrideviewURL.setParameter("struts_action",strutsPath1);
+	PortletURL overrideviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	overrideviewURL.setParameter("mvcPath",strutsPath1);
 	overrideviewURL.setParameter("CMD","overrideview"); 
 	overrideviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	overrideviewURL.setParameter("serviceIndex","serviceIndexValue");
 	
-	PortletURL feeAndChargesURL = renderResponse.createRenderURL();
-	feeAndChargesURL.setParameter("struts_action","/ase/servicescost_action");
+	PortletURL feeAndChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	feeAndChargesURL.setParameter("mvcPath","/ase/servicescost_action");
 	feeAndChargesURL.setParameter("CMD","feeAndCharge"); 
 	feeAndChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	feeAndChargesURL.setParameter("serviceIndex","serviceIndexValue");
 	feeAndChargesURL.setParameter("serviceOptionIndex","serviceOptionIndexValue");
 	feeAndChargesURL.setParameter("serviceOptionName","serviceOptionNameValue");
 	
-	PortletURL contractSpecificChargesURL = renderResponse.createRenderURL();
-	contractSpecificChargesURL.setParameter("struts_action","/ase/servicescost_action");
+	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	contractSpecificChargesURL.setParameter("mvcPath","/ase/servicescost_action");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
 	contractSpecificChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	contractSpecificChargesURL.setParameter("serviceIndex", "serviceIndexValue");
 	contractSpecificChargesURL.setParameter("serviceOptionIndex", "serviceOptionIndexValue");
 	contractSpecificChargesURL.setParameter("serviceOptionName", "serviceOptionNameValue");
 	
-	actionURL.setParameter("struts_action","/ase/servicescost_action");
+	actionURL.setParameter("mvcPath","/ase/servicescost_action");
 	actionURL.setParameter("CMD", "createServiceOption");
 	actionURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
@@ -55,7 +55,7 @@
 	
 
 %>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
 
 function onSuccessExecute(data)	{
@@ -87,12 +87,12 @@ function onSuccessExecute(data)	{
     <%}%>
 	loadTabs("tabs"); 
 	try{
-		oTablePlanServicesCost.fnDraw(true);
+		oTablePlanServicesCost.draw(true);
 	}catch( err ){ }
 }else{
 	$('#showHideParamsList').hide();
 }
-oTableServiceParameters.fnDraw(false);
+oTableServiceParameters.draw(false);
 
 }
 

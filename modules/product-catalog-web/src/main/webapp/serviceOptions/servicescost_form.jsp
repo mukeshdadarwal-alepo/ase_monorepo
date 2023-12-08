@@ -1,28 +1,28 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.service.TieredTariffPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.TieredTariffPolicy"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ChargeableEvent"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ChargeableEventLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.CUG"/>
-<jsp:directive.page import="com.alepo.product.ase.service.CUGLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.RatePlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.RatePlan"/>
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceOptions"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Services"/>
-<jsp:directive.page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.FeesTypeLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <div class="content-tab">
 
 
@@ -59,7 +59,7 @@
 	{
 		serviceName = request.getParameter("serviceName");
 		logger.debug("Service Name :"+serviceName);
-		List<Object> serviceList=ServicesLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(Services.class).add(RestrictionsFactoryUtil.eq("serviceName",serviceName)).setProjection(ProjectionFactoryUtil.property("serviceIndex")));
+		List<Object> serviceList=ServicesLocalServiceUtil.dynamicQuery(ServicesLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("serviceName",serviceName)).setProjection(ProjectionFactoryUtil.property("serviceIndex")));
 		logger.debug("serviceList : "+serviceList.size());
 		if(serviceList.size()!=0)
 		{
@@ -74,8 +74,8 @@
 	Map<String, String> objMap1 = null;
 	logger.debug(serviceName);
 	logger.debug(serviceIndex);
-	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath","/ase/services_action");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	if(serviceIndex!=null && !serviceIndex.equals("TO_BE_CHOSEN"))
@@ -116,7 +116,7 @@
  		text-align:left;
  	}
 </style>
-<script src="${pageContext.request.contextPath}/html/js/service_helper.js?<%=new Date()%>"></script>
+<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
 
  jQuery(document).ready(function() 

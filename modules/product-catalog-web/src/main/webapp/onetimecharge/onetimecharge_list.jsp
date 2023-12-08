@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
 <jsp:directive.include file="../init.jsp" />
 
 
 <%
-	actionURL.setParameter("struts_action", "/ase/onetimecharge_action");
-	renderURL.setParameter("struts_action", "/ase/onetimecharge_action");
+	actionURL.setParameter("mvcPath", "/ase/onetimecharge_action");
+	renderURL.setParameter("mvcPath", "/ase/onetimecharge_action");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
 %>
@@ -31,7 +31,10 @@
 				table.chargepolicy.CHARGEPOLICYNAME,
 				table.taxtypes.name"
 		queryId="onetimecharge.list" 
-		entityClass="<%=ChargePolicy.class.getName()%>" 
+		entityClass="<%=ChargePolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		deleteVisible="true" 
 		addVisible="true"
 		languageKeyPrefix="CHARGEPOLICY"
@@ -41,7 +44,7 @@
 		aaSorting="[[ 1, 'asc' ]]" 		>  
 		
 		<fnrender columnIndex="1"> 
-		     var url = returnRenderURL(oObj.aData[0]);
-			return '<a href="'+ url +'">' + oObj.aData[1] +'<a>';
+		     var url = returnRenderURL(row[0]);
+			return '<a href="'+ url +'">' + row[1] +'<a>';
  		</fnrender>
 </alepo-datatable:datatable> 

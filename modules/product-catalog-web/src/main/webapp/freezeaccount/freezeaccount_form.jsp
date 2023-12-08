@@ -1,17 +1,17 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
 
-<jsp:directive.page import= "com.alepo.product.ase.model.FreezeAccountPolicy"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.FreezeAccountPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.FeesType"/>
-<jsp:directive.page import="com.alepo.product.ase.service.FeesTypeLocalServiceUtil"/>
+
+
+
+
+
+
 
 <%
 	String strutsActionPath = "/ase/freezeaccountpolicy_action";
 	
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", FreezeAccountPolicy.class.getName());
 
 	FreezeAccountPolicy freezeAccountPolicy = null;

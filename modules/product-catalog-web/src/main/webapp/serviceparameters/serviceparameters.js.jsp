@@ -1,6 +1,6 @@
-<%@page import="java.util.Map.Entry"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.util.Map"%>
+
+
+
 <%
 Map<String, String> serviceParameterTemplateMap = ConfUtil.getInstance().getKeyValues( "[ServiceParameterAvailableON]","admin.conf");
 Map<String, String> serviceParameterAccessModeMap = ConfUtil.getInstance().getKeyValues( "[ServiceParameterAccessMode]","admin.conf");

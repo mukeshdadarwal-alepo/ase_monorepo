@@ -5,8 +5,8 @@
 	String checkbox = "<input type='checkbox' name='check' onClick=" + 
 	"checkAll(this,'associateItem','associateContract-button');></input>";
 	
-	PortletURL associateContractURL = renderResponse.createActionURL();
-	associateContractURL.setParameter("struts_action", strutsPath);
+	PortletURL associateContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	associateContractURL.setParameter("mvcPath", strutsPath);
 	associateContractURL.setParameter("CMD", "associateContract");
 	associateContractURL.setParameter("planIndex", "PLAN_INDEX");
 	associateContractURL.setParameter("ENTITY", PlanContractMapping.class.getName());
@@ -32,8 +32,8 @@
 	
 	function onSuccessExecute(data)
 	{
-		oTableAvailableContract.fnDraw(true);
-		oTablePlanContract.fnDraw(true);
+		oTableAvailableContract.draw(true);
+		oTablePlanContract.draw(true);
 	}
 	
 	function availableContract(searchFormId,aoData)
@@ -52,7 +52,7 @@
 		var actionContractUrl = "<%=associateContractURL%>";
 		actionContractUrl = actionContractUrl.replace("PLAN_INDEX", planIndex);
 		confirmDelRecords('delmultiple', actionContractUrl, oTableAvailableContract, '', 'Are you sure you want to associate this contract to plan '+ planName +'?','json','associateItem','check'); 
-		oTablePlanContract.fnDraw(true);
+		oTablePlanContract.draw(true);
 	}
 </script>
 
@@ -68,6 +68,9 @@
 	deleteVisible="false"
 	languageKeyPrefix="PlanContractMapping"
 	entityClass="<%=PlanContractMapping.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0"
 	beforecallbackfunction="availableContract"
 	addVisible="false">
@@ -76,6 +79,6 @@
 		onClick="javascript: associateContract();" style='display:none'/>
 	</actionHTML>
 	<fnrender columnIndex="6">
-		return "<input type='checkbox' name='associateItem' value='"+ oObj.aData[0] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";
+		return "<input type='checkbox' name='associateItem' value='"+ row[0] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";
 	</fnrender>
 </alepo-datatable:datatable>

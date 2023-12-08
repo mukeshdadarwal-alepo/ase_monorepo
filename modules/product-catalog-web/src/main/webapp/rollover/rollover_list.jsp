@@ -1,19 +1,19 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="java.util.HashMap"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
+
+
+
+
+
+
+
+
 <jsp:include page="../js/banktypes.js.jsp"></jsp:include>
 
 <%
-	actionURL.setParameter("struts_action", "/ase/rollover_action");
-	renderURL.setParameter("struts_action", "/ase/rollover_action");
+	actionURL.setParameter("mvcPath", "/ase/rollover_action");
+	renderURL.setParameter("mvcPath", "/ase/rollover_action");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
 	
@@ -71,6 +71,9 @@
 				table.rolloverpolicies.bankcategory"
 		queryId="rolloverpolicies.list" 
 		entityClass="<%=RolloverPolicies.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 		hidddenColumnsIndex="0"
 		deleteVisible="true" 
 		addVisible="true"
@@ -88,12 +91,12 @@
 		</searchColumnValues>
 		
 		<fnrender columnIndex="1"> 
-		    var url = returnRenderURL(oObj.aData[0]);
-			return '<a href="'+ url +'">' + oObj.aData[1] +'<a>';
+		    var url = returnRenderURL(row[0]);
+			return '<a href="'+ url +'">' + row[1] +'<a>';
  		</fnrender>
 		
 		<fnrender columnIndex="3"> 
-		   return getBankCatWithDataType(oObj.aData[3]);
+		   return getBankCatWithDataType(row[3]);
 		</fnrender>
 		
 </alepo-datatable:datatable> 

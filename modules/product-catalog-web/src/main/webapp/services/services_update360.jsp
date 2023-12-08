@@ -1,7 +1,7 @@
 
-<%@page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Services"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
 <%@ include file="../init.jsp"%>
 <%@taglib uri="http://www.alepo.com/core" prefix="alepo"%>
 <% String recId = request.getParameter("recId");
@@ -12,8 +12,8 @@
 	
 	String serviceIndex=request.getParameter("serviceIndex");
 	
-	PortletURL backToServiceListURL = renderResponse.createRenderURL();
-	backToServiceListURL.setParameter("struts_action","/ase/services_action");
+	PortletURL backToServiceListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backToServiceListURL.setParameter("mvcPath","/ase/services_action");
 	backToServiceListURL.setParameter("CMD", "list");
 	backToServiceListURL.setParameter("recId", recId);
 	backToServiceListURL.setParameter("commingFromService", "back");

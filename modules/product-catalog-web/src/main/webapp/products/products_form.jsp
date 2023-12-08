@@ -1,17 +1,17 @@
-<jsp:directive.page import="com.alepo.product.ase.model.impl.PlanImpl"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/><jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.DateUtil"/>
-<jsp:directive.page import="com.liferay.portal.util.PropsUtil"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.persistence.TagsAndTokensPK"/>
+
+
+
+
+
+
+
+
+
 
 <%	
 	String sd = ""; 
@@ -24,11 +24,11 @@
 	Map<String,String[]> result = new HashMap<String,String[]>();
 	int resultCount = 0;
 	Plan record = null;
-	Plan autoregAccounts = new PlanImpl();
+	Plan autoregAccounts = PlanLocalServiceUtil.createPlan(/* TODO: FIX PRIMARY KEY*/);
 	String tags="";
-	PortletURL renderURL2 = renderResponse.createRenderURL();
-	PortletURL cloneURL = renderResponse.createActionURL();
-	PortletURL clonePlan = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	PortletURL clonePlan = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	long productIndex = 0L;
 	ArrayList<BillingPolicy> activeBillinPolicies = BillingPolicyLocalServiceUtil.getActiveBillingPolicies();
 	int availableOnDay = 254;
@@ -42,14 +42,14 @@
 	if (mode.equals("form") || mode.equals("360"))
 	{
 		mode = "form";
-		actionURL.setParameter("struts_action", "/ase/products_action");
+		actionURL.setParameter("mvcPath", "/ase/products_action");
 		actionURL.setParameter("CMD", "addPlan");
 		actionURL.setParameter("ENTITY", Plan.class.getName());
 		actionURL.setParameter("generatePrimaryKey", "true");
 	}
 	else if (mode.equals("edit")|| mode.equals("360edit"))
 	{
-		clonePlan.setParameter("struts_action", "/ase/products_action");
+		clonePlan.setParameter("mvcPath", "/ase/products_action");
 		clonePlan.setParameter("CMD", "clone");
 		clonePlan.setWindowState(LiferayWindowState.POP_UP);
 		clonePlan.setParameter("planIndexForClone", request.getParameter("planrecId"));
@@ -68,9 +68,9 @@
 		{
 			actionURL.setParameter("CMD", "updatePlan");
 		}
-		actionURL.setParameter("struts_action", "/ase/products_action");
+		actionURL.setParameter("mvcPath", "/ase/products_action");
 		actionURL.setParameter("planrecId", productIndex+"");
-		renderURL.setParameter("struts_action", "/ase/products_view");
+		renderURL.setParameter("mvcPath", "/ase/products_view");
 		actionURL.setParameter("ENTITY", Plan.class.getName());
 		
 		tags = TagsAndTokensLocalServiceUtil.getTag(productIndex,Plan.class);
@@ -99,8 +99,8 @@
 	}
 	Map<String,Long> applicationRoleMap = RoleBasedAccessUtility.getInstance().getApplicationRoleMap(loggedInUserId);
     
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", "/ase/products_action");
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/ase/products_action");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "input[name=_Products_WAR_productcatalog5231_productAffiliates]");
@@ -135,7 +135,7 @@
 		$('#PlanNameup').html('Plan: '+PlanName);
 		var planIndex = data.entity.PlanIndex;
 		$('#planIndex').val(planIndex);
-		oTablePlanServicesCost.fnDraw(true);
+		oTablePlanServicesCost.draw(true);
 	}
 
  	
