@@ -369,122 +369,62 @@ jQuery(document).ready(function()
 
 </script>
 <fieldset>
-	<table class="taglib-search-iterator" >
-	<alepo-core:tr>
-		<alepo-core:td valign="top" width="36%">
-		<table>
+	<div class="taglib-search-iterator row px-4" >
+	<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div valign="top" width="36%" class="row">
+		<div>
 			<input type="hidden" id="checkForCyclesBeforeInvoicing"  name="cyclesBeforeInvoicing" value="1"></input>
-			<!--<alepo-core:tr dependson="cyclesBeforeInvoicing">
-				<alepo-core:td><label><alepo-core:message key="CYCLESBEFOREINVOICING" /></label></alepo-core:td>
-				<alepo-core:td><alepo-core:input type="text" maxchars="6"   id="checkForCyclesBeforeInvoicing"  min="1" name="cyclesBeforeInvoicing" class="digits"   value="<=accountType.getCyclesBeforeInvoicing()%>"></alepo-core:input>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="billingActionId"> 
-				<alepo-core:td>
-				<label>
-					<alepo-core:message key="THEN"/>
-				</label>
-				</alepo-core:td>
-				<alepo-core:td>
-				<select name="billingAction" class=""  id="billingActionId" onchange="javascript:ShowNewAccountType();">
-				<option value="0" <=0==accountType.getBillingAction()? "selected" : "" %> >Renew</option>
-				<option value="1" <=1==accountType.getBillingAction()? "selected" : "" %> >Expire</option>
-				<option value="2" <=2==accountType.getBillingAction()? "selected" : "" %> >Switch Product</option>
-				</select>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
-				</alepo-core:td>
-				<alepo-core:td valign="top" colspan="2" ><label><alep-core:message key="NEW_ACCOUNT_INDEX_ACCOUNT"/></label>		
-					<alepo-core:select name="newAccountIndex"  class=""  id="newAccountIndexId"  >
-					<option value="0" <=0==accountType.getNewAccountIndex()? "selected" : "" %>>None</option>
-				<   List<Long> destAccountIndexList=new ArrayList<Long>();						
-					 List<Object> accountsSwitchFeesList= AccountsSwitchFeesLocalServiceUtil.dynamicQuery(AccountsSwitchFeesLocalServiceUtil.dynamicQuery().
-					add(PropertyFactoryUtil.forName("adminPeriodEnd").eq(true)).setProjection(ProjectionFactoryUtil.distinct(ProjectionFactoryUtil.property("destAccountIndex"))));
-					  System.out.println("accountsSwitchFeesList------------"+accountsSwitchFeesList);	
-					 for(Object rowObj : accountsSwitchFeesList)
-					 {
-					 	int index=(Integer) rowObj;
-					 	destAccountIndexList.add(new Long(index));
-					 }
-					 System.out.println("destAccountIndexList----------------"+destAccountIndexList);
-					 DynamicQuery dq=null;
-					 if(destAccountIndexList.size()>0) {
-					 	if(destAccountIndexList.contains((long)0)){
-					 		dq = PlanLocalServiceUtil.dynamicQuery().setProjection(ProjectionFactoryUtil.projectionList().add(ProjectionFactoryUtil.property("planIndex")).add(ProjectionFactoryUtil.property("planName")));
-					 	}else{
-					 		dq = PlanLocalServiceUtil.dynamicQuery().
-							  add(PropertyFactoryUtil.forName("planIndex").in(destAccountIndexList)).setProjection(ProjectionFactoryUtil.projectionList(). add(ProjectionFactoryUtil.property("planIndex")).add(ProjectionFactoryUtil.property("planName")));
-					 	}
-					  
-					  List<Object> autoRegAccountList= PlanLocalServiceUtil.dynamicQuery(dq);
-					 System.out.println("autoRegAccountList------------"+autoRegAccountList+"---"+autoRegAccountList.size());
-					 if(autoRegAccountList.size()!=0){
-					  for(Object rowObj : autoRegAccountList)
-					 {
-					     System.out.println("printing onject");
-					    Object[] rowObj1=(Object[])rowObj;
-					 	Long index=(Long) rowObj1[0];
-					    String accountName=(String) rowObj1[1];
-					 
-				 %>
-				 	<option value="<=index.intValue() %>" <=index.intValue()==accountType.getNewAccountIndex()? "selected" : "" %> ><=accountName %></option>
-				 <} }} %>
-					</alepo-core:select>
-				</alepo-core:td>
-			</alepo-core:tr>-->
-	     	<alepo-core:tr dependson="isPrepaid">
-				<alepo-core:td >
+	     	<alepo-core:div dependson="isPrepaid" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 				<label><alepo-core:message key="ISPREPAID"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 				<alepo-core:check  id="isPrepaid" dependson="isPrepaid"  checked="${accountType.isPrepaid eq true}" name="isPrepaid" />
-				</alepo-core:td>
-			</alepo-core:tr>	
-			<alepo-core:tr> 
+				</alepo-core:div>
+			</alepo-core:div>	
+			<alepo-core:div class="col-md-6 pb-2"> 
 				<span  id="cyclicandbonuses">
-					<alepo-core:tr dependson="isBillInAdvance">
-						<alepo-core:td>
+					<alepo-core:div dependson="isBillInAdvance" class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 						<label><alepo-core:message key="billingPolicies_isBillInAdvance"/></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 						<alepo-core:check  id="isBillInAdvance" dependson="isBillInAdvance"  checked="${accountType.isBillInAdvance eq true}" name="isBillInAdvance" />
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="prorateFirstPeriod">
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div dependson="prorateFirstPeriod" class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 						<label><alepo-core:message key="PRORATE_FIRST_PERIOD"/></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 						<alepo-core:check  id="prorateFirstPeriod" dependson="prorateFirstPeriod"  checked="${accountType.prorateFirstPeriod eq true}" name="prorateFirstPeriod" />
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 				</span>
-			</alepo-core:tr>
-</table>
-</alepo-core:td>
-		<alepo-core:td valign="top" width="64%">		
-			<table class="check">
-				<alepo-core:tr><alepo-core:td colspan="2"><label><u><alepo-core:message key="billingPolicies_cycleDuration" /></u></label> </alepo-core:td></alepo-core:tr>	
-				<alepo-core:tr dependson="billNoCycleId">
-					<alepo-core:td align="left">
+			</alepo-core:div>
+</div>
+</alepo-core:div>
+		<alepo-core:div valign="top" width="64%" class="row">		
+			<div class="check row px-4">
+				<alepo-core:div class="col-md-6 pb-2"><alepo-core:div colspan="2" class="row"><label><u><alepo-core:message key="billingPolicies_cycleDuration" /></u></label> </alepo-core:div></alepo-core:div>	
+				<alepo-core:div dependson="billNoCycleId" class="col-md-6 pb-2">
+					<alepo-core:div align="left" class="row">
 					<label><alepo-core:message key="NO_CYCLE"/></label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 					<input type="radio" id="billNoCycleId" name="cycleDuration" class=""  value="0"  onClick="javascript:ShowBillingDate(this)" <%=(0==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>
-				</alepo-core:tr>	
-				<alepo-core:tr dependson="accountPeriodDaily">
-					<alepo-core:td align="left">
+					</alepo-core:div>
+				</alepo-core:div>	
+				<alepo-core:div dependson="accountPeriodDaily" class="col-md-6 pb-2">
+					<alepo-core:div align="left" class="row">
 						<label><alepo-core:message key="DAILY"/></label>	
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<input type="radio" id="accountPeriodDaily" name="cycleDuration" class=""  value="1" onClick="javascript:ShowBillingDate(this)" <%=(1==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>
-				</alepo-core:tr>	
-				<alepo-core:tr dependson="billDateWeeklyId">
-					<alepo-core:td>
+					</alepo-core:div>
+				</alepo-core:div>	
+				<alepo-core:div dependson="billDateWeeklyId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 					<label><alepo-core:message key="WEEKLY_ON"/>
 						<select name="billingDateWeekly" id="billDateWeeklyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled">
 						<option <%= billingDateWeekly==0?"selected":"" %> value="0">Anniversary</option>
@@ -497,74 +437,74 @@ jQuery(document).ready(function()
 						<option <%= billingDateWeekly==1?"selected":"" %> value="1">Sunday</option>
 						</select>
 					</label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 					<input type="radio" name="cycleDuration" value="2" onClick="javascript:ShowBillingDate(this)" <%=(2==accountType.getCycleDuration())? "checked" : "" %>/>	
-					</alepo-core:td>
-				</alepo-core:tr>	
-				<alepo-core:tr dependson="billDateMonthlyId">
-					<alepo-core:td>
+					</alepo-core:div>
+				</alepo-core:div>	
+				<alepo-core:div dependson="billDateMonthlyId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<label>
 							<alepo-core:message key="MONTHLY_ON"/>
 							<select name="billDateMonthly" id="billDateMonthlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="3" <%=(3==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>				
-				</alepo-core:tr>	
-				<alepo-core:tr dependson="billDateQuarterlyId">
-					<alepo-core:td>
+					</alepo-core:div>				
+				</alepo-core:div>	
+				<alepo-core:div dependson="billDateQuarterlyId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<label>
 							<alepo-core:message key="QUARTERLY_ON"/>
 							<select name="billDateQuarterly" id="billDateQuarterlyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>					
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="6" <%=(6==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateQuarterlyIdLabel"><i>Renewal month fixed as first month of the quarter: <b>Jan, Apr, Jul and Oct.</b></i></span>
-                    </alepo-core:td>
-				</alepo-core:tr>				
-				<alepo-core:tr dependson="billDateSemiAnnuallyId">
-					<alepo-core:td>
+                    </alepo-core:div>
+				</alepo-core:div>				
+				<alepo-core:div dependson="billDateSemiAnnuallyId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<label>
 							<alepo-core:message key="SEMI_ANNUALLY_ON"/>
 							<select name="billDateSemiAnnually" id="billDateSemiAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="4" <%=(4==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateSemiAnnuallyIdLabel"><i>Renewal month fixed as <b>Jan and Jul.</b></i></span>
-                    </alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr dependson="billDateAnnuallyId">
-					<alepo-core:td>		
+                    </alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div dependson="billDateAnnuallyId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">		
 						<label>
 							<alepo-core:message key="ANNUALLY_ON"/>
 							<select name="billDateAnnually" id="billDateAnnuallyId" onChange="javascript:onChangeCycleDate(this)" disabled="disabled"></select>
 						</label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<input type="radio" name="cycleDuration" onClick="javascript:ShowBillingDate(this)" value="5" <%=(5==accountType.getCycleDuration())? "checked" : "" %>/>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<span style="display: none;" id="billDateAnnuallyIdLabel"><i>Renewal month fixed as <b>Jan.</b></i></span>
-                    </alepo-core:td>
-				</alepo-core:tr>
+                    </alepo-core:div>
+				</alepo-core:div>
 
-				<alepo-core:tr>
+				<alepo-core:div class="col-md-6 pb-2">
 					<input type="hidden" id="cycleDate" name="cycleDate" value="<%=accountType.getCycleDate()%>" >
 					<input type="hidden" id="billOnAnniversary" name="billOnAnniversary" value="<%=accountType.getBillOnAnniversary()%>">
 					<input type="hidden" id="billingDateId" value="-1">
-				</alepo-core:tr>
+				</alepo-core:div>
 				
-			</table>
-		</alepo-core:td>
-		</alepo-core:tr>
+			</div>
+		</alepo-core:div>
+		</alepo-core:div>
 				
-		</table>
+		</div>
 </fieldset>

@@ -184,12 +184,11 @@ jQuery(document).ready(function() {
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<!--TODO:REPLACE-START-->	
-				<alepo-core:tr dependson="freezeAccountPolicy">
-					<alepo-core:td dependson="freezeAccountPolicy">
+				<alepo-core:div class="col-md-6 pb-2" dependson="freezeAccountPolicy">
+					<alepo-core:div class="row" dependson="freezeAccountPolicy">
 						<label><alepo-core:message key="FREEZEACCOUNTPOLICY" /></label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:select name="freezeAccountPolicyIndex" id="freezeAccountPolicy" >
 							<option value="0" <%=0==accountType.getFreezeAccountPolicyIndex()? "selected" : "" %> >None</option>
 							<c:set var="freezeAccountPolicy" scope="request" value="${accountType.freezeAccountPolicyIndex}"/>
@@ -199,9 +198,8 @@ jQuery(document).ready(function() {
 								>${freezeAccountPolicies.freezeAccountPolicyName}</option>
 							</c:forEach>
 						</alepo-core:select>
-					</alepo-core:td>		
-				</alepo-core:tr>
-				<!--TODO:REPLACE-START-->
+					</alepo-core:div>		
+				</alepo-core:div>
 
 			</alepo-core:div>
 	</alepo-core:div>
