@@ -1,50 +1,22 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
+
 
 <%
-	String strutsPath = "/ase/products_action";
-	
-	String strutsPath1 = "/ase/products_view";
-	PortletURL addTagUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addTagUrl.setParameter("mvcPath",strutsPath1);
-	addTagUrl.setParameter("CMD","addtag");
-	addTagUrl.setWindowState(LiferayWindowState.POP_UP);
-	
-	String checkBox = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
-	
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", "/products/products_form.jsp");
+	addURL.setParameter("CMD", "form");
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	editURL.setParameter("mvcPath", strutsPath);
+	editURL.setParameter("mvcPath", "/products/products_edit_360.jsp");
 	editURL.setParameter("CMD", "360edit");
 	editURL.setParameter("planrecId", "recId_value");	
 		
 	List<BillingPolicy> accountTypesList=BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
 	
-	List<Plan> autoRegAccountsList=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
-	
-	PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLAjax.setParameter("mvcPath","/ase/products_tag");
-	actionURLAjax.setParameter("CMD","ajaxcall");
-	actionURLAjax.setParameter("planIndex","test");
-	
-	 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
-	 
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    cloneURL.setParameter("mvcPath", strutsPath);
+    cloneURL.setParameter("mvcPath", "/products/products_edit_360.jsp");
     cloneURL.setParameter("CMD", "360edit");
     cloneURL.setParameter("planrecId", "recId_value");
 	cloneURL.setParameter("clone", "cloned");
@@ -58,7 +30,7 @@
 	    avaibilityOnDays.append(StringPool.COMMA);
 	    avaibilityOnDays.append(i);
 	    avaibilityOnDays.append(StringPool.EQUAL);
-	    avaibilityOnDays.append(LanguageUtil.get(pageContext, "PRODUCT_DAY_"+i));
+	    avaibilityOnDays.append(LanguageUtil.get(CommonUtils.getUserLocale(), "PRODUCT_DAY_"+i));
 	}
 	
 	actionURL.setParameter("mvcPath", strutsPath);
@@ -184,9 +156,6 @@ function planSearchCriteria(formId){
 	return search;
 }
 getSearchCriteria = planSearchCriteria;	
-</script>
-
-<script>
 	function getAvailableDays(dayVal){
 		if(dayVal == 254){
 			return 'All';
@@ -196,17 +165,21 @@ getSearchCriteria = planSearchCriteria;
 			for(int i = 1; i <= 7; i++){
 		%>
 			if((dayVal & Math.pow(2, <%=i%>)) / Math.pow(2, <%=i%>) == 1){	
-				days += ",<%=LanguageUtil.get(pageContext, "PRODUCT_DAY_"+i)%>";
+				days += ",<%=LanguageUtil.get(CommonUtils.getUserLocale(), "PRODUCT_DAY_"+i)%>";
 			}
 		<%
 			}
 		%>
 		return days==""?"None":days.substring(1);
 	}
+	 jQuery(document).ready(function() {
+			$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		}); 
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAutoRegAccounts"
 	datatableColumns="
+			  checkBox,
 	          table.plans.planIndex,
 			  table.plans.planName,
 			  table.plans.description,
@@ -218,8 +191,7 @@ getSearchCriteria = planSearchCriteria;
 			  table.plans.AVAILABLEONDAYS,
 			  table.group_concat(TAGSANDTOKENS.TAG_TOKEN)@tokensValue,
 			  table.plans.active,
-			  clone,
-			  checkBox"
+			  clone"
 	searchColumns="
 	        table.plans.planName,
 			table.billingPolicies.billingPolicyIndex,
@@ -230,14 +202,16 @@ getSearchCriteria = planSearchCriteria;
 			RESTRICT_AVAIBILITY_TO
 			"
 	queryId="PLANS.LIST"
-	deleteVisible="false"
+	deleteVisible="true"
+	deleteCMD="deletePlan"	
     languageKeyPrefix="PLAN"
+    deleteKeyColumnIndex="1"
+    linkColumnIndex="2"
     entityClass="<%=Plan.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,6,9"
-	sortedColumnIndex="0,1,3,10"
+	updateMvcPath="/products/products_form.jsp"
+    hidddenColumnsIndex="1,7,10"
+	sortedColumnIndex="1,2,4,11"
 	addVisible="true" addUpdateWithPopup="false">	
 		
 	<searchColumnCriterias columnName="table.billingPolicies.isPrepaid">            
@@ -249,11 +223,6 @@ getSearchCriteria = planSearchCriteria;
           =All,0=Cyclic,1=Non-cyclic
 	 </searchColumnValues>
 	
-	<searchColumnValues columnName="table.billingPolicies.isPrepaid">
-          =All,0=Cyclic,1=Non-cyclic
-	 </searchColumnValues>
-	 
-	 	
 	<searchColumnValues columnName="RESTRICT_AVAIBILITY_TO">
          [multiselect]<%=avaibilityOnDays.toString() %>
 	</searchColumnValues>
@@ -272,60 +241,57 @@ getSearchCriteria = planSearchCriteria;
 	 </searchColumnValues>
 	
 	
-	<fnrender columnIndex="1"> 
-        return '<a  href="javascript: ;;" onclick=getEditUrl("'+row[0]+'") >'+(row[1])+'</a>';
-    </fnrender>	
-	
 	<fnrender columnIndex="2"> 
-         return '<div style= "word-wrap: break-word; width: 200px">'+row[2]+'</div>'
+        return '<a  href="javascript: ;;" onclick=getEditUrl("'+row['planIndex']+'") >'+(row['planName'])+'</a>';
     </fnrender>	
 	
-	<fnrender columnIndex="8"> 
-        return getAvailableDays(row[8]);
+	<fnrender columnIndex="3"> 
+         return '<div style= "word-wrap: break-word; width: 200px">'+row['description']+'</div>'
+    </fnrender>	
+	
+	<fnrender columnIndex="9"> 
+        return getAvailableDays(row['AVAILABLEONDAYS']);
     </fnrender>	
     
-	<fnrender columnIndex="4"> 
-         if((row[4])=="1"){
+	<fnrender columnIndex="5"> 
+         if((row['autoApprove'])=="1"){
 			return "True";
 			}else {
 			return "False";
 			}
     </fnrender>	
 	
-	<fnrender columnIndex="5"> 
-        return removeLastZeroOfDate(row[5]);
+	<fnrender columnIndex="6"> 
+        return removeLastZeroOfDate(row['startDate']);
     </fnrender>	
 	
-	<fnrender columnIndex="6"> 
-        return removeLastZeroOfDate(row[6]);
+	<fnrender columnIndex="7"> 
+        return removeLastZeroOfDate(row['endDate']);
     </fnrender>	
 
 	
-	<fnrender columnIndex="7"> 
-         if((row[7])==""){
+	<fnrender columnIndex="8"> 
+         if((row['isPrepaid'])==""){
 			return "All";
-			}else if((row[7])=="1"){
+			}else if((row['isPrepaid'])=="1"){
 			return "Prepaid";
 			}else {
 			return "Postpaid";
 			}
     </fnrender>
-    <fnrender columnIndex="10"> 
-         if((row[10])=="1"){
+    <fnrender columnIndex="11"> 
+         if((row['active'])=="1"){
 				return "Yes";
 			}else{
 				return "No";
 			}
     </fnrender>	
     
-    <fnrender columnIndex="11"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row[0]+'") >Clone</a>';
-    </fnrender>
-    
-    <actionHTML> <alepo-core:span dependson="delete">
-		<input type="button" class="delete-button" id="delete-button"
-			value='Delete'
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableAutoRegAccounts,'#oTableAutoRegAccounts-list','','json');" />
-	</alepo-core:span> </actionHTML>	
+    <fnrender columnIndex="12"> 
+        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['planIndex']+'") >Clone</a>';
+    </fnrender>	
+    <actionHTML>
+    	<input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PLAN_ADD"/>" onClick="checkUserLoggedStatus();location.href='<%=addURL.toString()%>'" />
+    </actionHTML>
 	
 </alepo-datatable:datatable>

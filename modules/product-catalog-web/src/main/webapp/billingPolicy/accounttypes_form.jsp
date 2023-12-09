@@ -1,24 +1,11 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
+<%@page import="com.alepo.se.crm.subscriber.model.Subscriber" %>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil" %>
 
 <%
-	Log logger=LogFactoryUtil.getLog("accounttypes_form.jsp");
     String recId = (String) request.getParameter("recId");
     String clone = (String) request.getParameter("CMD");
-    BillingPolicy accountType = BillingPolicyLocalServiceUtil.createBillingPolicy(/* TODO: FIX PRIMARY KEY*/);
+    BillingPolicy accountType = BillingPolicyLocalServiceUtil.createBillingPolicy(0L);
     accountType.setBillingPolicyIndex(0L);
     boolean newAccountType = true;
     if (!StringUtils.isEmpty(recId))
@@ -36,7 +23,6 @@
         }
     }
     actionURL.setParameter("mvcPath", "/ase/accounttypes9_1_view");
-    logger.info("newAccountType : " + newAccountType);
     if (newAccountType)
     {
         accountType.setIsActive(true);
@@ -54,13 +40,11 @@
         actionURL.setParameter("CMD", "updateBillingPolicy");
     }
     actionURL.setParameter("ENTITY", BillingPolicy.class.getName());
-    logger.info("############################## accountType : " + accountType);
     request.setAttribute(BillingPolicy.class.getName(), accountType);
     String flag="";
-	if(accountType.getBillingPolicyIndex().intValue()!=0){
+	if(accountType.getBillingPolicyIndex()!=0){
 		
-		DynamicQuery queryToCheckWhetherItIsAssociatedWithUserOrNot = DynamicQueryFactoryUtil
-				.forClass(Subscriber.class).add(PropertyFactoryUtil.forName("billingPolicyIndex").eq(accountType.getBillingPolicyIndex()));
+		DynamicQuery queryToCheckWhetherItIsAssociatedWithUserOrNot = SubscriberLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("billingPolicyIndex").eq(accountType.getBillingPolicyIndex()));
 		List<Subscriber> associateUsersListWithThisBilling = (List) SubscriberLocalServiceUtil
 				.dynamicQuery(queryToCheckWhetherItIsAssociatedWithUserOrNot);
 		if (associateUsersListWithThisBilling.size() != 0) {
@@ -75,13 +59,41 @@
 	
 %>
 
-<div id="accordion">
+
+<alepo-core:div class="card">
 <form id="alepo-accounttypes-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
-    	<h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="GENERAL"/>	</a></h5>
-    	<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="accounttypes_general.jsp" /></div>
-    	<h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="PERIOD"/></a></h5>
-    	<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="accounttypes_period.jsp" /></div>
-    	<div class="actions">
+<h4 class="alepo-card-header generic-text-color">Billing Policy</h4>
+<alepo-core:div class="alepo-card-body">
+	<alepo-core:div class="container">
+		<alepo-core:div class="accordion" id="alepo-search-accordion">
+			<alepo-core:div class="card">
+				<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseOne">
+						<liferay-ui:message key="GENERAL"/>
+					</a>
+				</alepo-core:div>
+				<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+						<jsp:include page="accounttypes_general.jsp" />
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="card">
+				<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">
+					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" href="#collapseTwo">
+						<liferay-ui:message key="PERIOD"/>
+					</a>
+				</alepo-core:div>
+				<alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+						<jsp:include page="accounttypes_period.jsp" />
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
     	<%if(clone.equalsIgnoreCase("clone")){%>	
     	<alepo-core:submit id="clone-button" class="save-button" languageKey="CLONE" onclick="return clone();" dependson="save-button"/>
 		<%}else{%>
@@ -89,9 +101,9 @@
       	<%}%>
 			<input id="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
 			<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
-		</div>	
+</alepo-core:div>
 </form>
-
+</alepo-core:div>
 
 <script type="text/javascript">
 
@@ -99,7 +111,7 @@ jQuery(document).ready(function() {
 	
 	jQuery("#accordion").accordion( {
 		header : 'h5',
-		autoHeight : false
+		autoHeight : true
 	});
 	$(".selector").accordion( {
 		icons : {
@@ -196,4 +208,4 @@ function setDefualtValue(){
 }
 
 </script>
-</div>
+

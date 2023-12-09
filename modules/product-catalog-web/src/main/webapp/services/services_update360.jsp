@@ -1,9 +1,4 @@
-
-
-
-
 <%@ include file="../init.jsp"%>
-<%@taglib uri="http://www.alepo.com/core" prefix="alepo"%>
 <% String recId = request.getParameter("recId");
 	
 	
@@ -13,7 +8,7 @@
 	String serviceIndex=request.getParameter("serviceIndex");
 	
 	PortletURL backToServiceListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backToServiceListURL.setParameter("mvcPath","/ase/services_action");
+	//backToServiceListURL.setParameter("mvcPath","/services/services_list.jsp");
 	backToServiceListURL.setParameter("CMD", "list");
 	backToServiceListURL.setParameter("recId", recId);
 	backToServiceListURL.setParameter("commingFromService", "back");
@@ -21,35 +16,6 @@
 
  <label id="servicetab">Service: <%=service_Name%></label>
 <script>
-   var serviceName='<%=service_Name%>';
-   $().ready(function(){
-	   $(".tabs li.first a").html();	
-	
-	$('.tabs li ').click(function(){
-		var selectTab=$(this).attr('class');
-	   $.cookie('selectTab', selectTab); 
-	   
-	 });	
-   var	setCookieValue=$.cookie('selectTab');
-	if(setCookieValue && setCookieValue.match(/last/g)){
-		$('.tabs .first').removeClass("current");
-		$('.tabs .last').addClass("current");
-		$(".tabs li").each(function(){
-			var divIdTmp = $(this).attr("id");
-			var divId = divIdTmp.replace("TabsId","");
-			$("div#"+divId+"TabsSection").hide();
-		});
-		var currentTabId = $(".tabs .current").attr("id");
-		
-		var divId = currentTabId.replace("TabsId","");
-		
-		$("div#"+divId+"TabsSection").show();
-	}
-	
-	
-	   
-   });
-   
    function getBackUrl(serviceIndex)
 	{
 	   
@@ -61,14 +27,35 @@
 	}
 </script>
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
-<liferay-ui:tabs names="GENERAL,SERVICE_PARAMETER,SERVICE_OPTION,"   refresh="false" >
-	<liferay-ui:section>
-		<jsp:include page="services_update.jsp"/>
-	</liferay-ui:section>
-	<liferay-ui:section>
-		<jsp:include page="../serviceparameters/serviceparameters_list.jsp"/>
-	</liferay-ui:section>
-	<liferay-ui:section>
-		<jsp:include page="../serviceOptions/servicescost_view.jsp"/>
-	</liferay-ui:section>
-</liferay-ui:tabs>
+
+	<alepo-core:div  id="alepo-liferay-tabs">
+		<liferay-ui:tabs names="GENERAL,SERVICE_PARAMETER,SERVICE_OPTION,"   refresh="false" >
+			<liferay-ui:section>
+				<alepo-core:div class="card">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="container-fluid px-4">
+						<jsp:include page="/services/services_update.jsp"/>
+					</alepo-core:div>
+				</alepo-core:div>
+				</alepo-core:div>
+			</liferay-ui:section>
+			<liferay-ui:section>
+				<alepo-core:div class="card">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="container-fluid px-4">
+						<jsp:include page="/serviceparameters/serviceparameters_list.jsp"/>
+					</alepo-core:div>
+				</alepo-core:div>
+				</alepo-core:div>
+			</liferay-ui:section>
+			<liferay-ui:section>
+				<alepo-core:div class="card">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="container-fluid px-4">
+						<jsp:include page="/serviceOptions/servicescost_list.jsp"/>
+					</alepo-core:div>
+				</alepo-core:div>	
+				</alepo-core:div>
+			</liferay-ui:section>
+		</liferay-ui:tabs>
+	</alepo-core:div>

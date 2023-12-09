@@ -8,10 +8,27 @@
 
 
 <%
-	List<Plan> planList = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
+	List<Plan> planList = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());	
+
+	PortletURL currentPlanUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        	themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	currentPlanUrl.setParameter("ENTITY", AccountsSwitchFees.class.getName());
+	currentPlanUrl.setParameter("mvcPath", "/productswitching/accountsswitchfees_form.jsp");
+	currentPlanUrl.setParameter("CMD", "edit");
 %>
- <script type="text/javascript">
-      var planMap = new Object(); 
+
+
+<script type="text/javascript">
+
+function getCurrentPlanUrl(currentPlanName,recId)
+{
+	var url = '<%=currentPlanUrl%>'; 
+	url = url + "&recId=" + recId;
+	return '<a href="' + url + '">' + currentPlanName + '</a>';
+}
+
+
+var planMap = new Object(); 
 	<%  for(Plan pl :planList)	
 	{%>
 	 
@@ -22,6 +39,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableAccountSwitchFees"
 	datatableColumns="
+			  checkBox,
 	          table.a.accountsSwitchFeesIndex,
 	          link,
 			  table.sourcePlan.planName@SourcePlan,
@@ -35,8 +53,7 @@
 			  table.a.switchGlCode,
 			  table.a.resetCycleCountonSwitch,
 			  table.a.noRefundOnSwitch,
-			  table.a.carryOverBank,
-			  checkBox"
+			  table.a.carryOverBank"
 	searchColumns="
 	        table.a.origAccountIndex,
 			table.a.destAccountIndex"
@@ -46,9 +63,12 @@
     languageKeyPrefix="ACCOUNTSSWITCHFEES"
     entityClass="<%=AccountsSwitchFees.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,1,4,5,6,7,8,10,11,13"
+	addMvcPath="/productswitching/accountsswitchfees_form.jsp"
+	updateMvcPath="/productswitching/accountsswitchfees_form.jsp"
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
+	usePostMethod="true"
+    hidddenColumnsIndex="1,2,5,6,7,8,9,11,12,14"
 	addVisible="true"
 	showUpdateLink="true"
 	addUpdateWithPopup="false">
@@ -93,58 +113,58 @@
 	  <searchColumnValues columnName="table.a.carryOverBank">
           =All,1=True,0=False
 	 </searchColumnValues>
-	<fnrender columnIndex="2"> 		
-		var planName = row[2] == ""?'All':row[2];
-		var link = row[1].replace('"></','">'+planName+'</');
-		return link;
+	
+	<fnrender columnIndex="3">
+		var currentPlanName = (row['planName@SourcePlan'] == ""?'All':row['planName@SourcePlan']);
+		return getCurrentPlanUrl(currentPlanName,row['accountsSwitchFeesIndex']); 
 	</fnrender>
-	<fnrender columnIndex="3"> 
-		return row[3] == ""?'All':planMap[row[3]];
+	<fnrender columnIndex="4"> 
+		return row['planName@DestPlan'] == ""?'All':row['planName@DestPlan'];
 	</fnrender>
-	<fnrender columnIndex="5"> 
-         if (row[5] == '1'){
+	<fnrender columnIndex="6"> 
+         if (row['adminImmediate'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>	
-    <fnrender columnIndex="6"> 
-         if (row[6] == '1'){
-			return "true";
-			}
-			return "false";
-    </fnrender>
     <fnrender columnIndex="7"> 
-         if (row[7] == '1'){
+         if (row['adminPeriodEnd'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>
     <fnrender columnIndex="8"> 
-         if (row[8] == '1'){
+         if (row['userImmediate'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>
-     <fnrender columnIndex="9"> 
-         if (row[9] == '1'){
+    <fnrender columnIndex="9"> 
+         if (row['userPeriodEnd'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>
-    <fnrender columnIndex="11"> 
-         if (row[11] == '1'){
+     <fnrender columnIndex="10"> 
+         if (row['servicesSetupFee'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>
     <fnrender columnIndex="12"> 
-         if (row[12] == '1'){
+         if (row['resetCycleCountonSwitch'] == '1'){
 			return "true";
 			}
 			return "false";
     </fnrender>
     <fnrender columnIndex="13"> 
-         if (row[13] == '1'){
+         if (row['noRefundOnSwitch'] == '1'){
+			return "true";
+			}
+			return "false";
+    </fnrender>
+    <fnrender columnIndex="14"> 
+         if (row['carryOverBank'] == '1'){
 			return "true";
 			}
 			return "false";

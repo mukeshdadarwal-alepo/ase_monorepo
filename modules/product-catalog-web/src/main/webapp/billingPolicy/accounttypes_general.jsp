@@ -1,33 +1,9 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
-
+<%@page import="com.liferay.portal.kernel.plugin.PluginPackage" %>
+<%@page import="com.liferay.portal.plugin.PluginPackageUtil" %>
 
 <%
-	Log logger=LogFactoryUtil.getLog("accounttypes_general.jsp");
+	Log logger=LogFactoryUtil.getLog(BillingPolicy.class.getName());
 	
 	List<TaxTypes> taxTypes = TaxTypesLocalServiceUtil.getTaxTypeses(0, TaxTypesLocalServiceUtil.getTaxTypesesCount());
 	request.setAttribute("taxTypes", taxTypes);
@@ -60,140 +36,173 @@ jQuery(document).ready(function() {
 	});
 });
 </script>	
-<fieldset>		
-	<table class="taglib-search-iterator">
-		<alepo-core:tr>
-		<alepo-core:td >
-			<table>
-			<alepo-core:tr>			
-				<alepo-core:td><label><alepo-core:message key="billingPolicies_billingPolicyName" dependson="billingPolicyName"/></label><br/>
-				</alepo-core:td>
-				<alepo-core:td>
-				<alepo-core:input type="text" maxchars="64" id="billingPolicyname" name="billingPolicyName"    class="" value="${accountType.billingPolicyName}"> </alepo-core:input>
-				<div id="accountName"></div>
-				<input type="hidden" name="billingPolicyindex" value="<%=accountType.getBillingPolicyIndex() %>"/>
-				</alepo-core:td>
-			</alepo-core:tr>			
-			<alepo-core:tr dependson="description">
-				<alepo-core:td><label><alepo-core:message key="billingPolicies_description"/></label><br/>
-				</alepo-core:td>
-				<alepo-core:td>
-				<alepo-core:textarea name="description" id="billingPolicyDescription" maxchars="255"	class="">${accountType.description}</alepo-core:textarea> </alepo-core:td>			
-			</alepo-core:tr>	
-			<alepo-core:tr dependson="maxPaymentDebt">
-				<alepo-core:td><label><alepo-core:message key="MAX_PAYMENT_DEBT" /></label></alepo-core:td>
-				<alepo-core:td><alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt" maxlength="11" class=""   value="${accountType.maxPaymentDebt}"></alepo-core:input>  </alepo-core:td>				
-			</alepo-core:tr>
-			<alepo-core:tr dependson="gracePeriodDays">
-				<alepo-core:td><label><alepo-core:message key="GRACE_PERIOD_DAYS" /></label></alepo-core:td>
-				<alepo-core:td> <alepo-core:input type="text" maxlength="6" name="gracePeriodDays"  id="gracePeriodDays"  value="${accountType.gracePeriodDays}"></alepo-core:input> </alepo-core:td>				
-			</alepo-core:tr>
-			<alepo-core:tr dependson="gracePeriodDays">
-				<alepo-core:td><label><alepo-core:message key="INVOICE_TEMPLATE" /></label></alepo-core:td>
-				<alepo-core:td><alepo-core:input type="text" name="invoiceTemplate" class="invoiceTemplate" maxlength="200" value="${accountType.invoiceTemplate}" /></alepo-core:td>				
-			</alepo-core:tr>
-			<alepo-core:tr dependson="taxPolicyIndex">
-			<alepo-core:td dependson="taxType">
-			 	<label><alepo-core:message key="TAX_TYPE" /></label>
-			</alepo-core:td>
-			<alepo-core:td>
-			<alepo-core:select name="taxPolicyIndex" id="taxType" >
-				<option value="0" <%=0==accountType.getTaxPolicyIndex()? "selected" : "" %> >None</option>
-			  <c:set var="taxType" scope="request" value="${accountType.taxPolicyIndex}"/>
-			  <c:forEach var="taxTypes" items="${taxTypes}">
-					<option	 value=${taxTypes.taxTypeIndex}
-					 <c:out value="${taxTypes.taxTypeIndex  == taxType ? 'selected' : ' '}" />
-					 >${taxTypes.name}</option>
-				</c:forEach>
-			</alepo-core:select>
-			</alepo-core:td>		
-			</alepo-core:tr>
-		</table>
-		</alepo-core:td>
-		<alepo-core:td ><table>
-			<alepo-core:tr dependson="isActive">		
-				<alepo-core:td>	
-					<label><alepo-core:message key="billingPolicies_isActive" /></label>
-					</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:check  id="isActive" dependson="isActive"  checked="${accountType.isActive eq true}" name="isActive" />
-				</alepo-core:td>
-			</alepo-core:tr>		
-			<alepo-core:tr dependson="startOnFirstConnect">
-				<alepo-core:td>	
-				<label><alepo-core:message key="START_ON_FIRST_CONNECT" /></label></alepo-core:td>
-				<alepo-core:td>
-				<alepo-core:check  id="startOnFirstConnect" dependson="startOnFirstConnect"  checked="${accountType.startOnFirstConnect eq true}" name="startOnFirstConnect" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="isWithdrawn">		
-				<alepo-core:td>
-				<label><alepo-core:message key="ISWITHDRAWON" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-				<alepo-core:check  id="isWithdrawn" dependson="isWithdrawn"  checked="${accountType.isWithdrawn eq true}" name="isWithdrawn" />
-				</alepo-core:td>
-			</alepo-core:tr>	
-			<br/>
-			<alepo-core:tr dependson="autoDeleteDays">	
-				<alepo-core:td><label><liferay-ui:message key="AUTO_DELETE_DAYS" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-				<alepo-core:input type="text"  min='0' class='digits' name="autoDeleteDays" value="${accountType.autoDeleteDays}"></alepo-core:input> </alepo-core:td>
-				<alepo-core:td><label><liferay-ui:message key="DAYS" /></label></alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="billingThreshold">
-				<alepo-core:td><label><alepo-core:message key="BILLING_THRESHOLD"/></label></alepo-core:td>
-				<alepo-core:td><alepo-core:input type="text" name="billingThreshold" maxlength="6" value="${accountType.billingThreshold}"></alepo-core:input> </alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="maxBalanceThenBill">
-				<alepo-core:td><label><liferay-ui:message key="MAX_BALANCE_THEN_BILL"/></label></alepo-core:td>
-				<alepo-core:td><alepo-core:input type="text" name="maxBalanceThenBill"  maxlength="11" value="${accountType.maxBalanceThenBill}" /></alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>				
-				<alepo-core:td dependson="discountPolicy" ><label><alepo-core:message key="DISCOUNT_POLICY" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class=""  >
-					<%	String discountIndex=accountType.getDiscountPolicyIndexes();
-						List discList = null;
-						if(discountIndex != null){
-							discList = Arrays.asList(discountIndex.split(","));
-						}
+<alepo-core:div class="container-fluid">
+	<alepo-core:div class="taglib-search-iterator">
+			
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-sm-6 pb-2">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="billingPolicies_billingPolicyName" dependson="billingPolicyName"/></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" maxchars="64" id="billingPolicyname" style="width: 94% !important;" name="billingPolicyName" class="" value="${accountType.billingPolicyName}"></alepo-core:input>
+						<alepo-core:div id="accountName"></alepo-core:div>
+						<input type="hidden" name="billingPolicyindex" value="<%=accountType.getBillingPolicyIndex() %>"/>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="isActive">
+					<alepo-core:div class="row pt-2">
+						<alepo-core:check id="isActive" dependson="isActive" checked="${accountType.isActive eq true}" name="isActive" />
+						<label><alepo-core:message key="billingPolicies_isActive" /></label>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="description">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="billingPolicies_description"/></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:textarea name="description" id="billingPolicyDescription" style="height: 94% !important; width: 94% !important;" maxchars="255" class="">${accountType.description}</alepo-core:textarea>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="startOnFirstConnect">
+					<alepo-core:div class="row">
+						<alepo-core:check id="startOnFirstConnect" dependson="startOnFirstConnect" checked="${accountType.startOnFirstConnect eq true}" name="startOnFirstConnect" />
+						<label><alepo-core:message key="START_ON_FIRST_CONNECT" /></label>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="maxPaymentDebt">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="MAX_PAYMENT_DEBT" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" name="maxPaymentDebt" id="maxPaymentDebt" style="width: 94% !important;" maxlength="11" class="" value="${accountType.maxPaymentDebt}"></alepo-core:input>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="isWithdrawn">
+					<alepo-core:div class="row">
+						<alepo-core:check id="isWithdrawn" dependson="isWithdrawn" checked="${accountType.isWithdrawn eq true}" name="isWithdrawn" />
+						<label><alepo-core:message key="ISWITHDRAWON" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						
-						List<DiscountPolicies> discountPoliciesList = DiscountPoliciesLocalServiceUtil.getActiveDiscountPolicies();
-						for (DiscountPolicies rowObj : discountPoliciesList) {
-							
-							String name = rowObj.getDiscountPolicyName();
-							Long index = rowObj.getDiscountPolicyIndex();
-					%>
-							<%if(discountIndex != null){ %>
-								<option value="<%=index.intValue()%>" <%if(discList.contains(index+"")){%> selected="selected" <%} %> ><%=name%></option>
-							<%}else{%>
-								<option value="<%=index.intValue()%>"><%=name%></option>
-							<%}} %>
-					</select>			
-				</alepo-core:td>	
-			</alepo-core:tr>
-			<alepo-core:tr dependson="freezeAccountPolicy">
-				<alepo-core:td dependson="freezeAccountPolicy">
-				 	<label><alepo-core:message key="FREEZEACCOUNTPOLICY" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:select name="freezeAccountPolicyIndex" id="freezeAccountPolicy" >
-						<option value="0" <%=0==accountType.getFreezeAccountPolicyIndex()? "selected" : "" %> >None</option>
-						<c:set var="freezeAccountPolicy" scope="request" value="${accountType.freezeAccountPolicyIndex}"/>
-					  	<c:forEach var="freezeAccountPolicies" items="${freezeAccountPolicies}">
-							<option	 value=${freezeAccountPolicies.freezeAccountPolicyIndex}
-							 <c:out value="${freezeAccountPolicies.freezeAccountPolicyIndex  == freezeAccountPolicy ? 'selected' : ' '}" />
-							 >${freezeAccountPolicies.freezeAccountPolicyName}</option>
-						</c:forEach>
-					</alepo-core:select>
-				</alepo-core:td>		
-			</alepo-core:tr>
-		</table>
-		</alepo-core:td>
-		</alepo-core:tr>
-	</table>
-</fieldset>
-	
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="gracePeriodDays">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="GRACE_PERIOD_DAYS" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" maxlength="6" name="gracePeriodDays" style="width: 94% !important;" id="gracePeriodDays" value="${accountType.gracePeriodDays}"></alepo-core:input>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="autoDeleteDays">
+					<alepo-core:div class="row">
+						<label><liferay-ui:message key="AUTO_DELETE_DAYS" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" min="0" class="digits" name="autoDeleteDays" style="width: 90% !important;" value="${accountType.autoDeleteDays}"></alepo-core:input><label><liferay-ui:message key="DAYS" /></label>
+					</alepo-core:div>
+				</alepo-core:div>
+			
+				<alepo-core:div class="col-sm-6 pb-2" dependson="gracePeriodDays">
+						<alepo-core:div class="row">
+							<label><alepo-core:message key="INVOICE_TEMPLATE" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:input type="text" name="invoiceTemplate" class="invoiceTemplate" style="width: 94% !important;" maxlength="200" value="${accountType.invoiceTemplate}" />
+						</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="billingThreshold">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="BILLING_THRESHOLD" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" name="billingThreshold" style="width: 90% !important;" maxlength="6" value="${accountType.billingThreshold}"></alepo-core:input>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="taxPolicyIndex">
+					<alepo-core:div class="row" dependson="taxType">
+						<label><alepo-core:message key="TAX_TYPE" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:select name="taxPolicyIndex" id="taxType" style="width: 94% !important;">
+							<option value="0" <%=0==accountType.getTaxPolicyIndex()? "selected" : "" %> >None</option>
+							<c:set var="taxType" scope="request" value="${accountType.taxPolicyIndex}"/>
+							<c:forEach var="taxTypes" items="${taxTypes}">
+								<option value="${taxTypes.taxTypeIndex}" <c:out value="${taxTypes.taxTypeIndex  == taxType ? 'selected' : ' '}" /> >${taxTypes.name}</option>
+							</c:forEach>
+						</alepo-core:select>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="discountPolicy">
+					<alepo-core:div class="row">
+						<label><alepo-core:message key="DISCOUNT_POLICY" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+					<alepo-core:div class="roleIdWrapper input-group" style="max-width: 90%;">
+							<select name="discountPolicyIndexes" multiple="multiple" id="discountPolicy" class="">
+								<%
+									String discountIndex = accountType.getDiscountPolicyIndexes();
+									logger.debug("discountIndex " + discountIndex);
+									List discList = null;
+									if (discountIndex != null) {
+										discList = Arrays.asList(discountIndex.split(","));
+									}
+									
+									List<DiscountPolicies> discountPoliciesList = DiscountPoliciesLocalServiceUtil.getActiveDiscountPolicies();
+									for (DiscountPolicies rowObj : discountPoliciesList) {
+										String name = rowObj.getDiscountPolicyName();
+										Long index = rowObj.getDiscountPolicyIndex();
+								%>
+									<% if (discountIndex != null) { %>
+										<option value="<%=index.intValue()%>" <% if (discList.contains(index + "")) { %> selected="selected" <% } %> ><%=name%></option>
+									<% } else { %>
+										<option value="<%=index.intValue()%>"><%=name%></option>
+									<% } %>
+								<% } %>
+							</select>
+					</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-sm-6 pb-2" dependson="maxBalanceThenBill">
+					<alepo-core:div class="row">
+						<label><liferay-ui:message key="MAX_BALANCE_THEN_BILL" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<alepo-core:input type="text" name="maxBalanceThenBill" style="width: 94% !important;" maxlength="11" value="${accountType.maxBalanceThenBill}" />
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<!--TODO:REPLACE-START-->	
+				<alepo-core:tr dependson="freezeAccountPolicy">
+					<alepo-core:td dependson="freezeAccountPolicy">
+						<label><alepo-core:message key="FREEZEACCOUNTPOLICY" /></label>
+					</alepo-core:td>
+					<alepo-core:td>
+						<alepo-core:select name="freezeAccountPolicyIndex" id="freezeAccountPolicy" >
+							<option value="0" <%=0==accountType.getFreezeAccountPolicyIndex()? "selected" : "" %> >None</option>
+							<c:set var="freezeAccountPolicy" scope="request" value="${accountType.freezeAccountPolicyIndex}"/>
+							<c:forEach var="freezeAccountPolicies" items="${freezeAccountPolicies}">
+								<option	 value=${freezeAccountPolicies.freezeAccountPolicyIndex}
+								<c:out value="${freezeAccountPolicies.freezeAccountPolicyIndex  == freezeAccountPolicy ? 'selected' : ' '}" />
+								>${freezeAccountPolicies.freezeAccountPolicyName}</option>
+							</c:forEach>
+						</alepo-core:select>
+					</alepo-core:td>		
+				</alepo-core:tr>
+				<!--TODO:REPLACE-START-->
+
+			</alepo-core:div>
+	</alepo-core:div>
+</alepo-core:div>	

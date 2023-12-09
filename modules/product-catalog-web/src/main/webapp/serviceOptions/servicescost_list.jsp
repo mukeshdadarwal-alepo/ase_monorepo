@@ -19,44 +19,32 @@
 
 <%
 	session.setAttribute("selectedTab","SERVICE_OPTION");
-	Log logger=LogFactoryUtil.getLog(ServiceOptions.class);
 	String serviceIndex="-1",serviceName="";
 	serviceIndex=(String)request.getParameter("recId");
-	
-	
-	logger.debug("serviceIndex:::: "+serviceIndex);
 	
 	if(serviceIndex!=null && !serviceIndex.equals("-1"))
 	{
 		serviceName=ServicesLocalServiceUtil.getServices(new Long(serviceIndex)).getServiceName();
 	}
-	logger.info("serviceIndex --- " + serviceIndex);
 	
 	String mode = request.getParameter("CMD");
-	logger.info("mode --- " +mode);
 		
-	String strutsPath = "/ase/servicescost_action";
-	actionURL.setParameter("mvcPath", strutsPath);
-	actionURL.setParameter("CMD", "deleteServiceOption");
-	actionURL.setParameter("ENTITY",ServiceOptions.class.getName());
-	
-	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
-	
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	editURL.setParameter("mvcPath",strutsPath);
+	editURL.setParameter("mvcPath","/serviceOptions/servicescost_update.jsp");
 	editURL.setParameter("CMD","update");
 	editURL.setParameter("recId","recId_value");
 	editURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	editURL.setParameter("isOptionAddEvent","1");
+	editURL.setWindowState(LiferayWindowState.NORMAL);
 	
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath",strutsPath);
+	addURL.setParameter("mvcPath","/serviceOptions/servicecost_form_360.jsp");
 	addURL.setWindowState(LiferayWindowState.NORMAL);
 	addURL.setParameter("CMD","form360");
 	addURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cloneURL.setParameter("mvcPath",strutsPath);
+	cloneURL.setParameter("mvcPath","/serviceOptions/servicescost_update.jsp");
 	cloneURL.setParameter("CMD","clone");
 	cloneURL.setParameter("recId","recId_value");
 	
@@ -88,6 +76,9 @@
 	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.serviceOptions.serviceIndex:"+request.getParameter("recId"));
+    
+	cleanResourceURL.setParameter("BLOCK_MODE", "true");
+	cleanResourceURL.setParameter("appFilter", "table.serviceOptions.serviceIndex:"+request.getParameter("recId"));
 	
 	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
     List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
@@ -131,25 +122,19 @@
 	var returnindex = index - (parseInt(columns) - parseInt(column));
 	return returnindex;
 	}
-	
-	
-	
 
-
-	
+	function addNameToUrl()
+	{
+		var url="<%= addURL%>";
+		url=url.replace("serviceNameValue",$('#serviceName').html());
+		location.href=url;
+		
+	}
 </script>
-<script type="text/javascript">
 
-function addNameToUrl()
-{
-	var url="<%= addURL%>";
-	url=url.replace("serviceNameValue",$('#serviceName').html());
-	location.href=url;
-	
-}
-</script>
 <alepo-datatable:datatable tableIdentifier="oTableServicesCost"
 	datatableColumns="
+			  checkBox,
 	          table.serviceOptions.serviceOptionIndex,
 			  table.serviceOptions.serviceIndex,
 			  table.serviceOptions.serviceOptionName,
@@ -168,9 +153,8 @@ function addNameToUrl()
 			  table.serviceOptions.perpetual,
 			  [d]table.serviceOptions.startDate,
 			  [d]table.serviceOptions.enddate,
-			  clone,
-			  checkBox,
-			  table.systemconfigurations.configvalue "
+			  table.systemconfigurations.configvalue,
+			  clone"
 	
 	searchColumns="
 	        table.serviceOptions.serviceOptionName,
@@ -178,20 +162,19 @@ function addNameToUrl()
 			table.plans.planName"
 
 	queryId="servicescost.list"
-	deleteVisible="false"
+	deleteVisible="true"
+	usePostMethod="true"
+	deleteCMD="deleteServiceOption"
+	deleteKeyColumnIndex="1"
     languageKeyPrefix="serviceOptions"
     entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,1,5,5,9,10,11,12,13,14,15,16,17"
-	sAjaxSource="<%=resourceURL.toString()%>"
+    hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18"
+	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	addVisible="false">
 	<actionHTML>
 		
-		<alepo-core:button id="add-button" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
-		
-		
+		<alepo-core:button id="add-button" class="float-right" languageKey="SERVICECOST_ADD_SERVICESCOST" onClick="javascript:addNameToUrl();" dependson="addServiceOptions"/>
 		<input id="delete-button2" type="Button" class="delete-button"
 			value="<liferay-ui:message key="SERVICECOST_DELETE_SERVICESCOST"/>"
 			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableServicesCost,'oTableServicesCost-list','','json');"  style="display: none;"/>
@@ -205,7 +188,12 @@ function addNameToUrl()
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 
-
+	<searchColumnCriterias columnName="table.serviceOptions.setupFee">
+				eq=Is,ge=Greater Than Equals,le=Less Than Equals
+	</searchColumnCriterias>	
+	<searchColumnCriterias columnName="table.serviceOptions.perPeriodFee">
+				eq=Is,ge=Greater Than Equals,le=Less Than Equals
+	</searchColumnCriterias>
 	
 	<searchColumnCriterias columnName="table.serviceOptions.autoRenew">
 				eq=Is
@@ -271,7 +259,7 @@ function addNameToUrl()
 			for (Object obj : serviceOptionsList) 
 			{
 				ServiceOptions serviceOptionsObj = (ServiceOptions) obj;
-				String key=serviceOptionsObj.getServiceOptionIndex().toString();
+				String key=Long.toString(serviceOptionsObj.getServiceOptionIndex());
 				String value=serviceOptionsObj.getRequiredTokens();
 				String values[]=value.split(",");
 				for(String newvalue :values){
@@ -299,7 +287,7 @@ function addNameToUrl()
 			for (Object obj : serviceOptionsList) 
 			{
 				ServiceOptions serviceOptionsObj = (ServiceOptions) obj;
-				String key=serviceOptionsObj.getServiceOptionIndex().toString();
+				String key=Long.toString(serviceOptionsObj.getServiceOptionIndex());
 				String value=serviceOptionsObj.getDisallowedTokens();
 				String values[]=value.split(",");
 				for(String newvalue :values){
@@ -320,7 +308,7 @@ function addNameToUrl()
 			for (Object obj : serviceOptionsList) 
 			{
 				ServiceOptions serviceOptionsObj = (ServiceOptions) obj;
-				String key=serviceOptionsObj.getServiceOptionIndex().toString();
+				String key=Long.toString(serviceOptionsObj.getServiceOptionIndex());
 				String value=serviceOptionsObj.getRatingTokens();
 				String values[]=value.split(",");
 				for(String newvalue :values){
@@ -339,44 +327,30 @@ function addNameToUrl()
 			%> 
 		</searchColumnValues>
 	 
-	<fnrender columnIndex="2"> 
-		return '<a id="'+row[0]+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+row[0]+'") >'+(row[2])+'</a>';
-	</fnrender>	
-	<fnrender columnIndex="4"> 
-	if(row[14] == "0" && row[13] == "0" && row[12] == "0" && row[11] == "0" && row[15] != "0" ) 
-		{
-			return "Perpetual service";	
-		}
-        else if(row[14] != "0" && row[13] == "0" && row[12] == "0" && row[11] == "0") 
-        {
-		   return "Expires after "+row[14] + " "+ "cycle(s)";
+	<fnrender columnIndex="3"> 
+		return '<a id="'+row['serviceOptionIndex']+'" href="javascript: ;;" class="idHolder" onclick=getEditUrl("'+row['serviceOptionIndex']+'") >'+(row['serviceOptionName'])+'</a>';
+	</fnrender>
+	
+	<fnrender columnIndex="5">
+	   
+          if(row['expiresaftercycles']=="0" && row['recurringFeeCycle']=="0" && row['validityHours']=="0" && row['validityDays']=="0" && row['perpetual']!="0" ){
+	         return "Perpetual service";	
+         }
+         else if(row['expiresaftercycles']!="0" && row['recurringFeeCycle']=="0" && row['validityHours']=="0" && row['validityDays']=="0"){
+		   return "Expires after "+row['expiresaftercycles'] + " "+ "cycle(s)";
 	    }
-		else if(row[11] != "" && row[13] == "0" && row[12] == "0" && row[14] == "0") 
-		{
-			return "Expires after "+row[11] + " "+ "days";
-		}
-		else if(row[12] != "" && row[13] == "0" && row[11] == "0" && row[14] == "0")
-		{
-			return "Expires after "+row[12] + " "+ "hours";
-		}
-		else if(row[13] != "")
-		{
-			return "Renew after "+row[13]+" cycle(s)";
-		}
-	</fnrender>	
-	
-	<fnrender columnIndex="18"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row[0]+'")>Clone</a>';
+			else if(row['validityDays']!="" && row['recurringFeeCycle']=="0" && row['validityHours']=="0" && row['expiresaftercycles']=="0"){
+				return "Expires after "+row['validityDays'] + " "+ "days";
+			}else if(row['validityHours']!="" && row['recurringFeeCycle']=="0" && row['validityDays']=="0" && row['expiresaftercycles']=="0"){
+				return "Expires after "+row['validityHours'] + " "+ "hours";
+			}else if(row['recurringFeeCycle']!=""){
+				return "Renew after "+row['recurringFeeCycle']+" cycle(s)";
+			}
+		
     </fnrender>	
 	
-	<fnrender columnIndex="19"> 
-        var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value="'+(row[0])+'" />';
-        return checkboxHtml;
+	<fnrender columnIndex="20"> 
+        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['serviceOptionIndex']+'") >Clone</a>';
     </fnrender>	
-    
-    <dataTableAdditionalJs>
- 		"oColVis": {
-			"aiExclude": [15,14,13,12,11]
-      },
-	</dataTableAdditionalJs>
+	
 </alepo-datatable:datatable>		

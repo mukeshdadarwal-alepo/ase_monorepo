@@ -13,77 +13,64 @@
 <%@ include file="../../init.jsp"%>
 
 <%
-    Log logger=LogFactoryUtil.getLog(Plan.class.getName());
-	String checkBox = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
-	logger.debug("testing" +request.getParameter("planrecId"));
-	String recId = "";
-	if(request.getParameter("planrecId") == null)
-	{
-	    recId = "0";
-	}
-	else
-	{
-	    recId = request.getParameter("planrecId");
-	}
-	String serviceOptionIndex = request.getParameter("serviceoptionindex");
-	
-	PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	String strutsPath = "/ase/services_plan_action";
-	deleteUrl.setParameter("mvcPath", strutsPath);
+	PortletURL deleteUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+		themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	deleteUrl.setParameter("CMD","deleteProductAssociation");
 	deleteUrl.setParameter("planrecId","ServiceOption");
 	deleteUrl.setParameter("ENTITY",PlanServiceOptions.class.getName());
+	
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "services_WAR_productcatalog");
+	
+	PortletURL editURL = PortletURLFactoryUtil.create(request, "services_WAR_productcatalog", plidVal, PortletRequest.RENDER_PHASE);
+	editURL.setParameter("mvcPath", "/services/services_update360.jsp");
+	editURL.setParameter("CMD", "update360");
+	editURL.setParameter("recId", "recIdValue");
+	editURL.setParameter("ENTITY", Services.class.getName());
+	editURL.setWindowState(LiferayWindowState.NORMAL);
+	
+	PortletURL editURL1 = PortletURLFactoryUtil.create(request, "services_WAR_productcatalog", plidVal, PortletRequest.RENDER_PHASE);
+	editURL1.setParameter("mvcPath", "/serviceOptions/servicescost_update.jsp");
+	editURL1.setParameter("CMD", "update");
+	editURL1.setParameter("recId", "recIdValue");
+	editURL1.setParameter("serviceIndex", "serviceIndexValue");
+	editURL1.setParameter("isOptionAddEvent", "1");
+	editURL1.setParameter("ENTITY", ServiceOptions.class.getName());
+	editURL1.setWindowState(LiferayWindowState.NORMAL);
+	
+    PortletURL editURL2 = PortletURLFactoryUtil.create(request, "services_WAR_productcatalog", plidVal, PortletRequest.RENDER_PHASE);
+	editURL2.setParameter("mvcPath", "/serviceOptions/servicecost_form_360.jsp");
+	editURL2.setParameter("CMD", "form360");
+	editURL2.setParameter("pIndex", "pIndexValue");
+	editURL2.setParameter("serviceName", "");
+	editURL2.setParameter("serviceIndex", "-1");
+	editURL2.setParameter("isOptionAddEvent", "1");
+	editURL2.setParameter("plan360", "back");
+	editURL2.setParameter("ENTITY", ServiceOptions.class.getName());
+	editURL2.setWindowState(LiferayWindowState.POP_UP);
+	
  %>
-
-
 <script type="text/javascript">
 
 	function getEditUrl(pKey)
 	{
-		var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("NORMAL");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "services_WAR_productcatalog5231")%>');
-		urledit.setPortletId('services_WAR_productcatalog5231');
-		urledit.setParameter("CMD","update360");
-		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/services_action");
-		urledit.setParameter("ENTITY",'<%=Services.class.getName()%>');
-		urledit.setParameter("recId",pKey);
-		window.open(urledit, '_blank');
+		var url='<%=editURL%>';
+		url = url.replace("recIdValue",pKey);
+		window.open(url, '_blank');
 	}
 	
 	function getEditUrl1(pKey,serviceIndex)
 	{
-	    var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("NORMAL");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "services_WAR_productcatalog5231")%>');
-		urledit.setPortletId('services_WAR_productcatalog5231');
-		urledit.setParameter("CMD","update");
-		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/servicescost_action");
-		urledit.setParameter("ENTITY",'<%=ServiceOptions.class.getName()%>');
-		urledit.setParameter("recId",pKey);
-		urledit.setParameter("serviceIndex",serviceIndex);
-		urledit.setParameter("isOptionAddEvent","1");
-		//window.location=urledit;
-		window.open(urledit, '_blank');
+		var url='<%=editURL1%>';
+		url = url.replace("recIdValue",pKey);
+		url = url.replace("serviceIndexValue",serviceIndex);
+		window.open(url, '_blank');
 	}
 
-	function getServiceOptionCreatePageUrl(){
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setWindowState("exclusive");
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "services_WAR_productcatalog5231")%>');
-		url.setPortletId('services_WAR_productcatalog5231');
-		url.setParameter("CMD","form360");
-		url.setPortletMode("view");
-		url.setParameter("mvcPath","/ase/servicescost_action");
-		url.setParameter("ENTITY",'<%=ServiceOptions.class.getName()%>');
-		url.setParameter("serviceName","");
-		url.setParameter("serviceIndex","-1");
-		url.setParameter("isOptionAddEvent","1");
-		url.setParameter("plan360", "back");
-		url.setParameter("pIndex",$('#planIndex').val());
-		displayPage(url.toString(), 'serviceOptionCreatePageHolder', 'onServiceOptionCreatePageUrlSuccess');
+	function getServiceOptionCreatePageUrl()
+	{
+		var url='<%=editURL2%>';
+		url = url.replace("pIndexValue",$('#planIndex').val());
+		displayPage(url, 'serviceOptionCreatePageHolder', 'onServiceOptionCreatePageUrlSuccess');
 	}
 	
 	function onServiceOptionCreatePageUrlSuccess(data){
@@ -102,7 +89,7 @@
 		url.setParameter("CMD","assasoisiatedServiceOptions");
 		url.setPortletMode("view");
 		url.setParameter('recId',"<%=request.getParameter("planrecId")%>");
-		url.setParameter("mvcPath","/ase/products_action");
+		url.setParameter("struts_action","/ase/products_action");
 		return url;
 	}
 
@@ -111,9 +98,10 @@
 		$('#serviceName').html($('#serviceNameId').text());
 		$('#serviceIndex').val($('#serviceIndexhiddenId').val());
 		$('#serviceOptionName').html(data.entity.ServiceOptionName);
-		$('#serviceOptionIndex').val(data.entity.ServiceOptionIndex);
+ 		$('#serviceOptionIndex').val(data.entity.ServiceOptionIndex);
 		$("#serviceOptionCreatePageHolder").html("");
-		oTablePlanServicesCost.draw(true);	   
+		oTablePlanServicesCost.draw(true);
+		$('#collapseThree').collapse('hide');
 	}
 
 	function bindBackButton(result)
@@ -138,12 +126,15 @@
 		oTablePlanServicesCost.draw(true);
 	}
 
+	var onSuccessCallBack = function(data){
+		showSuccessAlert('#assosiatedServicesHolder', '<liferay-ui:message key="deleteProductAssociation_SUCCESS"/>');
+	}
 
 	function dissacisateServiceOptions()
 	{
 		$('#resultMessage').hide();
 		var count=getCheckedcount();
-		confirmDelRecords('delmultiple', '<%=deleteUrl.toString()%>',oTablePlanServicesCost,' ',count +' Record(s) selected. Are you sure to disassociate?','json');
+		confirmDelRecords('delmultiple', '<%=deleteUrl.toString()%>',oTablePlanServicesCost,' ',count +' Record(s) selected. Are you sure to disassociate?','json','deleteItem','check',false,onSuccessCallBack);
 		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
 		oTableDisPlanServicesCost.draw(true);
 		oTablePlanServicesCost.draw(true);
@@ -164,119 +155,123 @@
 		return checkedCount;
 	}
 	
-	function pushfunction(searchFormId,aoData)
+	function pushfunction(formId, data)
 	{
 		var planindex=$('#planIndex').val();
 		if(planindex != '')
 		{
-			aoData.push({ 'name':'appFilter','value':'table.planserviceoptions.planIndex:'+planindex});
+			data['appFilter']="table.planserviceoptions.planIndex:"+ planindex;
 		}
 	}
   
-
 	jQuery(document).ready(function() 
 	{
-		jQuery("#accordion").accordion({
-			header : 'h5',
-			autoHeight : false,
-			collapsible: true,
-		});
-		
-	    $('#openfirst').click( function ()
+		$('#openfirst').click( function ()
 		{
-	        $('#accordion').accordion('activate',1);
-	    });
-	 
+			$('#collapseTwo').collapse('show');
+		});
 		$('#load-serviceOptioncreatePage').click( function ()
-	    {
-	        $('#accordion').accordion('activate',2);
+		{
 			getServiceOptionCreatePageUrl();
-	    });
-		$("#load-serviceList").click(function(){
+			$('#collapseThree').collapse('show');
+		});
+		$("#createAssociate_ServiceOptions").click(function()
+		{		
 			getServiceOptionCreatePageUrl();
 		});
 	});
 </script>
+<alepo-core:div class="card">
+	<alepo-core:div class="alepo-card-body">
+		<alepo-core:div class="accordion" id="alepo-serviceoptions-accordion">
+	 
+			<alepo-core:div class="card">
+				<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="associated_ServiceOptions">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+						<liferay-ui:message key="AssociatedServices_LIST"/>
+					</a>
+				</alepo-core:div>
+				<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-serviceoptions-accordion">
+					<alepo-core:div class="card-body">
+						<div id="assosiatedServicesHolder">
+							<alepo-datatable:datatable tableIdentifier="oTablePlanServicesCost"
+								datatableColumns="
+								  checkbox,
+								  table.planserviceoptions.planserviceoptionindex,
+								  table.services.serviceIndex,
+								  table.planserviceoptions.planindex,
+								  table.serviceoptions.serviceOptionIndex,
+								  table.services.serviceName,
+								  table.services.serviceDisplayName,
+								  table.serviceoptions.serviceoptionname,
+								  table.serviceoptions.serviceoptiondisplayname,
+								  table.serviceoptions.description"
+								queryId="plansServices.list"
+								deleteVisible="false"
+								languageKeyPrefix=""
+								entityClass="<%=ServiceOptions.class.getName() %>"
+								processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+								sAjaxSource="<%=cleanResourceURL.toString() %>"
+								hidddenColumnsIndex="1,2,3,4,6,8"
+								beforecallbackfunction="pushfunction"
+								addVisible="false">
+								
+								<actionHTML>
+									   <label  id="resultMessage" style="display:none" > Association done successfully </label>
+										<input id="load-serviceOptioncreatePage" class="add-button float-right" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>'/>
+										<input id="openfirst" type="Button" class="add-button float-right" value='<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>'/>					   
+										<input  class="delete-button float-right" id="oTablePlanServicesCost_delete-button" type="Button" style="display: none;"  value='<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>' onclick="dissacisateServiceOptions();"/>
+								</actionHTML>
+								
+								<fnrender columnIndex="2"> 
+									return row['serviceIndex'];
+								</fnrender>
 
-<div id="accordion">
-	<div id="content-panel">
-		<h5 class="portlet-msg-accordian"><a href="#"><liferay-ui:message key="AssociatedServices_LIST"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content">   	
-			<div id="assosiatedServicesHolder">
-				<alepo-datatable:datatable tableIdentifier="oTablePlanServicesCost"
-					datatableColumns="
-					  table.planserviceoptions.planserviceoptionindex,
-					  table.services.serviceIndex,
-					  table.planserviceoptions.planindex,
-					  table.serviceoptions.serviceOptionIndex,
-					  table.services.serviceName,
-					  table.services.serviceDisplayName,
-					  table.serviceoptions.serviceoptionname,
-					  table.serviceoptions.serviceoptiondisplayname,
-					  table.serviceoptions.description,
 
-					  checkbox"			  
-					queryId="plansServices.list"
-					deleteVisible="false"
-					languageKeyPrefix="AssociatedServices"
-					entityClass="<%=ServiceOptions.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-					hidddenColumnsIndex="0,1,2,3,5,7"
-					beforecallbackfunction="pushfunction"
-					addVisible="false">
-					
-					<actionHTML>
-						   <label  id="resultMessage" style="display:none" > Association done successfully </label>
-							<input id="openfirst" type="Button" value='<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>'/>
-							<input id="load-serviceOptioncreatePage" class="add-button" type="Button" value='<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>'/>
-						   <input  class="delete-button" id="delete1" type="Button" style="display: none;"  value='<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>' onclick="dissacisateServiceOptions();"/>
-					</actionHTML>
-					<searchColumnCriterias columnName="table.services.serviceIndex">
-						eq=Is,ge=Greater Than Equals,le=Less Than Equals
-					</searchColumnCriterias>
-			
-					<searchColumnCriterias columnName="table.planserviceoptions.planserviceoptionindex">
-						eq=Is,ge=Greater Than Equals,le=Less Than Equals
-					</searchColumnCriterias>
-			
-					<searchColumnCriterias columnName="table.planserviceoptions.planindex">
-						eq=Is,ge=Greater Than Equals,le=Less Than Equals
-					</searchColumnCriterias>
-			
-					<searchColumnCriterias columnName="table.serviceOptions.serviceOptionIndex">
-						eq=Is,ge=Greater Than Equals,le=Less Than Equals
-					</searchColumnCriterias>
-			
-				
-					
-					<fnrender columnIndex="1"> 
-						return row[1];
-					</fnrender>
-				
-					<fnrender columnIndex="4"> 
-						return '<a href="javascript:;;" onclick=getEditUrl("'+row[1]+'") >'+row[4]+'</a>';
-					</fnrender>	
-			
-					<fnrender columnIndex="6"> 
-						return '<div id="'+row[0]+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row[3]+'","'+row[1]+'")>'+(row[6])+'</a></div>';
-					</fnrender>	
-			
-					<fnrender columnIndex="9"> 
+								<fnrender columnIndex="5"> 
+									return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") >'+row['serviceName']+'</a>';
+								</fnrender>	
 						
-						return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row[0] + '"' + ' onClick="checkAllRev();" />';
-					</fnrender>	
-				</alepo-datatable:datatable>
-			</div> 
-		</div>
-		<h5 class="portlet-msg-accordian"><a href="#" id="load-serviceOption-listPage"><liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content">
-			<jsp:include page="disassosiated_serviceoptions.jsp"/>
-		</div>    	
-		<h5 class="portlet-msg-accordian"><a href="#" id="load-serviceList"><liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content" id="open1" style="display:none;">
-			<div id="serviceOptionCreatePageHolder"> </div>
-		</div>
-	</div>
-</div>
+								<fnrender columnIndex="6"> 
+									return '<div id="'+row['planserviceoptionindex']+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")>'+(row['serviceoptionname'])+'</a></div>';
+								</fnrender>	
+						
+					
+								<fnrender columnIndex="0"> 
+									return '<input type="checkbox" name="deleteItem" value="'+ row['planserviceoptionindex'] + '" onClick="checkAllRev(\'deleteItem\',\'check\',\'oTablePlanServicesCost_delete-button\',\'oTablePlanServicesCost-table\');" />';
+								</fnrender>	
+							</alepo-datatable:datatable>
+						</div> 
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		
+			<alepo-core:div class="card">
+				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" id="disassociated_ServiceOptions">
+					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+						<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_SERVICEOPTION"/>
+					</a>
+				</alepo-core:div>
+				<alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-serviceoptions-accordion">
+					<alepo-core:div class="card-body">
+						<jsp:include page="disassosiated_serviceoptions.jsp" />
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		
+			<alepo-core:div class="card">
+				<alepo-core:div class="alepo-accordion-header card-header collapsed" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" id="createAssociate_ServiceOptions">
+					<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+						<liferay-ui:message key="ASSOSIATE_NEW_SERVICEOPTION"/>
+					</a>
+				</alepo-core:div>
+				<alepo-core:div id="collapseThree" class="collapse" data-parent="#alepo-serviceoptions-accordion">
+					<alepo-core:div class="card-body">
+						<alepo-core:div id="serviceOptionCreatePageHolder"> </alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+			
+		</alepo-core:div>
+	</alepo-core:div>
+</alepo-core:div>

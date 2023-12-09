@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <jsp:include page="serviceparameters.js.jsp"></jsp:include>
 <%	
@@ -38,36 +29,54 @@
 	logger.debug("serviceIndex+++++++++++++++++++++++++++++"+serviceIndex);
 	logger.debug("serviceOption index +++++++ :::::::"+request.getParameter("recId"));
 	String strutsPath = "/ase/services_action";
-	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
 
-    String serviceparamsStrutsPath = "/ase/servicesparameters_action";
-    actionURL.setParameter("mvcPath", serviceparamsStrutsPath);
 	actionURL.setParameter("CMD","deleteOverrideServiceParameter");
 	actionURL.setParameter("deletOverride","deletOverride");
 	actionURL.setParameter("ENTITY",ServiceParameters.class.getName());
 
 	PortletURL overrideURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	overrideURL.setParameter("mvcPath", "/ase/services_action");
+	overrideURL.setParameter("mvcPath", "/serviceparameters/serviceparameters_form.jsp");
 	overrideURL.setParameter("CMD", "edit");
-	overrideURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	overrideURL.setParameter("override", "true");
+	overrideURL.setWindowState(LiferayWindowState.POP_UP);
 
 	
 	PortletURL overrideUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	overrideUpdateURL.setParameter("mvcPath", "/ase/services_action");
+	overrideUpdateURL.setParameter("mvcPath", "/serviceparameters/serviceparameters_form.jsp");
 	overrideUpdateURL.setParameter("CMD", "edit");
 	overrideUpdateURL.setParameter("isParameterUpdateEvent","1");
-	overrideUpdateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	overrideUpdateURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	int countColumn=0;
     int countColumns=1;
     
 %>
 <script type="text/javascript">
+
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableServiceParameters-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableServiceParameters.row(tr);
+
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(getTable(row.data())).show();
+			tr.addClass('shown');
+			loadDataTable(row.data());
+		}
+	});
+});
+
 	function getUpdateUrl(recordId,serviceOptionIndex){
-		var url = '<%=overrideUpdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ recordId+'&serviceOptionIndex='+serviceOptionIndex;		
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url);
+		var optionIndex  = $('#serviceOptionIndex').val();
+		var url = '<%=overrideUpdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ recordId+'&serviceOptionIndex='+optionIndex+'&serviceIndex=<%=serviceIndex%>';		
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '600');
 	}
-	<%%>
 	function getDeleteUrl(serviceParameterIndex){			
 		deleteOverridenParameter(serviceParameterIndex,function(error,data){
 			if(error){
@@ -93,21 +102,26 @@
 		});
 	}
 	function getOverrideUrl(serviceParameterIndex,serviceOptionIndex){
-		var url = '<%=overrideURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceOptionIndex='+serviceOptionIndex+'&override=true';
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url);
+		var optionIndex  = $('#serviceOptionIndex').val();
+		var url = '<%=overrideURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceOptionIndex='+optionIndex+'&override=true&serviceIndex=<%=serviceIndex%>';
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url,'800','500');
 	}
-	function testpush(searchFormId,aoData){
+	function testpush(formId, data){
 	          var serviceOptionindex=$('#serviceOptionIndex').val();
 			  <%if(request.getParameter("recId")==null){%>
-			   aoData.push({ 'name': 'replaceValues','value':'SERVICEINDEX='+'<%=serviceIndex%>'+','+'SERVICEOPTIONINDEX='+serviceOptionindex});
+			   
+			   data['replaceValues']='SERVICEINDEX='+'<%=serviceIndex%>'+','+'SERVICEOPTIONINDEX='+serviceOptionindex;
+			   
 			   <%}else{%>
-			   aoData.push({ 'name': 'replaceValues','value':'SERVICEINDEX='+'<%=serviceIndex%>'+','+'SERVICEOPTIONINDEX='+'<%=request.getParameter("recId")%>'});
+			   
+			   data['replaceValues']='SERVICEINDEX='+'<%=serviceIndex%>'+','+'SERVICEOPTIONINDEX='+'<%=request.getParameter("recId")%>';
+
 			   <%}%>
 	}
 	
-	function getTable(sIndex){
+	function getTable(row){
 		var str ="";
-		str = str+"<table id='alepo-parametermapping-table-"+sIndex+"' class='display' >";
+		str = str+"<table id='alepo-parametermapping-table-"+ row['serviceParameterIndex'] +"' class='display' >";
 		str = str+"<thead>";
 		str = str+"	<tr class='portlet-section-header results-header'>";
 		str = str+"<th>";
@@ -124,64 +138,62 @@
 		str = str+"</table>";
 		return str;
 	}
-	function loadDataTable(sIndex){
-		var oTableParameterMapping;
-		var searchColumnsChild='';
-		var searchValuesChild='';
-		var searchConditionsChild='';
-		//code to start data Table
+	
+	function loadDataTable(row){
 		
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableParameterMapping = jQuery('#alepo-parametermapping-table-'+sIndex+'').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				$("#delete-button").css('display', 'none');
-				aoData.push( 
-						{ "name": "processorType", 	"value": '<%=SQLTableAjaxProcessor.class.getName()%>' },
-						{ "name": "queryId",		"value": "ALLPARAMETERMAPPING.QUERY"},
-						{ "name" : "appFilter", 	"value": 'table.sp.serviceparameterindex:'+sIndex}
-						);
-				jQuery.getJSON( sSource, aoData, function (json) { 
-				
-					fnCallback(json);
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'rRt',
-			"iDisplayLength":1000,
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"aoColumnDefs": [
-							{"sName" : "table.mapping.PROVISIONINGTARGETNAME", "bVisible": true, "bSortable": true ,"aTargets": [ 0 ]},
-							{"sName" : "table.mapping.TARGETPARAMETERNAME", "bVisible": true, "bSortable": true ,"aTargets": [ 1 ]},
-							{"sName" : "table.mapping.SERVICEOPTIONNAME", "bVisible": true, "bSortable": true ,"aTargets": [ 2 ]}
-				     		]
-		});
-		// code end to populate dataTable
+		oTableParameterMapping = jQuery('#alepo-parametermapping-table-'+row['serviceParameterIndex']).DataTable({
+	        'processing': true,
+	        'serverSide': true,
+	        'colReorder': true,
+	        'pagingType': 'full_numbers',
+	        'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
+	        'autoWidth': false,
+	        'sTaglibTable': 'true',
+	        'ajax': {
+	            'url': '<%=cleanResourceURL.toString()%>',
+	            'type': 'POST',
+	            'data': function(data, callback) {
+	            	console.log('data:',data);
+	                data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
+	                data['queryId'] = 'ALLPARAMETERMAPPING.QUERY';
+	                data['appFilter'] = 'table.sp.serviceparameterindex:'+row['serviceParameterIndex'];
+	                return data;
+	            }
+	        },
+	        'drawCallback': function(settings) {
+	            var api = this.api();
+	        },
+	        'columnDefs': [{
+	            'targets': 0,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 1,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 2,
+	            'visible': true,
+	            'orderable': true
+	        }],
+			'columns': [{
+	            'data': 'PROVISIONINGTARGETNAME',
+	            'name': 'table.mapping.PROVISIONINGTARGETNAME',
+	            'title': 'mapping_PROVISIONINGTARGETNAME'
+	        },
+	        {
+	            'data': 'TARGETPARAMETERNAME',
+	            'name': 'table.mapping.TARGETPARAMETERNAME',
+	            'title': 'mapping_TARGETPARAMETERNAME'
+	        },
+	        {
+	            'data': 'SERVICEOPTIONNAME',
+	            'name': 'table.mapping.SERVICEOPTIONNAME',
+	            'title': 'mapping_SERVICEOPTIONNAME',
+	        }]
+	    });
 	}
 	
-	function details(obj,sIndex){
-		var nTr = obj.parentNode.parentNode;
-       if ( obj.src.match('minus') )
-       {
-           /* This row is already open - close it */
-           obj.src = "/wintersky-theme/images/ase/plus.png";
-           oTableServiceParameters.fnClose( nTr );
-           var aData = oTableServiceParameters.fnGetData( nTr );
-       }
-       else
-       {
-           obj.src = "/wintersky-theme/images/ase/minus.png";
-           var aData = oTableServiceParameters.fnGetData( nTr );
-           oTableServiceParameters.fnOpen( nTr, getTable(sIndex), 'details' );
-		   loadDataTable(sIndex);
-       }
-	}
 </script>
     	
 	<alepo-datatable:datatable tableIdentifier="oTableServiceParameters"
@@ -198,7 +210,8 @@
 			  table.SER.displayType,
 			  table.SER.validation,
 			  table.SER.serviceOptionIndex,
-			  Override"   
+			  Override,
+			  null"   
 
 	queryId="SERVICEPARAM.LIST"
 	deleteVisible="false"
@@ -206,11 +219,12 @@
     languageKeyPrefix="ServiceParameters"
     entityClass="<%=ServiceParameters.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	beforecallbackfunction="testpush"
-	addVisible="false" >
-	
+	addVisible="false"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
+
 	<searchColumnCriterias columnName="table.SER.serviceParameterIndex">
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
@@ -222,24 +236,27 @@
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 	
-	<fnrender columnIndex="2"> 
-		return row[2];
+	<fnrender columnIndex="3"> 
+		return row[3];
 	</fnrender>	
 	<fnrender columnIndex="6"> 
-		return serviceParameterAccessModeArray[row[6]];
+		return serviceParameterAccessModeArray[row['accessMode']];
     </fnrender>	
 	<fnrender columnIndex="12"> 
-        var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(row[0])+'"  />';
-							    		if(row[11] != 0){
-										return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row[0]+'","'+row[11]+'") >Update</a>/' 
-											+ '' 
-											+ '<a href="javascript: ;;" onclick="return getDeleteUrl('+row[0]+')" >Delete</a>'
-											+ checkboxHtml ;
-										}else{
-										return '<a href="javascript: ;;" class="override" onclick=getOverrideUrl("'+row[0]+'","'+row[11]+'") >Override</a>';
-										}
+		var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(row['serviceParameterIndex'])+'"  />';
+   		if(row['serviceOptionIndex'] != 0)
+   		{
+			return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'","'+row['serviceOptionIndex']+'") >Update</a>/' 
+				+ '' 
+				+ '<a href="javascript: ;;" onclick="return getDeleteUrl('+row['serviceParameterIndex']+')" >Delete</a>'
+				+ checkboxHtml ;
+		}
+		else
+		{
+			return '<a href="javascript: ;;" class="override" onclick=getOverrideUrl("'+row['serviceParameterIndex']+'","'+row['serviceOptionIndex']+'") >Override</a>';
+		}
     </fnrender>	
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="2"> 
 			return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')" />';
 	</fnrender>	
 </alepo-datatable:datatable>		

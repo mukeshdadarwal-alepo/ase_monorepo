@@ -1,44 +1,44 @@
-
-
-
-
-
 <%@include file="../init.jsp" %>
+
 <% 
 	
 	String planrecId =request.getParameter("planrecId");
 	request.setAttribute("planrecId",planrecId);
 	String serviceCosts= request.getParameter("callFrom");
-	Plan products=PlanLocalServiceUtil.getPlan(Long.parseLong(planrecId));
+	Plan products = PlanLocalServiceUtil.getPlan(Long.parseLong(planrecId));
 	String productsName=products.getPlanName();
 	
 %>
 <label id="PlanNameup">Plan: <%=productsName%></label>
 <br/><br/>
-<liferay-ui:tabs names="Plan,AVAILABLE_WITH_SERVICEOPTION,AVAILABLE_CONTRACT_WITH_PLAN" refresh="false">
-	<liferay-ui:section>
-		<jsp:include page="products_form.jsp"  >
-			 <jsp:param name="CMD" value="edit" /> 
+
+	<alepo-core:div  id="alepo-liferay-tabs">
+	<liferay-ui:tabs names="Plan,AVAILABLE_WITH_SERVICEOPTION,AVAILABLE_CONTRACT_WITH_PLAN" refresh="false">
+		<liferay-ui:section>
+			<jsp:include page="/products/products_form.jsp"  >
+				 <jsp:param name="CMD" value="edit" /> 
+				 <jsp:param name="planrecId" value="<%=planrecId %>" /> 
+			</jsp:include>
+		</liferay-ui:section>
+		<liferay-ui:section>
+		<jsp:include page="/products/360/assosiated_serviceoptions.jsp">
 			 <jsp:param name="planrecId" value="<%=planrecId %>" /> 
 		</jsp:include>
-	</liferay-ui:section>
-	<liferay-ui:section>
-	<jsp:include page="360/assosiated_serviceoptions.jsp">
-		 <jsp:param name="planrecId" value="<%=planrecId %>" /> 
-	</jsp:include>
-	</liferay-ui:section>
-	<%-- <liferay-ui:section>
-		<jsp:include page="planindicator/planindicator_edit.jsp">
-			<jsp:param name="CMD" value="edit" />
-			<jsp:param name="recId" value="<%=planrecId %>" />
-		</jsp:include>
-	</liferay-ui:section> --%>
-	<liferay-ui:section>
+		</liferay-ui:section>
+		<%-- <liferay-ui:section>
+			<jsp:include page="planindicator/planindicator_edit.jsp">
+				<jsp:param name="CMD" value="edit" />
+				<jsp:param name="recId" value="<%=planrecId %>" />
+			</jsp:include>
+		</liferay-ui:section> --%>
+		<liferay-ui:section>
 		<jsp:include page="360/associated_contract.jsp">
 			 <jsp:param name="planrecId" value="<%=planrecId%>"/>
 		</jsp:include>
 	</liferay-ui:section>
-</liferay-ui:tabs>
+	</liferay-ui:tabs>
+	</alepo-core:div>
+
 
 <script type="text/javascript">
 jQuery(document).ready(function() {

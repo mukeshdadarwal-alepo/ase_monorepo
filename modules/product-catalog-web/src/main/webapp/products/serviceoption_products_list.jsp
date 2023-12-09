@@ -11,54 +11,40 @@
 <%@ include file="../init.jsp"%>
 
 <%
-	String strutsPath = "/ase/products_action";
-	String checkBox1 = "<input type='checkbox' name='checkProducts' onClick=" + "checkAll(this,'productIndex','assosiateProduct-button');></input>";
 	PortletURL assosiatePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	assosiatePlanURL.setParameter("mvcPath", strutsPath);
 	assosiatePlanURL.setParameter("CMD", "assoicateService");
 	assosiatePlanURL.setParameter("serviceOptionIndex","SERVICE_OPTION_INDEX");
 	assosiatePlanURL.setParameter("ENTITY",PlanServiceOptions.class.getName());
 	List<BillingPolicy> accountTypesList=BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
 	
 	
-	PortletURL actionURLAjax = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLAjax.setParameter("mvcPath","/ase/products_tag");
-	actionURLAjax.setParameter("CMD","ajaxcall");
-	actionURLAjax.setParameter("planIndex","test");
-	
 	DynamicQuery query = TagsAndTokensLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("type").eq(0));
     List<TagsAndTokens> tagsandtokensList = (List) TagsAndTokensLocalServiceUtil.dynamicQuery(query); 
-	
-	boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
 	
 	String serviceOptionIndex="-1";
 	if(request.getParameter("serviceOptionIndex")!=null && !request.getParameter("serviceOptionIndex").equals("")){
 		serviceOptionIndex=(String)request.getParameter("serviceOptionIndex");
 	}
 	
-		
+	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/products");
+	PortletURL openPlan = PortletURLFactoryUtil.create(request, "Products_WAR_productcatalog", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	openPlan.setParameter("mvcPath", "/products/products_edit_360.jsp");
+	openPlan.setParameter("CMD", "360edit");
+	openPlan.setParameter("ENTITY", Plan.class.getName());
+	openPlan.setParameter("planrecId", "planrecIdVal");
+	openPlan.setWindowState(LiferayWindowState.NORMAL);
+	
 %>
-
-
-
-
 
 <script type="text/javascript">
 	
 
 	function getEditUrl(pKey)
 	{
-		
-		var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("NORMAL");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Products_WAR_productcatalog5231")%>');
-		urledit.setPortletId('Products_WAR_productcatalog5231');
-		urledit.setParameter("CMD","360edit");
-		urledit.setPortletMode("edit");
-		urledit.setParameter("mvcPath","/ase/products_action");
-		urledit.setParameter("ENTITY",'<%=Plan.class.getName()%>');
-		urledit.setParameter("planrecId",pKey);
-		window.open(urledit, '_blank');
+		var url="<%= openPlan %>";
+		url=url.replace('planrecIdVal',pKey);
+		window.open(url, '_blank');
+		return url;	
 	}
 	
 	
@@ -82,21 +68,41 @@ function getAccountName(accountIndex)
 	 serviceOptionName=$('[name=<portlet:namespace/>serviceOptionName]').val();
 	var actionUrl = "<%=assosiatePlanURL%>".replace("SERVICE_OPTION_INDEX",$("#serviceOptionIndex").val());
 	
-	function onSuccessExecute(data){
-	     backResultTest(data);
-		$('.backOnReload').click();
+	function pushnew(formId, data)
+	{
+	          var serviceOptionindex=$('#serviceOptionIndex').val();
+			  if(serviceOptionindex!='')
+			  {
+			   data['replaceValues']='serviceOptionIndex='+serviceOptionindex;
+			  }
 	}
 	
-	function pushnew(searchFormId,aoData){
-	          var serviceOptionindex=$('#serviceOptionIndex').val();
-			  if(serviceOptionindex!=''){
-			   aoData.push({ 'name':'replaceValues','value':'serviceOptionIndex='+serviceOptionindex});
-			   }
+	var onSuccessCallBack = function(data){
+		showSuccessAlert('', '<liferay-ui:message key="assoicateService_GenericAction_RECORD_DELETED_SUCCESSFULLY"/>');
+		backButton();
+	}
+
+	function associatePlan()
+	{
+		confirmDelRecords('delmultiple', actionUrl, oTablePlanNotAssosiated,'#oTablePlanNotAssosiated-list','Are you sure to associate this plan to Service name:'+serviceName+ 
+				' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check',false,onSuccessCallBack);
+		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
+		oTablePlanNotAssosiated.draw(true);
+	}
+	
+	function backButton(){
+		$("#planservicescostHolder").show();
+		$(".cancel-button").show();
+		$("#planCreatePageHolder").html("");
+		$("#planCreatePageHolder").hide();
+		$("#planListPageHolder").hide("");
+		$("#delete-button").hide();
 	}
 	
 </script>
 	<alepo-datatable:datatable tableIdentifier="oTablePlanNotAssosiated"
 			datatableColumns="
+			  checkbox,
 			  table.Plans.planIndex,
 			  table.Plans.planName,
 		      table.Plans.description,
@@ -104,8 +110,7 @@ function getAccountName(accountIndex)
 			  table.plans.autoApprove,
 			  table.BillingPolicies.isPrepaid,
 			  [d]table.plans.startDate,
-			  [d]table.plans.endDate,
-			  checkbox"			  
+			  [d]table.plans.endDate"			  
 			
 			searchColumns="
 	        table.Plans.planName,
@@ -117,17 +122,20 @@ function getAccountName(accountIndex)
 			queryId="productsNotAssosiatedWithServiceOptions.list"
 			deleteVisible="false"
 			languageKeyPrefix="productsNotAssosiated"
+			deleteKeyColumnIndex="1"
+    		linkColumnIndex="2"
 			entityClass="<%=Plan.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 			beforecallbackfunction="pushnew"
-			hidddenColumnsIndex="0,2,3"
-			addVisible="false">
+			hidddenColumnsIndex="1,3,4"
+			addVisible="false"
+			sortedColumnIndex="2"
+			aaSorting="[[2,'asc']]"
+			sAjaxSource="<%=cleanResourceURL.toString() %>">
 			<actionHTML>
-				<input id="assosiateProduct-button" class="delete-button" type="Button"
+				<input id="oTablePlanNotAssosiated_delete-button" class="delete-button float-right" type="Button"
 						value="<liferay-ui:message key="ASSOSIATE_WITH_SERVICEOPTION"/>"
-						onClick="javascript: confirmDelRecords('delmultiple', actionUrl,oTableDisPlanServicesCost,'#oTableDisPlanServicesCost-list','Are you sure to associate this plan to Service name:'+serviceName+ ' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check');" style="display: none;" />
+						onClick="associatePlan();" style="display: none;" />
 			</actionHTML>
 			<searchColumnCriterias columnName="table.Plans.planIndex">
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -143,7 +151,7 @@ function getAccountName(accountIndex)
 				for (Object obj : accountTypesList) 
 				{
 				    BillingPolicy accountTypesObj = (BillingPolicy) obj;
-					String key=accountTypesObj.getBillingPolicyIndex().toString();
+					String key=Long.toString(accountTypesObj.getBillingPolicyIndex());
 					String value=accountTypesObj.getBillingPolicyName();
 				 count++;
 				%>
@@ -175,17 +183,17 @@ function getAccountName(accountIndex)
 	
 		
 		
-			<fnrender columnIndex="1"> 
-				return '<a href="javascript:;;" onclick=getEditUrl("'+row[0]+'") >'+row[1]+'</a>';
+			<fnrender columnIndex="2"> 
+				return '<a href="javascript:;;" onclick=getEditUrl("'+row['planIndex']+'") >'+row['planName']+'</a>';
 			</fnrender>	
 	
-			<fnrender columnIndex="3"> 
-				return getAccountName(row[3]);
+			<fnrender columnIndex="4"> 
+				return getAccountName(row['billingPolicyIndex']);
 			</fnrender>	
 
 			
-			<fnrender columnIndex="8"> 
-				return "<input type='checkbox' name='productIndex'" +  " value='"+ row[0] + "'" + " onClick=\"checkAllRev('productIndex', 'check','assosiateProduct-button');\" />";
+			<fnrender columnIndex="0"> 
+				return "<input type='checkbox' name='productIndex'" +  " value='"+ row['planIndex'] + "'" + " onClick=\"checkAllRev('productIndex', 'check','oTablePlanNotAssosiated_delete-button','oTablePlanNotAssosiated-table');\" />";
 			</fnrender>	
 			
 			
@@ -205,6 +213,16 @@ function getAccountName(accountIndex)
 				}
 			</fnrender>			
 		</alepo-datatable:datatable>		
-<div id="actions">
-<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backOnReload"/>
-</div>
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backButton" onclick="backButton();"/>
+</alepo-core:div>
+<style>
+.crudform label{
+	color: #272833 !important; 
+    font-size: 0.875rem !important;
+    margin-bottom: 0.25rem !important;
+    max-width: 100% !important;
+    word-wrap: break-word !important;
+	display: inline-block !important;
+}
+</style>

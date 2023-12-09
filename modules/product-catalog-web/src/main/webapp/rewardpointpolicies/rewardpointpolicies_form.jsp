@@ -1,12 +1,6 @@
-
-
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	
-
-	String struts_path = "/ase/rewardpointpolicies_action";
-	actionURL.setParameter("mvcPath", struts_path);
 	actionURL.setParameter("CMD", "addRewardPointPolicies");
 	actionURL.setParameter("ENTITY", RewardPointPolicies.class.getName());
 
@@ -16,7 +10,6 @@
     
 	try
 	{
-		
 	  planList = PlanLocalServiceUtil.getAllNonConfigRewordPolicyPlans();
 	}
 	catch(Exception e)
@@ -36,47 +29,50 @@
 		
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
+	
+	function navigateToList()
+	{
+		location.href='<%=renderURL.toString()%>';
+	}
 </script>
+<alepo-core:div class="card">
 <form id="alepo-RewardPointPolicy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<fieldset>
-		<br/>
-		<br/>
-		<table class="taglib-search-iterator" style="width:40%">
-			<alepo-core:tr dependson="planIndex">
-				<alepo-core:td>
-						<label><alepo-core:message key="REWARDPOINTPOLICY_PlanName" dependson="planIndex"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:select name="planIndex">
-						<option value=""> None </option>
-						<c:forEach items="${planList}" var="plan">
-							<option value="${plan.planIndex}">${plan.planName}</option>
-						</c:forEach>
-					</alepo-core:select>
-				</alepo-core:td>
-				<alepo-core:td colspan="2">&nbsp;</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="rewardPoints">
-				<alepo-core:td dependson="rewardPoints" >
-						<label><alepo-core:message key="REWARDPOINTPOLICY_rewardPoints" dependson="rewardPoints"/></label>
-				</alepo-core:td>
-				<alepo-core:td dependson="rewardPoints" style="width:30%">
-					<alepo-core:input type="text" name="rewardPoints" size="25" id="rewardPoints" class="rewardPoints digits" ></alepo-core:input>
-				</alepo-core:td>
-			   <alepo-core:td>=</alepo-core:td>
-				<alepo-core:td dependson="amount">
-					<span>${currencySymbol}&nbsp;</span><alepo-core:input type="text" name="amount" size="25" id="amount" class="amount RegularExpression" expression="^\d*\.?([0-9]+)?$" ></alepo-core:input>
-					
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-	</fieldset>
-	<br/>
-	<hr/>
-	<br/>	
-	<div class="actions">
+	<div class="alepo-card-body border-bottom card-border-color">
+	<alepo-core:div class="taglib-search-iterator">
+		<alepo-core:div class="col-md-6 pb-2" dependson="planIndex">
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="REWARDPOINTPOLICY_PlanName" dependson="planIndex"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:select name="planIndex">
+					<option value=""> None </option>
+					<c:forEach items="${planList}" var="plan">
+						<option value="${plan.planIndex}">${plan.planName}</option>
+					</c:forEach>
+				</alepo-core:select>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-12">&nbsp;</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-md-6 pb-2" dependson="rewardPoints">
+			<alepo-core:div class="row" dependson="rewardPoints">
+				<label><alepo-core:message key="REWARDPOINTPOLICY_rewardPoints" dependson="rewardPoints"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+			<alepo-core:div class="col-md-5 pb-2 px-0" dependson="rewardPoints">
+				<alepo-core:input type="text" name="rewardPoints" size="25" id="rewardPoints" class="rewardPoints digits"></alepo-core:input>
+			</alepo-core:div>
+ 			<alepo-core:div class="col-md-1 pb-2 pt-1">=</alepo-core:div>
+			<alepo-core:div class="col-md-5 pb-2 px-0" dependson="amount">
+				<span>${currencySymbol}&nbsp;</span><alepo-core:input type="text" name="amount" size="25" id="amount" class="amount RegularExpression" expression="^\d*\.?([0-9]+)?$"></alepo-core:input>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateRewardPointPolicy();" dependson="save"/>
 		<input id="reset-button" type="button" onclick="resetForm('alepo-RewardPointPolicy-fm');" value="<liferay-ui:message key="RESET" />">
-		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="oTableRewardPointPolicies_cancelPage()"> 
+		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="navigateToList()"> 
+	</alepo-core:div>
 	</div>
 </form>
+</alepo-core:div>

@@ -48,7 +48,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/rewardpointpolicies/rewardpointpolicies_view.jsp</value>
+            <value>/rewardpointpolicies/rewardpointpolicies_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -204,7 +204,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/products/products_view.jsp</value>
+            <value>/products/products_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -282,7 +282,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/giftingpolicy/giftingpolicy_view.jsp</value>
+            <value>/giftingpolicy/giftingpolicy_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -360,7 +360,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/freezeaccount/view.jsp</value>
+            <value>/freezeaccount/freezeaccount_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

@@ -1,8 +1,4 @@
-
-
-<jsp:directive.include file="../init.jsp" />
-
-
+<%@ include file="../init.jsp" %>
 <%
 	String strutsPath = "/ase/credittransferpolicy_action";
 	List<Plan> planList=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
@@ -10,8 +6,20 @@
     BankTypes bankTypesObj = null;	
     
     String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
+	PortletURL gifterPlanUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+        	themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	gifterPlanUrl.setParameter("ENTITY", CreditTransferPolicy.class.getName());
+	gifterPlanUrl.setParameter("mvcPath", "/giftingpolicy/giftingpolicy_form.jsp");
+	gifterPlanUrl.setParameter("CMD", "edit");
 %>
 <script type="text/javascript">
+function getGifterPlanUrl(gifterPlan,recId)
+{
+	var url = '<%=gifterPlanUrl%>'; 
+	url = url + "&recId=" + recId;
+	return '<a href="' + url + '">' + gifterPlan + '</a>';
+}
+
 	function getAllowedTransferNames(id)
 	{
 		var bankIds=id.split(",");		
@@ -64,6 +72,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableCreditTransferPolicy"
 	datatableColumns="
+		checkbox,
 		table.cr.creditTransferPolicyIndex,
 		link,
 		table.cr.PolicyName,
@@ -72,30 +81,29 @@
 		table.cr.allowedPlanIndex,
 		table.cr.destPlanIndex,
 		checkbox"
-	sortedColumnIndex="2,4,5"
+	sortedColumnIndex="3,5,6"
 	queryId="GIFTINGPOLICY.LIST"
 	languageKeyPrefix="CREDITTRANSFERPOLICY"
 	deleteCMD="deleteGiftingPolicy"
 	entityClass="<%=CreditTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="0,1" showUpdateLink="true" addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
-	<fnrender columnIndex="2"> 		
-		var planName = row[2];
-		var link = row[1].replace('"></','">'+planName+'</');
-		return link;
-	</fnrender>
-	<fnrender columnIndex="3"> 
-		return row[3] == ""?'All':row[3];
+	linkColumnIndex="3"
+	updateCMD="updateGiftingPolicy"
+	addMvcPath="/giftingpolicy/giftingpolicy_form.jsp"
+	hidddenColumnsIndex="1,2"
+	deleteKeyColumnIndex="1"
+	addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
+	<fnrender columnIndex="3">
+		var gifterPlan = (row['planName@GifterPlan'] == ""?'All':row['planName@GifterPlan']);
+		return getGifterPlanUrl(gifterPlan,row['creditTransferPolicyIndex']); 
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		return getAllowedTransferNames(row[4]);
+		return row['planName@GifteePlan'] == ""?'All':row['planName@GifteePlan'];
 	</fnrender>
 	<fnrender columnIndex="5"> 
-		return getAllowedPlanNames(row[5]);
+		return getAllowedTransferNames(row['allowedTransfer']);
 	</fnrender>
-	<fnrender columnIndex="6"> 
+	<fnrender columnIndex="7"> 
 		return getAllowedPlanNames(row[6]);
-	</fnrender>	 
+	</fnrender>	  
 </alepo-datatable:datatable>

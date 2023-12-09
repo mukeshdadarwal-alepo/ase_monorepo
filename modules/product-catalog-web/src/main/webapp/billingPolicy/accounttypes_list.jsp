@@ -3,25 +3,27 @@
 
 <jsp:directive.include file="../init.jsp"/>
 
+<% 
+	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cloneURL.setParameter("mvcPath","/billingPolicy/accounttypes_form.jsp");
+	cloneURL.setParameter("CMD","clone");
+	cloneURL.setParameter("recId","recId_value");
+	cloneURL.setParameter("ENTITY",BillingPolicy.class.getName());
+%>
+
 <script type="text/javascript">
 	function onfailureExecute(data)
 	{
 		oTableBillingPolicy.draw(true);
 	} 
 	
-	function cloneRecord(billingIndex){
-		
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setWindowState("exclusive");
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "BillingPolicy_WAR_productcatalog5231")%>');
-		url.setPortletId('BillingPolicy_WAR_productcatalog5231');
-		url.setParameter("CMD","clone");
-		url.setPortletMode("view");
-		url.setParameter("mvcPath","/ase/accounttypes9_1_view");
-		url.setParameter("ENTITY",'<%=BillingPolicy.class.getName()%>');
-		url.setParameter("recId",billingIndex);
-		displayPage(url,'view-content-panel','showPageData','search-list-panel');return false;
-		
+	function cloneRecord(billingIndex)
+	{
+		var url="<%= cloneURL %>";
+		url=url.replace('recId_value',billingIndex);
+		window.location=url;
+		return url;
 	}
 	
 	function findCycleDate(cycleDate)
@@ -58,10 +60,10 @@
 			  return 'No Cycle';
 		}	
 	}
-	
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableBillingPolicy"	
 	datatableColumns="
+		checkbox,
 		table.billingPolicies.billingPolicyIndex,
 		table.billingPolicies.billingPolicyName,
 		table.billingPolicies.description,
@@ -70,18 +72,22 @@
 		table.billingPolicies.cycleDate,
 		table.billingPolicies.isBillInAdvance,
 		table.billingPolicies.isPrepaid,
-		clone,
-		checkbox"
+		clone"
 	searchColumns="
-		table.billingPolicies.billingPolicyName,table.billingPolicies.isBillInAdvance,table.billingPolicies.isPrepaid,table.billingPolicies.isActive"	
+		table.billingPolicies.billingPolicyName,
+		table.billingPolicies.isBillInAdvance,
+		table.billingPolicies.isPrepaid,
+		table.billingPolicies.isActive"	
 	queryId="billingPolicy.list" 
 	deleteCMD="deleteBillingPolicy"	
 	languageKeyPrefix="BILLINGPOLICY"
 	entityClass="<%=BillingPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 		
-	hidddenColumnsIndex="0" 
+	addMvcPath="/billingPolicy/accounttypes_form.jsp"
+	updateMvcPath="/billingPolicy/accounttypes_form.jsp" 		
+	hidddenColumnsIndex="1,5" 
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="true" 
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false"> 
 	
@@ -109,42 +115,42 @@
 	
 	
 	
-	<fnrender columnIndex="3"> 
-		return findBillingCycle(row[3]);
+	<fnrender columnIndex="4"> 
+			return findBillingCycle(row['cycleDuration']);
 	</fnrender>
-	<fnrender columnIndex="6"> 
-		if(row[6]==1){
+	<fnrender columnIndex="7"> 
+		if(row['isBillInAdvance']==1){
 		  	return "true";		
 		}else{
 			return 'false';
 		}
 	</fnrender>
-	<fnrender columnIndex="7"> 
-		if(row[7]==1){
+	<fnrender columnIndex="8"> 
+		if(row['isPrepaid']==1){
 		  	return "NonCyclic";		
 		}else{
 			return 'Cyclic';
 		}
 	</fnrender>
-	<fnrender columnIndex="4"> 
-		if(row[4]==1){
+	<fnrender columnIndex="5"> 
+		if(row['isActive']==1){
 		  	return "Active";		
 		}else{
 			return 'Inactive';
 		}
 	</fnrender>
-	<fnrender columnIndex="5">
-		if(row[3] == 'Daily') {
+	<fnrender columnIndex="7">
+		if(row['cycleDuration'] == 'Daily') {
 			 return 'Daily';
-		} else if(row[3] == 'Weekly On') {
-			return findDayOfWeek(row[5]);
-		} else if(row[3] == 'Monthly On' || row[3] == 'Semi-Annually On' || row[3] == 'Annually On' || row[3] == 'Quarterly On') {
-			return findCycleDate(row[5]);
+		} else if(row['cycleDuration'] == 'Weekly On') {
+			return findDayOfWeek(row['cycleDate']);
+		} else if(row['cycleDuration'] == 'Monthly On' || row['cycleDuration'] == 'Semi-Annually On' || row['cycleDuration'] == 'Annually On' || row['cycleDuration'] == 'Quarterly On') {
+			return findCycleDate(row['cycleDate']);
 		} else {
 			return 'None';
 		}
 	</fnrender>
-	<fnrender columnIndex="8">
-	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+row[0]+'") >Clone</a>';
+	<fnrender columnIndex="9">
+	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+row['billingPolicyIndex']+'") >Clone</a>';
 	</fnrender>
 </alepo-datatable:datatable>

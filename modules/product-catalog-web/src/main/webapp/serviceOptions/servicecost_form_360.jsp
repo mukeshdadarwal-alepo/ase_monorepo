@@ -1,39 +1,31 @@
-
 <%@ include file="../init.jsp"%>
 
 <%@taglib uri="http://www.alepo.com/core" prefix="alepo"%>
 
 <%
-    
-	String strutsPath = "/ase/servicescost_action";
 	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceOptionFormURL.setParameter("mvcPath",strutsPath);
+	serviceOptionFormURL.setParameter("mvcPath","/serviceOptions/servicescost_form.jsp");
 	serviceOptionFormURL.setParameter("CMD","form");
 	serviceOptionFormURL.setParameter("ENTITY",ServiceOptions.class.getName());
-	serviceOptionFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	serviceOptionFormURL.setWindowState(LiferayWindowState.POP_UP);
 	serviceOptionFormURL.setParameter("serviceName","serviceNameValue");
 	serviceOptionFormURL.setParameter("serviceIndex","serviceIndexValue");
 	serviceOptionFormURL.setParameter("isOptionAddEvent","1");
-%>
-<%
 	PortletURL planIncludeFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	planIncludeFormURL.setParameter("mvcPath",strutsPath);
+	planIncludeFormURL.setParameter("mvcPath","/serviceOptions/servicecost_plan_include_form.jsp");
 	planIncludeFormURL.setParameter("CMD","planInclude");
 	planIncludeFormURL.setParameter("serviceIndex","serviceIndexValue");	
-	planIncludeFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-%>
-<%
-	String strutsPath1 = "/ase/services_action";
+	planIncludeFormURL.setWindowState(LiferayWindowState.POP_UP);
 	PortletURL overrideviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	overrideviewURL.setParameter("mvcPath",strutsPath1);
+	overrideviewURL.setParameter("mvcPath","/serviceparameters/override_list.jsp");
 	overrideviewURL.setParameter("CMD","overrideview"); 
-	overrideviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	overrideviewURL.setWindowState(LiferayWindowState.POP_UP);
 	overrideviewURL.setParameter("serviceIndex","serviceIndexValue");
 	
 	PortletURL feeAndChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	feeAndChargesURL.setParameter("mvcPath","/ase/servicescost_action");
+	feeAndChargesURL.setParameter("mvcPath","/serviceOptions/servicecost_fee.jsp");
 	feeAndChargesURL.setParameter("CMD","feeAndCharge"); 
-	feeAndChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	feeAndChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	feeAndChargesURL.setParameter("serviceIndex","serviceIndexValue");
 	feeAndChargesURL.setParameter("serviceOptionIndex","serviceOptionIndexValue");
 	feeAndChargesURL.setParameter("serviceOptionName","serviceOptionNameValue");
@@ -68,7 +60,7 @@ function onSuccessExecute(data)	{
 	$('#serviceOptionName').html(serOptName);
 	$("#tab-1").html();
 	$('#ServiceOptionNameup').html("Option name: "+serOptName);
-	$("#tabs li").show();
+	$("#alepo-tabs li").show();
 	var feeAndChargesURL="<%=feeAndChargesURL%>";
 	feeAndChargesURL=feeAndChargesURL.replace("serviceIndexValue",$('#serviceIndex').val());
 	feeAndChargesURL=feeAndChargesURL.replace("serviceOptionIndexValue",$('#serviceOptionIndex').val());
@@ -85,10 +77,10 @@ function onSuccessExecute(data)	{
          $("#tab-2").hide();
          $("#tab-3").hide();
     <%}%>
-	loadTabs("tabs"); 
 	try{
 		oTablePlanServicesCost.draw(true);
 	}catch( err ){ }
+	afferServiceOptionAdded(data);
 }else{
 	$('#showHideParamsList').hide();
 }
@@ -108,29 +100,29 @@ oTableServiceParameters.draw(false);
  		var planIncludeFormURL="<%=planIncludeFormURL%>";
  		planIncludeFormURL=planIncludeFormURL.replace("serviceIndexValue",$('#serviceIndexForOption').val());
  		$('#tab-2').attr( "href", planIncludeFormURL );
+ 		$('#tab-4').attr( "href", "" );
  		
- 		loadTabs("tabs");
  		// this click function change the cmd of add url to update when fee and chargers tab loaded 
  		$('#tab-4').click(function(){
  			var url='<%=actionURL%>';
  			url=url.replace("createServiceOption","updateServiceOption");
 			$("#alepo-servicecost-fm").attr("action", url);
 		});
-		
 		$('#tab-5').click(function(){
 			var url='<%=actionURL%>';
 			url = url.replace("createServiceOption", "updateServiceOption");
 			$("#alepo-servicecost-fm").attr("action", url);
  		});
+ 		loadTabs("alepo-tabs");
 	});
-	
+    
 </script>
 <label id="ServiceOptionNameup"></label>	
 <input type="hidden" id="serviceNameValueForOption" value="<%=request.getParameter("serviceName")%>"/>
 <input type="hidden" id="serviceIndexForOption" value="<%=request.getParameter("serviceIndex")%>"/>
 <form id="alepo-servicecost-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 <div class="customtabs">
-	<div id="tabs">
+	<div id="alepo-tabs">
 		<ul>
 			<li><a id='tab-1'><alepo:message key='GENERAL'/></a></li>
 			<li style="display:none"><a id='tab-4'  ><alepo:message key='FEES_AND_CHARGES'/></a></li>

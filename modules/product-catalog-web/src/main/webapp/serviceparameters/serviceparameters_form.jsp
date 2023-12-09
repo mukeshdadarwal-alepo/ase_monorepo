@@ -1,40 +1,16 @@
 <jsp:directive.include file="../init.jsp"/>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.pc.model.impl.*" %>
+<%@page import="com.alepo.se.crm.provisioning.model.*" %>
+<%@page import="com.alepo.se.crm.inventory.model.*" %>
+<%@page import="com.alepo.se.crm.provisioning.helper.ProvisioningHelper" %>
+<%@page import="com.alepo.se.crm.provisioning.service.*" %>
+<%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil" %>
 
 <div class="content-tab">
 
 <%
 	Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp");
-	ServiceParameters serviceParametersEntity=new ServiceParametersImpl();
+	ServiceParameters serviceParametersEntity=ServiceParametersLocalServiceUtil.createServiceParameters(0L);
 	long serviceParameterIndex=ParamUtil.getLong(request, "serviceParameterIndex", 0);
 	boolean isOverrideCall=ParamUtil.getBoolean(request, "override", false);
 	String[] storeValueInForEdit=null;
@@ -45,7 +21,6 @@
 	request.setAttribute("serviceIndex", serviceIndex);
 	String ParameterUpdateEvent=request.getParameter("isParameterUpdateEvent");
 	actionURL.setParameter("ENTITY",ServiceParameters.class.getName());
-	actionURL.setParameter("mvcPath", "/ase/servicesparameters_action");
 	String languageKey="";
 	if(serviceParameterIndex==0){
 	    actionURL.setParameter("CMD", "createServiceParameter");
@@ -57,10 +32,14 @@
 	    serviceParametersEntity=ServiceParametersLocalServiceUtil.getServiceParameters(serviceParameterIndex);
 	    actionURL.setParameter("CMD", "createServiceParameter");
 		actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
+		serviceParametersEntity.setServiceIndex((int)serviceIndex);
+		serviceParametersEntity.setServiceOptionIndex(serviceOptionIndex);
 		serviceParametersJSONObject=UIHelper.getJSONObject(serviceParametersEntity);
 		languageKey="OVERRIDE";
 	}else{
 	    serviceParametersEntity=ServiceParametersLocalServiceUtil.getServiceParameters(serviceParameterIndex);
+	    serviceParametersEntity.setServiceIndex((int)serviceIndex);
+		serviceParametersEntity.setServiceOptionIndex(serviceOptionIndex);
 	    serviceParametersJSONObject=UIHelper.getJSONObject(serviceParametersEntity);
 	    actionURL.setParameter("CMD", "updateServiceParameater");
 	    languageKey="UPDATE";
@@ -68,31 +47,24 @@
 	request.setAttribute("languageKey",languageKey);
 	request.setAttribute("serviceParametersEntity", serviceParametersEntity);
 	PortletURL externalSystemList = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
-	externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
+	externalSystemList.setWindowState(LiferayWindowState.POP_UP);
+	externalSystemList.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
 	externalSystemList.setParameter("CMD","externalSystemList");
+	externalSystemList.setParameter("eleID","defaultValue");
 
-	String pInventoryName = "inventoryrepository_WAR_inventorymanagement5231";
-	long plidInventoryVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
-	PortletURL inventoryListURL = new PortletURLImpl(request, pInventoryName, plidInventoryVal, PortletRequest.RENDER_PHASE);
-	inventoryListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	inventoryListURL.setParameter("mvcPath","/ase/inventoryrepository_action");
+	long plidInventoryVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
+	PortletURL inventoryListURL = PortletURLFactoryUtil.create(request,"inventoryrepository_WAR_inventorymanagement", plidInventoryVal, PortletRequest.RENDER_PHASE);
+	inventoryListURL.setWindowState(LiferayWindowState.POP_UP);
+	inventoryListURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
 	inventoryListURL.setParameter("CMD","popup");
 	inventoryListURL.setParameter("serviceOptionIndex","0");
 	
-	String pCUGName = "cug_WAR_ratingcharging5231";
-	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
-	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
-	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	cugListURL.setParameter("mvcPath","/ase/cug_action");
+	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging");
+	PortletURL cugListURL = PortletURLFactoryUtil.create(request,"cug_WAR_ratingcharging", plidCUGVal, PortletRequest.RENDER_PHASE);
+	cugListURL.setWindowState(LiferayWindowState.POP_UP);
+	cugListURL.setParameter("mvcPath","/cug/cug_list.jsp");
 	cugListURL.setParameter("showAddButton","false");
-	
-	String portletPLPName = "plp_WAR_ratingcharging5231";
-	long plidPLPVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"plp_WAR_ratingcharging5231");
-	PortletURL plpListURL = new PortletURLImpl(request, portletPLPName, plidPLPVal, PortletRequest.RENDER_PHASE);
-	plpListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	plpListURL.setParameter("mvcPath","/ase/plp_action");
-	plpListURL.setParameter("showAddButton","false");
+	cugListURL.setParameter("eleID","defaultValue");
 	
 	Map<String, String> serviceParamDataSourceMap = ConfUtil.getInstance().getKeyValues("[ServiceParameterDatasourceEntityColumn]","admin.conf");
 	Set<Map.Entry<String, String>> serviceParamDataSourceValues = serviceParamDataSourceMap.entrySet();
@@ -109,13 +81,11 @@
 	List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
 	
 	PortletURL getServiceNameURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getServiceNameURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getServiceNameURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	getServiceNameURL.setWindowState(LiferayWindowState.NORMAL);
 	getServiceNameURL.setParameter("operationIdentifer","getServiceList");
 	
 	PortletURL getServiceParamNameURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getServiceParamNameURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getServiceParamNameURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	getServiceParamNameURL.setWindowState(LiferayWindowState.NORMAL);
 	getServiceParamNameURL.setParameter("operationIdentifer","getServiceParamList");
 	
 	PortletURL getChannelListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -166,7 +136,7 @@ while (serviceParamDataSourceIterator.hasNext())
 while(serviceParamIterator.hasNext()){
     ServiceParameters serviceParameters=serviceParamIterator.next();
     //Avoiding to add INPUTDATA of this service parameter
-    if(serviceParameters.getServiceParameterIndex().longValue()!=serviceParametersEntity.getServiceParameterIndex().longValue()){
+    if(serviceParameters.getServiceParameterIndex() != serviceParametersEntity.getServiceParameterIndex()){
 	    %>
 	    serviceTransactionColumns+="@"+'<%=""+serviceParameters.getStoreValueIn()+"@ "%>';
 	    <%
@@ -175,23 +145,7 @@ while(serviceParamIterator.hasNext()){
 %>
 serviceTransactionColumns+="@";
 $(document).ready(function() {
-	
-	jQuery("#accordion").accordion( {
-		header : 'h5',
-		autoHeight : false
-	});
-	$(".selector").accordion( {
-		icons : {
-			'header' : 'ui-icon-plus',
-			'headerSelected' : 'ui-icon-minus'
-		}
-	});
-	$('.portlet-msg-accordian .head').click(function() {
-		$(this).next().toggle('slow');
-		return false;
-	}).next().hide();
-	
-	
+	//$('.coolfieldset').coolfieldset({collapsed:true});
 	<%if(serviceParameterIndex==0){%>
 		makeAjaxSubmit('alepo-serviceparameters-fm', true, true);
 	<%}else{%>
@@ -260,7 +214,7 @@ function onSuccessExecute(data)	{
 		serviceParamDataSourceMap.remove(selectedDataSourceEntity);	
 		serviceParamDataSourceMap.set(selectedDataSourceEntity,finalStringToSet);
 	}
-	oTableServiceParameters.draw(true);
+	parent.oTableServiceParameters.draw(true);
 }
 
 function openExternalPopup(){
@@ -275,7 +229,7 @@ function openExternalPopup(){
 			
 			popupWindowTitle='Inventory List';
 			var invTypeIndex=$('#inventoryTypeIndexVal').val();
-			if(invTypeIndex!='0'){
+			if (invTypeIndex && invTypeIndex !== '0') {
 				url = '<%=inventoryListURL%>&inventoryTypeIndex='+invTypeIndex;	
 			}else{ 
 				alert('Please Select Inventory Type');
@@ -286,7 +240,7 @@ function openExternalPopup(){
 			popupWindowTitle='CUG List';
 			url = '<%=cugListURL.toString()%>';
 		}
-		modalPopup(popupWindowTitle,url);	
+		modalPopup(popupWindowTitle,url,'800','500','listsPopup');	
 	}else{
 		 if($('#msgText').html()==null){
 			 $('#externalSystemListPopupButtonDiv').append('<span id="msgText"><font color="red">Please Select Operation</font></span>');
@@ -347,9 +301,12 @@ function setActionLinkAndValdiationText(){
 	selectedDataSourceEntity = $('#dataSourceEntity').val();
   	
 }
-
+function setDefaultValue(defaultValue,eleID){
+		jQuery('#'+eleID).val(defaultValue);
+	}
 </script>
-
+<!--TODO:REPLACE-START-->
+<!-- UI uplifiting is required for following html , the changes before this statement are done-->
 <fieldset>
 	<div id="accordion">
 		<form id="alepo-serviceparameters-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST" >
@@ -699,3 +656,4 @@ function setActionLinkAndValdiationText(){
 		</form>
 	</div>
 </fieldset>
+<!--TODO:REPLACE-END-->

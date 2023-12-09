@@ -1,18 +1,17 @@
 
 <%@ include file="../init.jsp"%>
 <%
-String strutsPath = "/ase/products_action";
-PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+		themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 editURL.setWindowState(LiferayWindowState.NORMAL);
-editURL.setParameter("mvcPath",strutsPath);
+editURL.setParameter("mvcPath","/products/products_edit_360.jsp");
 editURL.setParameter("CMD","360edit");
 editURL.setParameter("planrecId","recId_value");
 editURL.setParameter("ENTITY",Plan.class.getName());
 
-actionURL2.setParameter("mvcPath",strutsPath);
 actionURL2.setParameter("ENTITY",Plan.class.getName());
 actionURL2.setParameter("CMD","clonePlan");
-actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
+actionURL2.setParameter("generatePrimaryKey", String.valueOf(true));
 %>
 <script>
 jQuery(document).ready(function() 
@@ -26,7 +25,7 @@ function onSuccessExecute(data)
 	{
 		var url="<%= editURL %>";
 		url=url.replace('recId_value',data.entity.PlanIndex);
-		window.open(url,"_self");
+		window.open(url,"_parent");
 	}
 }
 </script>

@@ -1,21 +1,7 @@
-
-
 <%@include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.provisioning.model.ProvisioningTargets" %>
+<%@page import="com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil" %>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
- 
 <div class="content-tab">
 <%
 	Services services = null;
@@ -29,27 +15,24 @@
 	String description = "";
 	String readonly = "";
 	
-	String strutsPath1 = "/ase/servicescost_action";
 	PortletURL servicecost_viewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	servicecost_viewURL.setParameter("mvcPath", strutsPath1);
+	servicecost_viewURL.setParameter("mvcPath", "/serviceOptions/servicescost_list.jsp");
 	servicecost_viewURL.setParameter("CMD", "view");
 	servicecost_viewURL.setParameter("ENTITY",ServiceOptions.class.getName());
-	servicecost_viewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	servicecost_viewURL.setWindowState(LiferayWindowState.POP_UP);
 	servicecost_viewURL.setParameter("serviceName","serviceNameValue");
 	servicecost_viewURL.setParameter("recId","serviceIndexValue");
 	servicecost_viewURL.setParameter("isOptionAddEvent","1");
 	
-	String strutsPath2 = "/ase/services_action";
 	PortletURL serviceparameterviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceparameterviewURL.setParameter("mvcPath", strutsPath2);
+	serviceparameterviewURL.setParameter("mvcPath", "/serviceparameters/serviceparameters_list.jsp");
 	serviceparameterviewURL.setParameter("CMD", "viewparameter");
-	serviceparameterviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	serviceparameterviewURL.setWindowState(LiferayWindowState.POP_UP);
 	serviceparameterviewURL.setParameter("serviceName","serviceNameValue");
 	serviceparameterviewURL.setParameter("recId","serviceIndexValue");
 	serviceparameterviewURL.setParameter("isOptionAddEvent","1");
    
     PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    createURL.setParameter("mvcPath", "/ase/services_action");
     createURL.setParameter("CMD", "createServiceDefinition");
     createURL.setParameter("ENTITY",Services.class.getName());
     createURL.setParameter("generatePrimaryKey", String.valueOf(true));
@@ -77,7 +60,6 @@
     	actionURL.setParameter("recId", recId);
     }
 	
-    renderURL.setParameter("mvcPath","/ase/services_action");
 	List<ProvisioningTargets> provisioningTargetsList = ProvisioningTargetsLocalServiceUtil.getActiveProvisioningTargets();
 	Map<String, String> serviceType = ConfUtil.getInstance().getKeyValues("[serviceType]", "Message.properties");
     Map<String, String> subscriptionType = ConfUtil.getInstance().getKeyValues("[SubscriptionTypes]", "Message.properties");
@@ -136,6 +118,7 @@
    
 	function convertCommand()
 	{
+		checkUserLoggedStatus(); //checking login status before proceeding
 		$(".serviceName").val($.trim($(".serviceName").val()));		
 		var onAddCommand="";
 		for(var i=0;i<document.getElementsByName("onAddCommandInput").length;i++){
@@ -173,48 +156,60 @@
 	
 </script>
 
-<body>
-<fieldset>
+
+<alepo-core:div class="card">
 	<form id="alepo-services-fm" name="fm" action="<%=createURL%>" method="POST">	
 		<input type="hidden" name="serviceIndex" id="serviceIndex" value="" />	
-		
-			<legend>
-				<alepo-core:message key="GENERAL_INFORMATION" />
-			</legend>
+		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="GENERAL_INFORMATION"/></h4>
+			<alepo-core:div class="alepo-card-body border-bottom card-border-color">
 			<div class="colapse-section">
-				<table class="taglib-search-iterator" width="90%">
-					<alepo-core:tr valign="top" dependson="serviceName">
-						<alepo-core:td>
-							<table class="taglib-search-iterator">
-								<alepo-core:tr >
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_SERVICE_NAME"  dependson="serviceName" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:input name="serviceName" id="serviceName" maxchars="240" class="serviceName " style="width:138px"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr >
+		
+					<alepo-core:div class="row px-4 taglib-search-iterator" >
+					        <alepo-core:div class="col-md-6 pb-2" dependson="serviceName">
+					            <alepo-core:div class="row">
+					                    <label><alepo-core:message key="SERVICES_SERVICE_NAME" dependson="serviceName" /></label>
+					            </alepo-core:div>
+					            <alepo-core:div class="row">
+					                    <alepo-core:input name="serviceName" id="serviceName" maxchars="240" class="serviceName" />
+					            </alepo-core:div>
+					        </alepo-core:div>
+
+							<!--TODO:REPLACE-START-->
+							<alepo-core:tr >
 									<alepo-core:td >
 										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:td>
 									<alepo-core:td>
 										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName " style="width:138px"/>
 									</alepo-core:td>
 								</alepo-core:tr>
-								<alepo-core:tr dependson="serviceType">
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_SERVICE_TYPE"  dependson="serviceType" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select name="serviceType" style="width:145px">
-                                            <% for (Map.Entry<String, String> entry : serviceType.entrySet()) {
-                                                JSONObject jObject = JSONFactoryUtil.createJSONObject(entry.getValue());
-                                            %>
-                                            <option value="<%=entry.getKey() %>" <%=entry.getKey().equals("0") ? "selected" :"" %>><%=jObject.getString("name") %></option>
-                                                   
-                                            <%} %>
-                                        </alepo-core:select>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="subscriptionType">
+							<!--TODO:REPLACE-END-->
+
+					        
+					        <alepo-core:div class="col-md-6 pb-2" dependson="description">
+					            <alepo-core:div class="row">
+					                    <label><alepo-core:message key="SERVICES_DESCRITPION" dependson="description" /></label>
+					            </alepo-core:div>
+					            <alepo-core:div class="row">
+					                    <alepo-core:textarea name="description" class="" id="description" maxchars="720" ></alepo-core:textarea>
+					            </alepo-core:div>
+					        </alepo-core:div>
+					        
+					        <alepo-core:div class="col-md-6 pb-2"  dependson="serviceType">
+					            <alepo-core:div class="row">
+					                    <label><alepo-core:message key="SERVICES_SERVICE_TYPE" dependson="serviceType" /></label>
+					            </alepo-core:div>
+					            <alepo-core:div class="row">
+					                    <alepo-core:select name="serviceType" >
+					                        <% for (Map.Entry<String, String> entry : serviceType.entrySet()) {
+					                            JSONObject jObject = JSONFactoryUtil.createJSONObject(entry.getValue());
+					                        %>
+					                        <option value="<%=entry.getKey() %>" <%=entry.getKey().equals("0") ? "selected" : "" %>><%=jObject.getString("name") %></option>
+					                        <% } %>
+					                    </alepo-core:select>
+					            </alepo-core:div>
+					        </alepo-core:div>
+					        <!--TODO:REPLACE-START-->
+							<alepo-core:tr dependson="subscriptionType">
 									<alepo-core:td >
 										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:td>
 									<alepo-core:td>
@@ -228,110 +223,105 @@
                                         </alepo-core:select>
 									</alepo-core:td>
 								</alepo-core:tr>
-							</table>
-						</alepo-core:td>
-						<alepo-core:td>
-							<table class="taglib-search-iterator">
-								<alepo-core:tr dependson="description">	
-									<alepo-core:td>
-										<label><alepo-core:message key="SERVICES_DESCRITPION" dependson="description" /></label></alepo-core:td>
-									<alepo-core:td style="display: inline-block; margin-right: 18em;">
-										<alepo-core:textarea name="description" class="" id="description" maxchars="720" style=" width: 283px; height: 40px;"></alepo-core:textarea>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="serviceTag">	
-									<alepo-core:td>
-										<label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag" /></label></alepo-core:td>
-									<alepo-core:td>
-										<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " style=" width: 283px; height: 17px;">
-									</alepo-core:td>
-								</alepo-core:tr>
-							</table>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-					<legend>
-						<alepo-core:message key="SERVICES_PROVISIONING" />
-					</legend>
+							<!--TODO:REPLACE-END-->
+
+					        <alepo-core:div class="col-md-6 pb-2" dependson="serviceTag">
+					            <alepo-core:div class="row">
+					                    <label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag" /></label>
+					            </alepo-core:div>
+					            <alepo-core:div class="row">
+									<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " style=" width: 283px; height: 17px;">
+					            </alepo-core:div>
+					        </alepo-core:div>
+					</alepo-core:div>
+					<fieldset>
+					<legend><label><alepo-core:message key="SERVICES_PROVISIONING" /></label></legend><br/>
+					
 					<div class="colapse-section">
 					<%if(provisioningTargetsList.size()>0){ %>
-						<table class="taglib-search-iterator" width="90%">
-							<alepo-core:tr valign="top">
-								<alepo-core:td>
-									<table class="taglib-search-iterator">
-										<alepo-core:tr dependson="onAddCommand" >
-											<alepo-core:td>
-												<label><alepo-core:message key="SERVICES_ON_ADD_COMMAND"  dependson="onAddCommand"/></label></alepo-core:td>
-											<alepo-core:td>
-												<%for(Object object:provisioningTargetsList){
-												    ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-												%>
-												<table ><alepo-core:tr>
-													<alepo-core:td width="20%"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:td>
-													<alepo-core:td width="80%">
-														<input type="hidden" name="onAddCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/> 
-														<alepo-core:textarea name="onAddCommandText" size="100" style="height:20px; width:600px;"  maxchars="1000"></alepo-core:textarea>
-													</alepo-core:td>
-												 </alepo-core:tr>
-												</table>
-												<%}%>
-											  <alepo-core:textarea style="display: none;" maxchars="1000" name="onAddCommand"></alepo-core:textarea>
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr><alepo-core:td colspan="2"><hr></alepo-core:td> </alepo-core:tr>
-										<alepo-core:tr  dependson="onRemoveCommand">
-											<alepo-core:td>
-												<label><alepo-core:message key="SERVICES_ON_REMOVE_COMMAND"  dependson="onRemoveCommand" /></label></alepo-core:td>
-											<alepo-core:td>
-												<%for(Object object:provisioningTargetsList){
-												    ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-												%>
-												<table ><alepo-core:tr>
-													<alepo-core:td width="20%"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:td>
-													<alepo-core:td width="80%">
-														<input type="hidden" name="onRemoveCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-														<alepo-core:textarea  name="onRemoveCommandText" size="100" style="height:20px; width:600px;"  maxchars="1000"></alepo-core:textarea>
-													</alepo-core:td></alepo-core:tr>
-												</table>
-												<%}%>
-												<alepo-core:textarea style="display: none;" maxchars="1000" name="onRemoveCommand"></alepo-core:textarea>
-											</alepo-core:td>
-										</alepo-core:tr>
-										<alepo-core:tr><alepo-core:td colspan="2"><hr></alepo-core:td> </alepo-core:tr>
-										<alepo-core:tr dependson="onUpdateCommand">
-											<alepo-core:td>
-												<label><alepo-core:message key="SERVICES_ON_UPDATE_COMMAND" dependson="onUpdateCommand"/></label></alepo-core:td>
-											<alepo-core:td>
-												<%for(Object object:provisioningTargetsList){
-												    ProvisioningTargets provisioningTargets=(ProvisioningTargets)object;
-												%>
-												<table ><alepo-core:tr>
-													<alepo-core:td width="20%"><%=provisioningTargets.getProvisioningTargetName() %></alepo-core:td>
-													<alepo-core:td width="80%">
-														<input type="hidden" name="onUpdateCommandInput" value="<%=provisioningTargets.getProvisioningTargetName()%>"/>
-														<alepo-core:textarea name="onUpdateCommandText" size="100" style="height:20px; width:600px;"  maxchars="1000"></alepo-core:textarea>
-													</alepo-core:td></alepo-core:tr>
-												</table>
-												<%}%>
-												<alepo-core:textarea style="display: none;" maxchars="1000" name="onUpdateCommand"></alepo-core:textarea>
-											</alepo-core:td>
-										</alepo-core:tr>
-									</table>
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
+						<alepo-core:div class="taglib-search-iterator">
+							<alepo-core:div class="row px-4" dependson="onAddCommand">
+								<alepo-core:div class="col-md-2 pb-2">
+									<label><alepo-core:message key="SERVICES_ON_ADD_COMMAND" dependson="onAddCommand"/></label>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-10 pb-2">
+									<% for (Object object : provisioningTargetsList) {
+										ProvisioningTargets provisioningTargets = (ProvisioningTargets) object;
+									%>
+									<alepo-core:div class="row">
+										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+										<alepo-core:div class="col-md-10">
+											<input type="hidden" name="onAddCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
+											<alepo-core:textarea name="onAddCommandText" size="100" maxchars="1000"></alepo-core:textarea>
+										</alepo-core:div>
+									</alepo-core:div>
+									<% } %>
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onAddCommand"></alepo-core:textarea>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row px-4">
+								<alepo-core:div class="col-md-12">
+									<hr><br/>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="onRemoveCommand">
+								<alepo-core:div class="col-md-2 pb-2">
+									<label><alepo-core:message key="SERVICES_ON_REMOVE_COMMAND" dependson="onRemoveCommand"/></label>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-10 pb-2">
+									<% for (Object object : provisioningTargetsList) {
+										ProvisioningTargets provisioningTargets = (ProvisioningTargets) object;
+									%>
+									<alepo-core:div class="row">
+										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+										<alepo-core:div class="col-md-10">
+											<input type="hidden" name="onRemoveCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
+											<alepo-core:textarea name="onRemoveCommandText" size="100" maxchars="1000"></alepo-core:textarea>
+										</alepo-core:div>
+									</alepo-core:div>
+									<% } %>
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onRemoveCommand"></alepo-core:textarea>	
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row px-4">
+								<alepo-core:div class="col-md-12">
+									<hr><br/>
+								</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="row px-4" dependson="onUpdateCommand">
+								<alepo-core:div class="col-md-2 pb-2">
+									<label><alepo-core:message key="SERVICES_ON_UPDATE_COMMAND" dependson="onUpdateCommand"/></label>
+								</alepo-core:div>
+								<alepo-core:div class="col-md-10 pb-2">
+									<% for (Object object : provisioningTargetsList) {
+										ProvisioningTargets provisioningTargets = (ProvisioningTargets) object;
+									%>
+									<alepo-core:div class="row">
+										<alepo-core:div class="col-md-2"><%= provisioningTargets.getProvisioningTargetName() %></alepo-core:div>
+										<alepo-core:div class="col-md-10">
+											<input type="hidden" name="onUpdateCommandInput" value="<%= provisioningTargets.getProvisioningTargetName() %>"/>
+											<alepo-core:textarea name="onUpdateCommandText" size="100" maxchars="1000"></alepo-core:textarea>
+										</alepo-core:div>
+									</alepo-core:div>
+									<% } %>
+								<alepo-core:textarea style="display: none;" maxchars="1000" name="onUpdateCommand"></alepo-core:textarea>	
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+													
 					<%}else{%>
 				    	<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
 				    <%} %>
 					   </div>
-				<br />
-				<alepo-core:div class="actions">
+					   </fieldset>
+				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 					<alepo-core:submit class="save-button" languageKey="SAVE" onclick="return convertCommand();" dependson="save"/>
 					<input class="reset-button" type="reset" value='<alepo-core:message key="RESET" />'>
 					<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Close()"/>
 				 </alepo-core:div>	
 			</div>
+			</alepo-core:div>
 	</form>
-</fieldset>
-</body>
+</alepo-core:div>
+
 </div>

@@ -22,6 +22,7 @@
 
 <alepo-datatable:datatable tableIdentifier="oTableTaxPolicy"	
 	datatableColumns="
+		checkbox,
 		table.taxtypes.taxTypeIndex,
 		table.taxtypes.name,
 		table.region.regionId@stateName,
@@ -54,9 +55,11 @@
 	deleteCMD="deleteTaxTypes"
 	entityClass="<%=TaxTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="0,13,14,15,16,17,18,19,20,21,22" 
+	addMvcPath="/taxtypes/taxtypes_form.jsp"
+	updateMvcPath="/taxtypes/taxtypes_form.jsp"
+	hidddenColumnsIndex="0,14,15,16,17,18,19,20,21,22,23" 
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="true" 
 	deleteVisible="true" 
 	showUpdateLink="true"

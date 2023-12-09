@@ -1,33 +1,26 @@
-
-
-
 <%@ include file="../init.jsp"%>
 
-<script src="/rating-charging-5.2.3.1/js/bankHelper.js?" />
-<script src="/product-catalog-5.2.3.1/js/discountPolicy.js?" />
-
-
-
 <%
-	Map<String,String> discounts =  SystemConfigurationsLocalServiceUtil.getConfiguration("admin","Discounts");
+Map<String,String> discounts =  ConfUtil.getConfiguration("admin","","Discounts");
 %>
 
 <script type="text/javascript">
 	function getDiscountType(type) {
 		if (type == 0){
 			return  "<%=discounts.get("0")%>";
-		}else if (type == 1){
+		}
+		else if (type == 1){
 			return  "<%=discounts.get("1")%>";
 		}else if (type == 2){
 			return  "<%=discounts.get("2")%>";
-		}else if (type == 3){
-			return  "<%=discounts.get("3")%>";
 		}
 	}	
 </script>
-
+<script src="<%=ctxPath%>/js/discountPolicy.js?">
+</script>
 <alepo-datatable:datatable tableIdentifier="otablediscountpolicies"	
 	datatableColumns="
+		checkbox,
 		table.discountpolicies.discountPolicyIndex,
 		table.discountpolicies.discountPolicyName,
 		table.discountpolicies.description,
@@ -35,31 +28,30 @@
 		table.systemconfigPolicies.configvalue@CreditGlCode,
 		table.discountpolicies.type,
 		table.discountpolicies.noOfRentals,
-		table.discountpolicies.priority,
-		checkbox"
+		table.discountpolicies.priority"
 	searchColumns="table.discountpolicies.discountPolicyName,
 	  table.discountpolicies.type"
-	queryId="discountpolicies.list"
+	queryId="discountpolicies.list" 	
 	languageKeyPrefix="DISCOUNT"
 	entityClass="<%=DiscountPolicies.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="0,6" 
+	addMvcPath="/discountpolicies/discountpolicies_form.jsp"
+	updateMvcPath="/discountpolicies/discountpolicies_edit.jsp" 		
+	hidddenColumnsIndex="1,7" 
+	deleteKeyColumnIndex="1"
+	linkColumnIndex="2"
 	addVisible="true" 
 	deleteVisible="true"
 	deleteCMD="deleteDiscountPolicy"
     addUpdateWithPopup="false"
 	showUpdateLink="true">
-	<fnrender columnIndex="5"> 
-    	return  getDiscountType(row[5])
+	<fnrender columnIndex="6"> 
+       return  getDiscountType(row['type']);
 	</fnrender>
-	
 	<searchColumnCriterias columnName="table.discountpolicies.type">
 	</searchColumnCriterias>
-	
 	<searchColumnValues columnName="table.discountpolicies.type">
-    	<%=SearchCriteriasHelper.getCriteriaByMap(discounts, true) %>
-	</searchColumnValues>
-	
+       <%=SearchCriteriasHelper.getCriteriaByMap(discounts, true) %>
+	 </searchColumnValues>
+
 </alepo-datatable:datatable>

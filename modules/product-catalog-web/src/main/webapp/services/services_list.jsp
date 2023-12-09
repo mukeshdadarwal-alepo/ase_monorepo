@@ -1,6 +1,3 @@
-
-
-
 <%@ include file="../init.jsp"%>
 <%
 	session.setAttribute("selectedTab","SERVICE_PARAMETER_LIST");
@@ -13,18 +10,18 @@
 	actionURL.setParameter("ENTITY",Services.class.getName());
 	
 	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	editURL.setParameter("mvcPath",strutsPath);
+	editURL.setParameter("mvcPath","/services/services_update360.jsp");
 	editURL.setParameter("CMD","update360");
 	editURL.setParameter("recId","recId_value");
 	editURL.setParameter("ENTITY",Services.class.getName());
 	
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/services/service_form360.jsp");
 	addURL.setParameter("CMD", "form360");
 	addURL.setParameter("ENTITY",Services.class.getName());
 	
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    cloneURL.setParameter("mvcPath", strutsPath);
+    cloneURL.setParameter("mvcPath", "/services/services_update360.jsp");
     cloneURL.setParameter("CMD", "update360");
     cloneURL.setParameter("recId", "recId_value");
 	cloneURL.setParameter("clone", "cloned");
@@ -55,17 +52,15 @@
 	 location.href='<%=addURL.toString()%>';
  }
 	
-
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableServices"
 	datatableColumns="
+			  checkBox,
 	          table.services.serviceIndex,
 			  table.services.serviceName,
 			  table.services.subscriptionType,
 			  table.services.description,
-			  Clone,
-			  checkBox"
-	
+			  Clone"
 	searchColumns="
 	        table.services.serviceName,
 			table.services.subscriptionType"
@@ -74,9 +69,8 @@
     languageKeyPrefix="services"
     entityClass="<%=Services.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-    hidddenColumnsIndex="0,2"
+    hidddenColumnsIndex="1,3"
+    deleteKeyColumnIndex="1"
 	addVisible="false"
 	sortedColumnIndex="0,1"
 	deleteVisible="true" deleteCMD="deleteServiceDefination">
@@ -96,11 +90,11 @@
     </fnrender>	
 	
 	<fnrender columnIndex="4"> 
-	    return '<a href="javascript:;;"  onclick=getUrl("'+row[0]+'","clone") >Clone</a>';
+	    return '<a href="javascript:;;"  onclick=getUrl("'+row['serviceIndex']+'","clone") >Clone</a>';
     </fnrender>	
 	
 	<actionHTML>
-		<alepo-core:button  id="add-button" languageKey="SERVICES_ADD_SERVICES" onClick="openAddServicePage()" dependson="add"/> 
+		<alepo-core:button  id="add-button" class="float-right" languageKey="SERVICES_ADD_SERVICES" onClick="openAddServicePage()" dependson="add"/> 
 	</actionHTML>
 	
 </alepo-datatable:datatable>	

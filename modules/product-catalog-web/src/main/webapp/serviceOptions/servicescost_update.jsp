@@ -59,38 +59,36 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	}
    
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setParameter("recId", serviceOptions.getServiceIndex()+"");
 	backURL.setParameter("commingFromServiceOption", "back");
 	
-	String strutsPath = "/ase/servicescost_action";
 	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceOptionFormURL.setParameter("mvcPath",strutsPath);
+	serviceOptionFormURL.setParameter("mvcPath","/serviceOptions/servicecost_include_form.jsp");
 	serviceOptionFormURL.setParameter("CMD","updateInclude");
 	serviceOptionFormURL.setParameter("recId", request.getParameter("recId"));
 	serviceOptionFormURL.setParameter("mode", mode);
-	serviceOptionFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	serviceOptionFormURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	
 	PortletURL planIncludeFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	planIncludeFormURL.setParameter("mvcPath",strutsPath);
+	planIncludeFormURL.setParameter("mvcPath","/serviceOptions/servicecost_plan_include_form.jsp");
 	planIncludeFormURL.setParameter("CMD","planInclude");
 	planIncludeFormURL.setParameter("serviceIndex",serviceIndex);	
-	planIncludeFormURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	planIncludeFormURL.setWindowState(LiferayWindowState.POP_UP);
 
-	String strutsPath1 = "/ase/services_action";
 	PortletURL overrideviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	overrideviewURL.setParameter("mvcPath",strutsPath1);
+	overrideviewURL.setParameter("mvcPath","/serviceparameters/override_list.jsp");
 	overrideviewURL.setParameter("CMD","overrideview"); 
-	overrideviewURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	overrideviewURL.setWindowState(LiferayWindowState.POP_UP);
 	overrideviewURL.setParameter("serviceIndex",serviceIndex );
 	
     
 	PortletURL feeAndChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	feeAndChargesURL.setParameter("mvcPath","/ase/servicescost_action");
+	feeAndChargesURL.setParameter("mvcPath","/serviceOptions/servicecost_fee.jsp");
 	feeAndChargesURL.setParameter("CMD","feeAndCharge"); 
-	feeAndChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	feeAndChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	feeAndChargesURL.setParameter("serviceIndex",serviceIndex);
 	feeAndChargesURL.setParameter("serviceOptionIndex",recId);
 	feeAndChargesURL.setParameter("serviceOptionName",serviceOptions.getServiceOptionName());
@@ -107,7 +105,6 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	
 	String serviceCostAction = "/ase/servicescost_action";
 	PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	updateURL.setParameter("mvcPath",serviceCostAction);	
 	updateURL.setParameter("recId",recId);
 	updateURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	if(mode.equals("update")){
@@ -155,20 +152,14 @@ function onSuccessExecute(data)	{
  		$('#tab-3').attr( "href", "<%=overrideviewURL%>" );
  		$('#tab-2').attr( "href","<%=planIncludeFormURL%>" );
  		$('#tab-4').attr( "href", "<%=feeAndChargesURL%>"  );
- 		$('#tab-5').attr("href", "<%=contractSpecificChargesURL%>");
- 		loadTabs("tabs");
-		<%if(mode.equals("clone")){%>
-			$.blockUI();
-			$('#tab-1').click();
-			setTimeout(function(){ $('#tab-1').click();$.unblockUI();},1000);
-	   <%}%>
+		$('#tab-5').attr("href", "<%=contractSpecificChargesURL%>");
+ 		loadTabs("alepo-tabs");
 	});
-	
 </script>
 
 <form id="alepo-servicecost-fm" name="<portlet:namespace/>fm" action="<%=updateURL%>" method="POST">
 <div class="customtabs">
-	<div id="tabs">
+	<div id="alepo-tabs">
 		<ul>
 			<li><a id='tab-1' ><alepo-core:message key='GENERAL'/></a></li>
 			<li ><a id='tab-4'  ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>

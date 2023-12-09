@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../../init.jsp"%>
 <%@ include file="../../resultMessage.jsp"%>
 <%
@@ -43,14 +33,14 @@ else
 {
 	actionURL.setParameter("CMD", "process");
 }
-actionURL.setParameter("mvcPath", "/ase/plan_indicator_action");
 actionURL.setParameter("ENTITY", PackageAdvisor.class.getName());
 actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
-renderURL.setParameter("mvcPath", "/ase/plan_indicator_action");
-renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+renderURL.setParameter("mvcPath", "");
+renderURL.setWindowState(LiferayWindowState.NORMAL);
 
-PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-backURL.setParameter("mvcPath", "/ase/products_action");
+PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+		themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+backURL.setParameter("mvcPath", "");
 
 %>
 <script type="text/javascript">

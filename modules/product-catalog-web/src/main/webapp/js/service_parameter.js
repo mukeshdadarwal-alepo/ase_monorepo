@@ -80,7 +80,7 @@ function valueInputControlChange(thisVal){
 	}else if(thisVal==9){
 		hidePopupList();
 		$('#validationRadioGroup').css('display','none');
-		$('input[type=radio][name=validation]').removeAttr('checked');
+		$('input[type="radio"][name="validation"]').removeAttr('checked');
 		$('#maskValidation').css('display','');
 		$('#displayTypeFieldSet').css('display','');
 		$('#validationFieldset').css('display','');
@@ -90,7 +90,7 @@ function valueInputControlChange(thisVal){
 		$('#validationRadioGroup').css('display','none');
 		$('#maskValidation').css('display','none');
 		$('#maskValidationCheckbox').removeAttr('checked');
-		$('input[type=radio][name=validation]').removeAttr('checked');
+		$('input[type="radio"][name="validation"]').removeAttr('checked');
 		$('#displayTypeFieldSet').css('display','');
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
@@ -109,24 +109,18 @@ function valueInputControlChange(thisVal){
 		$('#validationRadioGroup').css('display','none');
 		$('#maskValidation').css('display','none');
 		$('#maskValidationCheckbox').removeAttr('checked');
-		$('input[type=radio][name=validation]').removeAttr('checked');
+		$('input[type="radio"][name="validation"]').removeAttr('checked');
 		$('#displayTypeFieldSet').css('display','');
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
 	}else if(thisVal==10){
-		$('#validationRadioGroup').css('display','none');
-		$('#maskValidation').css('display','none');
-		$('#maskValidationCheckbox').removeAttr('checked');
-		$('input[type=radio][name=validation]').removeAttr('checked');			
-		$('#validationFieldset').css('display','');
-		$('#displayTypeFieldSet').css('display','');
-		$('input[name=displayType][value=3]').attr('checked','checked');
+		hideAndResetEveryThing();
 	}else{
 		hidePopupList();
 		$('#validationRadioGroup').css('display','none');
 		$('#maskValidation').css('display','none');
 		$('#maskValidationCheckbox').removeAttr('checked');
-		$('input[type=radio][name=validation]').removeAttr('checked');			
+		$('input[type="radio"][name="validation"]').removeAttr('checked');			
 		$('#validationFieldset').css('display','');
 		$('#displayTypeFieldSet').css('display','');
 	}	
@@ -190,7 +184,7 @@ function externalProcessorChange(){
 		}
 		$('#validationRadioGroup').css('display','none');
 		$('#maskValidation').css('display','none');
-		$('input[type=radio][name=validation]').removeAttr('checked');
+		$('input[type="radio"][name="validation"]').removeAttr('checked');
 	});
 }
 
@@ -206,7 +200,7 @@ function showHideContentOnDataSourceEntityChange(){
 	if($('#dataSourceEntity').val().toLowerCase()=='ServicesTransactions'.toLowerCase()){
 		showFewThing();
 		hideServiceParameterList();
-		//$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
+		$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
 	}else{
 		// when ever other then servicesTransaction is selected setting value to hidden in dispaly type befpre hidding it 
 		$('#valueInputControlDisplayType4').attr('checked', 'checked');  		
