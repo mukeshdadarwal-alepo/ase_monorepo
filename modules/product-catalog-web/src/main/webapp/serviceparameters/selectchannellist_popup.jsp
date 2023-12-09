@@ -762,18 +762,19 @@ input[type="number"]{
 <div id="search-list-panel">
 	<fieldset >
 		
-	<form id="searchpcChannels" class="searchForm" >
-		<table class="taglib-search-iterator">
-	<tr>
-		<td >
+	
+        <form id="searchpcChannels" class="searchForm" >
+		<div class="taglib-search-iterator row px-4">
+	<div class="col-md-6 pb-2">
+		<div class="row">
 			<label><liferay-ui:message key="ITEM_NAME" /></label><br/>
 			<select id="CONTENTLABELCHECK"  style="min-width: 72px">
 				<option value="eq">Is</option>				
 				<option value="like">Contains</option>
 			</select>
 			<input class="search"  type="text" maxlength="50" name="table.CONTENTLABEL" size="18" searchCondition="CONTENTLABELCHECK"/>
-		</td>	
-		<td>
+		</div>	
+		<div class="row">
 			<label><liferay-ui:message key="CONTENTRATE_PERIOD_FEE" /></label><br/>
 			<select id="PeriodFeeFrom"  style="display:none;">
 					 <option value="ge">greaterThan</option>
@@ -785,9 +786,9 @@ input[type="number"]{
 			</select>
 			<input type="text" placeholder="To" class="positiveNumber" id="PeriodFeeToInput" pattern="[0-9]*(\.[0-9]+)?" oninput="this.value = this.value.replace(/[^0-9.]/g, '');">
 			<input type="text" placeholder="To" id="PeriodFeeInput" class="search" name="table.<%=feesColumnsInfo.get(0)[0]%>" searchcondition="PeriodFeeTo" style="display:none;">
-		</td>	
-		</tr>
-		</table>
+		</div>	
+		</div>
+		</div>
 		<br>
 		<hr>
 		<br>

@@ -33,16 +33,16 @@ function onSuccessExecute(data)
 <fieldset>
 	<form id="alepo-serviceOptionClone-fm" name="fm" action="<%=actionURL2 %>" method="POST">
 	<input type="hidden" name="<portlet:namespace/>serviceOptionIndex" id="serviceOptionIndex" value="<%=request.getParameter("serviceOptionIndex") %>" />
-		<table class="taglib-search-iterator" >
-			<alepo-core:tr valign="top" dependson="serviceName">
-					    <alepo-core:td class="text">
+		<div class="taglib-search-iterator row px-4" >
+			<alepo-core:div valign="top" dependson="serviceName" class="col-md-6 pb-2">
+					    <alepo-core:div class="text row">
 							<label><alepo-core:message key="SERVICES_SERVICEOPTIONNAME" dependson="serviceOptionName"/></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:input class="" id="serviceOptionName" name="serviceOptionName" maxlength="50" />
-						</alepo-core:td>
-			</alepo-core:tr>
-		</table>
+						</alepo-core:div>
+			</alepo-core:div>
+		</div>
 	<br/>
 	<br/>
 	<br/>

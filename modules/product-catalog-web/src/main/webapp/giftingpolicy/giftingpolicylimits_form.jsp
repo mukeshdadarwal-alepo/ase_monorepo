@@ -51,18 +51,19 @@
 
 <body> 	
 
-<form id="alepo-giftingpolicylimit-fm" name="<portlet:namespace/>fm"
+
+        <form id="alepo-giftingpolicylimit-fm" name="<portlet:namespace/>fm"
     action="<%=actionURL%>" method="POST">
     <input type="hidden" name="creditTransferPolicyIndex" value="${creditTransferLimits.creditTransferPolicyIndex}"/>
 	<input type="hidden" name="creditTransferLimitIndex" value="${creditTransferLimits.creditTransferLimitIndex}"/>
     <fieldset>
-        <table class="taglib-search-iterator" >
-            <tr>
-                <td   valign="top">
+        <div class="taglib-search-iterator row px-4" >
+            <div class="col-md-6 pb-2">
+                <div   valign="top" class="row">
                     <legend style="padding-bottom: 5px"> </legend>
-                    <table class="taglib-search-iterator">
-                        <alepo-core:tr dependson="GifterPolicyName">
-                            <alepo-core:td >
+                    <div class="taglib-search-iterator row px-4">
+                        <alepo-core:div dependson="GifterPolicyName" class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
                                 <label>
                                     <alepo-core:message key="GIFTER_BANK"  />
 									 <%if(recordId == 0L){%>
@@ -71,8 +72,8 @@
 									  :&nbsp;
 									 <%}%>
                                 </label>
-                            </alepo-core:td>
-                            <alepo-core:td >
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
 							     <%if(recordId == 0L){%>
                                  <select  class="required" name="bankTypeIndex"  id="bankTypeIndex">
 									<%for(BankTypes bnkType:walletBanksList){
@@ -87,11 +88,11 @@
 									 %>
 								    <label class="left"> <%=bankName%></label>
 								 <%}%>
-                            </alepo-core:td>  
-                        </alepo-core:tr>
+                            </alepo-core:div>  
+                        </alepo-core:div>
 						
-						<alepo-core:tr dependson="creditTransferLimitType">
-                            <alepo-core:td >
+						<alepo-core:div dependson="creditTransferLimitType" class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
                                 <label>
                                     <alepo-core:message key="LIMIT_TYPE"  />
 									<%if(recordId == 0L){%>
@@ -100,8 +101,8 @@
 									  :&nbsp;
 									 <%}%>
                                 </label>
-                            </alepo-core:td>
-                            <alepo-core:td >
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
 							<%if(recordId == 0L){%>
                                  <select  class="required" id="limitType" name="limitType">
 								   <c:forEach var="limitType" items="${limitTypeMap}">
@@ -112,36 +113,36 @@
 								%>	 
 								 <label class="left"> <%=limitTypeMap.get(String.valueOf(creditTransferLimits.getLimitType()))%></label>
 							<%}%>
-                            </alepo-core:td>
-                        </alepo-core:tr>
+                            </alepo-core:div>
+                        </alepo-core:div>
 						
-						<alepo-core:tr id="creditTransferLimitMinTransaction" dependson="creditTransferLimits_minTransaction">
-                            <alepo-core:td >
+						<alepo-core:div id="creditTransferLimitMinTransaction" dependson="creditTransferLimits_minTransaction" class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
                                 <label  >
                                     <alepo-core:message key="MIN_TRANSACTION_VALUE"  /><font color="red">*</font>
                                 </label>
-                            </alepo-core:td>
-                            <alepo-core:td >
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ? creditTransferLimits.getMinTransactionValue():""%>" name="minTransactionValue" />
 								 <div style="display:inline" id="unitsmin"></div>
-                            </alepo-core:td>
-                        </alepo-core:tr>
+                            </alepo-core:div>
+                        </alepo-core:div>
 						
-						<alepo-core:tr dependson="creditTransferLimitMaxTransaction">
-                            <alepo-core:td >
+						<alepo-core:div dependson="creditTransferLimitMaxTransaction" class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
                                 <label>
                                     <alepo-core:message key="MAX_TRANSACTION_VALUE"  /><font color="red">*</font>
                                 </label>
-                            </alepo-core:td>
-                            <alepo-core:td >
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
                                  <input type="text" onchange="validateNum(this);" class="required" value="<%=recordId != 0L ?creditTransferLimits.getMaxTransactionValue():""%>" name="maxTransactionValue" />
 								 <div style="display:inline" id="unitsmax"></div>
-                            </alepo-core:td>
-                        </alepo-core:tr>
-                    </table>
-                </td>
-            </tr>
-        </table>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <br/>
         <hr/>
         <br/>	
@@ -156,6 +157,7 @@
         </div>
     </fieldset>
 </form>
+
 </body>
 <style>
 .left{

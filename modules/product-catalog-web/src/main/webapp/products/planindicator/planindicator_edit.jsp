@@ -77,12 +77,12 @@ backURL.setParameter("mvcPath", "");
 	key="PLAN_INDICATOR" /> </legend> <br />
 <form id="planindicator_fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="post">
-<table id="alepo-planindicator-table">
-	<tr>
-		<td colspan="2"><label><liferay-ui:message
-			key="PLAN_INDICATOR_RANGE_MSG" /></label></td>
-	</tr>
-	<tr>
+<div id="alepo-planindicator-table" class="row px-4">
+	<div class="col-md-6 pb-2">
+		<div colspan="2" class="row"><label><liferay-ui:message
+			key="PLAN_INDICATOR_RANGE_MSG" /></label></div>
+	</div>
+	<div class="col-md-6 pb-2">
 		<% 
 		String usageIndicatorUnit="GB";
 		if(flag){
@@ -92,47 +92,47 @@ backURL.setParameter("mvcPath", "");
 		%>
 		<input type="hidden" name="packageAdvisorID" value=<%=pkgId %> />
 		<input type="hidden" name="<portlet:namespace/>usageIndicatorUnit" value=<%=usageIndicatorUnit %> />
-		<td width="80px"><liferay-ui:message
-			key="PLAN_INDICATOR_MIN_USAGE" /><%=getRequiredFont("minUsageIndicator")%></label></td>
-		<td align="left"><input type="text" class="<%=getRequiredClass("minUsageIndicator")%> number" <%=getDisabled("minUsageIndicator")%>
+		<div width="80px" class="row"><liferay-ui:message
+			key="PLAN_INDICATOR_MIN_USAGE" /><%=getRequiredFont("minUsageIndicator")%></label></div>
+		<div align="left" class="row"><input type="text" class="<%=getRequiredClass("minUsageIndicator")%> number" <%=getDisabled("minUsageIndicator")%>
 			name="<portlet:namespace/>minUsageIndicator"
 			maxlength="50" size="10" value=<%=String.format("%.2f",Double.parseDouble(minUsageIndicator))%> id="minUsageIndicator" /> <% }else{%>
 		<input type='hidden' id='planID' name='planID' value="0" />
 		<input type="hidden" name="<portlet:namespace/>usageIndicatorUnit" value=<%=usageIndicatorUnit %> />
-		<td width="80px"><liferay-ui:message
-			key="PLAN_INDICATOR_MIN_USAGE" /><%=getRequiredFont("minUsageIndicator")%></label></td>
-		<td align="left"><input type="text" size="10"
+		<div width="80px" class="row"><liferay-ui:message
+			key="PLAN_INDICATOR_MIN_USAGE" /><%=getRequiredFont("minUsageIndicator")%></label></div>
+		<div align="left" class="row"><input type="text" size="10"
 			name="<portlet:namespace/>minUsageIndicator" class="<%=getRequiredClass("minUsageIndicator")%> number" <%=getDisabled("minUsageIndicator")%>
 			maxlength="50" id="minUsageIndicator" /> <%} %>
 		<label  id="usageIndicatorUnit"><%=usageIndicatorUnit%></label>
-		</td>
+		</div>
 
-	</tr>
-	<tr>
+	</div>
+	<div class="col-md-6 pb-2">
 		<% if(flag){
 		String maxUsageIndicator=result.get("maxUsageIndicator");
 		%>
-		<td width="80px"><liferay-ui:message
-			key="PLAN_INDICATOR_MAX_USAGE" /><%=getRequiredFont("maxUsageIndicator")%></label></td>
-		<td align="left"><input type="text"
+		<div width="80px" class="row"><liferay-ui:message
+			key="PLAN_INDICATOR_MAX_USAGE" /><%=getRequiredFont("maxUsageIndicator")%></label></div>
+		<div align="left" class="row"><input type="text"
 			name="<portlet:namespace/>maxUsageIndicator" class="<%=getRequiredClass("maxUsageIndicator")%> number" <%=getDisabled("maxUsageIndicator")%>
 			maxlength="50" size="10" value=<%=String.format("%.2f",Double.parseDouble(maxUsageIndicator))%> id="maxUsageIndicator" />
 			<label  id="usageIndicatorUnit"><%=usageIndicatorUnit%></label>
-			</td>
+			</div>
 		<% }else{%>
-		<td width="80px"><liferay-ui:message
-			key="PLAN_INDICATOR_MAX_USAGE" /><%=getRequiredFont("maxUsageIndicator")%></label></td>
-		<td align="left" ><input type="text"
+		<div width="80px" class="row"><liferay-ui:message
+			key="PLAN_INDICATOR_MAX_USAGE" /><%=getRequiredFont("maxUsageIndicator")%></label></div>
+		<div align="left" class="row"><input type="text"
 			name="<portlet:namespace/>maxUsageIndicator" class="<%=getRequiredClass("maxUsageIndicator")%> number" <%=getDisabled("maxUsageIndicator")%>
 			maxlength="50" size="10" id="maxUsageIndicator" />
 			<label  id="usageIndicatorUnit"><%=usageIndicatorUnit%></label>
 		<%} %>
-		</td>
-	</tr>
-	<tr>
-		<td width="80px"><label><liferay-ui:message
+		</div>
+	</div>
+	<div class="col-md-6 pb-2">
+		<div width="80px" class="row"><label><liferay-ui:message
 			key="PLAN_INDICATOR_IN_PERIOD_MSG" /> <%=getRequiredFont("suitablePlanPeriod")%></label>
-			</td><td  align="left">
+			</div><div  align="left" class="row">
 			<select name="<portlet:namespace/>suitablePlanPeriod" id="suitablePlanPeriod" class="<%=getRequiredClass("suitablePlanPeriod")%>" <%=getDisabled("suitablePlanPeriod")%>>
 				<% 
 				String[] planPeriodList = ConfUtil.getInstance().getKeyValue("[PackageAdvisor]","planPeriod","admin.conf").split(",");
@@ -155,9 +155,9 @@ backURL.setParameter("mvcPath", "");
 					<option value="<%=periodIndicator[0]%>"><%=periodIndicator[1]%></option>
 					<%} }%>
 				</select>
-		</td>
-	</tr>
-</table>
+		</div>
+	</div>
+</div>
 <div class="actions">
 
 <%if(flag){ %> 

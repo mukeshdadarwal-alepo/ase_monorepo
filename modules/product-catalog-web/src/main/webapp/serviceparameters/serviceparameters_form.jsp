@@ -315,40 +315,40 @@ function setDefaultValue(defaultValue,eleID){
 			<input type="hidden" name="<portlet:namespace/>serviceIndex" value="${serviceIndex}" />
 			<input type="hidden" name="<portlet:namespace/>serviceParameterIndex" value="${serviceParametersEntity.serviceParameterIndex}" />
 			<input type="hidden" name="<portlet:namespace/>serviceOptionIndex"	value="${serviceParametersEntity.serviceOptionIndex}" />
-				<table class="taglib-search-iterator">		
-					<alepo-core:tr dependson="parameterName">
-							<alepo-core:td width="30%">
+				<div class="taglib-search-iterator row px-4">		
+					<alepo-core:div dependson="parameterName" class="col-md-6 pb-2">
+							<alepo-core:div width="30%" class="row">
 								<label>
 									<alepo-core:message key="serviceparameters_parameterName" dependson="parameterName" />
 								</label>		
-							</alepo-core:td>
-							<alepo-core:td width="70%">
+							</alepo-core:div>
+							<alepo-core:div width="70%" class="row">
 								<alepo-core:input id="parameterName"   name="parameterName" class="parameterName" size="30" maxchars="50" value='${serviceParametersEntity.parameterName}'/>
-							</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="displayOrder">
-							<alepo-core:td>
+							</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div dependson="displayOrder" class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="serviceparameters_displayOrder" dependson="displayOrder" />
 								</label>		
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<alepo-core:input id="displayOrder" name="displayOrder" class="digits" min="1" size="5" maxchars="30" value='${serviceParametersEntity.displayOrder}'/>
-							</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="accessMode">
-						<alepo-core:td><label><alepo-core:message key="serviceparameters_accessMode" dependson="accessMode"/></label></alepo-core:td>
-						<alepo-core:td>
+							</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div dependson="accessMode" class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label><alepo-core:message key="serviceparameters_accessMode" dependson="accessMode"/></label></alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:configselect name="accessMode" configGroup="ServiceParameterAccessMode"/>
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					
-					<alepo-core:tr dependson="dataSourceEntity">
-						<alepo-core:td><label><alepo-core:message key="serviceparameters_storevalueIn" dependson="dataSourceEntity"/></label></alepo-core:td>
-						<alepo-core:td>
-							<table>
-							<alepo-core:tr>
-								<alepo-core:td  style="padding-left:0px;">
+					<alepo-core:div dependson="dataSourceEntity" class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label><alepo-core:message key="serviceparameters_storevalueIn" dependson="dataSourceEntity"/></label></alepo-core:div>
+						<alepo-core:div class="row">
+							<div class="row px-4">
+							<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div  style="padding-left:0px;" class="row">
 									<alepo-core:select  name="dataSourceEntity" id="dataSourceEntity" class="" style="width: 209px;">
 										<option value="">None</option>
 										<%
@@ -367,14 +367,14 @@ function setDefaultValue(defaultValue,eleID){
 									</alepo-core:select>
 									<input  type="hidden" name="<portlet:namespace/>storeValueIn" id="storeValueIn" value="${serviceParametersEntity.storeValueIn}"/>
 									<input  type="hidden" name="<portlet:namespace/>serviceTransactionColumn" id="serviceTransactionColumn" value="${serviceParametersEntity.serviceTransactionColumn}"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-							</table>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="valueInputControl">
-						<alepo-core:td><label><alepo-core:message key="serviceparameters_valueInputControl"/></label></alepo-core:td>
-						<alepo-core:td>
+									</alepo-core:div>
+								</alepo-core:div>
+							</div>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div dependson="valueInputControl" class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label><alepo-core:message key="serviceparameters_valueInputControl"/></label></alepo-core:div>
+						<alepo-core:div class="row">
 							<select name="<portlet:namespace/>valueInputControl" id="valueInputControl" class=""  style="width: 209px;">
 								<option value="1"><alepo-core:message key="serviceparameters_valueInputControl1"/></option>	
 								<option value="9"><alepo-core:message key="serviceparameters_valueInputControl9"/></option>
@@ -402,27 +402,27 @@ function setDefaultValue(defaultValue,eleID){
 								<alepo-core:message key="BROWSE_LIST"/>
 								</a>
 							</label>
-						</alepo-core:td>
+						</alepo-core:div>
 						
-					</alepo-core:tr>
-					<alepo-core:tr id="serviceParamListTR">
-						<alepo-core:td>&nbsp;</alepo-core:td>
-						<alepo-core:td  valign="top">
+					</alepo-core:div>
+					<alepo-core:div id="serviceParamListTR" class="col-md-6 pb-2">
+						<alepo-core:div class="row">&nbsp;</alepo-core:div>
+						<alepo-core:div  valign="top" class="row">
 							<alepo-core:select name="associatedService" id="associatedService">
 								<option value="">None</option>
 							</alepo-core:select>
 							<alepo-core:select name="serviceParameterList">
 								<option value="">None</option>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr  id="inventoryTypeIndexTR">			
-						<alepo-core:td id="inventoryTypeIndexTD">
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div  id="inventoryTypeIndexTR" class="col-md-6 pb-2">			
+						<alepo-core:div id="inventoryTypeIndexTD" class="row">
 							<label>
 								<alepo-core:message key="SERVICE_PARAMETER_INVENTORYTYPE"/>
 							</label>
-						</alepo-core:td >
-						<alepo-core:td id="inventoryTypeIndexTD1">
+						</alepo-core:div >
+						<alepo-core:div id="inventoryTypeIndexTD1" class="row">
 							<select name="inventoryTypeIndex" id="inventoryTypeIndexVal" class="">
 							<option value="0">None</option>
 							<%List<InventoryType> inventoryTypesList = InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount());
@@ -435,70 +435,70 @@ function setDefaultValue(defaultValue,eleID){
 							 ><%=inventoryTypesObj.getInventoryTypeName() %></option>
 							<%} } %>
 							</select>
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					
-					<alepo-core:tr id="packageListTR">
-						<alepo-core:td dependson="packageName">
+					<alepo-core:div id="packageListTR" class="col-md-6 pb-2">
+						<alepo-core:div dependson="packageName" class="row">
 							<label>
 							<alepo-core:message key="PACKAGE_DEFAULTVALUE" /></label>
-						</alepo-core:td>
-						<td style="margin-left:0px;" >
-							<table>
-							<alepo-core:tr>
-								<alepo-core:td style="padding-left:0px;">
+						</alepo-core:div>
+						<div style="margin-left:0px;" class="row">
+							<div class="row px-4">
+							<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div style="padding-left:0px;" class="row">
 									<input readonly id="packageName" name="packageName" class="" size="20" maxchars="50" value="${serviceParametersEntity.packageName}" />
-								</alepo-core:td>
-								<td class="" >
+								</alepo-core:div>
+								<div class="row" >
 									<label id="viewItemDetails">
 										<a href="javascript: ;;" onclick="openChannelList();">
 										<alepo-core:message key="BROWSE_CHANNELS"/>
 										</a>
 									</label>
-								</td>
-							</alepo-core:tr>
-							</table>
-						</td>
+								</div>
+							</alepo-core:div>
+							</div>
+						</div>
 						
-					</alepo-core:tr>
+					</alepo-core:div>
 					
-					<alepo-core:tr>
-						<alepo-core:td dependson="defaultValue">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div dependson="defaultValue" class="row">
 							<label>
 							<alepo-core:message key="serviceparameters_defaultValue" /></label>
-						</alepo-core:td>
+						</alepo-core:div>
 
-						<td style="margin-left:0px;">
-							<table>
-							<alepo-core:tr>
-								<alepo-core:td style="padding-left:0px;">
+						<div style="margin-left:0px;" class="row">
+							<div class="row px-4">
+							<alepo-core:div class="col-md-6 pb-2">
+								<alepo-core:div style="padding-left:0px;" class="row">
 									<alepo-core:input name="defaultValue" class="" size="14" maxchars="50" value="${serviceParametersEntity.defaultValue}" style="width: 208px;"/>
-								</alepo-core:td>
-								<alepo-core:td style="padding-left:0px;" id="defaultListTR">
+								</alepo-core:div>
+								<alepo-core:div style="padding-left:0px;" id="defaultListTR" class="row">
 									<div id="externalSystemListPopupButtonDiv">
 									<input  type="button" name="search" id="search-button" onclick="openExternalPopup();">
 									</div>
-								</alepo-core:td>
-							</alepo-core:tr>
-							</table>
-						</td>
+								</alepo-core:div>
+							</alepo-core:div>
+							</div>
+						</div>
 						
-					</alepo-core:tr>
+					</alepo-core:div>
 	
-					<alepo-core:tr>
-						<alepo-core:td dependson="defaultValue">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div dependson="defaultValue" class="row">
 							<label>
 								<alepo-core:message key="serviceparameters_serviceIdentifier"/>
 							</label>
-						</alepo-core:td>
-						<td style="margin-left:0px;">
+						</alepo-core:div>
+						<div style="margin-left:0px;" class="row">
 										<input type="checkbox" id="serviceIdentifierCheckBox" <%=serviceParametersEntity.isServiceIdentifier()?"checked":"" %> onclick="return disableChange();" />
 										<input type="hidden" id="serviceIdentifier" name="serviceIdentifier" value="<%=serviceParametersEntity.isServiceIdentifier()%>" />
-						</td>
-					</alepo-core:tr>
+						</div>
+					</alepo-core:div>
 					<br/>
-					<alepo-core:tr dependson="displayType">			
-						<alepo-core:td  valign="top" >
+					<alepo-core:div dependson="displayType" class="col-md-6 pb-2">			
+						<alepo-core:div  valign="top" class="row">
 							<fieldset id="displayTypeFieldSet">
 								<legend><label><alepo-core:message key="serviceparameters_displayType"/></label></legend>					
 								<label><alepo-core:message key="UPDATABLE_PARAM"/><input type ="radio" id="valueInputControlDisplayType1" align="bottom" name="displayType" checked='checked' value ="1" class=""/></label>				
@@ -506,154 +506,153 @@ function setDefaultValue(defaultValue,eleID){
 								<label><alepo-core:message key="READONLY_PARAM"/><input type ="radio" id="valueInputControlDisplayType3"  align="bottom" name="displayType" value="3" class=""/></label>
 								<label><alepo-core:message key="HIDDEN_PARAM"/><input type ="radio" id="valueInputControlDisplayType4" align="bottom" name="displayType" value="4" class=""/></label>
 							</fieldset> 
-						</alepo-core:td>
-						</alepo-core:tr>
-							
-						<alepo-core:tr dependson="validation">
-							<alepo-core:td  valign="top" >
-							<fieldset id="validationFieldset" style="margin-top: -11px;">
-							<legend>
-								<label><alepo-core:message key="SERVICE_PARAMETER_INPUTCONTROL_VALIDATION"/></label></legend> 
-								<span id="mandatoryValidation">					
-								<label><alepo-core:message key="SERVICE_PARAMETER_MANDATORY"/><input type="checkbox" name="validation" value="required"  align="bottom"  id="mandatoryValidationCheckbox" "   
-								<%=serviceParametersEntity.getValidation().contains("required") ? "checked" : ""%>/></label>
-								</span>
-								<span id="maskValidation">					
-								<label><alepo-core:message key="SERVICE_PARAMETER_MASKING"/><input type="checkbox" name="validation" value="mask" align="bottom"  id="maskValidationCheckbox"   
-								<%=serviceParametersEntity.getValidation().contains("mask") ? "checked" : ""%> /></label>
-								<input type="hidden"  id="validationText" value="<%=serviceParametersEntity.getValidation()%>">
-								</span>
-								
-								<div id="validationRadioGroup"><hr>						
-									<label><alepo-core:message key="SERVICE_PARAMETER_EMAIL"/><input type ="radio" value="email" align="bottom" name="validation" class=""  
-									<%=serviceParametersEntity.getValidation().contains("email") ? "checked" : ""%>/></label>						
-									<label><alepo-core:message key="SERVICE_PARAMETER_NUMERIC"/><input type ="radio"   value="digits" align="bottom" name="validation" class=""  
-									<%=serviceParametersEntity.getValidation().contains("digits") ? "checked" : ""%> /></label>					
-									<label><alepo-core:message key="SERVICE_PARAMETER_IPV4"/><input type ="radio" value="ipv4" align="bottom" name="validation" class=""   
-									<%=serviceParametersEntity.getValidation().contains("ipv4") ? "checked" : ""%>/></label>						
-									<label><alepo-core:message key="SERVICE_PARAMETER_IPV6"/><input type ="radio" value="ipv6" align="bottom" name="validation" class=""   
-									<%=serviceParametersEntity.getValidation().contains("ipv6") ? "checked" : ""%>/></label>
-									<label><alepo-core:message key="None"/><input type ="radio" value="" align="bottom" name="validation" class=""  
-									<%=(!serviceParametersEntity.getValidation().trim().contains("email") &&
-									        !serviceParametersEntity.getValidation().trim().contains("digits") &&
-									        !serviceParametersEntity.getValidation().trim().contains("ipv4") &&
-									        !serviceParametersEntity.getValidation().trim().contains("ipv6") ) ? "checked" : ""%>/></label>
-								</div>
-								<br>
-						
-								  <alepo-core:tr>
-											 <alepo-core:td  > 
-											   <div  class="serviceparameters-fm-regex" >
-												<label><alepo-core:message key="SERVICE_PARAMETER_REGEX"/>
-									
-												<input type="text"  name="regex"  id="regex" size="10" value="<%=serviceParametersEntity.getRegex()%>"></label>
-											   </div>
-									   </alepo-core:td >
-								 </alepo-core:tr> 
-							
-								</fieldset> 
-							</alepo-core:td>
-						</alepo-core:tr>
-				</table>
-					<br/>
-				<table class="taglib-search-iterator">	
-					<alepo-core:tr>
-					<alepo-core:td  id="defaultValueTD" valign="top" >
-							<table>
-								<alepo-core:tr>
-									<alepo-core:td >
-										<fieldset>
-											<legend>Parameter update operation</legend>
-											<table>
-												<alepo-core:tr>
-													<alepo-core:td dependson="actionLink1">
-														<b>
-															<alepo-core:message key="SERVICE_PARAMETER_ACTIONLINK" />
-														</b><liferay-ui:icon-help message="actionLink-help" />&nbsp;
-														<input type=hidden name="actionLink" id="actionLink" value="${serviceParametersEntity.actionLink}">
-														<alepo-core:input name="actionLink1" id="actionLink1" class="" style="width:141px;"   size="10" maxchars="30" value="<%=actionLink1%>"/>
-													</alepo-core:td>
-												</alepo-core:tr>
-											</table>
-										</fieldset>
-									</alepo-core:td>
-								</alepo-core:tr>
-							</table>	
-						</alepo-core:td>			
-					</alepo-core:tr>
-				</table>
-			</div>
-			<h5 class="portlet-msg-accordian" ><a href="#"><alepo-core:message key="SERVICE_PARAMETER_ADVANCEDOPTIONS" /></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content">
-				<%if(provisioningTargetsList.size()>0){ %>
-					<table class="taglib-search-iterator">
-						<%for(ProvisioningTargets provTargets:provisioningTargetsList){
-							Map<Long, String> finalTargetParamMap = targetMap.get(provTargets.getProvisioningTargetIndex());
-						%>
-						<alepo-core:tr dependson="provisioningTargetIndex">
-							<alepo-core:td width="30%" align="center">
-								<label><%=provTargets.getProvisioningTargetName()%> </label>
-							</alepo-core:td>
-							<alepo-core:td width="70%">
-								<input type="hidden" name="provisioningTargetName"
-									value="<%=provTargets.getProvisioningTargetName()%>" />
-								<select id="<%=provTargets.getProvisioningTargetName()%>"
-									name="<portlet:namespace/>targetParameterIndex"
-									style="width: 145px; margin-right: 120px;">
-									<option value="">None</option>
-									<%
-										ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(/* TODO: FIX PRIMARY KEY*/);
-														try
-														{
-															parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(
-																	provTargets.getProvisioningTargetIndex(), serviceParametersEntity.getServiceParameterIndex());
-														}
-														catch (Exception e)
-														{
-														}
-														List<ProvisioningTargetParameters> targetParamList = ProvisioningTargetParametersLocalServiceUtil
-																.findByProvisioningTargetIndex(provTargets.getProvisioningTargetIndex());
-														for (ProvisioningTargetParameters targetParam : targetParamList)
-														{
-															if (!finalTargetParamMap.containsKey(targetParam.getTargetParameterIndex())
-																	|| targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex())
-															{
-															%>
-															<option value="<%=targetParam.getTargetParameterIndex()%>"
-																<%=(targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex() ? "selected" : "")%>><%=targetParam.getTargetParameterName()%>
-															</option>
-															<%
-															}
-														}
-									%>
-								</select>
-							</alepo-core:td>
-							<alepo-core:td>
-								<input type="hidden" name="provisioningTargetIndex"
-									value="<%=provTargets.getProvisioningTargetIndex()%>" />
-							</alepo-core:td>
-						</alepo-core:tr>
-				<%
-					} %>
-					</table>
-					<%}else{%>
-						<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
-					<%} %>
+						</alepo-core:div>
+						</alepo-core:div>
+<alepo-core:div dependson="validation" class="col-md-6 pb-2">
+	<alepo-core:div  valign="top" class="row">
+		<fieldset id="validationFieldset" style="margin-top: -11px;">
+			<legend>
+				<label><alepo-core:message key="SERVICE_PARAMETER_INPUTCONTROL_VALIDATION"/></label></legend> 
+				<span id="mandatoryValidation">					
+				<label><alepo-core:message key="SERVICE_PARAMETER_MANDATORY"/><input type="checkbox" name="validation" value="required"  align="bottom"  id="mandatoryValidationCheckbox" "   
+				<%=serviceParametersEntity.getValidation().contains("required") ? "checked" : ""%>/></label>
+				</span>
+				<span id="maskValidation">					
+				<label><alepo-core:message key="SERVICE_PARAMETER_MASKING"/><input type="checkbox" name="validation" value="mask" align="bottom"  id="maskValidationCheckbox"   
+				<%=serviceParametersEntity.getValidation().contains("mask") ? "checked" : ""%> /></label>
+				<input type="hidden"  id="validationText" value="<%=serviceParametersEntity.getValidation()%>">
+				</span>
+				
+				<div id="validationRadioGroup"><hr>						
+					<label><alepo-core:message key="SERVICE_PARAMETER_EMAIL"/><input type ="radio" value="email" align="bottom" name="validation" class=""  
+					<%=serviceParametersEntity.getValidation().contains("email") ? "checked" : ""%>/></label>						
+					<label><alepo-core:message key="SERVICE_PARAMETER_NUMERIC"/><input type ="radio"   value="digits" align="bottom" name="validation" class=""  
+					<%=serviceParametersEntity.getValidation().contains("digits") ? "checked" : ""%> /></label>					
+					<label><alepo-core:message key="SERVICE_PARAMETER_IPV4"/><input type ="radio" value="ipv4" align="bottom" name="validation" class=""   
+					<%=serviceParametersEntity.getValidation().contains("ipv4") ? "checked" : ""%>/></label>						
+					<label><alepo-core:message key="SERVICE_PARAMETER_IPV6"/><input type ="radio" value="ipv6" align="bottom" name="validation" class=""   
+					<%=serviceParametersEntity.getValidation().contains("ipv6") ? "checked" : ""%>/></label>
+					<label><alepo-core:message key="None"/><input type ="radio" value="" align="bottom" name="validation" class=""  
+					<%=(!serviceParametersEntity.getValidation().trim().contains("email") &&
+					        !serviceParametersEntity.getValidation().trim().contains("digits") &&
+					        !serviceParametersEntity.getValidation().trim().contains("ipv4") &&
+					        !serviceParametersEntity.getValidation().trim().contains("ipv6") ) ? "checked" : ""%>/></label>
+				</div>
+				<br>
+		
+				  <alepo-core:div class="col-md-6 pb-2">
+							 <alepo-core:div class="row"> 
+							   <div  class="serviceparameters-fm-regex" >
+								<label><alepo-core:message key="SERVICE_PARAMETER_REGEX"/>
 					
-			<hr/>
-			<br/>
-			</div>
-			<alepo-core:div class="actions">
-			<%if(serviceParameterIndex==0){ %>
-				<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
-				<input type="reset" class="reset-button" value="<alepo-core:message key="RESET"/>">
-			<%}else{ %>
-				<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
-			<%} %>
-				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+								<input type="text"  name="regex"  id="regex" size="10" value="<%=serviceParametersEntity.getRegex()%>"></label>
+							   </div>
+						   </alepo-core:div >
+					 </alepo-core:div> 
+				
+				</fieldset> 
 			</alepo-core:div>
-			
-		</form>
+		</alepo-core:div>
+	</div>
+	<br/>
+	<div class="taglib-search-iterator row px-4">	
+		<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div  id="defaultValueTD" valign="top" class="row">
+				<div class="row px-4">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<fieldset>
+								<legend>Parameter update operation</legend>
+								<div class="row px-4">
+									<alepo-core:div class="col-md-6 pb-2">
+										<alepo-core:div dependson="actionLink1" class="row">
+											<b>
+												<alepo-core:message key="SERVICE_PARAMETER_ACTIONLINK" />
+											</b><liferay-ui:icon-help message="actionLink-help" />&nbsp;
+											<input type=hidden name="actionLink" id="actionLink" value="${serviceParametersEntity.actionLink}">
+											<alepo-core:input name="actionLink1" id="actionLink1" class="" style="width:141px;"   size="10" maxchars="30" value="<%=actionLink1%>"/>
+										</alepo-core:div>
+									</alepo-core:div>
+								</div>
+							</fieldset>
+						</alepo-core:div>
+					</alepo-core:div>
+				</div>	
+			</alepo-core:div>			
+		</alepo-core:div>
+	</div>
+</div>
+<h5 class="portlet-msg-accordian" ><a href="#"><alepo-core:message key="SERVICE_PARAMETER_ADVANCEDOPTIONS" /></a></h5>
+<div class="ui-accordion ui-accordion-content ui-widget-content">
+	<%if(provisioningTargetsList.size()>0){ %>
+		<div class="taglib-search-iterator row px-4">
+			<%for(ProvisioningTargets provTargets:provisioningTargetsList){
+				Map<Long, String> finalTargetParamMap = targetMap.get(provTargets.getProvisioningTargetIndex());
+			%>
+			<alepo-core:div dependson="provisioningTargetIndex" class="col-md-6 pb-2">
+				<alepo-core:div width="30%" align="center" class="row">
+					<label><%=provTargets.getProvisioningTargetName()%> </label>
+				</alepo-core:div>
+				<alepo-core:div width="70%" class="row">
+					<input type="hidden" name="provisioningTargetName"
+						value="<%=provTargets.getProvisioningTargetName()%>" />
+					<select id="<%=provTargets.getProvisioningTargetName()%>"
+						name="<portlet:namespace/>targetParameterIndex"
+						style="width: 145px; margin-right: 120px;">
+						<option value="">None</option>
+						<%
+							ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.createParameterMapping(/* TODO: FIX PRIMARY KEY*/);
+											try
+											{
+												parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(
+														provTargets.getProvisioningTargetIndex(), serviceParametersEntity.getServiceParameterIndex());
+											}
+											catch (Exception e)
+											{
+											}
+											List<ProvisioningTargetParameters> targetParamList = ProvisioningTargetParametersLocalServiceUtil
+													.findByProvisioningTargetIndex(provTargets.getProvisioningTargetIndex());
+											for (ProvisioningTargetParameters targetParam : targetParamList)
+											{
+												if (!finalTargetParamMap.containsKey(targetParam.getTargetParameterIndex())
+														|| targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex())
+												{
+												%>
+												<option value="<%=targetParam.getTargetParameterIndex()%>"
+													<%=(targetParam.getTargetParameterIndex() == parameterMapping.getTargetParameterIndex() ? "selected" : "")%>><%=targetParam.getTargetParameterName()%>
+												</option>
+												<%
+												}
+											}
+						%>
+					</select>
+				</alepo-core:div>
+				<alepo-core:div class="row">
+					<input type="hidden" name="provisioningTargetIndex"
+						value="<%=provTargets.getProvisioningTargetIndex()%>" />
+				</alepo-core:div>
+			</alepo-core:div>
+	<%
+		} %>
+		</div>
+		<%}else{%>
+			<div><br><label><alepo-core:message key="NO_PROVISIONING_TARGET_DEFINED"/></label><br></div>
+		<%} %>
+		
+<hr/>
+<br/>
+</div>
+<alepo-core:div class="actions">
+<%if(serviceParameterIndex==0){ %>
+	<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="saveServiceParameter"/>
+	<input type="reset" class="reset-button" value="<alepo-core:message key="RESET"/>">
+<%}else{ %>
+	<alepo-core:submit class="save-button" id="save-button" languageKey="${languageKey}" onclick="setActionLinkAndValdiationText();" dependson="updateServiceParameter"/>
+<%} %>
+	<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
+</alepo-core:div>
+
+</form>
 	</div>
 </fieldset>
 <!--TODO:REPLACE-END-->

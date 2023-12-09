@@ -38,10 +38,11 @@ input[type=text] {
 	}
 </script>
 
-<form id="searchPCPackage">
-	<table class="taglib-search-iterator">
-		<tr>
-			<td>
+
+        <form id="searchPCPackage">
+	<div class="taglib-search-iterator row px-4">
+		<div class="col-md-6 pb-2">
+			<div class="row">
 				<div>
 					<label><liferay-ui:message key="Name" /></label><br/>
 							<select  style="width:80px;" id="packageNameCheck">
@@ -49,8 +50,8 @@ input[type=text] {
 							</select>
 					<input class="search" type="text" size="20" name="name" searchCondition="packageNameCheck">
 				</div>
-			</td>
-			<td>
+			</div>
+			<div class="row">
 				<div>
 					<label><liferay-ui:message key="ITEM_TAGS" /></label><br/>
 					<select name="packageTagsCheck" id="packageTagsCheck" multiple="multiple" class="">
@@ -65,10 +66,10 @@ input[type=text] {
 					</select>
 					<input class="search" type="hidden" size="20" name="tags" id="tags" searchCondition="packageTagsCheck">
 				</div>
-			</td>
-		</tr>
-		<tr>
-			<td>
+			</div>
+		</div>
+		<div class="col-md-6 pb-2">
+			<div class="row">
 				<div>
 					<label><liferay-ui:message key="OFFER_CATEGORY" /></label><br/>
 							<select  style="width:80px;" id="packageCategoryCheck">
@@ -76,15 +77,15 @@ input[type=text] {
 							</select>
 					<input class="search" type="text" size="20" name="category" searchCondition="packageCategoryCheck">
 				</div>
-			</td>
-		</tr>
-		<tr>
-			<td>
+			</div>
+		</div>
+		<div class="col-md-6 pb-2">
+			<div class="row">
 				<input class="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="addTags(); doSearch();"/>
 				<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();"/>
-			</td>
-		</tr>
-	</table>
+			</div>
+		</div>
+	</div>
 	<br/>
 	<hr>
 	<br/>

@@ -63,25 +63,25 @@
 	<input type="hidden" name="creditTransferPolicyIndex" value="${creditTransferPolicy.creditTransferPolicyIndex}"/>
 	<fieldset>
 		<legend><alepo-core:message key="GIFTING_POLICY" /></legend>
-			<table class="taglib-search-iterator" style="width:900px">
-					<tr>
-						<td   valign="top">
+			<div class="taglib-search-iterator row px-4" style="width:900px">
+					<div class="col-md-6 pb-2">
+						<div class="row" valign="top">
 						<legend style="padding-bottom: 5px"> </legend>
-							<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="PolicyName">
-									<alepo-core:td >
+							<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="PolicyName">
+									<alepo-core:div class="row">
 								<label><alepo-core:message key="GIFT_CREDIT_POLICYNAME"  dependson="PolicyName"/></label>
-							</alepo-core:td>
-							<alepo-core:td style="padding-left:4px">
+							</alepo-core:div>
+							<alepo-core:div class="row" style="padding-left:4px">
 								<alepo-core:input type="text"  maxchars="240"  name="PolicyName" value="${creditTransferPolicy.policyName}" class=""> </alepo-core:input>
-							</alepo-core:td>
-							</alepo-core:tr>
+							</alepo-core:div>
+							</alepo-core:div>
 							
-							<alepo-core:tr dependson="allowedPlanIndex">
-								<alepo-core:td width="25%">
+							<alepo-core:div class="col-md-6 pb-2" dependson="allowedPlanIndex">
+								<alepo-core:div class="row" width="25%">
 									<label><alepo-core:message key="GIFTER_PLANNAME" dependson="allowedPlanIndex"/></label>
-								</alepo-core:td>
-								<alepo-core:td  width="25%">	
+								</alepo-core:div>
+								<alepo-core:div class="row" width="25%">	
 									<alepo-core:select name="allowedPlanIndex">				
 										<option value="0" <%=gifterPlanIndex==0?"selected":""%>>All</option>
 										<%for (Plan rowObj : activePlansList) 
@@ -91,14 +91,14 @@
 											<option value="<%=planIndex.intValue()%>" <%=planIndex.intValue()==gifterPlanIndex?"selected":"" %>><%=planName%></option>
 										<%}%>
 									</alepo-core:select>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 								
-							<alepo-core:tr dependson="destPlanIndex">
-								<alepo-core:td width="25%">
+							<alepo-core:div class="col-md-6 pb-2" dependson="destPlanIndex">
+								<alepo-core:div class="row" width="25%">
 									<label><alepo-core:message key="GIFTEE_PLANNAME" dependson="destPlanIndex"/></label>
-								</alepo-core:td>
-								<alepo-core:td  width="25%">
+								</alepo-core:div>
+								<alepo-core:div class="row" width="25%">
 									<alepo-core:select name="destPlanIndex">
 										<option value="0" <%=gifteePlanIndex==0?"selected":""%>>All</option>
 										<%for (Plan rowObj : activePlansList) 
@@ -108,14 +108,14 @@
 										    <option value="<%=planIndex.intValue()%>" <%= planIndex.intValue()==gifteePlanIndex?"selected":""%>><%=planName%></option>
 										<%}%>
 									</alepo-core:select>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 							
-								<alepo-core:tr dependson="allowedTransfer">
-										<alepo-core:td>
+								<alepo-core:div class="col-md-6 pb-2" dependson="allowedTransfer">
+										<alepo-core:div class="row">
 											<label><alepo-core:message key="CREDITTRANSFERPOLICY_allowGiftOf" dependson="allowedTransfer"/></label>
-										</alepo-core:td>
-										<alepo-core:td style="padding-left:4px">
+										</alepo-core:div>
+										<alepo-core:div class="row" style="padding-left:4px">
 											<c:choose>
 												<c:when test="${recordId == 0}">
 													<alepo-core:select name="allowedTransfer"  multiple="multiple" >
@@ -150,66 +150,66 @@
 													</alepo-core:select>		
 												</c:otherwise>
 											</c:choose>
-										</alepo-core:td>
-									</alepo-core:tr>
+										</alepo-core:div>
+									</alepo-core:div>
 
 														
-								</table>
-							</td>
-				<td   valign="top">
+								</div>
+							</div>
+				<div class="row" valign="top">
 				<legend style="padding-bottom: 5px"> </legend>
-								<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="description">
-							<alepo-core:td >
+								<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="description">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="PRODUCTS_DESCRIPTION" dependson="description"/></label>
-							</alepo-core:td>
-							<alepo-core:td >
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<alepo-core:textarea name="description" id="description" maxchars="720"	class="">${creditTransferPolicy.description}</alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-									<alepo-core:tr dependson="startDate">
+							</alepo-core:div>
+						</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2" dependson="startDate">
 									<%	if(creditTransferPolicy.getStartDate() != null) {
 						sd = AjaxHelper.formatDate(creditTransferPolicy.getStartDate());
 					}
 					if(creditTransferPolicy.getEndDate() != null) {
 						ed = AjaxHelper.formatDate(creditTransferPolicy.getEndDate());
 					}	%>
-										<alepo-core:td style="text-align:left;">
+										<alepo-core:div class="row" style="text-align:left;">
 											<label><alepo-core:message key="GIFTCREDIT_START_DATE" dependson="startDate"/></label>
-										</alepo-core:td>
-										<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row">
 											<alepo-core:input type="text" name="startDate" readonly="readonly"  id="startDate"  class="dateTime" value="<%=sd%>"></alepo-core:input> 
-										</alepo-core:td>
-										</alepo-core:tr>
-											<alepo-core:tr dependson="endDate">
-										<alepo-core:td style="text-align:left;">
+										</alepo-core:div>
+										</alepo-core:div>
+											<alepo-core:div class="col-md-6 pb-2" dependson="endDate">
+										<alepo-core:div class="row" style="text-align:left;">
 											<label><alepo-core:message key="GIFTCREDIT_END_DATE" dependson="endDate"/></label>
-										</alepo-core:td>
-										<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row">
 											<alepo-core:input type="text" name="endDate"  readonly="readonly" id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input> 
-										</alepo-core:td>
-								</alepo-core:tr>	
-									<alepo-core:tr dependson="chargeAmount">
-										<alepo-core:td>
+										</alepo-core:div>
+								</alepo-core:div>	
+									<alepo-core:div class="col-md-6 pb-2" dependson="chargeAmount">
+										<alepo-core:div class="row">
 											<alepo-core:span class="chargeAmount">												
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_chargeAmount" dependson="chargeAmount"/></label>
 											</alepo-core:span>
-										</alepo-core:td>
-										<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row">
 											<alepo-core:input type="text" name="chargeAmount" class="number" value="${creditTransferPolicy.chargeAmount}" style="width: 20%;"></alepo-core:input>
 											<alepo-core:select name="chargeAmountType" style="width: 25%;" >
 													<option value="0" > Flat </option>
 													<option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getChargeAmountType()==1){%> selected="selected" <%} %>> Percentage </option>						
 												</alepo-core:select>
-									  </alepo-core:td>
-									</alepo-core:tr>
-									<alepo-core:tr dependson="dataCommission">
-										<alepo-core:td>
+									  </alepo-core:div>
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2" dependson="dataCommission">
+										<alepo-core:div class="row">
 											<alepo-core:span class="dataCommission">												
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_DATACOMMISSION" dependson="dataCommission"/></label>
 											</alepo-core:span>
-										</alepo-core:td>
-										<alepo-core:td>
+										</alepo-core:div>
+										<alepo-core:div class="row">
 											<alepo-core:input type="text" name="dataCommission" class="number" value="${creditTransferPolicy.dataCommission}" style="width: 20%;"></alepo-core:input>
 											
 												<alepo-core:select name="dataCommissionType" style="width: 25%;">
@@ -220,13 +220,13 @@
 												<alepo-core:select name="dataCommissionUnit" style="width: 25%;" >
 													<option value="MB" > MB </option>
 												</alepo-core:select>
-										</alepo-core:td>
-									</alepo-core:tr >											
-								</table>
-							</td>
+										</alepo-core:div>
+									</alepo-core:div >											
+								</div>
+							</div>
 							
-						</tr>
-			</table>	
+						</div>
+			</div>	
 			<br/>
 			<hr/>
 			<br/>	
