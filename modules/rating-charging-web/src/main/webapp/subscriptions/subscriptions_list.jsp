@@ -73,9 +73,6 @@
 	addVisible="false"
 	usePostMethod="true"
 	aaSorting="[[1,'asc']]">
-	<searchColumnCriterias columnName="table.U.USERID">
-        eq=Is,like=Contains
-	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.S.MSISDN">
         eq=Is,like=Contains
 	</searchColumnCriterias>
@@ -88,7 +85,6 @@
 		1=True,0=False	
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.S.SUBSCRIPTIONCATEGORY">
-        eq=Is,like=Contains
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.S.SUBSCRIPTIONCATEGORY">
         <%=SearchCriteriasHelper.getCriteriaByMap(UserCategoryMap, true) %>
@@ -104,14 +100,13 @@
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-		var checkboxHtml ='<a href="<%=editURL.toString()%>&recId='+row['SUBSCRIPTIONINDEX']+'">'+row['USERID']+' </a>';
-        return checkboxHtml;
+		return '<a href="<%=editURL.toString()%>&recId='+row['SUBSCRIPTIONINDEX']+'">'+row['USERID']+' </a>';
 	</fnrender>
 	<fnrender columnIndex="7"> 
 		return row['SUBSCRIPTIONACTIVE'] === "1"?'True':'False';		
 	</fnrender>
-	
 	<fnrender columnIndex="8">
 		return row['SUBSCRIPTIONCATEGORY'] == ""?'':UserCategoryMap[row['SUBSCRIPTIONCATEGORY']];
 	</fnrender>
+	
 </alepo-datatable:datatable>

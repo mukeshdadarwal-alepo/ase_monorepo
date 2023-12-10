@@ -30,9 +30,9 @@
 </script>
 
 
-	<fieldset>
-		<legend>
-		<liferay-ui:message key="SUBSCRIPTIONS"/></legend>
+<fieldset>
+	<h4 class="alepo-card-header generic-text-color"><alepo-core:message key="SUBSCRIPTIONS"/></h4>
+	  <div class="alepo-card-body border-bottom card-border-color">
 		<table class="taglib-search-iterator">
 			<tr valign="top">
 				<td width="50%">
@@ -262,7 +262,9 @@
 				</td>
 			</tr>
 		</table>
-		<br>
-		<input id="cancel-button" type="button" value="Cancel"  onclick="location.href='<%=renderURL.toString()%>'" />					
+		</div>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input id="cancel-button" type="button" value="Cancel"  onclick="location.href='<%=renderURL.toString()%>'" />
+		</div>					
 	</fieldset>
 	<%@include file="subscriptionsbankinstance_list.jsp" %>
