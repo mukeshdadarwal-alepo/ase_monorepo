@@ -775,10 +775,20 @@ public class UserImportUtil
             try
             {
                 Date lastLoginDate = user.getLastLoginDate();
+                Date createDate = user.getCreateDate();
+                Date compareTo = null;
                 if (lastLoginDate != null)
                 {
-                    Date currentDate = new Date();
-                    long timeDifference = currentDate.getTime() - lastLoginDate.getTime();
+                	compareTo = lastLoginDate;
+                }
+                else if(createDate != null)
+                {
+                	compareTo = createDate;
+                }
+                if(compareTo != null)
+                {
+                	Date currentDate = new Date();
+                    long timeDifference = currentDate.getTime() - compareTo.getTime();
                     long daysDifference = timeDifference / (1000 * 60 * 60 * 24); // Convert
                                                                                   // milliseconds
                                                                                   // to
