@@ -4,6 +4,11 @@
 <%
 	Map<String, String> subscriptionTypes = ConfUtil.getInstance().getConfiguration("admin","", "SubscriptionTypes");
     Map<String, String> eventTypes = ConfUtil.getInstance().getConfiguration("admin","", "EventTypes");
+    
+    String sessionListDays="10";
+    if(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "")!=null && !StringUtils.isEmpty(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", ""))){
+        sessionListDays=ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "");
+    }
 %>
 <script type="text/javascript">
 
@@ -25,7 +30,7 @@ $(document).ready(function() {
 	
 });
 
-	function fnFormatSessionDetails (row )
+	function fnFormatSessionDetails(row)
 	{
 		var sOut = '';
 		sOut += "<table class='taglib-search-iterator' width='90%'>";
@@ -119,15 +124,7 @@ $(document).ready(function() {
 
 	
 </script>
-<style>
-.aleposewrapper td.dt-control, .notificationwrapper td.dt-control{
-background: url(/o/alepo-theme/images/ase/plus.png) no-repeat center center;
-}
-.aleposewrapper tr.dt-hasChild td.dt-control, .notificationwrapper tr.dt-hasChild td.dt-control{
-background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
-}
-</style>
-<div class="container-fluid container-fluid-max-xl">
+
 <alepo-datatable:datatable tableIdentifier="oTableAccountingSummaryLog"
 	datatableColumns="
 		table.users.userId,
@@ -181,12 +178,13 @@ background: url(/o/alepo-theme/images/ase/minus.png) no-repeat center center;
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
-	languageKeyPrefix="SEARCH_LIST"
-	defaultDate="0" dataColumnToAddDefaultDateSerach="table.a.StartTime"
+	languageKeyPrefix="SESSIONCALLS"
+	defaultDate="0"
+	dateRangeRestriction="table.a.StartTime:<%=sessionListDays%>"
 	addVisible="false"
-	hidddenColumnsIndex="6,7,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
-	sortedColumnIndex="0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41"
-	aaSorting="[[ 1, 'desc' ]]"
+	hidddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
+	sortedColumnIndex="4,5,8,10,"
+	aaSorting="[[ 4, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=AccountingLog.class.getName()%>"
 	deleteVisible="false">
