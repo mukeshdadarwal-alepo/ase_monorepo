@@ -430,7 +430,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             {
             	if (_requestMap.containsKey(inputEntry.getKey()))
                 {
-                    TableData columnData = _requestMap.get(inputEntry.getKey());
+            		TableData columnData = _requestMap.get(inputEntry.getKey());
                     if (columnData == null)
                     {
                         continue;
