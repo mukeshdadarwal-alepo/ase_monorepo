@@ -35,7 +35,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addVisible="false"
-	languageKeyPrefix=""
+	languageKeyPrefix="SUBSCRIPTION_BANKS"
 	beforecallbackfunction="pushfunction"
 	hidddenColumnsIndex="0,2"
 	sortedColumnIndex="1"
