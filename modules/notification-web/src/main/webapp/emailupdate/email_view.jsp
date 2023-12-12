@@ -24,7 +24,7 @@
 					<label><liferay-ui:message key="incoming-pop-server" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>" />
+					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -32,7 +32,7 @@
 					<label><liferay-ui:message key="incoming-port" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>" />
+					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -64,7 +64,7 @@
 					<label><liferay-ui:message key="outgoing-smtp-server" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>" />
+					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -72,7 +72,7 @@
 					<label><liferay-ui:message key="outgoing-port" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>" />
+					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
