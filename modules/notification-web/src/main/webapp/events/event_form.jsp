@@ -231,7 +231,7 @@
 				</div>
 			</div>
 			<%
-			if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
+		if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
 		{
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
