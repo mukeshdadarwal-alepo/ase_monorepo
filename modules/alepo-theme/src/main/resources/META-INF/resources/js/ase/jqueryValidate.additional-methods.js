@@ -1626,6 +1626,11 @@ jQuery.validator.addMethod("selectQueryOnly", function(value, element, regexval)
 }, "<br />Select query only");		
 jQuery.validator.addClassRules("selectQueryOnly", {
 	selectQueryOnly: true
-});	
+});
+
+jQuery.validator.addMethod("noSpecialChar", function(value, element) {	
+	  return this.optional(element) || /^[a-zA-Z0-9\s]+$/.test(value);
+}, "No Special Character is allowed");
+
 return $;
 }));
