@@ -186,6 +186,10 @@
 		if (tinyMCE.get(tinymceid)) {    
 			$('#'+tinymceid).val(tinyMCE.get(tinymceid).getContent());
 		}
+		
+		if ($("input[name=<portlet:namespace/>displayName]").val() === '') {
+			$("input[name=<portlet:namespace/>displayName]").val($("input[name=<portlet:namespace/>eventname]").val());
+	      }
 	}
 	
 	function setDisplayForNotPreferences(displayProp)
@@ -223,11 +227,11 @@
 					<%
 						}
 					%>
-				</select>
+				</select><div style="width: 100%;"></div>
 				</div>
 			</div>
 			<%
-		if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
+			if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
 		{
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
@@ -260,6 +264,10 @@
 			    </select>
 				</div>
 			</div>
+			<%}
+			else
+			{%>
+				<input type="hidden" maxchars="20" value="" name="<portlet:namespace/>displayName">
 			<%}%>
 			<div class="col-md-6 pb-2" id="fromField" style="width: 92% !important;">
 				<div class="row">
