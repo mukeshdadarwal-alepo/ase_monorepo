@@ -61,18 +61,18 @@
 		<div class="row px-4">
 			<div class="col-md-6 pb-2" >
 				<div class="row">
-					<label><liferay-ui:message key="outgoing-smtp-server" /></label>
+					<label><liferay-ui:message key="outgoing-smtp-server" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"></alepo-core:input>
+					<alepo-core:input class="lfr-input-text noSpecialChar required" name="<portlet:namespace />smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
 				<div class="row">
-					<label><liferay-ui:message key="outgoing-port" /></label>
+					<label><liferay-ui:message key="outgoing-port" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"></alepo-core:input>
+					<alepo-core:input class="lfr-input-text noSpecialChar required" name="<portlet:namespace />smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
