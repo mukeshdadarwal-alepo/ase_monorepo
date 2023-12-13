@@ -1,11 +1,13 @@
 package com.alepo.se.extension.filters;
 
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -60,6 +62,7 @@ public class HostHeaderFilter implements Filter
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
         String allowedHosts = filterConfiguration.allowedHosts();
+        MDCHelper.putMDCValuesInContext(new HashMap<String, Object>());
         if (StringUtils.isNotBlank(allowedHosts))
         {
             HostHeaderRequestWrapper requestWrapper = new HostHeaderRequestWrapper((HttpServletRequest) servletRequest);
