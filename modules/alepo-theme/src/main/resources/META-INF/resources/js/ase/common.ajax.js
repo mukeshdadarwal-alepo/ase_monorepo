@@ -1088,6 +1088,7 @@ function loadCustomFileds(entityName, recordId, divIdToPopulate){
 }
 
 function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
+	checkUserLoggedStatus();
 	if ( typeof(divToReplace) !="undefined"){
 		divToReplace = "#" + divToReplace;
 	}
