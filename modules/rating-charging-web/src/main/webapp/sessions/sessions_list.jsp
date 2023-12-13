@@ -1,24 +1,155 @@
-
-
-
-
-
-
-
-
-
-
-<%
-	Log logger = LogFactoryUtil.getLog(Sessions.class);
-
-    actionURL.setParameter("struts_action", strutsPath);
-    actionURL.setParameter("CMD", "deleteOnlineSession");
-    actionURL.setParameter("ENTITY", Sessions.class.getName());
-
-    String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
-%>
+<%@ include file="../init.jsp"%>
+<jsp:include page="/js/banktypes.js.jsp"></jsp:include>
 
 <script type="text/javascript">
+
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableParentSessions-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableParentSessions.row(tr);
+
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			var sessionId = row.data()['sessionId'];
+			sessionId.replace(/-COL-/g,";").replace(/-FCOL-/g,":").replace(/-PIPE-/g,"|").replace(/-DOT-/g,".");
+			row.child(getTable(sessionId)).show();
+			tr.addClass('shown');
+			
+			//render inner table
+			oTableChildSessions = jQuery('#alepo-sessions-table-'+sessionId+'').DataTable({
+		        'processing': true,
+		        'serverSide': true,
+		        'pagingType': 'simple',
+		        'dom': '<"alptabletop">r<"alptablewrapper"t><"alptablebottom">',
+		        'autoWidth': false,
+		        'order': [
+		            [0, "asc"]
+		        ],
+		        'sTaglibTable': 'true',
+		        'ajax': {
+		        	'url': '<%=resourceURL.toString() %>',
+		            'type': 'POST',
+		            'data': function(data, callback) {
+		                data['processorType'] = '<%=DataTableAjaxProcessor.class.getName()%>';
+		                data['queryId'] = 'childsessions.list';
+		                data['appFilter']="table.sessions.parentsessionid:"+ sessionId; 
+		                return data;
+		            }
+		        },
+		        'columns': [{
+		            'data': 'sessionId',
+		            'name': 'table.sessions.sessionId',
+		            'title': 'SESSIONID',
+		            'orderable': false
+		        }, {
+		            'data': 'originHost',
+		            'name': 'table.sessions.originHost',
+		            'title': 'ORIGINHOST',
+		            'orderable': false
+		        }, {
+		            'data': 'originHost',
+		            'name': 'table.sessions.destinationHost',
+		            'title': 'DESTINATIONHOST',
+		            'orderable': false
+		        }, {
+		            'data': 'originRealm',
+		            'name': 'table.sessions.originRealm',
+		            'title': 'ORIGINREALM',
+		            'orderable': false
+		        }, {
+		            'data': 'framedIpAddress',
+		            'name': '[ip]table.sessions.framedIpAddress',
+		            'title': 'FRAMEDIPADDRESS',
+		            'orderable': false
+		        }, {
+		            'data': 'startDateTime',
+		            'name': '[d]table.sessions.startDateTime',
+		            'title': 'STARTDATETIME',
+					'render': function(data, type, row) {
+		                return toDateTimeFormat(row['startDateTime']);
+		            },
+		            'orderable': false
+		        }, {
+		            'data': 'lastUpdateTime',
+		            'name': '[d]table.sessions.lastUpdateTime',
+		            'title': 'LASTUPDATETIME',
+					'render': function(data, type, row) {
+		                return toDateTimeFormat(row['lastUpdateTime']);
+		            },
+		            'orderable': false
+		        }, {
+		            'data': 'policyName',
+		            'name': 'table.sessions.policyName',
+		            'title': 'POLICYNAME',
+		            'orderable': false
+		        }, {
+		            'data': 'SUBSCRIBERID',
+		            'name': 'table.subscriptions.SUBSCRIBERID',
+		            'title': 'SUBSCRIBERID',
+		            'orderable': false
+		        }, {
+		            'data': 'destinationRealm',
+		            'name': 'table.sessions.destinationRealm',
+		            'title': 'DESTINATIONREALM',
+		            'orderable': false
+		        }, {
+		            'data': 'connectFee',
+		            'name': 'table.sessions.connectFee',
+		            'title': 'CONNECTFEE',
+		            'orderable': false
+		        }, {
+		            'data': 'LASTQUOTAALLOCATED',
+		            'name': 'table.sessions.LASTQUOTAALLOCATED',
+		            'title': 'LASTQUOTAALLOCATED',
+		            'orderable': false,
+		            'visible': false
+		        }, {
+		            'data': 'QUOTAALLOCATED',
+		            'name': 'table.sessions.QUOTAALLOCATED',
+		            'title': 'QUOTAALLOCATED',
+		            'orderable': false,
+		            'visible': false
+		        }, {
+		            'data': 'LASTQUOTAALLOCATEDFROMBANKS',
+		            'name': 'table.sessions.LASTQUOTAALLOCATEDFROMBANKS',
+		            'title': 'LASTQUOTAALLOCATEDFROMBANKS',
+					'render': function(data, type, row) {
+		                return showBanksDeducted(row['LASTQUOTAALLOCATEDFROMBANKS']);
+		            },
+		            'orderable': false
+		        }, {
+		            'data': 'BANKDEDUCTED',
+		            'name': 'table.sessions.BANKDEDUCTED',
+		            'title': 'BANKDEDUCTED',
+					'render': function(data, type, row) {
+		                return showBanksDeducted(row['BANKDEDUCTED']);
+		            },
+		            'orderable': false
+		        }, {
+		            'data': 'sharedbankdeducted',
+		            'name': 'table.sessions.sharedbankdeducted',
+		            'title': 'SHARED_BANK_DECUCTED',
+					'render': function(data, type, row) {
+		                return showBanksDeducted(row['sharedbankdeducted']);
+		            },
+		            'orderable': false
+		        }, {
+		            'data': 'SESSIONSTATUS',
+		            'name': 'table.sessions.SESSIONSTATUS',
+		            'title': 'SESSIONSTATUS',
+		            'orderable': false
+		        }],
+		    });
+			
+		}
+	});
+	
+});
 
 	function getTable(parentsessionid)
 	{	
@@ -89,254 +220,87 @@
 		return str;
 	}
 	
-	function loadDataTable(sessionid)
-	{
-		var oTableChildSessions;
-		var searchColumnsChild='';
-		var searchValuesChild='';
-		var searchConditionsChild='';
-		//code to start data Table
-		
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableChildSessions = jQuery('#alepo-sessions-table-'+sessionid+'').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				$("#delete-button").css('display', 'none');
-				var search = getSearchCriteria('searchCustomerDetails');
-				aoData.push( 
-						{ "name": "processorType", "value": '<%=SQLTableAjaxProcessor.class.getName()%>' },
-						{ "name": "queryId",			"value": "childsessions.list"},
-						{ "name": "searchColumns",			"value": "table.sessions.parentsessionid"},
-						{ "name": "searchConditions",			"value": "eq"},
-						{ "name": "searchValues",			"value": sessionid.replace(/-COL-/g,";").replace(/-FCOL-/g,":").replace(/-PIPE-/g,"|").replace(/-DOT-/g,".")}
-						);
-				jQuery.getJSON( sSource, aoData, function (json) { 
-				
-					fnCallback(json);
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'rRt',
-			"iDisplayLength":1000,
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"aoColumnDefs": [
-								{"sName" : "table.sessions.sessionId", "bVisible": true, "bSortable": false , "aTargets": [0]},
-								{"sName" : "table.sessions.originHost", "bVisible": true, "bSortable": false , "aTargets": [1]},
-								{"sName" : "table.sessions.destinationHost", "bVisible": true, "bSortable": false , "aTargets": [2]},
-								{"sName" : "table.sessions.originRealm", "bVisible": true, "bSortable": false , "aTargets": [3]},
-								{"sName" : "[ip]table.sessions.framedIpAddress", "bVisible": true, "bSortable": false , "aTargets": [4]},
-								{"sName" : "[d]table.sessions.startDateTime", "bVisible": true, "bSortable": false , "aTargets": [5], 
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[5]);
-									} 
-								},
-								{"sName" : "[d]table.sessions.lastUpdateTime", "bVisible": true, "bSortable": false , "aTargets": [6], 
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[6]);
-									} 
-								},
-								{"sName" : "table.sessions.policyName", "bVisible": true, "bSortable": false , "aTargets": [7]},
-								{"sName" : "table.subscriptions.SUBSCRIBERID", "bVisible": true, "bSortable": false , "aTargets": [8]},
-								{"sName" : "table.sessions.destinationRealm", "bVisible": true, "bSortable": false , "aTargets": [9]},
-								{"sName" : "table.sessions.connectFee", "bVisible": true, "bSortable": false , "aTargets": [10]},
-								{"sName" : "table.sessions.LASTQUOTAALLOCATED", "bVisible": false, "bSortable": false , "aTargets": [11]},
-								{"sName" : "table.sessions.QUOTAALLOCATED", "bVisible": false, "bSortable": false , "aTargets": [12]},
-								{"sName" : "table.sessions.LASTQUOTAALLOCATEDFROMBANKS", "bVisible": true, "bSortable": false , "aTargets": [13], 
-									"fnRender": function ( oObj ) {
-										return showBanksDeducted(oObj.aData[13]);
-									} 
-								},
-								{"sName" : "table.sessions.BANKDEDUCTED", "bVisible": true, "bSortable": false , "aTargets": [14], 
-									"fnRender": function ( oObj ) {
-										return showBanksDeducted(oObj.aData[14]);
-									} 
-								},
-								{"sName" : "table.sessions.sharedbankdeducted", "bVisible": true, "bSortable": false , "aTargets": [15], 
-									"fnRender": function ( oObj ) {
-										return showBanksDeducted(oObj.aData[15]);
-									} 
-								},
-								{"sName" : "table.sessions.SESSIONSTATUS", "bVisible": true, "bSortable": false , "aTargets": [16]}
-
-				     		]
-		});
-		// code end to populate dataTable
-	}
-	
-	function details(obj,sessionid)
-	{
-		var nTr = obj.parentNode.parentNode;
-       if ( obj.src.match('minus') )
-       {
-           /* This row is already open - close it */
-           obj.src = "/wintersky-theme/images/ase/plus.png";
-           oTableParentSessions.fnClose( nTr );
-           var aData = oTableParentSessions.fnGetData( nTr );
-       }
-       else
-       {
-           obj.src = "/wintersky-theme/images/ase/minus.png";
-           var aData = oTableParentSessions.fnGetData( nTr );
-           oTableParentSessions.fnOpen( nTr, getTable(sessionid), 'details' );
-		   loadDataTable(sessionid);
-       }
-	
-	}
-	
-	var oTableParentSessions;
-	jQuery(document).ready(function() 
-	{
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bCopy = false;
-  		TableToolsInit.oFeatures.bXls =  false;
-		TableToolsInit.oFeatures.bPrint = false;
-		oTableParentSessions = jQuery('#alepo-subscriptions-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-			setDefaultSearchDate('searchSubscriptions','fromStartDateTime','toStartDateTime');
-			   var ssearch = getSearchCriteria('searchSubscriptions');
-				$("#delete-button").css('display', 'none');
-				aoData.push( 
-						{ "name": "processorType", "value": '<%=SQLTableAjaxProcessor.class.getName()%>' },
-						{ "name": "queryId",			"value": "parentsessions.list"},
-						{ "name": "searchColumns", 		"value": ssearch['SEARCH_COLUMNS']},
-						{ "name": "searchValues", 		"value": ssearch['SEARCH_VALUES']},
-						{ "name": "searchConditions", 	"value": ssearch['SEARCH_CONDITIONS']}
-					);
-				$.ajax( {
-					"dataType": 'json',
-					"type": "POST",
-					"url": sSource,
-					"data": aoData,
-					"success": function (json) {
-						if (json.iTotalDisplayRecords == 0){
-							showSearch('#searchSubscriptions','#alepo-subscriptions-list');
-						}
-						else{
-							hideSearch('#searchSubscriptions','#alepo-subscriptions-list');
-						}
-						fnCallback(json);
-					}
-				});
-				}
-			,
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "dsc" ]],
-			"aoColumnDefs": [
-					{"sName" : "details",  "bSortable": false, 
-										"fnRender": function ( oObj ) {
-											var sessionid = oObj.aData[1].replace(/\;/g,"-COL-");		
-											sessionid = sessionid.replace(/\:/g,"-FCOL-");
-											sessionid = sessionid.replace(/\|/g,"-PIPE-");
-											sessionid = sessionid.replace(/\./g,"-DOT-");
-											return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,\''+sessionid+'\')">';
-										}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
-									},
-					{"sName" : "table.sessions.sessionId", "bVisible": true, "bSortable": false , "aTargets": [1]},
-					{"sName" : "table.sessions.parentsessionid", "bVisible": false, "bSortable": false , "aTargets": [2]},
-					{"sName" : "table.users.userId", "bVisible": true, "bSortable": false , "aTargets": [3]},
-					{"sName" : "table.sessions.originHost", "bVisible": true, "bSortable": true , "aTargets": [4]},
-					{"sName" : "table.sessions.destinationHost", "bVisible": true, "bSortable": false , "aTargets": [5]},
-					{"sName" : "table.sessions.originRealm", "bVisible": true, "bSortable": false , "aTargets": [6]},
-					{"sName" : "[ip]table.sessions.framedIpAddress", "bVisible": true, "bSortable": false , "aTargets": [7]},
-					{"sName" : "[d]table.sessions.startDateTime", "bVisible": true, "bSortable": true , "aTargets": [8], 
-						"fnRender": function ( oObj ) {
-							return toDateTimeFormat(oObj.aData[8]);
-						} 
-					},
-					{"sName" : "[d]table.sessions.lastUpdateTime", "bVisible": true, "bSortable": true , "aTargets": [9], 
-						"fnRender": function ( oObj ) {
-							return toDateTimeFormat(oObj.aData[9]);
-						} 
-					},
-					{"sName" : "table.sessions.policyName", "bVisible": true, "bSortable": false , "aTargets": [10]},
-					
-					{"sName" : "table.sessions.destinationRealm", "bVisible": true, "bSortable": false , "aTargets": [11]},
-					{"sName" : "table.sessions.connectFee", "bVisible": false, "bSortable": false , "aTargets": [12]},
-					{"sName" : "table.sessions.LASTQUOTAALLOCATED", "bVisible": false, "bSortable": false , "aTargets": [13]},
-					{"sName" : "table.sessions.QUOTAALLOCATED", "bVisible": false, "bSortable": false , "aTargets": [14]},
-					{"sName" : "table.sessions.LASTQUOTAALLOCATEDFROMBANKS", "bVisible": false, "bSortable": false , "aTargets": [15], 
-						"fnRender": function ( oObj ) {
-							return oObj.aData[15];
-						} 
-					},
-					{"sName" : "table.sessions.BANKDEDUCTED", "bVisible": false, "bSortable": false , "aTargets": [16], 
-						"fnRender": function ( oObj ) {
-							return oObj.aData[16];
-						} 
-					},
-					{"sName" : "table.sessions.sharedbankdeducted", "bVisible": false, "bSortable": false , "aTargets": [17], 
-						"fnRender": function ( oObj ) {
-							return oObj.aData[17];
-						} 
-					},
-					{"sName" : "table.sessions.SESSIONSTATUS", "bVisible": true, "bSortable": false , "aTargets": [18]},
-					
-					
-					{"sName" : "table.sessions.CUSTOMFIELD2", "bVisible": false, "bSortable": false , "aTargets": [19]},
-					{"sName" : "table.sessions.CUSTOMFIELD1", "bVisible": false, "bSortable": false , "aTargets": [20]},					
-					{"sName" : "checkBox" , "bSortable": false, "aTargets": [22],
-						"fnRender": function ( oObj ) {
-							return '<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[1] + '"' + ' onClick="checkAllRev();" />';
-						}
-					}
-					
-			]
-		});
-	});
 </script>
+	
 
-<form id="alepo-subscriptions-list" name="<portlet:namespace/>fm" action="<%=actionURL%>"
-	method="post">	
-	<div class="actions">
-		<input id="delete-button" type="Button" value="<liferay-ui:message key="SESSIONS_DELETE"/>" style="display: none;" 
-		onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>', oTableParentSessions,'','','json');">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchSubscriptions','#alepo-subscriptions-list');" />
-	</div>
-	<br/>
-	<table id="alepo-subscriptions-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th></th>
-				<th><liferay-ui:message key="SESSIONID" /></th>
-				<th><liferay-ui:message key="PARENT_SESSION_ID" /></th>	
-				<th><liferay-ui:message key="USERID" /></th>	
-				<th><liferay-ui:message key="ORIGINHOST" /></th>
-				<th><liferay-ui:message key="DESTINATIONHOST" /></th>
-				<th><liferay-ui:message key="ORIGINREALM" /></th>
-				<th><liferay-ui:message key="FRAMEDIPADDRESS" /></th>
-				<th><liferay-ui:message key="STARTDATETIME" /></th>
-				<th><liferay-ui:message key="LASTUPDATETIME" /></th>
-				<th><liferay-ui:message key="POLICYNAME" /></th>
-				<th><liferay-ui:message key="DESTINATIONREALM" /></th>
-				<th><liferay-ui:message key="CONNECTFEE" /></th>	
-				<th><liferay-ui:message key="LASTQUOTAALLOCATED" /></th>
-				<th><liferay-ui:message key="QUOTAALLOCATED" /></th>
-				<th><liferay-ui:message key="LASTQUOTAALLOCATEDFROMBANKS" /></th>
-				<th><liferay-ui:message key="BANKDEDUCTED" /></th>	
-				<th><liferay-ui:message key="SHARED_BANK_DECUCTED" /></th>
-				<th><liferay-ui:message key="SESSIONSTATUS" /></th>	
-				<th><liferay-ui:message key="SESSION_CUSTOMFIELD2" /></th>
-				<th><liferay-ui:message key="SESSION_CUSTOMFIELD1" /></th>				
-				<th><%=checkBox1%></th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="4" class="dataTables_empty">
-					Loading data from server
-				</td>
-			</tr>
-		</tbody>
-	</table>
-</form>
+<alepo-datatable:datatable tableIdentifier="oTableParentSessions"	
+	datatableColumns="
+		checkbox,
+		table.sessions.sessionId,
+		table.sessions.parentsessionid,
+		table.users.userId,
+		table.sessions.originHost,
+		table.sessions.destinationHost,
+		table.sessions.originRealm,
+		[ip]table.sessions.framedIpAddress,
+		[d]table.sessions.startDateTime,
+		[d]table.sessions.lastUpdateTime,
+		table.sessions.policyName,
+		table.sessions.destinationRealm,
+		table.sessions.connectFee,
+		table.sessions.LASTQUOTAALLOCATED,
+		table.sessions.QUOTAALLOCATED,
+		table.sessions.LASTQUOTAALLOCATEDFROMBANKS,
+		table.sessions.BANKDEDUCTED,
+		table.sessions.sharedbankdeducted,
+		table.sessions.SESSIONSTATUS,
+		table.sessions.CUSTOMFIELD2,
+		table.sessions.CUSTOMFIELD1,
+		null"
+	searchColumns="
+		table.users.userId,
+		table.sessions.sessionId,
+		table.sessions.originHost,
+		table.sessions.destinationHost,
+		table.sessions.originRealm,
+		table.sessions.destinationRealm,
+		table.sessions.framedIpAddress,
+		[d]table.sessions.startDateTime,
+		[d]table.sessions.lastUpdateTime"
+	queryId="parentsessions.list" 	
+	languageKeyPrefix="SESSIONS"
+	entityClass="<%=Sessions.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	usePostMethod="true"
+	deleteCMD="deleteOnlineSession"
+	hidddenColumnsIndex="2,12,13,14,15.16,17,19,20" 
+	sortedColumnIndex="4,8,9"
+	deleteKeyColumnIndex="1"
+	defaultDate="0"
+	dataColumnToAddDefaultDateSerach="table.sessions.startDateTime"
+	aaSorting="[[ 1, 'desc' ]]"
+	addVisible="false"
+	deleteVisible="true" showUpdateLink="false">	
+	
+	<searchColumnCriterias columnName="table.users.userId">
+        eq=Is
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.sessionId">
+        eq=Is,like=Contains
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.originHost">
+        eq=Is,like=Contains
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.destinationHost">
+        eq=Is,like=Contains
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.destinationRealm">
+        eq=Is,like=Contains
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.originRealm">
+        eq=Is,like=Contains
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.sessions.framedIpAddress">
+        eq=Is
+	</searchColumnCriterias>
+	
+	
+	<fnrender columnIndex="8"> 
+		return toDateTimeFormat(row['startDateTime']);
+	</fnrender>
+	
+	<fnrender columnIndex="9"> 
+		return toDateTimeFormat(row['lastUpdateTime']);
+	</fnrender>
+	
+</alepo-datatable:datatable>

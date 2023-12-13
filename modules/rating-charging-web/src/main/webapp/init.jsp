@@ -64,6 +64,9 @@
 	PortletRequest portletRequest=  (PortletRequest) request.getAttribute("javax.portlet.request");
 	PortletURL cleanResourceURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	
+	PortletURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 
 	String plns = "";
 	if (renderRequest != null) {
