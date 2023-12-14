@@ -14,9 +14,29 @@
 
 package com.alepo.se.crm.billing.service.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.exception.NoSuchBillsException;
+import com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException;
+import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.billing.model.CurrencyExchangeRates;
+import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
 import com.alepo.se.crm.billing.service.base.CurrencyExchangeRatesLocalServiceBaseImpl;
-
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.text.DecimalFormat;
+import java.text.Format;
+import java.text.SimpleDateFormat;
+import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 

@@ -15,7 +15,6 @@
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.crm.billing.service.base.ManualBillingServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

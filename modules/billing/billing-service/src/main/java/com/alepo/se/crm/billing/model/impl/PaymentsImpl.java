@@ -14,6 +14,12 @@
 
 package com.alepo.se.crm.billing.model.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+
+import java.text.DecimalFormat;
+import java.util.Map;
+
 /**
  * The extended model implementation for the Payments service. Represents a row in the &quot;payments&quot; database table, with each column mapped to a property of this class.
  *

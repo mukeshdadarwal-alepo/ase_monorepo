@@ -17,7 +17,6 @@ package com.alepo.se.crm.billing.model;
 import com.alepo.se.crm.billing.service.persistence.BillsSectionsPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 

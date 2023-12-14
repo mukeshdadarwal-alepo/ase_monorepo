@@ -21,7 +21,6 @@ import com.alepo.se.crm.billing.model.impl.CashRegisterLedgerImpl;
 import com.alepo.se.crm.billing.model.impl.CashRegisterLedgerModelImpl;
 import com.alepo.se.crm.billing.service.persistence.CashRegisterLedgerPersistence;
 import com.alepo.se.crm.billing.service.persistence.impl.constants.billingPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -41,7 +40,6 @@ import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
