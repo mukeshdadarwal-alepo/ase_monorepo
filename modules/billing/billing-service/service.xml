@@ -34,7 +34,7 @@
 	<entity name="SystemActionHistory" table="systemactionhistory"
 		local-service="true" cache-enabled="false">
 		<column name="actionType" type="int" primary="true" db-name="ActionType" />
-		<column name="actionDate" type="Date" db-name="ActionDate" />
+		<column name="actionDate" type="Date" primary="true" db-name="ActionDate" />
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
 		<column name="status" type="String" db-name="Status" />
@@ -43,7 +43,7 @@
 
 	<entity name="Payments" table="payments" local-service="true"
 		cache-enabled="false">
-		<column name="paymentNumber" type="long" primary="true" db-name="PaymentNumber"></column>
+		<column name="paymentNumber" type="Long" primary="true" db-name="PaymentNumber"></column>
 		<column name="paymentMethod" type="int" db-name="PaymentMethod"></column>
 		<column name="createDate" type="Date" db-name="CreateDate"></column>
 		<column name="userIndex" type="long" db-name="UserIndex"></column>
@@ -80,7 +80,7 @@
 		</finder>
 	</entity>
 	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
-		<column name="billIndex" type="long" primary="true" db-name="BillIndex" />
+		<column name="billIndex" type="Long" primary="true" db-name="BillIndex" />
 		<column name="billType" type="int" db-name="BillType" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="paymentNumber" type="int" db-name="PaymentNumber" />
@@ -107,6 +107,14 @@
 		<column name="unpaidAmount" type="double" db-name="UnpaidAmount"></column>
 		<column name="payBydate" type="Date" db-name="PayBydate" />
 		<column name="sendForAllocation" type="boolean" db-name="SendForAllocation" />
+		<column name="isActive" type="boolean" db-name="IsActive" />
+		<column name="referenceBillIndex" type="int" db-name="ReferenceBillIndex" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
 		<order>
 			<order-column name="createDate" order-by="asc" />
 		</order>
@@ -120,11 +128,12 @@
 		<finder return-type="Collection" name="UnPaidAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unpaidAmount" comparator="&gt;"/>
+			<finder-column name="isActive" />
 		</finder>
 	</entity>
 	<entity name="BillsSections" table="billssections"
 		local-service="true" cache-enabled="false">
-		<column name="billSectionIndex" type="long" primary="true"
+		<column name="billSectionIndex" type="Long" primary="true"
 			db-name="BillSectionIndex" />
 		<column name="billIndex" type="int" db-name="BillIndex"
 			primary="true" />
@@ -135,12 +144,17 @@
 		<column name="infoThree" type="int" db-name="Info3" />
 		<column name="remark" type="String" db-name="Remark" />
 		<column name="glCode" type="int" db-name="GLCode" />
-		<column name="foreignCurrencyCharge" type="float"
-			db-name="ForeignCurrencyCharge" />
+		<column name="foreignCurrencyCharge" type="float" db-name="ForeignCurrencyCharge" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="serviceTransactionIndex" type="Long" db-name="ServiceTransactionIndex" />
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">
-		<column name="manualBillingIndex" type="long" primary="true"
+		<column name="manualBillingIndex" type="Long" primary="true"
 			db-name="ManualBillingIndex" /> <!--Not Null -->
 		<column name="createDate" type="Date" db-name="CreateDate" />
 		<column name="type" type="int" db-name="Type" />
@@ -157,7 +171,7 @@
 	
 	<entity name="UserAccumulateDays" table="useraccumulatedays"
 		local-service="true" cache-enabled="false">
-		<column name="accumulateDaysIndex" type="long" primary="true"
+		<column name="accumulateDaysIndex" type="Long" primary="true"
 			db-name="AccumulateDaysIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="adjustedOnDate" type="Date" db-name="AdjustedOnDate" />
@@ -180,7 +194,7 @@
 		
 	<!-- Payment Allocation -->
 	<entity name="PaymentAllocation" table="paymentallocation" local-service="true" cache-enabled="false">
-		<column name="paymentAllocationIndex" type="long" primary="true" db-name="PaymentAllocationIndex" />
+		<column name="paymentAllocationIndex" type="Long" primary="true" db-name="PaymentAllocationIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex"/>
 		<column name="paymentIndex" type="long" db-name="PaymentIndex"/>
 		<column name="billIndex" type="long" db-name="BillIndex"/>
@@ -209,7 +223,7 @@
 	
 	<!-- Instalment Charge -->
 	<entity name="InstalmentCharge" table="instalmentcharge" local-service="true" cache-enabled="false">
-		<column name="instalmentChargeIndex" type="long" primary="true" db-name="InstalmentChargeIndex" />
+		<column name="instalmentChargeIndex" type="Long" primary="true" db-name="InstalmentChargeIndex" />
 		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex" />
 		<column name="serviceIndex" type="Long" db-name="ServiceIndex" />
 		<column name="billed" type="int" db-name="Billed" />
