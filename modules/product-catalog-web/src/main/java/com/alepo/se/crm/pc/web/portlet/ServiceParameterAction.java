@@ -37,62 +37,80 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ServiceParameterAction processes the service parameter action
- * request and returns the service parameter list.
+ * The class ServiceParameterAction processes the service parameter action request and
+ * returns the service parameter list.
  */
-public class ServiceParameterAction extends GenericPortlet {
+public class ServiceParameterAction extends GenericPortlet
+{
 
-    private static final List<String> referanceTableColumns = Arrays.asList("SERVICECATEGORYINDEX", "CONTENTLABEL",
-            "CATEGORY", "DESCRIPTION", "RATE", "RATE2", "RATE3");
+    private static final List<String> referanceTableColumns = Arrays.asList("SERVICECATEGORYINDEX", "CONTENTLABEL", "CATEGORY", "DESCRIPTION", "RATE",
+            "RATE2", "RATE3");
+
 
     /*
      * Processes the specific action request.
      * 
-     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
+     * @see
+     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
      * PortletURL, Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
-    {   ActionResponseClass actionResponseClass = new ActionResponseClass();
+    {
+        ActionResponseClass actionResponseClass = new ActionResponseClass();
         actionResponseClass.setStatusCode(0);
         actionResponseClass.setStatusText("Request Processed Successfully");
         String operationIdentifer = ParamUtil.getString(actionRequest, "operationIdentifer", StringPool.BLANK);
-        if ("getServiceList".equalsIgnoreCase(operationIdentifer)) {
-            List<Services> serviceses = ServicesLocalServiceUtil.getServiceses(0,
-                    ServicesLocalServiceUtil.getServicesesCount());
-            if (!serviceses.isEmpty()) {
-                try {
+        if ("getServiceList".equalsIgnoreCase(operationIdentifer))
+        {
+            List<Services> serviceses = ServicesLocalServiceUtil.getServiceses(0, ServicesLocalServiceUtil.getServicesesCount());
+            if (!serviceses.isEmpty())
+            {
+                try
+                {
                     actionResponseClass.setAdditionalAttributes(UIHelper.getJSONObject(serviceses));
-                } catch (Exception e) {
+                }
+                catch (Exception e)
+                {
                     logger.error("enable to create json object" + e.getMessage());
                     logger.trace(e);
                 }
             }
-        } else if ("getServiceParamList".equalsIgnoreCase(operationIdentifer)) {
+        }
+        else if ("getServiceParamList".equalsIgnoreCase(operationIdentifer))
+        {
             int serviceIndex = ParamUtil.getInteger(actionRequest, "serviceIndex", 0);
-            List<ServiceParameters> servicsParamters = ServiceParametersLocalServiceUtil
-                    .getServiceParamters(serviceIndex);
-            if (!servicsParamters.isEmpty()) {
-                try {
+            List<ServiceParameters> servicsParamters = ServiceParametersLocalServiceUtil.getServiceParamters(serviceIndex);
+            if (!servicsParamters.isEmpty())
+            {
+                try
+                {
                     actionResponseClass.setAdditionalAttributes(UIHelper.getJSONObject(servicsParamters));
-                } catch (Exception e) {
+                }
+                catch (Exception e)
+                {
                     logger.error("enable to create json object" + e.getMessage());
                     logger.trace(e);
                 }
             }
-        } else {
+        }
+        else
+        {
             actionResponseClass = super.processSpecific(actionRequest, url, entity);
         }
         return actionResponseClass;
     }
 
+
     @Override
-    public void renderSpecific(
-            RenderRequest renderRequest, RenderResponse renderResponse) {
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
+    {
         String cmd = renderRequest.getParameter("CMD");
-        if ("selectchannellist".equals(cmd)) {
+        if ("selectchannellist".equals(cmd))
+        {
             long serviceOptionIndex = Long.parseLong(renderRequest.getParameter("serviceOptionIndex"));
-            try {
+            try
+            {
                 List<String> feesHeaderColumns = new ArrayList<String>();
                 List<String[]> feesColumns = getFeesColumns(feesHeaderColumns, serviceOptionIndex);
                 String referenceTableName = getTableName(serviceOptionIndex);
@@ -103,31 +121,35 @@ public class ServiceParameterAction extends GenericPortlet {
                 renderRequest.setAttribute("uniqueTags", uniqueTags);
                 renderRequest.setAttribute("additionalFeesHeaderColumns", feesHeaderColumns);
                 renderRequest.setAttribute("additionalColumns", additionalColumns);
-            } catch (SystemException | PortalException e) {
+            }
+            catch (SystemException | PortalException e)
+            {
                 logger.error("unable to set pc channels params" + e.getMessage());
             }
         }
-        //return super.renderSpecific(mapping, form, config, renderRequest, renderResponse);
+        // return super.renderSpecific(mapping, form, config, renderRequest,
+        // renderResponse);
     }
 
-    private String getTableName(long serviceOptionIndex) throws SystemException {
-        // At-least one fee is configured for the service option
-        ServiceOptionsFees feeConfigured = ServiceOptionsFeesLocalServiceUtil.findByServiceOption(serviceOptionIndex)
-                .stream().filter(fee -> (null != fee.getReferenceColumn() && !fee.getReferenceColumn().isEmpty()))
-                .findFirst().orElse(null);
 
+    private String getTableName(long serviceOptionIndex) throws SystemException
+    {
+        // At-least one fee is configured for the service option
+        ServiceOptionsFees feeConfigured = ServiceOptionsFeesLocalServiceUtil.findByServiceOption(serviceOptionIndex).stream()
+                .filter(fee -> (null != fee.getReferenceColumn() && !fee.getReferenceColumn().isEmpty())).findFirst().orElse(null);
         return null != feeConfigured ? feeConfigured.getReferenceColumn().split("\\$")[0] : "";
     }
 
-    private List<String[]> getFeesColumns(List<String> additionalfeesHeaderColumns, long serviceOptionIndex)
-            throws SystemException, PortalException {
+
+    private List<String[]> getFeesColumns(List<String> additionalfeesHeaderColumns, long serviceOptionIndex) throws SystemException, PortalException
+    {
         List<String[]> feesColumns = new ArrayList<String[]>();
-        ServiceOptionsFees periodFee = ServiceOptionsFeesLocalServiceUtil
-                .findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex, FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE);
-        ServiceOptionsFees setupFee = ServiceOptionsFeesLocalServiceUtil
-                .findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex, FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
-        ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil
-                .findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex, FeesTypeGLCodeConstant.DEPOSIT_FEE);
+        ServiceOptionsFees periodFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex,
+                FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE);
+        ServiceOptionsFees setupFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex,
+                FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
+        ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(serviceOptionIndex,
+                FeesTypeGLCodeConstant.DEPOSIT_FEE);
         List<ServiceOptionsFees> feeList = ServiceOptionsFeesLocalServiceUtil.findByServiceOption(serviceOptionIndex);
         List<ServiceOptionsFees> feesListExt = new ArrayList<ServiceOptionsFees>();
         feesListExt.addAll(feeList);
@@ -137,7 +159,8 @@ public class ServiceParameterAction extends GenericPortlet {
         feesListExt.remove(periodFee);
         feesListExt.remove(setupFee);
         feesListExt.remove(depositFee);
-        for (ServiceOptionsFees fee : feesListExt) {
+        for (ServiceOptionsFees fee : feesListExt)
+        {
             feesColumns.add(getFeeArray(fee));
             FeesType feesTypeObj = FeesTypeLocalServiceUtil.getFeesType(fee.getFeeTypeIndex());
             additionalfeesHeaderColumns.add(feesTypeObj.getName());
@@ -145,22 +168,28 @@ public class ServiceParameterAction extends GenericPortlet {
         return feesColumns;
     }
 
-    private Map<String, String> getTagsMap(String referenceTableName) throws SystemException {
+
+    private Map<String, String> getTagsMap(String referenceTableName) throws SystemException
+    {
         List<String> tagsGroupList = new ArrayList<String>();
         String tagsQuery = "select CATEGORY from " + referenceTableName;
         tagsGroupList = (List) CustomQueryLocalServiceUtil.queryResultSet(tagsQuery, null, null, null);
         Map<String, String> uniqueTags = new ConcurrentHashMap<String, String>();
         tagsGroupList.parallelStream().forEach(tags -> {
-            for (String tag : tags.split(",")) {
+            for (String tag : tags.split(","))
+            {
                 uniqueTags.put(tag, tag);
             }
         });
         return uniqueTags;
     }
 
-    private String[] getFeeArray(ServiceOptionsFees Fee) {
+
+    private String[] getFeeArray(ServiceOptionsFees Fee)
+    {
         String[] feesArr = new String[2];
-        if (StringUtils.isBlank(Fee.getReferenceColumn())) {
+        if (StringUtils.isBlank(Fee.getReferenceColumn()))
+        {
             feesArr[0] = "1";
             feesArr[1] = "0.0";
             return feesArr;
@@ -170,14 +199,16 @@ public class ServiceParameterAction extends GenericPortlet {
         return feesArr;
     }
 
-    private List<String> getAdditionalColumns(String referenceTableName) throws SystemException {
+
+    private List<String> getAdditionalColumns(String referenceTableName) throws SystemException
+    {
         List<String> additionalColumns = new ArrayList<String>();
-        String columnsInfoQuery = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ='"
-                + referenceTableName + "'";
-        List<Object> columnsMetaData = (List) CustomQueryLocalServiceUtil.queryResultSet(columnsInfoQuery, null, null,
-                null);
-        for (Object column : columnsMetaData) {
-            if (!referanceTableColumns.contains(column.toString())) {
+        String columnsInfoQuery = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME ='" + referenceTableName + "'";
+        List<Object> columnsMetaData = (List) CustomQueryLocalServiceUtil.queryResultSet(columnsInfoQuery, null, null, null);
+        for (Object column : columnsMetaData)
+        {
+            if (!referanceTableColumns.contains(column.toString()))
+            {
                 additionalColumns.add(column.toString());
             }
         }
