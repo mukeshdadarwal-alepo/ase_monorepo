@@ -3,13 +3,6 @@
 
 <liferay-portlet-app>
 	<portlet>
-		<portlet-name>rating-charging-web-xxx</portlet-name>
-		<instanceable>true</instanceable>
-		<requires-namespaced-parameters>false</requires-namespaced-parameters>
-		<header-portlet-css>/css/main.css</header-portlet-css>
-		<css-class-wrapper>rating-charging-web-xxx</css-class-wrapper>
-	</portlet>
-	<portlet>
         <portlet-name>sessions</portlet-name>
         <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
         <instanceable>false</instanceable>
