@@ -4,15 +4,15 @@
 <jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.dao.orm.DynamicQuery"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.Bills"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.service.BillsSectionsLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.BillsSections"/>
+<jsp:directive.page import= "com.alepo.product.ase.model.Bills"/>
+<jsp:directive.page import= "com.alepo.product.ase.service.BillsSectionsLocalServiceUtil"/>
+<jsp:directive.page import= "com.alepo.product.ase.model.BillsSections"/>
 <jsp:directive.page import= "com.alepo.product.ase.model.Subscriber"/>
 <jsp:directive.page import= "com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.service.BillsLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.pc.model.Plan"/>
-<jsp:directive.page import="com.alepo.se.crm.pc.service.PlanLocalServiceUtil"/>
+<jsp:directive.page import= "com.alepo.product.ase.service.BillsLocalServiceUtil"/>
+<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
+<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
+<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
 
 <%
     PortletURL renderURL2 = renderResponse.createRenderURL();
@@ -21,7 +21,7 @@
     Bills record = null;
     float billTotal = 0;
     int userIndex = 0;
-    DynamicQuery dynamicQuery = BillsSectionsLocalServiceUtil.dynamicQuery().add(
+    DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(BillsSections.class).add(
             PropertyFactoryUtil.forName("primaryKey.billIndex").eq(new Integer(recId))).add(PropertyFactoryUtil.forName("type").ne(7));
     List<Object> billSectionList = BillsSectionsLocalServiceUtil.dynamicQuery(dynamicQuery);
     Bills billList = BillsLocalServiceUtil.getBills(new Long(recId));
@@ -30,7 +30,7 @@
     endDate = billList.getBillEndDate().toString();
     Subscriber userList = null;
     int productIndex = 0;
-    DynamicQuery dynamicQuery1 = BillsSectionsLocalServiceUtil.dynamicQuery().add(
+    DynamicQuery dynamicQuery1 = DynamicQueryFactoryUtil.forClass(BillsSections.class).add(
             PropertyFactoryUtil.forName("primaryKey.billIndex").eq(new Integer(recId))).setProjection(ProjectionFactoryUtil.sum("charge"));
     List<Object> objList = BillsSectionsLocalServiceUtil.dynamicQuery(dynamicQuery1);
     float sumValue = ((Float) objList.get(0));
@@ -122,7 +122,7 @@ jQuery().ready(function(){
 					<liferay-ui:search-container-results total="<%= items.size() %>"
 						results="<%= ListUtil.subList(items, searchContainer.getStart(), searchContainer.getEnd()) %>" />
 					<liferay-ui:search-container-row modelVar="item"
-						className="com.alepo.se.crm.billing.model.BillsSections">
+						className="com.alepo.product.ase.model.BillsSections">
 						<%
 						    int glcode = item.getGlCode();
 						            Map<String, String> objMap = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");

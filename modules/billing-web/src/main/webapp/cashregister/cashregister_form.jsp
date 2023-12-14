@@ -1,5 +1,5 @@
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
+<%@page import="com.alepo.utils.AjaxHelper"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>

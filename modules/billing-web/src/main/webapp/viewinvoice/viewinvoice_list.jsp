@@ -3,26 +3,26 @@
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import="org.apache.commons.lang.StringEscapeUtils"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
+<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
 <jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="com.alepo.se.workflow.helpers.CommonUtils"/>
+<jsp:directive.page import="com.alepo.ase.utils.CommonUtils"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
 <jsp:directive.page import="com.liferay.portlet.PortletURLFactoryUtil"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper" />
-<jsp:directive.page import="com.alepo.se.crm.billing.service.BillsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"/>
+<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+<jsp:directive.page import="com.alepo.product.ase.service.BillsLocalServiceUtil"/>
+<jsp:directive.page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"/>
 <jsp:directive.page import="java.util.List"/>
 <jsp:directive.page import="java.util.Iterator"/>
 <jsp:directive.page import="java.util.Set"/>
-<jsp:directive.page import="com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import="com.alepo.se.crm.rc.model.BankTypes"/>
+<jsp:directive.page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"/>
+<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+<jsp:directive.page import="com.alepo.product.ase.model.BankTypes"/>
 <jsp:directive.page import="javax.portlet.PortletURL"/>
 <jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import="java.util.Map.Entry"/>
@@ -44,6 +44,9 @@
     renderURL.setParameter("recId", "recId_value");
     renderURL.setParameter("CMD", "viewpage");
     Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
+    Map<String, String> statusMap = new HashMap<String,String>();
+    statusMap.put("0","Cancelled");
+    statusMap.put("1","Others");
     String searchColumns = "";
     boolean from360 = false;
     if(!ParamUtil.getString(request,"from360").equals("from360")){
@@ -52,7 +55,7 @@
         from360 = true;
         searchColumns += "[hidden]table.b.userIndex,";
     }
-    searchColumns += "table.a.BillIndex,[d]table.a.CreateDate";
+    searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
     
     ResourceURL downloadURL = renderResponse.createResourceURL();
 	downloadURL.setParameter("struts_action", strutsPath);
@@ -76,7 +79,7 @@
     Log logger = LogFactoryUtil.getLog(Bills.class);
     try
     {
-        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
+        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
         if (request.getParameter("userIndex") != null)
         {
             dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(request.getParameter("userIndex"))));
@@ -123,6 +126,14 @@
   .viewAllocationButton {
     background: transparent url("/wintersky-theme/images/ase/Expand.png") no-repeat scroll 5px 50% !important;
   }
+</style>
+<style>
+    #A_ISACTIVE{
+        display:none;
+    }
+    .search{
+        width: 130px;
+    }
 </style>
 <script>
 
@@ -282,6 +293,49 @@ jQuery(document).ready(function() {
         } %>
         return categorymap[index];
     }
+
+    function showStatus(newinvoiceamount,newPaidAmount,newDUEDATE,status){
+        var newcurrencySymbol = '<%=currencySymbol%>';
+        var total = $.trim(newinvoiceamount.replace(newcurrencySymbol, ''));
+        var paid = $.trim(newPaidAmount.replace(newcurrencySymbol, ''));
+        var invoiceamount = parseFloat(currencyFormater(parseFloat(total),'<%=currencyPattern%>'));
+        var PaidAmount = parseFloat(currencyFormater(parseFloat(paid),'<%=currencyPattern%>'));
+        var currAmount ='<%=currencyPattern%>'.replace(/#/g, '0');
+        var currentDate = new Date();
+        var DueDate = '--';
+         if(newDUEDATE != '--')
+         {
+           DueDate = new Date(newDUEDATE.replace(/<\/?[^>]+(>|$)/g, ''));
+         }
+		 if(status == 'true'){
+            if(DueDate == '--')
+            {
+                return 'Overdue';
+            }
+			if(DueDate > currentDate  &&  PaidAmount == parseFloat(currAmount))
+            {
+             return 'Pending';
+            }
+            else if(invoiceamount == PaidAmount)
+            {
+                return 'Paid';
+            }
+             else if (PaidAmount < invoiceamount)
+            {
+                if (DueDate > currentDate)
+                {
+                    return 'Partially Paid';
+                }
+                if (DueDate < currentDate )
+                {
+                return 'Overdue'; 
+                }
+            }
+		 }
+		 else{
+			return 'Cancelled';
+		 }
+	}
 
     function loadDataTable(billingIndex) {
         var oTableChildMbrUsers;
@@ -533,8 +587,9 @@ jQuery(document).ready(function() {
 		table.a.total@preferredCurrencyPaidAmount,
     	PaidAmount,
 		[d]table.a.createdate,
-		table.ud.userCategory,
+	    table.ud.userCategory,
 		[d]table.a.DUEDATE,
+        table.a.isactive@Status,
 		viewInvoice@InvoiceAction,
 		table.b.UserIndex,
 		checkBox" 
@@ -542,16 +597,18 @@ jQuery(document).ready(function() {
 	queryId="ase.invoice.user" 
 	languageKeyPrefix="InvoiceList" 
 	entityClass="<%= Bills.class.getName()%>" 
-	hidddenColumnsIndex="0,6,8,10,13,16" 
+	hidddenColumnsIndex="0,6,8,10,13,17" 
   	aaSorting="[[ 10, 'desc' ]]" 
 	addVisible="false" 
-	sortedColumnIndex="0,2,4,5,7,12,16"
+	sortedColumnIndex="0,2,4,5,7,12,17"
 	defaultDate="1" 
 	autoAlignDates="true"
 	dataColumnToAddDefaultDateSerach="table.a.CreateDate">
 	
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
-     
+    <searchColumnValues columnName="table.a.isactive">
+     <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
+    </searchColumnValues> 
     <fnrender columnIndex="1">
         var temp = oObj.aData[1]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+oObj.aData[0]+')">'
     </fnrender>
@@ -582,6 +639,9 @@ jQuery(document).ready(function() {
         return currencySymbol + ' ' + currencyFormater((parseFloat(total) - parseFloat(unPaid)),'<%=currencyPattern%>');
     </fnrender>
     <fnrender columnIndex="15">
+    	return showStatus(oObj.aData[7],oObj.aData[11],oObj.aData[14],oObj.aData[15]);
+  	</fnrender>
+    <fnrender columnIndex="16">
     	return returnMenu(oObj.aData[0]);
   	</fnrender>
   	<actionHTML>

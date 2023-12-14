@@ -3,7 +3,7 @@
 <jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
 <jsp:directive.page import= "org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '"></script>
 <script type="text/javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=9"></script>
 
@@ -91,4 +91,5 @@
 	<input id="reset-button" TYPE="button"	value="Reset" onclick="doReset(oTableInvoices, 'searchInvoices'); doSearch(oTableInvoices, 'searchInvoices');"/>
 	<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="Liferay.Popup.close(this)">
 </form>
+
 

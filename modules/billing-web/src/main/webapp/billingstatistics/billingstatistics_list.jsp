@@ -1,7 +1,7 @@
 <jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
+<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.se.crm.billing.model.BillingStatistics"/>
+<jsp:directive.page import="com.alepo.product.ase.model.BillingStatistics"/>
 
 <%
 	actionURL.setParameter("struts_action", "/ase/billingstatistics_action");

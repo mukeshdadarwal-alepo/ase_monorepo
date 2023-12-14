@@ -1,6 +1,6 @@
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
+<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
 <jsp:directive.page import= "com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
 <jsp:directive.page isELIgnored="false"/>
 
