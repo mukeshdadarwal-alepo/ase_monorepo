@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.ParamUtil"/>
-<jsp:directive.page import= "org.apache.axis.utils.StringUtils"/>
-<jsp:directive.page import= "com.alepo.util.BankTypesHelper"/>
 
-<script src="${ctxPath}/html/js/bankTransaction.js"></script>
+<jsp:directive.include file="../init.jsp" />
+
+
+
+
+
+<script src="${ctxPath}/js/bankTransaction.js"></script>
 <%
 	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	request.setAttribute("categories",ConfUtil.getInstance().getConfiguration("admin","", "UserCategory"));

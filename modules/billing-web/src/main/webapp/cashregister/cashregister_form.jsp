@@ -1,5 +1,5 @@
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
+<%@page import="com.alepo.utils.AjaxHelper"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
@@ -180,56 +180,56 @@
 <form id="cashRegister-general-fm" name="fm" action="${actionURL}" method="POST" class="crudform">
 	<fieldset>
 		<legend><alepo-core:message key="CASHREGISTER_formName"/></legend>
-			<table class="taglib-search-iterator" style="width:60%">	
-				<alepo-core:tr >
-					<alepo-core:td dependson="cashRegisterId">
+			<div class="taglib-search-iterator row px-4" style="width:60%">	
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div dependson="cashRegisterId" class="row">
 						<alepo-core:span class="cashRegisterId">
 							<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/><FONT color=red>*</FONT></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="cashRegisterId">
+					</alepo-core:div>
+					<alepo-core:div dependson="cashRegisterId" class="row">
 							<input type="text" name="cashRegisterId"  value="${cashRegister.cashRegisterId}" class="required"/>
 							<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
-					</alepo-core:td>
+					</alepo-core:div>
 					<%if(!isInsert){ %>
-					<alepo-core:td dependson="currentBalance">
+					<alepo-core:div dependson="currentBalance" class="row">
 						<alepo-core:span class="currentBalance">
 							<label><alepo-core:message key="CD_currentBalance"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="currentBalance">
+					</alepo-core:div>
+					<alepo-core:div dependson="currentBalance" class="row">
 							<alepo-core:span class="currentBalance">${cashRegister.currentBalance}</alepo-core:span>
 							
-					</alepo-core:td>
-						<tr>
-						<alepo-core:td >
-					</alepo-core:td>
-						<alepo-core:td >
-					</alepo-core:td>
-						<alepo-core:td >
-					</alepo-core:td>
-					<alepo-core:td >
+					</alepo-core:div>
+						<div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+					</alepo-core:div>
+						<alepo-core:div class="row">
+					</alepo-core:div>
+						<alepo-core:div class="row">
+					</alepo-core:div>
+					<alepo-core:div class="row">
 					
 					<a href="#" onclick="withDrawMoneyPopup(${cashRegister.cashRegisterIndex})">Add/Withdraw Money</a>
-					</alepo-core:td>
-					</tr>
+					</alepo-core:div>
+					</div>
 					<%} %>
-					</alepo-core:tr>
-				<tr>
-					<alepo-core:td dependson="description">
+					</alepo-core:div>
+				<div class="col-md-6 pb-2">
+					<alepo-core:div dependson="description" class="row">
 						<alepo-core:span class="description">
 							<label><alepo-core:message key="CD_description"/><FONT color=red>*</FONT></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="description">
+					</alepo-core:div>
+					<alepo-core:div dependson="description" class="row">
 						<textarea id="description"
 						name="description" maxchars="250"
 						cols="50" rows="5" class="required">${cashRegister.description}</textarea>
-					</alepo-core:td>
-					<alepo-core:td dependson="status" class="status">
+					</alepo-core:div>
+					<alepo-core:div dependson="status" class="status row">
 						<label><alepo-core:message key="CD_status"/></label>
-					</alepo-core:td>
-					<alepo-core:td dependson="status" class="status statusvalue">
+					</alepo-core:div>
+					<alepo-core:div dependson="status" class="status statusvalue row">
 					
 						<div class="toggle-btn">
 						  <input type="checkbox" class="cb-value" />
@@ -237,31 +237,31 @@
 						  <span class="round-btn"></span>
 						</div>
 						
-					</alepo-core:td>
-				</tr>
+					</alepo-core:div>
+				</div>
 				<!-- 2nd row -->
-				<tr style="display: none" >
-					<alepo-core:td dependson="assignedTo" style="display: none">
+				<div style="display: none" class="col-md-6 pb-2">
+					<alepo-core:div dependson="assignedTo" style="display: none" class="row">
 						<alepo-core:span class="assignedTo">
 							<label><alepo-core:message key="CD_assignedTo" dependson="assignedTo"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="assignedTo" style="display: none">
+					</alepo-core:div>
+					<alepo-core:div dependson="assignedTo" style="display: none" class="row">
 						<alepo-core:span class="assignedTo">${cashRegister.assignedTo}</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="updatedBy">
+					</alepo-core:div>
+					<alepo-core:div dependson="updatedBy" class="row">
 						<alepo-core:span class="updatedBy">
 							<label><alepo-core:message key="CD_updatedBy" dependson="updatedBy"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td dependson="updatedBy">
+					</alepo-core:div>
+					<alepo-core:div dependson="updatedBy" class="row">
 						<alepo-core:span class="updatedBy">${cashRegister.updatedBy}</alepo-core:span>
 						<input type="hidden" name="updatedBy"  value="${loggedUser}"/>
 						<input type="hidden" name="affiliateIndex"  value="${cashRegister.affiliateIndex}"/>
 						<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>
-					</alepo-core:td>
-				</tr>
-			</table>
+					</alepo-core:div>
+				</div>
+			</div>
 			<br/>
 			<hr/>
 			<br/>

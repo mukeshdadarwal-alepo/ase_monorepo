@@ -3,12 +3,12 @@
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import="com.liferay.portlet.PortletURLImpl" />
 <jsp:directive.page
-	import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil" />
+	import="com.liferay.portal.service.LayoutLocalServiceUtil" />
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
-<jsp:directive.page import="com.alepo.se.crm.billing.model.CashRegister" />
-<jsp:directive.page import="com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil" />
+<jsp:directive.page import="com.alepo.product.ase.model.CashRegister" />
+<jsp:directive.page import="com.alepo.product.ase.service.CashRegisterLocalServiceUtil" />
 
 
 <%
@@ -133,3 +133,4 @@
 		return '<input '+disabled+' type="checkbox" onclick="checkAllRev();" value="'+ oObj.aData[0] +'" name="deleteItem" title="Assigned & Open cash Register cant be deleted">'; 
 	</fnrender>
 </alepo-datatable:datatable>
+

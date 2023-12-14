@@ -1,11 +1,10 @@
-<jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
+<%@page import="com.alepo.se.crm.subscriber.model.Subscriber" %>
 
 <%
-
-	PortletURL updateExpiryDateURL = renderResponse.createActionURL();
-	boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
-	updateExpiryDateURL.setParameter("struts_action", "/ase/customerview_action");
+	
+    boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
+    PortletURL updateExpiryDateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	updateExpiryDateURL.setParameter("CMD", "adjustBankValidity");
 	updateExpiryDateURL.setParameter("ENTITY", Subscriber.class.getName());
 	updateExpiryDateURL.setParameter(ParamUtil.getString(request, "identifierName"), ParamUtil.getString(request, "identifierValue"));
@@ -16,7 +15,6 @@
     
     if (request.getParameter("bankName") != null && !request.getParameter("bankName").equals("")){
         bankName = request.getParameter("bankName");}
-  
 %>
 <script type="text/javascript">
     

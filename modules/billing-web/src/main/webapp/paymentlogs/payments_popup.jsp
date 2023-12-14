@@ -1,19 +1,13 @@
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="java.io.File"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%@page import="com.alepo.se.workflow.handler.DelegateHandler"%>
 <%@page import="com.alepo.se.workflow.handler.DelegateContext"%>
 <%@page import="com.alepo.se.workflow.handler.DelegateResponse"%>
-<%@page import="java.io.File"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page	import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.billing.model.Payments"%>
-<%@page	import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<% 
+<%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
 		String paymentIndex=request.getParameter("paymentIndex");
@@ -44,7 +38,7 @@
                 context.setValue("language",subscriberDetail.getLanguage());
                 if(!file.exists()){
                     delegateResponse = DelegateHandler.getInstance().process(context, "generateReport");
-                    if (delegateResponse.isSucceeded())
+                    if (delegateResponse.getStatusCode() != 0)
                     {
                         downloadFilePath=null;
                     }
@@ -88,4 +82,3 @@
 		
         
 %>
-			

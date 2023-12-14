@@ -1,14 +1,7 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page isELIgnored="false"/>
-
-
 <%
     Map<String, String> GLCodes = ConfUtil.getInstance().getKeyValues("GLCode", "Message.properties");
     request.setAttribute("GLCodes", GLCodes);
-    actionURL.setParameter("struts_action", "/ase/balanceadjustment_action");
     actionURL.setParameter("CMD", "adjustBalance");
     String userId = "userId";
     if (null != request.getParameter("userId"))
@@ -29,7 +22,7 @@
     }
     
     function onSuccessExecute(data)	{	
-    	oTableMB.fnDraw(true);
+    	parent.oTableMB.draw(true);
     }
 </script>
 <fieldset>

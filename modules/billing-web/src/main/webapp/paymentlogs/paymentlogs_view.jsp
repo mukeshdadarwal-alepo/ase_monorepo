@@ -1,19 +1,8 @@
-<%@page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"/>
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.action.GenericAction"/>
-<jsp:directive.page import= "com.alepo.se.administrator.conf.ConfUtil"/>
-<alepo-core:help name="viewPayments-guide"/>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
 <%
-	String strutsActionPath = "/ase/querytransaction_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
-	actionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	Map<String, String> paymentMethodMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "paymentMethods");
 	String userId = ParamUtil.getString(request,"userId");
 	String userIndex = ParamUtil.getString(request,"userIndex");
@@ -22,17 +11,20 @@
   	openPaymentAllocatationPopup.setParameter("struts_action", "/ase/paymentlogs_action");
   	openPaymentAllocatationPopup.setParameter("CMD", "paymentAllocationPopup"); 
   	openPaymentAllocatationPopup.setWindowState(LiferayWindowState.EXCLUSIVE);
-	ResourceURL downloadResource = renderResponse.createResourceURL();
-  	downloadResource.setParameter("struts_action", "/ase/cashregister_view");
-  	downloadResource.setParameter("CMD", "generateReport");
-  	downloadResource.setParameter("dir", "payment_receipt");
-  	downloadResource.setParameter("group", "Misc");
-  	downloadResource.setParameter("key", "GlobalFileBasePath");
-  	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
-  	downloadResource.setParameter("downloadRequest", "downloadRequest");
-    
-    
-  	String pushVariables="";
+	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadResource.setParameter("CMD", "generateReport");
+	downloadResource.setParameter("dir", "payment_receipt");
+	downloadResource.setParameter("group", "Misc");
+	downloadResource.setParameter("key", "GlobalFileBasePath");
+	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
+	downloadResource.setParameter("downloadRequest", "downloadRequest");
+
+	String searchColumns = "table.users.userId,table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
+	if(isFromCust360){
+	    searchColumns = "table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
+	}
+
+	String pushVariables="";
   	long affiliateIndex=LiferayExtensionHelper.getLoggedInAffiliateIndex();
   	if(affiliateIndex>0){
 		try{
@@ -45,7 +37,7 @@
 %>
 <style type="text/css">
   	.viewAllocationButton {
-    	background: transparent url("/wintersky-theme/images/ase/Expand.png") no-repeat scroll 5px 50% !important;
+    	background: transparent url("/o/wintersky-theme/images/ase/Expand.png") no-repeat scroll 5px 50% !important;
 	}
 </style>
 <script type="text/javascript">
@@ -259,7 +251,16 @@
 	str=str+'</ul>';
 	str=str+'</div>';
     return str;
-  }	
+  }
+  
+	//<!--TODO:REPLACE-START-->
+	//<!-- push variables needs to be taken care in case of affiliate -->
+  	function pushFunctionPaymentsLogs(formId, data){
+		<%if(isFromCust360){%>
+			data['appFilter']= "table.users.userIndex:<%=userIndex%>";
+		<%}%>
+	}
+	//<!--TODO:REPLACE-END-->
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oPayments"	
@@ -291,46 +292,29 @@
 		Actions,
 		table.UserDetails.language,
     	checkBox"
-	searchColumns="
-		table.users.userId,
-		table.Payments.paymentNumber,
-		table.Payments.paymentReceiver,
-		table.Payments.paymentMethod,
-		[d]table.Payments.createDate"
+	searchColumns="<%=searchColumns %>"
 	queryId="paymentLogs.list" 	
-	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="4,9,10,11,13,14,15,16,17,18,19,20,21,22,23,25" 
 	sortedColumnIndex="0"
-	aaSorting="[[ 0, 'desc' ]]"
 	addVisible="false"
 	defaultDate="1"
-	deleteVisible="false"
-	dataColumnToAddDefaultDateSerach="table.paymentLogs.createDate">
+	usePostMethod="true"
+	beforecallbackfunction="pushFunctionPaymentsLogs"
+	dataColumnToAddDefaultDateSerach="table.paymentLogs.createDate"
+	aaSorting="[[1,'asc']]">
 	<searchColumnCriterias columnName="table.Payments.paymentMethod">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.Payments.paymentMethod">
          <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
 	</searchColumnValues>
-	 
-	<fnrender columnIndex="24">
-		var language="'" + oObj.aData[25] + "'";
-		return returnMenu(oObj.aData[0],language);
-	</fnrender>
 	
+	<fnrender columnIndex="24"> 
+		return '<a href="javascript: ;;" onclick="getEditUrl(' + row['paymentNumber'] + ',this);">Download</a>';
+	</fnrender>
 	<fnrender columnIndex="1"> 
-		   return getPaymentMethod(oObj.aData[1]);
+		   return getPaymentMethod(row['paymentMethod']);
 	</fnrender>
-	<fnrender columnIndex="3"> 
-		var transactionValue=oObj.aData[3];
-		if(transactionValue>0){
-			return '<span style="color:green">'+transactionValue+'<span>';
-		}else{
-			return '<span style="color:red">'+transactionValue+'<span>';
-		}
-	</fnrender>
-	<actionHTML>
-    	<alepo-core:button id="paymentallocation-button" class="delete-button viewAllocationButton" style="display:none;" languageKey="VIEW_ALLOCATIONS" onClick="return viewAllocations();"/>
-    </actionHTML>
 </alepo-datatable:datatable>

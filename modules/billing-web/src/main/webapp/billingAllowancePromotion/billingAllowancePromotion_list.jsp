@@ -1,6 +1,7 @@
 <jsp:directive. include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.BillingAllowancePromotion"/>
-<alepo-core:help name="billingPromotionHistory-guide"/>
+<%@page import="com.alepo.se.crm.subscriber.model.BillingAllowancePromotion" %>
+
+
 <alepo-datatable:datatable tableIdentifier="oTableBillingLogs"	
 	datatableColumns="
 		table.billingAllowancePromotion.promotionIndex,
@@ -17,12 +18,15 @@
 	queryId="billingAllowancePromotion.list" 	
 	languageKeyPrefix="BILLINGALLOWANCEPROMOTION"
 	entityClass="<%=BillingAllowancePromotion.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0"  
 	addVisible="false" 
-	deleteVisible="false">
+	deleteVisible="false"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	
 	<fnrender columnIndex="3">
-	 if(oObj.aData[3]=='0'){
+	 if(row['PROMOTIONAPPLIED']=='0'){
 	   return 'Promotion Not applied'
 	 }else{
 	   return 'Promotion applied'
@@ -32,17 +36,3 @@
         =All,1=Promotion applied,0=Promotion Not applied
     </searchColumnValues>
 </alepo-datatable:datatable>
-
-<style type="text/css">
-	select[name="table.billingAllowancePromotion.PROMOTIONAPPLIED"] {
-		max-width:245px;
-		min-width:158px;
-		width:158px;
-	}
-	
-	
-	select {	
-		width:60px;
-	}
-	
-</style>

@@ -1,5 +1,5 @@
-<%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
-<%@page import="com.alepo.se.workflow.utils.SqlQueriesUtil"%>
+<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="com.alepo.utils.SqlQueriesUtil"%>
 <%@page import="com.alepo.product.ase.service.persistence.SqlQueryUtil"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
@@ -49,25 +49,25 @@
 <form id="cashRegister-asignee-fm" name="cashRegister-asignee-fm" action="${actionURL}" method="POST">
 	<fieldset>
 		<legend></legend>
-			<table class="taglib-search-iterator">	
-				<alepo-core:tr dependson="cashRegisterId">
-					<alepo-core:td>
+			<div class="taglib-search-iterator row px-4">	
+				<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<alepo-core:span class="cashRegisterId">
 							<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 							<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
 							<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
-					</alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr dependson="assignedTo">
-					<alepo-core:td>
+					</alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div dependson="assignedTo" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<alepo-core:span class="assignedTo">
 							<label><alepo-core:message key="Select Agent" dependson="assignedTo"/></label>
 						</alepo-core:span>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:select style="width: 150px;" name="assignedTo" id="assignedTo" class="required">
 							<option value="0">None</option>
 							<c:forEach items="${affilaiteUserMap}" var="affilaiteUserEntry">
@@ -76,9 +76,9 @@
 						</alepo-core:select>	
 						<input type="hidden" name="updatedBy"  value="${cashRegister.updatedBy}"/>
 						<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>			
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
+					</alepo-core:div>
+				</alepo-core:div>
+			</div>
 			<br/>
 			<hr/>
 			<br/>

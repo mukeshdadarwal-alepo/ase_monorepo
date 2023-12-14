@@ -1,14 +1,12 @@
-<%@page import="java.text.DecimalFormat"%>
-<%@page import="java.text.NumberFormat"%>
-<%@page import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
 <%@ include file="../init.jsp" %>
 
-<alepo-core:help name="transactionHistory-guide"/>
+<script>
+function addNoSelect(formId, data)
+{
+	data['ADD_NO_SELECT']="ADD_NO_SELECT";
+}
+</script>
+
 <alepo-datatable:datatable tableIdentifier="oTableBillingTransactions"	
 	datatableColumns="
 	    table.BillTrans.reference,
@@ -26,45 +24,45 @@
 		[d]table.BillTrans.CreateDate"
 	queryId="ase.transactions.user"
 	languageKeyPrefix="BILLINGTRANSACTIONS"
+	beforecallbackfunction="addNoSelect"
 	entityClass="<%=BillingTransactions.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="6,8"
 	addVisible="false"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
-	<fnServerDataAdditionalJS>
-  		{ "name": "ADD_NO_SELECT",   "value": "ADD_NO_SELECT"},
-	</fnServerDataAdditionalJS>
 	<searchColumnCriterias columnName="table.BillTrans.TransType">
     </searchColumnCriterias>
 	<searchColumnValues columnName="table.BillTrans.TransType">
         =All,2=Credit,1=Debit
     </searchColumnValues>
     
-    <fnrender columnIndex="3">
-    	if(oObj.aData[3] > 0){
-     		return oObj.aData[3];
+     <fnrender columnIndex="3">
+     	if(row['billTranscredit'] > 0){
+     		return row['billTranscredit'];
      	}else{
      		return "";
      	}
     </fnrender>
     
-	<fnrender columnIndex="4">
-     	if(oObj.aData[4] > 0){
+     <fnrender columnIndex="4">
+     	if(row['billTransdebit'] > 0){
      		return "";
      	}else{
-     		return oObj.aData[4];
+     		return row['billTransdebit'];
      	}
     </fnrender>
-    
     <fnrender columnIndex="5">
-     	if(oObj.aData[5] == 1){
+     	if(row['TransType'] == 1){
      		return "Debit";
      	}else{
      		return "Credit";
      	}
     </fnrender>
-	
+
 	<fnrender columnIndex="7">
-   		if(oObj.aData[7] == 3){
+   		if(row['Cashback'] == 3){
      		return "Yes";
      	}else{
      		return "";
@@ -81,15 +79,3 @@
 		
 	});
 </script>
-
-<style type="text/css">
-	select[name="table.BillTrans.TransType"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	select {
-		width:60px;
-	}
-</style>

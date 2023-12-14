@@ -1,13 +1,13 @@
 <%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.se.workflow.helper.datatable.SearchCriteriasHelper"%>
+<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
 <jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.service.LayoutLocalServiceUtil"/>
+<jsp:directive.page import= "com.liferay.portal.service.LayoutLocalServiceUtil"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
 <jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.alepo.se.crm.billing.model.CashRegisterLedger"/>
-<jsp:directive.page import= "com.alepo.se.taglib.util.LiferayExtensionHelper"/>
+<jsp:directive.page import= "com.alepo.product.ase.model.CashRegisterLedger"/>
+<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
 <jsp:directive.page import= "java.util.Map"/>
  <jsp:directive.page import= "java.util.Map.Entry"/>
 <%
