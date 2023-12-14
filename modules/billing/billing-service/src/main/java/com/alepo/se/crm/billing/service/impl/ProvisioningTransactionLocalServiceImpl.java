@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -26,29 +23,33 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the provisioning transaction local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.ProvisioningTransactionLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.billing.service.ProvisioningTransactionLocalService</code>
+ * interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see ProvisioningTransactionLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.ProvisioningTransaction",
-	service = AopService.class
-)
-public class ProvisioningTransactionLocalServiceImpl
-	extends ProvisioningTransactionLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.ProvisioningTransaction", service = AopService.class)
+public class ProvisioningTransactionLocalServiceImpl extends ProvisioningTransactionLocalServiceBaseImpl
+{
 
     /**
-     * Returns the list of provisioning transaction from provisioning transaction table on the basis of an invoice Number. Returns null if no provisioning
-     * transactions exist against the invoice number.
+     * Returns the list of provisioning transaction from provisioning transaction table on
+     * the basis of an invoice Number. Returns null if no provisioning transactions exist
+     * against the invoice number.
      * 
      * @param invoiceNo the invoice no
      * @return the provisioning transactions with bill index
@@ -68,7 +69,8 @@ public class ProvisioningTransactionLocalServiceImpl
 
 
     /**
-     * Orders the provisioning transactions such that the cancel or expire requests are processed first.
+     * Orders the provisioning transactions such that the cancel or expire requests are
+     * processed first.
      * 
      * @param provisioningTransactions
      * @return
@@ -99,4 +101,4 @@ public class ProvisioningTransactionLocalServiceImpl
         cancelProvisioningTransactions.addAll(renewProvisioningTransactions);
         return cancelProvisioningTransactions;
     }
-}
+}

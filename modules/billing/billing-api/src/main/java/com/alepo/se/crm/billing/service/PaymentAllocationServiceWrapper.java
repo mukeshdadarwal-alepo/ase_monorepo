@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link PaymentAllocationService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see PaymentAllocationService
  * @generated
  */
-public class PaymentAllocationServiceWrapper
-	implements PaymentAllocationService,
-			   ServiceWrapper<PaymentAllocationService> {
+public class PaymentAllocationServiceWrapper implements PaymentAllocationService, ServiceWrapper<PaymentAllocationService>
+{
 
-	public PaymentAllocationServiceWrapper(
-		PaymentAllocationService paymentAllocationService) {
+    public PaymentAllocationServiceWrapper(PaymentAllocationService paymentAllocationService)
+    {
+        _paymentAllocationService = paymentAllocationService;
+    }
 
-		_paymentAllocationService = paymentAllocationService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _paymentAllocationService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _paymentAllocationService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public PaymentAllocationService getWrappedService() {
-		return _paymentAllocationService;
-	}
 
-	@Override
-	public void setWrappedService(
-		PaymentAllocationService paymentAllocationService) {
+    @Override
+    public PaymentAllocationService getWrappedService()
+    {
+        return _paymentAllocationService;
+    }
 
-		_paymentAllocationService = paymentAllocationService;
-	}
 
-	private PaymentAllocationService _paymentAllocationService;
+    @Override
+    public void setWrappedService(PaymentAllocationService paymentAllocationService)
+    {
+        _paymentAllocationService = paymentAllocationService;
+    }
 
+    private PaymentAllocationService _paymentAllocationService;
 }

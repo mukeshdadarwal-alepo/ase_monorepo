@@ -104,7 +104,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
             payment.setPaymentCurrency(paymentCurrency);
             payment = postPayment(payment, loginUserScreenName, description, null, transactionType);
             // code added to store payment number in Bills table.
-            bill.setPaymentNumber((int)payment.getPaymentNumber());
+            bill.setPaymentNumber((int) payment.getPaymentNumber());
             bill.setUnpaidAmount(partialInvoicePayment ? bill.getUnpaidAmount() - partialPaymentAmount : 0);
             BillsLocalServiceUtil.updateBills(bill);
         }
