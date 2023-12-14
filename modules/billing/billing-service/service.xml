@@ -34,7 +34,7 @@
 	<entity name="SystemActionHistory" table="systemactionhistory"
 		local-service="true" cache-enabled="false">
 		<column name="actionType" type="int" primary="true" db-name="ActionType" />
-		<column name="actionDate" type="Date" primary="true" db-name="ActionDate" />
+		<column name="actionDate" type="Date" db-name="ActionDate" />
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
 		<column name="status" type="String" db-name="Status" />
