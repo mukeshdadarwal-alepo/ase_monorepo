@@ -25,12 +25,20 @@ package com.alepo.se.crm.billing.model.impl;
  */
 public class BillsImpl extends BillsBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. All methods that expect a bills model instance should use the {@link com.alepo.se.crm.billing.model.Bills} interface instead.
-	 */
-	public BillsImpl() {
+	
+	private Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+	private DecimalFormat df = new DecimalFormat(constantsMap.get("currencyFormat"));
+	private String currencySymbol = constantsMap.get("CurrencySymbol");
+
+	public String getCreateDateString() {
+		if (super.getCreateDate() != null) {
+			return AjaxHelper.formatDate(super.getCreateDate());
+		}
+		return "";
 	}
 
-}
+	public String getTotalString() {
+		return currencySymbol + " " + df.format(getTotal());
+
+	}
+}

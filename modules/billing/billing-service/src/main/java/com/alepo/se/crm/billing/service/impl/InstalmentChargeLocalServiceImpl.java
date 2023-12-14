@@ -39,10 +39,8 @@ import org.osgi.service.component.annotations.Component;
 )
 public class InstalmentChargeLocalServiceImpl
 	extends InstalmentChargeLocalServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.InstalmentChargeLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil</code>.
-	 */
-}
+    public List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType) throws PortalException, SystemException
+    {
+       return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType);
+    }
+}

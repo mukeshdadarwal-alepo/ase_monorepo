@@ -40,9 +40,16 @@ import org.osgi.service.component.annotations.Component;
 public class CashRegisterLocalServiceImpl
 	extends CashRegisterLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.CashRegisterLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil</code>.
-	 */
-}
+    public CashRegister getCashRegisterAsignee(String screenName) throws PortalException, SystemException
+    {
+        return this.cashRegisterPersistence.findByAssignedTo(screenName);
+    }
+	
+   @Override 
+   public CashRegister deleteCashRegister(CashRegister cashRegister) throws  SystemException,AlepoRollBackException  {
+       DependentCheckUtil.getInstance().validateDependencies("cashRegister", cashRegister.getCashRegisterId(), cashRegister);
+		return super.deleteCashRegister(cashRegister);	    
+	}
+	
+
+}

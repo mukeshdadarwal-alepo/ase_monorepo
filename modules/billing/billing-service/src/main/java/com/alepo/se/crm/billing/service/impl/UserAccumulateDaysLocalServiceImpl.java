@@ -40,9 +40,107 @@ import org.osgi.service.component.annotations.Component;
 public class UserAccumulateDaysLocalServiceImpl
 	extends UserAccumulateDaysLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.UserAccumulateDaysLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil</code>.
-	 */
-}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.UserAccumulateDaysLocalService#
+     * logSubscriberAccumulateDays(java.lang.Long, java.lang.String, java.lang.String,
+     * java.lang.String, java.lang.String)
+     */
+    public UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType, String durationOption, String duration,
+            String bankName) throws SystemException, NoSuchBankTypesException, NoSuchOperationsEventException
+    {
+        UserAccumulateDays userAccumulateDay = createAccumulateObject(subscriberIndex, transactionType, durationOption, duration);
+        userAccumulateDay.setBankName(bankName);
+        userAccumulateDay.setBankCategory(BankTypesLocalServiceUtil.getBankType(bankName).getBankCategory());
+        return addAndRefresh(subscriberIndex, userAccumulateDay);
+    }
+
+
+    public UserAccumulateDays logSubscriberAccumulateDays(Long subscriberIndex, String transactionType, String durationOption, String duration,
+            List<Long> adjustServices, String serviceIndifers) throws SystemException
+    {
+        UserAccumulateDays userAccumulateDay = createAccumulateObject(subscriberIndex, transactionType, durationOption, duration);
+        userAccumulateDay.setServiceIndices(adjustServices.toString());
+        userAccumulateDay.setServiceIdentifier(serviceIndifers);
+        return addAndRefresh(subscriberIndex, userAccumulateDay);
+    }
+
+
+    private UserAccumulateDays addAndRefresh(Long subscriberIndex, UserAccumulateDays userAccumulateDay) throws SystemException
+    {
+        userAccumulateDay.setOperationEventIndex(ContextHelperUtil.getOpereationIndex());
+        UserAccumulateDaysLocalServiceUtil.addUserAccumulateDays(userAccumulateDay);
+        try
+        {
+            return this.userAccumulateDaysPersistence.findByUserAccumulateDays(subscriberIndex.intValue(), ContextHelperUtil.getContextDate());
+        }
+        catch (NoSuchUserAccumulateDaysException e)
+        {
+            return userAccumulateDay;
+        }
+    }
+
+
+    private UserAccumulateDays createAccumulateObject(Long subscriberIndex, String transactionType, String durationOption, String duration)
+            throws SystemException
+    {
+        UserAccumulateDays userAccumulateDay = createUserAccumulateDays(CounterLocalServiceUtil.increment(UserAccumulateDays.class.getName()));
+        userAccumulateDay.setUserIndex(subscriberIndex.intValue());
+        userAccumulateDay.setAdjustedOnDate(ContextHelperUtil.getContextDate());
+        userAccumulateDay.setTransactionType(Integer.parseInt(transactionType.equalsIgnoreCase("Credit") ? "1" : "2"));
+        userAccumulateDay.setAdminUser(DelegateHandlerThreadLocal.getThreadObect().getContext().getUser().getScreenName());
+        userAccumulateDay.setComments("Manual Time Posting");
+        userAccumulateDay = setchangeTime(userAccumulateDay, transactionType, durationOption, duration);
+        return userAccumulateDay;
+    }
+
+
+    /**
+     * Sets the change time depending on duration of the user accumulated days, months or minutes.
+     * 
+     * @param userAccumulateDay the user accumulate day
+     * @param transactionType the transaction type
+     * @param durationOption the duration option
+     * @param duration the duration
+     * @return the user accumulate days
+     */
+    private UserAccumulateDays setchangeTime(UserAccumulateDays userAccumulateDay, String transactionType, String durationOption, String duration)
+    {
+        int timeTochange = 0;
+        if (durationOption.equalsIgnoreCase("Days"))
+        {
+            timeTochange = Integer.parseInt(duration);
+            if (transactionType.equalsIgnoreCase("Debit"))
+            {
+                timeTochange = -timeTochange;
+            }
+            userAccumulateDay.setDays(timeTochange);
+            userAccumulateDay.setMonths(0);
+            userAccumulateDay.setMinutes(0);
+        }
+        else if (durationOption.equalsIgnoreCase("Months"))
+        {
+            timeTochange = Integer.parseInt(duration);
+            if (transactionType.equalsIgnoreCase("Debit"))
+            {
+                timeTochange = -timeTochange;
+            }
+            userAccumulateDay.setDays(0);
+            userAccumulateDay.setMonths(timeTochange);
+            userAccumulateDay.setMinutes(0);
+        }
+        else if (durationOption.equalsIgnoreCase("Minutes"))
+        {
+            timeTochange = Integer.parseInt(duration);
+            if (transactionType.equalsIgnoreCase("Debit"))
+            {
+                timeTochange = -timeTochange;
+            }
+            userAccumulateDay.setDays(0);
+            userAccumulateDay.setMonths(0);
+            userAccumulateDay.setMinutes(timeTochange);
+        }
+        return userAccumulateDay;
+    }
+}

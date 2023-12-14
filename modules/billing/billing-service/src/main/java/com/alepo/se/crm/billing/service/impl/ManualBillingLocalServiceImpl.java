@@ -40,9 +40,41 @@ import org.osgi.service.component.annotations.Component;
 public class ManualBillingLocalServiceImpl
 	extends ManualBillingLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.ManualBillingLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.ManualBillingLocalServiceUtil</code>.
-	 */
-}
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ManualBillingLocalService#addManualBilling(int, java.lang.String, int, java.lang.String, float)
+     */
+    public ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid, String description, float amount)
+            throws SystemException
+    {
+        int glCode = 512; // Default GLCODE for Debit
+        if (transactionType.equalsIgnoreCase("Credit"))
+        {
+            amount = -amount;
+            glCode = 503; // GLCODE for Credit
+        }
+        return addManualBilling(subscriberIndex, transactionType, loggedInUserid, description, amount, glCode);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ManualBillingLocalService#addManualBilling(int, java.lang.String, int, java.lang.String, float)
+     */
+    public ManualBilling addManualBilling(long subscriberIndex, String transactionType, long loggedInUserid, String description, float amount,
+            int glcode) throws SystemException
+    {
+        ManualBilling manualBilling = ManualBillingLocalServiceUtil.createManualBilling(/* TODO: FIX PRIMARY KEY*/);
+        manualBilling.setManualBillingIndex(0l);
+        manualBilling.setType(1);
+        manualBilling.setCreateDate(new Date());
+        manualBilling.setCreator(loggedInUserid);
+        manualBilling.setUserIndex(subscriberIndex);
+        manualBilling.setRemark(description);
+        manualBilling.setCharge(amount);
+        manualBilling.setChargeGlCode(glcode);
+        return super.addManualBilling(manualBilling);
+    }
+}

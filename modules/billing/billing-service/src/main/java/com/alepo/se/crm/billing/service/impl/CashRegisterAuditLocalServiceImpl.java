@@ -40,9 +40,8 @@ import org.osgi.service.component.annotations.Component;
 public class CashRegisterAuditLocalServiceImpl
 	extends CashRegisterAuditLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.CashRegisterAuditLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.CashRegisterAuditLocalServiceUtil</code>.
-	 */
-}
+    public CashRegisterAudit getByCashRegisterIdAndStatus(String cashRegisterId, int status) throws SystemException
+    {
+        return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId,status);
+    }
+}

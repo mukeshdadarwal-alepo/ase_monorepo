@@ -40,9 +40,25 @@ import org.osgi.service.component.annotations.Component;
 public class CashRegisterLedgerLocalServiceImpl
 	extends CashRegisterLedgerLocalServiceBaseImpl {
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.billing.service.CashRegisterLedgerLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.billing.service.CashRegisterLedgerLocalServiceUtil</code>.
-	 */
-}
+    public void logCashRegisterLedger(Long cashRegisterIndex, double amount, String transactionType, String remarks, String adjustmentType,
+            String screenName, String operation,Integer reference,int paymentMethod,String number,double changeReturn) throws SystemException, PortalException
+    {
+        CashRegister cashRegister = CashRegisterLocalServiceUtil.getCashRegister(cashRegisterIndex);
+        CashRegisterLedger cashRegisterLedger = CashRegisterLedgerLocalServiceUtil.createCashRegisterLedger(CounterUtil
+                .increment(CashRegisterLedger.class.getName()));
+        cashRegisterLedger.setCashRegisterIndex(cashRegister.getPrimaryKey());
+        cashRegisterLedger.setBalance(cashRegister.getCurrentBalance());
+        cashRegisterLedger.setTransactionBy(screenName);
+        cashRegisterLedger.setTransactionDate(new Date());
+        cashRegisterLedger.setTransactionType(transactionType);
+        cashRegisterLedger.setTransactionValue(amount);
+        cashRegisterLedger.setRemarks(remarks);
+        cashRegisterLedger.setAdjustmentType(adjustmentType);
+        cashRegisterLedger.setOperation(operation);
+        cashRegisterLedger.setReference(reference);
+        cashRegisterLedger.setPaymentMethod(paymentMethod);
+        cashRegisterLedger.setNumber(number);
+        cashRegisterLedger.setChangeReturned(changeReturn);
+        CashRegisterLedgerLocalServiceUtil.addCashRegisterLedger(cashRegisterLedger);
+    }
+}
