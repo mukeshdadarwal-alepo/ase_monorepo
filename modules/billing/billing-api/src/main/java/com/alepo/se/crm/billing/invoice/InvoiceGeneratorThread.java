@@ -1,6 +1,5 @@
 package com.alepo.se.crm.billing.invoice;
 
-import com.alepo.product.ase.model.impl.BillsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -137,7 +136,7 @@ public class InvoiceGeneratorThread extends Thread
         queryStr = queryStr.replace("[startIndex]", Long.toString(this.startIndex));
         queryStr = queryStr.replace("[endIndex]", Long.toString(this.endIndex));
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        classMap.put("bills", BillsImpl.class);
+        classMap.put("bills", Bills.class);
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);
         List<Bills> billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);
