@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -43,28 +40,32 @@ import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the currency exchange rates local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalService</code>
+ * interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see CurrencyExchangeRatesLocalServiceBaseImpl
  */
-@Component(
-    property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates",
-    service = AopService.class
-)
-public class CurrencyExchangeRatesLocalServiceImpl
-    extends CurrencyExchangeRatesLocalServiceBaseImpl {
-    
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates", service = AopService.class)
+public class CurrencyExchangeRatesLocalServiceImpl extends CurrencyExchangeRatesLocalServiceBaseImpl
+{
+
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
+
 
     public JSONObject convertCurrency(double amount, String foreignCurrency) throws AlepoRollBackException
     {
@@ -91,7 +92,7 @@ public class CurrencyExchangeRatesLocalServiceImpl
                 object.put("defaultCurrency", defaultCurrency);
                 Format formatter = new SimpleDateFormat("dd-MM-yyyy");
                 String dateString = formatter.format(currencyExchangeRate.getImportDate());
-                object.put("appiledExchangeRateDate",dateString);
+                object.put("appiledExchangeRateDate", dateString);
             }
             catch (NoSuchCurrencyExchangeRatesException e)
             {
@@ -130,7 +131,7 @@ public class CurrencyExchangeRatesLocalServiceImpl
                 object.put("defaultCurrency", defaultCurrency);
                 Format formatter = new SimpleDateFormat("dd-MM-yyyy");
                 String dateString = formatter.format(bill.getCreateDate());
-                object.put("appiledExchangeRateDate",dateString);
+                object.put("appiledExchangeRateDate", dateString);
             }
         }
         catch (NoSuchCurrencyExchangeRatesException e)

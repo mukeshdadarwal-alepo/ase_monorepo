@@ -17,7 +17,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * * The class CashRegisterProcessor instantiate a new CashRegister Processor and deletes the CashRegisterProcessor.
+ * * The class CashRegisterProcessor instantiate a new CashRegister Processor and deletes
+ * the CashRegisterProcessor.
  *
  */
 public class CashRegisterProcessor extends GenericEntityProcessor
@@ -51,16 +52,15 @@ public class CashRegisterProcessor extends GenericEntityProcessor
             Long cashRegisterIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("primaryKey")));
             logger_.debug("processDelete");
             CashRegister cashRegister = CashRegisterLocalServiceUtil.getCashRegister(cashRegisterIndex);
-            if (cashRegister.getStatus() == 1
-                    || (!ctx.getUser().getScreenName().equalsIgnoreCase(cashRegister.getAssignedTo()) && (StringUtils.isNotBlank(cashRegister.getAssignedTo())
-                            && !cashRegister.getAssignedTo().equals("0"))))
+            if (cashRegister.getStatus() == 1 || (!ctx.getUser().getScreenName().equalsIgnoreCase(cashRegister.getAssignedTo())
+                    && (StringUtils.isNotBlank(cashRegister.getAssignedTo()) && !cashRegister.getAssignedTo().equals("0"))))
             {
-                logger_.debug("cashRegister.getStatus()"+cashRegister.getStatus());
+                logger_.debug("cashRegister.getStatus()" + cashRegister.getStatus());
                 delegateResponse.setStatusKey(ctx.getOperationCode(), BillingErrorKeys.KEY_OPERATION_NOT_ALLOWED);
             }
             else
             {
-                logger_.debug("cashRegister.getStatus()"+cashRegister.getStatus());
+                logger_.debug("cashRegister.getStatus()" + cashRegister.getStatus());
                 deleteData(ctx, entity);
                 delegateResponse.setStatusKey(ctx.getOperationCode(), BillingErrorKeys.KEY_SUCCESS);
             }
@@ -71,5 +71,5 @@ public class CashRegisterProcessor extends GenericEntityProcessor
                     genericException.getMessage());
         }
         return delegateResponse;
-     }
+    }
 }

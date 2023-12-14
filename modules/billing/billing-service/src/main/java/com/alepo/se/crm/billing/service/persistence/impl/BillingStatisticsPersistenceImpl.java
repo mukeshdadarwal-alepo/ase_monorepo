@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.persistence.impl;
 
 import com.alepo.se.crm.billing.exception.NoSuchBillingStatisticsException;
@@ -65,6 +62,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the billing statistics service.
  *
@@ -75,1007 +73,942 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {BillingStatisticsPersistence.class, BasePersistence.class}
-)
-public class BillingStatisticsPersistenceImpl
-	extends BasePersistenceImpl<BillingStatistics>
-	implements BillingStatisticsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>BillingStatisticsUtil</code> to access the billing statistics persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		BillingStatisticsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchByBillingStatisticsByStatus;
-	private FinderPath _finderPathCountByBillingStatisticsByStatus;
-
-	/**
-	 * Returns the billing statistics where status = &#63; or throws a <code>NoSuchBillingStatisticsException</code> if it could not be found.
-	 *
-	 * @param status the status
-	 * @return the matching billing statistics
-	 * @throws NoSuchBillingStatisticsException if a matching billing statistics could not be found
-	 */
-	@Override
-	public BillingStatistics findByBillingStatisticsByStatus(String status)
-		throws NoSuchBillingStatisticsException {
-
-		BillingStatistics billingStatistics = fetchByBillingStatisticsByStatus(
-			status);
-
-		if (billingStatistics == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("status=");
-			sb.append(status);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchBillingStatisticsException(sb.toString());
-		}
-
-		return billingStatistics;
-	}
-
-	/**
-	 * Returns the billing statistics where status = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param status the status
-	 * @return the matching billing statistics, or <code>null</code> if a matching billing statistics could not be found
-	 */
-	@Override
-	public BillingStatistics fetchByBillingStatisticsByStatus(String status) {
-		return fetchByBillingStatisticsByStatus(status, true);
-	}
-
-	/**
-	 * Returns the billing statistics where status = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param status the status
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching billing statistics, or <code>null</code> if a matching billing statistics could not be found
-	 */
-	@Override
-	public BillingStatistics fetchByBillingStatisticsByStatus(
-		String status, boolean useFinderCache) {
-
-		status = Objects.toString(status, "");
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {status};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = dummyFinderCache.getResult(
-				_finderPathFetchByBillingStatisticsByStatus, finderArgs);
-		}
-
-		if (result instanceof BillingStatistics) {
-			BillingStatistics billingStatistics = (BillingStatistics)result;
-
-			if (!Objects.equals(status, billingStatistics.getStatus())) {
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_SELECT_BILLINGSTATISTICS_WHERE);
-
-			boolean bindStatus = false;
-
-			if (status.isEmpty()) {
-				sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3);
-			}
-			else {
-				bindStatus = true;
-
-				sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindStatus) {
-					queryPos.add(status);
-				}
-
-				List<BillingStatistics> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						dummyFinderCache.putResult(
-							_finderPathFetchByBillingStatisticsByStatus,
-							finderArgs, list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {status};
-							}
-
-							_log.warn(
-								"BillingStatisticsPersistenceImpl.fetchByBillingStatisticsByStatus(String, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					BillingStatistics billingStatistics = list.get(0);
-
-					result = billingStatistics;
-
-					cacheResult(billingStatistics);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (BillingStatistics)result;
-		}
-	}
-
-	/**
-	 * Removes the billing statistics where status = &#63; from the database.
-	 *
-	 * @param status the status
-	 * @return the billing statistics that was removed
-	 */
-	@Override
-	public BillingStatistics removeByBillingStatisticsByStatus(String status)
-		throws NoSuchBillingStatisticsException {
-
-		BillingStatistics billingStatistics = findByBillingStatisticsByStatus(
-			status);
-
-		return remove(billingStatistics);
-	}
-
-	/**
-	 * Returns the number of billing statisticses where status = &#63;.
-	 *
-	 * @param status the status
-	 * @return the number of matching billing statisticses
-	 */
-	@Override
-	public int countByBillingStatisticsByStatus(String status) {
-		status = Objects.toString(status, "");
-
-		FinderPath finderPath = _finderPathCountByBillingStatisticsByStatus;
-
-		Object[] finderArgs = new Object[] {status};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_BILLINGSTATISTICS_WHERE);
-
-			boolean bindStatus = false;
-
-			if (status.isEmpty()) {
-				sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3);
-			}
-			else {
-				bindStatus = true;
-
-				sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindStatus) {
-					queryPos.add(status);
-				}
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2 =
-			"billingStatistics.status = ?";
-
-	private static final String
-		_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3 =
-			"(billingStatistics.status IS NULL OR billingStatistics.status = '')";
-
-	public BillingStatisticsPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("billingStatisticsIndex", "billingstatisticsindex");
-		dbColumnNames.put("actionDate", "actiondate");
-		dbColumnNames.put("startTime", "starttime");
-		dbColumnNames.put("endTime", "endtime");
-		dbColumnNames.put("totalNoOfUsersPicked", "totalnoofuserspicked");
-		dbColumnNames.put("totalNoOfUsersProcessed", "totalnoofusersprocessed");
-		dbColumnNames.put(
-			"noOfUsersBilledSuccessfully", "noofusersbilledsuccessfully");
-		dbColumnNames.put("noOfUsersFailed", "noofusersfailed");
-		dbColumnNames.put("noOfInvoices", "noofinvoices");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(BillingStatistics.class);
-
-		setModelImplClass(BillingStatisticsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(BillingStatisticsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the billing statistics in the entity cache if it is enabled.
-	 *
-	 * @param billingStatistics the billing statistics
-	 */
-	@Override
-	public void cacheResult(BillingStatistics billingStatistics) {
-		dummyEntityCache.putResult(
-			BillingStatisticsImpl.class, billingStatistics.getPrimaryKey(),
-			billingStatistics);
-
-		dummyFinderCache.putResult(
-			_finderPathFetchByBillingStatisticsByStatus,
-			new Object[] {billingStatistics.getStatus()}, billingStatistics);
-	}
-
-	/**
-	 * Caches the billing statisticses in the entity cache if it is enabled.
-	 *
-	 * @param billingStatisticses the billing statisticses
-	 */
-	@Override
-	public void cacheResult(List<BillingStatistics> billingStatisticses) {
-		for (BillingStatistics billingStatistics : billingStatisticses) {
-			if (dummyEntityCache.getResult(
-					BillingStatisticsImpl.class,
-					billingStatistics.getPrimaryKey()) == null) {
-
-				cacheResult(billingStatistics);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all billing statisticses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(BillingStatisticsImpl.class);
-
-		dummyFinderCache.clearCache(BillingStatisticsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the billing statistics.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(BillingStatistics billingStatistics) {
-		dummyEntityCache.removeResult(
-			BillingStatisticsImpl.class, billingStatistics);
-	}
-
-	@Override
-	public void clearCache(List<BillingStatistics> billingStatisticses) {
-		for (BillingStatistics billingStatistics : billingStatisticses) {
-			dummyEntityCache.removeResult(
-				BillingStatisticsImpl.class, billingStatistics);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(BillingStatisticsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				BillingStatisticsImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(
-		BillingStatisticsModelImpl billingStatisticsModelImpl) {
-
-		Object[] args = new Object[] {billingStatisticsModelImpl.getStatus()};
-
-		dummyFinderCache.putResult(
-			_finderPathCountByBillingStatisticsByStatus, args, Long.valueOf(1));
-		dummyFinderCache.putResult(
-			_finderPathFetchByBillingStatisticsByStatus, args,
-			billingStatisticsModelImpl);
-	}
-
-	/**
-	 * Creates a new billing statistics with the primary key. Does not add the billing statistics to the database.
-	 *
-	 * @param billingStatisticsIndex the primary key for the new billing statistics
-	 * @return the new billing statistics
-	 */
-	@Override
-	public BillingStatistics create(long billingStatisticsIndex) {
-		BillingStatistics billingStatistics = new BillingStatisticsImpl();
-
-		billingStatistics.setNew(true);
-		billingStatistics.setPrimaryKey(billingStatisticsIndex);
-
-		return billingStatistics;
-	}
-
-	/**
-	 * Removes the billing statistics with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param billingStatisticsIndex the primary key of the billing statistics
-	 * @return the billing statistics that was removed
-	 * @throws NoSuchBillingStatisticsException if a billing statistics with the primary key could not be found
-	 */
-	@Override
-	public BillingStatistics remove(long billingStatisticsIndex)
-		throws NoSuchBillingStatisticsException {
-
-		return remove((Serializable)billingStatisticsIndex);
-	}
-
-	/**
-	 * Removes the billing statistics with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the billing statistics
-	 * @return the billing statistics that was removed
-	 * @throws NoSuchBillingStatisticsException if a billing statistics with the primary key could not be found
-	 */
-	@Override
-	public BillingStatistics remove(Serializable primaryKey)
-		throws NoSuchBillingStatisticsException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			BillingStatistics billingStatistics =
-				(BillingStatistics)session.get(
-					BillingStatisticsImpl.class, primaryKey);
-
-			if (billingStatistics == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchBillingStatisticsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(billingStatistics);
-		}
-		catch (NoSuchBillingStatisticsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected BillingStatistics removeImpl(
-		BillingStatistics billingStatistics) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(billingStatistics)) {
-				billingStatistics = (BillingStatistics)session.get(
-					BillingStatisticsImpl.class,
-					billingStatistics.getPrimaryKeyObj());
-			}
-
-			if (billingStatistics != null) {
-				session.delete(billingStatistics);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (billingStatistics != null) {
-			clearCache(billingStatistics);
-		}
-
-		return billingStatistics;
-	}
-
-	@Override
-	public BillingStatistics updateImpl(BillingStatistics billingStatistics) {
-		boolean isNew = billingStatistics.isNew();
-
-		if (!(billingStatistics instanceof BillingStatisticsModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(billingStatistics.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					billingStatistics);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in billingStatistics proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom BillingStatistics implementation " +
-					billingStatistics.getClass());
-		}
-
-		BillingStatisticsModelImpl billingStatisticsModelImpl =
-			(BillingStatisticsModelImpl)billingStatistics;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(billingStatistics);
-			}
-			else {
-				billingStatistics = (BillingStatistics)session.merge(
-					billingStatistics);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			BillingStatisticsImpl.class, billingStatisticsModelImpl, false,
-			true);
-
-		cacheUniqueFindersCache(billingStatisticsModelImpl);
-
-		if (isNew) {
-			billingStatistics.setNew(false);
-		}
-
-		billingStatistics.resetOriginalValues();
-
-		return billingStatistics;
-	}
-
-	/**
-	 * Returns the billing statistics with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the billing statistics
-	 * @return the billing statistics
-	 * @throws NoSuchBillingStatisticsException if a billing statistics with the primary key could not be found
-	 */
-	@Override
-	public BillingStatistics findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchBillingStatisticsException {
-
-		BillingStatistics billingStatistics = fetchByPrimaryKey(primaryKey);
-
-		if (billingStatistics == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchBillingStatisticsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return billingStatistics;
-	}
-
-	/**
-	 * Returns the billing statistics with the primary key or throws a <code>NoSuchBillingStatisticsException</code> if it could not be found.
-	 *
-	 * @param billingStatisticsIndex the primary key of the billing statistics
-	 * @return the billing statistics
-	 * @throws NoSuchBillingStatisticsException if a billing statistics with the primary key could not be found
-	 */
-	@Override
-	public BillingStatistics findByPrimaryKey(long billingStatisticsIndex)
-		throws NoSuchBillingStatisticsException {
-
-		return findByPrimaryKey((Serializable)billingStatisticsIndex);
-	}
-
-	/**
-	 * Returns the billing statistics with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param billingStatisticsIndex the primary key of the billing statistics
-	 * @return the billing statistics, or <code>null</code> if a billing statistics with the primary key could not be found
-	 */
-	@Override
-	public BillingStatistics fetchByPrimaryKey(long billingStatisticsIndex) {
-		return fetchByPrimaryKey((Serializable)billingStatisticsIndex);
-	}
-
-	/**
-	 * Returns all the billing statisticses.
-	 *
-	 * @return the billing statisticses
-	 */
-	@Override
-	public List<BillingStatistics> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the billing statisticses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billing statisticses
-	 * @param end the upper bound of the range of billing statisticses (not inclusive)
-	 * @return the range of billing statisticses
-	 */
-	@Override
-	public List<BillingStatistics> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the billing statisticses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billing statisticses
-	 * @param end the upper bound of the range of billing statisticses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of billing statisticses
-	 */
-	@Override
-	public List<BillingStatistics> findAll(
-		int start, int end,
-		OrderByComparator<BillingStatistics> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the billing statisticses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of billing statisticses
-	 * @param end the upper bound of the range of billing statisticses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of billing statisticses
-	 */
-	@Override
-	public List<BillingStatistics> findAll(
-		int start, int end,
-		OrderByComparator<BillingStatistics> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<BillingStatistics> list = null;
-
-		if (useFinderCache) {
-			list = (List<BillingStatistics>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_BILLINGSTATISTICS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_BILLINGSTATISTICS;
-
-				sql = sql.concat(BillingStatisticsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<BillingStatistics>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the billing statisticses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (BillingStatistics billingStatistics : findAll()) {
-			remove(billingStatistics);
-		}
-	}
-
-	/**
-	 * Returns the number of billing statisticses.
-	 *
-	 * @return the number of billing statisticses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_BILLINGSTATISTICS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "billingstatisticsindex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_BILLINGSTATISTICS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return BillingStatisticsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the billing statistics persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new BillingStatisticsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchByBillingStatisticsByStatus = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchByBillingStatisticsByStatus",
-			new String[] {String.class.getName()}, new String[] {"status"},
-			true);
-
-		_finderPathCountByBillingStatisticsByStatus = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-			"countByBillingStatisticsByStatus",
-			new String[] {String.class.getName()}, new String[] {"status"},
-			false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(BillingStatisticsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_BILLINGSTATISTICS =
-		"SELECT billingStatistics FROM BillingStatistics billingStatistics";
-
-	private static final String _SQL_SELECT_BILLINGSTATISTICS_WHERE =
-		"SELECT billingStatistics FROM BillingStatistics billingStatistics WHERE ";
-
-	private static final String _SQL_COUNT_BILLINGSTATISTICS =
-		"SELECT COUNT(billingStatistics) FROM BillingStatistics billingStatistics";
-
-	private static final String _SQL_COUNT_BILLINGSTATISTICS_WHERE =
-		"SELECT COUNT(billingStatistics) FROM BillingStatistics billingStatistics WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "billingStatistics.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No BillingStatistics exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No BillingStatistics exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		BillingStatisticsPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"billingStatisticsIndex", "actionDate", "startTime", "endTime",
-			"totalNoOfUsersPicked", "totalNoOfUsersProcessed",
-			"noOfUsersBilledSuccessfully", "noOfUsersFailed", "noOfInvoices"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class BillingStatisticsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			BillingStatisticsModelImpl billingStatisticsModelImpl =
-				(BillingStatisticsModelImpl)baseModel;
-
-			long columnBitmask = billingStatisticsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					billingStatisticsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						billingStatisticsModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					billingStatisticsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return BillingStatisticsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return BillingStatisticsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			BillingStatisticsModelImpl billingStatisticsModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						billingStatisticsModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = billingStatisticsModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {BillingStatisticsPersistence.class, BasePersistence.class})
+public class BillingStatisticsPersistenceImpl extends BasePersistenceImpl<BillingStatistics> implements BillingStatisticsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>BillingStatisticsUtil</code> to access the billing statistics persistence.
+     * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = BillingStatisticsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchByBillingStatisticsByStatus;
+    private FinderPath _finderPathCountByBillingStatisticsByStatus;
+
+
+    /**
+     * Returns the billing statistics where status = &#63; or throws a
+     * <code>NoSuchBillingStatisticsException</code> if it could not be found.
+     *
+     * @param status the status
+     * @return the matching billing statistics
+     * @throws NoSuchBillingStatisticsException if a matching billing statistics could not
+     *             be found
+     */
+    @Override
+    public BillingStatistics findByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException
+    {
+        BillingStatistics billingStatistics = fetchByBillingStatisticsByStatus(status);
+        if (billingStatistics == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("status=");
+            sb.append(status);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchBillingStatisticsException(sb.toString());
+        }
+        return billingStatistics;
+    }
+
+
+    /**
+     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
+     * it could not be found. Uses the finder cache.
+     *
+     * @param status the status
+     * @return the matching billing statistics, or <code>null</code> if a matching billing
+     *         statistics could not be found
+     */
+    @Override
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status)
+    {
+        return fetchByBillingStatisticsByStatus(status, true);
+    }
+
+
+    /**
+     * Returns the billing statistics where status = &#63; or returns <code>null</code> if
+     * it could not be found, optionally using the finder cache.
+     *
+     * @param status the status
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching billing statistics, or <code>null</code> if a matching billing
+     *         statistics could not be found
+     */
+    @Override
+    public BillingStatistics fetchByBillingStatisticsByStatus(String status, boolean useFinderCache)
+    {
+        status = Objects.toString(status, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{status};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByBillingStatisticsByStatus, finderArgs);
+        }
+        if (result instanceof BillingStatistics)
+        {
+            BillingStatistics billingStatistics = (BillingStatistics) result;
+            if (!Objects.equals(status, billingStatistics.getStatus()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_SELECT_BILLINGSTATISTICS_WHERE);
+            boolean bindStatus = false;
+            if (status.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3);
+            }
+            else
+            {
+                bindStatus = true;
+                sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindStatus)
+                {
+                    queryPos.add(status);
+                }
+                List<BillingStatistics> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{status};
+                            }
+                            _log.warn("BillingStatisticsPersistenceImpl.fetchByBillingStatisticsByStatus(String, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    BillingStatistics billingStatistics = list.get(0);
+                    result = billingStatistics;
+                    cacheResult(billingStatistics);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (BillingStatistics) result;
+        }
+    }
+
+
+    /**
+     * Removes the billing statistics where status = &#63; from the database.
+     *
+     * @param status the status
+     * @return the billing statistics that was removed
+     */
+    @Override
+    public BillingStatistics removeByBillingStatisticsByStatus(String status) throws NoSuchBillingStatisticsException
+    {
+        BillingStatistics billingStatistics = findByBillingStatisticsByStatus(status);
+        return remove(billingStatistics);
+    }
+
+
+    /**
+     * Returns the number of billing statisticses where status = &#63;.
+     *
+     * @param status the status
+     * @return the number of matching billing statisticses
+     */
+    @Override
+    public int countByBillingStatisticsByStatus(String status)
+    {
+        status = Objects.toString(status, "");
+        FinderPath finderPath = _finderPathCountByBillingStatisticsByStatus;
+        Object[] finderArgs = new Object[]{status};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_BILLINGSTATISTICS_WHERE);
+            boolean bindStatus = false;
+            if (status.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3);
+            }
+            else
+            {
+                bindStatus = true;
+                sb.append(_FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindStatus)
+                {
+                    queryPos.add(status);
+                }
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_2 = "billingStatistics.status = ?";
+    private static final String _FINDER_COLUMN_BILLINGSTATISTICSBYSTATUS_STATUS_3 = "(billingStatistics.status IS NULL OR billingStatistics.status = '')";
+
+
+    public BillingStatisticsPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("billingStatisticsIndex", "billingstatisticsindex");
+        dbColumnNames.put("actionDate", "actiondate");
+        dbColumnNames.put("startTime", "starttime");
+        dbColumnNames.put("endTime", "endtime");
+        dbColumnNames.put("totalNoOfUsersPicked", "totalnoofuserspicked");
+        dbColumnNames.put("totalNoOfUsersProcessed", "totalnoofusersprocessed");
+        dbColumnNames.put("noOfUsersBilledSuccessfully", "noofusersbilledsuccessfully");
+        dbColumnNames.put("noOfUsersFailed", "noofusersfailed");
+        dbColumnNames.put("noOfInvoices", "noofinvoices");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(BillingStatistics.class);
+        setModelImplClass(BillingStatisticsImpl.class);
+        setModelPKClass(long.class);
+        setTable(BillingStatisticsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the billing statistics in the entity cache if it is enabled.
+     *
+     * @param billingStatistics the billing statistics
+     */
+    @Override
+    public void cacheResult(BillingStatistics billingStatistics)
+    {
+        dummyEntityCache.putResult(BillingStatisticsImpl.class, billingStatistics.getPrimaryKey(), billingStatistics);
+        dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus, new Object[]{billingStatistics.getStatus()}, billingStatistics);
+    }
+
+
+    /**
+     * Caches the billing statisticses in the entity cache if it is enabled.
+     *
+     * @param billingStatisticses the billing statisticses
+     */
+    @Override
+    public void cacheResult(List<BillingStatistics> billingStatisticses)
+    {
+        for (BillingStatistics billingStatistics : billingStatisticses)
+        {
+            if (dummyEntityCache.getResult(BillingStatisticsImpl.class, billingStatistics.getPrimaryKey()) == null)
+            {
+                cacheResult(billingStatistics);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all billing statisticses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(BillingStatisticsImpl.class);
+        dummyFinderCache.clearCache(BillingStatisticsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the billing statistics.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(BillingStatistics billingStatistics)
+    {
+        dummyEntityCache.removeResult(BillingStatisticsImpl.class, billingStatistics);
+    }
+
+
+    @Override
+    public void clearCache(List<BillingStatistics> billingStatisticses)
+    {
+        for (BillingStatistics billingStatistics : billingStatisticses)
+        {
+            dummyEntityCache.removeResult(BillingStatisticsImpl.class, billingStatistics);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(BillingStatisticsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(BillingStatisticsImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(BillingStatisticsModelImpl billingStatisticsModelImpl)
+    {
+        Object[] args = new Object[]{billingStatisticsModelImpl.getStatus()};
+        dummyFinderCache.putResult(_finderPathCountByBillingStatisticsByStatus, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByBillingStatisticsByStatus, args, billingStatisticsModelImpl);
+    }
+
+
+    /**
+     * Creates a new billing statistics with the primary key. Does not add the billing
+     * statistics to the database.
+     *
+     * @param billingStatisticsIndex the primary key for the new billing statistics
+     * @return the new billing statistics
+     */
+    @Override
+    public BillingStatistics create(long billingStatisticsIndex)
+    {
+        BillingStatistics billingStatistics = new BillingStatisticsImpl();
+        billingStatistics.setNew(true);
+        billingStatistics.setPrimaryKey(billingStatisticsIndex);
+        return billingStatistics;
+    }
+
+
+    /**
+     * Removes the billing statistics with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param billingStatisticsIndex the primary key of the billing statistics
+     * @return the billing statistics that was removed
+     * @throws NoSuchBillingStatisticsException if a billing statistics with the primary
+     *             key could not be found
+     */
+    @Override
+    public BillingStatistics remove(long billingStatisticsIndex) throws NoSuchBillingStatisticsException
+    {
+        return remove((Serializable) billingStatisticsIndex);
+    }
+
+
+    /**
+     * Removes the billing statistics with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the billing statistics
+     * @return the billing statistics that was removed
+     * @throws NoSuchBillingStatisticsException if a billing statistics with the primary
+     *             key could not be found
+     */
+    @Override
+    public BillingStatistics remove(Serializable primaryKey) throws NoSuchBillingStatisticsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            BillingStatistics billingStatistics = (BillingStatistics) session.get(BillingStatisticsImpl.class, primaryKey);
+            if (billingStatistics == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchBillingStatisticsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(billingStatistics);
+        }
+        catch (NoSuchBillingStatisticsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected BillingStatistics removeImpl(BillingStatistics billingStatistics)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(billingStatistics))
+            {
+                billingStatistics = (BillingStatistics) session.get(BillingStatisticsImpl.class, billingStatistics.getPrimaryKeyObj());
+            }
+            if (billingStatistics != null)
+            {
+                session.delete(billingStatistics);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (billingStatistics != null)
+        {
+            clearCache(billingStatistics);
+        }
+        return billingStatistics;
+    }
+
+
+    @Override
+    public BillingStatistics updateImpl(BillingStatistics billingStatistics)
+    {
+        boolean isNew = billingStatistics.isNew();
+        if (!(billingStatistics instanceof BillingStatisticsModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(billingStatistics.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(billingStatistics);
+                throw new IllegalArgumentException("Implement ModelWrapper in billingStatistics proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom BillingStatistics implementation " + billingStatistics.getClass());
+        }
+        BillingStatisticsModelImpl billingStatisticsModelImpl = (BillingStatisticsModelImpl) billingStatistics;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(billingStatistics);
+            }
+            else
+            {
+                billingStatistics = (BillingStatistics) session.merge(billingStatistics);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(BillingStatisticsImpl.class, billingStatisticsModelImpl, false, true);
+        cacheUniqueFindersCache(billingStatisticsModelImpl);
+        if (isNew)
+        {
+            billingStatistics.setNew(false);
+        }
+        billingStatistics.resetOriginalValues();
+        return billingStatistics;
+    }
+
+
+    /**
+     * Returns the billing statistics with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the billing statistics
+     * @return the billing statistics
+     * @throws NoSuchBillingStatisticsException if a billing statistics with the primary
+     *             key could not be found
+     */
+    @Override
+    public BillingStatistics findByPrimaryKey(Serializable primaryKey) throws NoSuchBillingStatisticsException
+    {
+        BillingStatistics billingStatistics = fetchByPrimaryKey(primaryKey);
+        if (billingStatistics == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchBillingStatisticsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return billingStatistics;
+    }
+
+
+    /**
+     * Returns the billing statistics with the primary key or throws a
+     * <code>NoSuchBillingStatisticsException</code> if it could not be found.
+     *
+     * @param billingStatisticsIndex the primary key of the billing statistics
+     * @return the billing statistics
+     * @throws NoSuchBillingStatisticsException if a billing statistics with the primary
+     *             key could not be found
+     */
+    @Override
+    public BillingStatistics findByPrimaryKey(long billingStatisticsIndex) throws NoSuchBillingStatisticsException
+    {
+        return findByPrimaryKey((Serializable) billingStatisticsIndex);
+    }
+
+
+    /**
+     * Returns the billing statistics with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param billingStatisticsIndex the primary key of the billing statistics
+     * @return the billing statistics, or <code>null</code> if a billing statistics with
+     *         the primary key could not be found
+     */
+    @Override
+    public BillingStatistics fetchByPrimaryKey(long billingStatisticsIndex)
+    {
+        return fetchByPrimaryKey((Serializable) billingStatisticsIndex);
+    }
+
+
+    /**
+     * Returns all the billing statisticses.
+     *
+     * @return the billing statisticses
+     */
+    @Override
+    public List<BillingStatistics> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the billing statisticses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billing statisticses
+     * @param end the upper bound of the range of billing statisticses (not inclusive)
+     * @return the range of billing statisticses
+     */
+    @Override
+    public List<BillingStatistics> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing statisticses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billing statisticses
+     * @param end the upper bound of the range of billing statisticses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of billing statisticses
+     */
+    @Override
+    public List<BillingStatistics> findAll(int start, int end, OrderByComparator<BillingStatistics> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the billing statisticses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillingStatisticsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of billing statisticses
+     * @param end the upper bound of the range of billing statisticses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of billing statisticses
+     */
+    @Override
+    public List<BillingStatistics> findAll(int start, int end, OrderByComparator<BillingStatistics> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<BillingStatistics> list = null;
+        if (useFinderCache)
+        {
+            list = (List<BillingStatistics>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_BILLINGSTATISTICS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_BILLINGSTATISTICS;
+                sql = sql.concat(BillingStatisticsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<BillingStatistics>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the billing statisticses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (BillingStatistics billingStatistics : findAll())
+        {
+            remove(billingStatistics);
+        }
+    }
+
+
+    /**
+     * Returns the number of billing statisticses.
+     *
+     * @return the number of billing statisticses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_BILLINGSTATISTICS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "billingstatisticsindex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_BILLINGSTATISTICS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return BillingStatisticsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the billing statistics persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new BillingStatisticsModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchByBillingStatisticsByStatus = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBillingStatisticsByStatus",
+                new String[]{String.class.getName()}, new String[]{"status"}, true);
+        _finderPathCountByBillingStatisticsByStatus = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillingStatisticsByStatus",
+                new String[]{String.class.getName()}, new String[]{"status"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(BillingStatisticsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = billingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_BILLINGSTATISTICS = "SELECT billingStatistics FROM BillingStatistics billingStatistics";
+    private static final String _SQL_SELECT_BILLINGSTATISTICS_WHERE = "SELECT billingStatistics FROM BillingStatistics billingStatistics WHERE ";
+    private static final String _SQL_COUNT_BILLINGSTATISTICS = "SELECT COUNT(billingStatistics) FROM BillingStatistics billingStatistics";
+    private static final String _SQL_COUNT_BILLINGSTATISTICS_WHERE = "SELECT COUNT(billingStatistics) FROM BillingStatistics billingStatistics WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "billingStatistics.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No BillingStatistics exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No BillingStatistics exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(BillingStatisticsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"billingStatisticsIndex", "actionDate", "startTime", "endTime",
+            "totalNoOfUsersPicked", "totalNoOfUsersProcessed", "noOfUsersBilledSuccessfully", "noOfUsersFailed", "noOfInvoices"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class BillingStatisticsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            BillingStatisticsModelImpl billingStatisticsModelImpl = (BillingStatisticsModelImpl) baseModel;
+            long columnBitmask = billingStatisticsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(billingStatisticsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= billingStatisticsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(billingStatisticsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return BillingStatisticsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return BillingStatisticsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(BillingStatisticsModelImpl billingStatisticsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = billingStatisticsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = billingStatisticsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

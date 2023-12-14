@@ -82,7 +82,7 @@ public class InvoiceGeneratorThread extends Thread
         reportContext.setValue("billIndex", bills.getBillIndex());
         reportContext.setValue("design-file", getDesignFile(bills));
         reportContext.setValue("vatPercentage", ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties"));
-      //SER-5198:startInvoiceGenerations path for generating invoices is different
+        // SER-5198:startInvoiceGenerations path for generating invoices is different
         String invoicePath = InvoicePathUtil.getInvoicePath(bills.getCreateDate(), bills.getBillIndex() + "", "invoices");
         File invoiceFilePath = new File(invoicePath);
         reportContext.setValue("outputfileName", invoiceFilePath.getName());

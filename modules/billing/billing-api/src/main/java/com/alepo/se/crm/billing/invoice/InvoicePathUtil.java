@@ -17,7 +17,8 @@ import java.util.Map;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class InvoicePathUtil provides information such as the invoice number, invoice path and invoice create date for an user.
+ * The class InvoicePathUtil provides information such as the invoice number, invoice path
+ * and invoice create date for an user.
  */
 public final class InvoicePathUtil
 {
@@ -93,7 +94,8 @@ public final class InvoicePathUtil
 
 
     /**
-     * Returns the proforma invoice path based on invoice creation date , invoice number and subscriberId.
+     * Returns the proforma invoice path based on invoice creation date , invoice number
+     * and subscriberId.
      *
      * @param createDate the create date
      * @param invoiceNumber the invoice number

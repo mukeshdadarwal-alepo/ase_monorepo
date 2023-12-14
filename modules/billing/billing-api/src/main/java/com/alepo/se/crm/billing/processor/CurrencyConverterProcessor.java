@@ -17,7 +17,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class CurrencyConverterProcessor extends a request processor to convert currency into the desired currency.
+ * The class CurrencyConverterProcessor extends a request processor to convert currency
+ * into the desired currency.
  */
 public class CurrencyConverterProcessor extends RequestProcessorAbstract
 {
@@ -36,7 +37,9 @@ public class CurrencyConverterProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -58,7 +61,9 @@ public class CurrencyConverterProcessor extends RequestProcessorAbstract
                 long invoiceNumber = GetterUtil.getLong((String) ctx.getValue("invoiceNumber"));
                 float invoiceAmount = BillsLocalServiceUtil.getBillAmount(invoiceNumber, subscriberIndex);
                 String foreignCurrency = GetterUtil.getString((String) ctx.getValue("exchangeCurrency"));
-                // object = CurrencyExchangeRatesLocalServicseUtil.convertCurrency(invoiceAmount, foreignCurrency);
+                // object =
+                // CurrencyExchangeRatesLocalServicseUtil.convertCurrency(invoiceAmount,
+                // foreignCurrency);
                 object = CurrencyExchangeRatesLocalServiceUtil.convertCurrencyForBill((int) subscriberIndex, invoiceNumber, foreignCurrency);
             }
             delegateResponse.setValue("totalAmountToPost", object.getString("totalAmountToPost"));

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -20,6 +17,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -30,324 +28,363 @@ import java.util.Map;
  * @see InstalmentCharge
  * @generated
  */
-public class InstalmentChargeWrapper
-	extends BaseModelWrapper<InstalmentCharge>
-	implements InstalmentCharge, ModelWrapper<InstalmentCharge> {
+public class InstalmentChargeWrapper extends BaseModelWrapper<InstalmentCharge> implements InstalmentCharge, ModelWrapper<InstalmentCharge>
+{
 
-	public InstalmentChargeWrapper(InstalmentCharge instalmentCharge) {
-		super(instalmentCharge);
-	}
+    public InstalmentChargeWrapper(InstalmentCharge instalmentCharge)
+    {
+        super(instalmentCharge);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("instalmentChargeIndex", getInstalmentChargeIndex());
-		attributes.put("serviceOptionIndex", getServiceOptionIndex());
-		attributes.put("serviceIndex", getServiceIndex());
-		attributes.put("billed", getBilled());
-		attributes.put("charge", getCharge());
-		attributes.put("userIndex", getUserIndex());
-		attributes.put("chargeDate", getChargeDate());
-		attributes.put("billDate", getBillDate());
-		attributes.put("productIndex", getProductIndex());
-		attributes.put("chargeType", getChargeType());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("instalmentChargeIndex", getInstalmentChargeIndex());
+        attributes.put("serviceOptionIndex", getServiceOptionIndex());
+        attributes.put("serviceIndex", getServiceIndex());
+        attributes.put("billed", getBilled());
+        attributes.put("charge", getCharge());
+        attributes.put("userIndex", getUserIndex());
+        attributes.put("chargeDate", getChargeDate());
+        attributes.put("billDate", getBillDate());
+        attributes.put("productIndex", getProductIndex());
+        attributes.put("chargeType", getChargeType());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long instalmentChargeIndex = (Long)attributes.get(
-			"instalmentChargeIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long instalmentChargeIndex = (Long) attributes.get("instalmentChargeIndex");
+        if (instalmentChargeIndex != null)
+        {
+            setInstalmentChargeIndex(instalmentChargeIndex);
+        }
+        Long serviceOptionIndex = (Long) attributes.get("serviceOptionIndex");
+        if (serviceOptionIndex != null)
+        {
+            setServiceOptionIndex(serviceOptionIndex);
+        }
+        Long serviceIndex = (Long) attributes.get("serviceIndex");
+        if (serviceIndex != null)
+        {
+            setServiceIndex(serviceIndex);
+        }
+        Integer billed = (Integer) attributes.get("billed");
+        if (billed != null)
+        {
+            setBilled(billed);
+        }
+        Double charge = (Double) attributes.get("charge");
+        if (charge != null)
+        {
+            setCharge(charge);
+        }
+        Long userIndex = (Long) attributes.get("userIndex");
+        if (userIndex != null)
+        {
+            setUserIndex(userIndex);
+        }
+        Date chargeDate = (Date) attributes.get("chargeDate");
+        if (chargeDate != null)
+        {
+            setChargeDate(chargeDate);
+        }
+        Date billDate = (Date) attributes.get("billDate");
+        if (billDate != null)
+        {
+            setBillDate(billDate);
+        }
+        Long productIndex = (Long) attributes.get("productIndex");
+        if (productIndex != null)
+        {
+            setProductIndex(productIndex);
+        }
+        Integer chargeType = (Integer) attributes.get("chargeType");
+        if (chargeType != null)
+        {
+            setChargeType(chargeType);
+        }
+    }
 
-		if (instalmentChargeIndex != null) {
-			setInstalmentChargeIndex(instalmentChargeIndex);
-		}
 
-		Long serviceOptionIndex = (Long)attributes.get("serviceOptionIndex");
+    /**
+     * Returns the bill date of this instalment charge.
+     *
+     * @return the bill date of this instalment charge
+     */
+    @Override
+    public Date getBillDate()
+    {
+        return model.getBillDate();
+    }
 
-		if (serviceOptionIndex != null) {
-			setServiceOptionIndex(serviceOptionIndex);
-		}
 
-		Long serviceIndex = (Long)attributes.get("serviceIndex");
+    /**
+     * Returns the billed of this instalment charge.
+     *
+     * @return the billed of this instalment charge
+     */
+    @Override
+    public int getBilled()
+    {
+        return model.getBilled();
+    }
 
-		if (serviceIndex != null) {
-			setServiceIndex(serviceIndex);
-		}
 
-		Integer billed = (Integer)attributes.get("billed");
+    /**
+     * Returns the charge of this instalment charge.
+     *
+     * @return the charge of this instalment charge
+     */
+    @Override
+    public double getCharge()
+    {
+        return model.getCharge();
+    }
 
-		if (billed != null) {
-			setBilled(billed);
-		}
 
-		Double charge = (Double)attributes.get("charge");
+    /**
+     * Returns the charge date of this instalment charge.
+     *
+     * @return the charge date of this instalment charge
+     */
+    @Override
+    public Date getChargeDate()
+    {
+        return model.getChargeDate();
+    }
 
-		if (charge != null) {
-			setCharge(charge);
-		}
 
-		Long userIndex = (Long)attributes.get("userIndex");
+    /**
+     * Returns the charge type of this instalment charge.
+     *
+     * @return the charge type of this instalment charge
+     */
+    @Override
+    public int getChargeType()
+    {
+        return model.getChargeType();
+    }
 
-		if (userIndex != null) {
-			setUserIndex(userIndex);
-		}
 
-		Date chargeDate = (Date)attributes.get("chargeDate");
+    /**
+     * Returns the instalment charge index of this instalment charge.
+     *
+     * @return the instalment charge index of this instalment charge
+     */
+    @Override
+    public long getInstalmentChargeIndex()
+    {
+        return model.getInstalmentChargeIndex();
+    }
 
-		if (chargeDate != null) {
-			setChargeDate(chargeDate);
-		}
 
-		Date billDate = (Date)attributes.get("billDate");
+    /**
+     * Returns the primary key of this instalment charge.
+     *
+     * @return the primary key of this instalment charge
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (billDate != null) {
-			setBillDate(billDate);
-		}
 
-		Long productIndex = (Long)attributes.get("productIndex");
+    /**
+     * Returns the product index of this instalment charge.
+     *
+     * @return the product index of this instalment charge
+     */
+    @Override
+    public Long getProductIndex()
+    {
+        return model.getProductIndex();
+    }
 
-		if (productIndex != null) {
-			setProductIndex(productIndex);
-		}
 
-		Integer chargeType = (Integer)attributes.get("chargeType");
+    /**
+     * Returns the service index of this instalment charge.
+     *
+     * @return the service index of this instalment charge
+     */
+    @Override
+    public Long getServiceIndex()
+    {
+        return model.getServiceIndex();
+    }
 
-		if (chargeType != null) {
-			setChargeType(chargeType);
-		}
-	}
 
-	/**
-	 * Returns the bill date of this instalment charge.
-	 *
-	 * @return the bill date of this instalment charge
-	 */
-	@Override
-	public Date getBillDate() {
-		return model.getBillDate();
-	}
+    /**
+     * Returns the service option index of this instalment charge.
+     *
+     * @return the service option index of this instalment charge
+     */
+    @Override
+    public Long getServiceOptionIndex()
+    {
+        return model.getServiceOptionIndex();
+    }
 
-	/**
-	 * Returns the billed of this instalment charge.
-	 *
-	 * @return the billed of this instalment charge
-	 */
-	@Override
-	public int getBilled() {
-		return model.getBilled();
-	}
 
-	/**
-	 * Returns the charge of this instalment charge.
-	 *
-	 * @return the charge of this instalment charge
-	 */
-	@Override
-	public double getCharge() {
-		return model.getCharge();
-	}
+    /**
+     * Returns the user index of this instalment charge.
+     *
+     * @return the user index of this instalment charge
+     */
+    @Override
+    public Long getUserIndex()
+    {
+        return model.getUserIndex();
+    }
 
-	/**
-	 * Returns the charge date of this instalment charge.
-	 *
-	 * @return the charge date of this instalment charge
-	 */
-	@Override
-	public Date getChargeDate() {
-		return model.getChargeDate();
-	}
 
-	/**
-	 * Returns the charge type of this instalment charge.
-	 *
-	 * @return the charge type of this instalment charge
-	 */
-	@Override
-	public int getChargeType() {
-		return model.getChargeType();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the instalment charge index of this instalment charge.
-	 *
-	 * @return the instalment charge index of this instalment charge
-	 */
-	@Override
-	public long getInstalmentChargeIndex() {
-		return model.getInstalmentChargeIndex();
-	}
 
-	/**
-	 * Returns the primary key of this instalment charge.
-	 *
-	 * @return the primary key of this instalment charge
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Sets the bill date of this instalment charge.
+     *
+     * @param billDate the bill date of this instalment charge
+     */
+    @Override
+    public void setBillDate(Date billDate)
+    {
+        model.setBillDate(billDate);
+    }
 
-	/**
-	 * Returns the product index of this instalment charge.
-	 *
-	 * @return the product index of this instalment charge
-	 */
-	@Override
-	public Long getProductIndex() {
-		return model.getProductIndex();
-	}
 
-	/**
-	 * Returns the service index of this instalment charge.
-	 *
-	 * @return the service index of this instalment charge
-	 */
-	@Override
-	public Long getServiceIndex() {
-		return model.getServiceIndex();
-	}
+    /**
+     * Sets the billed of this instalment charge.
+     *
+     * @param billed the billed of this instalment charge
+     */
+    @Override
+    public void setBilled(int billed)
+    {
+        model.setBilled(billed);
+    }
 
-	/**
-	 * Returns the service option index of this instalment charge.
-	 *
-	 * @return the service option index of this instalment charge
-	 */
-	@Override
-	public Long getServiceOptionIndex() {
-		return model.getServiceOptionIndex();
-	}
 
-	/**
-	 * Returns the user index of this instalment charge.
-	 *
-	 * @return the user index of this instalment charge
-	 */
-	@Override
-	public Long getUserIndex() {
-		return model.getUserIndex();
-	}
+    /**
+     * Sets the charge of this instalment charge.
+     *
+     * @param charge the charge of this instalment charge
+     */
+    @Override
+    public void setCharge(double charge)
+    {
+        model.setCharge(charge);
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the bill date of this instalment charge.
-	 *
-	 * @param billDate the bill date of this instalment charge
-	 */
-	@Override
-	public void setBillDate(Date billDate) {
-		model.setBillDate(billDate);
-	}
+    /**
+     * Sets the charge date of this instalment charge.
+     *
+     * @param chargeDate the charge date of this instalment charge
+     */
+    @Override
+    public void setChargeDate(Date chargeDate)
+    {
+        model.setChargeDate(chargeDate);
+    }
 
-	/**
-	 * Sets the billed of this instalment charge.
-	 *
-	 * @param billed the billed of this instalment charge
-	 */
-	@Override
-	public void setBilled(int billed) {
-		model.setBilled(billed);
-	}
 
-	/**
-	 * Sets the charge of this instalment charge.
-	 *
-	 * @param charge the charge of this instalment charge
-	 */
-	@Override
-	public void setCharge(double charge) {
-		model.setCharge(charge);
-	}
+    /**
+     * Sets the charge type of this instalment charge.
+     *
+     * @param chargeType the charge type of this instalment charge
+     */
+    @Override
+    public void setChargeType(int chargeType)
+    {
+        model.setChargeType(chargeType);
+    }
 
-	/**
-	 * Sets the charge date of this instalment charge.
-	 *
-	 * @param chargeDate the charge date of this instalment charge
-	 */
-	@Override
-	public void setChargeDate(Date chargeDate) {
-		model.setChargeDate(chargeDate);
-	}
 
-	/**
-	 * Sets the charge type of this instalment charge.
-	 *
-	 * @param chargeType the charge type of this instalment charge
-	 */
-	@Override
-	public void setChargeType(int chargeType) {
-		model.setChargeType(chargeType);
-	}
+    /**
+     * Sets the instalment charge index of this instalment charge.
+     *
+     * @param instalmentChargeIndex the instalment charge index of this instalment charge
+     */
+    @Override
+    public void setInstalmentChargeIndex(long instalmentChargeIndex)
+    {
+        model.setInstalmentChargeIndex(instalmentChargeIndex);
+    }
 
-	/**
-	 * Sets the instalment charge index of this instalment charge.
-	 *
-	 * @param instalmentChargeIndex the instalment charge index of this instalment charge
-	 */
-	@Override
-	public void setInstalmentChargeIndex(long instalmentChargeIndex) {
-		model.setInstalmentChargeIndex(instalmentChargeIndex);
-	}
 
-	/**
-	 * Sets the primary key of this instalment charge.
-	 *
-	 * @param primaryKey the primary key of this instalment charge
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the primary key of this instalment charge.
+     *
+     * @param primaryKey the primary key of this instalment charge
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the product index of this instalment charge.
-	 *
-	 * @param productIndex the product index of this instalment charge
-	 */
-	@Override
-	public void setProductIndex(Long productIndex) {
-		model.setProductIndex(productIndex);
-	}
 
-	/**
-	 * Sets the service index of this instalment charge.
-	 *
-	 * @param serviceIndex the service index of this instalment charge
-	 */
-	@Override
-	public void setServiceIndex(Long serviceIndex) {
-		model.setServiceIndex(serviceIndex);
-	}
+    /**
+     * Sets the product index of this instalment charge.
+     *
+     * @param productIndex the product index of this instalment charge
+     */
+    @Override
+    public void setProductIndex(Long productIndex)
+    {
+        model.setProductIndex(productIndex);
+    }
 
-	/**
-	 * Sets the service option index of this instalment charge.
-	 *
-	 * @param serviceOptionIndex the service option index of this instalment charge
-	 */
-	@Override
-	public void setServiceOptionIndex(Long serviceOptionIndex) {
-		model.setServiceOptionIndex(serviceOptionIndex);
-	}
 
-	/**
-	 * Sets the user index of this instalment charge.
-	 *
-	 * @param userIndex the user index of this instalment charge
-	 */
-	@Override
-	public void setUserIndex(Long userIndex) {
-		model.setUserIndex(userIndex);
-	}
+    /**
+     * Sets the service index of this instalment charge.
+     *
+     * @param serviceIndex the service index of this instalment charge
+     */
+    @Override
+    public void setServiceIndex(Long serviceIndex)
+    {
+        model.setServiceIndex(serviceIndex);
+    }
 
-	@Override
-	protected InstalmentChargeWrapper wrap(InstalmentCharge instalmentCharge) {
-		return new InstalmentChargeWrapper(instalmentCharge);
-	}
 
+    /**
+     * Sets the service option index of this instalment charge.
+     *
+     * @param serviceOptionIndex the service option index of this instalment charge
+     */
+    @Override
+    public void setServiceOptionIndex(Long serviceOptionIndex)
+    {
+        model.setServiceOptionIndex(serviceOptionIndex);
+    }
+
+
+    /**
+     * Sets the user index of this instalment charge.
+     *
+     * @param userIndex the user index of this instalment charge
+     */
+    @Override
+    public void setUserIndex(Long userIndex)
+    {
+        model.setUserIndex(userIndex);
+    }
+
+
+    @Override
+    protected InstalmentChargeWrapper wrap(InstalmentCharge instalmentCharge)
+    {
+        return new InstalmentChargeWrapper(instalmentCharge);
+    }
 }
