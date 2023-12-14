@@ -31,7 +31,10 @@ import java.util.List;
 
 public class ClonePlanProcessor extends RequestProcessorAbstract
 {
-	private CRUDUtil crudUtil = new CRUDUtil();
+
+    private CRUDUtil crudUtil = new CRUDUtil();
+
+
     /**
      * Instantiates a new adds the ClonePlanProcessor processor.
      * 
@@ -60,13 +63,14 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
         try
         {
             Plan oldPlanObject = PlanLocalServiceUtil.getPlan(planIndexForClone);
-			processUniqueCheck(ctx,"planName");
+            processUniqueCheck(ctx, "planName");
             ctx.setValue("oldObject", oldPlanObject);
-            Plan newPlanObj = addClonedPlan(newPlanName, oldPlanObject,ctx);
+            Plan newPlanObj = addClonedPlan(newPlanName, oldPlanObject, ctx);
             response.setValue("entity", newPlanObj);
             ctx.setValue("newObject", newPlanObj);
-            if(ctx.containsKey("tagToken")) {
-            	TagsAndTokensLocalServiceUtil.addTagsAndTokens(newPlanObj.getPlanIndex(), Plan.class, ctx.getValue("tagToken").toString());
+            if (ctx.containsKey("tagToken"))
+            {
+                TagsAndTokensLocalServiceUtil.addTagsAndTokens(newPlanObj.getPlanIndex(), Plan.class, ctx.getValue("tagToken").toString());
             }
             clonePlanServiceOptions(newPlanObj, planIndexForClone);
             cloneAffiliatePlans(newPlanObj, planIndexForClone);
@@ -93,8 +97,8 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-        	logger_.error(e);
-        	response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_PLAN, e.getMessage());
+            logger_.error(e);
+            response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_PLAN, e.getMessage());
         }
         return response;
     }
@@ -106,7 +110,8 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
      * 
      * @param Plan and PlanIndex
      */
-    public Plan addClonedPlan(String newPlanName, Plan oldPlanObj,DelegateContext ctx) throws SystemException, AlepoRollBackException, NoSuchPlanException
+    public Plan addClonedPlan(String newPlanName, Plan oldPlanObj, DelegateContext ctx)
+            throws SystemException, AlepoRollBackException, NoSuchPlanException
     {
         Plan clonePlan = (Plan) oldPlanObj.clone();
         clonePlan.setPlanName(newPlanName);
@@ -120,14 +125,15 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
         clonePlan.setCustomInfo3(oldPlanObj.getCustomInfo3());
         clonePlan.setCustomInfo4(oldPlanObj.getCustomInfo4());
         clonePlan.setAllowedRoles(oldPlanObj.getAllowedRoles());
-        if(!ctx.getStringValue("startDate").isEmpty()) {
-        	clonePlan.setStartDate(GetterUtil.getDate(oldPlanObj.getStartDate().toString(),new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss")));
+        if (!ctx.getStringValue("startDate").isEmpty())
+        {
+            clonePlan.setStartDate(GetterUtil.getDate(oldPlanObj.getStartDate().toString(), new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss")));
         }
-        if(!ctx.getStringValue("endDate").isEmpty()) {
-        	clonePlan.setEndDate(GetterUtil.getDate(oldPlanObj.getEndDate().toString(),new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss")));
+        if (!ctx.getStringValue("endDate").isEmpty())
+        {
+            clonePlan.setEndDate(GetterUtil.getDate(oldPlanObj.getEndDate().toString(), new SimpleDateFormat("dd-MMM-yyyy HH:mm:ss")));
         }
         clonePlan.setAvailableOnDays(oldPlanObj.getAvailableOnDays());
-       
         logger_.info("Plan cloned successfully.");
         return PlanLocalServiceUtil.addPlan(clonePlan);
     }
@@ -152,7 +158,6 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
             logger_.info("PlanServiceOptions cloned successfully.");
         }
     }
-
 
 
     /**
@@ -195,9 +200,12 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
             logger_.info("LocationPlanMapping cloned successfully.");
         }
     }
-    private void processUniqueCheck(DelegateContext ctx,String uniqueColumn) throws Exception{
-    	Class<?> entityClass = GenericEntityHelper.validEntityClass("com.alepo.product.ase.model.Plan");
-        Object entityImplObject =  UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass));
+
+
+    private void processUniqueCheck(DelegateContext ctx, String uniqueColumn) throws Exception
+    {
+        Class<?> entityClass = GenericEntityHelper.validEntityClass("com.alepo.product.ase.model.Plan");
+        Object entityImplObject = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass));
         CRUDOperationVO uniqueCheckRequest = new CRUDOperationVO();
         uniqueCheckRequest.setEntity(entityClass);
         uniqueCheckRequest.setOperationCode(ctx.getOperationCode());

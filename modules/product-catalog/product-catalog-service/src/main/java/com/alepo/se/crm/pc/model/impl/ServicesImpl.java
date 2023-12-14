@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -30,16 +27,22 @@ import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
- * The extended model implementation for the Services service. Represents a row in the &quot;services&quot; database table, with each column mapped to a property of this class.
+ * The extended model implementation for the Services service. Represents a row in the
+ * &quot;services&quot; database table, with each column mapped to a property of this
+ * class.
  *
  * <p>
- * Helper methods and all application logic should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.model.Services</code> interface.
+ * Helper methods and all application logic should be put in this class. Whenever methods
+ * are added, rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.pc.model.Services</code> interface.
  * </p>
  *
  * @author Brian Wing Shun Chan
  */
-public class ServicesImpl extends ServicesBaseImpl {
+public class ServicesImpl extends ServicesBaseImpl
+{
 
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ServicesImpl.class);
@@ -102,7 +105,6 @@ public class ServicesImpl extends ServicesBaseImpl {
     }
 
 
-    
     /**
      * Returns the command for target.
      * 
@@ -164,7 +166,7 @@ public class ServicesImpl extends ServicesBaseImpl {
         }
         return isExtenalActivationRequired;
     }
-    
+
     /** The Constant SERVICE_BASE_. */
     public static final int SERVICE_BASE_ = 1;
     /** The Constant SERVICE_DEVICE_. */
@@ -175,4 +177,4 @@ public class ServicesImpl extends ServicesBaseImpl {
     public static final int SERVICE_CUG_ = 4;
     /** The Constant SERVICE_CONTENT_. */
     public static final int SERVICE_CONTENT_ = 5;
-}
+}

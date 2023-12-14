@@ -21,6 +21,7 @@ public class ValidateContractProcessor extends RequestProcessor
 
     private static Log logger_ = LogFactoryUtil.getLog(ValidateContractProcessor.class);
 
+
     public ValidateContractProcessor() throws Exception
     {
         super(null, false);

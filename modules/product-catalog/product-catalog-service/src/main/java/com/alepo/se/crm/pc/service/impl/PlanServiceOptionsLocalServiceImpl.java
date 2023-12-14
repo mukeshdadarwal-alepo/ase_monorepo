@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -33,25 +30,27 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the plan service options local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.PlanServiceOptionsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.pc.service.PlanServiceOptionsLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see PlanServiceOptionsLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.PlanServiceOptions",
-	service = AopService.class
-)
-public class PlanServiceOptionsLocalServiceImpl
-	extends PlanServiceOptionsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.PlanServiceOptions", service = AopService.class)
+public class PlanServiceOptionsLocalServiceImpl extends PlanServiceOptionsLocalServiceBaseImpl
+{
 
     private static final Log logger = LogFactoryUtil.getLog(PlanServiceOptionsLocalServiceImpl.class);
 
@@ -65,8 +64,8 @@ public class PlanServiceOptionsLocalServiceImpl
      */
     public boolean isServiceAssociated(long serviceIndex) throws SystemException
     {
-        List<Object> serviceAccountList = PlanServiceOptionsLocalServiceUtil.dynamicQuery(PlanServiceOptionsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(serviceIndex)));
+        List<Object> serviceAccountList = PlanServiceOptionsLocalServiceUtil.dynamicQuery(
+                PlanServiceOptionsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(serviceIndex)));
         if (serviceAccountList.size() == 0)
         {
             return true;
@@ -96,8 +95,8 @@ public class PlanServiceOptionsLocalServiceImpl
      * createServiceOptionAssociationWithPlan(long,
      * com.alepo.product.ase.model.ServiceOptions)
      */
-    public PlanServiceOptions createServiceOptionAssociationWithPlan(long planIndex, ServiceOptions serviceOption) throws SystemException,
-            AlepoRollBackException
+    public PlanServiceOptions createServiceOptionAssociationWithPlan(long planIndex, ServiceOptions serviceOption)
+            throws SystemException, AlepoRollBackException
     {
         PlanServiceOptions planServiceOption = createPlanServiceOptions(CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName()));
         planServiceOption.setPlanIndex(planIndex);
@@ -128,27 +127,30 @@ public class PlanServiceOptionsLocalServiceImpl
 
 
     /**
-     * Returns the plan service option entity based on plan index, service index and service option index.
+     * Returns the plan service option entity based on plan index, service index and
+     * service option index.
      * 
      * @throws NoSuchPlanServiceOptionsException
      */
-    public PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex) throws SystemException,
-            NoSuchPlanServiceOptionsException
+    public PlanServiceOptions getPlanServiceOptions(long planIndex, long serviceIndex, long serviceOptionIndex)
+            throws SystemException, NoSuchPlanServiceOptionsException
     {
         return planServiceOptionsPersistence.findByPlanServiceOptionsEntity(planIndex, serviceIndex, serviceOptionIndex);
     }
-    
+
+
     /**
      * Returns the plan service option entity based on service option index.
      * 
      * @throws NoSuchPlanServiceOptionsException
      */
-    public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex) throws SystemException,
-            NoSuchPlanServiceOptionsException
+    public List<PlanServiceOptions> getPlanServiceOptionsByServiceOption(long serviceOptionIndex)
+            throws SystemException, NoSuchPlanServiceOptionsException
     {
         return planServiceOptionsPersistence.findByServiceOption(serviceOptionIndex);
     }
-    
+
+
     /**
      * Returns the plan service option entity based on plan index
      * 
@@ -158,16 +160,17 @@ public class PlanServiceOptionsLocalServiceImpl
     {
         return (List<PlanServiceOptions>) this.planServiceOptionsPersistence.findByPlanServiceOptionsByPlan(planIndex);
     }
-    
+
+
     /**
      * clone existing PlanServiceOption from existing ServiceOption to new ServiceOption
      */
-    public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException,AlepoRollBackException
+    public void clonePlanServiceOption(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException, AlepoRollBackException
     {
         List<PlanServiceOptions> planServiceOptionsFees = planServiceOptionsPersistence.findByServiceOption(Long.valueOf(oldServiceOptionIndex));
         for (PlanServiceOptions planServiceOptionsFee : planServiceOptionsFees)
         {
-            PlanServiceOptions clonePlanServiceOptionsFee= (PlanServiceOptions) planServiceOptionsFee.clone();
+            PlanServiceOptions clonePlanServiceOptionsFee = (PlanServiceOptions) planServiceOptionsFee.clone();
             clonePlanServiceOptionsFee.setPlanServiceOptionIndex(Long.valueOf(CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName())));
             clonePlanServiceOptionsFee.setServiceOptionIndex(Long.valueOf(newServiceOptionIndex));
             PlanServiceOptionsLocalServiceUtil.addPlanServiceOptions(clonePlanServiceOptionsFee);

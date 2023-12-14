@@ -13,7 +13,8 @@ import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 /**
  * @author alepo
  *
- * The class AssociatePlanWithContract extends a generic entity processor class to associate plan with the contract.
+ *         The class AssociatePlanWithContract extends a generic entity processor class to
+ *         associate plan with the contract.
  */
 public class AssociatePlanWithContract extends GenericEntityProcessor
 {
@@ -28,9 +29,14 @@ public class AssociatePlanWithContract extends GenericEntityProcessor
     {
         super(configurationParam);
     }
-    
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.delegate.handler.DelegateContext)
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.
+     * delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

@@ -26,7 +26,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class PlanProcessor instantiate a new plan processor and adds/updates the plans, tags and tokens.
+ * The class PlanProcessor instantiate a new plan processor and adds/updates the plans,
+ * tags and tokens.
  *
  */
 public class PlanProcessor extends GenericEntityProcessor
@@ -70,15 +71,12 @@ public class PlanProcessor extends GenericEntityProcessor
                 Integer serviceIndex = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionIndex).getServiceIndex();
                 long planIndex = planObj.getPlanIndex();
                 logger_.debug("ServiceOptionIndex :: " + serviceOptionIndex + "  &  Plan Index :: " + planIndex);
-                
                 long counter = CounterLocalServiceUtil.increment(PlanServiceOptions.class.getName());
                 PlanServiceOptions planServiceOptions = PlanServiceOptionsLocalServiceUtil.createPlanServiceOptions(counter);
-           
                 planServiceOptions.setServiceIndex(serviceIndex);
                 planServiceOptions.setServiceOptionIndex(serviceOptionIndex);
                 planServiceOptions.setPlanIndex(planIndex);
                 PlanServiceOptionsLocalServiceUtil.addPlanServiceOptions(planServiceOptions);
-                
                 logger_.debug("Plan name " + planObj.getPlanName() + " associated successfully with service option index " + serviceOptionIndex);
             }
             return delegateResponse;

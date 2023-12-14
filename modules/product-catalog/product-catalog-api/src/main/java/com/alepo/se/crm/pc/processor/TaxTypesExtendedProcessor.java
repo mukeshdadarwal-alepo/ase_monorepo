@@ -13,73 +13,91 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-public class TaxTypesExtendedProcessor extends RequestProcessor {
 
-	private static Log logger = LogFactoryUtil.getLog(TaxTypesExtendedProcessor.class);
+public class TaxTypesExtendedProcessor extends RequestProcessor
+{
 
-	public TaxTypesExtendedProcessor() throws AlepoCustomException {
-		super(null, false);
-	}
+    private static Log logger = LogFactoryUtil.getLog(TaxTypesExtendedProcessor.class);
 
-	@Override
-	protected DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
-		switch (ctx.getOperationCode()) {
-		case "addTaxTypes":
-			addTaxTypeExtended(ctx);
-			break;
-		case "deleteTaxTypes":
-			deleteTaxTypeExtended(ctx, delegateResponse);
-			break;
-		case "updateTaxTypes":
-			updateTaxTypeExtended(ctx, delegateResponse);
-			break;
-		}
-		return delegateResponse;
-	}
 
-	private void addTaxTypeExtended(DelegateContext ctx) {
-		TaxTypes taxTypes = (TaxTypes) ctx.getValue(TaxTypes.class.getName());
-		if (taxTypes != null) {
-			ctx.setValue("taxTypeIndex", String.valueOf(taxTypes.getTaxTypeIndex()));
-		}
-	}
+    public TaxTypesExtendedProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
 
-	private void deleteTaxTypeExtended(DelegateContext ctx, DelegateResponse delegateResponse) {
-		TaxTypesExtended extended = TaxTypesExtendedLocalServiceUtil
-				.findByTaxTypeIndex(Long.valueOf(ctx.getStringValue("primaryKey")));
-		if (extended != null) {
-			try {
-				TaxTypesExtendedLocalServiceUtil.deleteTaxTypesExtended(extended);
-			} catch (SystemException e) {
-				logger.error("Error while deleting tax types extended", e);
-				delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIELD_TO_DELETE);
-			}
-		}
-	}
 
-	private void updateTaxTypeExtended(DelegateContext ctx, DelegateResponse delegateResponse) {
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
+        switch (ctx.getOperationCode())
+        {
+            case "addTaxTypes" :
+                addTaxTypeExtended(ctx);
+                break;
+            case "deleteTaxTypes" :
+                deleteTaxTypeExtended(ctx, delegateResponse);
+                break;
+            case "updateTaxTypes" :
+                updateTaxTypeExtended(ctx, delegateResponse);
+                break;
+        }
+        return delegateResponse;
+    }
 
-		TaxTypesExtended extended = TaxTypesExtendedLocalServiceUtil
-				.findByTaxTypeIndex(Long.valueOf(ctx.getStringValue("taxTypeIndex")));
-		if (extended != null) {
-			ctx.setValue("taxTypeExtendedIndex", String.valueOf(extended.getTaxTypeExtendedIndex()));
-		} else {
-			try {
-				logger.info("Creating new object");
-				long counter = CounterLocalServiceUtil.increment(TaxTypesExtended.class.getName());
-				TaxTypesExtended object = TaxTypesExtendedLocalServiceUtil.createTaxTypesExtended(counter);
-				object.setTaxTypeIndex(1);
-				TaxTypesExtendedLocalServiceUtil.addTaxTypesExtended(object);
-				ctx.setValue("primaryKey", String.valueOf(counter));
-			} catch (SystemException e) {
-				logger.error("Error while creating", e);
-				delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SYSTEM_ERROR,
-						"Unable to create Tax Types");
-			}
-		}
 
-	}
+    private void addTaxTypeExtended(DelegateContext ctx)
+    {
+        TaxTypes taxTypes = (TaxTypes) ctx.getValue(TaxTypes.class.getName());
+        if (taxTypes != null)
+        {
+            ctx.setValue("taxTypeIndex", String.valueOf(taxTypes.getTaxTypeIndex()));
+        }
+    }
 
+
+    private void deleteTaxTypeExtended(DelegateContext ctx, DelegateResponse delegateResponse)
+    {
+        TaxTypesExtended extended = TaxTypesExtendedLocalServiceUtil.findByTaxTypeIndex(Long.valueOf(ctx.getStringValue("primaryKey")));
+        if (extended != null)
+        {
+            try
+            {
+                TaxTypesExtendedLocalServiceUtil.deleteTaxTypesExtended(extended);
+            }
+            catch (SystemException e)
+            {
+                logger.error("Error while deleting tax types extended", e);
+                delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIELD_TO_DELETE);
+            }
+        }
+    }
+
+
+    private void updateTaxTypeExtended(DelegateContext ctx, DelegateResponse delegateResponse)
+    {
+        TaxTypesExtended extended = TaxTypesExtendedLocalServiceUtil.findByTaxTypeIndex(Long.valueOf(ctx.getStringValue("taxTypeIndex")));
+        if (extended != null)
+        {
+            ctx.setValue("taxTypeExtendedIndex", String.valueOf(extended.getTaxTypeExtendedIndex()));
+        }
+        else
+        {
+            try
+            {
+                logger.info("Creating new object");
+                long counter = CounterLocalServiceUtil.increment(TaxTypesExtended.class.getName());
+                TaxTypesExtended object = TaxTypesExtendedLocalServiceUtil.createTaxTypesExtended(counter);
+                object.setTaxTypeIndex(1);
+                TaxTypesExtendedLocalServiceUtil.addTaxTypesExtended(object);
+                ctx.setValue("primaryKey", String.valueOf(counter));
+            }
+            catch (SystemException e)
+            {
+                logger.error("Error while creating", e);
+                delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SYSTEM_ERROR, "Unable to create Tax Types");
+            }
+        }
+    }
 }
