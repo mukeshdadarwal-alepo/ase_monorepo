@@ -15,13 +15,16 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.ManualBilling;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -43,6 +46,25 @@ public class ManualBillingLocalServiceUtil {
 	 *
 	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.billing.service.impl.ManualBillingLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
 	 */
+	public static ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount)
+		throws SystemException {
+
+		return getService().addManualBilling(
+			subscriberIndex, transactionType, loggedInUserid, description,
+			amount);
+	}
+
+	public static ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount, int glcode)
+		throws SystemException {
+
+		return getService().addManualBilling(
+			subscriberIndex, transactionType, loggedInUserid, description,
+			amount, glcode);
+	}
 
 	/**
 	 * Adds the manual billing to the database. Also notifies the appropriate model listeners.

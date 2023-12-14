@@ -1,8 +1,8 @@
 package com.alepo.se.crm.billing.invoice;
 
-import com.alepo.product.ase.model.Bills;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.billing.model.Bills;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public interface InvoiceTemplateInf

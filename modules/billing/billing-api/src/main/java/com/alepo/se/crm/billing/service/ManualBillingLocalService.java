@@ -15,6 +15,7 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.ManualBilling;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +34,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -60,6 +62,15 @@ public interface ManualBillingLocalService
 	 *
 	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.billing.service.impl.ManualBillingLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the manual billing local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link ManualBillingLocalServiceUtil} if injection and service tracking are not available.
 	 */
+	public ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount)
+		throws SystemException;
+
+	public ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount, int glcode)
+		throws SystemException;
 
 	/**
 	 * Adds the manual billing to the database. Also notifies the appropriate model listeners.

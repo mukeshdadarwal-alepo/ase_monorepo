@@ -17,6 +17,7 @@ package com.alepo.se.crm.billing.model.impl;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.BillsModel;
 import com.alepo.se.crm.billing.model.BillsSoap;
+
 import com.liferay.expando.kernel.model.ExpandoBridge;
 import com.liferay.expando.kernel.util.ExpandoBridgeFactoryUtil;
 import com.liferay.petra.string.StringBundler;
@@ -31,9 +32,12 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
+
 import java.sql.Types;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;

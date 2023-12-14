@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -315,6 +314,21 @@ public class CashRegisterLedgerLocalServiceWrapper
 		throws com.liferay.portal.kernel.exception.PortalException {
 
 		return _cashRegisterLedgerLocalService.getPersistedModel(primaryKeyObj);
+	}
+
+	@Override
+	public void logCashRegisterLedger(
+			Long cashRegisterIndex, double amount, String transactionType,
+			String remarks, String adjustmentType, String screenName,
+			String operation, Integer reference, int paymentMethod,
+			String number, double changeReturn)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		_cashRegisterLedgerLocalService.logCashRegisterLedger(
+			cashRegisterIndex, amount, transactionType, remarks, adjustmentType,
+			screenName, operation, reference, paymentMethod, number,
+			changeReturn);
 	}
 
 	/**

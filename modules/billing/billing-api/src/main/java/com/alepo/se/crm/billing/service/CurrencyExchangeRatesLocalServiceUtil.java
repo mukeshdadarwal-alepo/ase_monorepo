@@ -15,13 +15,16 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.CurrencyExchangeRates;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -58,6 +61,25 @@ public class CurrencyExchangeRatesLocalServiceUtil {
 		CurrencyExchangeRates currencyExchangeRates) {
 
 		return getService().addCurrencyExchangeRates(currencyExchangeRates);
+	}
+
+	public static com.liferay.portal.kernel.json.JSONObject convertCurrency(
+			double amount, String foreignCurrency)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return getService().convertCurrency(amount, foreignCurrency);
+	}
+
+	public static com.liferay.portal.kernel.json.JSONObject
+			convertCurrencyForBill(
+				long subscriberIndex, long invoiceNumber,
+				String foreignCurrency)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException {
+
+		return getService().convertCurrencyForBill(
+			subscriberIndex, invoiceNumber, foreignCurrency);
 	}
 
 	/**
@@ -217,6 +239,15 @@ public class CurrencyExchangeRatesLocalServiceUtil {
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static CurrencyExchangeRates getCurrencyExchangeRate(
+			String fromCurrency, String toCurrency)
+		throws com.alepo.se.crm.billing.exception.
+			NoSuchCurrencyExchangeRatesException,
+			   SystemException {
+
+		return getService().getCurrencyExchangeRate(fromCurrency, toCurrency);
 	}
 
 	/**

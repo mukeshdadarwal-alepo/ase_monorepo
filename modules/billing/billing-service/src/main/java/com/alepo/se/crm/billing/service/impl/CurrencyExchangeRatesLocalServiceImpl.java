@@ -16,6 +16,7 @@ package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.exception.NoSuchBillsException;
 import com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException;
 import com.alepo.se.crm.billing.model.Bills;
@@ -31,11 +32,13 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
 import java.text.Format;
 import java.text.SimpleDateFormat;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
@@ -54,11 +57,11 @@ import org.osgi.service.component.annotations.Component;
  * @see CurrencyExchangeRatesLocalServiceBaseImpl
  */
 @Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates",
-	service = AopService.class
+    property = "model.class.name=com.alepo.se.crm.billing.model.CurrencyExchangeRates",
+    service = AopService.class
 )
 public class CurrencyExchangeRatesLocalServiceImpl
-	extends CurrencyExchangeRatesLocalServiceBaseImpl {
+    extends CurrencyExchangeRatesLocalServiceBaseImpl {
     
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
@@ -92,7 +95,7 @@ public class CurrencyExchangeRatesLocalServiceImpl
             }
             catch (NoSuchCurrencyExchangeRatesException e)
             {
-            	throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
+                throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
             }
             catch (SystemException e)
             {
@@ -109,7 +112,7 @@ public class CurrencyExchangeRatesLocalServiceImpl
         String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
         try
         {
-        	Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, subscriberIndex);
+            Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, subscriberIndex);
             if (GetterUtil.getString(defaultCurrency).equalsIgnoreCase(foreignCurrency))
             {
                 object.put("totalAmountToPost", bill.getTotal() + "");
@@ -120,19 +123,19 @@ public class CurrencyExchangeRatesLocalServiceImpl
             }
             else
             {
-            	CurrencyExchangeRates currencyExchangeRate = getCurrencyExchangeRate(defaultCurrency, foreignCurrency);
-         		object.put("totalAmountToPost", bill.getTotal() + "");
-         		object.put("totalForeignCurrencyCharge", bill.getTotalForeignCurrencyCharge() + "");
-         		object.put("exchangeRate", bill.getToForeignCurrencyExchRate() + "");
-         		object.put("defaultCurrency", defaultCurrency);
-         		Format formatter = new SimpleDateFormat("dd-MM-yyyy");
-         		String dateString = formatter.format(bill.getCreateDate());
-         		object.put("appiledExchangeRateDate",dateString);
+                CurrencyExchangeRates currencyExchangeRate = getCurrencyExchangeRate(defaultCurrency, foreignCurrency);
+                object.put("totalAmountToPost", bill.getTotal() + "");
+                object.put("totalForeignCurrencyCharge", bill.getTotalForeignCurrencyCharge() + "");
+                object.put("exchangeRate", bill.getToForeignCurrencyExchRate() + "");
+                object.put("defaultCurrency", defaultCurrency);
+                Format formatter = new SimpleDateFormat("dd-MM-yyyy");
+                String dateString = formatter.format(bill.getCreateDate());
+                object.put("appiledExchangeRateDate",dateString);
             }
         }
         catch (NoSuchCurrencyExchangeRatesException e)
         {
-        	throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
+            throw new AlepoRollBackException(BillingErrorKeys.KEY_NO_EXCHANGERATES_DEFINED, defaultCurrency, foreignCurrency);
         }
         catch (NoSuchBillsException nex)
         {
@@ -164,4 +167,4 @@ public class CurrencyExchangeRatesLocalServiceImpl
         }
         return currencyExchangeRatesList.get(0);
     }
-}
+}

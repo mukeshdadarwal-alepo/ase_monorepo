@@ -56,4 +56,8 @@ public interface Payments extends PaymentsModel, PersistedModel {
 
 		};
 
+	public String getCreateDateString();
+
+	public String getAmountString();
+
 }

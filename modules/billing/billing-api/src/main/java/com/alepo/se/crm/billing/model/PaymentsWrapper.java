@@ -249,6 +249,11 @@ public class PaymentsWrapper
 		return model.getAmount();
 	}
 
+	@Override
+	public String getAmountString() {
+		return model.getAmountString();
+	}
+
 	/**
 	 * Returns the create date of this payments.
 	 *
@@ -257,6 +262,11 @@ public class PaymentsWrapper
 	@Override
 	public Date getCreateDate() {
 		return model.getCreateDate();
+	}
+
+	@Override
+	public String getCreateDateString() {
+		return model.getCreateDateString();
 	}
 
 	/**

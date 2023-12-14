@@ -14,7 +14,9 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.Bills;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -33,6 +35,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -73,6 +76,9 @@ public interface BillsLocalService
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Bills addBills(Bills bills);
+
+	public void checkIfPaymentAlreadyProcessed(Bills bill, long userIndex)
+		throws AlepoRollBackException;
 
 	/**
 	 * Creates a new bills with the primary key. Does not add the bills to the database.
@@ -196,7 +202,24 @@ public interface BillsLocalService
 	public Bills fetchBills(long billIndex);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Bills> fetchBillsBySubscriberIndex(long subscriberIndex)
+		throws PortalException, SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	/**
+	 * Returns the bill amount.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bill amount
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public float getBillAmount(Long billIndex, long userIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * Returns the bills with the primary key.
@@ -207,6 +230,19 @@ public interface BillsLocalService
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public Bills getBills(long billIndex) throws PortalException;
+
+	/**
+	 * Returns the bill object by bill index and user index.
+	 *
+	 * @param billIndex the bill index
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Bills getBills(Long billIndex, long userIndex)
+		throws PortalException, SystemException;
 
 	/**
 	 * Returns a range of all the billses.
@@ -233,6 +269,9 @@ public interface BillsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public Bills getLastBill(long subscriberIndex);
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -241,12 +280,28 @@ public interface BillsLocalService
 	public String getOSGiServiceIdentifier();
 
 	/**
+	 * Returns the outstanding invoice of a subscriber.
+	 *
+	 * @param userIndex the user index
+	 * @return the bills
+	 * @throws PortalException the portal exception
+	 * @throws SystemException the system exception
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Bills> getOutstandingInvociesOfSubscriber(long userIndex)
+		throws PortalException, SystemException;
+
+	/**
 	 * @throws PortalException
 	 */
 	@Override
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
 		throws PortalException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<Bills> getUnPaidBills(long subscriberIndex)
+		throws SystemException;
 
 	/**
 	 * Updates the bills in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

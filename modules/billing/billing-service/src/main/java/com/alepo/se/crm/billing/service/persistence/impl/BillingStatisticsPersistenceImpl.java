@@ -21,6 +21,7 @@ import com.alepo.se.crm.billing.model.impl.BillingStatisticsImpl;
 import com.alepo.se.crm.billing.model.impl.BillingStatisticsModelImpl;
 import com.alepo.se.crm.billing.service.persistence.BillingStatisticsPersistence;
 import com.alepo.se.crm.billing.service.persistence.impl.constants.billingPersistenceConstants;
+
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -44,7 +45,9 @@ import com.liferay.portal.kernel.util.SetUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.InvocationHandler;
+
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;

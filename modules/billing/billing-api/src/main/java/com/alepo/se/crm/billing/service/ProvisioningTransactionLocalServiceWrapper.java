@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -321,6 +320,27 @@ public class ProvisioningTransactionLocalServiceWrapper
 	public int getProvisioningTransactionsCount() {
 		return _provisioningTransactionLocalService.
 			getProvisioningTransactionsCount();
+	}
+
+	/**
+	 * Returns the list of provisioning transaction from provisioning transaction table on the basis of an invoice Number. Returns null if no provisioning
+	 * transactions exist against the invoice number.
+	 *
+	 * @param invoiceNo the invoice no
+	 * @return the provisioning transactions with bill index
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 */
+	@Override
+	public java.util.List
+		<com.alepo.se.crm.billing.model.ProvisioningTransaction>
+				getProvisioningTransactionsWithBillIndex(Long invoiceNo)
+			throws com.alepo.se.administrator.custom.exception.
+				AlepoRollBackException,
+				   com.liferay.portal.kernel.exception.SystemException {
+
+		return _provisioningTransactionLocalService.
+			getProvisioningTransactionsWithBillIndex(invoiceNo);
 	}
 
 	/**

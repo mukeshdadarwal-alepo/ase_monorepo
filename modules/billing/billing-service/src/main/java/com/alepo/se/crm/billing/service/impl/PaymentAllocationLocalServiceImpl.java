@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -25,36 +22,43 @@ import com.alepo.se.crm.pc.model.DiscountPolicies;
 import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The implementation of the payment allocation local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.PaymentAllocationLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.billing.service.PaymentAllocationLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see PaymentAllocationLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.PaymentAllocation",
-	service = AopService.class
-)
-public class PaymentAllocationLocalServiceImpl
-	extends PaymentAllocationLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.PaymentAllocation", service = AopService.class)
+public class PaymentAllocationLocalServiceImpl extends PaymentAllocationLocalServiceBaseImpl
+{
 
     private static Log logger = LogFactoryUtil.getLog(PaymentAllocationLocalServiceImpl.class);
     protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
@@ -120,8 +124,8 @@ public class PaymentAllocationLocalServiceImpl
      */
     public PaymentAllocation addAgingPaymentAllocation(Payments payment, Bills bill, double amountToAllocate) throws SystemException
     {
-        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(/* TODO: FIX PRIMARY KEY*/);
         long pKeyST = CounterLocalServiceUtil.increment(PaymentAllocation.class.getName());
+        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(pKeyST);
         paymentAllocation.setPaymentAllocationIndex(pKeyST);
         paymentAllocation.setPaymentIndex(payment.getPaymentNumber());
         paymentAllocation.setBillIndex(bill.getBillIndex());
@@ -171,7 +175,8 @@ public class PaymentAllocationLocalServiceImpl
                 double prorateRentalTaxAmount = getProrateRentalAmount(noOfRentals, json, "taxAmount");
                 listOfPayments.add(addAdvancePaymentAllocation(payment.getUserIndex(), payment.getPaymentNumber(),
                         discountPolicies.getDiscountPolicyIndex(), prorateRentalPayableAmount, prorateRentalDiscountAmount, prorateRentalTaxAmount));
-                // double nonProrateRentalPayableAmount = payment.getAmount() - prorateRentalPayableAmount;
+                // double nonProrateRentalPayableAmount = payment.getAmount() -
+                // prorateRentalPayableAmount;
                 logger.debug("Prorate month Amount : " + prorateRentalPayableAmount + " & Prorate Discount amount : " + prorateRentalDiscountAmount
                         + " & Prorate Tax amount : " + prorateRentalTaxAmount);
                 if ((noOfRentals - 1) > 0)
@@ -217,8 +222,8 @@ public class PaymentAllocationLocalServiceImpl
     private PaymentAllocation addAdvancePaymentAllocation(long userIndex, long paymentNumber, long discountPolicyIndex, double advanceInvoiceAmount,
             double advanceDiscountAmount, double advanceTaxAmount) throws SystemException
     {
-        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(/* TODO: FIX PRIMARY KEY*/);
         long pKeyST = CounterLocalServiceUtil.increment(PaymentAllocation.class.getName());
+        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(pKeyST);
         paymentAllocation.setPaymentAllocationIndex(pKeyST);
         paymentAllocation.setPaymentIndex(paymentNumber);
         paymentAllocation.setBillIndex(0);
@@ -296,8 +301,8 @@ public class PaymentAllocationLocalServiceImpl
     public PaymentAllocation addForDebitedPaymentAllocation(long userIndex, long paymentNumber, double allocatedAmount, long debitPaymentIndex)
             throws SystemException
     {
-        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(/* TODO: FIX PRIMARY KEY*/);
         long pKeyST = CounterLocalServiceUtil.increment(PaymentAllocation.class.getName());
+        PaymentAllocation paymentAllocation = PaymentAllocationLocalServiceUtil.createPaymentAllocation(pKeyST);
         paymentAllocation.setPaymentAllocationIndex(pKeyST);
         paymentAllocation.setPaymentIndex(paymentNumber);
         paymentAllocation.setBillIndex(-1);
@@ -308,4 +313,4 @@ public class PaymentAllocationLocalServiceImpl
         logger.trace("paymentAllocation" + paymentAllocation);
         return PaymentAllocationLocalServiceUtil.addPaymentAllocation(paymentAllocation);
     }
-}
+}

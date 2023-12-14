@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -238,6 +237,18 @@ public class InstalmentChargeLocalServiceWrapper
 		getActionableDynamicQuery() {
 
 		return _instalmentChargeLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public java.util.List<com.alepo.se.crm.billing.model.InstalmentCharge>
+			getBalanceSetupFee(
+				long subscriberIndex, long productIndex,
+				long serviceOptionIndex, int chargeType)
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return _instalmentChargeLocalService.getBalanceSetupFee(
+			subscriberIndex, productIndex, serviceOptionIndex, chargeType);
 	}
 
 	@Override

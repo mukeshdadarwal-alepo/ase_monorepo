@@ -14,7 +14,10 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.exception.NoSuchCurrencyExchangeRatesException;
 import com.alepo.se.crm.billing.model.CurrencyExchangeRates;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -22,6 +25,7 @@ import com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.Projection;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.search.Indexable;
 import com.liferay.portal.kernel.search.IndexableType;
@@ -33,6 +37,7 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -74,6 +79,13 @@ public interface CurrencyExchangeRatesLocalService
 	@Indexable(type = IndexableType.REINDEX)
 	public CurrencyExchangeRates addCurrencyExchangeRates(
 		CurrencyExchangeRates currencyExchangeRates);
+
+	public JSONObject convertCurrency(double amount, String foreignCurrency)
+		throws AlepoRollBackException;
+
+	public JSONObject convertCurrencyForBill(
+			long subscriberIndex, long invoiceNumber, String foreignCurrency)
+		throws AlepoRollBackException;
 
 	/**
 	 * Creates a new currency exchange rates with the primary key. Does not add the currency exchange rates to the database.
@@ -203,6 +215,11 @@ public interface CurrencyExchangeRatesLocalService
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public CurrencyExchangeRates getCurrencyExchangeRate(
+			String fromCurrency, String toCurrency)
+		throws NoSuchCurrencyExchangeRatesException, SystemException;
 
 	/**
 	 * Returns the currency exchange rates with the primary key.

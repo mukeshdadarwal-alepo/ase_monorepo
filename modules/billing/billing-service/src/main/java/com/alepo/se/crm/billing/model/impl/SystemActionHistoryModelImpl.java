@@ -17,6 +17,7 @@ package com.alepo.se.crm.billing.model.impl;
 import com.alepo.se.crm.billing.model.SystemActionHistory;
 import com.alepo.se.crm.billing.model.SystemActionHistoryModel;
 import com.alepo.se.crm.billing.model.SystemActionHistorySoap;
+
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
@@ -26,9 +27,12 @@ import com.liferay.portal.kernel.model.impl.BaseModelImpl;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
+
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
+
 import java.sql.Types;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -32,6 +31,28 @@ public class ManualBillingLocalServiceWrapper
 		ManualBillingLocalService manualBillingLocalService) {
 
 		_manualBillingLocalService = manualBillingLocalService;
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _manualBillingLocalService.addManualBilling(
+			subscriberIndex, transactionType, loggedInUserid, description,
+			amount);
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.ManualBilling addManualBilling(
+			long subscriberIndex, String transactionType, long loggedInUserid,
+			String description, float amount, int glcode)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _manualBillingLocalService.addManualBilling(
+			subscriberIndex, transactionType, loggedInUserid, description,
+			amount, glcode);
 	}
 
 	/**

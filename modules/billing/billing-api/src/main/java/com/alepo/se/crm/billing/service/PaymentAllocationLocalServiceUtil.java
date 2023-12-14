@@ -15,13 +15,16 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.PaymentAllocation;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -45,6 +48,39 @@ public class PaymentAllocationLocalServiceUtil {
 	 */
 
 	/**
+	 * @param payment
+	 * @param bill
+	 * @param amountToAllocate
+	 * @return
+	 * @throws SystemException
+	 */
+	public static PaymentAllocation addAgingPaymentAllocation(
+			com.alepo.se.crm.billing.model.Payments payment,
+			com.alepo.se.crm.billing.model.Bills bill, double amountToAllocate)
+		throws SystemException {
+
+		return getService().addAgingPaymentAllocation(
+			payment, bill, amountToAllocate);
+	}
+
+	/**
+	 * @param userIndex
+	 * @param paymentNumber
+	 * @param allocatedAmount
+	 * @param debitPaymentIndex
+	 * @return
+	 * @throws SystemException
+	 */
+	public static PaymentAllocation addForDebitedPaymentAllocation(
+			long userIndex, long paymentNumber, double allocatedAmount,
+			long debitPaymentIndex)
+		throws SystemException {
+
+		return getService().addForDebitedPaymentAllocation(
+			userIndex, paymentNumber, allocatedAmount, debitPaymentIndex);
+	}
+
+	/**
 	 * Adds the payment allocation to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -58,6 +94,15 @@ public class PaymentAllocationLocalServiceUtil {
 		PaymentAllocation paymentAllocation) {
 
 		return getService().addPaymentAllocation(paymentAllocation);
+	}
+
+	public static List<PaymentAllocation> addPaymentAllocationByNoOfRentals(
+			com.alepo.se.crm.billing.model.Payments payment, int noOfRentals,
+			com.liferay.portal.kernel.json.JSONObject json)
+		throws NumberFormatException, PortalException, SystemException {
+
+		return getService().addPaymentAllocationByNoOfRentals(
+			payment, noOfRentals, json);
 	}
 
 	/**
@@ -217,6 +262,10 @@ public class PaymentAllocationLocalServiceUtil {
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static double getAdvancePayment(Long subscriberIndex) {
+		return getService().getAdvancePayment(subscriberIndex);
 	}
 
 	public static

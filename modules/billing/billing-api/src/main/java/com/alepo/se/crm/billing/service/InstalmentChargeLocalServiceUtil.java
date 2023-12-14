@@ -15,13 +15,16 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.InstalmentCharge;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -217,6 +220,15 @@ public class InstalmentChargeLocalServiceUtil {
 		getActionableDynamicQuery() {
 
 		return getService().getActionableDynamicQuery();
+	}
+
+	public static List<InstalmentCharge> getBalanceSetupFee(
+			long subscriberIndex, long productIndex, long serviceOptionIndex,
+			int chargeType)
+		throws PortalException, SystemException {
+
+		return getService().getBalanceSetupFee(
+			subscriberIndex, productIndex, serviceOptionIndex, chargeType);
 	}
 
 	public static

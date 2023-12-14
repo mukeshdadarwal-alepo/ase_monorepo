@@ -15,14 +15,18 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.Payments;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
+import java.util.Map;
 
 /**
  * Provides the local service utility for Payments. This utility wraps
@@ -45,6 +49,30 @@ public class PaymentsLocalServiceUtil {
 	 */
 
 	/**
+	 * This method persists payments into the db.
+	 *
+	 * @param amount
+	 * @param subscriberIndex
+	 * @param loginUserScreenName
+	 * @param description
+	 * @param transactionType
+	 * @param method
+	 * @throws SystemException
+	 */
+	public static void addPayments(
+			double amount, long subscriberIndex, String loginUserScreenName,
+			String description, String transactionType, int method,
+			float transactionFee, double UnAllocatedAmount)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		getService().addPayments(
+			amount, subscriberIndex, loginUserScreenName, description,
+			transactionType, method, transactionFee, UnAllocatedAmount);
+	}
+
+	/**
 	 * Adds the payments to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
@@ -56,6 +84,32 @@ public class PaymentsLocalServiceUtil {
 	 */
 	public static Payments addPayments(Payments payments) {
 		return getService().addPayments(payments);
+	}
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param allocateedInvoiceAmountMap Map object
+	 * @param loginUserScreenName login screen name
+	 * @param description payment description
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws AlepoRollBackException the alepo rollback exception
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	public static Payments agingPostPayment(
+			Payments payment, Map<String, Double> allocateedInvoiceAmountMap,
+			String loginUserScreenName, String description,
+			String transactionType)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
+		return getService().agingPostPayment(
+			payment, allocateedInvoiceAmountMap, loginUserScreenName,
+			description, transactionType);
 	}
 
 	/**
@@ -217,6 +271,23 @@ public class PaymentsLocalServiceUtil {
 		return getService().getIndexableActionableDynamicQuery();
 	}
 
+	public static Payments getLastPayment(long subscriberIndex) {
+		return getService().getLastPayment(subscriberIndex);
+	}
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	public static List<Payments> getNegativeUnallocatedPayments(
+			long subscriberIndex)
+		throws SystemException {
+
+		return getService().getNegativeUnallocatedPayments(subscriberIndex);
+	}
+
 	/**
 	 * Returns the OSGi service identifier.
 	 *
@@ -270,6 +341,72 @@ public class PaymentsLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	/**
+	 * fetch payments of the subscribers having unallocated payment amount.
+	 *
+	 * @param subscriberIndex
+	 * @return
+	 */
+	public static List<Payments> getUnallocatedPayments(long subscriberIndex)
+		throws SystemException {
+
+		return getService().getUnallocatedPayments(subscriberIndex);
+	}
+
+	/**
+	 * Executes the post payment against a specific amount.
+	 *
+	 * @param payment the payment
+	 * @param loginUserScreenName the login user screen name
+	 * @param description the description
+	 * @param voucherCardId the voucher card id
+	 * @param transactionType the transaction type
+	 * @return the payments
+	 * @throws SystemException the system exception
+	 * @throws PortalException the portal exception
+	 */
+	public static Payments postPayment(
+			Payments payment, String loginUserScreenName, String description,
+			String voucherCardId, String transactionType)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   PortalException, SystemException {
+
+		return getService().postPayment(
+			payment, loginUserScreenName, description, voucherCardId,
+			transactionType);
+	}
+
+	public static Payments postPaymentByInvoice(
+			Payments payment, long invoiceNumber, String loginUserScreenName,
+			String description, String transactionType, String paymentCurrency,
+			boolean partialInvoicePayment, double partialPaymentAmount)
+		throws com.alepo.se.administrator.custom.exception.
+			AlepoRollBackException,
+			   SystemException {
+
+		return getService().postPaymentByInvoice(
+			payment, invoiceNumber, loginUserScreenName, description,
+			transactionType, paymentCurrency, partialInvoicePayment,
+			partialPaymentAmount);
+	}
+
+	public static double settleNegativeUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws SystemException {
+
+		return getService().settleNegativeUnallocatedPayment(
+			subscriberIndex, currentPaymentNumber, amount);
+	}
+
+	public static double settlePostiveUnallocatedPayment(
+			long subscriberIndex, long currentPaymentNumber, double amount)
+		throws SystemException {
+
+		return getService().settlePostiveUnallocatedPayment(
+			subscriberIndex, currentPaymentNumber, amount);
 	}
 
 	/**

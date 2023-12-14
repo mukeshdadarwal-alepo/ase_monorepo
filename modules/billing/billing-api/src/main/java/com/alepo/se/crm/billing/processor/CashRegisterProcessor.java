@@ -3,16 +3,16 @@
  */
 package com.alepo.se.crm.billing.processor;
 
-import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.CashRegister;
-import com.alepo.product.ase.service.CashRegisterLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.billing.constants.BillingErrorKeys;
-import com.alepo.se.crm.billing.constants.GenericEntityProcessor;
+import com.alepo.se.crm.billing.model.CashRegister;
+import com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc

@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.billing.service;
 
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -241,6 +240,15 @@ public class CashRegisterAuditLocalServiceWrapper
 		getActionableDynamicQuery() {
 
 		return _cashRegisterAuditLocalService.getActionableDynamicQuery();
+	}
+
+	@Override
+	public com.alepo.se.crm.billing.model.CashRegisterAudit
+			getByCashRegisterIdAndStatus(String cashRegisterId, int status)
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return _cashRegisterAuditLocalService.getByCashRegisterIdAndStatus(
+			cashRegisterId, status);
 	}
 
 	/**

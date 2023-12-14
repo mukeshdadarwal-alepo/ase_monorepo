@@ -3,11 +3,13 @@
  */
 package com.alepo.se.crm.billing.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class BillingErrorKeys provides information on error messages with a specified detail.
  */
-public class BillingErrorKeys extends BasicErrorCodes
+public interface BillingErrorKeys extends BasicErrorCodes
 {
 
     /** The Constant KEY_INVALID_INVOICE_NO. */

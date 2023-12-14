@@ -1,21 +1,19 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.billing.service.impl;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.model.impl.PaymentsImpl;
@@ -25,6 +23,7 @@ import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.base.PaymentsLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
@@ -32,31 +31,38 @@ import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.collections.MapUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the payments local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.billing.service.PaymentsLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.billing.service.PaymentsLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see PaymentsLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.Payments",
-	service = AopService.class
-)
-public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.billing.model.Payments", service = AopService.class)
+public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
+{
 
     /**
      * Executes the post payment against the invoice.
@@ -188,7 +194,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
                 {
                     Bills bill = BillsLocalServiceUtil.getBills(new Long(entry.getKey()), payment.getUserIndex());
                     // code added to store payment number in Bills table.
-                    bill.setPaymentNumber(payment.getPaymentNumber().intValue());
+                    bill.setPaymentNumber((int) payment.getPaymentNumber());
                     double unPaidAmount = bill.getUnpaidAmount() - entry.getValue();
                     Double amountToAllocate = entry.getValue();
                     bill.setUnpaidAmount(unPaidAmount);
@@ -237,8 +243,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
 
     public Payments getLastPayment(long subscriberIndex)
     {
-        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
+        DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
         dynamicQuery.add(PropertyFactoryUtil.forName("amount").ne((double) 0));
         dynamicQuery.addOrder(OrderFactoryUtil.desc("createDate")).setLimit(0, 2);
         try
@@ -364,4 +369,4 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl {
         }
         return amount;
     }
-}
+}

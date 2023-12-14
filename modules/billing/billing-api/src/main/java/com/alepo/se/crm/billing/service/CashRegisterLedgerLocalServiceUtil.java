@@ -15,13 +15,16 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.CashRegisterLedger;
+
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 
 /**
@@ -278,6 +281,19 @@ public class CashRegisterLedgerLocalServiceUtil {
 		throws PortalException {
 
 		return getService().getPersistedModel(primaryKeyObj);
+	}
+
+	public static void logCashRegisterLedger(
+			Long cashRegisterIndex, double amount, String transactionType,
+			String remarks, String adjustmentType, String screenName,
+			String operation, Integer reference, int paymentMethod,
+			String number, double changeReturn)
+		throws PortalException, SystemException {
+
+		getService().logCashRegisterLedger(
+			cashRegisterIndex, amount, transactionType, remarks, adjustmentType,
+			screenName, operation, reference, paymentMethod, number,
+			changeReturn);
 	}
 
 	/**
