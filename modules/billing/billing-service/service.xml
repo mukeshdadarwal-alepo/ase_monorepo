@@ -43,7 +43,7 @@
 
 	<entity name="Payments" table="payments" local-service="true"
 		cache-enabled="false">
-		<column name="paymentNumber" type="Long" primary="true" db-name="PaymentNumber"></column>
+		<column name="paymentNumber" type="long" primary="true" db-name="PaymentNumber"></column>
 		<column name="paymentMethod" type="int" db-name="PaymentMethod"></column>
 		<column name="createDate" type="Date" db-name="CreateDate"></column>
 		<column name="userIndex" type="long" db-name="UserIndex"></column>
@@ -80,7 +80,7 @@
 		</finder>
 	</entity>
 	<entity name="Bills" table="bills" local-service="true" cache-enabled="false">
-		<column name="billIndex" type="Long" primary="true" db-name="BillIndex" />
+		<column name="billIndex" type="long" primary="true" db-name="BillIndex" />
 		<column name="billType" type="int" db-name="BillType" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="paymentNumber" type="int" db-name="PaymentNumber" />
@@ -133,7 +133,7 @@
 	</entity>
 	<entity name="BillsSections" table="billssections"
 		local-service="true" cache-enabled="false">
-		<column name="billSectionIndex" type="Long" primary="true"
+		<column name="billSectionIndex" type="long" primary="true"
 			db-name="BillSectionIndex" />
 		<column name="billIndex" type="int" db-name="BillIndex"
 			primary="true" />
@@ -154,7 +154,7 @@
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">
-		<column name="manualBillingIndex" type="Long" primary="true"
+		<column name="manualBillingIndex" type="long" primary="true"
 			db-name="ManualBillingIndex" /> <!--Not Null -->
 		<column name="createDate" type="Date" db-name="CreateDate" />
 		<column name="type" type="int" db-name="Type" />
@@ -171,7 +171,7 @@
 	
 	<entity name="UserAccumulateDays" table="useraccumulatedays"
 		local-service="true" cache-enabled="false">
-		<column name="accumulateDaysIndex" type="Long" primary="true"
+		<column name="accumulateDaysIndex" type="long" primary="true"
 			db-name="AccumulateDaysIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex" />
 		<column name="adjustedOnDate" type="Date" db-name="AdjustedOnDate" />
@@ -194,7 +194,7 @@
 		
 	<!-- Payment Allocation -->
 	<entity name="PaymentAllocation" table="paymentallocation" local-service="true" cache-enabled="false">
-		<column name="paymentAllocationIndex" type="Long" primary="true" db-name="PaymentAllocationIndex" />
+		<column name="paymentAllocationIndex" type="long" primary="true" db-name="PaymentAllocationIndex" />
 		<column name="userIndex" type="long" db-name="UserIndex"/>
 		<column name="paymentIndex" type="long" db-name="PaymentIndex"/>
 		<column name="billIndex" type="long" db-name="BillIndex"/>
@@ -223,7 +223,7 @@
 	
 	<!-- Instalment Charge -->
 	<entity name="InstalmentCharge" table="instalmentcharge" local-service="true" cache-enabled="false">
-		<column name="instalmentChargeIndex" type="Long" primary="true" db-name="InstalmentChargeIndex" />
+		<column name="instalmentChargeIndex" type="long" primary="true" db-name="InstalmentChargeIndex" />
 		<column name="serviceOptionIndex" type="Long" db-name="ServiceOptionIndex" />
 		<column name="serviceIndex" type="Long" db-name="ServiceIndex" />
 		<column name="billed" type="int" db-name="Billed" />
