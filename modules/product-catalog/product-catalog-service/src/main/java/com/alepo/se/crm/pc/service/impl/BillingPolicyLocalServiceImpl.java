@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -49,32 +46,35 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the billing policy local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.pc.service.BillingPolicyLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.pc.service.BillingPolicyLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see BillingPolicyLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.pc.model.BillingPolicy",
-	service = AopService.class
-)
-public class BillingPolicyLocalServiceImpl
-	extends BillingPolicyLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.pc.model.BillingPolicy", service = AopService.class)
+public class BillingPolicyLocalServiceImpl extends BillingPolicyLocalServiceBaseImpl
+{
 
     /** The Constant logger. */
     protected static final Log logger = LogFactoryUtil.getLog(BillingPolicyLocalServiceImpl.class);
 
 
     /**
-     * purpose of this function is to check wither given billing policy has Duplicate Discount configuration.
+     * purpose of this function is to check wither given billing policy has Duplicate
+     * Discount configuration.
      * 
      * @param billingPolicy the billing policy
      * @return Exception if Duplicate Discount is configured.
@@ -83,8 +83,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws NumberFormatException the number format exception
      * @throws PortalException the portal exception
      */
-    public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy)
-            throws SystemException, AlepoRollBackException, NumberFormatException
+    public BillingPolicy addBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NumberFormatException
     {
         if (!StringUtils.isEmpty(billingPolicy.getDiscountPolicyIndexes()))
         {
@@ -102,7 +101,9 @@ public class BillingPolicyLocalServiceImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BillingPolicyLocalService#getBillingPolicy(java.lang .String)
+     * @see
+     * com.alepo.product.ase.service.BillingPolicyLocalService#getBillingPolicy(java.lang
+     * .String)
      */
     public BillingPolicy getBillingPolicy(String billingPolicyName) throws SystemException
     {
@@ -114,13 +115,14 @@ public class BillingPolicyLocalServiceImpl
         }
         catch (Exception ex)
         {
-        	throw new SystemException(ex);
+            throw new SystemException(ex);
         }
     }
 
 
     /**
-     * purpose of this function is to check wither given billing policy has Duplicate Discount configuration.
+     * purpose of this function is to check wither given billing policy has Duplicate
+     * Discount configuration.
      * 
      * @param billingPolicy the billing policy
      * @return Exception if Duplicate Discount is configured.
@@ -129,8 +131,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws NumberFormatException the number format exception
      * @throws PortalException the portal exception
      */
-    public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy)
-            throws SystemException, AlepoRollBackException, NumberFormatException
+    public BillingPolicy updateBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, NumberFormatException
     {
         if (!StringUtils.isEmpty(billingPolicy.getDiscountPolicyIndexes()))
         {
@@ -149,7 +150,8 @@ public class BillingPolicyLocalServiceImpl
 
 
     /**
-     * purpose of this function is to check wither given billing policy index is associated with subscriber.
+     * purpose of this function is to check wither given billing policy index is
+     * associated with subscriber.
      * 
      * @param billingPolicyIndex the billing policy index
      * @throws SystemException the system exception
@@ -172,7 +174,8 @@ public class BillingPolicyLocalServiceImpl
 
 
     /**
-     * purpose of this function is to check wither given billing policy is associated with Plan or Affiliate.
+     * purpose of this function is to check wither given billing policy is associated with
+     * Plan or Affiliate.
      * 
      * @param billingPolicy the billing policy
      * @return Exceptiion if associated with Plan Exception if associated with Affiliate
@@ -181,7 +184,7 @@ public class BillingPolicyLocalServiceImpl
      * @throws NoSuchPlanException the no such plan exception
      * @throws PortalException the portal exception
      */
-    public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException,  PortalException
+    public BillingPolicy deleteBillingPolicy(BillingPolicy billingPolicy) throws SystemException, AlepoRollBackException, PortalException
     {
         DependentCheckUtil.getInstance().validateDependencies("billingpolicy", billingPolicy.getBillingPolicyName(), billingPolicy);
         return super.deleteBillingPolicy(billingPolicy);
@@ -212,7 +215,8 @@ public class BillingPolicyLocalServiceImpl
 
 
     /**
-     * purpose of this function to return billing policy name on the base of billing index.
+     * purpose of this function to return billing policy name on the base of billing
+     * index.
      * 
      * @param billingPolicyIndex the billing policy index
      * @return billing policy name
@@ -228,8 +232,8 @@ public class BillingPolicyLocalServiceImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BillingPolicyLocalService#getEndDate(long, com.alepo.product.ase.model.ServiceOptions, java.util.Date,
-     * java.util.Date)
+     * @see com.alepo.product.ase.service.BillingPolicyLocalService#getEndDate(long,
+     * com.alepo.product.ase.model.ServiceOptions, java.util.Date, java.util.Date)
      */
     public Date getEndDate(long accountIndex, ServiceOptions serviceOption, Date startDate, Date dateStamp) throws PortalException, SystemException
     {
@@ -397,7 +401,8 @@ public class BillingPolicyLocalServiceImpl
         double proratedCofficent = 1;
         BillingPolicy billingPolicy = getBillingPolicy(billingPolicyIndex);
         // code reverted for MTNB83
-        // double totalDuration = getDurationWithBillingCycles(serviceOptionIndex, billingPolicy);
+        // double totalDuration = getDurationWithBillingCycles(serviceOptionIndex,
+        // billingPolicy);
         double totalDuration = billingPolicy.getBillingPolicyDuration();
         if (billingPolicy.isIsPrepaid())
         {
@@ -448,7 +453,8 @@ public class BillingPolicyLocalServiceImpl
 
     private double getDurationWithBillingCycles(long serviceOptionIndex, BillingPolicy billingPolicy) throws PortalException, SystemException
     {
-        // code added to consider billing cycles configured in billing policy or service option.
+        // code added to consider billing cycles configured in billing policy or service
+        // option.
         // Max configured will be considered
         int recurringFeeCycle = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionIndex).getRecurringFeeCycle();
         int billingDuration = billingPolicy.getCyclesBeforeInvoicing();
@@ -468,7 +474,8 @@ public class BillingPolicyLocalServiceImpl
 
 
     /**
-     * Purpose of this function is to check given billing policy contain advance advance payment discount type.
+     * Purpose of this function is to check given billing policy contain advance advance
+     * payment discount type.
      * 
      * @param billingPolicy the billing policy
      * @return true or false

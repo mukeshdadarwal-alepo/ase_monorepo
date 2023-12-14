@@ -56,9 +56,10 @@ configurations {
     ajc
 }
 dependencies {
+	compile project(":modules:administrator:administrator-api")
+	compile project(":modules:rating-charging:rating-charging-api")	
 	compile project(":modules:product-catalog:product-catalog-api")
-	compile project(":modules:rating-charging:rating-charging-api")
-	compile project(":modules:administrator:administrator-api")	
+
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly 'commons-collections:commons-collections:3.2.2'

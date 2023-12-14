@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link CreditTransferLimitsService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see CreditTransferLimitsService
  * @generated
  */
-public class CreditTransferLimitsServiceWrapper
-	implements CreditTransferLimitsService,
-			   ServiceWrapper<CreditTransferLimitsService> {
+public class CreditTransferLimitsServiceWrapper implements CreditTransferLimitsService, ServiceWrapper<CreditTransferLimitsService>
+{
 
-	public CreditTransferLimitsServiceWrapper(
-		CreditTransferLimitsService creditTransferLimitsService) {
+    public CreditTransferLimitsServiceWrapper(CreditTransferLimitsService creditTransferLimitsService)
+    {
+        _creditTransferLimitsService = creditTransferLimitsService;
+    }
 
-		_creditTransferLimitsService = creditTransferLimitsService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _creditTransferLimitsService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _creditTransferLimitsService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public CreditTransferLimitsService getWrappedService() {
-		return _creditTransferLimitsService;
-	}
 
-	@Override
-	public void setWrappedService(
-		CreditTransferLimitsService creditTransferLimitsService) {
+    @Override
+    public CreditTransferLimitsService getWrappedService()
+    {
+        return _creditTransferLimitsService;
+    }
 
-		_creditTransferLimitsService = creditTransferLimitsService;
-	}
 
-	private CreditTransferLimitsService _creditTransferLimitsService;
+    @Override
+    public void setWrappedService(CreditTransferLimitsService creditTransferLimitsService)
+    {
+        _creditTransferLimitsService = creditTransferLimitsService;
+    }
 
+    private CreditTransferLimitsService _creditTransferLimitsService;
 }

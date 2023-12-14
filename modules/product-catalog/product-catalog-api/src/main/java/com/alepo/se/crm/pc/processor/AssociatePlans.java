@@ -15,7 +15,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AssociatePlans extends a generic entity processor class to associate plan with the service option.
+ * The class AssociatePlans extends a generic entity processor class to associate plan
+ * with the service option.
  */
 public class AssociatePlans extends GenericEntityProcessor
 {
@@ -32,8 +33,12 @@ public class AssociatePlans extends GenericEntityProcessor
     }
 
 
-    /* Processes the request.
-     * @see com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * Processes the request.
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityProcessor#processRequest(com.alepo.
+     * delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

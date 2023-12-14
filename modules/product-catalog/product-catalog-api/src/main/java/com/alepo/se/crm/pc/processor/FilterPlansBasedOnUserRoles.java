@@ -45,7 +45,7 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessor
     private DelegateResponse getUsageChargeList(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-		String planTag = ctx.containsKey("planTag") ? String.valueOf(ctx.getValue("planTag")) : StringPool.BLANK;
+        String planTag = ctx.containsKey("planTag") ? String.valueOf(ctx.getValue("planTag")) : StringPool.BLANK;
         try
         {
             if (ctx.containsKey("rowMap"))
@@ -71,7 +71,8 @@ public class FilterPlansBasedOnUserRoles extends RequestProcessor
                         parameterMap.put("planName", tempMap.get("planName"));
                         parameterMap.put("description", tempMap.get("description"));
                         parameterMap.put("affiliateIndex", tempMap.get("affiliateIndex"));
-                        if(!planTags.isEmpty()){
+                        if (!planTags.isEmpty())
+                        {
                             parameterMap.put("tags", planTags);
                         }
                         mapObj.add(parameterMap);

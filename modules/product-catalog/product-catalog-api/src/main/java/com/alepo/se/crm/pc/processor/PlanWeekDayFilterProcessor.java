@@ -14,7 +14,8 @@ import java.util.Calendar;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class PlanWeekDayFilterProcessor extends a request processor to filter the plans based on weekdays.
+ * The class PlanWeekDayFilterProcessor extends a request processor to filter the plans
+ * based on weekdays.
  */
 public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
 {
@@ -30,8 +31,12 @@ public class PlanWeekDayFilterProcessor extends RequestProcessorAbstract
     }
 
 
-    /* Processes the request.
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * Processes the request.
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

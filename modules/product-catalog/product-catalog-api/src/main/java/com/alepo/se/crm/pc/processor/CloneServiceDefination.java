@@ -18,7 +18,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-
 // TODO: Auto-generated Javadoc
 /**
  * The class CloneServiceDefinition extends a request processor class to clone the service

@@ -25,7 +25,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AddUpdateServiceBanksAndTags allows to create, add and/or update the service banks and tags. 
+ * The class AddUpdateServiceBanksAndTags allows to create, add and/or update the service
+ * banks and tags.
  */
 public class AddUpdateServiceBanks extends RequestProcessorAbstract
 {
@@ -92,7 +93,7 @@ public class AddUpdateServiceBanks extends RequestProcessorAbstract
             }
             catch (AlepoRollBackException aex)
             {
-                throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_DUPLICATE_ENTRY );
+                throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_DUPLICATE_ENTRY);
             }
             catch (SystemException se)
             {
@@ -143,8 +144,8 @@ public class AddUpdateServiceBanks extends RequestProcessorAbstract
     {
         try
         {
-            List<ServiceAllowance> existingServiceAllowanceList = ServiceAllowanceLocalServiceUtil.getServiceOptionBanks(serviceOption
-                    .getServiceOptionIndex());
+            List<ServiceAllowance> existingServiceAllowanceList = ServiceAllowanceLocalServiceUtil
+                    .getServiceOptionBanks(serviceOption.getServiceOptionIndex());
             List<Long> updatedBanksTypeIndex = new ArrayList<Long>();
             for (int index = 1; index <= 100; index++)
             {

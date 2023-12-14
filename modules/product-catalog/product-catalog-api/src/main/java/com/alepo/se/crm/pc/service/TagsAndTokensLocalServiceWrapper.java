@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link TagsAndTokensLocalService}.
@@ -23,356 +21,392 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see TagsAndTokensLocalService
  * @generated
  */
-public class TagsAndTokensLocalServiceWrapper
-	implements ServiceWrapper<TagsAndTokensLocalService>,
-			   TagsAndTokensLocalService {
+public class TagsAndTokensLocalServiceWrapper implements ServiceWrapper<TagsAndTokensLocalService>, TagsAndTokensLocalService
+{
 
-	public TagsAndTokensLocalServiceWrapper(
-		TagsAndTokensLocalService tagsAndTokensLocalService) {
+    public TagsAndTokensLocalServiceWrapper(TagsAndTokensLocalService tagsAndTokensLocalService)
+    {
+        _tagsAndTokensLocalService = tagsAndTokensLocalService;
+    }
 
-		_tagsAndTokensLocalService = tagsAndTokensLocalService;
-	}
 
-	@Override
-	public void addTagsAndTokens(long entityIndex, Class<?> entity, String tags)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    @Override
+    public void addTagsAndTokens(long entityIndex, Class<?> entity, String tags) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        _tagsAndTokensLocalService.addTagsAndTokens(entityIndex, entity, tags);
+    }
 
-		_tagsAndTokensLocalService.addTagsAndTokens(entityIndex, entity, tags);
-	}
 
-	/**
-	 * Adds the tags and tokens to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tagsAndTokens the tags and tokens
-	 * @return the tags and tokens that was added
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens addTagsAndTokens(
-		com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens) {
+    /**
+     * Adds the tags and tokens to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tagsAndTokens the tags and tokens
+     * @return the tags and tokens that was added
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens addTagsAndTokens(com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens)
+    {
+        return _tagsAndTokensLocalService.addTagsAndTokens(tagsAndTokens);
+    }
 
-		return _tagsAndTokensLocalService.addTagsAndTokens(tagsAndTokens);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tagsAndTokensLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _tagsAndTokensLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new tags and tokens with the primary key. Does not add the tags and tokens to the database.
-	 *
-	 * @param tagsAndTokensPK the primary key for the new tags and tokens
-	 * @return the new tags and tokens
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens createTagsAndTokens(
-		com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK
-			tagsAndTokensPK) {
+    /**
+     * Creates a new tags and tokens with the primary key. Does not add the tags and
+     * tokens to the database.
+     *
+     * @param tagsAndTokensPK the primary key for the new tags and tokens
+     * @return the new tags and tokens
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens createTagsAndTokens(com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK tagsAndTokensPK)
+    {
+        return _tagsAndTokensLocalService.createTagsAndTokens(tagsAndTokensPK);
+    }
 
-		return _tagsAndTokensLocalService.createTagsAndTokens(tagsAndTokensPK);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tagsAndTokensLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _tagsAndTokensLocalService.deletePersistedModel(persistedModel);
-	}
 
-	@Override
-	public void deleteTags(Class<?> enitity, long entityIndex)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    @Override
+    public void deleteTags(Class<?> enitity, long entityIndex) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        _tagsAndTokensLocalService.deleteTags(enitity, entityIndex);
+    }
 
-		_tagsAndTokensLocalService.deleteTags(enitity, entityIndex);
-	}
 
-	/**
-	 * Deletes the tags and tokens from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tagsAndTokens the tags and tokens
-	 * @return the tags and tokens that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens deleteTagsAndTokens(
-		com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens) {
+    /**
+     * Deletes the tags and tokens from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tagsAndTokens the tags and tokens
+     * @return the tags and tokens that was removed
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens deleteTagsAndTokens(com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens)
+    {
+        return _tagsAndTokensLocalService.deleteTagsAndTokens(tagsAndTokens);
+    }
 
-		return _tagsAndTokensLocalService.deleteTagsAndTokens(tagsAndTokens);
-	}
 
-	/**
-	 * Deletes the tags and tokens with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tagsAndTokensPK the primary key of the tags and tokens
-	 * @return the tags and tokens that was removed
-	 * @throws PortalException if a tags and tokens with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens deleteTagsAndTokens(
-			com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK
-				tagsAndTokensPK)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the tags and tokens with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tagsAndTokensPK the primary key of the tags and tokens
+     * @return the tags and tokens that was removed
+     * @throws PortalException if a tags and tokens with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens deleteTagsAndTokens(com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK tagsAndTokensPK)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tagsAndTokensLocalService.deleteTagsAndTokens(tagsAndTokensPK);
+    }
 
-		return _tagsAndTokensLocalService.deleteTagsAndTokens(tagsAndTokensPK);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _tagsAndTokensLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _tagsAndTokensLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _tagsAndTokensLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _tagsAndTokensLocalService.dynamicQuery();
+    }
 
-		return _tagsAndTokensLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _tagsAndTokensLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _tagsAndTokensLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _tagsAndTokensLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _tagsAndTokensLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _tagsAndTokensLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _tagsAndTokensLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _tagsAndTokensLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _tagsAndTokensLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens fetchTagsAndTokens(
-		com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK
-			tagsAndTokensPK) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _tagsAndTokensLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _tagsAndTokensLocalService.fetchTagsAndTokens(tagsAndTokensPK);
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _tagsAndTokensLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens fetchTagsAndTokens(com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK tagsAndTokensPK)
+    {
+        return _tagsAndTokensLocalService.fetchTagsAndTokens(tagsAndTokensPK);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _tagsAndTokensLocalService.getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _tagsAndTokensLocalService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public java.util.List<String> getServiceTagsAndTokensListByPlan(
-			String planName)
-		throws com.liferay.portal.kernel.exception.SystemException {
 
-		return _tagsAndTokensLocalService.getServiceTagsAndTokensListByPlan(
-			planName);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tagsAndTokensLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	@Override
-	public String getTag(long entityIndex, Class<?> entity)
-		throws com.liferay.portal.kernel.exception.SystemException {
 
-		return _tagsAndTokensLocalService.getTag(entityIndex, entity);
-	}
+    @Override
+    public java.util.List<String> getServiceTagsAndTokensListByPlan(String planName) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tagsAndTokensLocalService.getServiceTagsAndTokensListByPlan(planName);
+    }
 
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens>
-			getTagsAndTokens(long entityIndex, Class<?> entity)
-		throws com.liferay.portal.kernel.exception.SystemException {
 
-		return _tagsAndTokensLocalService.getTagsAndTokens(entityIndex, entity);
-	}
+    @Override
+    public String getTag(long entityIndex, Class<?> entity) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tagsAndTokensLocalService.getTag(entityIndex, entity);
+    }
 
-	/**
-	 * Returns the tags and tokens with the primary key.
-	 *
-	 * @param tagsAndTokensPK the primary key of the tags and tokens
-	 * @return the tags and tokens
-	 * @throws PortalException if a tags and tokens with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens getTagsAndTokens(
-			com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK
-				tagsAndTokensPK)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _tagsAndTokensLocalService.getTagsAndTokens(tagsAndTokensPK);
-	}
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens> getTagsAndTokens(long entityIndex, Class<?> entity)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tagsAndTokensLocalService.getTagsAndTokens(entityIndex, entity);
+    }
 
-	/**
-	 * Returns a range of all the tags and tokenses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of tags and tokenses
-	 * @param end the upper bound of the range of tags and tokenses (not inclusive)
-	 * @return the range of tags and tokenses
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens>
-		getTagsAndTokenses(int start, int end) {
 
-		return _tagsAndTokensLocalService.getTagsAndTokenses(start, end);
-	}
+    /**
+     * Returns the tags and tokens with the primary key.
+     *
+     * @param tagsAndTokensPK the primary key of the tags and tokens
+     * @return the tags and tokens
+     * @throws PortalException if a tags and tokens with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens getTagsAndTokens(com.alepo.se.crm.pc.service.persistence.TagsAndTokensPK tagsAndTokensPK)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tagsAndTokensLocalService.getTagsAndTokens(tagsAndTokensPK);
+    }
 
-	/**
-	 * Returns the number of tags and tokenses.
-	 *
-	 * @return the number of tags and tokenses
-	 */
-	@Override
-	public int getTagsAndTokensesCount() {
-		return _tagsAndTokensLocalService.getTagsAndTokensesCount();
-	}
 
-	/**
-	 * Returns the tags and tokens based on plan index
-	 *
-	 * @throws NoSuchTagsAndTokensException
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens>
-			getTagsAndTokensListByPlan(long planIndex)
-		throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException,
-			   com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Returns a range of all the tags and tokenses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TagsAndTokensModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of tags and tokenses
+     * @param end the upper bound of the range of tags and tokenses (not inclusive)
+     * @return the range of tags and tokenses
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens> getTagsAndTokenses(int start, int end)
+    {
+        return _tagsAndTokensLocalService.getTagsAndTokenses(start, end);
+    }
 
-		return _tagsAndTokensLocalService.getTagsAndTokensListByPlan(planIndex);
-	}
 
-	/**
-	 * Updates the tags and tokens in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tagsAndTokens the tags and tokens
-	 * @return the tags and tokens that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TagsAndTokens updateTagsAndTokens(
-		com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens) {
+    /**
+     * Returns the number of tags and tokenses.
+     *
+     * @return the number of tags and tokenses
+     */
+    @Override
+    public int getTagsAndTokensesCount()
+    {
+        return _tagsAndTokensLocalService.getTagsAndTokensesCount();
+    }
 
-		return _tagsAndTokensLocalService.updateTagsAndTokens(tagsAndTokens);
-	}
 
-	@Override
-	public TagsAndTokensLocalService getWrappedService() {
-		return _tagsAndTokensLocalService;
-	}
+    /**
+     * Returns the tags and tokens based on plan index
+     *
+     * @throws NoSuchTagsAndTokensException
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.TagsAndTokens> getTagsAndTokensListByPlan(long planIndex)
+            throws com.alepo.se.crm.pc.exception.NoSuchTagsAndTokensException, com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tagsAndTokensLocalService.getTagsAndTokensListByPlan(planIndex);
+    }
 
-	@Override
-	public void setWrappedService(
-		TagsAndTokensLocalService tagsAndTokensLocalService) {
 
-		_tagsAndTokensLocalService = tagsAndTokensLocalService;
-	}
+    /**
+     * Updates the tags and tokens in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TagsAndTokensLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tagsAndTokens the tags and tokens
+     * @return the tags and tokens that was updated
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TagsAndTokens updateTagsAndTokens(com.alepo.se.crm.pc.model.TagsAndTokens tagsAndTokens)
+    {
+        return _tagsAndTokensLocalService.updateTagsAndTokens(tagsAndTokens);
+    }
 
-	private TagsAndTokensLocalService _tagsAndTokensLocalService;
 
+    @Override
+    public TagsAndTokensLocalService getWrappedService()
+    {
+        return _tagsAndTokensLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(TagsAndTokensLocalService tagsAndTokensLocalService)
+    {
+        _tagsAndTokensLocalService = tagsAndTokensLocalService;
+    }
+
+    private TagsAndTokensLocalService _tagsAndTokensLocalService;
 }

@@ -32,8 +32,8 @@ public class CloneOverRidenProcessor extends RequestProcessorAbstract
         Long oldServiceOptionIndex = Long.parseLong((String) ctx.getValue("serviceOptionIndex"));
         try
         {
-            List<ServiceParameters> oldOverridenParameters = ServiceParametersLocalServiceUtil.getOverridenServiceParamters(
-                    serviceOptions.getServiceIndex(), oldServiceOptionIndex.intValue());
+            List<ServiceParameters> oldOverridenParameters = ServiceParametersLocalServiceUtil
+                    .getOverridenServiceParamters(serviceOptions.getServiceIndex(), oldServiceOptionIndex.intValue());
             if (!oldOverridenParameters.isEmpty())
             {
                 ServiceParametersLocalServiceUtil.clonedServiceParameters(oldOverridenParameters, (long) serviceOptions.getServiceIndex(),

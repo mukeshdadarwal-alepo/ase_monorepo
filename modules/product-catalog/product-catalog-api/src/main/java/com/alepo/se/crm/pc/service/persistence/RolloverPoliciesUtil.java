@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.model.RolloverPolicies;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the rollover policies service. This utility wraps <code>com.alepo.se.crm.pc.service.persistence.impl.RolloverPoliciesPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the rollover policies service. This utility wraps
+ * <code>com.alepo.se.crm.pc.service.persistence.impl.RolloverPoliciesPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,326 +43,375 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see RolloverPoliciesPersistence
  * @generated
  */
-public class RolloverPoliciesUtil {
+public class RolloverPoliciesUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(RolloverPolicies rolloverPolicies) {
-		getPersistence().clearCache(rolloverPolicies);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(RolloverPolicies rolloverPolicies)
+    {
+        getPersistence().clearCache(rolloverPolicies);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, RolloverPolicies> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<RolloverPolicies> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, RolloverPolicies> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<RolloverPolicies> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<RolloverPolicies> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<RolloverPolicies> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<RolloverPolicies> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<RolloverPolicies> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static RolloverPolicies update(RolloverPolicies rolloverPolicies) {
-		return getPersistence().update(rolloverPolicies);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<RolloverPolicies> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<RolloverPolicies> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static RolloverPolicies update(
-		RolloverPolicies rolloverPolicies, ServiceContext serviceContext) {
 
-		return getPersistence().update(rolloverPolicies, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static RolloverPolicies update(RolloverPolicies rolloverPolicies)
+    {
+        return getPersistence().update(rolloverPolicies);
+    }
 
-	/**
-	 * Returns the rollover policies where rolloverPolicyName = &#63; or throws a <code>NoSuchRolloverPoliciesException</code> if it could not be found.
-	 *
-	 * @param rolloverPolicyName the rollover policy name
-	 * @return the matching rollover policies
-	 * @throws NoSuchRolloverPoliciesException if a matching rollover policies could not be found
-	 */
-	public static RolloverPolicies findByRolloverPoliciesName(
-			String rolloverPolicyName)
-		throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException {
 
-		return getPersistence().findByRolloverPoliciesName(rolloverPolicyName);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static RolloverPolicies update(RolloverPolicies rolloverPolicies, ServiceContext serviceContext)
+    {
+        return getPersistence().update(rolloverPolicies, serviceContext);
+    }
 
-	/**
-	 * Returns the rollover policies where rolloverPolicyName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param rolloverPolicyName the rollover policy name
-	 * @return the matching rollover policies, or <code>null</code> if a matching rollover policies could not be found
-	 */
-	public static RolloverPolicies fetchByRolloverPoliciesName(
-		String rolloverPolicyName) {
 
-		return getPersistence().fetchByRolloverPoliciesName(rolloverPolicyName);
-	}
+    /**
+     * Returns the rollover policies where rolloverPolicyName = &#63; or throws a
+     * <code>NoSuchRolloverPoliciesException</code> if it could not be found.
+     *
+     * @param rolloverPolicyName the rollover policy name
+     * @return the matching rollover policies
+     * @throws NoSuchRolloverPoliciesException if a matching rollover policies could not
+     *             be found
+     */
+    public static RolloverPolicies findByRolloverPoliciesName(String rolloverPolicyName)
+            throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException
+    {
+        return getPersistence().findByRolloverPoliciesName(rolloverPolicyName);
+    }
 
-	/**
-	 * Returns the rollover policies where rolloverPolicyName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param rolloverPolicyName the rollover policy name
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching rollover policies, or <code>null</code> if a matching rollover policies could not be found
-	 */
-	public static RolloverPolicies fetchByRolloverPoliciesName(
-		String rolloverPolicyName, boolean useFinderCache) {
 
-		return getPersistence().fetchByRolloverPoliciesName(
-			rolloverPolicyName, useFinderCache);
-	}
+    /**
+     * Returns the rollover policies where rolloverPolicyName = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param rolloverPolicyName the rollover policy name
+     * @return the matching rollover policies, or <code>null</code> if a matching rollover
+     *         policies could not be found
+     */
+    public static RolloverPolicies fetchByRolloverPoliciesName(String rolloverPolicyName)
+    {
+        return getPersistence().fetchByRolloverPoliciesName(rolloverPolicyName);
+    }
 
-	/**
-	 * Removes the rollover policies where rolloverPolicyName = &#63; from the database.
-	 *
-	 * @param rolloverPolicyName the rollover policy name
-	 * @return the rollover policies that was removed
-	 */
-	public static RolloverPolicies removeByRolloverPoliciesName(
-			String rolloverPolicyName)
-		throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException {
 
-		return getPersistence().removeByRolloverPoliciesName(
-			rolloverPolicyName);
-	}
+    /**
+     * Returns the rollover policies where rolloverPolicyName = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param rolloverPolicyName the rollover policy name
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching rollover policies, or <code>null</code> if a matching rollover
+     *         policies could not be found
+     */
+    public static RolloverPolicies fetchByRolloverPoliciesName(String rolloverPolicyName, boolean useFinderCache)
+    {
+        return getPersistence().fetchByRolloverPoliciesName(rolloverPolicyName, useFinderCache);
+    }
 
-	/**
-	 * Returns the number of rollover policieses where rolloverPolicyName = &#63;.
-	 *
-	 * @param rolloverPolicyName the rollover policy name
-	 * @return the number of matching rollover policieses
-	 */
-	public static int countByRolloverPoliciesName(String rolloverPolicyName) {
-		return getPersistence().countByRolloverPoliciesName(rolloverPolicyName);
-	}
 
-	/**
-	 * Caches the rollover policies in the entity cache if it is enabled.
-	 *
-	 * @param rolloverPolicies the rollover policies
-	 */
-	public static void cacheResult(RolloverPolicies rolloverPolicies) {
-		getPersistence().cacheResult(rolloverPolicies);
-	}
+    /**
+     * Removes the rollover policies where rolloverPolicyName = &#63; from the database.
+     *
+     * @param rolloverPolicyName the rollover policy name
+     * @return the rollover policies that was removed
+     */
+    public static RolloverPolicies removeByRolloverPoliciesName(String rolloverPolicyName)
+            throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException
+    {
+        return getPersistence().removeByRolloverPoliciesName(rolloverPolicyName);
+    }
 
-	/**
-	 * Caches the rollover policieses in the entity cache if it is enabled.
-	 *
-	 * @param rolloverPolicieses the rollover policieses
-	 */
-	public static void cacheResult(List<RolloverPolicies> rolloverPolicieses) {
-		getPersistence().cacheResult(rolloverPolicieses);
-	}
 
-	/**
-	 * Creates a new rollover policies with the primary key. Does not add the rollover policies to the database.
-	 *
-	 * @param rolloverPolicyIndex the primary key for the new rollover policies
-	 * @return the new rollover policies
-	 */
-	public static RolloverPolicies create(long rolloverPolicyIndex) {
-		return getPersistence().create(rolloverPolicyIndex);
-	}
+    /**
+     * Returns the number of rollover policieses where rolloverPolicyName = &#63;.
+     *
+     * @param rolloverPolicyName the rollover policy name
+     * @return the number of matching rollover policieses
+     */
+    public static int countByRolloverPoliciesName(String rolloverPolicyName)
+    {
+        return getPersistence().countByRolloverPoliciesName(rolloverPolicyName);
+    }
 
-	/**
-	 * Removes the rollover policies with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param rolloverPolicyIndex the primary key of the rollover policies
-	 * @return the rollover policies that was removed
-	 * @throws NoSuchRolloverPoliciesException if a rollover policies with the primary key could not be found
-	 */
-	public static RolloverPolicies remove(long rolloverPolicyIndex)
-		throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException {
 
-		return getPersistence().remove(rolloverPolicyIndex);
-	}
+    /**
+     * Caches the rollover policies in the entity cache if it is enabled.
+     *
+     * @param rolloverPolicies the rollover policies
+     */
+    public static void cacheResult(RolloverPolicies rolloverPolicies)
+    {
+        getPersistence().cacheResult(rolloverPolicies);
+    }
 
-	public static RolloverPolicies updateImpl(
-		RolloverPolicies rolloverPolicies) {
 
-		return getPersistence().updateImpl(rolloverPolicies);
-	}
+    /**
+     * Caches the rollover policieses in the entity cache if it is enabled.
+     *
+     * @param rolloverPolicieses the rollover policieses
+     */
+    public static void cacheResult(List<RolloverPolicies> rolloverPolicieses)
+    {
+        getPersistence().cacheResult(rolloverPolicieses);
+    }
 
-	/**
-	 * Returns the rollover policies with the primary key or throws a <code>NoSuchRolloverPoliciesException</code> if it could not be found.
-	 *
-	 * @param rolloverPolicyIndex the primary key of the rollover policies
-	 * @return the rollover policies
-	 * @throws NoSuchRolloverPoliciesException if a rollover policies with the primary key could not be found
-	 */
-	public static RolloverPolicies findByPrimaryKey(long rolloverPolicyIndex)
-		throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException {
 
-		return getPersistence().findByPrimaryKey(rolloverPolicyIndex);
-	}
+    /**
+     * Creates a new rollover policies with the primary key. Does not add the rollover
+     * policies to the database.
+     *
+     * @param rolloverPolicyIndex the primary key for the new rollover policies
+     * @return the new rollover policies
+     */
+    public static RolloverPolicies create(long rolloverPolicyIndex)
+    {
+        return getPersistence().create(rolloverPolicyIndex);
+    }
 
-	/**
-	 * Returns the rollover policies with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param rolloverPolicyIndex the primary key of the rollover policies
-	 * @return the rollover policies, or <code>null</code> if a rollover policies with the primary key could not be found
-	 */
-	public static RolloverPolicies fetchByPrimaryKey(long rolloverPolicyIndex) {
-		return getPersistence().fetchByPrimaryKey(rolloverPolicyIndex);
-	}
 
-	/**
-	 * Returns all the rollover policieses.
-	 *
-	 * @return the rollover policieses
-	 */
-	public static List<RolloverPolicies> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Removes the rollover policies with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param rolloverPolicyIndex the primary key of the rollover policies
+     * @return the rollover policies that was removed
+     * @throws NoSuchRolloverPoliciesException if a rollover policies with the primary key
+     *             could not be found
+     */
+    public static RolloverPolicies remove(long rolloverPolicyIndex) throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException
+    {
+        return getPersistence().remove(rolloverPolicyIndex);
+    }
 
-	/**
-	 * Returns a range of all the rollover policieses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of rollover policieses
-	 * @param end the upper bound of the range of rollover policieses (not inclusive)
-	 * @return the range of rollover policieses
-	 */
-	public static List<RolloverPolicies> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the rollover policieses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of rollover policieses
-	 * @param end the upper bound of the range of rollover policieses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of rollover policieses
-	 */
-	public static List<RolloverPolicies> findAll(
-		int start, int end,
-		OrderByComparator<RolloverPolicies> orderByComparator) {
+    public static RolloverPolicies updateImpl(RolloverPolicies rolloverPolicies)
+    {
+        return getPersistence().updateImpl(rolloverPolicies);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the rollover policieses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of rollover policieses
-	 * @param end the upper bound of the range of rollover policieses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of rollover policieses
-	 */
-	public static List<RolloverPolicies> findAll(
-		int start, int end,
-		OrderByComparator<RolloverPolicies> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the rollover policies with the primary key or throws a
+     * <code>NoSuchRolloverPoliciesException</code> if it could not be found.
+     *
+     * @param rolloverPolicyIndex the primary key of the rollover policies
+     * @return the rollover policies
+     * @throws NoSuchRolloverPoliciesException if a rollover policies with the primary key
+     *             could not be found
+     */
+    public static RolloverPolicies findByPrimaryKey(long rolloverPolicyIndex) throws com.alepo.se.crm.pc.exception.NoSuchRolloverPoliciesException
+    {
+        return getPersistence().findByPrimaryKey(rolloverPolicyIndex);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the rollover policieses from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the rollover policies with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param rolloverPolicyIndex the primary key of the rollover policies
+     * @return the rollover policies, or <code>null</code> if a rollover policies with the
+     *         primary key could not be found
+     */
+    public static RolloverPolicies fetchByPrimaryKey(long rolloverPolicyIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(rolloverPolicyIndex);
+    }
 
-	/**
-	 * Returns the number of rollover policieses.
-	 *
-	 * @return the number of rollover policieses
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static RolloverPoliciesPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns all the rollover policieses.
+     *
+     * @return the rollover policieses
+     */
+    public static List<RolloverPolicies> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	private static ServiceTracker
-		<RolloverPoliciesPersistence, RolloverPoliciesPersistence>
-			_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(
-			RolloverPoliciesPersistence.class);
+    /**
+     * Returns a range of all the rollover policieses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of rollover policieses
+     * @param end the upper bound of the range of rollover policieses (not inclusive)
+     * @return the range of rollover policieses
+     */
+    public static List<RolloverPolicies> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		ServiceTracker<RolloverPoliciesPersistence, RolloverPoliciesPersistence>
-			serviceTracker =
-				new ServiceTracker
-					<RolloverPoliciesPersistence, RolloverPoliciesPersistence>(
-						bundle.getBundleContext(),
-						RolloverPoliciesPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the rollover policieses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of rollover policieses
+     * @param end the upper bound of the range of rollover policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of rollover policieses
+     */
+    public static List<RolloverPolicies> findAll(int start, int end, OrderByComparator<RolloverPolicies> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the rollover policieses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of rollover policieses
+     * @param end the upper bound of the range of rollover policieses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of rollover policieses
+     */
+    public static List<RolloverPolicies> findAll(int start, int end, OrderByComparator<RolloverPolicies> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the rollover policieses from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of rollover policieses.
+     *
+     * @return the number of rollover policieses
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static RolloverPoliciesPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<RolloverPoliciesPersistence, RolloverPoliciesPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(RolloverPoliciesPersistence.class);
+        ServiceTracker<RolloverPoliciesPersistence, RolloverPoliciesPersistence> serviceTracker = new ServiceTracker<RolloverPoliciesPersistence, RolloverPoliciesPersistence>(
+                bundle.getBundleContext(), RolloverPoliciesPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }
