@@ -1,7 +1,11 @@
-<jsp:directive.page import= "com.alepo.util.tools.ajax.GenericAjaxProcessor"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.BankTypes"/>
 
+
+
+
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil"%>
+<%@page import="java.util.*"%>
+<%@page import="com.alepo.se.crm.rc.model.BankTypes"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
 <%
     Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
     Map<String, String> timeObjMap = ConfUtil.getInstance().getKeyValues("[TimeBankCategory]", "admin.conf");
