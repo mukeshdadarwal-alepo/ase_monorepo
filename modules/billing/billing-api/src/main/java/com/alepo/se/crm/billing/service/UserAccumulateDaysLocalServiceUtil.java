@@ -15,7 +15,6 @@
 package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.crm.billing.model.UserAccumulateDays;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -24,7 +23,6 @@ import com.liferay.portal.kernel.model.PersistedModel;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 /**
@@ -300,7 +298,9 @@ public class UserAccumulateDaysLocalServiceUtil {
 	public static UserAccumulateDays logSubscriberAccumulateDays(
 			Long subscriberIndex, String transactionType, String durationOption,
 			String duration, String bankName)
-		throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
+		throws com.alepo.se.administrator.exception.
+			NoSuchOperationsEventException,
+			   com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
 			   SystemException {
 
 		return getService().logSubscriberAccumulateDays(

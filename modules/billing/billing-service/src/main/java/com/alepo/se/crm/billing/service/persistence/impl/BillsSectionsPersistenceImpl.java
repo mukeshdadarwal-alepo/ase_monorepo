@@ -105,6 +105,12 @@ public class BillsSectionsPersistenceImpl
 		dbColumnNames.put("remark", "Remark");
 		dbColumnNames.put("glCode", "GLCode");
 		dbColumnNames.put("foreignCurrencyCharge", "ForeignCurrencyCharge");
+		dbColumnNames.put("customField1", "CustomField1");
+		dbColumnNames.put("customField2", "CustomField2");
+		dbColumnNames.put("customField3", "CustomField3");
+		dbColumnNames.put("customField4", "CustomField4");
+		dbColumnNames.put("customField5", "CustomField5");
+		dbColumnNames.put("serviceTransactionIndex", "ServiceTransactionIndex");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -660,7 +666,9 @@ public class BillsSectionsPersistenceImpl
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
 			"billSectionIndex", "billIndex", "type", "charge", "infoOne",
-			"infoTwo", "infoThree", "remark", "glCode", "foreignCurrencyCharge"
+			"infoTwo", "infoThree", "remark", "glCode", "foreignCurrencyCharge",
+			"customField1", "customField2", "customField3", "customField4",
+			"customField5", "serviceTransactionIndex"
 		});
 	private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(
 		new String[] {"billSectionIndex", "billIndex"});

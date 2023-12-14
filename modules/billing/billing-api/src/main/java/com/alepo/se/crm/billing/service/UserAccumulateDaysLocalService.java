@@ -14,9 +14,9 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.crm.billing.model.UserAccumulateDays;
 import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -35,7 +35,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -264,7 +263,8 @@ public interface UserAccumulateDaysLocalService
 	public UserAccumulateDays logSubscriberAccumulateDays(
 			Long subscriberIndex, String transactionType, String durationOption,
 			String duration, String bankName)
-		throws NoSuchBankTypesException, SystemException;
+		throws NoSuchBankTypesException, NoSuchOperationsEventException,
+			   SystemException;
 
 	/**
 	 * Updates the user accumulate days in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.

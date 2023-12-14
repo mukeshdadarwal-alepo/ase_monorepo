@@ -51,6 +51,12 @@ public class BillsSectionsWrapper
 		attributes.put("remark", getRemark());
 		attributes.put("glCode", getGlCode());
 		attributes.put("foreignCurrencyCharge", getForeignCurrencyCharge());
+		attributes.put("customField1", getCustomField1());
+		attributes.put("customField2", getCustomField2());
+		attributes.put("customField3", getCustomField3());
+		attributes.put("customField4", getCustomField4());
+		attributes.put("customField5", getCustomField5());
+		attributes.put("serviceTransactionIndex", getServiceTransactionIndex());
 
 		return attributes;
 	}
@@ -117,6 +123,43 @@ public class BillsSectionsWrapper
 		if (foreignCurrencyCharge != null) {
 			setForeignCurrencyCharge(foreignCurrencyCharge);
 		}
+
+		String customField1 = (String)attributes.get("customField1");
+
+		if (customField1 != null) {
+			setCustomField1(customField1);
+		}
+
+		String customField2 = (String)attributes.get("customField2");
+
+		if (customField2 != null) {
+			setCustomField2(customField2);
+		}
+
+		String customField3 = (String)attributes.get("customField3");
+
+		if (customField3 != null) {
+			setCustomField3(customField3);
+		}
+
+		String customField4 = (String)attributes.get("customField4");
+
+		if (customField4 != null) {
+			setCustomField4(customField4);
+		}
+
+		String customField5 = (String)attributes.get("customField5");
+
+		if (customField5 != null) {
+			setCustomField5(customField5);
+		}
+
+		Long serviceTransactionIndex = (Long)attributes.get(
+			"serviceTransactionIndex");
+
+		if (serviceTransactionIndex != null) {
+			setServiceTransactionIndex(serviceTransactionIndex);
+		}
 	}
 
 	/**
@@ -147,6 +190,56 @@ public class BillsSectionsWrapper
 	@Override
 	public float getCharge() {
 		return model.getCharge();
+	}
+
+	/**
+	 * Returns the custom field1 of this bills sections.
+	 *
+	 * @return the custom field1 of this bills sections
+	 */
+	@Override
+	public String getCustomField1() {
+		return model.getCustomField1();
+	}
+
+	/**
+	 * Returns the custom field2 of this bills sections.
+	 *
+	 * @return the custom field2 of this bills sections
+	 */
+	@Override
+	public String getCustomField2() {
+		return model.getCustomField2();
+	}
+
+	/**
+	 * Returns the custom field3 of this bills sections.
+	 *
+	 * @return the custom field3 of this bills sections
+	 */
+	@Override
+	public String getCustomField3() {
+		return model.getCustomField3();
+	}
+
+	/**
+	 * Returns the custom field4 of this bills sections.
+	 *
+	 * @return the custom field4 of this bills sections
+	 */
+	@Override
+	public String getCustomField4() {
+		return model.getCustomField4();
+	}
+
+	/**
+	 * Returns the custom field5 of this bills sections.
+	 *
+	 * @return the custom field5 of this bills sections
+	 */
+	@Override
+	public String getCustomField5() {
+		return model.getCustomField5();
 	}
 
 	/**
@@ -222,6 +315,16 @@ public class BillsSectionsWrapper
 	}
 
 	/**
+	 * Returns the service transaction index of this bills sections.
+	 *
+	 * @return the service transaction index of this bills sections
+	 */
+	@Override
+	public Long getServiceTransactionIndex() {
+		return model.getServiceTransactionIndex();
+	}
+
+	/**
 	 * Returns the type of this bills sections.
 	 *
 	 * @return the type of this bills sections
@@ -264,6 +367,56 @@ public class BillsSectionsWrapper
 	@Override
 	public void setCharge(float charge) {
 		model.setCharge(charge);
+	}
+
+	/**
+	 * Sets the custom field1 of this bills sections.
+	 *
+	 * @param customField1 the custom field1 of this bills sections
+	 */
+	@Override
+	public void setCustomField1(String customField1) {
+		model.setCustomField1(customField1);
+	}
+
+	/**
+	 * Sets the custom field2 of this bills sections.
+	 *
+	 * @param customField2 the custom field2 of this bills sections
+	 */
+	@Override
+	public void setCustomField2(String customField2) {
+		model.setCustomField2(customField2);
+	}
+
+	/**
+	 * Sets the custom field3 of this bills sections.
+	 *
+	 * @param customField3 the custom field3 of this bills sections
+	 */
+	@Override
+	public void setCustomField3(String customField3) {
+		model.setCustomField3(customField3);
+	}
+
+	/**
+	 * Sets the custom field4 of this bills sections.
+	 *
+	 * @param customField4 the custom field4 of this bills sections
+	 */
+	@Override
+	public void setCustomField4(String customField4) {
+		model.setCustomField4(customField4);
+	}
+
+	/**
+	 * Sets the custom field5 of this bills sections.
+	 *
+	 * @param customField5 the custom field5 of this bills sections
+	 */
+	@Override
+	public void setCustomField5(String customField5) {
+		model.setCustomField5(customField5);
 	}
 
 	/**
@@ -337,6 +490,16 @@ public class BillsSectionsWrapper
 	@Override
 	public void setRemark(String remark) {
 		model.setRemark(remark);
+	}
+
+	/**
+	 * Sets the service transaction index of this bills sections.
+	 *
+	 * @param serviceTransactionIndex the service transaction index of this bills sections
+	 */
+	@Override
+	public void setServiceTransactionIndex(Long serviceTransactionIndex) {
+		model.setServiceTransactionIndex(serviceTransactionIndex);
 	}
 
 	/**

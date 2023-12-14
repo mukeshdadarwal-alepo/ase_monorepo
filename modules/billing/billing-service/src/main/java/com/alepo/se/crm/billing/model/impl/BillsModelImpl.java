@@ -86,7 +86,11 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		{"ForeignCurrencyTotal", Types.DOUBLE},
 		{"ForeignCurrencySubTotal", Types.DOUBLE},
 		{"UnpaidAmount", Types.DOUBLE}, {"PayBydate", Types.TIMESTAMP},
-		{"SendForAllocation", Types.BOOLEAN}
+		{"SendForAllocation", Types.BOOLEAN}, {"IsActive", Types.BOOLEAN},
+		{"ReferenceBillIndex", Types.INTEGER}, {"CustomField1", Types.VARCHAR},
+		{"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR},
+		{"CustomField4", Types.VARCHAR}, {"CustomField5", Types.VARCHAR},
+		{"LastUpdateDate", Types.TIMESTAMP}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -120,10 +124,18 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		TABLE_COLUMNS_MAP.put("UnpaidAmount", Types.DOUBLE);
 		TABLE_COLUMNS_MAP.put("PayBydate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("SendForAllocation", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("IsActive", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("ReferenceBillIndex", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("CustomField1", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField2", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField3", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField4", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField5", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table bills (BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN)";
+		"create table bills (BillIndex LONG not null primary key,BillType INTEGER,UserIndex LONG,PaymentNumber INTEGER,BillStartDate DATE null,BillEndDate DATE null,CreateDate DATE null,Emailed BOOLEAN,Charged BOOLEAN,EmailedSessions BOOLEAN,Exported1 BOOLEAN,Exported2 BOOLEAN,PaymentBalance DOUBLE,Total DOUBLE,SubTotal DOUBLE,Exported3 INTEGER,DueDate DATE null,InvoicePath VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,TotalForeignCurrencyCharge DOUBLE,ToForeignCurrencyExchRate DOUBLE,FromForeignCurrencyExchRate DOUBLE,ForeignCurrencyTotal DOUBLE,ForeignCurrencySubTotal DOUBLE,UnpaidAmount DOUBLE,PayBydate DATE null,SendForAllocation BOOLEAN,IsActive BOOLEAN,ReferenceBillIndex INTEGER,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,LastUpdateDate DATE null)";
 
 	public static final String TABLE_SQL_DROP = "drop table bills";
 
@@ -147,20 +159,26 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long UNPAIDAMOUNT_COLUMN_BITMASK = 2L;
+	public static final long ISACTIVE_COLUMN_BITMASK = 2L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long USERINDEX_COLUMN_BITMASK = 4L;
+	public static final long UNPAIDAMOUNT_COLUMN_BITMASK = 4L;
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
+	 */
+	@Deprecated
+	public static final long USERINDEX_COLUMN_BITMASK = 8L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
 	 *		#getColumnBitmask(String)}
 	 */
 	@Deprecated
-	public static final long CREATEDATE_COLUMN_BITMASK = 8L;
+	public static final long CREATEDATE_COLUMN_BITMASK = 16L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -222,6 +240,14 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		model.setUnpaidAmount(soapModel.getUnpaidAmount());
 		model.setPayBydate(soapModel.getPayBydate());
 		model.setSendForAllocation(soapModel.isSendForAllocation());
+		model.setIsActive(soapModel.isIsActive());
+		model.setReferenceBillIndex(soapModel.getReferenceBillIndex());
+		model.setCustomField1(soapModel.getCustomField1());
+		model.setCustomField2(soapModel.getCustomField2());
+		model.setCustomField3(soapModel.getCustomField3());
+		model.setCustomField4(soapModel.getCustomField4());
+		model.setCustomField5(soapModel.getCustomField5());
+		model.setLastUpdateDate(soapModel.getLastUpdateDate());
 
 		return model;
 	}
@@ -467,6 +493,34 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		attributeSetterBiConsumers.put(
 			"sendForAllocation",
 			(BiConsumer<Bills, Boolean>)Bills::setSendForAllocation);
+		attributeGetterFunctions.put("isActive", Bills::getIsActive);
+		attributeSetterBiConsumers.put(
+			"isActive", (BiConsumer<Bills, Boolean>)Bills::setIsActive);
+		attributeGetterFunctions.put(
+			"referenceBillIndex", Bills::getReferenceBillIndex);
+		attributeSetterBiConsumers.put(
+			"referenceBillIndex",
+			(BiConsumer<Bills, Integer>)Bills::setReferenceBillIndex);
+		attributeGetterFunctions.put("customField1", Bills::getCustomField1);
+		attributeSetterBiConsumers.put(
+			"customField1", (BiConsumer<Bills, String>)Bills::setCustomField1);
+		attributeGetterFunctions.put("customField2", Bills::getCustomField2);
+		attributeSetterBiConsumers.put(
+			"customField2", (BiConsumer<Bills, String>)Bills::setCustomField2);
+		attributeGetterFunctions.put("customField3", Bills::getCustomField3);
+		attributeSetterBiConsumers.put(
+			"customField3", (BiConsumer<Bills, String>)Bills::setCustomField3);
+		attributeGetterFunctions.put("customField4", Bills::getCustomField4);
+		attributeSetterBiConsumers.put(
+			"customField4", (BiConsumer<Bills, String>)Bills::setCustomField4);
+		attributeGetterFunctions.put("customField5", Bills::getCustomField5);
+		attributeSetterBiConsumers.put(
+			"customField5", (BiConsumer<Bills, String>)Bills::setCustomField5);
+		attributeGetterFunctions.put(
+			"lastUpdateDate", Bills::getLastUpdateDate);
+		attributeSetterBiConsumers.put(
+			"lastUpdateDate",
+			(BiConsumer<Bills, Date>)Bills::setLastUpdateDate);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -959,6 +1013,167 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		_sendForAllocation = sendForAllocation;
 	}
 
+	@JSON
+	@Override
+	public boolean getIsActive() {
+		return _isActive;
+	}
+
+	@JSON
+	@Override
+	public boolean isIsActive() {
+		return _isActive;
+	}
+
+	@Override
+	public void setIsActive(boolean isActive) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_isActive = isActive;
+	}
+
+	/**
+	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
+	 *             #getColumnOriginalValue(String)}
+	 */
+	@Deprecated
+	public boolean getOriginalIsActive() {
+		return GetterUtil.getBoolean(
+			this.<Boolean>getColumnOriginalValue("IsActive"));
+	}
+
+	@JSON
+	@Override
+	public int getReferenceBillIndex() {
+		return _referenceBillIndex;
+	}
+
+	@Override
+	public void setReferenceBillIndex(int referenceBillIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_referenceBillIndex = referenceBillIndex;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField1() {
+		if (_customField1 == null) {
+			return "";
+		}
+		else {
+			return _customField1;
+		}
+	}
+
+	@Override
+	public void setCustomField1(String customField1) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField1 = customField1;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField2() {
+		if (_customField2 == null) {
+			return "";
+		}
+		else {
+			return _customField2;
+		}
+	}
+
+	@Override
+	public void setCustomField2(String customField2) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField2 = customField2;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField3() {
+		if (_customField3 == null) {
+			return "";
+		}
+		else {
+			return _customField3;
+		}
+	}
+
+	@Override
+	public void setCustomField3(String customField3) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField3 = customField3;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField4() {
+		if (_customField4 == null) {
+			return "";
+		}
+		else {
+			return _customField4;
+		}
+	}
+
+	@Override
+	public void setCustomField4(String customField4) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField4 = customField4;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField5() {
+		if (_customField5 == null) {
+			return "";
+		}
+		else {
+			return _customField5;
+		}
+	}
+
+	@Override
+	public void setCustomField5(String customField5) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField5 = customField5;
+	}
+
+	@JSON
+	@Override
+	public Date getLastUpdateDate() {
+		return _lastUpdateDate;
+	}
+
+	@Override
+	public void setLastUpdateDate(Date lastUpdateDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_lastUpdateDate = lastUpdateDate;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -1042,6 +1257,14 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		billsImpl.setUnpaidAmount(getUnpaidAmount());
 		billsImpl.setPayBydate(getPayBydate());
 		billsImpl.setSendForAllocation(isSendForAllocation());
+		billsImpl.setIsActive(isIsActive());
+		billsImpl.setReferenceBillIndex(getReferenceBillIndex());
+		billsImpl.setCustomField1(getCustomField1());
+		billsImpl.setCustomField2(getCustomField2());
+		billsImpl.setCustomField3(getCustomField3());
+		billsImpl.setCustomField4(getCustomField4());
+		billsImpl.setCustomField5(getCustomField5());
+		billsImpl.setLastUpdateDate(getLastUpdateDate());
 
 		billsImpl.resetOriginalValues();
 
@@ -1221,6 +1444,59 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 
 		billsCacheModel.sendForAllocation = isSendForAllocation();
 
+		billsCacheModel.isActive = isIsActive();
+
+		billsCacheModel.referenceBillIndex = getReferenceBillIndex();
+
+		billsCacheModel.customField1 = getCustomField1();
+
+		String customField1 = billsCacheModel.customField1;
+
+		if ((customField1 != null) && (customField1.length() == 0)) {
+			billsCacheModel.customField1 = null;
+		}
+
+		billsCacheModel.customField2 = getCustomField2();
+
+		String customField2 = billsCacheModel.customField2;
+
+		if ((customField2 != null) && (customField2.length() == 0)) {
+			billsCacheModel.customField2 = null;
+		}
+
+		billsCacheModel.customField3 = getCustomField3();
+
+		String customField3 = billsCacheModel.customField3;
+
+		if ((customField3 != null) && (customField3.length() == 0)) {
+			billsCacheModel.customField3 = null;
+		}
+
+		billsCacheModel.customField4 = getCustomField4();
+
+		String customField4 = billsCacheModel.customField4;
+
+		if ((customField4 != null) && (customField4.length() == 0)) {
+			billsCacheModel.customField4 = null;
+		}
+
+		billsCacheModel.customField5 = getCustomField5();
+
+		String customField5 = billsCacheModel.customField5;
+
+		if ((customField5 != null) && (customField5.length() == 0)) {
+			billsCacheModel.customField5 = null;
+		}
+
+		Date lastUpdateDate = getLastUpdateDate();
+
+		if (lastUpdateDate != null) {
+			billsCacheModel.lastUpdateDate = lastUpdateDate.getTime();
+		}
+		else {
+			billsCacheModel.lastUpdateDate = Long.MIN_VALUE;
+		}
+
 		return billsCacheModel;
 	}
 
@@ -1319,6 +1595,14 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 	private double _unpaidAmount;
 	private Date _payBydate;
 	private boolean _sendForAllocation;
+	private boolean _isActive;
+	private int _referenceBillIndex;
+	private String _customField1;
+	private String _customField2;
+	private String _customField3;
+	private String _customField4;
+	private String _customField5;
+	private Date _lastUpdateDate;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1381,6 +1665,14 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		_columnOriginalValues.put("UnpaidAmount", _unpaidAmount);
 		_columnOriginalValues.put("PayBydate", _payBydate);
 		_columnOriginalValues.put("SendForAllocation", _sendForAllocation);
+		_columnOriginalValues.put("IsActive", _isActive);
+		_columnOriginalValues.put("ReferenceBillIndex", _referenceBillIndex);
+		_columnOriginalValues.put("CustomField1", _customField1);
+		_columnOriginalValues.put("CustomField2", _customField2);
+		_columnOriginalValues.put("CustomField3", _customField3);
+		_columnOriginalValues.put("CustomField4", _customField4);
+		_columnOriginalValues.put("CustomField5", _customField5);
+		_columnOriginalValues.put("LastUpdateDate", _lastUpdateDate);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1419,6 +1711,14 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		attributeNames.put("UnpaidAmount", "unpaidAmount");
 		attributeNames.put("PayBydate", "payBydate");
 		attributeNames.put("SendForAllocation", "sendForAllocation");
+		attributeNames.put("IsActive", "isActive");
+		attributeNames.put("ReferenceBillIndex", "referenceBillIndex");
+		attributeNames.put("CustomField1", "customField1");
+		attributeNames.put("CustomField2", "customField2");
+		attributeNames.put("CustomField3", "customField3");
+		attributeNames.put("CustomField4", "customField4");
+		attributeNames.put("CustomField5", "customField5");
+		attributeNames.put("LastUpdateDate", "lastUpdateDate");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -1487,6 +1787,22 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel {
 		columnBitmasks.put("PayBydate", 33554432L);
 
 		columnBitmasks.put("SendForAllocation", 67108864L);
+
+		columnBitmasks.put("IsActive", 134217728L);
+
+		columnBitmasks.put("ReferenceBillIndex", 268435456L);
+
+		columnBitmasks.put("CustomField1", 536870912L);
+
+		columnBitmasks.put("CustomField2", 1073741824L);
+
+		columnBitmasks.put("CustomField3", 2147483648L);
+
+		columnBitmasks.put("CustomField4", 4294967296L);
+
+		columnBitmasks.put("CustomField5", 8589934592L);
+
+		columnBitmasks.put("LastUpdateDate", 17179869184L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

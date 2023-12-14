@@ -45,4 +45,4 @@ public class CashRegisterAuditLocalServiceImpl
     {
         return this.cashRegisterAuditPersistence.fetchByCashRegisterAudit(cashRegisterId,status);
     }
-}
+}

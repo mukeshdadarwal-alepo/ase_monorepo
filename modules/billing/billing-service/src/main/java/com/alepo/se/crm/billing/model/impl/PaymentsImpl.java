@@ -50,4 +50,4 @@ public class PaymentsImpl extends PaymentsBaseImpl {
     {
         return currencySymbol + " " + df.format(super.getAmount());
     }
-}
+}

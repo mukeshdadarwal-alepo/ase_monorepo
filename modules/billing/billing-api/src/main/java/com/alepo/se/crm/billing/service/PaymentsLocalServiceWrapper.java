@@ -14,6 +14,9 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -421,14 +424,16 @@ public class PaymentsLocalServiceWrapper
 	public com.alepo.se.crm.billing.model.Payments postPaymentByInvoice(
 			com.alepo.se.crm.billing.model.Payments payment, long invoiceNumber,
 			String loginUserScreenName, String description,
-			String transactionType, String paymentCurrency)
+			String transactionType, String paymentCurrency,
+			boolean partialInvoicePayment, double partialPaymentAmount)
 		throws com.alepo.se.administrator.custom.exception.
 			AlepoRollBackException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _paymentsLocalService.postPaymentByInvoice(
 			payment, invoiceNumber, loginUserScreenName, description,
-			transactionType, paymentCurrency);
+			transactionType, paymentCurrency, partialInvoicePayment,
+			partialPaymentAmount);
 	}
 
 	@Override

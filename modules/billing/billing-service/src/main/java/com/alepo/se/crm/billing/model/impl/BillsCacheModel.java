@@ -61,7 +61,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(55);
+		StringBundler sb = new StringBundler(71);
 
 		sb.append("{billIndex=");
 		sb.append(billIndex);
@@ -117,6 +117,22 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 		sb.append(payBydate);
 		sb.append(", sendForAllocation=");
 		sb.append(sendForAllocation);
+		sb.append(", isActive=");
+		sb.append(isActive);
+		sb.append(", referenceBillIndex=");
+		sb.append(referenceBillIndex);
+		sb.append(", customField1=");
+		sb.append(customField1);
+		sb.append(", customField2=");
+		sb.append(customField2);
+		sb.append(", customField3=");
+		sb.append(customField3);
+		sb.append(", customField4=");
+		sb.append(customField4);
+		sb.append(", customField5=");
+		sb.append(customField5);
+		sb.append(", lastUpdateDate=");
+		sb.append(lastUpdateDate);
 		sb.append("}");
 
 		return sb.toString();
@@ -198,6 +214,50 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 		}
 
 		billsImpl.setSendForAllocation(sendForAllocation);
+		billsImpl.setIsActive(isActive);
+		billsImpl.setReferenceBillIndex(referenceBillIndex);
+
+		if (customField1 == null) {
+			billsImpl.setCustomField1("");
+		}
+		else {
+			billsImpl.setCustomField1(customField1);
+		}
+
+		if (customField2 == null) {
+			billsImpl.setCustomField2("");
+		}
+		else {
+			billsImpl.setCustomField2(customField2);
+		}
+
+		if (customField3 == null) {
+			billsImpl.setCustomField3("");
+		}
+		else {
+			billsImpl.setCustomField3(customField3);
+		}
+
+		if (customField4 == null) {
+			billsImpl.setCustomField4("");
+		}
+		else {
+			billsImpl.setCustomField4(customField4);
+		}
+
+		if (customField5 == null) {
+			billsImpl.setCustomField5("");
+		}
+		else {
+			billsImpl.setCustomField5(customField5);
+		}
+
+		if (lastUpdateDate == Long.MIN_VALUE) {
+			billsImpl.setLastUpdateDate(null);
+		}
+		else {
+			billsImpl.setLastUpdateDate(new Date(lastUpdateDate));
+		}
 
 		billsImpl.resetOriginalValues();
 
@@ -252,6 +312,16 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 		payBydate = objectInput.readLong();
 
 		sendForAllocation = objectInput.readBoolean();
+
+		isActive = objectInput.readBoolean();
+
+		referenceBillIndex = objectInput.readInt();
+		customField1 = objectInput.readUTF();
+		customField2 = objectInput.readUTF();
+		customField3 = objectInput.readUTF();
+		customField4 = objectInput.readUTF();
+		customField5 = objectInput.readUTF();
+		lastUpdateDate = objectInput.readLong();
 	}
 
 	@Override
@@ -314,6 +384,47 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 		objectOutput.writeLong(payBydate);
 
 		objectOutput.writeBoolean(sendForAllocation);
+
+		objectOutput.writeBoolean(isActive);
+
+		objectOutput.writeInt(referenceBillIndex);
+
+		if (customField1 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField1);
+		}
+
+		if (customField2 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField2);
+		}
+
+		if (customField3 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField3);
+		}
+
+		if (customField4 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField4);
+		}
+
+		if (customField5 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField5);
+		}
+
+		objectOutput.writeLong(lastUpdateDate);
 	}
 
 	public long billIndex;
@@ -343,5 +454,13 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable {
 	public double unpaidAmount;
 	public long payBydate;
 	public boolean sendForAllocation;
+	public boolean isActive;
+	public int referenceBillIndex;
+	public String customField1;
+	public String customField2;
+	public String customField3;
+	public String customField4;
+	public String customField5;
+	public long lastUpdateDate;
 
 }

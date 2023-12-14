@@ -15,13 +15,10 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import org.osgi.service.component.annotations.Component;
-
 
 /**
  * The class CurrencyConverterProcessor extends a request processor to convert currency into the desired currency.
  */
-@Component(service = RequestProcessorAbstract.class)
 public class CurrencyConverterProcessor extends RequestProcessorAbstract
 {
 
@@ -39,7 +36,7 @@ public class CurrencyConverterProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

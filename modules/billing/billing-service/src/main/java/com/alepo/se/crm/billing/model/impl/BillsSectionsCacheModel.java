@@ -62,7 +62,7 @@ public class BillsSectionsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(21);
+		StringBundler sb = new StringBundler(33);
 
 		sb.append("{billSectionIndex=");
 		sb.append(billSectionIndex);
@@ -84,6 +84,18 @@ public class BillsSectionsCacheModel
 		sb.append(glCode);
 		sb.append(", foreignCurrencyCharge=");
 		sb.append(foreignCurrencyCharge);
+		sb.append(", customField1=");
+		sb.append(customField1);
+		sb.append(", customField2=");
+		sb.append(customField2);
+		sb.append(", customField3=");
+		sb.append(customField3);
+		sb.append(", customField4=");
+		sb.append(customField4);
+		sb.append(", customField5=");
+		sb.append(customField5);
+		sb.append(", serviceTransactionIndex=");
+		sb.append(serviceTransactionIndex);
 		sb.append("}");
 
 		return sb.toString();
@@ -111,6 +123,43 @@ public class BillsSectionsCacheModel
 		billsSectionsImpl.setGlCode(glCode);
 		billsSectionsImpl.setForeignCurrencyCharge(foreignCurrencyCharge);
 
+		if (customField1 == null) {
+			billsSectionsImpl.setCustomField1("");
+		}
+		else {
+			billsSectionsImpl.setCustomField1(customField1);
+		}
+
+		if (customField2 == null) {
+			billsSectionsImpl.setCustomField2("");
+		}
+		else {
+			billsSectionsImpl.setCustomField2(customField2);
+		}
+
+		if (customField3 == null) {
+			billsSectionsImpl.setCustomField3("");
+		}
+		else {
+			billsSectionsImpl.setCustomField3(customField3);
+		}
+
+		if (customField4 == null) {
+			billsSectionsImpl.setCustomField4("");
+		}
+		else {
+			billsSectionsImpl.setCustomField4(customField4);
+		}
+
+		if (customField5 == null) {
+			billsSectionsImpl.setCustomField5("");
+		}
+		else {
+			billsSectionsImpl.setCustomField5(customField5);
+		}
+
+		billsSectionsImpl.setServiceTransactionIndex(serviceTransactionIndex);
+
 		billsSectionsImpl.resetOriginalValues();
 
 		return billsSectionsImpl;
@@ -136,6 +185,13 @@ public class BillsSectionsCacheModel
 		glCode = objectInput.readInt();
 
 		foreignCurrencyCharge = objectInput.readFloat();
+		customField1 = objectInput.readUTF();
+		customField2 = objectInput.readUTF();
+		customField3 = objectInput.readUTF();
+		customField4 = objectInput.readUTF();
+		customField5 = objectInput.readUTF();
+
+		serviceTransactionIndex = objectInput.readLong();
 
 		billsSectionsPK = new BillsSectionsPK(billSectionIndex, billIndex);
 	}
@@ -166,6 +222,43 @@ public class BillsSectionsCacheModel
 		objectOutput.writeInt(glCode);
 
 		objectOutput.writeFloat(foreignCurrencyCharge);
+
+		if (customField1 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField1);
+		}
+
+		if (customField2 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField2);
+		}
+
+		if (customField3 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField3);
+		}
+
+		if (customField4 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField4);
+		}
+
+		if (customField5 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(customField5);
+		}
+
+		objectOutput.writeLong(serviceTransactionIndex);
 	}
 
 	public long billSectionIndex;
@@ -178,6 +271,12 @@ public class BillsSectionsCacheModel
 	public String remark;
 	public int glCode;
 	public float foreignCurrencyCharge;
+	public String customField1;
+	public String customField2;
+	public String customField3;
+	public String customField4;
+	public String customField5;
+	public long serviceTransactionIndex;
 	public transient BillsSectionsPK billsSectionsPK;
 
 }

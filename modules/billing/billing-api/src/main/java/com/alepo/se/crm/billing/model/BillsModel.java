@@ -478,4 +478,128 @@ public interface BillsModel extends BaseModel<Bills> {
 	 */
 	public void setSendForAllocation(boolean sendForAllocation);
 
+	/**
+	 * Returns the is active of this bills.
+	 *
+	 * @return the is active of this bills
+	 */
+	public boolean getIsActive();
+
+	/**
+	 * Returns <code>true</code> if this bills is is active.
+	 *
+	 * @return <code>true</code> if this bills is is active; <code>false</code> otherwise
+	 */
+	public boolean isIsActive();
+
+	/**
+	 * Sets whether this bills is is active.
+	 *
+	 * @param isActive the is active of this bills
+	 */
+	public void setIsActive(boolean isActive);
+
+	/**
+	 * Returns the reference bill index of this bills.
+	 *
+	 * @return the reference bill index of this bills
+	 */
+	public int getReferenceBillIndex();
+
+	/**
+	 * Sets the reference bill index of this bills.
+	 *
+	 * @param referenceBillIndex the reference bill index of this bills
+	 */
+	public void setReferenceBillIndex(int referenceBillIndex);
+
+	/**
+	 * Returns the custom field1 of this bills.
+	 *
+	 * @return the custom field1 of this bills
+	 */
+	@AutoEscape
+	public String getCustomField1();
+
+	/**
+	 * Sets the custom field1 of this bills.
+	 *
+	 * @param customField1 the custom field1 of this bills
+	 */
+	public void setCustomField1(String customField1);
+
+	/**
+	 * Returns the custom field2 of this bills.
+	 *
+	 * @return the custom field2 of this bills
+	 */
+	@AutoEscape
+	public String getCustomField2();
+
+	/**
+	 * Sets the custom field2 of this bills.
+	 *
+	 * @param customField2 the custom field2 of this bills
+	 */
+	public void setCustomField2(String customField2);
+
+	/**
+	 * Returns the custom field3 of this bills.
+	 *
+	 * @return the custom field3 of this bills
+	 */
+	@AutoEscape
+	public String getCustomField3();
+
+	/**
+	 * Sets the custom field3 of this bills.
+	 *
+	 * @param customField3 the custom field3 of this bills
+	 */
+	public void setCustomField3(String customField3);
+
+	/**
+	 * Returns the custom field4 of this bills.
+	 *
+	 * @return the custom field4 of this bills
+	 */
+	@AutoEscape
+	public String getCustomField4();
+
+	/**
+	 * Sets the custom field4 of this bills.
+	 *
+	 * @param customField4 the custom field4 of this bills
+	 */
+	public void setCustomField4(String customField4);
+
+	/**
+	 * Returns the custom field5 of this bills.
+	 *
+	 * @return the custom field5 of this bills
+	 */
+	@AutoEscape
+	public String getCustomField5();
+
+	/**
+	 * Sets the custom field5 of this bills.
+	 *
+	 * @param customField5 the custom field5 of this bills
+	 */
+	public void setCustomField5(String customField5);
+
+	/**
+	 * Returns the last update date of this bills.
+	 *
+	 * @return the last update date of this bills
+	 */
+	public Date getLastUpdateDate();
+
+	/**
+	 * Sets the last update date of this bills.
+	 *
+	 * @param lastUpdateDate the last update date of this bills
+	 */
+	public void setLastUpdateDate(Date lastUpdateDate);
+
 }

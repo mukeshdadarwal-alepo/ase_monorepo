@@ -81,21 +81,31 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
 
 
     public Payments postPaymentByInvoice(Payments payment, long invoiceNumber, String loginUserScreenName, String description, String transactionType,
-            String paymentCurrency) throws AlepoRollBackException, SystemException
+            String paymentCurrency, boolean partialInvoicePayment, double partialPaymentAmount) throws AlepoRollBackException, SystemException
     {
         try
         {
             Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, payment.getUserIndex());
-            BillsLocalServiceUtil.checkIfPaymentAlreadyProcessed(bill, payment.getUserIndex());
-            JSONObject convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrencyForBill(payment.getUserIndex(), invoiceNumber,
-                    paymentCurrency);
+            JSONObject convertCurrency = null;
+            if (partialInvoicePayment)
+            {
+                convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrency(partialPaymentAmount, paymentCurrency);
+            }
+            else
+            {
+                BillsLocalServiceUtil.checkIfPaymentAlreadyProcessed(bill, payment.getUserIndex());
+                convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrencyForBill(payment.getUserIndex(), invoiceNumber,
+                        paymentCurrency);
+                payment.setPaymentInfo2(String.valueOf(invoiceNumber));
+            }
             float exchangeRate = Float.valueOf(convertCurrency.getString("exchangeRate"));
             payment.setAmount(Double.valueOf(convertCurrency.getString("totalForeignCurrencyCharge")));
-            payment.setPaymentInfo2(String.valueOf(invoiceNumber));
             payment.setPaymentCurrencyRate(exchangeRate);
+            payment.setPaymentCurrency(paymentCurrency);
             payment = postPayment(payment, loginUserScreenName, description, null, transactionType);
             // code added to store payment number in Bills table.
-            bill.setPaymentNumber((int) payment.getPaymentNumber());
+            bill.setPaymentNumber((int)payment.getPaymentNumber());
+            bill.setUnpaidAmount(partialInvoicePayment ? bill.getUnpaidAmount() - partialPaymentAmount : 0);
             BillsLocalServiceUtil.updateBills(bill);
         }
         catch (AlepoRollBackException aex)
@@ -182,7 +192,7 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
             {
                 if (!"unAllocatedAmount".equalsIgnoreCase(entry.getKey()))
                 {
-                    Bills bill = BillsLocalServiceUtil.getBills(Long.valueOf(entry.getKey()), payment.getUserIndex());
+                    Bills bill = BillsLocalServiceUtil.getBills(new Long(entry.getKey()), payment.getUserIndex());
                     // code added to store payment number in Bills table.
                     bill.setPaymentNumber((int) payment.getPaymentNumber());
                     double unPaidAmount = bill.getUnpaidAmount() - entry.getValue();
@@ -234,13 +244,14 @@ public class PaymentsLocalServiceImpl extends PaymentsLocalServiceBaseImpl
     public Payments getLastPayment(long subscriberIndex)
     {
         DynamicQuery dynamicQuery = PaymentsLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
-        dynamicQuery.add(PropertyFactoryUtil.forName("amount").gt((double) 0));
+        dynamicQuery.add(PropertyFactoryUtil.forName("amount").ne((double) 0));
         dynamicQuery.addOrder(OrderFactoryUtil.desc("createDate")).setLimit(0, 2);
         try
         {
             List<Payments> payments = (List) PaymentsLocalServiceUtil.dynamicQuery(dynamicQuery);
             if (payments != null && payments.size() > 0)
             {
+                // It will return the last payment based on create Date
                 return payments.get(0);
             }
         }

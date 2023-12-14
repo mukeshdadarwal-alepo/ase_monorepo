@@ -16,7 +16,6 @@ package com.alepo.se.crm.billing.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.Payments;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -35,7 +34,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 import java.util.Map;
 
@@ -330,7 +328,8 @@ public interface PaymentsLocalService
 
 	public Payments postPaymentByInvoice(
 			Payments payment, long invoiceNumber, String loginUserScreenName,
-			String description, String transactionType, String paymentCurrency)
+			String description, String transactionType, String paymentCurrency,
+			boolean partialInvoicePayment, double partialPaymentAmount)
 		throws AlepoRollBackException, SystemException;
 
 	public double settleNegativeUnallocatedPayment(

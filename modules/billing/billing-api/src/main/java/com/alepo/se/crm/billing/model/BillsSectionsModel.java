@@ -15,7 +15,6 @@
 package com.alepo.se.crm.billing.model;
 
 import com.alepo.se.crm.billing.service.persistence.BillsSectionsPK;
-
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 
@@ -195,5 +194,94 @@ public interface BillsSectionsModel extends BaseModel<BillsSections> {
 	 * @param foreignCurrencyCharge the foreign currency charge of this bills sections
 	 */
 	public void setForeignCurrencyCharge(float foreignCurrencyCharge);
+
+	/**
+	 * Returns the custom field1 of this bills sections.
+	 *
+	 * @return the custom field1 of this bills sections
+	 */
+	@AutoEscape
+	public String getCustomField1();
+
+	/**
+	 * Sets the custom field1 of this bills sections.
+	 *
+	 * @param customField1 the custom field1 of this bills sections
+	 */
+	public void setCustomField1(String customField1);
+
+	/**
+	 * Returns the custom field2 of this bills sections.
+	 *
+	 * @return the custom field2 of this bills sections
+	 */
+	@AutoEscape
+	public String getCustomField2();
+
+	/**
+	 * Sets the custom field2 of this bills sections.
+	 *
+	 * @param customField2 the custom field2 of this bills sections
+	 */
+	public void setCustomField2(String customField2);
+
+	/**
+	 * Returns the custom field3 of this bills sections.
+	 *
+	 * @return the custom field3 of this bills sections
+	 */
+	@AutoEscape
+	public String getCustomField3();
+
+	/**
+	 * Sets the custom field3 of this bills sections.
+	 *
+	 * @param customField3 the custom field3 of this bills sections
+	 */
+	public void setCustomField3(String customField3);
+
+	/**
+	 * Returns the custom field4 of this bills sections.
+	 *
+	 * @return the custom field4 of this bills sections
+	 */
+	@AutoEscape
+	public String getCustomField4();
+
+	/**
+	 * Sets the custom field4 of this bills sections.
+	 *
+	 * @param customField4 the custom field4 of this bills sections
+	 */
+	public void setCustomField4(String customField4);
+
+	/**
+	 * Returns the custom field5 of this bills sections.
+	 *
+	 * @return the custom field5 of this bills sections
+	 */
+	@AutoEscape
+	public String getCustomField5();
+
+	/**
+	 * Sets the custom field5 of this bills sections.
+	 *
+	 * @param customField5 the custom field5 of this bills sections
+	 */
+	public void setCustomField5(String customField5);
+
+	/**
+	 * Returns the service transaction index of this bills sections.
+	 *
+	 * @return the service transaction index of this bills sections
+	 */
+	public Long getServiceTransactionIndex();
+
+	/**
+	 * Sets the service transaction index of this bills sections.
+	 *
+	 * @param serviceTransactionIndex the service transaction index of this bills sections
+	 */
+	public void setServiceTransactionIndex(Long serviceTransactionIndex);
 
 }

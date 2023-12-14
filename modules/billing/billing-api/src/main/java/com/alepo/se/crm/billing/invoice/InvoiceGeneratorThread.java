@@ -15,8 +15,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.File;
-import java.lang.reflect.Constructor;
-import java.lang.reflect.InvocationTargetException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,7 +82,7 @@ public class InvoiceGeneratorThread extends Thread
         reportContext.setValue("billIndex", bills.getBillIndex());
         reportContext.setValue("design-file", getDesignFile(bills));
         reportContext.setValue("vatPercentage", ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties"));
-        // SER-5198:startInvoiceGenerations path for generating invoices is different
+      //SER-5198:startInvoiceGenerations path for generating invoices is different
         String invoicePath = InvoicePathUtil.getInvoicePath(bills.getCreateDate(), bills.getBillIndex() + "", "invoices");
         File invoiceFilePath = new File(invoicePath);
         reportContext.setValue("outputfileName", invoiceFilePath.getName());
@@ -92,7 +90,7 @@ public class InvoiceGeneratorThread extends Thread
         reportContext.setValue("outputfilePath", invoiceFilePath.getParent() + File.separator);
         // ReportUtil.getInstance().generateReport(reportContext);
         DelegateResponse response = DelegateHandler.getInstance().process(reportContext);
-        if (response.isSucceeded())
+        if (response.getStatusCode() == 0)
         {
             bills.setInvoicePath(invoicePath);
             BillsLocalServiceUtil.updateBills(bills);
@@ -111,9 +109,7 @@ public class InvoiceGeneratorThread extends Thread
         String designFile = "";
         try
         {
-            Class<?> c = Class.forName("com.alepo.se.crm.subscriber.invoice.InvoiceTemplate");
-            Constructor<?> constructor = c.getConstructor();
-            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) constructor.newInstance();
+            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.product.invoice.InvoiceTemplate").newInstance();
             designFile = invoiceTemplateObj.getDesignFile(bills);
         }
         catch (InstantiationException e)
@@ -124,7 +120,7 @@ public class InvoiceGeneratorThread extends Thread
         {
             throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
         }
-        catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalArgumentException | InvocationTargetException e)
+        catch (ClassNotFoundException e)
         {
             throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
         }
@@ -140,7 +136,6 @@ public class InvoiceGeneratorThread extends Thread
         queryStr = queryStr.replace("[startIndex]", Long.toString(this.startIndex));
         queryStr = queryStr.replace("[endIndex]", Long.toString(this.endIndex));
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        // TODO:CRM Fixed compilation Issue To be checked.
         classMap.put("bills", Bills.class);
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);

@@ -38,11 +38,11 @@ import org.osgi.service.component.annotations.Component;
  * @see InstalmentChargeLocalServiceBaseImpl
  */
 @Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.InstalmentCharge",
-	service = AopService.class
+    property = "model.class.name=com.alepo.se.crm.billing.model.InstalmentCharge",
+    service = AopService.class
 )
 public class InstalmentChargeLocalServiceImpl
-	extends InstalmentChargeLocalServiceBaseImpl {
+    extends InstalmentChargeLocalServiceBaseImpl {
     public List<InstalmentCharge> getBalanceSetupFee(long subscriberIndex, long productIndex, long serviceOptionIndex, int chargeType) throws PortalException, SystemException
     {
        return this.instalmentChargePersistence.findByBalanceSetupFee(subscriberIndex, productIndex, serviceOptionIndex, chargeType);

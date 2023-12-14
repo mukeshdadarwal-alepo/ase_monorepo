@@ -71,6 +71,14 @@ public class BillsWrapper
 		attributes.put("unpaidAmount", getUnpaidAmount());
 		attributes.put("payBydate", getPayBydate());
 		attributes.put("sendForAllocation", isSendForAllocation());
+		attributes.put("isActive", isIsActive());
+		attributes.put("referenceBillIndex", getReferenceBillIndex());
+		attributes.put("customField1", getCustomField1());
+		attributes.put("customField2", getCustomField2());
+		attributes.put("customField3", getCustomField3());
+		attributes.put("customField4", getCustomField4());
+		attributes.put("customField5", getCustomField5());
+		attributes.put("lastUpdateDate", getLastUpdateDate());
 
 		return attributes;
 	}
@@ -244,6 +252,55 @@ public class BillsWrapper
 		if (sendForAllocation != null) {
 			setSendForAllocation(sendForAllocation);
 		}
+
+		Boolean isActive = (Boolean)attributes.get("isActive");
+
+		if (isActive != null) {
+			setIsActive(isActive);
+		}
+
+		Integer referenceBillIndex = (Integer)attributes.get(
+			"referenceBillIndex");
+
+		if (referenceBillIndex != null) {
+			setReferenceBillIndex(referenceBillIndex);
+		}
+
+		String customField1 = (String)attributes.get("customField1");
+
+		if (customField1 != null) {
+			setCustomField1(customField1);
+		}
+
+		String customField2 = (String)attributes.get("customField2");
+
+		if (customField2 != null) {
+			setCustomField2(customField2);
+		}
+
+		String customField3 = (String)attributes.get("customField3");
+
+		if (customField3 != null) {
+			setCustomField3(customField3);
+		}
+
+		String customField4 = (String)attributes.get("customField4");
+
+		if (customField4 != null) {
+			setCustomField4(customField4);
+		}
+
+		String customField5 = (String)attributes.get("customField5");
+
+		if (customField5 != null) {
+			setCustomField5(customField5);
+		}
+
+		Date lastUpdateDate = (Date)attributes.get("lastUpdateDate");
+
+		if (lastUpdateDate != null) {
+			setLastUpdateDate(lastUpdateDate);
+		}
 	}
 
 	/**
@@ -309,6 +366,56 @@ public class BillsWrapper
 	@Override
 	public String getCreateDateString() {
 		return model.getCreateDateString();
+	}
+
+	/**
+	 * Returns the custom field1 of this bills.
+	 *
+	 * @return the custom field1 of this bills
+	 */
+	@Override
+	public String getCustomField1() {
+		return model.getCustomField1();
+	}
+
+	/**
+	 * Returns the custom field2 of this bills.
+	 *
+	 * @return the custom field2 of this bills
+	 */
+	@Override
+	public String getCustomField2() {
+		return model.getCustomField2();
+	}
+
+	/**
+	 * Returns the custom field3 of this bills.
+	 *
+	 * @return the custom field3 of this bills
+	 */
+	@Override
+	public String getCustomField3() {
+		return model.getCustomField3();
+	}
+
+	/**
+	 * Returns the custom field4 of this bills.
+	 *
+	 * @return the custom field4 of this bills
+	 */
+	@Override
+	public String getCustomField4() {
+		return model.getCustomField4();
+	}
+
+	/**
+	 * Returns the custom field5 of this bills.
+	 *
+	 * @return the custom field5 of this bills
+	 */
+	@Override
+	public String getCustomField5() {
+		return model.getCustomField5();
 	}
 
 	/**
@@ -412,6 +519,26 @@ public class BillsWrapper
 	}
 
 	/**
+	 * Returns the is active of this bills.
+	 *
+	 * @return the is active of this bills
+	 */
+	@Override
+	public boolean getIsActive() {
+		return model.getIsActive();
+	}
+
+	/**
+	 * Returns the last update date of this bills.
+	 *
+	 * @return the last update date of this bills
+	 */
+	@Override
+	public Date getLastUpdateDate() {
+		return model.getLastUpdateDate();
+	}
+
+	/**
 	 * Returns the pay bydate of this bills.
 	 *
 	 * @return the pay bydate of this bills
@@ -459,6 +586,16 @@ public class BillsWrapper
 	@Override
 	public long getPrimaryKey() {
 		return model.getPrimaryKey();
+	}
+
+	/**
+	 * Returns the reference bill index of this bills.
+	 *
+	 * @return the reference bill index of this bills
+	 */
+	@Override
+	public int getReferenceBillIndex() {
+		return model.getReferenceBillIndex();
 	}
 
 	/**
@@ -587,6 +724,16 @@ public class BillsWrapper
 	}
 
 	/**
+	 * Returns <code>true</code> if this bills is is active.
+	 *
+	 * @return <code>true</code> if this bills is is active; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isIsActive() {
+		return model.isIsActive();
+	}
+
+	/**
 	 * Returns <code>true</code> if this bills is send for allocation.
 	 *
 	 * @return <code>true</code> if this bills is send for allocation; <code>false</code> otherwise
@@ -659,6 +806,56 @@ public class BillsWrapper
 	@Override
 	public void setCreateDate(Date createDate) {
 		model.setCreateDate(createDate);
+	}
+
+	/**
+	 * Sets the custom field1 of this bills.
+	 *
+	 * @param customField1 the custom field1 of this bills
+	 */
+	@Override
+	public void setCustomField1(String customField1) {
+		model.setCustomField1(customField1);
+	}
+
+	/**
+	 * Sets the custom field2 of this bills.
+	 *
+	 * @param customField2 the custom field2 of this bills
+	 */
+	@Override
+	public void setCustomField2(String customField2) {
+		model.setCustomField2(customField2);
+	}
+
+	/**
+	 * Sets the custom field3 of this bills.
+	 *
+	 * @param customField3 the custom field3 of this bills
+	 */
+	@Override
+	public void setCustomField3(String customField3) {
+		model.setCustomField3(customField3);
+	}
+
+	/**
+	 * Sets the custom field4 of this bills.
+	 *
+	 * @param customField4 the custom field4 of this bills
+	 */
+	@Override
+	public void setCustomField4(String customField4) {
+		model.setCustomField4(customField4);
+	}
+
+	/**
+	 * Sets the custom field5 of this bills.
+	 *
+	 * @param customField5 the custom field5 of this bills
+	 */
+	@Override
+	public void setCustomField5(String customField5) {
+		model.setCustomField5(customField5);
 	}
 
 	/**
@@ -764,6 +961,26 @@ public class BillsWrapper
 	}
 
 	/**
+	 * Sets whether this bills is is active.
+	 *
+	 * @param isActive the is active of this bills
+	 */
+	@Override
+	public void setIsActive(boolean isActive) {
+		model.setIsActive(isActive);
+	}
+
+	/**
+	 * Sets the last update date of this bills.
+	 *
+	 * @param lastUpdateDate the last update date of this bills
+	 */
+	@Override
+	public void setLastUpdateDate(Date lastUpdateDate) {
+		model.setLastUpdateDate(lastUpdateDate);
+	}
+
+	/**
 	 * Sets the pay bydate of this bills.
 	 *
 	 * @param payBydate the pay bydate of this bills
@@ -811,6 +1028,16 @@ public class BillsWrapper
 	@Override
 	public void setPrimaryKey(long primaryKey) {
 		model.setPrimaryKey(primaryKey);
+	}
+
+	/**
+	 * Sets the reference bill index of this bills.
+	 *
+	 * @param referenceBillIndex the reference bill index of this bills
+	 */
+	@Override
+	public void setReferenceBillIndex(int referenceBillIndex) {
+		model.setReferenceBillIndex(referenceBillIndex);
 	}
 
 	/**

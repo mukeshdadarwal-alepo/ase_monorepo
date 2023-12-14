@@ -14,8 +14,8 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.model.CashRegister;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -34,7 +34,6 @@ import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
@@ -100,11 +99,12 @@ public interface CashRegisterLocalService
 	 *
 	 * @param cashRegister the cash register
 	 * @return the cash register that was removed
+	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public CashRegister deleteCashRegister(CashRegister cashRegister)
-		throws SystemException;
+		throws AlepoRollBackException, SystemException;
 
 	/**
 	 * Deletes the cash register with the primary key from the database. Also notifies the appropriate model listeners.

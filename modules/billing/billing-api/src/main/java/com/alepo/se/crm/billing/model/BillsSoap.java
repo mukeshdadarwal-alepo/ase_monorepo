@@ -15,7 +15,6 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -64,6 +63,14 @@ public class BillsSoap implements Serializable {
 		soapModel.setUnpaidAmount(model.getUnpaidAmount());
 		soapModel.setPayBydate(model.getPayBydate());
 		soapModel.setSendForAllocation(model.isSendForAllocation());
+		soapModel.setIsActive(model.isIsActive());
+		soapModel.setReferenceBillIndex(model.getReferenceBillIndex());
+		soapModel.setCustomField1(model.getCustomField1());
+		soapModel.setCustomField2(model.getCustomField2());
+		soapModel.setCustomField3(model.getCustomField3());
+		soapModel.setCustomField4(model.getCustomField4());
+		soapModel.setCustomField5(model.getCustomField5());
+		soapModel.setLastUpdateDate(model.getLastUpdateDate());
 
 		return soapModel;
 	}
@@ -360,6 +367,74 @@ public class BillsSoap implements Serializable {
 		_sendForAllocation = sendForAllocation;
 	}
 
+	public boolean getIsActive() {
+		return _isActive;
+	}
+
+	public boolean isIsActive() {
+		return _isActive;
+	}
+
+	public void setIsActive(boolean isActive) {
+		_isActive = isActive;
+	}
+
+	public int getReferenceBillIndex() {
+		return _referenceBillIndex;
+	}
+
+	public void setReferenceBillIndex(int referenceBillIndex) {
+		_referenceBillIndex = referenceBillIndex;
+	}
+
+	public String getCustomField1() {
+		return _customField1;
+	}
+
+	public void setCustomField1(String customField1) {
+		_customField1 = customField1;
+	}
+
+	public String getCustomField2() {
+		return _customField2;
+	}
+
+	public void setCustomField2(String customField2) {
+		_customField2 = customField2;
+	}
+
+	public String getCustomField3() {
+		return _customField3;
+	}
+
+	public void setCustomField3(String customField3) {
+		_customField3 = customField3;
+	}
+
+	public String getCustomField4() {
+		return _customField4;
+	}
+
+	public void setCustomField4(String customField4) {
+		_customField4 = customField4;
+	}
+
+	public String getCustomField5() {
+		return _customField5;
+	}
+
+	public void setCustomField5(String customField5) {
+		_customField5 = customField5;
+	}
+
+	public Date getLastUpdateDate() {
+		return _lastUpdateDate;
+	}
+
+	public void setLastUpdateDate(Date lastUpdateDate) {
+		_lastUpdateDate = lastUpdateDate;
+	}
+
 	private long _billIndex;
 	private int _billType;
 	private long _userIndex;
@@ -387,5 +462,13 @@ public class BillsSoap implements Serializable {
 	private double _unpaidAmount;
 	private Date _payBydate;
 	private boolean _sendForAllocation;
+	private boolean _isActive;
+	private int _referenceBillIndex;
+	private String _customField1;
+	private String _customField2;
+	private String _customField3;
+	private String _customField4;
+	private String _customField5;
+	private Date _lastUpdateDate;
 
 }

@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.billing.service;
 
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 /**
@@ -334,7 +335,9 @@ public class UserAccumulateDaysLocalServiceWrapper
 			logSubscriberAccumulateDays(
 				Long subscriberIndex, String transactionType,
 				String durationOption, String duration, String bankName)
-		throws com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
+		throws com.alepo.se.administrator.exception.
+			NoSuchOperationsEventException,
+			   com.alepo.se.crm.rc.exception.NoSuchBankTypesException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _userAccumulateDaysLocalService.logSubscriberAccumulateDays(

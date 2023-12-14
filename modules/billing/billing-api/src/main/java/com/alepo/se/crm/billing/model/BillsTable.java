@@ -18,7 +18,6 @@ import com.liferay.petra.sql.dsl.Column;
 import com.liferay.petra.sql.dsl.base.BaseTable;
 
 import java.sql.Types;
-
 import java.util.Date;
 
 /**
@@ -95,6 +94,23 @@ public class BillsTable extends BaseTable<BillsTable> {
 		"PayBydate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<BillsTable, Boolean> sendForAllocation = createColumn(
 		"SendForAllocation", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, Boolean> isActive = createColumn(
+		"IsActive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, Integer> referenceBillIndex = createColumn(
+		"ReferenceBillIndex", Integer.class, Types.INTEGER,
+		Column.FLAG_DEFAULT);
+	public final Column<BillsTable, String> customField1 = createColumn(
+		"CustomField1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, String> customField2 = createColumn(
+		"CustomField2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, String> customField3 = createColumn(
+		"CustomField3", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, String> customField4 = createColumn(
+		"CustomField4", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, String> customField5 = createColumn(
+		"CustomField5", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsTable, Date> lastUpdateDate = createColumn(
+		"LastUpdateDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
 	private BillsTable() {
 		super("bills", BillsTable::new);

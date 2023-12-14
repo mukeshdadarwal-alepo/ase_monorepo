@@ -70,7 +70,11 @@ public class BillsSectionsModelImpl
 		{"Type", Types.INTEGER}, {"Charge", Types.FLOAT},
 		{"Info1", Types.INTEGER}, {"Info2", Types.INTEGER},
 		{"Info3", Types.INTEGER}, {"Remark", Types.VARCHAR},
-		{"GLCode", Types.INTEGER}, {"ForeignCurrencyCharge", Types.FLOAT}
+		{"GLCode", Types.INTEGER}, {"ForeignCurrencyCharge", Types.FLOAT},
+		{"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
+		{"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
+		{"CustomField5", Types.VARCHAR},
+		{"ServiceTransactionIndex", Types.BIGINT}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -87,10 +91,16 @@ public class BillsSectionsModelImpl
 		TABLE_COLUMNS_MAP.put("Remark", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("GLCode", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("ForeignCurrencyCharge", Types.FLOAT);
+		TABLE_COLUMNS_MAP.put("CustomField1", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField2", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField3", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField4", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField5", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ServiceTransactionIndex", Types.BIGINT);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table billssections (BillSectionIndex LONG not null,BillIndex INTEGER not null,Type INTEGER,Charge DOUBLE,Info1 INTEGER,Info2 INTEGER,Info3 INTEGER,Remark VARCHAR(75) null,GLCode INTEGER,ForeignCurrencyCharge DOUBLE,primary key (BillSectionIndex, BillIndex))";
+		"create table billssections (BillSectionIndex LONG not null,BillIndex INTEGER not null,Type INTEGER,Charge DOUBLE,Info1 INTEGER,Info2 INTEGER,Info3 INTEGER,Remark VARCHAR(75) null,GLCode INTEGER,ForeignCurrencyCharge DOUBLE,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,ServiceTransactionIndex LONG,primary key (BillSectionIndex, BillIndex))";
 
 	public static final String TABLE_SQL_DROP = "drop table billssections";
 
@@ -159,6 +169,13 @@ public class BillsSectionsModelImpl
 		model.setRemark(soapModel.getRemark());
 		model.setGlCode(soapModel.getGlCode());
 		model.setForeignCurrencyCharge(soapModel.getForeignCurrencyCharge());
+		model.setCustomField1(soapModel.getCustomField1());
+		model.setCustomField2(soapModel.getCustomField2());
+		model.setCustomField3(soapModel.getCustomField3());
+		model.setCustomField4(soapModel.getCustomField4());
+		model.setCustomField5(soapModel.getCustomField5());
+		model.setServiceTransactionIndex(
+			soapModel.getServiceTransactionIndex());
 
 		return model;
 	}
@@ -354,6 +371,38 @@ public class BillsSectionsModelImpl
 			"foreignCurrencyCharge",
 			(BiConsumer<BillsSections, Float>)
 				BillsSections::setForeignCurrencyCharge);
+		attributeGetterFunctions.put(
+			"customField1", BillsSections::getCustomField1);
+		attributeSetterBiConsumers.put(
+			"customField1",
+			(BiConsumer<BillsSections, String>)BillsSections::setCustomField1);
+		attributeGetterFunctions.put(
+			"customField2", BillsSections::getCustomField2);
+		attributeSetterBiConsumers.put(
+			"customField2",
+			(BiConsumer<BillsSections, String>)BillsSections::setCustomField2);
+		attributeGetterFunctions.put(
+			"customField3", BillsSections::getCustomField3);
+		attributeSetterBiConsumers.put(
+			"customField3",
+			(BiConsumer<BillsSections, String>)BillsSections::setCustomField3);
+		attributeGetterFunctions.put(
+			"customField4", BillsSections::getCustomField4);
+		attributeSetterBiConsumers.put(
+			"customField4",
+			(BiConsumer<BillsSections, String>)BillsSections::setCustomField4);
+		attributeGetterFunctions.put(
+			"customField5", BillsSections::getCustomField5);
+		attributeSetterBiConsumers.put(
+			"customField5",
+			(BiConsumer<BillsSections, String>)BillsSections::setCustomField5);
+		attributeGetterFunctions.put(
+			"serviceTransactionIndex",
+			BillsSections::getServiceTransactionIndex);
+		attributeSetterBiConsumers.put(
+			"serviceTransactionIndex",
+			(BiConsumer<BillsSections, Long>)
+				BillsSections::setServiceTransactionIndex);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -516,6 +565,121 @@ public class BillsSectionsModelImpl
 		_foreignCurrencyCharge = foreignCurrencyCharge;
 	}
 
+	@JSON
+	@Override
+	public String getCustomField1() {
+		if (_customField1 == null) {
+			return "";
+		}
+		else {
+			return _customField1;
+		}
+	}
+
+	@Override
+	public void setCustomField1(String customField1) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField1 = customField1;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField2() {
+		if (_customField2 == null) {
+			return "";
+		}
+		else {
+			return _customField2;
+		}
+	}
+
+	@Override
+	public void setCustomField2(String customField2) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField2 = customField2;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField3() {
+		if (_customField3 == null) {
+			return "";
+		}
+		else {
+			return _customField3;
+		}
+	}
+
+	@Override
+	public void setCustomField3(String customField3) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField3 = customField3;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField4() {
+		if (_customField4 == null) {
+			return "";
+		}
+		else {
+			return _customField4;
+		}
+	}
+
+	@Override
+	public void setCustomField4(String customField4) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField4 = customField4;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField5() {
+		if (_customField5 == null) {
+			return "";
+		}
+		else {
+			return _customField5;
+		}
+	}
+
+	@Override
+	public void setCustomField5(String customField5) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField5 = customField5;
+	}
+
+	@JSON
+	@Override
+	public Long getServiceTransactionIndex() {
+		return _serviceTransactionIndex;
+	}
+
+	@Override
+	public void setServiceTransactionIndex(Long serviceTransactionIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_serviceTransactionIndex = serviceTransactionIndex;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -567,6 +731,13 @@ public class BillsSectionsModelImpl
 		billsSectionsImpl.setRemark(getRemark());
 		billsSectionsImpl.setGlCode(getGlCode());
 		billsSectionsImpl.setForeignCurrencyCharge(getForeignCurrencyCharge());
+		billsSectionsImpl.setCustomField1(getCustomField1());
+		billsSectionsImpl.setCustomField2(getCustomField2());
+		billsSectionsImpl.setCustomField3(getCustomField3());
+		billsSectionsImpl.setCustomField4(getCustomField4());
+		billsSectionsImpl.setCustomField5(getCustomField5());
+		billsSectionsImpl.setServiceTransactionIndex(
+			getServiceTransactionIndex());
 
 		billsSectionsImpl.resetOriginalValues();
 
@@ -666,6 +837,53 @@ public class BillsSectionsModelImpl
 		billsSectionsCacheModel.foreignCurrencyCharge =
 			getForeignCurrencyCharge();
 
+		billsSectionsCacheModel.customField1 = getCustomField1();
+
+		String customField1 = billsSectionsCacheModel.customField1;
+
+		if ((customField1 != null) && (customField1.length() == 0)) {
+			billsSectionsCacheModel.customField1 = null;
+		}
+
+		billsSectionsCacheModel.customField2 = getCustomField2();
+
+		String customField2 = billsSectionsCacheModel.customField2;
+
+		if ((customField2 != null) && (customField2.length() == 0)) {
+			billsSectionsCacheModel.customField2 = null;
+		}
+
+		billsSectionsCacheModel.customField3 = getCustomField3();
+
+		String customField3 = billsSectionsCacheModel.customField3;
+
+		if ((customField3 != null) && (customField3.length() == 0)) {
+			billsSectionsCacheModel.customField3 = null;
+		}
+
+		billsSectionsCacheModel.customField4 = getCustomField4();
+
+		String customField4 = billsSectionsCacheModel.customField4;
+
+		if ((customField4 != null) && (customField4.length() == 0)) {
+			billsSectionsCacheModel.customField4 = null;
+		}
+
+		billsSectionsCacheModel.customField5 = getCustomField5();
+
+		String customField5 = billsSectionsCacheModel.customField5;
+
+		if ((customField5 != null) && (customField5.length() == 0)) {
+			billsSectionsCacheModel.customField5 = null;
+		}
+
+		Long serviceTransactionIndex = getServiceTransactionIndex();
+
+		if (serviceTransactionIndex != null) {
+			billsSectionsCacheModel.serviceTransactionIndex =
+				serviceTransactionIndex;
+		}
+
 		return billsSectionsCacheModel;
 	}
 
@@ -749,6 +967,12 @@ public class BillsSectionsModelImpl
 	private String _remark;
 	private int _glCode;
 	private float _foreignCurrencyCharge;
+	private String _customField1;
+	private String _customField2;
+	private String _customField3;
+	private String _customField4;
+	private String _customField5;
+	private Long _serviceTransactionIndex;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -790,6 +1014,13 @@ public class BillsSectionsModelImpl
 		_columnOriginalValues.put("GLCode", _glCode);
 		_columnOriginalValues.put(
 			"ForeignCurrencyCharge", _foreignCurrencyCharge);
+		_columnOriginalValues.put("CustomField1", _customField1);
+		_columnOriginalValues.put("CustomField2", _customField2);
+		_columnOriginalValues.put("CustomField3", _customField3);
+		_columnOriginalValues.put("CustomField4", _customField4);
+		_columnOriginalValues.put("CustomField5", _customField5);
+		_columnOriginalValues.put(
+			"ServiceTransactionIndex", _serviceTransactionIndex);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -807,6 +1038,13 @@ public class BillsSectionsModelImpl
 		attributeNames.put("Remark", "remark");
 		attributeNames.put("GLCode", "glCode");
 		attributeNames.put("ForeignCurrencyCharge", "foreignCurrencyCharge");
+		attributeNames.put("CustomField1", "customField1");
+		attributeNames.put("CustomField2", "customField2");
+		attributeNames.put("CustomField3", "customField3");
+		attributeNames.put("CustomField4", "customField4");
+		attributeNames.put("CustomField5", "customField5");
+		attributeNames.put(
+			"ServiceTransactionIndex", "serviceTransactionIndex");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -841,6 +1079,18 @@ public class BillsSectionsModelImpl
 		columnBitmasks.put("GLCode", 256L);
 
 		columnBitmasks.put("ForeignCurrencyCharge", 512L);
+
+		columnBitmasks.put("CustomField1", 1024L);
+
+		columnBitmasks.put("CustomField2", 2048L);
+
+		columnBitmasks.put("CustomField3", 4096L);
+
+		columnBitmasks.put("CustomField4", 8192L);
+
+		columnBitmasks.put("CustomField5", 16384L);
+
+		columnBitmasks.put("ServiceTransactionIndex", 32768L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -47,4 +47,4 @@ public class BillsImpl extends BillsBaseImpl {
 		return currencySymbol + " " + df.format(getTotal());
 
 	}
-}
+}

@@ -16,7 +16,6 @@ package com.alepo.se.crm.billing.service.persistence;
 
 import com.alepo.se.crm.billing.exception.NoSuchPaymentAllocationException;
 import com.alepo.se.crm.billing.model.PaymentAllocation;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

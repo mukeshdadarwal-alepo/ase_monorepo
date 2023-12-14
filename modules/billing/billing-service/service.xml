@@ -107,6 +107,14 @@
 		<column name="unpaidAmount" type="double" db-name="UnpaidAmount"></column>
 		<column name="payBydate" type="Date" db-name="PayBydate" />
 		<column name="sendForAllocation" type="boolean" db-name="SendForAllocation" />
+		<column name="isActive" type="boolean" db-name="IsActive" />
+		<column name="referenceBillIndex" type="int" db-name="ReferenceBillIndex" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
 		<order>
 			<order-column name="createDate" order-by="asc" />
 		</order>
@@ -120,6 +128,7 @@
 		<finder return-type="Collection" name="UnPaidAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unpaidAmount" comparator="&gt;"/>
+			<finder-column name="isActive" />
 		</finder>
 	</entity>
 	<entity name="BillsSections" table="billssections"
@@ -135,8 +144,13 @@
 		<column name="infoThree" type="int" db-name="Info3" />
 		<column name="remark" type="String" db-name="Remark" />
 		<column name="glCode" type="int" db-name="GLCode" />
-		<column name="foreignCurrencyCharge" type="float"
-			db-name="ForeignCurrencyCharge" />
+		<column name="foreignCurrencyCharge" type="float" db-name="ForeignCurrencyCharge" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="CustomField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="serviceTransactionIndex" type="Long" db-name="ServiceTransactionIndex" />
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">

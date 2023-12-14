@@ -53,6 +53,20 @@ public class BillsSectionsTable extends BaseTable<BillsSectionsTable> {
 		createColumn(
 			"ForeignCurrencyCharge", Float.class, Types.FLOAT,
 			Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, String> customField1 = createColumn(
+		"CustomField1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, String> customField2 = createColumn(
+		"CustomField2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, String> customField3 = createColumn(
+		"CustomField3", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, String> customField4 = createColumn(
+		"CustomField4", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, String> customField5 = createColumn(
+		"CustomField5", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BillsSectionsTable, Long> serviceTransactionIndex =
+		createColumn(
+			"ServiceTransactionIndex", Long.class, Types.BIGINT,
+			Column.FLAG_DEFAULT);
 
 	private BillsSectionsTable() {
 		super("billssections", BillsSectionsTable::new);

@@ -49,8 +49,8 @@ import org.osgi.service.component.annotations.Component;
  * @see BillsLocalServiceBaseImpl
  */
 @Component(
-	property = "model.class.name=com.alepo.se.crm.billing.model.Bills",
-	service = AopService.class
+    property = "model.class.name=com.alepo.se.crm.billing.model.Bills",
+    service = AopService.class
 )
 public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl {
 
@@ -155,6 +155,6 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl {
     
     public List<Bills> getUnPaidBills(long subscriberIndex) throws SystemException
     {
-        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d);
+        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, true);
     }
 }
