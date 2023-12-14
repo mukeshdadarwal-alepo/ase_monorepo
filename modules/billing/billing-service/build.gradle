@@ -56,6 +56,7 @@ configurations {
     ajc
 }
 dependencies {
+	compile project(":modules:billing:billing-api")
 	compile project(":modules:administrator:administrator-api")
 	compile project(":modules:rating-charging:rating-charging-api")
 	compile project(":modules:product-catalog:product-catalog-api")
