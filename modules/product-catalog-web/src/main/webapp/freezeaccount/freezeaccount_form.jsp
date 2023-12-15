@@ -80,6 +80,20 @@
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
+				    <alepo-core:div class="col-md-6 pb-2" dependson="active">
+				        <alepo-core:div class="row pt-4">
+				        	<c:choose>
+				                <c:when test="${recordId!=0}">
+				                    <alepo-core:check name="active" checked="${freezeAccountPolicy.active eq true}"/>
+				                </c:when>
+				                <c:otherwise>
+				                    <alepo-core:check name="active" checked="true"/>
+				                </c:otherwise>
+				            </c:choose>
+				            <label><alepo-core:message key="ACTIVE"/></label>
+				        </alepo-core:div>
+				    </alepo-core:div>
+				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="description">
 				        <alepo-core:div class="row">
 				            <alepo-core:span class="description">
@@ -174,14 +188,13 @@
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
-				    <!--TODO:REPLACE-START-->
-					<alepo-core:tr dependson="freezeFeePerBillingCycle">
-						<alepo-core:td>
+				    <alepo-core:div class="col-md-6 pb-2" dependson="freezeFeePerBillingCycle">
+						<alepo-core:div class="row">
 							<alepo-core:span class="freezeFeePerBillingCycle">
 								<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
 							</alepo-core:span>
-						</alepo-core:td>
-						<alepo-core:td style="display: inline-block; margin-right: 4em;">
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<c:choose>
 								<c:when test="${recordId!=0}">
 									<alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.freezeFeePerBillingCycle}"/>
@@ -191,37 +204,16 @@
 								</c:otherwise>
 							</c:choose>
 							<alepo-core:span><b>&nbsp;${currencySymbol}</b></alepo-core:span>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<!--TODO:REPLACE-START-->
-
-				    
-				</alepo-core:div>
-
-				<alepo-core:div class="row px-4 taglib-search-iterator">
-				    
-					<alepo-core:div class="col-md-6 pb-2" dependson="active">
-				        <alepo-core:div class="row pt-4">
-				        	<c:choose>
-				                <c:when test="${recordId!=0}">
-				                    <alepo-core:check name="active" checked="${freezeAccountPolicy.active eq true}"/>
-				                </c:when>
-				                <c:otherwise>
-				                    <alepo-core:check name="active" checked="true"/>
-				                </c:otherwise>
-				            </c:choose>
-				            <label><alepo-core:message key="ACTIVE"/></label>
-				        </alepo-core:div>
-				    </alepo-core:div>
-
-					<!--TODO:REPLACE-START-->
-							<alepo-core:tr dependson="fixedFreezeFee">
-								<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					
+					<alepo-core:div class="col-md-6 pb-2" dependson="fixedFreezeFee">
+								<alepo-core:div class="row">
 									<alepo-core:span class="fixedFreezeFee">
 										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td style="display: inline-block; margin-right: 4em;">
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
 											<alepo-core:input name="fixedFreezeFee" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.fixedFreezeFee}"/>
@@ -231,16 +223,16 @@
 										</c:otherwise>
 									</c:choose>
 									<alepo-core:span><b>&nbsp;${currencySymbol}</b></alepo-core:span>
-								</alepo-core:td>
-							</alepo-core:tr>
-							
-							<alepo-core:tr dependson="glCodeForFixedFreezeFee">
-								<alepo-core:td>
+								</alepo-core:div>
+					</alepo-core:div>
+					
+					<alepo-core:div class="col-md-6 pb-2" dependson="glCodeForFixedFreezeFee">
+								<alepo-core:div class="row">
 									<alepo-core:span class="glCodeForFixedFreezeFee">
 										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_GLCODEFORFIXEDFREEZEFEE" dependson="glCodeForFixedFreezeFee"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td style="display: inline-block; margin-right: 4em;">
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
 											<alepo-core:select name="glCodeForFixedFreezeFee">
@@ -258,14 +250,9 @@
 											</alepo-core:select>
 										</c:otherwise>
 									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
-
-				    <!--TODO:REPLACE-START-->
-
-
+								</alepo-core:div>
+					</alepo-core:div>
 				</alepo-core:div>
-
 			</alepo-core:div>
 
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
