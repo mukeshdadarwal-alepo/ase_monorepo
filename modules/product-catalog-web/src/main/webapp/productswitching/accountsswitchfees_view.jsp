@@ -43,7 +43,7 @@ var planMap = new Object();
 	          table.a.accountsSwitchFeesIndex,
 	          link,
 			  table.sourcePlan.planName@SourcePlan,
-			  table.destPlan.planIndex@DestPlan,
+			  table.destPlan.planName@DestPlan,
 			  table.a.charge,
 			  table.a.adminImmediate,
 			  table.a.adminPeriodEnd,
