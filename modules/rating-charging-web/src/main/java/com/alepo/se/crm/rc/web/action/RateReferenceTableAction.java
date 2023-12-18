@@ -6,7 +6,13 @@ import com.alepo.se.administrator.processor.ajax.GenericAjaxProcessor;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.rc.constants.RatingErrorKeys;
+import com.alepo.se.crm.rc.model.RateReferenceTables;
 import com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
@@ -14,6 +20,8 @@ import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.lang.reflect.Method;
+import java.util.Map;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletContext;
@@ -47,34 +55,78 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
         ActionResponseClass actionResponseClass = new ActionResponseClass(0, "Contet Rate imported successfully!");
         String existingReferenceTableName = "";
         String referenceTableName = "";
+        String description="";
         try
         {
             RateReferenceTableImportHelper helperInstance = RateReferenceTableImportHelper.getInstance();
             existingReferenceTableName = GetterUtil.getString(req.getParameter("existingReferenceTableName"), "");
             referenceTableName = GetterUtil.getString(req.getParameter("referenceTableName"), "");
+            description = GetterUtil.getString(req.getParameter("description"), "");
             if (StringUtils.isNotEmpty(existingReferenceTableName))
             {
                 actionResponseClass = helperInstance.importData(req, existingReferenceTableName);
             }
             else
             {
-                ActionResponseClass processCreateResponse = super.processCreate(req, entity);
-                if (processCreateResponse.getStatusCode() == 0)
+                RateReferenceTables entityImplObj;
+            	processUniqueCheck(req, entity);
+            	try
                 {
-                    //
-                    logger.info("Table name added in ratereferencetables");
-                    //
-                    helperInstance.createContentRateTable(referenceTableName);
-                    logger.info("New table named " + referenceTableName + " created in DB.");
-                    if (null != req.getParameter("existingDataFile") && !req.getParameter("existingDataFile").equals(""))
+                    entityImplObj = (RateReferenceTables) UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
+                    Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
+                    if (entityImplObj.getDescription().split(",").length > 0 && entityImplObj.getReferenceTableName().split(",").length > 0 )
+    	            {
+    	                String desc = entityImplObj.getDescription().toString();
+    	                String[] descList = desc.split(",");
+    	                String name1 = descList[0];
+    	                entityImplObj.setDescription(name1);
+    	                
+    	                String name = entityImplObj.getReferenceTableName().toString();
+    	                String[] namesList = name.split(",");
+    	                String name2 = namesList[0];
+    	                entityImplObj.setReferenceTableName(name2);
+    	                req.setAttribute("description", entityImplObj.getDescription());
+    	                logger.info("Desc:"+entityImplObj.getDescription());
+    	                req.setAttribute("referenceTableName", entityImplObj.getReferenceTableName());
+    	                logger.info("referenceTableName"+entityImplObj.getReferenceTableName());
+    	            }                    
+                   
+                    if (ParamUtil.get(req, "generatePrimaryKey", false))
                     {
-                        actionResponseClass = helperInstance.importData(req, referenceTableName);
+                        logger.debug("generatePrimaryKey is set to true using counterLocalService");
+                        Map<String, Method> methods = AjaxHelper.getSetterMethods(entity);
+                        Method pkMethod = methods.get(StringPoolExt.PRIMARYKEY);
+                        pkMethod.invoke(entityImplObj, CounterLocalServiceUtil.increment(entity.getName()));
+                    }
+                    Method method = entityUtilClass.getMethod(StringPoolExt.ADD + entity.getSimpleName(), entity);
+                    logger.debug("Adding New Entry: " + entityImplObj);
+                    method.invoke(null, entityImplObj);
+                    AlepoCustomException ae = new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_SUCCESS);
+                    ActionResponseClass processCreateResponse= new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage(), entityImplObj);
+                    if (processCreateResponse.getStatusCode() == 0)
+                    {
+                        logger.info("Table name added in ratereferencetables");
+                        helperInstance.createContentRateTable(referenceTableName);
+                        logger.info("New table named " + referenceTableName + " created in DB.");
+                        if (StringUtils.isEmpty(existingReferenceTableName))
+                        {
+                            actionResponseClass = helperInstance.importData(req, referenceTableName);
+                        }
+                    }
+                    else
+                    {
+                    	actionResponseClass=processCreateResponse;
                     }
                 }
-                else
+                catch (AlepoCustomException exception)
                 {
-                    actionResponseClass = processCreateResponse;
+                    throw exception;
                 }
+                catch (Exception exception)
+                {
+                    throw new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_UNKNOWN_ERROR, exception);
+                }
+            	
             }
         }
         catch (SystemException e)
