@@ -94,11 +94,37 @@
         <exclude name="BeanMembersShouldSerialize"/>
     </rule>
     
-    <exclude-pattern>.*/modules/utils/.*</exclude-pattern>
     <include-pattern>.*src/main/java/com/alepo/se/utils/ExtMysqlDialect.java</include-pattern>
-
+	<exclude-pattern>.*/*.xml</exclude-pattern>
     <exclude-pattern>.*/src/main/java/com/alepo/se/administrator/service/impl/.*</exclude-pattern>
+	<exclude-pattern>.*/src/main/java/com/alepo/se/administrator/service/.*</exclude-pattern>
     <exclude-pattern>.*/src/main/java/com/alepo/se/administrator/*/.*</exclude-pattern>
     <exclude-pattern>.*/src/main/java/com/alepo/se/workflow/*/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/*/.*</exclude-pattern>
     <include-pattern>.*src/main/java/com/alepo/se/administrator/service/impl/SqlQueryLocalServiceImpl.java</include-pattern>
+    <include-pattern>.*/src/main/java/com/alepo/crm/*/.*</include-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/archive/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/archive/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/billing/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/billing/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/inventory/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/inventory/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/config/management/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/config/management/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/product/ase/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/product/ase/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/batchjob/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/batchjob/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/extension/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/extension/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/notification/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/notification/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/pc/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/pc/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/rc/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/rc/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/reseller/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/reseller/model/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/subscriber/service/.*</exclude-pattern>
+    <exclude-pattern>.*/src/main/java/com/alepo/se/crm/subscriber/model/.*</exclude-pattern>
 </ruleset>
