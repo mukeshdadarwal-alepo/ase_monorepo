@@ -44,13 +44,16 @@
 		ctxPath = "";
 	}
 
-	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+			themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL.setWindowState(LiferayWindowState.NORMAL);
 
-	PortletURL actionURL = renderResponse.createActionURL();
+	PortletURL actionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL.setWindowState(WindowState.NORMAL);
 
-	PortletURL actionURL2 = renderResponse.createActionURL();
+	PortletURL actionURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURL2.setWindowState(WindowState.NORMAL);
 
 	String plns = "";

@@ -202,6 +202,6 @@
 		return returnCloneURL(row['subSystemIndex'] + ','+ row['configGroup'] + ','+ row['configKey'],'Clone');
 	</fnrender>
 	<rowGroupingJS columnName="configGroup">
-			return group +' ('+rows.count()+')' + '<a href="javascript:;;" style="float:right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-regular fa-pen-to-square"></i></a>' ;
+			return group +' ('+rows.count()+')' + '<a href="javascript:;;" class="edit-icon" style="float: right;" onclick="return updateGroup('+"'"+group+"'"+')"><i class="fa-regular fa-pen-to-square"></i></a>' ;
 	</rowGroupingJS>
 </alepo-datatable:datatable>	

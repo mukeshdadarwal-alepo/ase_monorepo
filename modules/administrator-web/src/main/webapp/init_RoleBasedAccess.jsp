@@ -23,14 +23,8 @@
     {
         search.put("recId", new ArrayList());
     }
-    String sourcePage =  ParamUtil.getString(request, "sourcePage","");
-	String portletResource = ParamUtil.getString(request, "portletResource","");
-	
-    String portletNameVar = portletResource;
-	if(!"op-permission".equalsIgnoreCase(sourcePage)){
-	    portletNameVar = portletResource + "5231";
-	}
-	portletMapClass = FetchRoles.getPortletMapClass(portletNameVar, request, user);
+    String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
+	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = portletMapClass.getRoleMap();
     
 %>
