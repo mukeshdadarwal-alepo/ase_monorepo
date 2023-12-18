@@ -55,13 +55,11 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
         ActionResponseClass actionResponseClass = new ActionResponseClass(0, "Contet Rate imported successfully!");
         String existingReferenceTableName = "";
         String referenceTableName = "";
-        String description="";
         try
         {
             RateReferenceTableImportHelper helperInstance = RateReferenceTableImportHelper.getInstance();
             existingReferenceTableName = GetterUtil.getString(req.getParameter("existingReferenceTableName"), "");
             referenceTableName = GetterUtil.getString(req.getParameter("referenceTableName"), "");
-            description = GetterUtil.getString(req.getParameter("description"), "");
             if (StringUtils.isNotEmpty(existingReferenceTableName))
             {
                 actionResponseClass = helperInstance.importData(req, existingReferenceTableName);
