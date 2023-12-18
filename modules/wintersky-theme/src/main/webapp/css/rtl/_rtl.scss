@@ -98,3 +98,11 @@
 .rtl .badge-item-expand{
 	min-width:1rem;
 }
+    
+.rtl label.error {
+    direction: ltr; 
+}
+
+.rtl .edit-icon {
+    float: left !important; 
+}
