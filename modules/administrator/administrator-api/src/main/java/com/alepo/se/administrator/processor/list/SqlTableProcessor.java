@@ -346,7 +346,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         catch (AlepoCustomException alepoCustomException)
         {
             logger_.error(alepoCustomException.getMessage());
-            logger_.debug(alepoCustomException);
+            logger_.debug(alepoCustomException.getCause());
             delegateResponse.setStatus(alepoCustomException);
         }
         catch (Throwable th)
@@ -445,6 +445,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                         logger_.trace("date element appending to_date , as db detected is oracle");
                         try
                         {
+                            if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
+                            {
+                                actualValue = actualValue + " 23:59:59";
+                            }
                             actualValue = AjaxHelper.getDbDateFormat(actualValue);
                         }
                         catch (AlepoCustomException e1)

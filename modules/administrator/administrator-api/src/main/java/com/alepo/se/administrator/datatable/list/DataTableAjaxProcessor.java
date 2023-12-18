@@ -97,6 +97,10 @@ public class DataTableAjaxProcessor
     public JSONObject processRequest(HttpServletRequest request, String queryId)
     {
         JSONObject result = new JSONObject();
+        result.put("data", new JSONArray());
+        result.put("recordsTotal", 0);
+        result.put("recordsFiltered", 0);
+        result.put("draw", ParamUtil.getInteger(request, "draw"));
         DataTableRequest dataTableRequest = new DataTableRequest(request);
         PaginationCriteria pagination = dataTableRequest.getPaginationRequest();
         try
@@ -105,6 +109,11 @@ public class DataTableAjaxProcessor
             if (StringUtils.isEmpty(query))
             {
                 logger.error("No Query Found for QueryId : " + queryId);
+                return result;
+            }
+            else if (ParamUtil.getBoolean(request, "RESTRICT"))
+            {
+                logger.error("Date range restriction applied! ");
                 return result;
             }
             List<String> sColumns = dataTableRequest.getColumns().stream().map(DataTableColumnSpecs::getName).collect(Collectors.toList());
