@@ -20,6 +20,12 @@
     {
         auditResourceURL.setParameter("appFilter", appFilter);
     }
+  //STCUP-1381: If limit is blank then restriction will not get applied.
+    String limit = " ";
+    int configuredLimit  = GetterUtil.getInteger(ConfUtil.get("ActionListRecordLimit"), 0);
+    if(configuredLimit  >0 ){
+        limit = "table.actionLog.actionTime:"+configuredLimit ;
+    }
 %>
 <script type="text/javascript">
 function addDetailLink(id){
@@ -40,7 +46,7 @@ function addHistoryLink(id){
 
 jQuery(document).ready(function() {
 	// Options displayed in comma-separated list	
-	//$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	//var searchFileds = validateAndGetSearchData('oTableAuditTrail-search','actionTimeFromCheck','actionTimeToCheck','10');
 });
 
@@ -73,7 +79,7 @@ jQuery(document).ready(function() {
 		deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false"
 		defaultDate="0"
 		dataColumnToAddDefaultDateSerach="table.actionLog.actionTime"
-		dateRangeRestriction="table.actionLog.actionTime:10">
+		dateRangeRestriction="<%=limit%>">
 		
 		<searchColumnValues columnName="table.actionLog.operation">      
 			[multiselect]=All,1=Add,2=Update,3=Delete,4=Transfer
