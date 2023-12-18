@@ -115,6 +115,8 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.Date').removeClass('Date').addClass('dateTime');
 	jQuery('#toDate').addClass('dateTime toDate');
 	jQuery('#fromDate').addClass('dateTime fromDate');
+	
+	var calendarDateFormat = "dd-M-yy";
 	jQuery(".dateTime").datetimepicker({
 		showButtonPanel: true,
 		//buttonImage: "/o/alepo-theme/images/ase/calendar.png",
