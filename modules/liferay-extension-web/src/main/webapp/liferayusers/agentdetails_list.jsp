@@ -158,11 +158,25 @@
 	}
 	
 	function pushfunction(formId, data){
+		var appFilter = '';
     	<% if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)){ %>
-			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>;
+    		appFilter="table.SYSTEMUSEREXTENDED.affiliateIndex:"+ <%=affiliateIndex%>;
 		<% }else {%>
-			  data['appFilter']="table.SYSTEMUSEREXTENDED.affiliateIndex:0";
+			appFilter="table.SYSTEMUSEREXTENDED.affiliateIndex:0";
 		<% } %>
+
+		var roleVal = $("[searchcondition='ROLE__ROLEID']").val();
+		if(roleVal=="" || roleVal=="-1"){
+			$("[name='table.role_.roleId_Check']").attr('checked','checked');
+			$(".selectAll").attr('checked','checked');
+			var $inputElements = $("[name='table.role_.roleId_Check']");
+			roleVal = $inputElements.map(function() {
+			  return $(this).val();
+			}).get().join('@');
+			roleVal = (roleVal == "")?"-1":roleVal;
+			appFilter = appFilter + ",table.role_.roleId:("+roleVal+"):in";
+		}
+		data['appFilter'] = appFilter;
 	}
 	
 	function openImportUsersPopup(){
