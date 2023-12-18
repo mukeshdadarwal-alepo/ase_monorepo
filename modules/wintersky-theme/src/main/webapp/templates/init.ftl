@@ -39,6 +39,7 @@
 	company_logo_height = theme_display.getCompanyLogoHeight()
 	company_logo_width = theme_display.getCompanyLogoWidth()
 	company_url = theme_display.getURLHome()
+	current_url = theme_display.getURLCurrent()
 />
 
 <#if !request.isRequestedSessionIdFromCookie()>
