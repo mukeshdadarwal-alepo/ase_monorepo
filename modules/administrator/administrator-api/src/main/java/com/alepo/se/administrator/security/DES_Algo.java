@@ -113,7 +113,7 @@ public class DES_Algo extends EncoderAlgo
         }
         catch (Exception e)
         {
-            LogFactoryUtil.getLog(DES_Algo.class).error(e);
+            LogFactoryUtil.getLog(DES_Algo.class).error(e.getMessage());
             return null;
         }
     }
