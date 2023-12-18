@@ -123,7 +123,7 @@ var keyfieldindex = 0;
 			</alepo-core:div>
 		</alepo-core:div>
 		
-		<alepo-core:div class="taglib-search-iterator" style="height: 380px;overflow-y: scroll;">
+		<alepo-core:div class="taglib-search-iterator" style="height: 330px;overflow-y: scroll;">
 			  <alepo-core:div style="display: none;">
 			        <alepo-core:div>
 			            <label><liferay-ui:message key="COMMAND" /> <font color="red">*</font></label>

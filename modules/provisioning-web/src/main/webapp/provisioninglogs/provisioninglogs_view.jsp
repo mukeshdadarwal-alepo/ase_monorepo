@@ -32,6 +32,12 @@
 	actionURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
 	actionURL.setParameter("CMD", "provisioningCommandExecute");
 	actionURL.setParameter("bulkrecords", "true");
+	//STCUP-1390: If limit is blank then restriction will not get applied.
+	String limit = " ";
+	int configuredLimit  = GetterUtil.getInteger(ConfUtil.get("ProvisioningListRecordLimit"), 0);
+	if(configuredLimit  >0 ){
+	    limit = "table.ProvisioningLogs.dateOfProvisioning:"+configuredLimit ;
+	}
 %>
 <script type="text/javascript">
 	
@@ -44,7 +50,7 @@
 			url = url.replace("provisionigDate", dateOfProvisioning);
 			url = url.replace("userIndex", userIndex);
 		}
-		modalPopup("<%=title%>",url, 600, 630);
+		modalPopup("<%=title%>",url, 600, 580);
 		return false;
 	}
 	function provisioningStatus(data)
@@ -135,23 +141,42 @@
 		table.ProvisioningLogs.operationName,
 		table.ProvisioningLogs.jobName,
 		table.ProvisioningLogs.command,
+		table.ProvisioningLogs.command,
+		table.ProvisioningLogs.errorCode,
+		table.ProvisioningLogs.errorMessage,
 		table.ProvisioningLogs.errorMessage,
 		table.ProvisioningLogs.retryCount,
+		table.ProvisioningLogs.retryCount,
 		[d]table.ProvisioningLogs.dateOfProvisioning,
+		[d]table.ProvisioningLogs.dateOfProvisioning,
+		[d]table.ProvisioningLogs.lastProvisionedDate,
 		[d]table.ProvisioningLogs.lastProvisionedDate,
 		table.ProvisioningLogs.errorCode,
 		table.ProvisioningLogs.commandName,
+		table.ProvisioningLogs.commandName,
+		table.ProvisioningLogs.serviceTransactionIndex,
 		table.ProvisioningLogs.serviceTransactionIndex,
 		table.ProvisioningLogs.PROVISIONINGTARGETNAME,
+		table.ProvisioningLogs.PROVISIONINGTARGETNAME,
 		table.ProvisioningLogs.provisioningTransactionId,
+		table.ProvisioningLogs.userIndex,
 		table.ProvisioningLogs.userIndex"
+		table.ProvisioningLogs.jobName,
+		table.ProvisioningLogs.provisioningTransactionId"
+	searchColumns="<%=searchColumns %>"
 	searchColumns="<%=searchColumns %>"
 	queryId="PROVISIONINGLOG.LIST" 	
+	queryId="PROVISIONINGLOG.LIST" 	
+	languageKeyPrefix="PROVISIONING"
 	languageKeyPrefix="PROVISIONING"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	entityClass="<%=ProvisioningLogs.class.getName()%>"
 	entityClass="<%=ProvisioningLogs.class.getName()%>"
 	hidddenColumnsIndex="1,2,6,7,8,9,13,15,16"
+	hidddenColumnsIndex="1,2,3,4,10,12,14,15,16"
 	sortedColumnIndex="2,3,4,5,6,7,8,9,10,11,12,16" 
+	sortedColumnIndex="1,2,3,4,5,6,7,8,9,10"
 	addVisible="false"
 	updateMvcPath="/provisioninglogs/provisioninglogs_form.jsp"
 	aaSorting="[[ 1, 'desc' ]]"
@@ -160,8 +185,9 @@
 	popupWidthHeight = "650,450"
 	usePostMethod="true"
 	defaultDate="0"
+	dataColumnToAddDefaultDateSerach="table.ProvisioningLogs.dateOfProvisioning"
 	beforecallbackfunction="pushFunctionSubscriberProvisioningLogs"
-	dateRangeRestriction="table.ProvisioningLogs.dateOfProvisioning:10"> 
+	dateRangeRestriction="<%=limit%>">
 	<searchColumnValues columnName="table.ProvisioningLogs.provisioningTargetIndex">
           <%=targetOption %>
 	 </searchColumnValues>
@@ -193,7 +219,13 @@
 		}
 		return 'UserId : '+row['userId'];
 	</fnrender>
-	<fnrender columnIndex="11">
+	<fnrender columnIndex="5">
+		if(row['errorCode'] == 0){
+			return '<div style="width:320px;word-wrap:break-word">'+row['command']+'</div>';
+		}
+		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word">'+row['command'] + '</div></a>';
+	</fnrender>
+	<fnrender columnIndex="6">
 		return provisioningStatus(row['errorCode']);
 	</fnrender>	
 	<rowGroupingJS columnName="userId">
