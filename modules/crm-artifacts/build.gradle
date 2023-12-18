@@ -13,7 +13,8 @@ dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 }
 
-task copyArtifacts(dependsOn: [':modules:administrator:generic-artifacts:copyArtifacts',':modules:provisioning:provisioning-api:copyArtifacts',':modules:notification:notification-api:copyArtifacts']) { project ->
+//add this task once build issue is resolved for provisioning - ':modules:provisioning:provisioning-api:copyArtifacts'
+task copyArtifacts(dependsOn: [':modules:administrator:generic-artifacts:copyArtifacts',':modules:notification:notification-api:copyArtifacts']) { project ->
 	print "project : ${project} \n"
         // Task configuration
         doLast {
