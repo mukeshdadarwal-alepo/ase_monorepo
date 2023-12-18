@@ -23,5 +23,33 @@
   <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]exception[\\/]"/>
   <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]model[\\/]"/>
   <suppress checks="." files="com[\\/]alepo[\\/]aaa[\\/]ems[\\/]server[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]administrator[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]administrator[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]provisioning[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]provisioning[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]archive[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]archive[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]billing[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]billing[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]inventory[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]inventory[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]config[\\/]management[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]config[\\/]management[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]product[\\/]ase[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]product[\\/]ase[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]batchjob[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]batchjob[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]extension[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]extension[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]notification[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]notification[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]pc[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]pc[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]rc[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]rc[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]reseller[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]reseller[\\/]model[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]subscriber[\\/]service[\\/]"/>
+  <suppress checks="." files="com[\\/]alepo[\\/]se[\\/]crm[\\/]subscriber[\\/]model[\\/]"/>
   
 </suppressions>
