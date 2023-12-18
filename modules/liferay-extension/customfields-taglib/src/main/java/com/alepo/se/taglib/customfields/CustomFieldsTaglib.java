@@ -287,8 +287,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             {
                 readOnly = "readonly='readonly'";
             }
-            returnElement += "<input type=\"text\" maxchars=\"" + fieldLenth + "\" " + readOnly + " size=\"30\" name=\"" + entity.getFieldName()
-                    + "\" class=\"" + " " + fieldClasses + "\" " + " value=\"" + recordValue + "\"" + expressionString + "/>";
+            returnElement += "<input type='text' maxchars='" + fieldLenth + "' " + readOnly + " size='30' name='" + entity.getFieldName()
+                    + "' class='" + " " + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
         }
         else if (entity.getFieldtype().equalsIgnoreCase("textarea"))
         {
@@ -301,7 +301,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 }
             }
             int fieldLenth = entity.getFieldLength() == 0 ? 250 : entity.getFieldLength();
-            returnElement += "<textarea maxchars=\"" + fieldLenth + "\" name=\"" + entity.getFieldName() + "\" class=\"" + " " + fieldClasses + "\" "
+            returnElement += "<textarea maxchars='" + fieldLenth + "' name='" + entity.getFieldName() + "' class='" + " " + fieldClasses + "' "
                     + expressionString + ">" + recordValue + "</textarea>";
         }
         else if (entity.getFieldtype().equalsIgnoreCase("select"))
@@ -323,8 +323,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
         }
         else if (entity.getFieldtype().equalsIgnoreCase("date"))
         {
-            returnElement += "<input type=\"text\" size=\"30\" name=\"" + entity.getFieldName() + "\" class=\"dateTime " + " " + fieldClasses + "\" "
-                    + " value=\"" + recordValue + "\"" + expressionString + "/>";
+            returnElement += "<input type='text' size='30' name='" + entity.getFieldName() + "' class='dateTime " + " " + fieldClasses + "' "
+                    + " value='" + recordValue + "'" + expressionString + "/>";
         }
         else
         {
@@ -337,8 +337,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 }
             }
             int fieldLenth = entity.getFieldLength() == 0 ? 250 : entity.getFieldLength();
-            returnElement += "<input type=\"text\"  maxchars=\"" + fieldLenth + "\" size=\"30\" name=\"" + entity.getFieldName() + "\" class=\"" + " "
-                    + fieldClasses + "\" " + " value=\"" + recordValue + "\"" + expressionString + "/>";
+            returnElement += "<input type='text'  maxchars='" + fieldLenth + "' size='30' name='" + entity.getFieldName() + "' class='" + " "
+                    + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
         }
         String returnString = "<div class=\"row\"><label>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
                 + " </label></div> ";
