@@ -71,8 +71,6 @@
  		actionURLAjax.setParameter("CMD","getTokens");
  		actionURLAjax.setParameter("serviceOptionIndex","test");
     
- 		 boolean isMysql = (DBUtil.getInstance().getType() == DBUtil.TYPE_MYSQL);
-		 
 	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.serviceOptions.serviceIndex:"+request.getParameter("recId"));
