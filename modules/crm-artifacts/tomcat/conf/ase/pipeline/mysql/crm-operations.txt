@@ -280,7 +280,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor
 
 [cloneServiceDefinition][This operation is used to De-Activate BankTypes]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Services","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"serviceName"}
-JavaProcessor@|@com.alepo.se.crm.pc.processor.CloneServiceDefinition@|@
+JavaProcessor@|@com.alepo.se.crm.pc.processor.CloneServiceDefination@|@
 
 [inventoryDepletion][This operation add subscriber in crm]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventoryDeflateParams|InventoryDepletionAlert|true|false
