@@ -1,17 +1,4 @@
-
-
-
-
 <jsp:directive.include file="../init.jsp"/>
-
-
-
-
-
-
-
-
-
 
 <%	
 	String sd = ""; 
@@ -24,7 +11,7 @@
 	Map<String,String[]> result = new HashMap<String,String[]>();
 	int resultCount = 0;
 	Plan record = null;
-	Plan autoregAccounts = PlanLocalServiceUtil.createPlan(/* TODO: FIX PRIMARY KEY*/);
+	Plan autoregAccounts = PlanLocalServiceUtil.createPlan(0L);
 	String tags="";
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	PortletURL cloneURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -42,14 +29,13 @@
 	if (mode.equals("form") || mode.equals("360"))
 	{
 		mode = "form";
-		actionURL.setParameter("mvcPath", "/ase/products_action");
 		actionURL.setParameter("CMD", "addPlan");
 		actionURL.setParameter("ENTITY", Plan.class.getName());
 		actionURL.setParameter("generatePrimaryKey", "true");
 	}
 	else if (mode.equals("edit")|| mode.equals("360edit"))
 	{
-		clonePlan.setParameter("mvcPath", "/ase/products_action");
+		clonePlan.setParameter("mvcPath", "/products/products_clone_edit.jsp");
 		clonePlan.setParameter("CMD", "clone");
 		clonePlan.setWindowState(LiferayWindowState.POP_UP);
 		clonePlan.setParameter("planIndexForClone", request.getParameter("planrecId"));
@@ -68,9 +54,8 @@
 		{
 			actionURL.setParameter("CMD", "updatePlan");
 		}
-		actionURL.setParameter("mvcPath", "/ase/products_action");
 		actionURL.setParameter("planrecId", productIndex+"");
-		renderURL.setParameter("mvcPath", "/ase/products_view");
+		renderURL.setParameter("mvcPath", "/products/products_view.jsp");
 		actionURL.setParameter("ENTITY", Plan.class.getName());
 		
 		tags = TagsAndTokensLocalServiceUtil.getTag(productIndex,Plan.class);
@@ -93,14 +78,10 @@
 	request.setAttribute("isEditMode", isEditMode);
 	request.setAttribute("tags", tags);
 	
-	if (null != session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERID))
-	{
-		loggedInUserId = new Long(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERID).toString());
-	}
-	Map<String,Long> applicationRoleMap = RoleBasedAccessUtility.getInstance().getApplicationRoleMap(loggedInUserId);
+	Map<String,Long> applicationRoleMap = RoleBasedAccessUtility.getInstance().getApplicationRoleMap(user.getUserId());
     
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/products_action");
+	affListURL.setParameter("mvcPath", "/products/affiliates_popup.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "input[name=_Products_WAR_productcatalog5231_productAffiliates]");
@@ -358,7 +339,7 @@
 						<alepo-core:div dependson="availableOnDay" class="daysLabel col-md-6 pb-2">
 							<alepo-core:div colspan="2" class="row">
 						<% 	for(int i = 1; i <= 7; i++) { %>
-								<label class="daysLabel"  style="display: inline;"><%=LanguageUtil.get(pageContext, "PRODUCT_DAY_"+i) %>&nbsp;&nbsp;<input type="checkbox" id="dayOfWeek_<%=i %>" class="availableOnDayChK" value="<%=i%>"/>&nbsp;&nbsp;&nbsp;&nbsp;</label>
+								<label class="daysLabel"  style="display: inline;"><%=LanguageUtil.get(CommonUtils.getUserLocale(), "PRODUCT_DAY_"+i) %>&nbsp;&nbsp;<input type="checkbox" id="dayOfWeek_<%=i %>" class="availableOnDayChK" value="<%=i%>"/>&nbsp;&nbsp;&nbsp;&nbsp;</label>
 						<%	}	 %>
 								<input type="hidden" id="availableOnDay" value="<%=availableOnDay %>" name="<portlet:namespace/>availableOnDays" />
 							</alepo-core:div>
