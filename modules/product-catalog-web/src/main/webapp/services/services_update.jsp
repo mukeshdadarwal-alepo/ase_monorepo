@@ -136,19 +136,13 @@ function convertCommand(){
 				           			 <alepo-core:input name="serviceName" maxchars="240" id="servicename" class="serviceName" value="<%=entityImpl.getServiceName() %>"/>
 				        		</alepo-core:div>
 				        </alepo-core:div>
-
-						<!--TODO:REPLACE-START-->
-						<alepo-core:tr >
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName "value="<%=entityImpl.getServiceDisplayName() %>" style="width:138px"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-						
-						<!--TODO:REPLACE-END-->
-
-						
+						<alepo-core:div class="col-md-6 pb-2">
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_DISPLAY_NAME"  dependson="serviceDisplayName" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:input name="serviceDisplayName" id="serviceDisplayName" maxchars="240" class="serviceDisplayName "value="<%=entityImpl.getServiceDisplayName() %>" />
+									</alepo-core:div>
+						</alepo-core:div>
 						<alepo-core:div class="col-md-6 pb-2" dependson="description">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="SERVICES_DESCRITPION" dependson="description"/></label>
@@ -172,13 +166,11 @@ function convertCommand(){
 							            </alepo-core:select>
 				       			</alepo-core:div>
 				        </alepo-core:div>
-						
-						<!--TODO:REPLACE-START-->
-						<alepo-core:tr dependson="subscriptionType">
-									<alepo-core:td >
-										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select name="subscriptionType" style="width:145px">
+						<alepo-core:div class="col-md-6 pb-2" dependson="subscriptionType">
+									<alepo-core:div class="row">
+										<label><alepo-core:message key="SERVICES_SUBSCRIPTION_TYPE"  dependson="subscriptionType" /></label></alepo-core:div>
+									<alepo-core:div class="row">
+										<alepo-core:select name="subscriptionType">
 										     <option value=" " >None</option>	
 										   <% for (Map.Entry<String, String> entry : subscriptionType.entrySet()) {%>
 
@@ -186,16 +178,14 @@ function convertCommand(){
                                                    
                                             <%} %>
                                         </alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-						<!--TODO:REPLACE-END-->
-
+									</alepo-core:div>
+							</alepo-core:div>
 						<alepo-core:div class="col-md-6 pb-2" dependson="serviceTag">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="SERVICES_TAGS" dependson="serviceTag" /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " style=" width: 283px; height: 17px;" value="${tags}">
+								<input name="serviceTag" id="serviceTag" type="text" placeholder="Enter tags" maxchars="720" class="serviceTag " value="${tags}">
 							</alepo-core:div>
 						</alepo-core:div>
 						
