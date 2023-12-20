@@ -101,50 +101,54 @@
 		$('#importExistingTable').attr("disabled","disabled");
 	}	
 </script>
-
 <form id="alepo-ratereferenceimport-form" name="<portlet:namespace/>fm" action="<%= createURL %>" method="POST">
+	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CONTENTRATES"/></h4>
 	<input type="hidden" name="uniqueCheckColumns" value="referenceTableName">
-	<fieldset id="importNewTable">
-		<legend><alepo-core:message key="IMPORT_NEW_CONTENT_TYPE" /></legend>
+	<alepo-core:div class="alepo-card-body border-bottom card-border-color">
+	<alepo-core:div id="importNewTable">
+		<legend><h4><alepo-core:message key="IMPORT_NEW_CONTENT_TYPE"/></h4></legend>
 		<br />
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr align="left" dependson="category">
-				<alepo-core:td width="20%">
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4 pb-2" dependson="category">
+				<alepo-core:div class="col-md-3">
 					<label for="newcategory"><alepo-core:message key="RATE_REFERENCE_TABLE_SERVICETYPE" /></label>		
-				</alepo-core:td>
-				<alepo-core:td width="80%">
-					<input type="text" name="<portlet:namespace/>category" class="newcategory"  size="30" maxlength="30" style="width: 250px;"/>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-3">
+					<input type="text" name="<portlet:namespace/>category" class="newcategory"  size="30" maxlength="30" />
 					<input type="hidden" name="<portlet:namespace/>referenceTableName" class="newreferenceTableName"/>					
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr align="left" dependson="description">
-				<alepo-core:td width="20%">
+				</alepo-core:div>
+			</alepo-core:div>
+			
+			<alepo-core:div class="row px-4 pb-2"  dependson="description">
+				<alepo-core:div class="col-md-3">
 					<label><alepo-core:message key="RATE_REFERENCE_IMPORT_DESCRIPTION" /></label>		
-				</alepo-core:td>
-				<alepo-core:td width="80%">
-					<textarea name="<portlet:namespace/>description" class="" style="width: 250px; height: 78px;"></textarea>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr align="left" dependson="existingDataFile">
-				<alepo-core:td width="20%">
+				</alepo-core:div>
+				<alepo-core:div class="col-md-3">
+					<textarea name="<portlet:namespace/>description" class="" ></textarea>
+				</alepo-core:div>
+			</alepo-core:div>
+			
+			<alepo-core:div class="row px-4 pb-2"  dependson="existingDataFile">
+				<alepo-core:div class="col-md-3">
 					<label><alepo-core:message key="DATA_FILE" /> (Only *.txt file)</label>		
-				</alepo-core:td>
-				<alepo-core:td width="80%">
-					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile" style="width: 250px;"/>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-3">
+					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile" />
 					  <a href="#" onclick="return showTemplate();" class="importOperations" >View Template</a>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-	</fieldset>	
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>	
 	<br/>
-	<fieldset id="importExistingTable"><legend><liferay-ui:message key="IMPORT_EXISTING_CONTENT_TYPE"/></legend>	
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr align="left" dependson="existingReferenceTableName">
-					<alepo-core:td width="20%">
+	<alepo-core:div id="importExistingTable">	
+		<legend><h4><alepo-core:message key="IMPORT_EXISTING_CONTENT_TYPE"/></h4></legend>
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4 pb-2" dependson="existingReferenceTableName">
+					<alepo-core:div class="col-md-3">
 						<label for="oldcategory"><alepo-core:message key="RATE_REFERENCE_TABLE_SERVICETYPE" /></label>		
-					</alepo-core:td>
-					<alepo-core:td width="80%"> 
-						<select name="<portlet:namespace/>existingReferenceTableName" class="oldcategory" style="width: 260px;">
+					</alepo-core:div>
+					<alepo-core:div class="col-md-3"> 
+						<select name="<portlet:namespace/>existingReferenceTableName" class="oldcategory">
 							<option value="">None </option>
 							<%List<RateReferenceTables> rateRefereencetableList =  RateReferenceTablesLocalServiceUtil.getRateReferenceTableses(0, RateReferenceTablesLocalServiceUtil.getRateReferenceTablesesCount()); 
 								for(RateReferenceTables obj : rateRefereencetableList){
@@ -152,17 +156,21 @@
 							<option value="<%=obj.getReferenceTableName() %>"> <%=obj.getReferenceTableName() %></option>
 							<%} %>
 						</select>
-					</alepo-core:td>
-				</alepo-core:tr>
-			<alepo-core:tr dependson="existingDataFile">
-				<alepo-core:td width="20%"><label><alepo-core:message key="DATA_FILE"/> (Only *.txt file)<label></alepo-core:td>
-				<alepo-core:td width="80%"><input type="file" name="<portlet:namespace/>existingDataFile" onclick="chkFile1()" class="existingFile" style="width: 250px;"></alepo-core:td>
-			</alepo-core:tr>
-		</table>
-	</fieldset> 
-	<br/>
-	<hr/>
-	<br/>
-	<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records"/>
-	<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET"/>" >
+					</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="row px-4 pb-2" dependson="existingDataFile">
+				<alepo-core:div class="col-md-3">
+					<label><alepo-core:message key="DATA_FILE"/> (Only *.txt file)</label>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-3">
+					<input type="file" name="<portlet:namespace/>existingDataFile" onclick="chkFile1()" class="existingFile" />
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+	</alepo-core:div>
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records"/>
+		<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET"/>" >
+	</alepo-core:div>
 </form>
