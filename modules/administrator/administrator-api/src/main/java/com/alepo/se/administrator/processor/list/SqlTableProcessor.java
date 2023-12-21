@@ -346,7 +346,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         catch (AlepoCustomException alepoCustomException)
         {
             logger_.error(alepoCustomException.getMessage());
-            logger_.debug(alepoCustomException);
+            logger_.debug(alepoCustomException.getCause());
             delegateResponse.setStatus(alepoCustomException);
         }
         catch (Throwable th)
@@ -428,8 +428,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else
             {
-            	if (_requestMap.containsKey(inputEntry.getKey()))
-                {
                 TableData columnData = _requestMap.get(inputEntry.getKey());
                 if (columnData == null)
                 {
@@ -496,10 +494,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                                     + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
                         }
                     }
-                }
-                }else
-                {
-                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_PARAMETER_PASSED, inputEntry.getKey());
                 }
             }
         }

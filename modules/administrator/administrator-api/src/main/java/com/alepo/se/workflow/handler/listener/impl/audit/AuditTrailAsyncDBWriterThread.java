@@ -92,7 +92,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
     }
 
 
-    private void addActionLog(int operation, Object auditedObject)
+    private void addActionLog(int command, Object auditedObject)
     {
         String stringObject = StringPool.BLANK;
         try
@@ -100,26 +100,28 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
             String tableName = (String) auditedObject.getClass().getField("TABLE_NAME").get(auditedObject);
             if (!canSkipToAuditLog(tableName))
             {
-                logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
-                logger.trace("Audit Information = operation: :" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.info("Audit Information = operation:" + command + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.trace("Audit Information = operation: :" + command + ", tableName:" + tableName + " and Object : " + stringObject);
                 //
                 stringObject = getActionLogDataAsJSONString(auditedObject);
                 //
                 ActionLog actionLog = ActionLogLocalServiceUtil.createActionLog(CounterLocalServiceUtil.increment(ActionLog.class.getName()));
                 actionLog.setActionTime(new Date());
-                actionLog.setOperation(operation);
+                actionLog.setOperation(command);
                 actionLog.setActionLogData(stringObject);
                 actionLog.setTableName(tableName);
                 actionLog.setRecordId(getRecordId(auditedObject, tableName));
                 actionLog.setIPAddress(CommonUtils.getInstance().convertIpIntoLong(getUserThreadObject().getRemoteIp()));
                 actionLog.setUserId(getUserThreadObject().getUser().getScreenName());
+                String reason = "[Operation=" + this.operation + "]";
+                actionLog.setComments(reason);
                 ActionLogLocalServiceUtil.addActionLog(actionLog);
             }
         }
         catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException | NoSuchMethodException
                 | InvocationTargetException | NullPointerException e)
         {
-            logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
+            logger.debug("Failed to add audit trail for operation :" + command + " and Object : " + stringObject);
             logger.debug("With error : " + e.getMessage());
         }
     }
@@ -150,13 +152,15 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         JSONObject object = JSONFactoryUtil.createJSONObject();
         try
         {
-        	String jsonObjtoString = entityObject.toString();
-        	String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
+            String jsonObjtoString = entityObject.toString();
+            String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
             String[] keyValuePairs = jsonSubString.split(",");
             JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
-            for (String pair : keyValuePairs) {
+            for (String pair : keyValuePairs)
+            {
                 String[] entry = pair.split("=");
-                if (entry.length >= 2) {
+                if (entry.length >= 2)
+                {
                     String key = entry[0].trim();
                     String value = entry[1].trim();
                     jsonObject.put(key, value);
