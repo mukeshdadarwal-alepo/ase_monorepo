@@ -15,31 +15,10 @@
 
 %>
 <script type="text/javascript">
-	jQuery(document).ready(function() 
-	{
-		$('#alepo-ratereferenceimport-form').ajaxForm({
-			dataType: 'json',
-			beforeSubmit: function(){
-				$('.response').remove();
-				if($('#alepo-ratereferenceimport-form').valid()){
-					return true;
-				}
-				return false;
-			},
-		    success:    function(data) {
-		    	if(data.statusCode == 0)
-		    	{
-					$("#alepo-ratereferenceimport-form").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-					oTableRateReferenceImport.draw(true);
-				}
-				else
-				{
-					$("#alepo-ratereferenceimport-form").before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
-				}
-				$(".response").fadeOut(20000);
-			}
-		});
-	});
+jQuery(document).ready(function() 
+{
+	makeAjaxSubmit('alepo-ratereferenceimport-form', false, true);
+});
 
 	function showTemplate(){
 	   	var templateId = "addContentRate";
@@ -101,7 +80,9 @@
 		$('#importExistingTable').attr("disabled","disabled");
 	}	
 </script>
+<alepo-core:div class="card">
 <form id="alepo-ratereferenceimport-form" name="<portlet:namespace/>fm" action="<%= createURL %>" method="POST">
+	<alepo-core:div class="card-body">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CONTENTRATES"/></h4>
 	<input type="hidden" name="uniqueCheckColumns" value="referenceTableName">
 	<alepo-core:div class="alepo-card-body border-bottom card-border-color">
@@ -169,8 +150,11 @@
 		</alepo-core:div>
 	</alepo-core:div>
 	</alepo-core:div>
+	
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<alepo-core:submit id="import-records" class="save-button" languageKey='IMPORT_RECORDS' onclick="return createTableName()" dependson="import-records"/>
 		<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET"/>" >
 	</alepo-core:div>
+</alepo-core:div>
 </form>
+</alepo-core:div>
