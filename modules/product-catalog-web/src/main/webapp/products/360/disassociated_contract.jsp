@@ -36,12 +36,12 @@
 		oTablePlanContract.draw(true);
 	}
 	
-	function availableContract(searchFormId,aoData)
+	function availableContract(searchFormId,data)
 	{
 		var planindex=$('#planIndex').val();
 		if(planindex != '')
 		{
-			aoData.push({ 'name':'appFilter','value':'table.pmc.planIndex:'+planindex});
+			data['appFilter']="table.pmc.planIndex:"+ planindex;
 		}
 	}
 	
@@ -57,28 +57,29 @@
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableAvailableContract" 
-	datatableColumns="table.contract.contractIndex,
+	datatableColumns="
+	checkbox,
+	table.contract.contractIndex,
 	table.contract.name,
 	table.contract.tenure,
 	[d]table.contract.availableFrom,
 	[d]table.contract.withdrawOn,
-	table.contract.description,
-	checkbox"
+	table.contract.description"
+	searchColumns=""
 	queryId="contractNotAssociatedWithPlan.list"
 	deleteVisible="false"
 	languageKeyPrefix="PlanContractMapping"
 	entityClass="<%=PlanContractMapping.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="0"
+	hidddenColumnsIndex="1"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="availableContract"
 	addVisible="false">
 	<actionHTML>
 		<input id="associateContract-button" class="associate-button" type="Button" value="<liferay-ui:message key='ASSOCIATE_WITH_CONTRACT'/>" 
 		onClick="javascript: associateContract();" style='display:none'/>
 	</actionHTML>
-	<fnrender columnIndex="6">
-		return "<input type='checkbox' name='associateItem' value='"+ row[0] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";
+	<fnrender columnIndex="0">
+		return "<input type='checkbox' name='associateItem' value='"+ row[contractIndex] + "' onClick=\"checkAllRev('associateItem','check','associateContract-button');\" />";
 	</fnrender>
 </alepo-datatable:datatable>

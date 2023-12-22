@@ -208,11 +208,10 @@ getSearchCriteria = planSearchCriteria;
     linkColumnIndex="2"
     entityClass="<%=Plan.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath="/products/products_form.jsp"
 	updateMvcPath="/products/products_form.jsp"
     hidddenColumnsIndex="1,7,10"
 	sortedColumnIndex="1,2,4,11"
-	addVisible="true" addUpdateWithPopup="false">	
+	addVisible="false" addUpdateWithPopup="false">	
 		
 	<searchColumnCriterias columnName="table.billingPolicies.isPrepaid">            
 	</searchColumnCriterias>
@@ -290,5 +289,8 @@ getSearchCriteria = planSearchCriteria;
     <fnrender columnIndex="12"> 
         return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['planIndex']+'") >Clone</a>';
     </fnrender>	
+    <actionHTML>
+    	<input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PLAN_ADD"/>" onClick="checkUserLoggedStatus();location.href='<%=addURL.toString()%>'" />
+    </actionHTML>
 	
 </alepo-datatable:datatable>

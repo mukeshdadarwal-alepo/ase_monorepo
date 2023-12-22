@@ -89,25 +89,26 @@
 </script>
 
 <div id="contract">		
-	<form id="contract-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+	
+        <form id="contract-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<fieldset>
 			<legend>
 				<alepo-core:message key="CONTRACT"/>
 			</legend>
 			<input type="hidden" name="<portlet:namespace/>contractIndex" value="${recordId}"/>
 			
-			<table class="taglib-search-iterator" style="width:100%">
-				<tr valign="top">
-					<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
+			<div class="taglib-search-iterator row px-4" style="width:100%">
+				<div valign="top" class="col-md-12 pb-2">
+					<alepo-core:div valign="top" class="row">
+						<div class="taglib-search-iterator row px-4">
 							
-							<alepo-core:tr dependson="name">
-								<alepo-core:td>
+							<alepo-core:div dependson="name" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<alepo-core:span class="name">
 										<label><alepo-core:message key="CONTRACT_NAME" dependson="name"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
 											<alepo-core:input name="name" maxchars="255" size="39" value="${contract.name}" class="name" id="name" />
@@ -116,15 +117,16 @@
 											<alepo-core:input name="name" maxchars="255" size="39" class="name" id="name" />
 										</c:otherwise>
 									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 							
-							<alepo-core:tr dependson="description">
-								<alepo-core:td>
+							<alepo-core:div dependson="description" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<alepo-core:span class="description">
 										<label><alepo-core:message key="CONTRACT_DESCRIPTION" dependson="description"/></label>
 									</alepo-core:span>
-									<alepo-core:td>
+								</alepo-core:div>
+									<alepo-core:div class="row">
 										<c:choose>
 											<c:when test="${recordId!=0}">
 												<alepo-core:textarea name="description" class="description" maxlength="512" 
@@ -135,77 +137,74 @@
 												dependson="description" maxchars="512" cols="10" rows="3"></alepo-core:textarea>
 											</c:otherwise>
 										</c:choose>
-									</alepo-core:td>
-								</alepo-core:td>
-							</alepo-core:tr>
+									</alepo-core:div>
+							</alepo-core:div>
 							
-						</table>
-					</alepo-core:td>
+						</div>
+					</alepo-core:div>
 					
-					<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
+					<alepo-core:div valign="top" class="row">
+						<div class="taglib-search-iterator row px-4">
 							
-							<alepo-core:tr dependson="tenure">
-								<alepo-core:td>
+							<alepo-core:div dependson="tenure" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<alepo-core:span class="tenure">
 										<label><alepo-core:message key="CONTRACT_TENURE" dependson="tenure"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
-											<alepo-core:input name="tenure" class="tenure digits" id="tenure" style="width:190px;" value="${contract.tenure}"/>
+											<alepo-core:input name="tenure" class="tenure digits" id="tenure"  value="${contract.tenure}"/>
 										</c:when>
 										<c:otherwise>
-											<alepo-core:input name="tenure" class="tenure digits" id="tenure" style="width:190px;"/>
+											<alepo-core:input name="tenure" class="tenure digits" id="tenure" />
 										</c:otherwise>
 									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 							
-							<alepo-core:tr dependson="availableFrom">
-								<alepo-core:td>
+							<alepo-core:div dependson="availableFrom" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<alepo-core:span class="tenure">
 										<label><alepo-core:message key="CONTRACT_AVAILABLEFROM" dependson="availableFrom"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
-											<alepo-core:input type="text" name="availableFrom" class="dateTime notPastDate" readonly="readonly" id="availableFrom" style="width:190px;"  value="<%=AjaxHelper.formatDate(contract.getAvailableFrom()) %>"></alepo-core:input>
+											<alepo-core:input type="text" name="availableFrom" class="dateTime notPastDate" readonly="readonly" id="availableFrom"  value="<%=AjaxHelper.formatDate(contract.getAvailableFrom()) %>"></alepo-core:input>
 										</c:when>
 										<c:otherwise>
-											<alepo-core:input type="text" name="availableFrom" class="dateTime notPastDate" readonly="readonly" id="availableFrom" style="width:190px;" value=""></alepo-core:input>
+											<alepo-core:input type="text" name="availableFrom" class="dateTime notPastDate" readonly="readonly" id="availableFrom" value=""></alepo-core:input>
 										</c:otherwise>
 									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 							
-							<alepo-core:tr dependson="withdrawOn">
-								<alepo-core:td>
+							<alepo-core:div dependson="withdrawOn" class="col-md-6 pb-2">
+								<alepo-core:div class="row">
 									<alepo-core:span class="tenure">
 										<label><alepo-core:message key="CONTRACT_WITHDRAWON" dependson="withdrawOn"/></label>
 									</alepo-core:span>
-								</alepo-core:td>
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<c:choose>
 										<c:when test="${recordId!=0}">
-											<alepo-core:input type="text" name="withdrawOn" class="dateTime notPastDate" readonly="readonly" id="withdrawOn" style="width:190px;"  value="<%=AjaxHelper.formatDate(contract.getWithdrawOn()) %>"></alepo-core:input>
+											<alepo-core:input type="text" name="withdrawOn" class="dateTime notPastDate" readonly="readonly" id="withdrawOn"  value="<%=AjaxHelper.formatDate(contract.getWithdrawOn()) %>"></alepo-core:input>
 										</c:when>
 										<c:otherwise>
-											<alepo-core:input type="text" name="withdrawOn" class="dateTime notPastDate" readonly="readonly" id="withdrawOn" style="width:190px;"  value=''></alepo-core:input>
+											<alepo-core:input type="text" name="withdrawOn" class="dateTime notPastDate" readonly="readonly" id="withdrawOn" value=''></alepo-core:input>
 										</c:otherwise>
 									</c:choose>
-								</alepo-core:td>
-							</alepo-core:tr>
+								</alepo-core:div>
+							</alepo-core:div>
 							
-						</table>
-					</alepo-core:td>
-				</tr>
-			</table>
-			<hr/>
-			<br/>
-			<alepo-core:div class="actions">
+						</div>
+					</alepo-core:div>
+				</div>
+			</div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<% 	if(requestFromPlanContractAsssoication != null && StringUtils.isNotBlank(requestFromPlanContractAsssoication))
 				{	%>
 					<input type="hidden" name="<portlet:namespace/>pIndex" value="<%=planIndex%>"/>

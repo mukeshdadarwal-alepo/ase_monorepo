@@ -100,19 +100,17 @@ function checkAffiliate(ele)
 	pushVariables="<%=pushVariables%>"
 	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
 	<fnrender columnIndex="2"> 	    
-	    if(affNames.includes(row[0])){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+	    if(affNames.includes(row[affiliateName])){
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[affiliateIndex]+'" affiliateName="'+row[affiliateName]+'">'	
 		}
 		else
 		{
-			return '<input type="checkbox" name="deleteItem"  value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+			return '<input type="checkbox" name="deleteItem"  value="'+row[affiliateIndex]+'" affiliateName="'+row[affiliateName]+'">'	
 		}
 	</fnrender>	
 	
 </alepo-datatable:datatable>
-<div class="actions" >
-<hr>
-<br>
-<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
-<alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
+<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+	<alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
 </div>
