@@ -45,12 +45,11 @@
 		table.taxtypesextended.Tax7GLCode,
 		table.taxtypesextended.Tax8GLCode,
 		table.taxtypesextended.Tax9GLCode,
-		table.taxtypesextended.Tax10GLCode,
-		checkbox"
+		table.taxtypesextended.Tax10GLCode"
 	searchColumns="
 		table.taxtypes.name,	
 		table.region.regionId"
-	queryId="taxtypes.list" 	
+	queryId="TAXTYPES.LIST" 	
 	languageKeyPrefix="TAXTYPES"
 	deleteCMD="deleteTaxTypes"
 	entityClass="<%=TaxTypes.class.getName()%>"
