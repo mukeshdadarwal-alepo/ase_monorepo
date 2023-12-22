@@ -206,6 +206,7 @@
 								  table.serviceoptions.serviceoptionname,
 								  table.serviceoptions.serviceoptiondisplayname,
 								  table.serviceoptions.description"
+								searchColumns=""
 								queryId="plansServices.list"
 								deleteVisible="false"
 								languageKeyPrefix=""

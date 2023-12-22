@@ -189,33 +189,32 @@ function Close()
 <input name="isPlanLevelDiscountApplied" value="1" type="hidden" />
 <alepo-core:div  class="taglib-search-iterator">
 			<alepo-core:div class="row" >
-					<alepo-core:div class="col-md-5 pb-2">
+					<alepo-core:div class="col pb-2">
 							  <fieldset>
 								<legend><label><alepo-core:message key="GENERAL_INFORMATION" /></label></legend>
 								
 								<alepo-core:div class="row px-3">
-								        <alepo-core:div class="col-sm-6 pb-2 text">
-								            <label><alepo-core:message key="SERVICES_SERVICE_NAME" /><%=serviceIndex.equals("TO_BE_CHOSEN")?"<font color='red'>*</font>":""%></label>
-								        </alepo-core:div>
-								        <alepo-core:div class="col-sm-6 pb-2">
-								            <% if(serviceIndex!=null && serviceIndex.equals("TO_BE_CHOSEN") && serviceName.equals("TO_BE_CHOSEN") ){ %>
-								                <select id="serviceIndexTypeName" name="<portlet:namespace/>serviceIndex" class="required">
-								                    <option value="">Select Service</option>
-								                    <% List<Services> listServices = ServicesLocalServiceUtil.getServiceses(0, ServicesLocalServiceUtil.getServicesesCount());
-								                    for (Services services : listServices) {
-								                    %>
-								                    <option value="<%=services.getServiceIndex() %>"><%=services.getServiceName() %></option>
-								                    <%
-								                    }
-								                    %>
-								                </select>
-								            <% } else { %>
-								                <input id="serviceIndexhiddenId" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
-								                <label id="serviceNameId" class=""><%=ServicesLocalServiceUtil.getServices(new Long(serviceIndex)).getServiceName()%></label>
-								            <% } %>
-								        </alepo-core:div>
-
-								</alepo-core:div>
+								        <alepo-core:div class="col-sm-12 pb-2 text">
+								            	<label><alepo-core:message key="SERVICES_SERVICE_NAME" /><%=serviceIndex.equals("TO_BE_CHOSEN")?"<font color='red'>*</font>":""%></label>
+								        	</alepo-core:div>
+											<alepo-core:div class="col-sm-12 pb-2">
+												<% if(serviceIndex!=null && serviceIndex.equals("TO_BE_CHOSEN") && serviceName.equals("TO_BE_CHOSEN") ){ %>
+													<select id="serviceIndexTypeName" name="<portlet:namespace/>serviceIndex" class="required">
+														<option value="">Select Service</option>
+														<% List<Services> listServices = ServicesLocalServiceUtil.getServiceses(0, ServicesLocalServiceUtil.getServicesesCount());
+														for (Services services : listServices) {
+														%>
+														<option value="<%=services.getServiceIndex() %>"><%=services.getServiceName() %></option>
+														<%
+														}
+														%>
+													</select>
+												<% } else { %>
+													<input id="serviceIndexhiddenId" type="hidden" name="<portlet:namespace/>serviceIndex" value="<%=serviceIndex %>" />
+													<label id="serviceNameId" class=""><%=ServicesLocalServiceUtil.getServices(new Long(serviceIndex)).getServiceName()%></label>
+												<% } %>
+											</alepo-core:div>
+										</alepo-core:div>
 								
 								<alepo-core:div class="row px-4" dependson="serviceOptionName">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
@@ -228,16 +227,16 @@ function Close()
 								   </alepo-core:div>
 								</alepo-core:div>
 
-								<!--TODO:REPLACE-START-->
-								<alepo-core:tr dependson="serviceOptionDisplayName">
-										<alepo-core:td class="text">
-											<label style="padding-right:1px;"><alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/></label>
-										</alepo-core:td>
-										<alepo-core:td>
-											<alepo-core:input class="" id="serviceOptionDisplayName" name="serviceOptionDisplayName" maxchars="240" />
-										</alepo-core:td>
-									</alepo-core:tr>
-								<!--TODO:REPLACE-END-->
+								<alepo-core:div class="row px-4" dependson="serviceOptionDisplayName">
+										<alepo-core:div class="col-sm-12 pb-2 text">
+											<alepo-core:div class="row">
+												<label style="padding-right:1px;"><alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/></label>
+											</alepo-core:div>
+								        	<alepo-core:div class="row">
+												<alepo-core:input class="" id="serviceOptionDisplayName" name="serviceOptionDisplayName" maxchars="240" />
+											</alepo-core:div>
+								   		</alepo-core:div>
+								</alepo-core:div>
 
 								
 								<alepo-core:div class="row px-4" dependson="description">
@@ -260,13 +259,13 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 
-								<!--TODO:REPLACE-START-->
-								<alepo-core:tr dependson="selectCurrency"> 
-							 		 	 <alepo-core:td class="text">
-							   				<label><alepo-core:message key="Currency" /></label>
-							   			 </alepo-core:td>
-							  			 <alepo-core:td>
-														<alepo-core:select id="CurrencyIndex" name="CurrencyIndex" onchange="selectCurrency()" >	
+								<alepo-core:div class="row px-4" dependson="selectCurrency"> 
+							 		 	<alepo-core:div class="col-sm-12 pb-2 text">
+											<alepo-core:div class="row">
+												<label><alepo-core:message key="Currency" /></label>
+											</alepo-core:div>
+								        	<alepo-core:div class="row">
+													<alepo-core:select id="CurrencyIndex" name="CurrencyIndex" onchange="selectCurrency()" >	
 														    <%
 																Map<String, String> currencyOptionList = ConfUtil.getInstance()
 																		.getKeyValues("[Supported_Currencies]", "admin.conf");
@@ -281,9 +280,9 @@ function Close()
 																}}
 															%>		
 													</alepo-core:select>
-							   			</alepo-core:td>
-									</alepo-core:tr>
-								<!--TODO:REPLACE-END-->
+							   				</alepo-core:div>
+								    	</alepo-core:div>
+									</alepo-core:div>
 
 								
 								<alepo-core:div class="row px-4">
@@ -387,34 +386,37 @@ function Close()
 								        </alepo-core:div>
 								    </alepo-core:div>
 								</alepo-core:div>
-								<!--TODO:REPLACE-START-->
-								<alepo-core:tr dependson="rewardPointsOnRenewal">
-									   <alepo-core:td class="text"  id="rewardPointsOnRenewalTD1">
-									     <label style="white-space: nowrap;">
-										 <liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
-										 <alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/></label>
-									   </alepo-core:td>
-									   <alepo-core:td  id="rewardPointsOnRenewalTD2">
-									     <alepo-core:input id="rewardPointsOnRenewal" name="rewardPointsOnRenewal" value="0"  size="10" min="0" class="number" />
-									   </alepo-core:td>
-									</alepo-core:tr>
+
+								<alepo-core:div class="row px-4" dependson="rewardPointsOnRenewal">
+									<alepo-core:div class="col-sm-12 pb-2 text" id="rewardPointsOnRenewalTD1">
+									  	<alepo-core:div class="row">
+											<label style="white-space: nowrap;">
+											<liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
+											<alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/></label>
+									  	</alepo-core:div>
+								        <alepo-core:div class="row">
+									     	<alepo-core:input id="rewardPointsOnRenewal" name="rewardPointsOnRenewal" value="0"  size="10" min="0" class="number" />
+										</alepo-core:div>
+									</alepo-core:div>
+								</alepo-core:div>
 									
 									<% if ("true".equalsIgnoreCase(enableAutoDataTopup)) { %>
-										<alepo-core:tr id="autoTopUpId" dependson="autoTopUp">
-								 		 	 <alepo-core:td class="text">
-								   				<label><alepo-core:message key="AUTO_TOP_UP"/></label>
-								   			 </alepo-core:td>
-								  			 <alepo-core:td>
-								    			<alepo-core:check name="autoTopUp" id="autoTopUp" checked="false"/>
-								   			</alepo-core:td>
-										</alepo-core:tr>
+										<alepo-core:div class="row px-4" id="autoTopUpId" dependson="autoTopUp">
+								 		 	<alepo-core:div class="col-sm-12 pb-2 text">
+								        		<alepo-core:div class="row">
+								   					<label><alepo-core:message key="AUTO_TOP_UP"/></label>
+								   				</alepo-core:div>
+								        		<alepo-core:div class="row">
+								    				<alepo-core:check name="autoTopUp" id="autoTopUp" checked="false"/>
+												</alepo-core:div>
+								   			</alepo-core:div>
+										</alepo-core:div>
 									<% } %>
-								<!--TODO:REPLACE-END-->
 
 								</fieldset>
 							</alepo-core:div>
 							
-							<alepo-core:div class="col-md-7 pb-2">
+							<alepo-core:div class="col-8 pb-2">
 							  <fieldset>
 								  <legend><label><alepo-core:message key="SERVICECOST_SERVICE_VALIDITY" /></label></legend>
 								  <alepo-core:div class="row px-4" dependson="autoRenew">
@@ -489,14 +491,12 @@ function Close()
 										</alepo-core:div>
 									</alepo-core:div>
 									
-									<!--TODO:REPLACE-START-->
-									<alepo-core:tr dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: none;">
-										<alepo-core:td>										     		
+									<alepo-core:div class="row px-4" dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: none;">
+										<alepo-core:div class="row">										     		
 											 <alepo-core:check name="DriveAccountValidity" checked=""/>
 												 <b><alepo-core:message key="IS_DRIVE_ACCOUNT_VALIDITY"/></b>											  		
-										</alepo-core:td>
-									</alepo-core:tr>
-									<!--TODO:REPLACE-END-->
+										</alepo-core:div>
+									</alepo-core:div>
 
 									<alepo-core:div class="row px-4" dependson="cancelAllowedAfterDays">
 									 <alepo-core:div class="col-sm-12 pb-2" >
@@ -510,14 +510,15 @@ function Close()
 									  </alepo-core:div>
 									</alepo-core:div>
 
-									<!--TODO:REPLACE-START-->
-									<alepo-core:tr dependson="allowBlockingOfService">
-										<alepo-core:td>
-											 <alepo-core:check name="blockAllowed" checked='<%=serviceTagsList.contains(alacarteServiceTag)?"false":"true"%>'/>
-											 <b><alepo-core:message key="ALLOW_BLOCKING_OF_SERVICE"/></b> 		
-										</alepo-core:td>
-									</alepo-core:tr>
-									<!--TODO:REPLACE-END-->
+									<alepo-core:div class="row px-4" dependson="allowBlockingOfService">
+										<alepo-core:div class="col-sm-12 pb-2">
+											<alepo-core:div class="row" >
+												 <alepo-core:check name="blockAllowed" checked='<%=serviceTagsList.contains(alacarteServiceTag)?"false":"true"%>'/>
+												 <b><alepo-core:message key="ALLOW_BLOCKING_OF_SERVICE"/></b> 		
+											</alepo-core:div>
+										</alepo-core:div>
+									</alepo-core:div>
+
 									</fieldset>	
 										<alepo-core:div class="row">
 										        <alepo-core:div class="col-md-6 pb-2">
