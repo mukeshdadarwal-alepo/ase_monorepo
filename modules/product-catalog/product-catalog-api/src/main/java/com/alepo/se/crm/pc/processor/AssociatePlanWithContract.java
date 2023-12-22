@@ -43,7 +43,13 @@ public class AssociatePlanWithContract extends GenericEntityProcessor
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_SUCCESS);
-        Long contractIndex = Long.parseLong((String) ctx.getStringValue("primaryKey"));
+        String contractIndexString = (String) ctx.getStringValue("primaryKey");
+        Long contractIndex;
+        if(contractIndexString != null && !contractIndexString.isEmpty()) {
+        	contractIndex = Long.parseLong((String) ctx.getStringValue("primaryKey"));
+        }else {
+        	contractIndex = (Long) ctx.getValue("primaryKey");
+        }
         try
         {
             logger_.info("Selected Contract : " + contractIndex);
