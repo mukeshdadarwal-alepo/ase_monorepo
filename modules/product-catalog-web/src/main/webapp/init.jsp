@@ -48,6 +48,8 @@
 <%@page import="com.alepo.se.extension.model.*"%>
 <%@ include file="js/banktypes.js.jsp"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+<%@page import="com.alepo.se.administrator.service.*"%>
+
 
 <%
 	String ctxPath = request.getContextPath();
