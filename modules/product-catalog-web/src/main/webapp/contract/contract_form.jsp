@@ -11,8 +11,6 @@
 	    planIndex = GetterUtil.getLong(renderRequest.getParameter("pIndex"), 0);
 	}
 	
-	String strutsActionPath = "/ase/contract_action";
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", Contract.class.getName());
 	
 	Contract contract = null;

@@ -32,11 +32,14 @@
 			$('#collapseContractThree').collapse('show');
 			$('#openCreateContract').click();
 			getContractCreatePageUrl();
+			datepickerDestroyandRecreate();
+			
 	    });
 		
 		$("#openCreateContract").click(function()
 		{		
 			getContractCreatePageUrl();
+			datepickerDestroyandRecreate();
 		});
 		
 	});
@@ -132,7 +135,7 @@
                                         <input class="delete-button float-right" id="deleteContractAssociation" type="Button" style="display: none;" value='<liferay-ui:message key="DELETE_PLAN_ASSOCIATION"/>' onclick="disassociteContract();"/>
                                     </actionHTML>
                                     <fnrender columnIndex="0"> 
-                                        return "<input type='checkbox' name='deleteItem' value='"+ row[plancontractmappingindex] + "' onClick='checkAllRev()' />";
+                                        return "<input type='checkbox' name='deleteItem' value='"+ row['plancontractmappingindex'] + "' onClick='checkAllRev()' />";
                                     </fnrender>
                             </alepo-datatable:datatable>
                         </div> 

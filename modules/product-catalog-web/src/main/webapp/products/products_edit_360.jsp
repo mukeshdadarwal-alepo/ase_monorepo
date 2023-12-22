@@ -44,7 +44,7 @@
 jQuery(document).ready(function() {
 	
 	
-	
+	datepickerDestroyandRecreate();
 	<% if(serviceCosts!=null){%>
 	       
 	$('.tabs .first').removeClass("current");

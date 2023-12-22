@@ -93,6 +93,7 @@
 	 	makeAjaxSubmit('alepo-products-fm', false, true); 
 	 	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		checkDaysValues('<%=availableOnDay %>');
+		datepickerDestroyandRecreate();
 		<%	if(clone != null) { %>
 	 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>

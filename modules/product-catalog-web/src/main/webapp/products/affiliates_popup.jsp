@@ -1,10 +1,9 @@
 
 <%@ include file="../init.jsp"%>
 <%
-	String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";
     String eleSelector=ParamUtil.getString(request, "affiliateELE");
     String displaySelector=ParamUtil.getString(request, "affiliateDisplayELE");
-    String affiliateQuery = "select \\'All\\',\\'@All\\',1 union select affiliates.affiliateName,affiliates.affiliateIndex,1 from affiliates where  WHERE_CLAUSE" ;	
+    String affiliateQuery = "select \\'All\\',\\'@All\\',1 union select affiliates.affiliateName,affiliates.affiliateIndex,1 from affiliates where  WHERE_CLAUSE" ;
 %>
 <script type="text/javascript">
 var eleSelector= ""	;
@@ -48,6 +47,11 @@ jQuery(document).ready(function() {
 	 affNames = $(displaySelector).val();	
 });
 
+function addNoSelect(formId, data)
+{
+	data['ADD_NO_SELECT']="ADD_NO_SELECT";
+}
+
 function checkAffiliate(ele)
 {
   if(ele.checked)
@@ -85,27 +89,26 @@ function checkAffiliate(ele)
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
-	datatableColumns="	   
+	datatableColumns="
+		checkbox,	   
 	   table.affiliates.affiliateName,
-	   table.affiliates.affiliateIndex,
-	   checkbox"
+	   table.affiliates.affiliateIndex"
 	searchColumns="
 		table.affiliates.affiliateName"
 	queryId="<%=affiliateQuery%>" 	
 	languageKeyPrefix="AFFILIATES"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
-	pushVariables="<%=pushVariables%>"
-	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
-	<fnrender columnIndex="2"> 	    
+	beforecallbackfunction="addNoSelect"
+	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false">	
+	<fnrender columnIndex="0"> 	    
 	    if(affNames.includes(row[affiliateName])){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[affiliateIndex]+'" affiliateName="'+row[affiliateName]+'">'	
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row[affiliateName]+'">'	
 		}
 		else
 		{
-			return '<input type="checkbox" name="deleteItem"  value="'+row[affiliateIndex]+'" affiliateName="'+row[affiliateName]+'">'	
+			return '<input type="checkbox" name="deleteItem"  value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 	</fnrender>	
 	
