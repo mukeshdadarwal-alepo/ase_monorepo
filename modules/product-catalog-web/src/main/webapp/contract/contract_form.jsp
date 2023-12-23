@@ -11,6 +11,8 @@
 	    planIndex = GetterUtil.getLong(renderRequest.getParameter("pIndex"), 0);
 	}
 	
+	String strutsActionPath = "/ase/contract_action";
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", Contract.class.getName());
 	
 	Contract contract = null;
@@ -87,7 +89,6 @@
 </script>
 
 <div id="contract">		
-	
         <form id="contract-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<fieldset>
 			<legend>
