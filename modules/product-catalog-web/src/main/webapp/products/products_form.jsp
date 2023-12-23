@@ -467,7 +467,7 @@
 				<input id="cancel-button" type="button" value="<alepo-core:message key="CANCEL" />" onClick="location.href='<%=renderURL2.toString()%>'">
 	<%		} else { %>
 				<alepo-core:submit id="update-button" languageKey="UPDATE" onclick="return check1();" dependson="update"/>
-				<input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="CLONE" />','<%=clonePlan%>',450,240);"/>
+				<input id="clone-button" class="save-button" type="button" value='<alepo-core:message key="CLONE" />' onclick="return modalPopup('<liferay-ui:message key="CLONE" />','<%=clonePlan%>',440,230);"/>
 		
 			<!--this is to add the back button for serviceoption360-->
 			<%	if (request.getParameter("openingthrough360") != null) { %>
