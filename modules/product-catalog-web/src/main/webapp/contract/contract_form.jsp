@@ -40,6 +40,9 @@
 	request.setAttribute("recordId", recordId);
 	request.setAttribute("contract", contract);
 	request.setAttribute("planIndex", String.valueOf(planIndex));
+
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath", "/contract/contract_list.jsp");
 %>
 
 <script type="text/javascript">
@@ -86,16 +89,17 @@
 	{
 		$('#accordionDiv').accordion('activate', 0);
 	}
+
+	function back(){
+		location.href='<%=backURL.toString()%>';
+	}
 </script>
 
-<div id="contract">		
+<div id="contract" class="card">		
         <form id="contract-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<fieldset>
-			<legend>
-				<alepo-core:message key="CONTRACT"/>
-			</legend>
+			<h4 class="alepo-card-header generic-text-color"><alepo-core:message key="CONTRACT"/></h4>
 			<input type="hidden" name="<portlet:namespace/>contractIndex" value="${recordId}"/>
-			
+			<div class="alepo-card-body">
 			<div class="taglib-search-iterator row px-4" style="width:100%">
 				<div valign="top" class="col-md-12 pb-2">
 					<alepo-core:div valign="top" class="row">
@@ -203,6 +207,7 @@
 					</alepo-core:div>
 				</div>
 			</div>
+			</div>
 			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<% 	if(requestFromPlanContractAsssoication != null && StringUtils.isNotBlank(requestFromPlanContractAsssoication))
 				{	%>
@@ -218,9 +223,8 @@
 	            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton" onclick="return checkValidations()"/>
 						</c:otherwise>
 	            	</c:choose>
-	            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="oTableContract_cancelPage()"/>
+	            	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="back()"/>
 			<% 	}	%>
             </alepo-core:div>
-		</fieldset>
 	</form>
 </div>
