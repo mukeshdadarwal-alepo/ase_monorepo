@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
+    <changeSet author='Adarsh.Kotian' id='26December2023_16:51:47'>
+        <comment>CRMUP-711 : Search column preference UI issue</comment>
+        <sql>
+            <![CDATA[ALTER TABLE datatableviewpreferences CHANGE COLUMN HIDDENCOLUMNS HIDDENCOLUMNS TEXT NULL DEFAULT NULL COMMENT 'Hidden columns' , CHANGE COLUMN SEARCHCOLUMNS SEARCHCOLUMNS TEXT NULL DEFAULT NULL COMMENT 'Columns to be searched' , CHANGE COLUMN COLUMNORDER COLUMNORDER TEXT NULL DEFAULT NULL COMMENT 'Order in which column is to be displayed' ;]]>
+        </sql>
+        <rollback>
+            <sql>   
+                <![CDATA[ALTER TABLE datatableviewpreferences CHANGE COLUMN HIDDENCOLUMNS HIDDENCOLUMNS TEXT NOT NULL COMMENT 'Hidden columns' , CHANGE COLUMN SEARCHCOLUMNS SEARCHCOLUMNS TEXT NOT NULL COMMENT 'Columns to be searched' , CHANGE COLUMN COLUMNORDER COLUMNORDER TEXT NOT NULL COMMENT 'Order in which column is to be displayed' ;]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Adarsh.Kotian' id='26December2023_16:51:47_tag'>
+        <tagDatabase tag='v12.0.0_26December2023_16:51:47' />
+    </changeSet>
+</databaseChangeLog>
