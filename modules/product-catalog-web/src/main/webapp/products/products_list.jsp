@@ -33,7 +33,6 @@
 	    avaibilityOnDays.append(LanguageUtil.get(CommonUtils.getUserLocale(), "PRODUCT_DAY_"+i));
 	}
 	
-	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deletePlan");
 	actionURL.setParameter("ENTITY", Plan.class.getName());
 %>
@@ -212,7 +211,7 @@ getSearchCriteria = planSearchCriteria;
 	updateMvcPath="/products/products_form.jsp"
     hidddenColumnsIndex="1,7,10"
 	sortedColumnIndex="1,2,4,11"
-	addVisible="true" addUpdateWithPopup="false">	
+	addVisible="false" addUpdateWithPopup="false">	
 		
 	<searchColumnCriterias columnName="table.billingPolicies.isPrepaid">            
 	</searchColumnCriterias>
