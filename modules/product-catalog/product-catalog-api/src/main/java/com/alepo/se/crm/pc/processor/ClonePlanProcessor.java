@@ -204,7 +204,7 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
 
     private void processUniqueCheck(DelegateContext ctx, String uniqueColumn) throws Exception
     {
-        Class<?> entityClass = GenericEntityHelper.validEntityClass("com.alepo.product.ase.model.Plan");
+        Class<?> entityClass = GenericEntityHelper.validEntityClass("com.alepo.se.crm.pc.model.Plan");
         Object entityImplObject = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass));
         CRUDOperationVO uniqueCheckRequest = new CRUDOperationVO();
         uniqueCheckRequest.setEntity(entityClass);

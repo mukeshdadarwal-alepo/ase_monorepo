@@ -116,7 +116,7 @@ public class PlanProcessor extends GenericEntityProcessor
             LocationPlanMappingLocalServiceUtil.removePlanLocationMapping(planObj.getPlanIndex());
             LocationPlanMappingLocalServiceUtil.createPlanLocationMapping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productLocations")));
             AffiliatePlanLocalServiceUtil.removeAffiliatePlanMapping(planObj.getPlanIndex());
-            AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), String.valueOf(ctx.getValue("productAffiliates")));
+            AffiliatePlanLocalServiceUtil.createAffiliatePlanMaping(planObj.getPlanIndex(), (String) ctx.getValue("productAffiliates"));
             return delegateResponse;
         }
         catch (SystemException systemException)
