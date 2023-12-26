@@ -1314,7 +1314,6 @@ function renderStringUrl(){
                 <c:when test="${param.CMD == 'edit'}">
                     <alepo-core:submit id="update-button" onClick="return validate()" languageKey="UPDATE" dependson="update" />
                     <input name="reset-button" id="reset-button" type="reset" />
-                    <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
                     <c:choose>
 						<c:when test="${fromInventorySales == 'true'}">
 							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" />
