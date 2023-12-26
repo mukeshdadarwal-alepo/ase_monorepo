@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Liquibase</title>
+    <meta name="description" content="Flat UI Kit Free is a Twitter Bootstrap Framework design and Theme, this responsive framework includes a PSD and HTML version."/>
+
+    <meta name="viewport" content="width=1000, initial-scale=1.0, maximum-scale=1.0">
+
+    <!-- Loading Bootstrap -->
+    <link href="dist/css/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+	<link href="dist/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <!-- Loading Flat UI -->
+    <link href="dist/css/flat-ui.css" rel="stylesheet">
+    <link href="docs/assets/css/demo.css" rel="stylesheet">
+
+    
+
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
+    <!--[if lt IE 9]>
+      <script src="dist/js/vendor/html5shiv.js"></script>
+      <script src="dist/js/vendor/respond.min.js"></script>
+    <![endif]-->
+	
+  </head>
+  <body>
+
+<div class="container">
+	<div class="col-md-12 col-lg-12 col-sm-12">
+		<div class="panel panel-default">
+			<div class="panel-heading demo-type-example">
+				<span style='font-size:16px;'>Liquibase</span>	
+			</div>
+			<!-- /.panel-heading -->
+			<div class="panel-body">
+				<form id="liquibaseForm" method="post" class="form-horizontal" action="xmlStatement.html">
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<label>Author</label>
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<input class="form-control" id="author" required></input>									
+						</div>
+					</div>
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<label>Comment</label>
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<input class="form-control" id="comment" required></input>									
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<label>Sql Statement</label>
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<textarea class="form-control" id="sqlStatement" required></textarea>									
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<label>Sql Rollback Statement</label>
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<textarea class="form-control" id="sqlRollbackStatement" required></textarea>									
+						</div>
+					</div>
+					
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<label>Release Version</label>
+						</div>
+					</div>	
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8'>
+							<input class="form-control" id="releaseVersion" required></input>
+						</div>
+					</div>			
+					<div class='row'>
+						<div class='col-md-8 col-lg-8 col-sm-8' style="padding: 10px 15px;">
+							<button type="submit" class="btn btn-primary" onclick="submitBtnClick();">Generate Xml Statement</button>								
+						</div>
+					</div>
+				</form>
+			</div>	
+		</div>
+	</div>
+</div>
+   
+    <script src="dist/js/vendor/jquery.min.js"></script>
+    <script src="dist/js/vendor/video.js"></script>
+    <script src="dist/js/flat-ui.min.js"></script>
+    <script src="docs/assets/js/application.js"></script>
+ <script>
+	function submitBtnClick()
+	{	 
+		localStorage.setItem('author', $("#author").val()); 
+		localStorage.setItem('comment', $("#comment").val()); 
+		localStorage.setItem('sqlStatement', $("#sqlStatement").val()); 
+		localStorage.setItem('sqlRollbackStatement', $("#sqlRollbackStatement").val()); 
+		localStorage.setItem('releaseVersion', $("#releaseVersion").val()); 
+		var date = new Date();
+		var id = date.getDate() + "" +  getMonthName() + "" +  date.getFullYear() + "_" +  date.getHours() + ":" + date.getMinutes() + ":" + date.getSeconds();
+		localStorage.setItem('id', id);
+	}
+	function getMonthName() 
+	{
+		var month = new Array();
+		month[0] = "January";
+		month[1] = "February";
+		month[2] = "March";
+		month[3] = "April";
+		month[4] = "May";
+		month[5] = "June";
+		month[6] = "July";
+		month[7] = "August";
+		month[8] = "September";
+		month[9] = "October";
+		month[10] = "November";
+		month[11] = "December";
+
+		var d = new Date();
+		var month = month[d.getMonth()];
+		return month;
+}
+</script>
+  </body>
+
+</html>
