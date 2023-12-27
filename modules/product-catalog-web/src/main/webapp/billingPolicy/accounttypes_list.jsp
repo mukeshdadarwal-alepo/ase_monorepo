@@ -139,7 +139,7 @@
 			return 'Inactive';
 		}
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="6">
 		if(row['cycleDuration'] == 'Daily') {
 			 return 'Daily';
 		} else if(row['cycleDuration'] == 'Weekly On') {
