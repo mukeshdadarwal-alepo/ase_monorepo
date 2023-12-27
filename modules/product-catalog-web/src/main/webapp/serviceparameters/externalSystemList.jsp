@@ -28,7 +28,7 @@
 		table.groupName,
 		table.groupIndex,
 		table.active"
-	languageKeyPrefix="EXTERNAL_SYSTEM_LIST"
+	languageKeyPrefix="EXTERNAL_SYSTEM"
 	entityClass=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=url.toString() %>"
