@@ -72,7 +72,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessor
                 isSuccess = false;
             }
         }
-        if (Integer.parseInt(ctx.getStringValue("rolloveramounttype")) == 1 && (StringUtils.isEmpty(ctx.getStringValue("rolloveramount"))
+        if (ctx.getStringValue("rolloveramounttype") == "1" && (StringUtils.isEmpty(ctx.getStringValue("rolloveramount"))
                 || parseStringToInt(ctx.getStringValue("rolloveramount"), "Custom Rollover Amount", ctx, delegateResponse) <= 0))
         {
             logger.error("Rollover amount cannot be zero for custom rollover amount:" + ctx.getStringValue("rolloveramount"));
@@ -80,7 +80,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessor
                     "Custom Rollover Amount");
             isSuccess = false;
         }
-        if (Integer.parseInt(ctx.getStringValue("carryforwardrolloveramountinto")) == 1)
+        if (ctx.getValue("carryforwardrolloveramountinto") == "1")
         {
             if (StringUtils.isEmpty(ctx.getStringValue("rolloverbank"))
                     || parseStringToInt(ctx.getStringValue("rolloverbank"), "Rollover Bank", ctx, delegateResponse) == 0)
