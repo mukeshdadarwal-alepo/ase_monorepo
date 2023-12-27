@@ -155,7 +155,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     @Override
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
         ActionResponseClass actionResponseClass = null;
         int count = 0;
         try
