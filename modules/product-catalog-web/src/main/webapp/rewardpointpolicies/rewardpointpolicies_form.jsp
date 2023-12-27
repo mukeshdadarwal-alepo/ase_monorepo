@@ -19,6 +19,10 @@
 %>
 
 <script type="text/javascript">
+	function onSuccessExecute(data)
+	{
+		oTableRewardPointPolicies.draw(true);
+	}
 	function validateRewardPointPolicy()
 	{
 		return true;
@@ -62,12 +66,13 @@
 				<alepo-core:input type="text" name="rewardPoints" size="25" id="rewardPoints" class="rewardPoints digits"></alepo-core:input>
 			</alepo-core:div>
  			<alepo-core:div class="col-md-1 pb-2 pt-1">=</alepo-core:div>
+ 			<alepo-core:div class="pb-2 px-0 pt-1">${currencySymbol}</alepo-core:div>
 			<alepo-core:div class="col-md-5 pb-2 px-0" dependson="amount">
-				<span>${currencySymbol}&nbsp;</span><alepo-core:input type="text" name="amount" size="25" id="amount" class="amount RegularExpression" expression="^\d*\.?([0-9]+)?$"></alepo-core:input>
+				<alepo-core:input type="text" name="amount" size="25" id="amount" class="amount RegularExpression" expression="^\d*\.?([0-9]+)?$"></alepo-core:input>
 			</alepo-core:div>
 		</alepo-core:div>
 	</alepo-core:div>
-
+	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 		<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return validateRewardPointPolicy();" dependson="save"/>
 		<input id="reset-button" type="button" onclick="resetForm('alepo-RewardPointPolicy-fm');" value="<liferay-ui:message key="RESET" />">

@@ -87,6 +87,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 	deleteCMD="deleteGiftingPolicy"
 	entityClass="<%=CreditTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	linkColumnIndex="3"
 	updateCMD="updateGiftingPolicy"
 	addMvcPath="/giftingpolicy/giftingpolicy_form.jsp"
@@ -94,7 +95,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 	deleteKeyColumnIndex="1"
 	addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="3">
-		var gifterPlan = (row['planName@GifterPlan'] == ""?'All':row['planName@GifterPlan']);
+		var gifterPlan = (row['PolicyName'] == ""?'All':row['PolicyName']);
 		return getGifterPlanUrl(gifterPlan,row['creditTransferPolicyIndex']); 
 	</fnrender>
 	<fnrender columnIndex="4"> 
@@ -104,6 +105,6 @@ function getGifterPlanUrl(gifterPlan,recId)
 		return getAllowedTransferNames(row['allowedTransfer']);
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return getAllowedPlanNames(row[6]);
+		return getAllowedPlanNames(row['destPlanIndex']);
 	</fnrender>	  
 </alepo-datatable:datatable>

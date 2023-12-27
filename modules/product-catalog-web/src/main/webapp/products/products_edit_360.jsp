@@ -32,7 +32,7 @@
 			</jsp:include>
 		</liferay-ui:section> --%>
 		<liferay-ui:section>
-		<jsp:include page="360/associated_contract.jsp">
+		<jsp:include page="/products/360/associated_contract.jsp">
 			 <jsp:param name="planrecId" value="<%=planrecId%>"/>
 		</jsp:include>
 	</liferay-ui:section>
@@ -44,7 +44,7 @@
 jQuery(document).ready(function() {
 	
 	
-	
+	datepickerDestroyandRecreate();
 	<% if(serviceCosts!=null){%>
 	       
 	$('.tabs .first').removeClass("current");

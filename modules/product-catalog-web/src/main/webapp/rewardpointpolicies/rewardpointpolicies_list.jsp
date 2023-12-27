@@ -16,6 +16,7 @@
 	languageKeyPrefix="REWARDPOINTPOLICIES"
 	entityClass="<%=RewardPointPolicies.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addMvcPath="/rewardpointpolicies/rewardpointpolicies_form.jsp"
 	updateMvcPath="/rewardpointpolicies/rewardpointpolicies_edit.jsp" 		
 	hidddenColumnsIndex="1"
