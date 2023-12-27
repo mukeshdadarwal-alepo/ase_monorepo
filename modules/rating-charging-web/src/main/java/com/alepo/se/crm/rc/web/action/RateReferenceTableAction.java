@@ -10,10 +10,15 @@ import com.alepo.se.crm.rc.model.RateReferenceTables;
 import com.alepo.se.crm.rc.utils.tools.ajax.RateReferenceTableSQLAjaxProcessor;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.helper.CRUDOperationVO;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
@@ -21,6 +26,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.lang.reflect.Method;
+import java.util.List;
 import java.util.Map;
 
 import javax.portlet.ActionRequest;
@@ -149,7 +155,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
     @Override
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
-        String[] pKeys = req.getParameterValues("deleteItem");
+        String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
         ActionResponseClass actionResponseClass = null;
         int count = 0;
         try
@@ -219,6 +225,197 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
         {
             //throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
             throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
+        }
+    }
+    
+    public void processUniqueCheck(ActionRequest req, Class<?> entity) throws AlepoCustomException
+    {
+        try
+        {
+            Object entityImplObj = UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
+            String uniqueCheckColumns = req.getParameter("uniqueCheckColumns");
+            logger.debug("uniqueCheckColumns : " + uniqueCheckColumns);
+            String primaryCheckColumns = req.getParameter("primaryCheckColumns");
+            CRUDOperationVO uniqueCheckRequest = new CRUDOperationVO();
+            uniqueCheckRequest.setEntity(entity);
+            uniqueCheckRequest.setOperationCode("UNIQUECHECK_" + entity.getSimpleName());
+            uniqueCheckRequest.setUser(PortalUtil.getUser(req));
+            uniqueCheckRequest.setPrimaryCheckColumns(primaryCheckColumns);
+            uniqueCheckRequest.setUniqueCheckColumns(uniqueCheckColumns);
+            uniqueCheckRequest.setEntityImplObject(entityImplObj);
+            if (ParamUtil.getString(req, StringPoolExt.CMD).equalsIgnoreCase(StringPoolExt.EDIT))
+            {
+                uniqueCheckRequest.setOperationCommand(StringPoolExt.UPDATE);
+            }
+            else if (ParamUtil.getString(req, StringPoolExt.OPERATION.toUpperCase()).equalsIgnoreCase(StringPoolExt.EDIT))
+            {
+                uniqueCheckRequest.setOperationCommand(StringPoolExt.UPDATE);
+            }
+            UniqueCheck(uniqueCheckRequest);
+        }
+        catch (AlepoCustomException exception)
+        {
+            throw exception;
+        }
+        catch (Exception exception)
+        {
+            throw new AlepoCustomException("ProcessUniqueCheck", AdminErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, exception, exception.getMessage());
+        }
+    }
+    
+    
+    
+    /**
+     * Processes the unique check.
+     *
+     * @param operationVO the operation vo
+     * @throws Exception the exception
+     */
+    public void UniqueCheck(CRUDOperationVO operationVO) throws Exception
+    {
+    	RateReferenceTables entityImplObj = (RateReferenceTables) operationVO.getEntityImplObject();
+        String name = entityImplObj.getReferenceTableName().toString();
+        String[] namesList = name.split(",");
+        String name2 = namesList[0];
+        entityImplObj.setReferenceTableName(name2);
+        Class<?> entityUtilClass = UIHelper.returnEntityUTIL(operationVO.getEntity());
+        Map<String, Method> methods = AjaxHelper.getGetterMethods(operationVO.getEntity());
+        String columnNameDisplay = "";
+        String columnPKeys = operationVO.getPrimaryCheckColumns();
+        logger.debug("columnPKeys : " + columnPKeys);
+        String operationCommand = operationVO.getOperationCommand();
+        if (StringUtils.isNotBlank(columnPKeys))
+        {
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
+            String[] columns = columnPKeys.split(",");
+            // List<String> pKey = new ArrayList<String>();
+            Object columnValue = null;
+            for (String column : columns)
+            {
+                String columnName = column.trim();
+                columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);
+                // pKey.add(LanguageUtil.get(operationVO.getUser().getLocale(), column));
+                columnValue = methods.get(columnName).invoke(entityImplObj);
+                query.add(PropertyFactoryUtil.forName("primaryKey." + columnName).eq(columnValue));
+            }
+            Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+            Object list = queryMethod.invoke(null, query);
+            List listObj = (List) list;
+            if (StringPoolExt.UPDATE.equalsIgnoreCase(operationCommand))
+            {
+                if (listObj.size() > 0)
+                {
+                    Object obj = listObj.get(0);
+                    String objVal = methods.get(StringPoolExt.PRIMARYKEY).invoke(obj).toString();
+                    String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
+                    if (!objVal.equals(primaryKey))
+                    {
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                String.valueOf(columnValue));
+                    }
+                }
+                else if (listObj.size() > 1)
+                {
+                    throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            String.valueOf(columnValue));
+                }
+            }
+            else
+            {
+                if (!listObj.isEmpty())
+                {
+                    throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            String.valueOf(columnValue));
+                }
+            }
+        }
+        // Unique Columns Check
+        String uniqueCheckColumns = operationVO.getUniqueCheckColumns();
+        if (StringUtils.isNotBlank(uniqueCheckColumns))
+        {
+            String[] columns = uniqueCheckColumns.split(",");
+            for (String column : columns)
+            {
+                String columnName = column.trim();
+                columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);
+                Object columnValue = methods.get(columnName).invoke(entityImplObj);
+                DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader())
+                        .add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
+                Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+                Object list = queryMethod.invoke(null, query);
+                List listObj = (List) list;
+                if (StringPoolExt.UPDATE.equalsIgnoreCase(operationCommand))
+                {
+                    if (listObj.size() > 0)
+                    {
+                        Object obj = listObj.get(0);
+                        String objVal = methods.get(StringPoolExt.PRIMARYKEY).invoke(obj).toString();
+                        String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
+                        if (!objVal.equals(primaryKey))
+                        {
+                        	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                    GetterUtil.getString(columnValue, StringPoolExt.NULL));
+                        }
+                    }
+                    else if (listObj.size() > 1)
+                    {
+                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                GetterUtil.getString(columnValue, StringPoolExt.NULL));
+                    }
+                }
+                else
+                {
+                    if (!listObj.isEmpty())
+                    {
+                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                GetterUtil.getString(columnValue, StringPoolExt.NULL));
+                    }
+                }
+            }
+        }
+        // Composite Unique Columns Check
+        String compositeUniqueCheckColumns = operationVO.getCompositeUniqueCheckColumns();
+        if (StringUtils.isNotBlank(compositeUniqueCheckColumns))
+        {
+            String[] columns = compositeUniqueCheckColumns.split(",");
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
+            for (String column : columns)
+            {
+                String columnName = column.trim();
+                columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);
+                Object columnValue = methods.get(columnName).invoke(entityImplObj);
+                query.add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
+            }
+            Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+            Object list = queryMethod.invoke(null, query);
+            List listObj = (List) list;
+            if (StringPoolExt.UPDATE.equalsIgnoreCase(operationCommand))
+            {
+                if (listObj.size() > 0)
+                {
+                    Object obj = listObj.get(0);
+                    String objVal = methods.get(StringPoolExt.PRIMARYKEY).invoke(obj).toString();
+                    String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
+                    if (!objVal.equals(primaryKey))
+                    {
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                                GetterUtil.getString(columns, StringPoolExt.NULL));
+                    }
+                }
+                else if (listObj.size() > 1)
+                {
+                    throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            GetterUtil.getString(columns, StringPoolExt.NULL));
+                }
+            }
+            else
+            {
+                if (!listObj.isEmpty())
+                {
+                    throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            GetterUtil.getString(columns, StringPoolExt.NULL));
+                }
+            }
         }
     }
 }

@@ -36,13 +36,16 @@ function getTableName(formId, data)
 	addVisible="false"
 	beforecallbackfunction="getTableName" 	
 	deleteVisible="false" showUpdateLink="false">
-	
+	<fnrender columnIndex="0"> 
+		return "<input type='checkbox' name='deleteItem'" + " value="+row['servicecategoryindex']+" 
+		onclick=\"checkAllRev('deleteItem','check','oTableRateReferenceImport_delete-button','oTableRateReferenceImport-table');\" />";
+	</fnrender>
  	<actionHTML>
  		<div style="display: none;">
  			<b><liferay-ui:message key="RATE_REFERENCE_TABLE_NAME" /> </b>:&nbsp; <input type="text" name="<portlet:namespace/>rateReferenceTableName" readonly="readonly" class="tableName">
  		</div>
- 		
-		<input id="delete-button" type="Button" value="<liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>"
+
+		<input id="oTableRateReferenceImport_delete-button" class="delete-button float-right" type="Button" value="<liferay-ui:message key="RATE_REFERENCE_IMPORT_DELETE"/>"
 				onClick="javascript:addtableName('delmultiple', '<%=actionURL.toString()%>', oTableRateReferenceImport,'','','json');"
 				style="display: none;" />
     </actionHTML>
