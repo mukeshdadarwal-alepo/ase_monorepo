@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%@ include file="serviceparameters.js.jsp"%>
 <%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
@@ -81,7 +69,7 @@ $(document).ready(function() {
 
 	function getUpdateUrl(serviceParameterIndex){
 		var url = '<%=parameterupdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceIndex='+$("#serviceIndex").val();		
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '600');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '900');
 	}
 
 	function addServiceIndex(){
@@ -110,8 +98,6 @@ $(document).ready(function() {
 	
 	
 	function loadDataTable(row){
-		console.log('row:',row);
-		
 		oTableParameterMapping = jQuery('#alepo-parametermapping-table-'+row['serviceParameterIndex']).DataTable({
 	        'processing': true,
 	        'serverSide': true,
@@ -174,7 +160,6 @@ $(document).ready(function() {
 			datatableColumns="
 			  checkbox,
 	          table.serviceparameters.serviceParameterIndex,
-			  serviceparameters.details,
 			  table.serviceparameters.parameterName,
 		      table.serviceparameters.storevalueIn,
 	          table.inventoryType.inventoryTypename,
@@ -195,7 +180,7 @@ $(document).ready(function() {
 			languageKeyPrefix="serviceparameters"
 			entityClass="<%=ServiceParameters.class.getName() %>"
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-			hidddenColumnsIndex="1,4,7,10"
+			hidddenColumnsIndex="1,3,6,9"
 			addVisible="false"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 	
@@ -297,11 +282,11 @@ $(document).ready(function() {
 				return '<a href="javascript: ;;" onclick=getUpdateUrl("'+row['serviceParameterIndex']+'") >'+row['parameterName']+'</a>';
 		</fnrender>	
 		
-		<fnrender columnIndex="7"> 
+		<fnrender columnIndex="6"> 
 				return serviceParameterAccessModeArray[row['accessMode']];
 		</fnrender>	
 		
-		<fnrender columnIndex="9"> 
+		<fnrender columnIndex="8"> 
 				if(parseInt(row['valueInputControl'])==1)
 					return "Textbox - Plain Text";
 				else if(parseInt(row['valueInputControl'])==9)
@@ -315,10 +300,10 @@ $(document).ready(function() {
 				else if(parseInt(row['valueInputControl'])==2)
 					return "MultiSelect List";
 				else if(parseInt(row['valueInputControl'])==10)
-					return "Readonly Textbox - Auto Generated";
+					return "Textbox - Auto Generated";
 		</fnrender>	
 		
-		<fnrender columnIndex="10"> 
+		<fnrender columnIndex="9"> 
 				if(row['displayType']==1)
 					return "Updatable";
 				else if(parseInt(row['displayType'])==2)

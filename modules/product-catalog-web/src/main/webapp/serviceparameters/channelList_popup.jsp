@@ -1,24 +1,5 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
 
-<head>
-	<meta http-equiv="X-UA-Compatible" content="IE=8">
-</head>
 <%
 	final Log logger = LogFactoryUtil.getLog("channelList_popup_jsp");
 	
