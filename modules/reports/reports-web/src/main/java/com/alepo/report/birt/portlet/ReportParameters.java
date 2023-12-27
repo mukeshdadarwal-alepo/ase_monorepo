@@ -95,4 +95,81 @@ public class ReportParameters
     {
         return isRequired;
     }
+
+
+    /**
+     * Sets the parameter type.
+     * 
+     * @param piParameterType the pi parameter type
+     */
+    public void setParameterType(int piParameterType)
+    {
+        this.iParameterType = piParameterType;
+    }
+
+
+    /**
+     * Returns the parameter value.
+     * 
+     * @return the string
+     */
+    public String getParameterValue()
+    {
+        return this.sParameterValue;
+    }
+
+
+    /**
+     * Sets the parameter value.
+     * 
+     * @param psParameterValue the ps parameter value
+     */
+    public void setParameterValue(String psParameterValue)
+    {
+        this.sParameterValue = psParameterValue;
+    }
+
+
+    /**
+     * Sets the display type.
+     * 
+     * @param psDisplayType the ps display type
+     */
+    public void setDisplayType(String psDisplayType)
+    {
+        this.sDisplayType = psDisplayType;
+    }
+
+
+    /**
+     * Returns the parameter name.
+     * 
+     * @return the string
+     */
+    public String getParameterName()
+    {
+        return this.sParameterName;
+    }
+
+
+    /**
+     * Sets the parameter name.
+     * 
+     * @param psParameterName the ps parameter name
+     */
+    public void setParameterName(String psParameterName)
+    {
+        this.sParameterName = psParameterName;
+    }
+
+
+    /**
+     * Returns the parameter type.
+     * 
+     * @return the int
+     */
+    public int getParameterType()
+    {
+        return this.iParameterType;
+    }
 }

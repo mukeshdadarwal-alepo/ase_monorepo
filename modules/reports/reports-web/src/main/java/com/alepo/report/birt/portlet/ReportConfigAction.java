@@ -12,7 +12,6 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -56,6 +55,7 @@ public class ReportConfigAction extends GenericPortlet
     }
 
 
+    @SuppressWarnings("deprecation")
     private ActionResponseClass createReport(ActionRequest req, Class<?> entityClass) throws Exception
     {
         logger.debug("In processReports action of ReportConfigAction .....");
@@ -76,7 +76,7 @@ public class ReportConfigAction extends GenericPortlet
                 throw new AlepoCustomException("Tab not specified for report!");
             }
             String reportFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "reports-dashboard-5.2.3.1"
-                    + File.separator + "Reports" + File.separator + BirtEngine.getRptLocation() + File.separator;
+                    + File.separator + "Reports" + File.separator + ReportBirtEngine.getRptLocation() + File.separator;
             String iconFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "reports-dashboard-5.2.3.1"
                     + File.separator + "images" + File.separator;
             UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
@@ -179,6 +179,7 @@ public class ReportConfigAction extends GenericPortlet
     }
 
 
+    @SuppressWarnings("deprecation")
     private ActionResponseClass updateReport(ActionRequest req, Class<?> entityClass) throws Exception
     {
         logger.debug("In updateReport action of ReportConfigAction .....");
@@ -199,7 +200,7 @@ public class ReportConfigAction extends GenericPortlet
                 throw new AlepoCustomException("Tab not specified for report!");
             }
             String reportFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "reports-dashboard-5.2.3.1"
-                    + File.separator + "Reports" + File.separator + BirtEngine.getRptLocation() + File.separator;
+                    + File.separator + "Reports" + File.separator + ReportBirtEngine.getRptLocation() + File.separator;
             String iconFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "reports-dashboard-5.2.3.1"
                     + File.separator + "images" + File.separator;
             String rptFileName = "";
@@ -323,6 +324,7 @@ public class ReportConfigAction extends GenericPortlet
     }
 
 
+    @SuppressWarnings("deprecation")
     private ActionResponseClass deleteReports(ActionRequest req, Class<?> entityClass) throws Exception
     {
         logger.debug("In deleteReports action of ReportConfigAction .....");
@@ -334,7 +336,7 @@ public class ReportConfigAction extends GenericPortlet
         try
         {
             String reportFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + "reports-dashboard-5.2.3.1"
-                    + File.separator + "Reports" + File.separator + BirtEngine.getRptLocation() + File.separator;
+                    + File.separator + "Reports" + File.separator + ReportBirtEngine.getRptLocation() + File.separator;
             String iconFilePath = System.getProperty("catalina.base") + File.separator + "webapps" + "reports-dashboard-5.2.3.1" + File.separator
                     + "images" + File.separator;
             for (int i = 0; i < pKeysDelete.length; i++)

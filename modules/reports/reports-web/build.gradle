@@ -5,19 +5,43 @@ configurations {
 }
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
-
-	cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
+	//cssBuilder group: "com.liferay", name: "com.liferay.css.builder", version: "3.1.0"
 	//
 	compileOnly project(":modules:administrator:administrator-api")
-	compileOnly project(":modules:utils")
 	compileOnly project(":modules:reports:reports-api")
 	compileOnly 'commons-io:commons-io:2.8.0'
-	//
+	compileOnly 'commons-lang:commons-lang:2.6'
+	compileOnly project(":modules:liferay-extension:keycloak-connect")
+	//compileOnly group: "com.liferay.portal", name: "com.liferay.portal.kernel", version: "2.0.0"
+	//compileOnly group: 'com.innoventsolutions.birt.runtime', name: 'org.eclipse.birt.runtime_4.8.0-20180626', version: '4.8.0'
+	//compileOnly group: 'org.eclipse.platform', name: 'org.eclipse.core.runtime', version: '3.26.0'	
+	//implementation files('./libs/org.eclipse.core.runtime_3.26.0.v20220813-0916.jar')
+	//implementation files('./libs/org.eclipse.equinox.common_3.16.200.v20220817-1601.jar')
+	//implementation files('./libs/org.eclipse.equinox.registry_3.11.200.v20220817-1601.jar')
+	//implementation files('./libs/org.eclipse.osgi_3.18.100.v20220817-1601.jar')
+	//implementation files('./libs/org.eclipse.birt.runtime_4.13.0-20230302.jar')
 	extraLibs fileTree("./libs") {include "*.jar"}
+	
     configurations.compile.extendsFrom(configurations.extraLibs)
 }
 jar {
     from {
-            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it) }
+            configurations.extraLibs.collect { it.isDirectory() ? it : zipTree(it).matching { exclude 'plugin.xml' } }
         }
+    from('src/main/resources') {
+        include 'plugin.xml'
+        into '/'
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    exclude 'META-INF/versions/**'
+}
+sourceSets {
+    main {
+        java {
+            exclude 'src/main/resources/platform/plugins/**'
+        }
+        resources {
+            exclude 'platform/plugins/**'
+        }
+    }
 }

@@ -52,7 +52,7 @@ import org.osgi.service.component.annotations.Component;
  */
 @Component(
         immediate = true,
-        property = {"com.liferay.portlet.display-category=category.sample", "com.liferay.portlet.header-portlet-css=/css/main.css",
+        property = {"com.liferay.portlet.display-category=Reports", "com.liferay.portlet.header-portlet-css=/css/main.css",
                 "com.liferay.portlet.instanceable=true", "javax.portlet.display-name=Reports", "javax.portlet.init-param.template-path=/",
                 "javax.portlet.init-param.view-template=/view.jsp", "javax.portlet.name=" + ReportsPortletKeys.REPORTS,
                 "javax.portlet.resource-bundle=content.Language", "javax.portlet.security-role-ref=power-user,user"},
@@ -60,17 +60,17 @@ import org.osgi.service.component.annotations.Component;
 public class ReportsPortlet extends MVCPortlet
 {
 
-    private static Log logger = LogFactoryUtil.getLog(ReportAction.class);
+    private static Log logger = LogFactoryUtil.getLog(ReportsPortlet.class);
     List<ReportParameters> ReportParamList = new ArrayList<ReportParameters>();
     List<ReportParameters> PromptParamList = new ArrayList<ReportParameters>();
     boolean isAffiliate = false;
     Integer affiliateIndex = 0;
-    Map<String, String> confMap = ConfUtil.getInstance().getKeyValues("[BirtReport]", "Message.properties");
+    Map<String, String> confMap = null;
     /**
      * Constructor of the object.
      */
     private IReportEngine birtReportEngine = null;
-    ReportsCommonUtil reportUtil = new ReportsCommonUtil();
+    ReportCommonUtil reportUtil = new ReportCommonUtil();
     String ReportPrefix = null;
     RenderRequest renderRequest = null;
     RenderResponse renderResponse = null;
@@ -83,8 +83,9 @@ public class ReportsPortlet extends MVCPortlet
     @Override
     public void processAction(ActionRequest req, ActionResponse res) throws IOException, PortletException
     {
+        confMap=ConfUtil.getInstance().getKeyValues("[BirtReport]", "admin.conf");
         language = req.getLocale().getLanguage();
-        loc = BirtEngine.getRptLocation();
+        loc = ReportBirtEngine.getRptLocation();
         logger.info("entering processAction method of ReportAction. lastTabInSession" + req.getParameter("lastTab"));
         HttpSession session = PortalUtil.getHttpServletRequest(req).getSession();
         session.setAttribute("lastTabInSession", req.getParameter("lastTab"));
@@ -114,7 +115,7 @@ public class ReportsPortlet extends MVCPortlet
     public final void render(RenderRequest req, RenderResponse res) throws IOException, PortletException
     {
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
-        parameterMap.putAll((Map) req.getAttribute("parameterMap"));
+        // parameterMap.putAll((Map) req.getAttribute("parameterMap"));
         isAffiliate = false;
         User user = null;
         try
@@ -154,34 +155,35 @@ public class ReportsPortlet extends MVCPortlet
         language = req.getLocale().getLanguage();
         logger.info("Portlet langauage is " + language);
         logger.info("Portlet locale is " + req.getLocale().getLanguage());
-        boolean renderHtmlFlag = req.getParameter("render_html").toString().equals("1") ? true : false;
+        // handle null pointer exception
+        if (req.getParameterMap() != null)
+        {
+            parameterMap.putAll(req.getParameterMap());
+        }
+        boolean renderHtmlFlag = false;
         logger.info("renderHtmlFlag : " + renderHtmlFlag);
-        String requestURI = req.getParameter("reportName");// (String)
+        String requestURI = "invoice.rpt";// req.getParameter("reportName");// (String)
         // req.getAttribute("javax.servlet.forward.request_uri");
         logger.info("requestURI : " + requestURI);
         res.setContentType("text/html");
         boolean bReportFormatReceieved = false;
         // Get the report Name. ITs the last parameter before a "/"
-        ReportPrefix = req.getParameter("reportName");
+        ReportPrefix = "";
         // Get the render type
-        String RenderType = parameterMap.get("ReportFormat") == null ? "html" : parameterMap.get("ReportFormat")[0];
-        if (parameterMap.get("ReportFormat") != null)
-        {
-            bReportFormatReceieved = true;
-        }
+        String RenderType = "html";
         // Name of your report
         String reportName = ReportPrefix;
         String sPromptHtml = null;
         logger.info("ReportFile Synthesized : " + reportName + " Render Type: " + RenderType);
         PortletContext pc = req.getPortletSession().getPortletContext();
-        this.birtReportEngine = BirtEngine.getBirtEngine(pc);
-        parameterMap.putAll(BirtEngine.GetAllReportPropertyMap());
+        this.birtReportEngine = ReportBirtEngine.getBirtEngine();
+        parameterMap.putAll(ReportBirtEngine.GetAllReportPropertyMap());
         parameterMap.put("ContextPath", toArray(req.getContextPath()));
         logger.info("image directory " + pc.getRealPath("/images"));
         logger.info("image path " + req.getContextPath() + "/images");
         logger.info("Report Path directory " + pc.getRealPath("/Reports"));
         logger.info("ContextPath: " + req.getContextPath());
-        loc = BirtEngine.getRptLocation();
+        loc = ReportBirtEngine.getRptLocation();
         IReportRunnable design;
         try
         {
@@ -218,7 +220,7 @@ public class ReportsPortlet extends MVCPortlet
         String sParameterForm = null;
         boolean bOnlyReportFormat = false;
         PortletContext pc = renderRequest.getPortletSession().getPortletContext();
-        this.birtReportEngine = BirtEngine.getBirtEngine(pc);
+        this.birtReportEngine = ReportBirtEngine.getBirtEngine();
         // Gets the query parameters, queries the report to obtain the report
         // parameters
         //
@@ -287,7 +289,7 @@ public class ReportsPortlet extends MVCPortlet
                 logger.info(param.getName() + " param.getName()  " + taskParameterDefinition.getParameterValue(param.getName()));
                 String sDisplayType = "TextBox";
                 String sDDLOptions = "";
-                String sType = ReportsCommonUtil.getType(scalar);
+                String sType = ReportCommonUtil.getType(scalar);
                 // Parameter is a List Box
                 if (scalar.getControlType() == IScalarParameterDefn.LIST_BOX)
                 {
@@ -348,7 +350,7 @@ public class ReportsPortlet extends MVCPortlet
             }
             else
             {
-                ReportsCommonUtil.setPassedParametersAsDefaults(taskParameterDefinition, ReportParamList, parameterMap);
+                ReportCommonUtil.setPassedParametersAsDefaults(taskParameterDefinition, ReportParamList, parameterMap);
                 // Get the report format.
                 logger.info("In HandleParameters, bReportFormatReceieved::::" + bReportFormatReceieved);
                 if (bReportFormatReceieved == false)
