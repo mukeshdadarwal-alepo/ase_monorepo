@@ -199,7 +199,6 @@ $(document).ready(function() {
 	<alepo-datatable:datatable tableIdentifier="oTableServiceParameters"
 	datatableColumns="
 	          table.SER.serviceParameterIndex,
-	          serviceparameters.details,
 			  table.SER.parameterName,
 			  table.SER.storevalueIn,
 			  table.inventoryType.inventoryTypename,
@@ -236,13 +235,10 @@ $(document).ready(function() {
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 	
-	<fnrender columnIndex="3"> 
-		return row[3];
-	</fnrender>	
-	<fnrender columnIndex="6"> 
+	<fnrender columnIndex="5"> 
 		return serviceParameterAccessModeArray[row['accessMode']];
     </fnrender>	
-	<fnrender columnIndex="12"> 
+	<fnrender columnIndex="11"> 
 		var checkboxHtml ='<input type="checkbox" style="display:none" name="deleteItem" onclick="checkAllRev(this);" value="'+(row['serviceParameterIndex'])+'"  />';
    		if(row['serviceOptionIndex'] != 0)
    		{
@@ -256,7 +252,4 @@ $(document).ready(function() {
 			return '<a href="javascript: ;;" class="override" onclick=getOverrideUrl("'+row['serviceParameterIndex']+'","'+row['serviceOptionIndex']+'") >Override</a>';
 		}
     </fnrender>	
-	<fnrender columnIndex="2"> 
-			return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')" />';
-	</fnrender>	
 </alepo-datatable:datatable>		

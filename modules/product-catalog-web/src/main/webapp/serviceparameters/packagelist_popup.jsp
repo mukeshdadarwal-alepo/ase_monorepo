@@ -1,27 +1,9 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
 
-<head>
-	<meta http-equiv="X-UA-Compatible" content="IE=8">
-</head>
 <%
 	Log logger = LogFactoryUtil.getLog("channelList_popup_jsp");
 
 	PortletURL fetchPackage = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	fetchPackage.setParameter("mvcPath", "/ase/servicesparameters_action");
 	fetchPackage.setParameter("CMD", "getAllPCOffers");
 
 	String itemOffersTags = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PCTAGS", "itemOffers");
