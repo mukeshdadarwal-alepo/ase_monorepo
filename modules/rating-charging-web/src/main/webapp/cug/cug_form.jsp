@@ -55,7 +55,7 @@
                         </div>
                         <div class="row">
                             	<input type="text" id="cug" name="cugId" maxlength="28" value="${cug.cugId}"  size="39" class="required">
-								<input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="cugId">
+								<input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="<liferay-ui:message key="cugId" />">
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="cugDescription" class="col-md-6 pb-2">

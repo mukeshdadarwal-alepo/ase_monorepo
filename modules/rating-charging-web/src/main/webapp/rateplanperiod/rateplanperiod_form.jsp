@@ -423,7 +423,7 @@
 					<alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:div class="col-md-6 pb-2">
-								<label>Rate Plan Name</label>
+								<label><alepo-core:message key="RATEPLAN_NAME"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2"><b>${ratePlanName}</b></alepo-core:div>
 						</alepo-core:div>
