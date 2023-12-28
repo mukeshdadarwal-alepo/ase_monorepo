@@ -648,7 +648,7 @@ function setDefaultValue(defaultValue,eleID){
                </alepo-core:div>
                <alepo-core:div class="col-md-12 pb-2" id="defaultValueTD" valign="top" >
                   <fieldset>
-                     <legend><label>Parameter update operation</label></legend>
+                     <legend><label><alepo-core:message key="PARAMETER_UPDATE_OPERATION" /></label></legend>
                      <alepo-core:div class="row px-4" dependson="actionLink1">
                         <b>
                            <alepo-core:message key="SERVICE_PARAMETER_ACTIONLINK" />
