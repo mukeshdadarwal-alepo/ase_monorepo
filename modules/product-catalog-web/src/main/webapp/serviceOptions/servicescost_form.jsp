@@ -67,11 +67,6 @@
 	List<String> feeList = Arrays.asList(serviceOptionFeesArray);
 	List<FeesType> feeTypeList = FeesTypeLocalServiceUtil.getFeesTypes(0, FeesTypeLocalServiceUtil.getFeesTypesCount());
 	int count=1;
-
-   
-		
-		
-		
 %>
 
 <style>
@@ -189,15 +184,15 @@ function Close()
 <input name="isPlanLevelDiscountApplied" value="1" type="hidden" />
 <alepo-core:div  class="taglib-search-iterator">
 			<alepo-core:div class="row" >
-					<alepo-core:div class="col pb-2">
+					<alepo-core:div class="col-md-5 pb-2">
 							  <fieldset>
 								<legend><label><alepo-core:message key="GENERAL_INFORMATION" /></label></legend>
 								
 								<alepo-core:div class="row px-3">
-								        <alepo-core:div class="col-sm-12 pb-2 text">
+								        <alepo-core:div class="col-sm-6 pb-2 text">
 								            	<label><alepo-core:message key="SERVICES_SERVICE_NAME" /><%=serviceIndex.equals("TO_BE_CHOSEN")?"<font color='red'>*</font>":""%></label>
 								        	</alepo-core:div>
-											<alepo-core:div class="col-sm-12 pb-2">
+											<alepo-core:div class="col-sm-6 pb-2">
 												<% if(serviceIndex!=null && serviceIndex.equals("TO_BE_CHOSEN") && serviceName.equals("TO_BE_CHOSEN") ){ %>
 													<select id="serviceIndexTypeName" name="<portlet:namespace/>serviceIndex" class="required">
 														<option value="">Select Service</option>
@@ -216,7 +211,7 @@ function Close()
 											</alepo-core:div>
 										</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="serviceOptionName">
+								<alepo-core:div class="row px-4 pb-2" dependson="serviceOptionName">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								         <alepo-core:div class="row">
 								            <label><alepo-core:message key="SERVICES_SERVICEOPTIONNAME" dependson="serviceOptionName"/></label>
@@ -227,10 +222,10 @@ function Close()
 								   </alepo-core:div>
 								</alepo-core:div>
 
-								<alepo-core:div class="row px-4" dependson="serviceOptionDisplayName">
+								<alepo-core:div class="row px-4 pb-2" dependson="serviceOptionDisplayName">
 										<alepo-core:div class="col-sm-12 pb-2 text">
 											<alepo-core:div class="row">
-												<label style="padding-right:1px;"><alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/></label>
+												<label><alepo-core:message key="SERVICES_SERVICEOPTIONDISPLAYNAME" dependson="serviceOptionDisplayName"/></label>
 											</alepo-core:div>
 								        	<alepo-core:div class="row">
 												<alepo-core:input class="" id="serviceOptionDisplayName" name="serviceOptionDisplayName" maxchars="240" />
@@ -239,7 +234,7 @@ function Close()
 								</alepo-core:div>
 
 								
-								<alepo-core:div class="row px-4" dependson="description">
+								<alepo-core:div class="row px-4 pb-2" dependson="description">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label><alepo-core:message key="DESCRIPTION" /></label>
@@ -250,16 +245,12 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="active">
-								    <alepo-core:div class="col-sm-12 pb-2 text">
-								        <alepo-core:div class="row">
+								<alepo-core:div class="row px-4 pb-2" dependson="active">
 								        	<alepo-core:check name="active" checked="true"/>
 								            <label><alepo-core:message key="ACTIVE"/></label>
-								        </alepo-core:div>
-								    </alepo-core:div>
 								</alepo-core:div>
-
-								<alepo-core:div class="row px-4" dependson="selectCurrency"> 
+								
+								<alepo-core:div class="row px-4 pb-2" dependson="selectCurrency"> 
 							 		 	<alepo-core:div class="col-sm-12 pb-2 text">
 											<alepo-core:div class="row">
 												<label><alepo-core:message key="Currency" /></label>
@@ -284,8 +275,7 @@ function Close()
 								    	</alepo-core:div>
 									</alepo-core:div>
 
-								
-								<alepo-core:div class="row px-4">
+								<alepo-core:div class="row px-4 pb-2">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label><alepo-core:message key="SERVICES_AVILABLE_TO_PURCHASE" /></label>
@@ -309,7 +299,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="purchaseOption">
+								<alepo-core:div class="row px-4 pb-2" dependson="purchaseOption">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label><alepo-core:message key="serviceOptions_purchaseOption" /></label>
@@ -320,7 +310,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="providesTokens">
+								<alepo-core:div class="row px-4 pb-2" dependson="providesTokens">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label>
@@ -334,7 +324,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="purchaseCount">
+								<alepo-core:div class="row px-4 pb-2" dependson="purchaseCount">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label>
@@ -348,7 +338,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="requiredTokens">
+								<alepo-core:div class="row px-4 pb-2" dependson="requiredTokens">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label>
@@ -362,7 +352,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="disallowedTokens">
+								<alepo-core:div class="row px-4 pb-2" dependson="disallowedTokens">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label>
@@ -376,7 +366,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 								
-								<alepo-core:div class="row px-4" dependson="rewardPoint">
+								<alepo-core:div class="row px-4 pb-2" dependson="rewardPoint">
 								    <alepo-core:div class="col-sm-12 pb-2 text">
 								        <alepo-core:div class="row">
 								            <label style="white-space: nowrap;"><alepo-core:message key="REWARD_POINT"/></label>
@@ -387,7 +377,7 @@ function Close()
 								    </alepo-core:div>
 								</alepo-core:div>
 
-								<alepo-core:div class="row px-4" dependson="rewardPointsOnRenewal">
+								<alepo-core:div class="row px-4 pb-2" dependson="rewardPointsOnRenewal">
 									<alepo-core:div class="col-sm-12 pb-2 text" id="rewardPointsOnRenewalTD1">
 									  	<alepo-core:div class="row">
 											<label style="white-space: nowrap;">
@@ -401,7 +391,7 @@ function Close()
 								</alepo-core:div>
 									
 									<% if ("true".equalsIgnoreCase(enableAutoDataTopup)) { %>
-										<alepo-core:div class="row px-4" id="autoTopUpId" dependson="autoTopUp">
+										<alepo-core:div class="row px-4 pb-2" id="autoTopUpId" dependson="autoTopUp">
 								 		 	<alepo-core:div class="col-sm-12 pb-2 text">
 								        		<alepo-core:div class="row">
 								   					<label><alepo-core:message key="AUTO_TOP_UP"/></label>
@@ -416,7 +406,7 @@ function Close()
 								</fieldset>
 							</alepo-core:div>
 							
-							<alepo-core:div class="col-8 pb-2">
+							<alepo-core:div class="col-md-7 pb-2">
 							  <fieldset>
 								  <legend><label><alepo-core:message key="SERVICECOST_SERVICE_VALIDITY" /></label></legend>
 								  <alepo-core:div class="row px-4" dependson="autoRenew">
@@ -457,7 +447,7 @@ function Close()
 										<alepo-core:div class="col-sm-3 pb-2" >
 											<alepo-core:div class="services-radio"><b><alepo-core:message key="OR" /></b></alepo-core:div>
 									</alepo-core:div>	
-									<alepo-core:div class="col-sm-9 pb-2">
+									<alepo-core:div class="col-sm-9">
 												<alepo-core:div class="row">
 													<alepo-core:div class="col-sm-12 pb-2">		
 														<alepo-core:input id="validityHours" size="10" name="validityHours" class="validityHours digits" />
@@ -481,7 +471,7 @@ function Close()
 										</alepo-core:div>
 									</alepo-core:div>
 									
-									<alepo-core:div class="row px-4"  dependson="autoRenew">
+									<alepo-core:div class="row px-4 pb-2"  dependson="autoRenew">
 										<alepo-core:div class="col-sm-12 pb-2">
 											<alepo-core:div class="row" >
 												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="perpetualRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnAutoRenew();" />
@@ -491,14 +481,16 @@ function Close()
 										</alepo-core:div>
 									</alepo-core:div>
 									
-									<alepo-core:div class="row px-4" dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: none;">
+									<alepo-core:div class="row px-4 pb-2" dependson="isDriveAccountValidity" id="isDriveAccountValidityRow" style="display: none;">
+									  <alepo-core:div class="col-sm-12 pb-2">
 										<alepo-core:div class="row">										     		
 											 <alepo-core:check name="DriveAccountValidity" checked=""/>
 												 <b><alepo-core:message key="IS_DRIVE_ACCOUNT_VALIDITY"/></b>											  		
 										</alepo-core:div>
+									  </alepo-core:div>
 									</alepo-core:div>
 
-									<alepo-core:div class="row px-4" dependson="cancelAllowedAfterDays">
+									<alepo-core:div class="row px-4 pb-2" dependson="cancelAllowedAfterDays">
 									 <alepo-core:div class="col-sm-12 pb-2" >
 										<alepo-core:div class="row">
 												 <alepo-core:check name="cancelAllowed" checked="false"/><label class="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
@@ -510,7 +502,7 @@ function Close()
 									  </alepo-core:div>
 									</alepo-core:div>
 
-									<alepo-core:div class="row px-4" dependson="allowBlockingOfService">
+									<alepo-core:div class="row px-4 pb-2" dependson="allowBlockingOfService">
 										<alepo-core:div class="col-sm-12 pb-2">
 											<alepo-core:div class="row" >
 												 <alepo-core:check name="blockAllowed" checked='<%=serviceTagsList.contains(alacarteServiceTag)?"false":"true"%>'/>
@@ -521,8 +513,8 @@ function Close()
 
 									</fieldset>	
 										<alepo-core:div class="row">
-										        <alepo-core:div class="col-md-6 pb-2">
-										            <jsp:include page="/serviceOptions/prepaycards_banks.jsp"></jsp:include>
+										        <alepo-core:div class="col-md pb-2">
+														<jsp:include page="/serviceOptions/prepaycards_banks.jsp"></jsp:include>   
 										        </alepo-core:div>
 										</alepo-core:div>
 								</alepo-core:div>
@@ -536,5 +528,4 @@ function Close()
 					 <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Close()"/>
 					<%}%>
 				</alepo-core:div>
-</body>
 </div>

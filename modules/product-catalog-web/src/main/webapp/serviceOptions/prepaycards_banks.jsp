@@ -439,8 +439,8 @@
 							+"<td><input type='text' size='5' style='width: 80px;' class='numberandcolon' maxchars='10' id='bankValidity"+currentRow+"' name='bankValidity"+currentRow+"'/></td>"
 							+"<td><input type='hidden' style='width: 80px;' size='10' class='numberStringandcolon' maxchars='250'  id='rollOverRule"+currentRow+"' name='rollOverRule"+currentRow+"' value='0'/><select style='width: 80px;' id='rolloverpoliciesindex"+currentRow+"' name='rolloverpoliciesindex"+currentRow+"'><option value='0'>--NONE--</option></select> </td>"
 							+"<td><input type='hidden' name='bank"+currentRow+"' class='bank"+currentRow+"'id='bank"+currentRow+"'/></td>"
-							+"<td><img src='/wintersky-theme/images/ase/plus.png' onclick='addNewRow()'></td>"
-							+"<td><img src='/wintersky-theme/images/ase/minus.png' onclick='deleteNewRow(this)'></td>"
+							+"<td><i class='fa-solid fa-circle-plus' onclick='addNewRow()'></i></td>"
+							+"<td> <i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this)'></i></td>"
 							+"</tr>";
 							
 							
@@ -751,9 +751,9 @@
 					id="bank6" value="<%=serviceOpionBank.size() >= 6 ? serviceOpionBank.get(5) :""%>" />
 			</td>
 			<td>
-			<img src="/wintersky-theme/images/ase/plus.png" onclick="addNewRow()"></td>
+			<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
 			<td>
-			<img src="/wintersky-theme/images/ase/minus.png" onclick="can_not_deleteNewRow();">
+			<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow();"></i>
 			</td>
 		</tr>	
 <% for(int i=7;i<=rowcountvalue;i++){
@@ -799,9 +799,9 @@
 					id="bank<%=i%>" value="<%=serviceOpionBank.size() >= i ? serviceOpionBank.get(i-1) :""%>" />
 			</td>
 			<td>
-			<img src="/wintersky-theme/images/ase/plus.png" onclick="addNewRow()"></td>
+			<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
 			<td>
-			<img src="/wintersky-theme/images/ase/minus.png" onclick="deleteNewRow(this);">
+			<i class="fa-solid fa-circle-minus" onclick="deleteNewRow(this)"></i>
 			</td>
 		</tr>	
 <% };%>		

@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
 <%
@@ -167,7 +150,7 @@
     languageKeyPrefix="serviceOptions"
     entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,6,10,11,12,13,14,15,16,17,18"
+    hidddenColumnsIndex="1,2,6,10,11,12,13,14,15,16,17,18"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	addVisible="false">
 	<actionHTML>
@@ -186,13 +169,6 @@
 				eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
 
-	<searchColumnCriterias columnName="table.serviceOptions.setupFee">
-				eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>	
-	<searchColumnCriterias columnName="table.serviceOptions.perPeriodFee">
-				eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>
-	
 	<searchColumnCriterias columnName="table.serviceOptions.autoRenew">
 				eq=Is
 	</searchColumnCriterias>

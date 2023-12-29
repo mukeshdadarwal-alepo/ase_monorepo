@@ -1,23 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
 <%
@@ -95,9 +75,9 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	feeAndChargesURL.setParameter("mode",mode);	
 	
 	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	contractSpecificChargesURL.setParameter("mvcPath", "/ase/servicescost_action");
+	contractSpecificChargesURL.setParameter("mvcPath", "/serviceOptions/servicecost_contract_specific.jsp");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
-	contractSpecificChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	contractSpecificChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	contractSpecificChargesURL.setParameter("serviceIndex", serviceIndex);
 	contractSpecificChargesURL.setParameter("serviceOptionIndex", recId);
 	contractSpecificChargesURL.setParameter("serviceOptionName", serviceOptions.getServiceOptionName());
@@ -162,8 +142,8 @@ function onSuccessExecute(data)	{
 	<div id="alepo-tabs">
 		<ul>
 			<li><a id='tab-1' ><alepo-core:message key='GENERAL'/></a></li>
-			<li ><a id='tab-4'  ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
-			<li><a id='tab-5'><alepo-core:message key='Contract Specific Charges'/></a></li>
+			<li><a id='tab-4'  ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
+			<li><a id='tab-5'><alepo-core:message key='CONTRACT_SPECIFIC_CHARGES'/></a></li>
 			<li ><a id='tab-3'  ><alepo-core:message key='OPTION_PARAMETERS'/></a></li>
 			<li ><a id='tab-2'  ><alepo-core:message key='AVAILABLE_WITH_PLAN'/></a></li>
 		</ul>
