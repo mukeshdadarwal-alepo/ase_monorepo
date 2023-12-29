@@ -104,7 +104,7 @@ $(document).ready(function() {
 	function getOverrideUrl(serviceParameterIndex,serviceOptionIndex){
 		var optionIndex  = $('#serviceOptionIndex').val();
 		var url = '<%=overrideURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceOptionIndex='+optionIndex+'&override=true&serviceIndex=<%=serviceIndex%>';
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url,'800','500');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url,'1000','1000');
 	}
 	function testpush(formId, data){
 	          var serviceOptionindex=$('#serviceOptionIndex').val();
