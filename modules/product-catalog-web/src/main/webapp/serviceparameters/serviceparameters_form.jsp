@@ -164,7 +164,7 @@ $(document).ready(function() {
 	hidePopupList();
 	hideServiceParameterList();
 	hideInventoryType();
-	hidePackageList();
+	//hidePackageList();
 	setValuesInUpdate(jsonObjectStr);
 	updateIfServiceIdentifier();
 	validateParameterName();
@@ -358,8 +358,8 @@ function setDefaultValue(defaultValue,eleID){
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                        <alepo-core:div class="col-md-6 pb-2">
-                           <alepo-core:select  name="dataSourceEntity" id="dataSourceEntity">
+                       
+                           <alepo-core:select  name="dataSourceEntity" id="dataSourceEntity" style="width: 46%;">
                               <option value="">None</option>
                               <%
                                  while (serviceParamDataSourceIterator1.hasNext())
@@ -371,14 +371,14 @@ function setDefaultValue(defaultValue,eleID){
                                  }
                                  %>
                            </alepo-core:select>
-                        </alepo-core:div>
-                        <alepo-core:div class="col-md-6 pb-2">
-                           <alepo-core:select	 name="dataSourceColumn" id="dataSourceColumn">
+                        
+                        
+                           <alepo-core:select	 name="dataSourceColumn" id="dataSourceColumn" style="width: 45%;">
                               <option value="">None</option>
                            </alepo-core:select>
                            <input  type="hidden" name="<portlet:namespace/>storeValueIn" id="storeValueIn" value="${serviceParametersEntity.storeValueIn}"/>
                            <input  type="hidden" name="<portlet:namespace/>serviceTransactionColumn" id="serviceTransactionColumn" value="${serviceParametersEntity.serviceTransactionColumn}"/>
-                        </alepo-core:div>
+                        
                      </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div dependson="valueInputControl" class="col-md-6 pb-2">
@@ -411,25 +411,29 @@ function setDefaultValue(defaultValue,eleID){
                               <alepo-core:message key="serviceparameters_valueInputControl10"/>
                            </option>
                         </select>
-                        <alepo-core:select name="externalProcessor" id="externalProcessor">
-                           <option value="">Select Processor</option>
-                           <%
-                              Map<String, String> externalServiceParameterOerationList = ConfUtil.getInstance()
-                              		.getKeyValues("[ServiceParameterOperation]", "admin.conf");
-                              for (Object key : externalServiceParameterOerationList.keySet().toArray()) {
-                              %>
-                           <option value="<%=key.toString()%>" <%=(key.toString().equalsIgnoreCase(serviceParametersEntity.getExternalProcessor())) %> ><%=externalServiceParameterOerationList.get((String) key)%></option>
-                           <%
-                              }
-                              %>
-                        </alepo-core:select>
-                        <label id="packageListTD">
-                           <a href="javascript: ;;" onclick="openPackageList();">
-                              <alepo-core:message key="BROWSE_LIST"/>
-                           </a>
-                        </label>
+                        
                      </alepo-core:div>
                   </alepo-core:div>
+                  <alepo-core:div class="col-md-6 pb-2" id="externalProcessorContainer" style="display:none">
+                        <alepo-core:div class="row">
+                            <br>
+                        </alepo-core:div>
+                     <alepo-core:div class="row">
+                    <alepo-core:select name="externalProcessor" id="externalProcessor">
+                        <option value="">Select Processor</option>
+                        <%
+                           Map<String, String> externalServiceParameterOerationList = ConfUtil.getInstance()
+                                   .getKeyValues("[ServiceParameterOperation]", "admin.conf");
+                           for (Object key : externalServiceParameterOerationList.keySet().toArray()) {
+                           %>
+                        <option value="<%=key.toString()%>" <%=(key.toString().equalsIgnoreCase(serviceParametersEntity.getExternalProcessor())) %> ><%=externalServiceParameterOerationList.get((String) key)%></option>
+                        <%
+                           }
+                           %>
+                     </alepo-core:select>
+                     <button name="search" id="packageListTD" type="button" onclick="openPackageList();" class="btn btn-outline-primary"><alepo-core:message key="BROWSE_LIST"/></button>
+                  </alepo-core:div>
+                </alepo-core:div>
                   <alepo-core:div class="col-md-6 pb-2">
                      <alepo-core:div class="row" dependson="defaultValue">
                         <label>
@@ -437,9 +441,11 @@ function setDefaultValue(defaultValue,eleID){
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                        <input type="text" id="defaultValue" name="defaultValue" size="14" maxchars="50" class="width80" value="${serviceParametersEntity.defaultValue}">
-                        <div id="externalSystemListPopupButtonDiv">
-                           <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                        <input type="text" id="defaultValue" name="defaultValue" size="14" maxchars="50" value="${serviceParametersEntity.defaultValue}">
+                        <div id="defaultListTR">
+                            <div id="externalSystemListPopupButtonDiv">
+                                <button name="search" type="button" onclick="openExternalPopup();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
                         </div>
                      </alepo-core:div>
                   </alepo-core:div>
@@ -476,27 +482,15 @@ function setDefaultValue(defaultValue,eleID){
                      </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div id="packageListTR" class="col-md-6 pb-2">
-                     <alepo-core:div dependson="packageName" class="row">
+                        <alepo-core:div dependson="packageName" class="row">
                         <label>
                            <alepo-core:message key="PACKAGE_DEFAULTVALUE" />
                         </label>
                      </alepo-core:div>
-                     <div style="margin-left:0px;" class="row">
-                        <div class="row px-4">
-                           <alepo-core:div class="col-md-6 pb-2">
-                              <alepo-core:div style="padding-left:0px;" class="row">
-                                 <input readonly id="packageName" name="packageName" class="" size="20" maxchars="50" value="${serviceParametersEntity.packageName}" />
-                              </alepo-core:div>
-                              <div class="row" >
-                                 <label id="viewItemDetails">
-                                    <a href="javascript: ;;" onclick="openChannelList();">
-                                       <alepo-core:message key="BROWSE_CHANNELS"/>
-                                    </a>
-                                 </label>
-                              </div>
-                           </alepo-core:div>
-                        </div>
-                     </div>
+                     <alepo-core:div class="row">
+                            <input readonly type="text" id="packageName" name="packageName" class="form-control" size="20" maxchars="50" value="${serviceParametersEntity.packageName}" style="width:63%"/>
+                            <button name="search" id="viewItemDetails" type="button" onclick="openChannelList();" class="btn btn-outline-primary"><alepo-core:message key="BROWSE_CHANNELS"/></button>
+                     </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div dependson="defaultValue" class="col-md-6 pb-2">
    					<div class="row pt-4">
@@ -560,7 +554,7 @@ function setDefaultValue(defaultValue,eleID){
                         <alepo-core:div class="col-md-2">
                            <alepo-core:div class="row">
                               <span id="mandatoryValidation">
-                                 <input type="checkbox" value="required"  align="bottom"  id="mandatoryValidationCheckbox" "   
+                                 <input type="checkbox" value="required"  align="bottom"  id="mandatoryValidationCheckbox"   
                                     <%=serviceParametersEntity.getValidation().contains("required") ? "checked" : ""%>/>
                                  <label>
                                     <alepo-core:message key="SERVICE_PARAMETER_MANDATORY"/>
