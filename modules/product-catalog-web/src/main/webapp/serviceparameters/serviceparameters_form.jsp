@@ -211,7 +211,7 @@ function onSuccessExecute(data)	{
 				finalStringToSet += finalStringToSet ==""?columnArray[i]:","+columnArray[i];
 			}
 		}			
-		serviceParamDataSourceMap.remove(selectedDataSourceEntity);	
+		serviceParamDataSourceMap.delete(selectedDataSourceEntity);	
 		serviceParamDataSourceMap.set(selectedDataSourceEntity,finalStringToSet);
 	}
 	parent.oTableServiceParameters.draw(true);
@@ -414,7 +414,7 @@ function setDefaultValue(defaultValue,eleID){
                         
                      </alepo-core:div>
                   </alepo-core:div>
-                  <alepo-core:div class="col-md-6 pb-2" id="externalProcessorContainer" style="display:none">
+                  <alepo-core:div class="col-md-6 pb-2" id="externalProcessorContainer" dependson="valueInputControl" style="display:none">
                         <alepo-core:div class="row">
                             <br>
                         </alepo-core:div>
@@ -451,14 +451,12 @@ function setDefaultValue(defaultValue,eleID){
                   </alepo-core:div>
                   <alepo-core:div id="serviceParamListTR" class="col-md-6 pb-2">
                      <alepo-core:div class="row">&nbsp;</alepo-core:div>
-                     <alepo-core:div  valign="top" class="row">
                         <alepo-core:select name="associatedService" id="associatedService">
                            <option value="">None</option>
                         </alepo-core:select>
                         <alepo-core:select name="serviceParameterList">
                            <option value="">None</option>
                         </alepo-core:select>
-                     </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div  id="inventoryTypeIndexTR" class="col-md-6 pb-2">
                      <alepo-core:div id="inventoryTypeIndexTD" class="row">

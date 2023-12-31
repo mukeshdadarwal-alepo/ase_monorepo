@@ -114,7 +114,13 @@ function valueInputControlChange(thisVal){
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
 	}else if(thisVal==10){
-		hideAndResetEveryThing();
+		$('#validationRadioGroup').css('display','none');
+		$('#maskValidation').css('display','none');
+		$('#maskValidationCheckbox').removeAttr('checked');
+		$('input[type=radio][name=validation]').removeAttr('checked');			
+		$('#validationFieldset').css('display','');
+		$('#displayTypeFieldSet').css('display','');
+		$('input[name=displayType][value=3]').attr('checked','checked');
 	}else{
 		hidePopupList();
 		$('#validationRadioGroup').css('display','none');
@@ -200,7 +206,7 @@ function showHideContentOnDataSourceEntityChange(){
 	if($('#dataSourceEntity').val().toLowerCase()=='ServicesTransactions'.toLowerCase()){
 		showFewThing();
 		hideServiceParameterList();
-		$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
+		//$('#valueInputControlDisplayType1').attr('checked', 'checked'); 
 	}else{
 		// when ever other then servicesTransaction is selected setting value to hidden in dispaly type befpre hidding it 
 		$('#valueInputControlDisplayType4').attr('checked', 'checked');  		
