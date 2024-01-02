@@ -181,7 +181,7 @@
 </script>
 <input type="hidden" id ="index" name="indexData">
 <fieldset style="overflow:auto; height:500px">
-		<legend>Package List</legend>
+		<legend><label><alepo-core:message key="PACKAGE_LIST"/></label></legend>
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />
 <table class="display" id="pcPackageTable alepo-table">
 	<thead>

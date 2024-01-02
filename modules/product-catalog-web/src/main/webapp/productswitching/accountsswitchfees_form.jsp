@@ -133,7 +133,7 @@
 			<alepo-core:div class="row px-4 taglib-search-iterator">
 				 <alepo-core:div class="col-md-6 pb-2">
 			            <alepo-core:div class="row">
-			                <label>Immediate</label>
+			                <label><alepo-core:message key="IMMEDIATE"/></label>
 			            </alepo-core:div>
 			            <alepo-core:div class="row" dependson="adminImmediate">
 							<%if(accountSwitchFeesIndex == 0L) { %>
@@ -152,7 +152,7 @@
 				
 				<alepo-core:div class="col-md-6 pb-2">
 			            <alepo-core:div class="row">
-			                <label>End of period</label>
+			                <label><alepo-core:message key="END_OF_PERIOD"/></label>
 			            </alepo-core:div>
 			            <alepo-core:div class="row" dependson="adminPeriodEnd">
 							<%if(accountSwitchFeesIndex == 0L) { %>
