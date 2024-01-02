@@ -75,7 +75,7 @@ $(document).ready(function() {
 	function getUpdateUrl(recordId,serviceOptionIndex){
 		var optionIndex  = $('#serviceOptionIndex').val();
 		var url = '<%=overrideUpdateURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ recordId+'&serviceOptionIndex='+optionIndex+'&serviceIndex=<%=serviceIndex%>';		
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '600');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_UPDATE"/>', url, '1000', '900');
 	}
 	function getDeleteUrl(serviceParameterIndex){			
 		deleteOverridenParameter(serviceParameterIndex,function(error,data){
@@ -104,7 +104,7 @@ $(document).ready(function() {
 	function getOverrideUrl(serviceParameterIndex,serviceOptionIndex){
 		var optionIndex  = $('#serviceOptionIndex').val();
 		var url = '<%=overrideURL%>' + '&' + '<%=plns%>' + 'serviceParameterIndex='+ serviceParameterIndex+'&serviceOptionIndex='+optionIndex+'&override=true&serviceIndex=<%=serviceIndex%>';
-		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url,'800','500');
+		modalPopup('<liferay-ui:message key="SERVICE_PARAMETER_OVERRIDE"/>', url,'1000','900');
 	}
 	function testpush(formId, data){
 	          var serviceOptionindex=$('#serviceOptionIndex').val();

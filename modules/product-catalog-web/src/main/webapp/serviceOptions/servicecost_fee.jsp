@@ -76,17 +76,18 @@
 	List<FeesType> feeTypeList = FeesTypeLocalServiceUtil.getFeesTypes(0, FeesTypeLocalServiceUtil.getFeesTypesCount());	
 	
 	List<String> serviceOptionAllowedFeeCategoryList = Arrays.asList(feesConfigurationMap.get("ServiceOptionsAllowedFeeCategory").split(","));
-
-	Iterator<FeesType> feeTypeIterator = feeTypeList.iterator();
-	while (feeTypeIterator.hasNext()) 
-	{
-	    FeesType feesType = feeTypeIterator.next();
-	    if (!serviceOptionAllowedFeeCategoryList.contains(String.valueOf(feesType.getFeeCategory()))) 
-	    {
-	        feeTypeIterator.remove();
-	    }
-	}	
 	
+			List<FeesType> copyFeeTypeList = new ArrayList<>(feeTypeList);
+				Iterator<FeesType> iterator_ = copyFeeTypeList.iterator();
+				
+				while (iterator_.hasNext()) {
+					FeesType feesType = iterator_.next();
+					
+					if (!serviceOptionAllowedFeeCategoryList.contains(String.valueOf(feesType.getFeeCategory()))) {
+						iterator_.remove();
+					}
+				}
+				feeTypeList = copyFeeTypeList;
 	/*
 	List<FeesType> feeTypeListObj = null;
 	for(FeesType obj : feeTypeListObj)
@@ -129,13 +130,13 @@
 	request.setAttribute("itemTable", itemTable);
 
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceOption.getServiceIndex()));
 	
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL2.setParameter("mvcPath","/ase/servicescost_action");
+	renderURL2.setParameter("mvcPath","/serviceOptions/servicescost_template.jsp");
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
 	
@@ -183,10 +184,10 @@
 			"<input id='priority-"+usageRatingRowCount+"'  type='Number' class='ratePlanPriority' min='1' />"+
 			"</td>"+
 			"<td>"+
-				"<img src='/wintersky-theme/images/ase/plus.png' id='buttonUsageRatingRow-"+usageRatingRowCount+"' name='addUsageRatingRow-"+usageRatingRowCount+"' onclick='addUsageRatingRow(this)' />"+
+			"<i class='fa-solid fa-circle-plus' id='buttonUsageRatingRow-"+usageRatingRowCount+"' name='addUsageRatingRow-"+usageRatingRowCount+"' onclick='addUsageRatingRow(this)'></i>"+
 			"</td>"+
 			"<td>"+
-				"<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveUsageRatingRow-"+usageRatingRowCount+"' name='removeUsageRatingRow-"+usageRatingRowCount+"' onclick='removeUsageRatingRow(this)' />"+
+			"<i class='fa-solid fa-circle-minus' id='buttonRemoveUsageRatingRow-"+usageRatingRowCount+"' name='removeUsageRatingRow-"+usageRatingRowCount+"' onclick='removeUsageRatingRow(this)'></i>"+
 			"</td>"+
 		"</tr>"
 		);
@@ -620,11 +621,11 @@
 						 <input id="priority-<%=index %>"  type="Number" class="ratePlanPriority" min="1" /> 
 						</alepo-core:td>						
 				<%}	if(index == 8) { %>
-						<alepo-core:td>
-							<img src='/wintersky-theme/images/ase/plus.png' id='buttonUsageRatingRow-<%=index %>' name='addUsageRatingRow-<%=index %>' onclick='addUsageRatingRow(this)' />
+					<alepo-core:td>
+							<i class="fa-solid fa-circle-plus" id='buttonUsageRatingRow-<%=index %>' name='addUsageRatingRow-<%=index %>' onclick='addUsageRatingRow(this)'></i>
 						</alepo-core:td>
 						<alepo-core:td>
-							<img src='/wintersky-theme/images/ase/minus.png' name='buttonRemoveUsageRatingRow-<%=index %>' name='removeUsageRatingRow-<%=index %>' style="display: none;"/>
+							<i class="fa-solid fa-circle-minus" name='buttonRemoveUsageRatingRow-<%=index %>' name='removeUsageRatingRow-<%=index %>' style="display: none;"></i>
 						</alepo-core:td>
 				<%	} %> 
 					</alepo-core:tr>  
@@ -743,10 +744,10 @@
 				"		&nbsp;<span id='currencyName' class='currencyName'></span>" +
 				"	</td>" +
 				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)' />" +
+				"	<i class='fa-solid fa-circle-plus' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)'></i>"+
 				"	</td>" +
 				"	<td>" +
-				"		<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveOptionFee-" + feesChildren + "' name='removeFeesOptionRow' onclick='removeNewOptionFeesRow(this)' />" +
+			    " 	<i class='fa-solid fa-circle-minus' id='buttonRemoveOptionFee-" + feesChildren + "' name='removeFeesOptionRow' onclick='removeNewOptionFeesRow(this)'></i>"+
 				"	</td>" +
 				"</tr>");
 		var elementId = "#optionFeeType-" + feesChildren;

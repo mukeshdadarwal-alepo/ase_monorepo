@@ -11,11 +11,13 @@
 	serviceOptionFormURL.setParameter("serviceName","serviceNameValue");
 	serviceOptionFormURL.setParameter("serviceIndex","serviceIndexValue");
 	serviceOptionFormURL.setParameter("isOptionAddEvent","1");
+	
 	PortletURL planIncludeFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	planIncludeFormURL.setParameter("mvcPath","/serviceOptions/servicecost_plan_include_form.jsp");
 	planIncludeFormURL.setParameter("CMD","planInclude");
 	planIncludeFormURL.setParameter("serviceIndex","serviceIndexValue");	
 	planIncludeFormURL.setWindowState(LiferayWindowState.POP_UP);
+	
 	PortletURL overrideviewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	overrideviewURL.setParameter("mvcPath","/serviceparameters/override_list.jsp");
 	overrideviewURL.setParameter("CMD","overrideview"); 
@@ -33,12 +35,11 @@
 	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	contractSpecificChargesURL.setParameter("mvcPath","/ase/servicescost_action");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
-	contractSpecificChargesURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	contractSpecificChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	contractSpecificChargesURL.setParameter("serviceIndex", "serviceIndexValue");
 	contractSpecificChargesURL.setParameter("serviceOptionIndex", "serviceOptionIndexValue");
 	contractSpecificChargesURL.setParameter("serviceOptionName", "serviceOptionNameValue");
 	
-	actionURL.setParameter("mvcPath","/ase/servicescost_action");
 	actionURL.setParameter("CMD", "createServiceOption");
 	actionURL.setParameter("ENTITY",ServiceOptions.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
