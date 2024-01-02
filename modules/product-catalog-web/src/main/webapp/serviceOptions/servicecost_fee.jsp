@@ -130,13 +130,13 @@
 	request.setAttribute("itemTable", itemTable);
 
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", String.valueOf(serviceOption.getServiceIndex()));
 	
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL2.setParameter("mvcPath","/ase/servicescost_action");
+	renderURL2.setParameter("mvcPath","/serviceOptions/servicescost_template.jsp");
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	renderURL2.setParameter("CMD", "viewtemplate");
 	
