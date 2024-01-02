@@ -1,7 +1,6 @@
 
 <%@include file="../init.jsp" %>
-
-
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 
 
 
@@ -403,6 +402,7 @@
 <%	}	%>
 
 <input type="hidden" name=serviceOptionIndex value="<%=serviceOptionIndex %>">
+<div class="table-responsive">
 <table class="taglib-search-iterator">
 	<alepo-core:tr>
    		<alepo-core:td width="49%" valign="top">
@@ -635,6 +635,7 @@
    		</alepo-core:td>
  	</alepo-core:tr>
 </table>
+</div>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 <%	if(request.getParameter("mode") == null) { %>
 		<input id="fee-add" type="submit" class="save-button"  languageKey="SAVE"  onclick="validateCheckbox(); return validateOptionFee('<%=isRatecutter%>','<%=serviceName%>');" />
