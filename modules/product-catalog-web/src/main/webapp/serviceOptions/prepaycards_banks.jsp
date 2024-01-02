@@ -432,15 +432,15 @@
 		if(<%=querysList.size()%> == 0){
 		var currentRow=$("#tableBankOperations tr").length;		
 		var rowTemplate = "<tr>"
-							+"<td><select id='bankType"+currentRow+"' onchange=onChangeBankType('bankType"+currentRow+"','creditBank"+currentRow+"','creditLimitBank"+currentRow+"','bankValidity"+currentRow+"','rollOverRule"+currentRow+"','rolloverpoliciesindex"+currentRow+"'); class='bankType"+currentRow+" noRepeatValue' style='width: 150px;'><option value='0' selected='selected'></option>"+"<% BankTypes bankTypesObj1 = null;for(Object obj : bankTypeList) { String bankName = "";bankTypesObj1 = (BankTypes)obj;if(bankTypesObj1.getIsExternalBank() == 1) {bankName = bankTypesObj1.getBankName() + " (External)";} else {bankName = bankTypesObj1.getBankName();}%><option value='"+"<%=bankTypesObj1.getBankTypeIndex() %>'><%=bankName %></option>"+"<% 	} %></select></td>"
+							+"<td><select id='bankType"+currentRow+"' onchange=onChangeBankType('bankType"+currentRow+"','creditBank"+currentRow+"','creditLimitBank"+currentRow+"','bankValidity"+currentRow+"','rollOverRule"+currentRow+"','rolloverpoliciesindex"+currentRow+"'); class='form-control bankType"+currentRow+" noRepeatValue' style='width: 150px;'><option value='0' selected='selected'></option>"+"<% BankTypes bankTypesObj1 = null;for(Object obj : bankTypeList) { String bankName = "";bankTypesObj1 = (BankTypes)obj;if(bankTypesObj1.getIsExternalBank() == 1) {bankName = bankTypesObj1.getBankName() + " (External)";} else {bankName = bankTypesObj1.getBankName();}%><option value='"+"<%=bankTypesObj1.getBankTypeIndex() %>'><%=bankName %></option>"+"<% 	} %></select></td>"
 							+"<td align='center'><input type='checkbox' name='creditBank"+currentRow+"' onclick=chkUnlimited('creditBank"+currentRow+"','creditLimitBank"+currentRow+"','rollOverRule"+currentRow+"'); class='creditBank"+currentRow+"' /></td>"
-							+"<td><input type='text' size='5' style='width: 80px;' class='numberandcolon'  id='creditBank"+currentRow+"' name='creditBank"+currentRow+"'/></td>"
-							+"<td id='creditLimitBankTd"+currentRow+"'><input type='text' size='5'  style='width: 80px;'class='numberandcolon' maxchars='15' id='creditLimitBank"+currentRow+"' name='creditLimitBank"+currentRow+"'/></td>"
-							+"<td><input type='text' size='5' style='width: 80px;' class='numberandcolon' maxchars='10' id='bankValidity"+currentRow+"' name='bankValidity"+currentRow+"'/></td>"
-							+"<td><input type='hidden' style='width: 80px;' size='10' class='numberStringandcolon' maxchars='250'  id='rollOverRule"+currentRow+"' name='rollOverRule"+currentRow+"' value='0'/><select style='width: 80px;' id='rolloverpoliciesindex"+currentRow+"' name='rolloverpoliciesindex"+currentRow+"'><option value='0'>--NONE--</option></select> </td>"
+							+"<td><input type='text' size='5' style='width: 80px;' class='numberandcolon form-control'  id='creditBank"+currentRow+"' name='creditBank"+currentRow+"'/></td>"
+							+"<td id='creditLimitBankTd"+currentRow+"'><input type='text' size='5'  style='width: 80px;'class='form-control numberandcolon' maxchars='15' id='creditLimitBank"+currentRow+"' name='creditLimitBank"+currentRow+"'/></td>"
+							+"<td><input type='text' size='5' style='width: 80px;' class='form-control numberandcolon' maxchars='10' id='bankValidity"+currentRow+"' name='bankValidity"+currentRow+"'/></td>"
+							+"<td><input type='hidden' style='width: 80px;' size='10' class='numberStringandcolon' maxchars='250'  id='rollOverRule"+currentRow+"' name='rollOverRule"+currentRow+"' value='0'/><select class='form-control' style='width: 120px;' id='rolloverpoliciesindex"+currentRow+"' name='rolloverpoliciesindex"+currentRow+"'><option value='0'>--NONE--</option></select> </td>"
 							+"<td><input type='hidden' name='bank"+currentRow+"' class='bank"+currentRow+"'id='bank"+currentRow+"'/></td>"
-							+"<td><i class='fa-solid fa-circle-plus' onclick='addNewRow()'></i></td>"
-							+"<td> <i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this)'></i></td>"
+							+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
+							+"</i><i class='fa-solid fa-circle-minus' onclick='deleteNewRow();'></i></td></tr>"
 							+"</tr>";
 							
 							
@@ -458,7 +458,7 @@
 	function deleteNewRow(row){
 			var currentRows=$("#tableBankOperations tr").length;			
 			if((currentRows-1 > <%=rowcountvalue%>) || <%=querysList.size()%>==0){
-			var d = row.parentNode.parentNode.rowIndex;
+			var d = row.parentNode.parentNode.parentNode.rowIndex;
 			document.getElementById('tableBankOperations').deleteRow(d);
 		
 		}
@@ -529,7 +529,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule1" name="rollOverRule1" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex1" name="rolloverpoliciesindex1">
+				<select style="width: 120px;" id="rolloverpoliciesindex1" name="rolloverpoliciesindex1">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -572,7 +572,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule2" name="rollOverRule2" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex2" name="rolloverpoliciesindex2">
+				<select style="width: 120px;" id="rolloverpoliciesindex2" name="rolloverpoliciesindex2">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -615,7 +615,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule3" name="rollOverRule3" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex3" name="rolloverpoliciesindex3">
+				<select style="width: 120px;" id="rolloverpoliciesindex3" name="rolloverpoliciesindex3">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -658,7 +658,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule4" name="rollOverRule4" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex4" name="rolloverpoliciesindex4">
+				<select style="width: 120px;" id="rolloverpoliciesindex4" name="rolloverpoliciesindex4">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -700,7 +700,7 @@
 			</td>	
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule5" name="rollOverRule5" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex5" name="rolloverpoliciesindex5">
+				<select style="width: 120px;" id="rolloverpoliciesindex5" name="rolloverpoliciesindex5">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -742,7 +742,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule6" name="rollOverRule6" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex6" name="rolloverpoliciesindex6">
+				<select style="width: 120px;" id="rolloverpoliciesindex6" name="rolloverpoliciesindex6">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
@@ -750,11 +750,13 @@
 				 <input type="hidden" name="bank6" class="bank6"
 					id="bank6" value="<%=serviceOpionBank.size() >= 6 ? serviceOpionBank.get(5) :""%>" />
 			</td>
-			<td>
-			<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
-			<td>
-			<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow();"></i>
+			<tr>	
+			<td colspan="6" style="text-align: right;">
+				<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+				<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow();"></i>
 			</td>
+			</tr>
+			
 		</tr>	
 <% for(int i=7;i<=rowcountvalue;i++){
 	%>	 <tr>
@@ -798,11 +800,12 @@
 				 <input type="hidden" name="bank<%=i%>" class="bank<%=i%>"
 					id="bank<%=i%>" value="<%=serviceOpionBank.size() >= i ? serviceOpionBank.get(i-1) :""%>" />
 			</td>
-			<td>
-			<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
-			<td>
-			<i class="fa-solid fa-circle-minus" onclick="deleteNewRow(this)"></i>
-			</td>
+			<tr>	
+				<td colspan="6" style="text-align: right;">
+					<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+					<i class="fa-solid fa-circle-minus" onclick="deleteNewRow();"></i>
+				</td>
+			</tr>
 		</tr>	
 <% };%>		
 	</table>

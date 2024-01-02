@@ -18,13 +18,13 @@ String serviceIndex=serviceOptions.getServiceIndex()+"";
 	
 	
 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath","/ase/services_action");
+	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setWindowState(LiferayWindowState.NORMAL);
 	backURL.setParameter("recId", serviceIndex);
 	
 	PortletURL cloneServiceOption = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cloneServiceOption.setParameter("mvcPath","/ase/servicescost_action");
+	cloneServiceOption.setParameter("mvcPath","/serviceOptions/serviceOptionClone_form.jsp");
 	cloneServiceOption.setParameter("CMD", "cloneServiceOption");
 	cloneServiceOption.setWindowState(LiferayWindowState.POP_UP);
 	cloneServiceOption.setParameter("recId", serviceIndex);
