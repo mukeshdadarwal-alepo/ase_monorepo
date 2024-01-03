@@ -13,7 +13,6 @@ package com.alepo.se.crm.reseller.service.persistence;
 
 import com.alepo.se.crm.reseller.exception.NoSuchAffiliateCommissionException;
 import com.alepo.se.crm.reseller.model.AffiliateCommission;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

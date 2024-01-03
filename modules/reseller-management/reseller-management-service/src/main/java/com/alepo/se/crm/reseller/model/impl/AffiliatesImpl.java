@@ -27,14 +27,32 @@ package com.alepo.se.crm.reseller.model.impl;
 public class AffiliatesImpl extends AffiliatesBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a affiliates model
-     * instance should use the {@link com.alepo.se.crm.reseller.model.Affiliates}
-     * interface instead.
-     */
-    public AffiliatesImpl()
+	public AffiliatesImpl() 
+	{
+	}
+
+	public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException 
+	{
+		List<AffiliateAllowances> walletBanks = new ArrayList<AffiliateAllowances>();
+		List<AffiliateAllowances> banks = affiliateAllBanks();
+		for (AffiliateAllowances instance : banks) 
+		{
+			if (instance.isWalletBank()) 
+			{
+				walletBanks.add(instance);
+			}
+		}
+		return walletBanks;
+	}
+
+	public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException 
+	{
+		return AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(getAffiliateIndex());
+	}
+	
+	public double balanceWithMaxDebt() throws PortalException, SystemException
     {
+        return getCreditLimit() + getUserPaymentBalance();
     }
-}
+
+}

@@ -39,12 +39,30 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.reseller.model.AffiliateAllowances", service = AopService.class)
 public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil</code>.
-     */
+	protected static final Log logger = LogFactoryUtil.getLog(AffiliateAllowancesLocalServiceImpl.class);
+
+	public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex) 
+	{
+		try 
+		{
+			return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+		} 
+		catch (SystemException e) 
+		{
+			logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex + " and bankTypeIndex:" + bankTypeIndex);
+			return null;
+		}
+	}
+	public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
+    {
+        try
+        {
+            return affiliateAllowancesPersistence.findByAffiliateIndex(affiliateIndex);
+        }
+        catch (SystemException e)
+        {
+        	logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex);
+        }
+        return Collections.emptyList();
+    }
 }

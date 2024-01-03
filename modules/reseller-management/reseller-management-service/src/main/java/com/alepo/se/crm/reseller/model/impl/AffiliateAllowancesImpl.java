@@ -25,16 +25,20 @@ package com.alepo.se.crm.reseller.model.impl;
  * @author Brian Wing Shun Chan
  */
 public class AffiliateAllowancesImpl extends AffiliateAllowancesBaseImpl
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a affiliate allowances
-     * model instance should use the {@link
-     * com.alepo.se.crm.reseller.model.AffiliateAllowances} interface instead.
-     */
-    public AffiliateAllowancesImpl()
+{	
+    public AffiliateAllowancesImpl() 
     {
+    }   
+    
+    public boolean isWalletBank() throws PortalException, SystemException
+    {
+        BankTypes bankTypes = BankTypesLocalServiceUtil.getBankTypes(getBankTypeIndex());
+        return bankTypes.isWalletBank();
     }
-}
+    
+    public String getBankName() throws PortalException, SystemException
+    {
+        BankTypes bankTypes = BankTypesLocalServiceUtil.getBankTypes(getBankTypeIndex());
+        return bankTypes.getBankName();
+    }
+}

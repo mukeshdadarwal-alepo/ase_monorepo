@@ -13,7 +13,6 @@ package com.alepo.se.crm.reseller.service.persistence;
 
 import com.alepo.se.crm.reseller.exception.NoSuchAffiliateHierarchyException;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
