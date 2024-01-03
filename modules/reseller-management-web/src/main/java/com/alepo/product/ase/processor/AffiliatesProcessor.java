@@ -1,0 +1,344 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.product.ase.processor;
+
+import java.util.Date;
+import java.util.List;
+
+import com.alepo.aop.vo.AffiliateSubscriber;
+import com.alepo.aop.vo.AffiliateSubscriberDetail;
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.GenericEntityProcessor;
+import com.alepo.delegate.processor.base.ResellerErrorCode;
+import com.alepo.product.ase.model.AffiliateHierarchy;
+import com.alepo.product.ase.model.Affiliates;
+import com.alepo.product.ase.model.impl.AffiliatesImpl;
+import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.constants.AffiliateState;
+import com.alepo.utils.UIHelper;
+import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.StringPool;
+import com.liferay.portal.model.Country;
+import com.liferay.portal.model.Region;
+import com.liferay.portal.service.CountryServiceUtil;
+import com.liferay.portal.service.RegionServiceUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class AffiliatesProcessor extends the generic entity processor to perform
+ * functional operations on stream of elements associated with the type "affiliates".
+ */
+public class AffiliatesProcessor extends GenericEntityProcessor
+{
+
+    private static Log logger = LogFactoryUtil.getLog(AffiliatesProcessor.class);
+
+
+    /**
+     * Instantiates a new affiliate processor.
+     *
+     * @param configurationParam the configuration param
+     * @throws Exception the exception
+     */
+    public AffiliatesProcessor(String configurationParam) throws Exception
+    {
+        super(configurationParam);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityRequest#processCreate(com.alepo.
+     * delegate.handler.DelegateContext, java.lang.Class)
+     */
+    @Override
+    public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            super.processUniqueCheck(ctx, entity);
+            if (!(ctx.containsKey("country") && ctx.containsKey("state")))
+            {
+                // This case is added only for import Affiliate
+                if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
+                {
+                    Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                    logger.info("countryId:" + country.getCountryId());
+                    ctx.setValue("country", country.getCountryId());
+                    List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
+                    for (Region region : regions)
+                    {
+                        if (region.getName().equalsIgnoreCase(ctx.getStringValue("stateName")))
+                        {
+                            logger.info("regionId:" + region.getRegionId());
+                            ctx.setValue("state", region.getRegionId());
+                            break;
+                        }
+                    }
+                }
+                else
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "countryName,stateName");
+                }
+            }
+            validateAffiliateSubType(ctx, ctx.getStringValue("partnerType"));
+            Affiliates affiliates = (AffiliatesImpl) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
+            affiliates.setAffiliateIndex(CounterLocalServiceUtil.increment(Affiliates.class.getName()));
+            AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
+            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriberDetail.class);
+            
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
+            
+            if (isAssociateAffiliateWithPlan)
+            {	
+            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
+            	userDetailsImpl.set_state(ctx.getStringValue("state"));
+            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+            	userDetailsImpl.set_city(ctx.getStringValue("city"));
+            	userDetailsImpl.set_country(ctx.getStringValue("country"));
+            	userDetailsImpl.set_email(ctx.getStringValue("email"));
+            }
+            else
+            {
+            	affiliates.setCreationDate(new Date());
+            	affiliates.setLastUpdateDate(new Date());
+            	affiliates.setUserPaymentBalance(usersImpl.get_userPaymentBalance());
+            }
+            
+            String AffiliateStatusForActivationWorkFlow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "IsAffiliateAutoApprove");
+            boolean IsAffiliateAutoApprove = GetterUtil.getBoolean(AffiliateStatusForActivationWorkFlow, true);
+            if (PropsUtil.get("ServiceProviderName").equalsIgnoreCase(ctx.getStringValue("affiliateName")))
+            {
+                affiliates.setAccountStatus(AffiliateState.Active.getIntValue());
+            }
+            else if (IsAffiliateAutoApprove)
+            {
+                affiliates.setAccountStatus(AffiliateState.Active.getIntValue());
+            }
+            else
+            {
+                affiliates.setAccountStatus(AffiliateState.Unapproved.getIntValue());
+            }
+            
+            affiliates = AffiliatesLocalServiceUtil.createAffiliates(affiliates, usersImpl, userDetailsImpl);
+            response.setValue("entity", affiliates);
+            ctx.setValue("affiliateIndex", affiliates.getAffiliateIndex());
+            ctx.setValue("affiliateId", affiliates.getAffiliateName());
+            response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_SUCCESS);
+        }
+        catch (AlepoCustomException ae)
+        {
+            throw ae;
+        }
+        catch (SystemException e)
+        {
+        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
+			{
+				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+			}
+			else 
+			{
+				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+			}
+        }
+        catch (PortalException e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+        }
+        catch (AlepoRollBackException e)
+        {
+            if (e.getErrorKey() == "DUPLICATE_SUBSCRIBER_ID")
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATEID_NOT_AVAILABLE, e);
+            }
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+        }
+        return response;
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.GenericEntityRequest#processUpdate(com.alepo.
+     * delegate.handler.DelegateContext, java.lang.Class)
+     */
+    @Override
+    public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            // This case is added only for import Affiliate
+            if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
+            {
+                Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                logger.info("countryId:" + country.getCountryId());
+                ctx.setValue("country", country.getCountryId());
+                List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
+                for (Region region : regions)
+                {
+                    if (region.getName().equalsIgnoreCase(ctx.getStringValue("stateName")))
+                    {
+                        logger.info("regionId:" + region.getRegionId());
+                        ctx.setValue("state", region.getRegionId());
+                        break;
+                    }
+                }
+            }
+            boolean validateSubType = true;
+            if ("skipValidation".equals(ctx.getStringValue("partnerSubType")))
+            {
+                ctx.setValue("partnerSubType", "");
+                validateSubType = false;
+            }
+            Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(ctx.getStringValue("affiliateIndex")));
+            Affiliates affiliates = (AffiliatesImpl) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass_));
+            UIHelper.copyBean(actualAffiliates, affiliates, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
+            if (validateSubType)
+            {
+                validateAffiliateSubType(ctx, String.valueOf(actualAffiliates.getPartnerType()));
+            }
+            AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
+            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(),
+                    AffiliateSubscriberDetail.class);
+            
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
+            
+            if (isAssociateAffiliateWithPlan)
+            {
+            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
+            	userDetailsImpl.set_state(ctx.getStringValue("state"));
+            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+            	userDetailsImpl.set_city(ctx.getStringValue("city"));
+            	userDetailsImpl.set_country(ctx.getStringValue("country"));
+            	userDetailsImpl.set_email(ctx.getStringValue("email"));
+            }	
+            else
+            {
+            	actualAffiliates.setLastUpdateDate(new Date());
+            }
+            
+            AffiliatesLocalServiceUtil.updateAffiliates(actualAffiliates, usersImpl, userDetailsImpl);
+            int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
+            long affiliateIndex = affiliates.getAffiliateIndex();
+            AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
+            if (ctx.containsKey("noOfChildAllowed"))
+            {
+                long currentChildCount = AffiliateHierarchyLocalServiceUtil.getImmediateChildAffiliate(affiliateIndex).size();
+                if (currentChildCount <= noOfChildAllowed)
+                {
+                    affiliateHierarchy.setNoOfChildAllowed(noOfChildAllowed);
+                    AffiliateHierarchyLocalServiceUtil.addAffiliateHierarchyForUpdate(affiliateHierarchy);
+                }
+                else
+                {
+                    throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_NO_OF_ALLOWED_CHILD_ISSUE,
+                            String.valueOf(currentChildCount));
+                }
+            }
+            response.setValue("entity", affiliates);
+            response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
+            ctx.setValue("affiliateIndex", actualAffiliates.getAffiliateIndex());
+            ctx.setValue("affiliateId", actualAffiliates.getAffiliateName());
+            response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_SUCCESS);
+        }
+        catch (ClassNotFoundException e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+        }
+        catch (PortalException e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+        }
+        catch (SystemException e)
+        {
+        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
+			{
+				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+			}
+        	else if (e.getCause() instanceof ORMException)
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_COLUMN_LEN_ISSUE, e, e.getCause().getMessage());
+            }
+        	else
+        	{
+        		throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+        	}
+        }
+        catch (NumberFormatException e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+        }
+        catch (AlepoRollBackException e)
+        {
+            throw new AlepoCustomException(e);
+        }
+        return response;
+    }
+
+
+    private void validateAffiliateSubType(DelegateContext ctx, String partnerType) throws AlepoCustomException
+    {
+        try
+        {
+            if ("skipValidation".equals(ctx.getStringValue("partnerSubType")))
+            {
+                ctx.setValue("partnerSubType", "");
+                return;
+            }
+            if (ctx.containsKey("partnerSubType"))
+            {
+                logger.debug("Validating affiliate subtypes..");
+                String SubTypes = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PartnerSubType", partnerType);
+                String partnerSubType = ctx.getStringValue("partnerSubType");
+                for (String subtype : SubTypes.split(StringPool.COMMA))
+                {
+                    if (subtype.equals(partnerSubType))
+                    {
+                        return;
+                    }
+                }
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.AFFILIATE_TYPE_AND_SUBTYPE_NOTLINKED);
+            }
+        }
+        catch (AlepoCustomException ae)
+        {
+            throw ae;
+        }
+        catch (Exception e)
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+        }
+    }
+}
