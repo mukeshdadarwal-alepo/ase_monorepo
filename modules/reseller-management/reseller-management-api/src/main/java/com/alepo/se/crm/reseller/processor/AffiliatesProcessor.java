@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.product.ase.model.impl.AffiliatesImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
@@ -100,7 +99,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 }
             }
             validateAffiliateSubType(ctx, ctx.getStringValue("partnerType"));
-            Affiliates affiliates = (AffiliatesImpl) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
+            Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             affiliates.setAffiliateIndex(CounterLocalServiceUtil.increment(Affiliates.class.getName()));
             AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
             AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriberDetail.class);
@@ -220,7 +219,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 validateSubType = false;
             }
             Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(ctx.getStringValue("affiliateIndex")));
-            Affiliates affiliates = (AffiliatesImpl) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass_));
+            Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass_));
             UIHelper.copyBean(actualAffiliates, affiliates, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
             if (validateSubType)
             {

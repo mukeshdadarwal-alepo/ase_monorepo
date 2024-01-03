@@ -1,6 +1,6 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
+
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -15,6 +15,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -51,7 +52,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessor {
 			Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateName);
 			logger.info("Affiliate: " + affiliate);
 			
-			Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+			Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
 			long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
 			payment.setPrimaryKey(pKey);
 			payment.setPaymentMethod(Integer.valueOf(ctx.getStringValue("paymentMethod")));

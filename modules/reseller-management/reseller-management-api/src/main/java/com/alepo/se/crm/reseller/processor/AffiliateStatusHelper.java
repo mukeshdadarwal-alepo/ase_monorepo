@@ -100,7 +100,7 @@ public class AffiliateStatusHelper
                                 userActiveFlag = true;
                             }
                             //TODO: resolve after liferay module migration
-                            User updateActive = UserLocalServiceUtil.updateActive(sysUser.getUserId(), userActiveFlag);
+                            //User updateActive = UserLocalServiceUtil.updateActive(sysUser.getUserId(), userActiveFlag);
                         }
                     }   
                 }

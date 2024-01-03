@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.product.ase.model.impl.AffiliateHierarchyImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -219,7 +218,8 @@ public class AffiliateHierarchyProcessor extends RequestProcessor
             long parentAffiliateIndex = GetterUtil.getLong(ctx.getStringValue("parentAffiliateIndex"), 0);
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             logger.debug("affiliateIndex : " + affiliateIndex);
-            AffiliateHierarchy parentAffiliateHierarchy = new AffiliateHierarchyImpl();
+            //TODO : Check working for below code
+            AffiliateHierarchy parentAffiliateHierarchy = null;//new AffiliateHierarchy();
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
@@ -336,14 +336,16 @@ public class AffiliateHierarchyProcessor extends RequestProcessor
             long parentAffiliateIndex = GetterUtil.getLong(ctx.getStringValue("parentAffiliateIndex"), 0);
             boolean isRoot = parentAffiliateIndex == 0 ? true : false;
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
-            AffiliateHierarchy parentAffiliateHierarchy = new AffiliateHierarchyImpl();
+            //TODO : Check working for below code
+            AffiliateHierarchy parentAffiliateHierarchy = null;//new AffiliateHierarchyImpl();
             Affiliates affiliate = (Affiliates) ctx.getValue("entity");
             logger.debug("affiliate : " + affiliate);
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
             }
-            AffiliateHierarchy affiliateHierarchy = new AffiliateHierarchyImpl();
+            //TODO : Check working for below code
+            AffiliateHierarchy affiliateHierarchy = null ;//new AffiliateHierarchy();
             affiliateHierarchy.setAffiliateIndex(affiliate.getAffiliateIndex());
             affiliateHierarchy.setAffiliateName(affiliate.getAffiliateName());
             affiliateHierarchy.setParentAffiliateIndex(parentAffiliateIndex);

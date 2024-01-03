@@ -1,7 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.keycloak.authentication.KeyCloakUtil;
-import com.alepo.product.ase.model.impl.SystemUserExtendedImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
@@ -21,13 +19,8 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
-import com.liferay.portal.ContactFirstNameException;
-import com.liferay.portal.ContactLastNameException;
-import com.liferay.portal.DuplicateUserEmailAddressException;
-import com.liferay.portal.DuplicateUserScreenNameException;
-import com.liferay.portal.ReservedUserEmailAddressException;
-import com.liferay.portal.ReservedUserIdException;
-import com.liferay.portal.ReservedUserScreenNameException;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.*;
 import com.liferay.portal.kernel.exception.AddressCityException;
 import com.liferay.portal.kernel.exception.AddressStreetException;
 import com.liferay.portal.kernel.exception.AddressZipException;
@@ -40,7 +33,11 @@ import com.liferay.portal.kernel.exception.UserScreenNameException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Address;
 import com.liferay.portal.kernel.model.Company;
+import com.liferay.portal.kernel.model.EmailAddress;
+import com.liferay.portal.kernel.model.Phone;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroupRole;
 import com.liferay.portal.kernel.model.Website;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
@@ -57,6 +54,7 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
@@ -130,11 +128,11 @@ public class SystemUserProcessor extends RequestProcessor
             {
                 e = ex;
             }
-            if (e instanceof DuplicateUserScreenNameException)
+            if (e instanceof UserScreenNameException.MustNotBeDuplicate)
             {
                 errorMessageKey = "the-screen-name-you-requested-is-already-taken";
             }
-            else if (e instanceof ReservedUserScreenNameException)
+            else if (e instanceof UserScreenNameException.MustNotBeReserved)
             {
                 errorMessageKey = "the-screen-name-you-requested-is-reserved";
             }
@@ -142,11 +140,11 @@ public class SystemUserProcessor extends RequestProcessor
             {
                 errorMessageKey = "Please enter a valid User ID.";
             }
-            else if (e instanceof DuplicateUserEmailAddressException)
+            else if (e instanceof UserEmailAddressException.MustNotBeDuplicate)
             {
                 errorMessageKey = "the-email-address-you-requested-is-already-taken";
             }
-            else if (e instanceof ReservedUserEmailAddressException)
+            else if (e instanceof UserEmailAddressException.MustNotBeReserved)
             {
                 errorMessageKey = "the-email-address-you-requested-is-reserved";
             }
@@ -154,11 +152,11 @@ public class SystemUserProcessor extends RequestProcessor
             {
                 errorMessageKey = "please-enter-a-valid-email-address";
             }
-            else if (e instanceof ContactFirstNameException)
+            else if (e instanceof ContactNameException.MustHaveFirstName)
             {
                 errorMessageKey = "please-enter-a-valid-first-name";
             }
-            else if (e instanceof ContactLastNameException)
+            else if (e instanceof ContactNameException.MustHaveLastName)
             {
                 errorMessageKey = "please-enter-a-valid-last-name";
             }
@@ -166,7 +164,7 @@ public class SystemUserProcessor extends RequestProcessor
             {
                 errorMessageKey = "the-user-id-you-requested-is-already-taken";
             }
-            else if (e instanceof ReservedUserIdException)
+            else if (e instanceof UserIdException.MustNotBeReserved)
             {
                 errorMessageKey = "the-user-id-you-requested-is-reserved";
             }
@@ -200,7 +198,8 @@ public class SystemUserProcessor extends RequestProcessor
 					User userObj = (User) ctx.getValue("userObj");
 					userObj.setUserId(systemUserExtendedObj.getUserId());
 					logger_.info("Deleting the User Created at KC");
-					KeyCloakUtil.deleteUser(userObj, systemUserExtendedObj);
+					//TODO: resolve after liferay module migration 
+					//KeyCloakUtil.deleteUser(userObj, systemUserExtendedObj);
 				}
 				errorMessageKey = LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR;
 			}
@@ -211,38 +210,31 @@ public class SystemUserProcessor extends RequestProcessor
             else if (e instanceof UserPasswordException)
             {
                 UserPasswordException upe = (UserPasswordException) e;
-                if (upe.getType() == UserPasswordException.PASSWORD_ALREADY_USED)
-                {
-                    errorMessageKey = "that-password-has-already-been-used-please-enter-in-a-different-password";
-                }
-                else if (upe.getType() == UserPasswordException.PASSWORD_CONTAINS_TRIVIAL_WORDS)
-                {
-                    errorMessageKey = "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters";
-                }
-                if (upe.getType() == UserPasswordException.PASSWORD_INVALID)
-                {
-                    errorMessageKey = "that-password-is-invalid-please-enter-in-a-different-password";
-                }
-                else if (upe.getType() == UserPasswordException.PASSWORD_LENGTH)
-                {
-                    errorMessageKey = "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters";
-                }
-                if (upe.getType() == UserPasswordException.PASSWORD_NOT_CHANGEABLE)
-                {
-                    errorMessageKey = "your-password-cannot-be-changed";
-                }
-                else if (upe.getType() == UserPasswordException.PASSWORD_SAME_AS_CURRENT)
-                {
-                    errorMessageKey = "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password";
-                }
-                if (upe.getType() == UserPasswordException.PASSWORD_TOO_YOUNG)
-                {
-                    errorMessageKey = "you-cannot-change-your-password-yet-please-wait-at-least-x-before-changing-your-password-again";
-                }
-                else if (upe.getType() == UserPasswordException.PASSWORDS_DO_NOT_MATCH)
-                {
-                    errorMessageKey = "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password";
-                }
+                //TODO : Check with latest Liferay documentation for UserPasswordException and update below code
+				/*
+				 * if (upe.getType() == UserPasswordException.PASSWORD_ALREADY_USED) {
+				 * errorMessageKey =
+				 * "that-password-has-already-been-used-please-enter-in-a-different-password"; }
+				 * else if (upe.getType() ==
+				 * UserPasswordException.PASSWORD_CONTAINS_TRIVIAL_WORDS) { errorMessageKey =
+				 * "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters";
+				 * } if (upe.getType() == UserPasswordException.PASSWORD_INVALID) {
+				 * errorMessageKey =
+				 * "that-password-is-invalid-please-enter-in-a-different-password"; } else if
+				 * (upe.getType() == UserPasswordException.PASSWORD_LENGTH) { errorMessageKey =
+				 * "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters";
+				 * } if (upe.getType() == UserPasswordException.PASSWORD_NOT_CHANGEABLE) {
+				 * errorMessageKey = "your-password-cannot-be-changed"; } else if (upe.getType()
+				 * == UserPasswordException.PASSWORD_SAME_AS_CURRENT) { errorMessageKey =
+				 * "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password";
+				 * } if (upe.getType() == UserPasswordException.PASSWORD_TOO_YOUNG) {
+				 * errorMessageKey =
+				 * "you-cannot-change-your-password-yet-please-wait-at-least-x-before-changing-your-password-again";
+				 * } else if (upe.getType() == UserPasswordException.PASSWORDS_DO_NOT_MATCH) {
+				 * errorMessageKey =
+				 * "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password";
+				 * }
+				 */
             }
             response.setStatusKey(ctx.getOperationCode(), LanguageUtil.get(CommonUtils.getUserLocale(), errorMessageKey));
         }
@@ -293,7 +285,7 @@ public class SystemUserProcessor extends RequestProcessor
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
         ServiceContext serviceContext = new ServiceContext();
-        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtendedImpl.class);
+        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtended.class);
         SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(0l);
         UIHelper.copyBean(extendedUserActual, extendedUser, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
         long affiliateIndex = 0l;
@@ -321,7 +313,8 @@ public class SystemUserProcessor extends RequestProcessor
         logger_.info("System User Added: " + createdUser);
         if (userInActiveFlag)
         {
-            UserLocalServiceUtil.updateActive(createdUser.getUserId(), false);
+        	//TODO: resolve after liferay module migration 
+        	//UserLocalServiceUtil.updateActive(createdUser.getUserId(), false);
         }
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
@@ -372,7 +365,7 @@ public class SystemUserProcessor extends RequestProcessor
         List<Phone> phones = SystemUserHelper.getPhones(ctx);
         SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
         long[] roleIds = SystemUserHelper.getRolesLongArray(ctx);
-        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtendedImpl.class);
+        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtended.class);
         UIHelper.copyBean(extendedUserActual, extendedUser, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
         if (roleIds.length < 1)
         {
@@ -392,7 +385,8 @@ public class SystemUserProcessor extends RequestProcessor
                 addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, user.getPasswordPolicy().getPrimaryKey(),
                 extendedUserActual);
         logger_.info("Updated System User: " + user);
-        boolean userActiveFlag = user.getActive();
+        //TODO: resolve after liferay module migration 
+        boolean userActiveFlag = true; //user.getActive();
         boolean userLockoutFlag = user.getLockout();
         if (!StringUtils.isEmpty(ctx.getStringValue("userActive")))
         {
@@ -402,7 +396,8 @@ public class SystemUserProcessor extends RequestProcessor
         {
             userLockoutFlag = GetterUtil.getBoolean((String) ctx.getValue("userLockout"));
         }
-        User updateActive = UserLocalServiceUtil.updateActive(user.getUserId(), userActiveFlag);
+        //TODO: resolve after liferay module migration 
+        User updateActive = null; //UserLocalServiceUtil.updateActive(user.getUserId(), userActiveFlag);
         UserLocalServiceUtil.updateLockout(updateActive, userLockoutFlag);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
         if (ctx.containsKey("password"))

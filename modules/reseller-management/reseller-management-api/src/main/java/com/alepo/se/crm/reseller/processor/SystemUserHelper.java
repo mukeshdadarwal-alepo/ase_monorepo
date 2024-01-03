@@ -1,17 +1,23 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.keycloak.authentication.KeyCloakUtil;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Address;
+import com.liferay.portal.kernel.model.Contact;
 import com.liferay.portal.kernel.model.Country;
 import com.liferay.portal.kernel.model.ListType;
+import com.liferay.portal.kernel.model.Phone;
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
 import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
@@ -28,6 +34,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
 
 
 public class SystemUserHelper
@@ -46,10 +54,13 @@ public class SystemUserHelper
     protected static List<Phone> getPhones(DelegateContext ctx) throws SystemException
     {
         Map<String, Integer> phoneTypeMap = new HashMap<String, Integer>();
-        List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
+        List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.phone");
+        //Constant PHONE is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
+        //List<ListType> phoneTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.PHONE);
+        
         for (ListType phType : phoneTypes)
         {
-            phoneTypeMap.put(phType.getName(), phType.getListTypeId());
+            phoneTypeMap.put(phType.getName(), (int) phType.getListTypeId());
         }
         List<Phone> phones = new ArrayList<Phone>();
         if (ctx.containsKey("userMobile"))
@@ -97,8 +108,10 @@ public class SystemUserHelper
 
     protected static Address createAddresses(DelegateContext ctx) throws PortalException, SystemException
     {
-        Address address = new AddressImpl();
-        List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
+    	Address address = new AddressImpl();
+        //List<ListType> addressTypes = ListTypeServiceUtil.getListTypes(Contact.class.getName() + ListTypeImpl.ADDRESS);
+    	//Constant ADDRESS is removed from com.liferay.portal.model.impl.ListTypeImpl so direct value has been used here.
+        List<ListType> addressTypes = ListTypeServiceUtil.getListTypes("com.liferay.portal.kernel.model.Contact.address");
         for (ListType suffix : addressTypes)
         {
             if (suffix.getName().equalsIgnoreCase("Business"))
@@ -226,7 +239,8 @@ public class SystemUserHelper
         User user1 = user;
         boolean passwordReset = GetterUtil.getBoolean((String) ctx.getValue("passwordReset"));
         user1 = UserLocalServiceUtil.updatePassword(user1.getUserId(), password, confirmPassword, passwordReset);
-        KeyCloakUtil.changePassword(user1, confirmPassword, passwordReset, SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user1.getUserId()));
+        //TODO: resolve after liferay module migration 
+        //KeycloakUtil.changePassword(user1, confirmPassword, passwordReset, SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user1.getUserId()));
     }
 
 

@@ -1,16 +1,18 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.keycloak.authentication.KeyCloakUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.model.CompanyConstants;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
+import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
 public class UpdateSystemUserPasswordProcessor extends RequestProcessor {
@@ -54,7 +56,8 @@ public class UpdateSystemUserPasswordProcessor extends RequestProcessor {
 		}
 		
        }
-       JSONObject resp = KeyCloakUtil.changePassword(user, password, passwordReset,SystemUserExtendedLocalServiceUtil.getSystemUserExtended(authticatedUserId));
+       //TODO: resolve after liferay module migration 
+       JSONObject resp = null; //KeycloakUtil.changePassword(user, password, passwordReset,SystemUserExtendedLocalServiceUtil.getSystemUserExtended(authticatedUserId));
        if (null != resp)
        {   
     	  response.setStatusKey("agentChangePassword", resp.getString("error_description"));

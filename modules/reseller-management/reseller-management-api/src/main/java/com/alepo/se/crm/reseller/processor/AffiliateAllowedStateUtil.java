@@ -1,6 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -40,7 +39,7 @@ public class AffiliateAllowedStateUtil
     public static DelegateResponse validateAffiliateState(DelegateContext ctx, String configurationParams)
     {
         DelegateResponse response = new DelegateResponse();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         Affiliates affiliate = null;
         try
         {

@@ -1,6 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.keycloak.authentication.KeyCloakUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
@@ -53,7 +52,7 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessor {
 			try 
 			{
 			    //TODO: resolve after liferay module migration 
-				Long noOfDayConfiguredInKeycloak = 0;//Long.parseLong(KeycloakUtil.getInstance().getPasswordPolicy());
+				Long noOfDayConfiguredInKeycloak = 0L;//Long.parseLong(KeycloakUtil.getInstance().getPasswordPolicy());
 
 				String query = SqlQueriesUtil.getInstance().getQuery(SCREENNAME_QUERY_ID);
 				query = query.replace("WHERE_CLAUSE", "screenName='" + ctx.getValue("screenName") + "'");
@@ -65,9 +64,8 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessor {
 
 				SystemUserExtended sysext = SystemUserExtendedLocalServiceUtil
 						.getSystemUserExtended(Long.valueOf(userId));
-
-				Long PasswordCreationDate = Long
-						.parseLong(KeyCloakUtil.getPasswordCreationDate(sysext.getKeycloakId()));
+				//TODO: resolve after liferay module migration 
+				Long PasswordCreationDate = 0L;//Long.parseLong(KeyCloakUtil.getgetPasswordCreationDate(sysext.getKeycloakId()));
 
 				Date crDate = new Date(PasswordCreationDate);
 				logger.info("Password Creation Date: " + crDate);
