@@ -20,14 +20,13 @@
 	if(request.getParameter("affiliateIndex") != null){
 		affiliateIndex = request.getParameter("affiliateIndex");
 	}
-	String strutsPath = "/ase/agentdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+
 	actionURL.setParameter("CMD", "processDelete");
 	actionURL.setParameter("ENTITY", User.class.getName());
 	
 	//editURL.setWindowState(LiferayWindowState.POP_UP);
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/agentdetails/agentdetails_form.jsp");
 	addURL.setParameter("CMD", "u_form");
 	if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
 	    addURL.setParameter("affiliateIndex", affiliateIndex);
@@ -37,7 +36,7 @@
 	
 	String strutsPath1 = "/ase/usersimport_action";
 	PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	importURL.setParameter("mvcPath", strutsPath1);
+	importURL.setParameter("mvcPath", strutsPath1);//TODO : Check and add for mvcpath
 	importURL.setParameter("CMD", "userimport");
 	importURL.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -68,7 +67,7 @@
 	<%
 		PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 		editURL.setWindowState(LiferayWindowState.NORMAL);
-		editURL.setParameter("mvcPath", strutsPath);
+		editURL.setParameter("mvcPath", "/agentdetails/agentdetails_form.jsp");
 		editURL.setParameter("CMD", "u_edit");
 		if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
 		    editURL.setParameter("affiliateIndex", affiliateIndex);

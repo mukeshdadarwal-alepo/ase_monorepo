@@ -28,9 +28,8 @@ $ = jQuery = oldJQuery;
 	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport5231");
 	PortletURL templateURL = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("mvcPath","/importutility/importutility_action");
+	templateURL.setParameter("mvcPath","/importutility/importutility_action");//TODO :Check and add for mvcPath
 	templateURL.setParameter("CMD","viewtemplate");
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("CMD","import");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
 	Affiliates affiliate  = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);

@@ -4,8 +4,7 @@
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
-	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");//TODO : Check and add for mvcpath
 	renderURL.setParameter("recId", "replaceRecId");
 	actionURL.setParameter("CMD", "addAirtimeReversalPolicy");
  	actionURL.setParameter("generatePrimaryKey", "true");

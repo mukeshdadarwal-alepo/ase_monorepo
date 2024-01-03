@@ -20,7 +20,6 @@
 	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(/* TODO: FIX PRIMARY KEY*/);
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
 	
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
  	actionURL.setParameter("CMD", "updateAffiliates");	
  	affiliates = AffiliatesLocalServiceUtil.getAffiliates(recordId);

@@ -4,7 +4,6 @@
 <%@ include file="../init.jsp"%>
 
 <%	
-	actionURL.setParameter("mvcPath", "/ase/agentdetails_action");	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL.setParameter("CMD", "processChangePassword");
 	

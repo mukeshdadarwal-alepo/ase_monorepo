@@ -4,10 +4,9 @@
 
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
  	actionURL.setParameter("CMD", "deleteAirtimereversalpolicy");
 	actionURL.setParameter("ENTITY",AirTimeReversalPolicy.class.getName());
-	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");//TODO : Check and add for mvcpath
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
 	StringBuilder pushVariables = new StringBuilder("appFilter=");

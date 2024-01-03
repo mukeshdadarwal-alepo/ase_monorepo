@@ -18,7 +18,6 @@
 	
 	Map<String,String>  affiliateMap=new LinkedHashMap<String,String>();
 	Affiliates affiliate = null;
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());
 	if (isAssociateAffiliateWithPlan)
 	{
@@ -54,7 +53,7 @@
 	String strutsPath = "/ase/affiliates_view";
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
@@ -79,7 +78,7 @@
 	String pName = "inventoryrepository_WAR_inventorymanagement5231";
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement5231");
 	PortletURL affListURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");//TODO :Check and add for mvcPath
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-hierarchy-fm #affiliateIndex");

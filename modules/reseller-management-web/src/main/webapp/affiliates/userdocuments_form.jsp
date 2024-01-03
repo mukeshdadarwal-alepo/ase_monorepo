@@ -6,7 +6,6 @@
 <jsp:directive.include file="../init.jsp"/>
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/affiliatesuserdocuments_action");
 	actionURL.setParameter("CMD","process");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	

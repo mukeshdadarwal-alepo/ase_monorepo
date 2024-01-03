@@ -7,13 +7,12 @@
 
 <%
   actionURL.setParameter("ENTITY", "com.alepo.se.crm.reseller.model.AirTimeReversalPolicy");
-	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
 	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
-	renderURL.setParameter("recId", "replaceRecId");
+	renderURL.setParameter("recId", "replaceRecId");//TODO : Check and add for mvcpath
 	actionURL.setParameter("CMD", "updateAirtimeReversalPolicy");
  	actionURL.setParameter("airtimereversalpolicyindex",request.getParameter("recId"));
  	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	backURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	backURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");//TODO : Check and add for mvcpath
   
   AirTimeReversalPolicy airTimeReversalPolicy = AirTimeReversalPolicyLocalServiceUtil.getAirTimeReversalPolicy(Long.valueOf(request.getParameter("recId")));
   Map<String,String> timeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Time");

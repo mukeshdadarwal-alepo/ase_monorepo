@@ -11,7 +11,7 @@
    
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/ase/affiliates_view"; 
-   actionURL.setParameter("mvcPath",strutsPath);
+   actionURL.setParameter("mvcPath",""); //TODO :Check and add for mvcPath
    actionURL.setParameter("CMD", "getImportStatus");   
    
    String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();

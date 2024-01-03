@@ -85,11 +85,9 @@
 	{
 	    
 	}
-
-	actionURL.setParameter("mvcPath", "/ase/agentdetails_action");	
-	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	
-	actionURL2.setParameter("mvcPath", "/ase/agentdetails_action");	
+	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
+		
 	actionURL2.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
 	
@@ -210,7 +208,7 @@
 		ipBindingSettings = "2";
 	}
 	
-	renderURL.setParameter("mvcPath", "/ase/agentdetails_action");
+	renderURL.setParameter("mvcPath", "/agentdetails/agentdetails_changepassword_form.jsp");
 	renderURL.setParameter("CMD","changepassword");
 	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
@@ -277,7 +275,7 @@
                   <alepo-core:tr class="myaccount departments" >
                      <%			
                         PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-                        portletURLGroup.setParameter("mvcPath", "/enterprise_admin/select_user_group");
+                        portletURLGroup.setParameter("mvcPath", "/enterprise_admin/select_user_group"); // TODO : Check and add for mvcpath 
                         SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
                         
                         UserGroupSearchTerms displayTerms = (UserGroupSearchTerms)searchContainerGroup.getSearchTerms();

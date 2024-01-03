@@ -39,7 +39,6 @@
 <jsp:directive.include file="../init.jsp" />
 <%
 	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	postRequest.setParameter("mvcPath","/ase/affiliates_view");
 	postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
 	
@@ -49,7 +48,7 @@
 	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagement5231", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("p_p_state","exclusive");
 	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
+	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");//TODO : Check and add for mvcpath
 	renderServices.setParameter("CMD","serviceoptionslist");
 	renderServices.setParameter("fromAddSubscriber","true");
 		

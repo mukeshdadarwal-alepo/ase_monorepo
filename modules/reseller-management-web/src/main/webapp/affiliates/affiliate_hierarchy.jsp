@@ -7,13 +7,12 @@
 	String strutsPath = "/ase/affiliates_view";
 	PortletURL viewAffiliateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewAffiliateURL.setWindowState(LiferayWindowState.NORMAL);
-	viewAffiliateURL.setParameter("mvcPath", strutsPath);
+	viewAffiliateURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	viewAffiliateURL.setParameter("CMD", "form");
 
 	
 	PortletURL getAffiliateHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getAffiliateHierarchy.setWindowState(LiferayWindowState.NORMAL);
-	getAffiliateHierarchy.setParameter("mvcPath", strutsPath);
 	getAffiliateHierarchy.setParameter("CMD", "getAffiliateHierarchy");
 	
 %>

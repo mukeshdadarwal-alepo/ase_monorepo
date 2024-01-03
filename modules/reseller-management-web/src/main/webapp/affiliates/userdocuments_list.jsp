@@ -7,12 +7,9 @@
 
 <%
     
-	String strutsPath = "/ase/affiliatesuserdocuments_action";
-    actionURL2.setParameter("mvcPath", strutsPath);
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
 	
-    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "delete");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
@@ -20,10 +17,10 @@
 	String userIndex = request.getParameter("recId");
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", strutsPath);
+	downloadURL.setParameter("mvcPath", ""); //TODO :Check and add for mvcPath
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-	renderURL.setParameter("mvcPath", strutsPath);
+	renderURL.setParameter("mvcPath", "/affiliates/userdocuments_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);

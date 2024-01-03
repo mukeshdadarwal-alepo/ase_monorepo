@@ -20,7 +20,6 @@
 <%
 	Log logger = LogFactoryUtil.getLog("hierarchy");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	actionURL.setParameter("CMD", "updateAffiliateHierarchy");	
 	AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
@@ -32,13 +31,13 @@
 	String strutsPath = "/ase/affiliates_view";
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	
    	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	parentAffiliateRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	parentAffiliateRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
+	parentAffiliateRenderURL.setParameter("mvcPath", "/affiliates/popups/parentAffiliate_popup.jsp");
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#alepo-hierarchy-fm input[name=parentAffiliateName]");
 	parentAffiliateRenderURL.setParameter("affiliateIndex",String.valueOf(affiliateIndex));

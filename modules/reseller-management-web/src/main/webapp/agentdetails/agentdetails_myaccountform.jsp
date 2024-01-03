@@ -24,7 +24,6 @@ input[type="text"],input[type="password"] {
 </style>
 
 <%	
-	actionURL.setParameter("mvcPath", "/ase/agentdetails_action");
 	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());	
 	

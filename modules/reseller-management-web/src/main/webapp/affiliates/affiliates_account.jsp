@@ -56,31 +56,30 @@
 	long plidVal1 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing5231");
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
  	
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	//
 	renderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	//
 	PortletURL	renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderEdit.setWindowState(LiferayWindowState.NORMAL);
-	renderEdit.setParameter("mvcPath", "/ase/affiliates_view");
+	renderEdit.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	renderEdit.setParameter("CMD", "form");
 	
 	PortletURL	updateHierarchyRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateHierarchyRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	updateHierarchyRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
+	updateHierarchyRenderURL.setParameter("mvcPath", "/affiliates/update_hierarchy.jsp");
 	updateHierarchyRenderURL.setParameter("CMD", "update");
 	updateHierarchyRenderURL.setParameter("affiliateIndex", String.valueOf(recordId));
 	
 	PortletURL	airTimeTransferRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	airTimeTransferRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	airTimeTransferRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
+	airTimeTransferRenderURL.setParameter("mvcPath", "/affiliates/airTime_transfer.jsp");
 	airTimeTransferRenderURL.setParameter("CMD", "airTimeTransfer");
 	airTimeTransferRenderURL.setParameter("affiliateIndex", String.valueOf(recordId));
 	
 	PortletURL	bulkTransfer = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	bulkTransfer.setWindowState(LiferayWindowState.EXCLUSIVE);
-	bulkTransfer.setParameter("mvcPath", "/ase/affiliates_view");
+	bulkTransfer.setParameter("mvcPath", "/affiliates/airTime_bulkTransfer.jsp");
 	bulkTransfer.setParameter("CMD", "bulkTransfer");
 	bulkTransfer.setParameter("affiliateIndex", String.valueOf(recordId));
 	
@@ -100,14 +99,14 @@
 	 	subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(String.valueOf(affiliates.getUserIndex())));
 	 	
 	 	bankTableRenderURL = PortletURLFactoryUtil.create(httpRequest ,"customerview_WAR_subscribermanagement5231", plidVal ,PortletRequest.RENDER_PHASE);
-	 	bankTableRenderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	 	bankTableRenderURL.setParameter("mvcPath", "/ase/openPageOn360Action");//TODO : Check for path
 	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate"); 
 	 	bankTableRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	 	bankTableRenderURL.setParameter("recId", String.valueOf(affiliates.getUserIndex()));
 		walletBalance =BankInstancesLocalServiceUtil.getWalletBalance(affiliates.getUserIndex());
 
 		updateAccountStatusRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-		updateAccountStatusRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
+		updateAccountStatusRenderURL.setParameter("mvcPath", "/affiliates/update_AccountStatus.jsp");
 		updateAccountStatusRenderURL.setParameter("CMD", "updateAccountStatus");
 		updateAccountStatusRenderURL.setParameter("affiliateName", affiliates.getAffiliateName());
 		
@@ -182,7 +181,7 @@
 	
 	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	parentAffiliateRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	parentAffiliateRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
+	parentAffiliateRenderURL.setParameter("mvcPath", "/affiliates/popups/parentAffiliate_popup.jsp");
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#alepo-affiliates-fm input[name=parentAffiliateName]");
 	parentAffiliateRenderURL.setParameter("affiliateIndex",String.valueOf(recordId));

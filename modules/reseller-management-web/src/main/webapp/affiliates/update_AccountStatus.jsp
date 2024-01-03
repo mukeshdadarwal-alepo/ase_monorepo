@@ -15,7 +15,6 @@
 <%
 	Log logger = LogFactoryUtil.getLog("accountStatus");
 	String affiliateName = GetterUtil.getString(request.getParameter("affiliateName"),"");
-	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	actionURL.setParameter("CMD", "updateAffiliateAccountStatus");
 	actionURL.setParameter("affiliateName", affiliateName);	
@@ -24,10 +23,9 @@
 	String affliateAccount = String.valueOf(affiliates.getAccountStatus());
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
 
-	String strutsPath = "/ase/affiliates_view";
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 	
