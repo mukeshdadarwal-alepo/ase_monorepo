@@ -266,10 +266,6 @@
 		setRatingTokens('<%=isRatecutter%>');
 		var CurrencyVal = document.getElementById("CurrencyIndex").value;
 		$('.currencyName').text(CurrencyVal);
-		
-		$('.eventChargeName').each(function(){
-           $(this).find('option').sort(alphabeticSort).appendTo( $(this));
-       });
 
 	   $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
