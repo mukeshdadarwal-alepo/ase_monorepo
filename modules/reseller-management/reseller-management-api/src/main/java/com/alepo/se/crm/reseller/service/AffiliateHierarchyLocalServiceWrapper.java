@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.reseller.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link AffiliateHierarchyLocalService}.
@@ -23,331 +21,360 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see AffiliateHierarchyLocalService
  * @generated
  */
-public class AffiliateHierarchyLocalServiceWrapper
-	implements AffiliateHierarchyLocalService,
-			   ServiceWrapper<AffiliateHierarchyLocalService> {
+public class AffiliateHierarchyLocalServiceWrapper implements AffiliateHierarchyLocalService, ServiceWrapper<AffiliateHierarchyLocalService>
+{
 
-	public AffiliateHierarchyLocalServiceWrapper(
-		AffiliateHierarchyLocalService affiliateHierarchyLocalService) {
+    public AffiliateHierarchyLocalServiceWrapper(AffiliateHierarchyLocalService affiliateHierarchyLocalService)
+    {
+        _affiliateHierarchyLocalService = affiliateHierarchyLocalService;
+    }
 
-		_affiliateHierarchyLocalService = affiliateHierarchyLocalService;
-	}
 
-	/**
-	 * Adds the affiliate hierarchy to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateHierarchy the affiliate hierarchy
-	 * @return the affiliate hierarchy that was added
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-		addAffiliateHierarchy(
-			com.alepo.se.crm.reseller.model.AffiliateHierarchy
-				affiliateHierarchy) {
+    /**
+     * Adds the affiliate hierarchy to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateHierarchy the affiliate hierarchy
+     * @return the affiliate hierarchy that was added
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy addAffiliateHierarchy(
+            com.alepo.se.crm.reseller.model.AffiliateHierarchy affiliateHierarchy)
+    {
+        return _affiliateHierarchyLocalService.addAffiliateHierarchy(affiliateHierarchy);
+    }
 
-		return _affiliateHierarchyLocalService.addAffiliateHierarchy(
-			affiliateHierarchy);
-	}
 
-	/**
-	 * Creates a new affiliate hierarchy with the primary key. Does not add the affiliate hierarchy to the database.
-	 *
-	 * @param affiliateIndex the primary key for the new affiliate hierarchy
-	 * @return the new affiliate hierarchy
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-		createAffiliateHierarchy(long affiliateIndex) {
+    /**
+     * Creates a new affiliate hierarchy with the primary key. Does not add the affiliate
+     * hierarchy to the database.
+     *
+     * @param affiliateIndex the primary key for the new affiliate hierarchy
+     * @return the new affiliate hierarchy
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy createAffiliateHierarchy(long affiliateIndex)
+    {
+        return _affiliateHierarchyLocalService.createAffiliateHierarchy(affiliateIndex);
+    }
 
-		return _affiliateHierarchyLocalService.createAffiliateHierarchy(
-			affiliateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliateHierarchyLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _affiliateHierarchyLocalService.createPersistedModel(
-			primaryKeyObj);
-	}
 
-	/**
-	 * Deletes the affiliate hierarchy from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateHierarchy the affiliate hierarchy
-	 * @return the affiliate hierarchy that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-		deleteAffiliateHierarchy(
-			com.alepo.se.crm.reseller.model.AffiliateHierarchy
-				affiliateHierarchy) {
+    /**
+     * Deletes the affiliate hierarchy from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateHierarchy the affiliate hierarchy
+     * @return the affiliate hierarchy that was removed
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy deleteAffiliateHierarchy(
+            com.alepo.se.crm.reseller.model.AffiliateHierarchy affiliateHierarchy)
+    {
+        return _affiliateHierarchyLocalService.deleteAffiliateHierarchy(affiliateHierarchy);
+    }
 
-		return _affiliateHierarchyLocalService.deleteAffiliateHierarchy(
-			affiliateHierarchy);
-	}
 
-	/**
-	 * Deletes the affiliate hierarchy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateIndex the primary key of the affiliate hierarchy
-	 * @return the affiliate hierarchy that was removed
-	 * @throws PortalException if a affiliate hierarchy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-			deleteAffiliateHierarchy(long affiliateIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the affiliate hierarchy with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateIndex the primary key of the affiliate hierarchy
+     * @return the affiliate hierarchy that was removed
+     * @throws PortalException if a affiliate hierarchy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy deleteAffiliateHierarchy(long affiliateIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliateHierarchyLocalService.deleteAffiliateHierarchy(affiliateIndex);
+    }
 
-		return _affiliateHierarchyLocalService.deleteAffiliateHierarchy(
-			affiliateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliateHierarchyLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _affiliateHierarchyLocalService.deletePersistedModel(
-			persistedModel);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _affiliateHierarchyLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _affiliateHierarchyLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _affiliateHierarchyLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _affiliateHierarchyLocalService.dynamicQuery();
+    }
 
-		return _affiliateHierarchyLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _affiliateHierarchyLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _affiliateHierarchyLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _affiliateHierarchyLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _affiliateHierarchyLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _affiliateHierarchyLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _affiliateHierarchyLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _affiliateHierarchyLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _affiliateHierarchyLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-		fetchAffiliateHierarchy(long affiliateIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _affiliateHierarchyLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _affiliateHierarchyLocalService.fetchAffiliateHierarchy(
-			affiliateIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy fetchAffiliateHierarchy(long affiliateIndex)
+    {
+        return _affiliateHierarchyLocalService.fetchAffiliateHierarchy(affiliateIndex);
+    }
 
-		return _affiliateHierarchyLocalService.getActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns a range of all the affiliate hierarchies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliate hierarchies
-	 * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
-	 * @return the range of affiliate hierarchies
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.reseller.model.AffiliateHierarchy>
-		getAffiliateHierarchies(int start, int end) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _affiliateHierarchyLocalService.getActionableDynamicQuery();
+    }
 
-		return _affiliateHierarchyLocalService.getAffiliateHierarchies(
-			start, end);
-	}
 
-	/**
-	 * Returns the number of affiliate hierarchies.
-	 *
-	 * @return the number of affiliate hierarchies
-	 */
-	@Override
-	public int getAffiliateHierarchiesCount() {
-		return _affiliateHierarchyLocalService.getAffiliateHierarchiesCount();
-	}
+    /**
+     * Returns a range of all the affiliate hierarchies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateHierarchyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliate hierarchies
+     * @param end the upper bound of the range of affiliate hierarchies (not inclusive)
+     * @return the range of affiliate hierarchies
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.reseller.model.AffiliateHierarchy> getAffiliateHierarchies(int start, int end)
+    {
+        return _affiliateHierarchyLocalService.getAffiliateHierarchies(start, end);
+    }
 
-	/**
-	 * Returns the affiliate hierarchy with the primary key.
-	 *
-	 * @param affiliateIndex the primary key of the affiliate hierarchy
-	 * @return the affiliate hierarchy
-	 * @throws PortalException if a affiliate hierarchy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-			getAffiliateHierarchy(long affiliateIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _affiliateHierarchyLocalService.getAffiliateHierarchy(
-			affiliateIndex);
-	}
+    /**
+     * Returns the number of affiliate hierarchies.
+     *
+     * @return the number of affiliate hierarchies
+     */
+    @Override
+    public int getAffiliateHierarchiesCount()
+    {
+        return _affiliateHierarchyLocalService.getAffiliateHierarchiesCount();
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
 
-		return _affiliateHierarchyLocalService.
-			getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns the affiliate hierarchy with the primary key.
+     *
+     * @param affiliateIndex the primary key of the affiliate hierarchy
+     * @return the affiliate hierarchy
+     * @throws PortalException if a affiliate hierarchy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy getAffiliateHierarchy(long affiliateIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliateHierarchyLocalService.getAffiliateHierarchy(affiliateIndex);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _affiliateHierarchyLocalService.getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _affiliateHierarchyLocalService.getIndexableActionableDynamicQuery();
+    }
 
-		return _affiliateHierarchyLocalService.getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Updates the affiliate hierarchy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateHierarchy the affiliate hierarchy
-	 * @return the affiliate hierarchy that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.AffiliateHierarchy
-		updateAffiliateHierarchy(
-			com.alepo.se.crm.reseller.model.AffiliateHierarchy
-				affiliateHierarchy) {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _affiliateHierarchyLocalService.getOSGiServiceIdentifier();
+    }
 
-		return _affiliateHierarchyLocalService.updateAffiliateHierarchy(
-			affiliateHierarchy);
-	}
 
-	@Override
-	public AffiliateHierarchyLocalService getWrappedService() {
-		return _affiliateHierarchyLocalService;
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliateHierarchyLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	@Override
-	public void setWrappedService(
-		AffiliateHierarchyLocalService affiliateHierarchyLocalService) {
 
-		_affiliateHierarchyLocalService = affiliateHierarchyLocalService;
-	}
+    /**
+     * Updates the affiliate hierarchy in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateHierarchyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateHierarchy the affiliate hierarchy
+     * @return the affiliate hierarchy that was updated
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.AffiliateHierarchy updateAffiliateHierarchy(
+            com.alepo.se.crm.reseller.model.AffiliateHierarchy affiliateHierarchy)
+    {
+        return _affiliateHierarchyLocalService.updateAffiliateHierarchy(affiliateHierarchy);
+    }
 
-	private AffiliateHierarchyLocalService _affiliateHierarchyLocalService;
 
+    @Override
+    public AffiliateHierarchyLocalService getWrappedService()
+    {
+        return _affiliateHierarchyLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(AffiliateHierarchyLocalService affiliateHierarchyLocalService)
+    {
+        _affiliateHierarchyLocalService = affiliateHierarchyLocalService;
+    }
+
+    private AffiliateHierarchyLocalService _affiliateHierarchyLocalService;
 }

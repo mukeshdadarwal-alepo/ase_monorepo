@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.reseller.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link AffiliatesLocalService}.
@@ -23,312 +21,352 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see AffiliatesLocalService
  * @generated
  */
-public class AffiliatesLocalServiceWrapper
-	implements AffiliatesLocalService, ServiceWrapper<AffiliatesLocalService> {
+public class AffiliatesLocalServiceWrapper implements AffiliatesLocalService, ServiceWrapper<AffiliatesLocalService>
+{
 
-	public AffiliatesLocalServiceWrapper(
-		AffiliatesLocalService affiliatesLocalService) {
+    public AffiliatesLocalServiceWrapper(AffiliatesLocalService affiliatesLocalService)
+    {
+        _affiliatesLocalService = affiliatesLocalService;
+    }
 
-		_affiliatesLocalService = affiliatesLocalService;
-	}
 
-	/**
-	 * Adds the affiliates to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliates the affiliates
-	 * @return the affiliates that was added
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates addAffiliates(
-		com.alepo.se.crm.reseller.model.Affiliates affiliates) {
+    /**
+     * Adds the affiliates to the database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliates the affiliates
+     * @return the affiliates that was added
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates addAffiliates(com.alepo.se.crm.reseller.model.Affiliates affiliates)
+    {
+        return _affiliatesLocalService.addAffiliates(affiliates);
+    }
 
-		return _affiliatesLocalService.addAffiliates(affiliates);
-	}
 
-	/**
-	 * Creates a new affiliates with the primary key. Does not add the affiliates to the database.
-	 *
-	 * @param affiliateIndex the primary key for the new affiliates
-	 * @return the new affiliates
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates createAffiliates(
-		long affiliateIndex) {
+    /**
+     * Creates a new affiliates with the primary key. Does not add the affiliates to the
+     * database.
+     *
+     * @param affiliateIndex the primary key for the new affiliates
+     * @return the new affiliates
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates createAffiliates(long affiliateIndex)
+    {
+        return _affiliatesLocalService.createAffiliates(affiliateIndex);
+    }
 
-		return _affiliatesLocalService.createAffiliates(affiliateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliatesLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _affiliatesLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Deletes the affiliates from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliates the affiliates
-	 * @return the affiliates that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates deleteAffiliates(
-		com.alepo.se.crm.reseller.model.Affiliates affiliates) {
+    /**
+     * Deletes the affiliates from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliates the affiliates
+     * @return the affiliates that was removed
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates affiliates)
+    {
+        return _affiliatesLocalService.deleteAffiliates(affiliates);
+    }
 
-		return _affiliatesLocalService.deleteAffiliates(affiliates);
-	}
 
-	/**
-	 * Deletes the affiliates with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateIndex the primary key of the affiliates
-	 * @return the affiliates that was removed
-	 * @throws PortalException if a affiliates with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates deleteAffiliates(
-			long affiliateIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the affiliates with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateIndex the primary key of the affiliates
+     * @return the affiliates that was removed
+     * @throws PortalException if a affiliates with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates deleteAffiliates(long affiliateIndex) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliatesLocalService.deleteAffiliates(affiliateIndex);
+    }
 
-		return _affiliatesLocalService.deleteAffiliates(affiliateIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliatesLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _affiliatesLocalService.deletePersistedModel(persistedModel);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _affiliatesLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _affiliatesLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _affiliatesLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _affiliatesLocalService.dynamicQuery();
+    }
 
-		return _affiliatesLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _affiliatesLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _affiliatesLocalService.dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _affiliatesLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _affiliatesLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _affiliatesLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _affiliatesLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _affiliatesLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _affiliatesLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates fetchAffiliates(
-		long affiliateIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _affiliatesLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _affiliatesLocalService.fetchAffiliates(affiliateIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates fetchAffiliates(long affiliateIndex)
+    {
+        return _affiliatesLocalService.fetchAffiliates(affiliateIndex);
+    }
 
-		return _affiliatesLocalService.getActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the affiliates with the primary key.
-	 *
-	 * @param affiliateIndex the primary key of the affiliates
-	 * @return the affiliates
-	 * @throws PortalException if a affiliates with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates getAffiliates(
-			long affiliateIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _affiliatesLocalService.getActionableDynamicQuery();
+    }
 
-		return _affiliatesLocalService.getAffiliates(affiliateIndex);
-	}
 
-	/**
-	 * Returns a range of all the affiliateses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliateses
-	 * @param end the upper bound of the range of affiliateses (not inclusive)
-	 * @return the range of affiliateses
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.reseller.model.Affiliates>
-		getAffiliateses(int start, int end) {
+    /**
+     * Returns the affiliates with the primary key.
+     *
+     * @param affiliateIndex the primary key of the affiliates
+     * @return the affiliates
+     * @throws PortalException if a affiliates with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates getAffiliates(long affiliateIndex) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliatesLocalService.getAffiliates(affiliateIndex);
+    }
 
-		return _affiliatesLocalService.getAffiliateses(start, end);
-	}
 
-	/**
-	 * Returns the number of affiliateses.
-	 *
-	 * @return the number of affiliateses
-	 */
-	@Override
-	public int getAffiliatesesCount() {
-		return _affiliatesLocalService.getAffiliatesesCount();
-	}
+    /**
+     * Returns a range of all the affiliateses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliatesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliateses
+     * @param end the upper bound of the range of affiliateses (not inclusive)
+     * @return the range of affiliateses
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.reseller.model.Affiliates> getAffiliateses(int start, int end)
+    {
+        return _affiliatesLocalService.getAffiliateses(start, end);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
 
-		return _affiliatesLocalService.getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of affiliateses.
+     *
+     * @return the number of affiliateses
+     */
+    @Override
+    public int getAffiliatesesCount()
+    {
+        return _affiliatesLocalService.getAffiliatesesCount();
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _affiliatesLocalService.getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _affiliatesLocalService.getIndexableActionableDynamicQuery();
+    }
 
-		return _affiliatesLocalService.getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Updates the affiliates in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliates the affiliates
-	 * @return the affiliates that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.reseller.model.Affiliates updateAffiliates(
-		com.alepo.se.crm.reseller.model.Affiliates affiliates) {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _affiliatesLocalService.getOSGiServiceIdentifier();
+    }
 
-		return _affiliatesLocalService.updateAffiliates(affiliates);
-	}
 
-	@Override
-	public AffiliatesLocalService getWrappedService() {
-		return _affiliatesLocalService;
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _affiliatesLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	@Override
-	public void setWrappedService(
-		AffiliatesLocalService affiliatesLocalService) {
 
-		_affiliatesLocalService = affiliatesLocalService;
-	}
+    /**
+     * Updates the affiliates in the database or adds it if it does not yet exist. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliatesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliates the affiliates
+     * @return the affiliates that was updated
+     */
+    @Override
+    public com.alepo.se.crm.reseller.model.Affiliates updateAffiliates(com.alepo.se.crm.reseller.model.Affiliates affiliates)
+    {
+        return _affiliatesLocalService.updateAffiliates(affiliates);
+    }
 
-	private AffiliatesLocalService _affiliatesLocalService;
 
+    @Override
+    public AffiliatesLocalService getWrappedService()
+    {
+        return _affiliatesLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(AffiliatesLocalService affiliatesLocalService)
+    {
+        _affiliatesLocalService = affiliatesLocalService;
+    }
+
+    private AffiliatesLocalService _affiliatesLocalService;
 }
