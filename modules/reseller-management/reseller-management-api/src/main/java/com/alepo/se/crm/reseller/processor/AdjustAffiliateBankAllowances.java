@@ -1,15 +1,15 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.product.ase.model.AffiliateAllowances;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.service.AffiliateAllowancesLocalServiceUtil;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

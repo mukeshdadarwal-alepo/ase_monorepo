@@ -1,18 +1,16 @@
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.LiferayExtensionErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.keycloak.authentication.KeyCloakUtil;
-import com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil;
-import com.liferay.portal.model.CompanyConstants;
-import com.liferay.portal.model.User;
-import com.liferay.portal.service.UserLocalServiceUtil;
-import com.liferay.portal.util.PortalUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.model.CompanyConstants;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 
-import org.apache.axis.utils.StringUtils;
 import org.json.JSONObject;
 
 public class UpdateSystemUserPasswordProcessor extends RequestProcessor {

@@ -3,39 +3,37 @@
  */
 package com.alepo.se.crm.reseller.processor;
 
-import java.util.Date;
-import java.util.List;
-
 import com.alepo.aop.vo.AffiliateSubscriber;
 import com.alepo.aop.vo.AffiliateSubscriberDetail;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.GenericEntityProcessor;
-import com.alepo.product.ase.model.AffiliateHierarchy;
-import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.impl.AffiliatesImpl;
-import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.service.CountryServiceUtil;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.model.Country;
-import com.liferay.portal.model.Region;
-import com.liferay.portal.service.CountryServiceUtil;
-import com.liferay.portal.service.RegionServiceUtil;
+
+import java.util.Date;
+import java.util.List;
 
 
 // TODO: Auto-generated Javadoc

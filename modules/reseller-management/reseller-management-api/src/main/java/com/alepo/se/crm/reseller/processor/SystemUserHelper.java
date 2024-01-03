@@ -1,41 +1,33 @@
 package com.alepo.se.crm.reseller.processor;
 
+import com.alepo.keycloak.authentication.KeyCloakUtil;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.model.ListType;
+import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
+import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
+import com.liferay.portal.kernel.service.CountryServiceUtil;
+import com.liferay.portal.kernel.service.ListTypeServiceUtil;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.model.impl.AddressImpl;
+import com.liferay.portal.model.impl.ListTypeImpl;
+import com.liferay.portal.model.impl.PhoneImpl;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import org.apache.axis.utils.StringUtils;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.keycloak.authentication.KeyCloakUtil;
-import com.alepo.product.ase.common.utils.RoleBasedAccessUtility;
-import com.alepo.product.ase.model.SystemUserExtended;
-import com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.model.Address;
-import com.liferay.portal.model.Contact;
-import com.liferay.portal.model.Country;
-import com.liferay.portal.model.ListType;
-import com.liferay.portal.model.Phone;
-import com.liferay.portal.model.Region;
-import com.liferay.portal.model.User;
-import com.liferay.portal.model.impl.AddressImpl;
-import com.liferay.portal.model.impl.ListTypeImpl;
-import com.liferay.portal.model.impl.PhoneImpl;
-import com.liferay.portal.service.AddressLocalServiceUtil;
-import com.liferay.portal.service.CompanyLocalServiceUtil;
-import com.liferay.portal.service.CountryServiceUtil;
-import com.liferay.portal.service.ListTypeServiceUtil;
-import com.liferay.portal.service.RegionServiceUtil;
-import com.liferay.portal.service.UserLocalServiceUtil;
 
 
 public class SystemUserHelper

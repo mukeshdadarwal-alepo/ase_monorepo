@@ -1,26 +1,26 @@
 package com.alepo.se.crm.reseller.processor;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
+import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
+import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.product.ase.model.AffiliateAllowances;
-import com.alepo.product.ase.model.AffiliateHierarchy;
-import com.alepo.product.ase.service.AffiliateAllowancesLocalServiceUtil;
-import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class ProvideAffiliateAllowances extends RequestProcessor {
 

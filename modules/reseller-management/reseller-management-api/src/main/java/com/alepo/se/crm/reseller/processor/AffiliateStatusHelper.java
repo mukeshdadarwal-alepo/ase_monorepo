@@ -1,31 +1,27 @@
 package com.alepo.se.crm.reseller.processor;
 
-import java.util.ArrayList;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.se.crm.reseller.constants.AffiliateState;
-import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
-import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.SystemUserExtended;
-import com.liferay.portal.service.UserLocalServiceUtil;
-import com.liferay.portal.model.User;
 
 
 /*

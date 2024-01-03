@@ -1,24 +1,23 @@
 package com.alepo.se.crm.reseller.processor;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.administrator.utils.OTPAuthenticationHelper;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
+
 import java.time.LocalDateTime;
 
 import org.apache.commons.lang.math.NumberUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.CommonUtils;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.product.ase.model.SystemUserExtended;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.security.EncoderAlgo;
-import com.alepo.security.EncoderFactory;
-import com.alepo.utils.OTPAuthenticationHelper;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.model.User;
-import com.liferay.portal.service.UserLocalServiceUtil;
 
 
 public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestProcessor
