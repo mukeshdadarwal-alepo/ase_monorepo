@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:reseller-management:reseller-management-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../reseller-management-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.reseller"

@@ -1,0 +1,6 @@
+Bundle-Name: reseller-management-service
+Bundle-SymbolicName: com.alepo.se.crm.reseller.service
+Bundle-Version: 1.0.0
+Liferay-Require-SchemaVersion: 1.0.0
+Liferay-Service: true
+-dsannotations-options: inherit

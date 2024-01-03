@@ -1,0 +1,10 @@
+Bundle-Name: reseller-management-api
+Bundle-SymbolicName: com.alepo.se.crm.reseller.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.reseller.exception,\
+	com.alepo.se.crm.reseller.model,\
+	com.alepo.se.crm.reseller.service,\
+	com.alepo.se.crm.reseller.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../reseller-management-service/service.xml
