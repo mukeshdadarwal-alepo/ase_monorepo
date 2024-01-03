@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.reseller.processor;
 
-import com.alepo.aop.vo.AffiliateSubscriber;
-import com.alepo.aop.vo.AffiliateSubscriberDetail;
 import com.alepo.product.ase.model.impl.AffiliatesImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -15,18 +13,22 @@ import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
+import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.model.Region;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;

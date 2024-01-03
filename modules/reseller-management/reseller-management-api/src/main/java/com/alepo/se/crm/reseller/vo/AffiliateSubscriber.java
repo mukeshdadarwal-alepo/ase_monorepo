@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.aop.vo;
+package com.alepo.se.crm.reseller.vo;
 
 // TODO: Auto-generated Javadoc
 /**

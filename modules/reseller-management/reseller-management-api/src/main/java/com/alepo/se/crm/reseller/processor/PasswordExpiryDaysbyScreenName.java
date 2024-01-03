@@ -7,6 +7,7 @@ import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -51,7 +52,8 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessor {
 
 			try 
 			{
-				Long noOfDayConfiguredInKeycloak = Long.parseLong(KeyCloakUtil.getPasswordPolicy());
+			    //TODO: resolve after liferay module migration 
+				Long noOfDayConfiguredInKeycloak = 0;//Long.parseLong(KeycloakUtil.getInstance().getPasswordPolicy());
 
 				String query = SqlQueriesUtil.getInstance().getQuery(SCREENNAME_QUERY_ID);
 				query = query.replace("WHERE_CLAUSE", "screenName='" + ctx.getValue("screenName") + "'");
