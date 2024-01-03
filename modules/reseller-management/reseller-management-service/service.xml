@@ -6,7 +6,7 @@
 	<!-- Reseller-management -->
 	<entity name="Affiliates" table="affiliates" local-service="true"
 		cache-enabled="true">
-		<column name="affiliateIndex" type="Long" primary="true"
+		<column name="affiliateIndex" type="long" primary="true"
 			db-name="affiliateIndex" />
 		<column name="affiliateName" type="String" db-name="affiliateName" />
 		<column name="address" type="String" db-name="address" />
@@ -63,7 +63,7 @@
 		</finder>
 	</entity>
 	<entity name="AffiliateHierarchy" table="affiliateHierarchy" local-service="true" cache-enabled="true">
-		<column name="affiliateIndex" type="Long" db-name="affiliateIndex" primary="true"/>
+		<column name="affiliateIndex" type="long" db-name="affiliateIndex" primary="true"/>
 		<column name="affiliateName" type="String" db-name="affiliateName"/>
 		<column name="parentAffiliateIndex" type="Long" db-name="parentAffiliateIndex"/>
 		<column name="rootParent" type="Long" db-name="rootParent"/>
@@ -94,7 +94,7 @@
 	</entity>
 	<entity name="AffiliateCommission" table="AffiliateCommission"
 		local-service="true" cache-enabled="true">
-		<column name="affiliateCommissionIndex" type="Long" primary="true"
+		<column name="affiliateCommissionIndex" type="long" primary="true"
 			db-name="AffiliateCommissionIndex" />
 		<column name="affiliateUserIndex" type="int" db-name="AffiliateUserIndex" />
 		<column name="billIndex" type="int" db-name="BillIndex" />
@@ -116,7 +116,7 @@
     </entity>
     
     <entity name="AffiliateAllowances" table="affiliateAllowances" local-service="true" cache-enabled="false">
-		<column name="bankInstanceIndex" type="Long" primary="true" db-name="bankInstanceIndex"></column>
+		<column name="bankInstanceIndex" type="long" primary="true" db-name="bankInstanceIndex"></column>
 		<column name="affiliateIndex" type="Long" db-name="affiliateIndex"></column>
 		<column name="bankTypeIndex" type="Long" db-name="bankTypeIndex"></column>
 		<column name="balance" type="double" db-name="balance"></column>
