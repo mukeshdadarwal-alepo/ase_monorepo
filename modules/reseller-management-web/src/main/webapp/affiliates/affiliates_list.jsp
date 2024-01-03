@@ -5,9 +5,8 @@
 <%
 	Log logger = LogFactoryUtil.getLog("affiliate_list.jsp");
 	long currentTime = System.currentTimeMillis();
-	String strutsPath = "/ase/affiliates_view";
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	addURL.setParameter("CMD", "form");
 	Map<String, String> partnerTypes = ConfUtil.getInstance().getKeyValues("[PartnerType]", "Message.properties");
 	Map<String, String> partnerSubTypes = ConfUtil.getInstance().getKeyValues("[PartnerSubType]", "Message.properties");

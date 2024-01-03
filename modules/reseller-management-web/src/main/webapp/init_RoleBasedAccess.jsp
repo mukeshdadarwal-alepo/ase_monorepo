@@ -15,7 +15,7 @@
 	if (search.get("recId") == null) {
 		search.put("recId", new ArrayList());
 	}
-	String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
+	String portletId = themeDisplay.getPortletDisplay().getId();
 	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
 %>
@@ -79,4 +79,5 @@
         else
             return "";
     }%>
+
 
