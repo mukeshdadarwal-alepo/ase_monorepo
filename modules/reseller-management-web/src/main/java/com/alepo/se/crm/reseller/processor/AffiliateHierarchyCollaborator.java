@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import java.util.ArrayList;
 import java.util.Arrays;

@@ -1,5 +1,5 @@
 <%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<%@page import="com.alepo.constants.AffiliateState"%>
+<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
 <jsp:directive.page import="javax.portlet.PortletURL"/>
 <jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
 <jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>

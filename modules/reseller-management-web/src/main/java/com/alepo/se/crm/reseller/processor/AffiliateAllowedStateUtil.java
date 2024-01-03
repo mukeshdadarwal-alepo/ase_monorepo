@@ -1,15 +1,15 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.constants.AffiliateState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

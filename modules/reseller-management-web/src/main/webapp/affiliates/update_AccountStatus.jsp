@@ -9,7 +9,7 @@
 <jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
 <jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
 <jsp:directive.page  import="com.alepo.product.ase.model.Affiliates"/>
-<%@page import="com.alepo.constants.AffiliateState"%>
+<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
 <%@include file="../init.jsp"%>
 
 <%

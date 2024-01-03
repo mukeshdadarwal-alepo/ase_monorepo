@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import java.util.Date;
 import java.util.List;
@@ -13,14 +13,14 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.BasicErrorCodes;
 import com.alepo.delegate.processor.base.GenericEntityProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.model.AffiliateHierarchy;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.impl.AffiliatesImpl;
 import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.AlepoRollBackException;

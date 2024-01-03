@@ -1,4 +1,4 @@
-package com.alepo.product.ase.affiliate;
+package com.alepo.se.crm.reseller.processor;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;

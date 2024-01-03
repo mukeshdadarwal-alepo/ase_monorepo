@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -8,7 +8,6 @@ import java.util.Map;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.keycloak.authentication.KeyCloakUtil;
 import com.alepo.product.ase.model.AffiliateHierarchy;
 import com.alepo.product.ase.model.Affiliates;
@@ -17,6 +16,7 @@ import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

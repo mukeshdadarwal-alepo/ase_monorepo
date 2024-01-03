@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 
 import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
@@ -7,7 +7,7 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 

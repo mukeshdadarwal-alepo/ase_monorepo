@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import org.apache.commons.lang.StringUtils;
 import com.alepo.ase.exception.AlepoCustomException;

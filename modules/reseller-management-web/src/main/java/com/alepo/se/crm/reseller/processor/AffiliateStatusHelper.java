@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -9,10 +9,8 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.constants.AffiliateState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
@@ -21,6 +19,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.StringPool;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.SystemUserExtended;

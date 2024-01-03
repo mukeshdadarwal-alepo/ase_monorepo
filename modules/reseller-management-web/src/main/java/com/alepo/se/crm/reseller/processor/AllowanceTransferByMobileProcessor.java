@@ -1,4 +1,4 @@
-package com.alepo.product.ase.affiliate;
+package com.alepo.se.crm.reseller.processor;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -6,9 +6,9 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

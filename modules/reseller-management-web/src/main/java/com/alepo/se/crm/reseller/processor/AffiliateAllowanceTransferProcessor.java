@@ -1,4 +1,4 @@
-package com.alepo.product.ase.affiliate;
+package com.alepo.se.crm.reseller.processor;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -11,13 +11,13 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.model.AffiliateAllowances;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.BankTypes;
 import com.alepo.product.ase.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

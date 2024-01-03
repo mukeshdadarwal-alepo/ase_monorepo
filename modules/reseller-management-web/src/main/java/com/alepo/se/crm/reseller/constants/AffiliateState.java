@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.constants;
+package com.alepo.se.crm.reseller.constants;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -1,4 +1,4 @@
-package com.alepo.product.ase.affiliate;
+package com.alepo.se.crm.reseller.processor;
 
 import java.util.Date;
 import java.util.List;
@@ -8,7 +8,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.model.AffiliateAllowances;
 import com.alepo.product.ase.model.AffiliateHierarchy;
 import com.alepo.product.ase.service.AffiliateAllowancesLocalServiceUtil;
@@ -16,6 +15,7 @@ import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

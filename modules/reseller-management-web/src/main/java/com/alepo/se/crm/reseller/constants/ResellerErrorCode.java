@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.base;
+package com.alepo.se.crm.reseller.constants;
 
 /**
  * The class ResellerErrorCode provides information on reseller error codes along with the error messages.

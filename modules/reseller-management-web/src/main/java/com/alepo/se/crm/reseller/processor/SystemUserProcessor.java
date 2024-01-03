@@ -1,4 +1,4 @@
-package com.alepo.product.ase.processor;
+package com.alepo.se.crm.reseller.processor;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -9,7 +9,6 @@ import org.apache.commons.lang.math.NumberUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.CommonUtils;
-import com.alepo.constants.AffiliateState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
@@ -24,6 +23,7 @@ import com.alepo.product.ase.model.impl.SystemUserExtendedImpl;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 import com.alepo.utils.UIHelper;

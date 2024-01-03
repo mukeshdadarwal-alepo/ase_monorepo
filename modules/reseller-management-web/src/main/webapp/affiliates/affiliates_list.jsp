@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.constants.AffiliateState"%>
+<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
 <%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
 <jsp:directive.page import="java.util.Map.Entry"/>
 <%

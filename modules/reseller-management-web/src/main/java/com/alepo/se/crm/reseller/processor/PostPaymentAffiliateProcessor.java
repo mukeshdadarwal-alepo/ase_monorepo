@@ -1,4 +1,4 @@
-package com.alepo.product.ase.affiliate;
+package com.alepo.se.crm.reseller.processor;
 
 import java.text.DecimalFormat;
 
@@ -6,7 +6,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.Payments;
@@ -14,6 +13,7 @@ import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.CurrencyExchangeRatesLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.AlepoRollBackException;
