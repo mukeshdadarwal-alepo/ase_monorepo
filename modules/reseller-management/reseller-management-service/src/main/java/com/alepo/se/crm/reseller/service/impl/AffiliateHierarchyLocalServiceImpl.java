@@ -11,10 +11,31 @@
  */
 package com.alepo.se.crm.reseller.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
+import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.base.AffiliateHierarchyLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import javax.xml.rpc.holders.BooleanHolder;
+
+import org.apache.commons.lang.StringUtils;
+import org.json.simple.JSONArray;
+import org.json.simple.JSONObject;
+import org.json.simple.parser.JSONParser;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -179,9 +200,10 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
             {
                 throw new AlepoRollBackException(ResellerErrorCode.KEY_HAS_CHILD_AFFILIATES, affiliateHierarchy.getAffiliateName());
             }
-            return super.deleteAffiliateHierarchy(affiliateHierarchy);
+            AffiliateHierarchy deleteAffiliateHierarchy = super.deleteAffiliateHierarchy(affiliateHierarchy);
             deleteOrUpdateHierarchy(affiliateHierarchy.getAffiliateIndex(), affiliateHierarchy.getParentAffiliateIndex(),
                     affiliateHierarchy.getLevel());
+            return deleteAffiliateHierarchy;
         }
         catch (SystemException | PortalException e)
         {
@@ -199,13 +221,14 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
 
 
     @Override
-    public AffiliateHierarchyForUpdate deleteAffiliateHierarchyForUpdate(AffiliateHierarchy affiliateHierarchy) throws AlepoRollBackException
+    public AffiliateHierarchy deleteAffiliateHierarchyForUpdate(AffiliateHierarchy affiliateHierarchy) throws AlepoRollBackException
     {
         try
         {
-            return super.deleteAffiliateHierarchy(affiliateHierarchy);
+            AffiliateHierarchy deleteAffiliateHierarchy = super.deleteAffiliateHierarchy(affiliateHierarchy);
             deleteOrUpdateHierarchy(affiliateHierarchy.getAffiliateIndex(), affiliateHierarchy.getParentAffiliateIndex(),
                     affiliateHierarchy.getLevel());
+            return deleteAffiliateHierarchy;
         }
         catch (SystemException | PortalException e)
         {
@@ -411,7 +434,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
     /*
      * provided all the children of the parent Affiliate. (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.AffiliateHierarchyLocalService# getChildAffiliate(java.lang.Long, java.util.List)
+     * @see com.alepo.product.ase.service.AffiliateHierarchyLocalService#
+     * getChildAffiliate(java.lang.Long, java.util.List)
      */
     public void getChildAffiliate(Long parentAffiliateIndex, List<AffiliateHierarchy> childAffiliateList) throws SystemException
     {
@@ -483,7 +507,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         try
         {
             AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
-            // getAllActiveChildAffiliates(affiliateHierarchy.getParentAffiliateIndex(), affiliateList);
+            // getAllActiveChildAffiliates(affiliateHierarchy.getParentAffiliateIndex(),
+            // affiliateList);
             if (affiliateHierarchy.getRootParent() != 0)
                 affiliateList.add(AffiliatesLocalServiceUtil.getAffiliates(affiliateHierarchy.getRootParent()));
             affiliateList.add(AffiliatesLocalServiceUtil.getAffiliates(affiliateHierarchy.getParentAffiliateIndex()));
@@ -544,9 +569,11 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
                     .getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex());
             getAllUpwardActiveAffiliates(affiliateParentHierarchy.getParentAffiliateIndex(), affiliateList);
             /*
-             * List<AffiliateHierarchy> rootAffiliate = affiliateHierarchyPersistence.findByIsRoot(true); for (AffiliateHierarchy affiliate :
-             * rootAffiliate) { Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex()); if (aff.getAccountStatus()
-             * == 0) { affiliateList.add(aff); } }
+             * List<AffiliateHierarchy> rootAffiliate =
+             * affiliateHierarchyPersistence.findByIsRoot(true); for (AffiliateHierarchy
+             * affiliate : rootAffiliate) { Affiliates aff =
+             * AffiliatesLocalServiceUtil.getAffiliates(affiliate.getAffiliateIndex()); if
+             * (aff.getAccountStatus() == 0) { affiliateList.add(aff); } }
              */
         }
         catch (PortalException | SystemException e)
@@ -628,7 +655,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
 
 
     /**
-     * fetches list of active affiliates hierarchy records starting from parent affiliate to the end point affiliate passed
+     * fetches list of active affiliates hierarchy records starting from parent affiliate
+     * to the end point affiliate passed
      * 
      * @param parentAffiliateIndex
      * @param childAffiliateList
@@ -744,7 +772,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
                 }
             }
             /*
-             * for (AffiliateHierarchy hierarchy : parentAffiliateList) { getAllActiveChildAffiliates(hierarchy.getAffiliateIndex(),
+             * for (AffiliateHierarchy hierarchy : parentAffiliateList) {
+             * getAllActiveChildAffiliates(hierarchy.getAffiliateIndex(),
              * childAffiliateList); }
              */
         }
@@ -754,6 +783,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         }
     }
 
+
     /**
      * fetches list of active affiliates records of the given parent affiliate
      * 
@@ -761,7 +791,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
      * @param childAffiliateList
      * 
      */
-    public void getAllActiveChildAffiliates(Long parentAffiliateIndex, List<Affiliates> childAffiliateList,int partnerType)
+    public void getAllActiveChildAffiliates(Long parentAffiliateIndex, List<Affiliates> childAffiliateList, int partnerType)
     {
         logger.debug("parentRole is ------------------------------------" + parentAffiliateIndex);
         try
@@ -776,7 +806,8 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
                 }
             }
             /*
-             * for (AffiliateHierarchy hierarchy : parentAffiliateList) { getAllActiveChildAffiliates(hierarchy.getAffiliateIndex(),
+             * for (AffiliateHierarchy hierarchy : parentAffiliateList) {
+             * getAllActiveChildAffiliates(hierarchy.getAffiliateIndex(),
              * childAffiliateList); }
              */
         }
@@ -785,6 +816,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
             logger.debug("Exception ------------------------------------" + e.getMessage());
         }
     }
+
 
     public List<Long> getAllParentHierarchyOfAffiliate(Long affiliateIndex, List<Long> parents)
     {

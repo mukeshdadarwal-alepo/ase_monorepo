@@ -11,9 +11,15 @@
  */
 package com.alepo.se.crm.reseller.service.impl;
 
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.service.base.AffiliateAllowancesLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Collections;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -39,21 +45,21 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.reseller.model.AffiliateAllowances", service = AopService.class)
 public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLocalServiceBaseImpl
 {
-	protected static final Log logger = LogFactoryUtil.getLog(AffiliateAllowancesLocalServiceImpl.class);
+    protected static final Log logger = LogFactoryUtil.getLog(AffiliateAllowancesLocalServiceImpl.class);
 
-	public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex) 
-	{
-		try 
-		{
-			return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
-		} 
-		catch (SystemException e) 
-		{
-			logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex + " and bankTypeIndex:" + bankTypeIndex);
-			return null;
-		}
-	}
-	public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
+    public AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex) 
+    {
+        try 
+        {
+            return affiliateAllowancesPersistence.fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+        } 
+        catch (SystemException e) 
+        {
+            logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex + " and bankTypeIndex:" + bankTypeIndex);
+            return null;
+        }
+    }
+    public List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
     {
         try
         {
@@ -61,7 +67,7 @@ public class AffiliateAllowancesLocalServiceImpl extends AffiliateAllowancesLoca
         }
         catch (SystemException e)
         {
-        	logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex);
+            logger.info("Couldn't find the record for the provided affiliateIndex:" + affiliateIndex);
         }
         return Collections.emptyList();
     }

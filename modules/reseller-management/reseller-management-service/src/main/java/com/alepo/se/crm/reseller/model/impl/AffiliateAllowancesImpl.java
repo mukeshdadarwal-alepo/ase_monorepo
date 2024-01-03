@@ -11,6 +11,11 @@
  */
 package com.alepo.se.crm.reseller.model.impl;
 
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
 /**
  * The extended model implementation for the AffiliateAllowances service. Represents a row
  * in the &quot;affiliateAllowances&quot; database table, with each column mapped to a
@@ -25,7 +30,7 @@ package com.alepo.se.crm.reseller.model.impl;
  * @author Brian Wing Shun Chan
  */
 public class AffiliateAllowancesImpl extends AffiliateAllowancesBaseImpl
-{	
+{   
     public AffiliateAllowancesImpl() 
     {
     }   
@@ -41,4 +46,4 @@ public class AffiliateAllowancesImpl extends AffiliateAllowancesBaseImpl
         BankTypes bankTypes = BankTypesLocalServiceUtil.getBankTypes(getBankTypeIndex());
         return bankTypes.getBankName();
     }
-}
+}

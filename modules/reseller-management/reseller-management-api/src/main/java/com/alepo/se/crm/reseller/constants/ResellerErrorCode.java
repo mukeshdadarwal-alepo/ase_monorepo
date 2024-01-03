@@ -3,10 +3,12 @@
  */
 package com.alepo.se.crm.reseller.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 /**
  * The class ResellerErrorCode provides information on reseller error codes along with the error messages.
  */
-public class ResellerErrorCode extends BasicErrorCodes
+public interface ResellerErrorCode extends BasicErrorCodes
 {
 
     /** The Constant KEY_FAIL_TO_ADD_AFFILIATE. */

@@ -11,9 +11,36 @@
  */
 package com.alepo.se.crm.reseller.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.base.AffiliatesLocalServiceBaseImpl;
-
+import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
+import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
+import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.workflow.helper.DependentCheckUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -42,17 +69,17 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
     
     public Affiliates fetchByMobileNumber(String mobileNumber) 
-	{
-		try 
-		{
-			return affiliatesPersistence.fetchByMobileNumber(mobileNumber);
-		} 
-		catch (SystemException e) 
-		{
-			logger.info("Couldn't find the record for the provided mobile number:" + mobileNumber);
-			return null;
-		}
-	}
+    {
+        try 
+        {
+            return affiliatesPersistence.fetchByMobileNumber(mobileNumber);
+        } 
+        catch (SystemException e) 
+        {
+            logger.info("Couldn't find the record for the provided mobile number:" + mobileNumber);
+            return null;
+        }
+    }
 
 
     /*
@@ -101,12 +128,12 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
         long affiliateIndex = affiliates.getAffiliateIndex();
         
         String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
-    	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-    	if(!isAssociateAffiliateWithPlan)
-    	{
-    		logger.info("Deleting the allowances associated with affiliate");
-    		CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = "+ affiliateIndex, null);
-    	}
+        boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+        if(!isAssociateAffiliateWithPlan)
+        {
+            logger.info("Deleting the allowances associated with affiliate");
+            CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = "+ affiliateIndex, null);
+        }
         
         DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
@@ -175,7 +202,7 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
      * @throws NoSuchAffiliatesException the no such affiliates exception
      * @throws SystemException the system exception
      */
-    public long validateAffiliate(String affiliateName) throws NoSuchAffiliatesException, SystemException
+    public long validateAffiliate(String affiliateName) throws SystemException
     {
         return getAffiliates(affiliateName).getAffiliateIndex();
     }

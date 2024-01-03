@@ -11,6 +11,14 @@
  */
 package com.alepo.se.crm.reseller.model.impl;
 
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
+import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * The extended model implementation for the Affiliates service. Represents a row in the
  * &quot;affiliates&quot; database table, with each column mapped to a property of this
@@ -27,32 +35,32 @@ package com.alepo.se.crm.reseller.model.impl;
 public class AffiliatesImpl extends AffiliatesBaseImpl
 {
 
-	public AffiliatesImpl() 
-	{
-	}
+    public AffiliatesImpl() 
+    {
+    }
 
-	public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException 
-	{
-		List<AffiliateAllowances> walletBanks = new ArrayList<AffiliateAllowances>();
-		List<AffiliateAllowances> banks = affiliateAllBanks();
-		for (AffiliateAllowances instance : banks) 
-		{
-			if (instance.isWalletBank()) 
-			{
-				walletBanks.add(instance);
-			}
-		}
-		return walletBanks;
-	}
+    public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException 
+    {
+        List<AffiliateAllowances> walletBanks = new ArrayList<AffiliateAllowances>();
+        List<AffiliateAllowances> banks = affiliateAllBanks();
+        for (AffiliateAllowances instance : banks) 
+        {
+            if (instance.isWalletBank()) 
+            {
+                walletBanks.add(instance);
+            }
+        }
+        return walletBanks;
+    }
 
-	public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException 
-	{
-		return AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(getAffiliateIndex());
-	}
-	
-	public double balanceWithMaxDebt() throws PortalException, SystemException
+    public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException 
+    {
+        return AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(getAffiliateIndex());
+    }
+    
+    public double balanceWithMaxDebt() throws PortalException, SystemException
     {
         return getCreditLimit() + getUserPaymentBalance();
     }
 
-}
+}
