@@ -1,12 +1,12 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<jsp:directive.page import="com.liferay.portal.security.auth.UserObjectThreadLocal"/>
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
 
 <%
-	actionURL.setParameter("struts_action", "/ase/affiliatesuserdocuments_action");
+	actionURL.setParameter("mvcPath", "/ase/affiliatesuserdocuments_action");
 	actionURL.setParameter("CMD","process");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	

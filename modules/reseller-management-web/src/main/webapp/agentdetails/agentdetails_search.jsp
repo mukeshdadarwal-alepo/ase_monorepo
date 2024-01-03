@@ -1,10 +1,10 @@
 
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
 	Log logger = LogFactoryUtil.getLog("accountinformation.jsp");
@@ -125,7 +125,7 @@
 	<br/>
 	<hr>
 	<br/>
-	<input  id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAgentDetails.fnDraw(true); return false;"/>
+	<input  id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAgentDetails.draw(true); return false;"/>
 	<input  id="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableAgentDetails, 'searchCustomerDetails');"/>
 	<input class="hide-search" type="button" onclick="hideSearch('#searchCustomerDetails','#alepo-agentdetails-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
 </form>

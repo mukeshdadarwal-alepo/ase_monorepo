@@ -1,19 +1,19 @@
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.AirTimeReversalPolicy"/>
-<jsp:directive.page import="com.alepo.product.ase.service.AirTimeReversalPolicyLocalServiceUtil"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil" />
+
 
 <%
-  actionURL.setParameter("ENTITY", "com.alepo.product.ase.model.AirTimeReversalPolicy");
-	actionURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
-	renderURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+  actionURL.setParameter("ENTITY", "com.alepo.se.crm.reseller.model.AirTimeReversalPolicy");
+	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
 	renderURL.setParameter("recId", "replaceRecId");
 	actionURL.setParameter("CMD", "updateAirtimeReversalPolicy");
  	actionURL.setParameter("airtimereversalpolicyindex",request.getParameter("recId"));
- 	PortletURL backURL = renderResponse.createRenderURL();
-	backURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+ 	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
   
   AirTimeReversalPolicy airTimeReversalPolicy = AirTimeReversalPolicyLocalServiceUtil.getAirTimeReversalPolicy(Long.valueOf(request.getParameter("recId")));
   Map<String,String> timeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "Time");
@@ -50,7 +50,7 @@
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
 		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("struts_action","/ase/affiliates_view");
+		url.setParameter("mvcPath","/ase/affiliates_view");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");

@@ -1,13 +1,13 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.AirTimeReversalPolicy"/>
+
 
 <%
-	actionURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
  	actionURL.setParameter("CMD", "deleteAirtimereversalpolicy");
 	actionURL.setParameter("ENTITY",AirTimeReversalPolicy.class.getName());
-	renderURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
 %>
@@ -35,7 +35,10 @@
 		searchColumns="
 				table.airtimereversalpolicy.policyName"
 		queryId="AirTimeReversalPolicy.list" 
-		entityClass="<%=AirTimeReversalPolicy.class.getName()%>" 
+		entityClass="<%=AirTimeReversalPolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		deleteVisible="false" 
 		addVisible="true"	
 		languageKeyPrefix="AIRTIMEREVERSALPOLICY"
@@ -53,7 +56,7 @@
 		</actionHTML>  
 	
    <fnrender columnIndex="4"> 
-		if(oObj.aData[4]==0){
+		if(row[4]==0){
 		  	return "Hour";		
 		}else{
 			return 'Minute';
@@ -61,7 +64,7 @@
 		</fnrender>
 		
 		<fnrender columnIndex="1"> 
-		     var url = returnRenderURL(oObj.aData[0]);
-			return '<a href="'+ url +'">' + oObj.aData[1] +'<a>';
+		     var url = returnRenderURL(row[0]);
+			return '<a href="'+ url +'">' + row[1] +'<a>';
  		</fnrender>
 </alepo-datatable:datatable> 

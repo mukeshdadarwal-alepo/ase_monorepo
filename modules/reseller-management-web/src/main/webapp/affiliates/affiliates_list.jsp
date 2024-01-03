@@ -1,13 +1,13 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page import="java.util.Map.Entry"/>
+
+
+
 <%
 	Log logger = LogFactoryUtil.getLog("affiliate_list.jsp");
 	long currentTime = System.currentTimeMillis();
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form");
 	Map<String, String> partnerTypes = ConfUtil.getInstance().getKeyValues("[PartnerType]", "Message.properties");
 	Map<String, String> partnerSubTypes = ConfUtil.getInstance().getKeyValues("[PartnerSubType]", "Message.properties");
@@ -90,8 +90,8 @@ function onSuccessExecute(data){
 
 </script>
 <style type="text/css">		
-@import "<%=ctxPath%>/html/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css_wizard/wizard_custom.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
@@ -116,7 +116,10 @@ function onSuccessExecute(data){
 	queryId="AFFILIATES.LIST" 
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0,1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            
@@ -138,10 +141,10 @@ function onSuccessExecute(data){
 		<alepo-core:button id="add-button" class="add-button"  languageKey="ADD_NEW_AFFILIATE"   onclick="addAffiliates()" dependson="add"/>
 	</actionHTML>
 	<fnrender columnIndex="2"> 
-		return '<a href="<%=addURL.toString()%>&recId='+oObj.aData[1]+'&affiliateName='+oObj.aData[0]+'&userIndex='+oObj.aData[10]+'">'+oObj.aData[0]+'</a>';
+		return '<a href="<%=addURL.toString()%>&recId='+row[1]+'&affiliateName='+row[0]+'&userIndex='+row[10]+'">'+row[0]+'</a>';
 	</fnrender>
 	<fnrender columnIndex="8"> 
-		var state = toCamelCase(affiliateStatesMap.get(oObj.aData[8]));
+		var state = toCamelCase(affiliateStatesMap.get(row[8]));
 		return '<span class='+ state +' >'+ state +'</span>';
 	</fnrender>	
 </alepo-datatable:datatable>

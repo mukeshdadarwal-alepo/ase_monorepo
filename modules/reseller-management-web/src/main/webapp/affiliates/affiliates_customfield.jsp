@@ -1,26 +1,26 @@
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.SystemUserExtended"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 
 <%
-	Affiliates affiliates = new AffiliatesImpl();
+	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(/* TODO: FIX PRIMARY KEY*/);
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
 	
-	actionURL.setParameter("struts_action", "/ase/affiliates_view");
+	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
  	actionURL.setParameter("CMD", "updateAffiliates");	
  	affiliates = AffiliatesLocalServiceUtil.getAffiliates(recordId);

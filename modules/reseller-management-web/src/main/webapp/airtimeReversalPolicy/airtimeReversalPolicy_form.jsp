@@ -1,11 +1,11 @@
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.AirTimeReversalPolicy"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	actionURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
-	renderURL.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+	actionURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
 	renderURL.setParameter("recId", "replaceRecId");
 	actionURL.setParameter("CMD", "addAirtimeReversalPolicy");
  	actionURL.setParameter("generatePrimaryKey", "true");

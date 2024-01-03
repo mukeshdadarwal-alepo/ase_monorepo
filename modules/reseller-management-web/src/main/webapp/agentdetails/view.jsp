@@ -6,4 +6,3 @@
 		<jsp:include page="agentdetails_list.jsp" />
 </fieldset>
 
-<alepo-core:help name="manageSystemUsers-guide"/>

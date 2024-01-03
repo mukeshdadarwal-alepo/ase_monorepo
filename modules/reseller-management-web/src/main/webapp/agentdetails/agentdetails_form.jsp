@@ -1,27 +1,27 @@
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.product.ase.service.SystemUserExtendedLocalServiceUtil"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupDisplayTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.UserGroupSearch"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearch"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
-<%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.util.PropsValues"%>
-<%@page import="com.liferay.portal.service.*"%>
-<%@page import="com.liferay.portal.model.*"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.alepo.product.ase.model.SystemUserExtended"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 
 <style type="text/css">
@@ -86,10 +86,10 @@
 	    
 	}
 
-	actionURL.setParameter("struts_action", "/ase/agentdetails_action");	
+	actionURL.setParameter("mvcPath", "/ase/agentdetails_action");	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	
-	actionURL2.setParameter("struts_action", "/ase/agentdetails_action");	
+	actionURL2.setParameter("mvcPath", "/ase/agentdetails_action");	
 	actionURL2.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL2.setParameter("CMD","processOtpAndIPBindingSettings");
 	
@@ -210,7 +210,7 @@
 		ipBindingSettings = "2";
 	}
 	
-	renderURL.setParameter("struts_action", "/ase/agentdetails_action");
+	renderURL.setParameter("mvcPath", "/ase/agentdetails_action");
 	renderURL.setParameter("CMD","changepassword");
 	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
@@ -267,7 +267,7 @@
                         <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="popup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>
@@ -276,8 +276,8 @@
                   
                   <alepo-core:tr class="myaccount departments" >
                      <%			
-                        PortletURL portletURLGroup = renderResponse.createRenderURL();
-                        portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
+                        PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+                        portletURLGroup.setParameter("mvcPath", "/enterprise_admin/select_user_group");
                         SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
                         
                         UserGroupSearchTerms displayTerms = (UserGroupSearchTerms)searchContainerGroup.getSearchTerms();
@@ -306,8 +306,8 @@
                  </alepo-core:tr>
                   <alepo-core:tr class="myaccount"  style="display: none">
                      <%			
-                        PortletURL portletURL = renderResponse.createRenderURL();
-                        portletURL.setParameter("struts_action", "/enterprise_admin/select_community");
+                        PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+                        portletURL.setParameter("mvcPath", "/enterprise_admin/select_community");
                         SearchContainer searchContainer =	new GroupSearch(renderRequest, portletURL);
                         
                         GroupSearchTerms searchTerms = (GroupSearchTerms)searchContainer.getSearchTerms();

@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../../init.jsp"%>
 <%
 	String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";    
@@ -101,16 +101,19 @@ function checkDeleteAll(obj) {
 		table.affiliates.affiliateName"
 	queryId="<%=affiliateQuery%>" 	
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
 	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[1,'asc']]">	
 	<fnrender columnIndex="2"> 	    	    
-		if(affNamesMap[oObj.aData[0]] != undefined){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+oObj.aData[1]+'" affiliateName="'+oObj.aData[0]+'">'	
+		if(affNamesMap[row[0]] != undefined){
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[1]+'" affiliateName="'+row[0]+'">'	
 		}
 		else
 		{
-			return '<input type="checkbox" name="deleteItem"  value="'+oObj.aData[1]+'" affiliateName="'+oObj.aData[0]+'">'	
+			return '<input type="checkbox" name="deleteItem"  value="'+row[1]+'" affiliateName="'+row[0]+'">'	
 		}
 	</fnrender>	
 	

@@ -2,9 +2,9 @@
 <%
 
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL viewAffiliateHierarchyURL = renderResponse.createRenderURL();
+	PortletURL viewAffiliateHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewAffiliateHierarchyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	viewAffiliateHierarchyURL.setParameter("struts_action", strutsPath);
+	viewAffiliateHierarchyURL.setParameter("mvcPath", strutsPath);
 	viewAffiliateHierarchyURL.setParameter("CMD", "hierarchy");
 	
 %>

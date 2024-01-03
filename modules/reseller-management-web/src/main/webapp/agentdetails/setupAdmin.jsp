@@ -1,22 +1,22 @@
 
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.ArrayList"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.Group"%>
-<%@page import="com.liferay.portal.service.UserServiceUtil"%>
-<%@page import="com.liferay.portal.liveusers.LiveUsers"%>
-<%@page import="com.liferay.portal.service.GroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 final Log logger = AseInfoLogger.getLogger();
@@ -51,7 +51,7 @@ final Log logger = AseInfoLogger.getLogger();
 		for(Long userIndex:userids){
 		addUserIds[i++]=userIndex;
 		}
-		DynamicQuery queryGroup = DynamicQueryFactoryUtil.forClass(Group.class).add(PropertyFactoryUtil.forName("name").eq("admin"));
+		DynamicQuery queryGroup = GroupLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq("admin"));
 		List<Group> listGroup = (List)GroupLocalServiceUtil.dynamicQuery(queryGroup);
 		if(listGroup.size()>0){
 			groupId=listGroup.get(0).getGroupId();

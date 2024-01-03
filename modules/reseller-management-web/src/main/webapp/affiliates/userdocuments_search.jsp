@@ -186,8 +186,8 @@ jQuery(document).ready(function() {
 	<br />
 	<hr>
 	<br />
-	<input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAffiliateDocument.fnDraw(true);"/> 
-	<input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.fnDraw(true);"/>
+	<input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAffiliateDocument.draw(true);"/> 
+	<input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchAffiliateDocument');oTableAffiliateDocument.draw(true);"/>
 	<input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchAffiliateDocument','#alepo-userdocument-list');" />	
 </form>
 </fieldset>					

@@ -5,24 +5,24 @@
 <%
 	
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL viewAffiliateURL = renderResponse.createRenderURL();
+	PortletURL viewAffiliateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewAffiliateURL.setWindowState(LiferayWindowState.NORMAL);
-	viewAffiliateURL.setParameter("struts_action", strutsPath);
+	viewAffiliateURL.setParameter("mvcPath", strutsPath);
 	viewAffiliateURL.setParameter("CMD", "form");
 
 	
-	PortletURL getAffiliateHierarchy = renderResponse.createActionURL();
+	PortletURL getAffiliateHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getAffiliateHierarchy.setWindowState(LiferayWindowState.NORMAL);
-	getAffiliateHierarchy.setParameter("struts_action", strutsPath);
+	getAffiliateHierarchy.setParameter("mvcPath", strutsPath);
 	getAffiliateHierarchy.setParameter("CMD", "getAffiliateHierarchy");
 	
 %>
 <head>
-	<link rel="stylesheet" href="<%=ctxPath%>/html/css/tree/demo.css?t=<%=millis %>" type="text/css">
-	<link rel="stylesheet" href="<%=ctxPath%>/html/css/tree/zTreeStyle/zTreeStyle.css?t=<%=millis %>" type="text/css">
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.core.js?t=<%=millis %>"></script>
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.excheck.js?t=<%=millis %>"></script>
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.exedit.js?t=<%=millis %>"></script>
+	<link rel="stylesheet" href="<%=ctxPath%>/css/tree/demo.css?t=<%=millis %>" type="text/css">
+	<link rel="stylesheet" href="<%=ctxPath%>/css/tree/zTreeStyle/zTreeStyle.css?t=<%=millis %>" type="text/css">
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.core.js?t=<%=millis %>"></script>
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.excheck.js?t=<%=millis %>"></script>
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.exedit.js?t=<%=millis %>"></script>
 	<script type="text/javascript">
 	var treeObj;
 		var setting = {

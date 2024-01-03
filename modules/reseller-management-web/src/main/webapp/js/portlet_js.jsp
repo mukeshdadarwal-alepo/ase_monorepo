@@ -1,7 +1,7 @@
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="javax.portlet.WindowState"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
+
+
 <%
 	WindowState state = renderRequest.getWindowState();
 	if (state != null && state.toString().equals(LiferayWindowState.POP_UP.toString())){%>
@@ -96,7 +96,7 @@
 								if(data.statusCode == 0)
 								{
 									$(oTable).parent('<legend>').parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-									oTable.fnDraw(true);
+									oTable.draw(true);
 									$('#delete-button').css('display', 'none');
 								}
 								else
@@ -125,12 +125,12 @@
 							dataType: 'html',
 							beforeSend: function(){
 								$('.response').remove();
-								$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/wait30trans.gif" /> Processing...</h3>' });
+								$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/wait30trans.gif" /> Processing...</h3>' });
 								return true;
 							},
 							success: function(result) {
 								$(resultId).before(result);
-								oTable.fnDraw(false);
+								oTable.draw(false);
 								$.unblockUI();
 							}
 						});

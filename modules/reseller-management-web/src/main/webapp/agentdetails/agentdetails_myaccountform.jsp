@@ -1,19 +1,19 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
-<%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
-<%@page import="com.liferay.portal.util.PropsValues"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearch"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.liferay.portal.service.*"%>
-<%@page import="com.liferay.portal.model.*"%>
-<%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
 
-<%@page import="org.apache.commons.lang.StringUtils"%><style>
+
+
+
+
+
+
+
+
+
+
+<%@ include file="../init.jsp" %>
+
+
+
+<style>
 select{
 	width: 190px;
 }
@@ -24,7 +24,7 @@ input[type="text"],input[type="password"] {
 </style>
 
 <%	
-	actionURL.setParameter("struts_action", "/ase/agentdetails_action");
+	actionURL.setParameter("mvcPath", "/ase/agentdetails_action");
 	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());	
 	
@@ -232,7 +232,7 @@ input[type="text"],input[type="password"] {
                         </label>
                      </alepo-core:td>
                      <alepo-core:td>
-                        <a href="#" style="font-weight:bold;" onclick="popup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
                           	<alepo-core:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:td>

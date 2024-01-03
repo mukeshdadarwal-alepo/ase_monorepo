@@ -1,15 +1,15 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.AirtimeTransferHistory"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.Arrays"/>
-<%@page import="com.alepo.product.ase.model.SystemConfigurations"%>	
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<alepo-core:help name="airtimeTransferHistory-guide"/>
+
+
+	
+
+
+
+
 <%
 	String pushVariables="appFilter=1:1";
 	String affiliateName = GetterUtil.getString(request.getParameter("affiliateName"));
@@ -28,21 +28,21 @@
 	    isFilterAllowed = true;		
 	}
 	
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", "/ase/affiliates_view");
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/ase/affiliates_view");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL.setParameter("affiliateDisplayELE", "#transferFromAffiliates");
 	
-	PortletURL affListURL2 = renderResponse.createRenderURL();
-	affListURL2.setParameter("struts_action", "/ase/affiliates_view");
+	PortletURL affListURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL2.setParameter("mvcPath", "/ase/affiliates_view");
 	affListURL2.setParameter("CMD", "affiliateList");	
 	affListURL2.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL2.setParameter("affiliateDisplayELE", "#transferTo");
 	
-	ResourceURL generateAirTimeInvoice = renderResponse.createResourceURL();
+	ResourceURL generateAirTimeInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeInvoice.setParameter("CMD", "generateAirtimeInvoice");
-	generateAirTimeInvoice.setParameter("struts_action", "/ase/affiliates_view");
+	generateAirTimeInvoice.setParameter("mvcPath", "/ase/affiliates_view");
 	generateAirTimeInvoice.setParameter("generateOperation", "generateAirtimeInvoice");
 	generateAirTimeInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeInvoice.setParameter("fileName", "fileName");
@@ -85,6 +85,9 @@
     pushVariables="<%=pushVariables%>"	
 	languageKeyPrefix="AirtimeTransferHistory"
 	entityClass="<%=AirtimeTransferHistory.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 12, \"asc\" ]]"
@@ -92,27 +95,27 @@
 	dataColumnToAddDefaultDateSerach="table.AirtimeTransferHistory.transactionDate"
 	deleteVisible="false" showUpdateLink="false">
 	<fnrender columnIndex="1">
-		if(oObj.aData[1] == '0')
+		if(row[1] == '0')
 		{
 			return 'Airtime (B-B)';
 		}
-		else if(oObj.aData[1] == '1')
+		else if(row[1] == '1')
 		{
 			return 'Airtime (B-C)';
 		}
-		else if(oObj.aData[1] == '2')
+		else if(row[1] == '2')
 		{
 			return 'Commission'
 		}
 	</fnrender>
   <fnrender columnIndex="4">
-        return '<%=currencySymbol%>' + ' ' + oObj.aData[4];
+        return '<%=currencySymbol%>' + ' ' + row[4];
   </fnrender>
   <fnrender columnIndex="5">
-        return '<%=currencySymbol%>' + ' ' + oObj.aData[5];
+        return '<%=currencySymbol%>' + ' ' + row[5];
   </fnrender>
   <fnrender columnIndex="14">
-    return "<a href='javascript:;;' onclick=openAirTimePopUp('"+oObj.aData[0]+"');><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
+    return "<a href='javascript:;;' onclick=openAirTimePopUp('"+row[0]+"');><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
   </fnrender>
   
   <fnrender columnIndex="6">	
@@ -123,7 +126,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return oObj.aData[6];	
+   return row[6];	
 
    }	
 
@@ -133,25 +136,25 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return oObj.aData[6] = "N.A.";	
+   return row[6] = "N.A.";	
 
    }	
 
     <%}%>	
 
-    if(oObj.aData[3] === '<%=affiliateName%>' )	
+    if(row[3] === '<%=affiliateName%>' )	
 
 		{	
 
-			return oObj.aData[6] = "N.A.";	
+			return row[6] = "N.A.";	
 
 		}	
 
-      else if(oObj.aData[2] === '<%=affiliateName%>')	
+      else if(row[2] === '<%=affiliateName%>')	
 
    {	
 
-     return oObj.aData[6];	
+     return row[6];	
 
    }	
 
@@ -167,7 +170,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return oObj.aData[7];	
+   return row[7];	
 
    }	
 
@@ -181,7 +184,7 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return oObj.aData[7] = "N.A.";	
+   return row[7] = "N.A.";	
 
    }	
 
@@ -189,19 +192,19 @@
 
     	
 
-    if(oObj.aData[3] === '<%=affiliateName%>')	
+    if(row[3] === '<%=affiliateName%>')	
 
 		{	
 
-			return oObj.aData[7] = "N.A.";	
+			return row[7] = "N.A.";	
 
 		}	
 
-      else if(oObj.aData[2] === '<%=affiliateName%>')	
+      else if(row[2] === '<%=affiliateName%>')	
 
    {	
 
-     return oObj.aData[7];	
+     return row[7];	
 
    } 	
 
@@ -219,7 +222,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return oObj.aData[8];	
+   return row[8];	
 
   	
 
@@ -233,25 +236,25 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return oObj.aData[8] = "N.A.";	
+   return row[8] = "N.A.";	
 
    }	
 
     <%}%>	
 
-    if(oObj.aData[2] == '<%=affiliateName%>')	
+    if(row[2] == '<%=affiliateName%>')	
 
 		{	
 
-			return oObj.aData[8] = "N.A.";	
+			return row[8] = "N.A.";	
 
 		}	
 
-   else if(oObj.aData[3] == '<%=affiliateName%>')	
+   else if(row[3] == '<%=affiliateName%>')	
 
    {	
 
-     return oObj.aData[8];	
+     return row[8];	
 
    } 	
 
@@ -267,7 +270,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return oObj.aData[9];	
+   return row[9];	
 
   	
 
@@ -281,7 +284,7 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return oObj.aData[6] = "N.A.";	
+   return row[6] = "N.A.";	
 
    }	
 
@@ -289,19 +292,19 @@
 
     	
 
-    if(oObj.aData[2] == '<%=affiliateName%>')	
+    if(row[2] == '<%=affiliateName%>')	
 
 		{	
 
-			return oObj.aData[9] = "N.A.";	
+			return row[9] = "N.A.";	
 
 		}	
 
-      else if(oObj.aData[3] == '<%=affiliateName%>')	
+      else if(row[3] == '<%=affiliateName%>')	
 
    {	
 
-     return oObj.aData[9];	
+     return row[9];	
 
    } 	
 

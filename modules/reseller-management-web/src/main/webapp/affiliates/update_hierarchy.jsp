@@ -1,26 +1,26 @@
-<%@page import="com.sun.xml.internal.bind.v2.runtime.unmarshaller.XsiNilLoader.Array"%>
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.SystemUserExtended"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 
 <%
 	Log logger = LogFactoryUtil.getLog("hierarchy");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
-	actionURL.setParameter("struts_action", "/ase/affiliates_view");
+	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	actionURL.setParameter("CMD", "updateAffiliateHierarchy");	
 	AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
@@ -30,15 +30,15 @@
 		parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex());
 	}
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL addURL = renderResponse.createRenderURL();
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("struts_action", strutsPath);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	
-   	PortletURL	parentAffiliateRenderURL= renderResponse.createRenderURL();
+   	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	parentAffiliateRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	parentAffiliateRenderURL.setParameter("struts_action", "/ase/affiliates_view");
+	parentAffiliateRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#alepo-hierarchy-fm input[name=parentAffiliateName]");
 	parentAffiliateRenderURL.setParameter("affiliateIndex",String.valueOf(affiliateIndex));

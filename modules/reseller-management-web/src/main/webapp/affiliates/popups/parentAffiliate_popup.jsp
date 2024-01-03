@@ -1,6 +1,6 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../../init.jsp"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%
 			Log logger = LogFactoryUtil.getLog("parentAffiliate_popup.jsp");			
 			long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
@@ -54,19 +54,22 @@ function returnJavascript(affiliateName)
 		table.affiliates.affiliateName@Name"
 	queryId="<%=affiliateQuery%>" 	
 	languageKeyPrefix="parentAffiliate"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
 	aaSorting="[[ 2, \"asc\" ]]"
 	hidddenColumnsIndex="2" 
 	 addVisible="false" >
 	<fnrender columnIndex="0"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\');\">" + oObj.aData[0] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\');\">" + row[0] + "</a>";
 	</fnrender>
 	
 	<fnrender columnIndex="1">
-		if(oObj.aData[1]==1){
+		if(row[1]==1){
 			return "Internal";
-		}else if(oObj.aData[1]==3){
+		}else if(row[1]==3){
 			return "External";
 		}
 	</fnrender>

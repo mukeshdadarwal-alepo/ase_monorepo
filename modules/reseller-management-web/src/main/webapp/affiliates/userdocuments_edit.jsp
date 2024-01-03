@@ -1,15 +1,15 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.liferay.portal.security.auth.UserObjectThreadLocal"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Affiliates"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp"/>
 
 <%
 	UserDocuments document = UserDocumentsLocalServiceUtil.getUserDocuments(GetterUtil.getLong(request.getParameter("documentIndex")));
 	request.setAttribute("document",document);
-	actionURL.setParameter("struts_action", "/ase/affiliatesuserdocuments_action");
+	actionURL.setParameter("mvcPath", "/ase/affiliatesuserdocuments_action");
 	actionURL.setParameter("CMD","updateSubscriberDocument");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("documentIndex", String.valueOf(request.getParameter("documentIndex")));	

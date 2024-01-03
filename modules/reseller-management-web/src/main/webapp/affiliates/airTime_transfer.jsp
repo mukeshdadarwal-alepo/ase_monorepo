@@ -1,14 +1,14 @@
-<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.AlepoRollBackException"/>
-<jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
+
+
+
+
+
+
+
+
+
 
 <%
 	Log logger = LogFactoryUtil.getLog("airTime_transfer");
@@ -18,7 +18,7 @@
 	
 	Map<String,String>  affiliateMap=new LinkedHashMap<String,String>();
 	Affiliates affiliate = null;
-	actionURL.setParameter("struts_action", "/ase/affiliates_view");
+	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());
 	if (isAssociateAffiliateWithPlan)
 	{
@@ -52,9 +52,9 @@
 	
 	request.setAttribute("affiliateMap",affiliateMap);
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL addURL = renderResponse.createRenderURL();
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("struts_action", strutsPath);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
@@ -79,7 +79,7 @@
 	String pName = "inventoryrepository_WAR_inventorymanagement5231";
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement5231");
 	PortletURL affListURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-hierarchy-fm #affiliateIndex");

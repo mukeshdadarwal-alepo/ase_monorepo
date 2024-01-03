@@ -1,21 +1,21 @@
-<%@page import="com.sun.xml.internal.bind.v2.runtime.unmarshaller.XsiNilLoader.Array"%>
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Affiliates"/>
-<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
+
+
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 
 <%
 	Log logger = LogFactoryUtil.getLog("accountStatus");
 	String affiliateName = GetterUtil.getString(request.getParameter("affiliateName"),"");
-	actionURL.setParameter("struts_action", "/ase/affiliates_view");
+	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	actionURL.setParameter("CMD", "updateAffiliateAccountStatus");
 	actionURL.setParameter("affiliateName", affiliateName);	
@@ -25,9 +25,9 @@
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
 
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL addURL = renderResponse.createRenderURL();
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("struts_action", strutsPath);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 	

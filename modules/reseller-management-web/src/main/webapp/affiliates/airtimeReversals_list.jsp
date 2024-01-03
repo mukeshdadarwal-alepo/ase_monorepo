@@ -1,13 +1,13 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.AirtimeReversals"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.ArrayList"/>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<alepo-core:help name="airtimeReversals-guide"/>
+
+
+
+
+
 <%
 	String pushVariables="appFilter=1:1";
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"), 0);
@@ -23,9 +23,9 @@
 		isFilterAllowed = true;
 	}
 
-	ResourceURL generateAirTimeReverseInvoice = renderResponse.createResourceURL();
+	ResourceURL generateAirTimeReverseInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeReverseInvoice.setParameter("CMD", "generateAirtimeReverseInvoice");
-	generateAirTimeReverseInvoice.setParameter("struts_action", "/ase/affiliates_view");
+	generateAirTimeReverseInvoice.setParameter("mvcPath", "/ase/affiliates_view");
 	generateAirTimeReverseInvoice.setParameter("generateOperation", "generateAirtimeReverseInvoice");
 	generateAirTimeReverseInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeReverseInvoice.setParameter("fileName", "fileName");
@@ -64,16 +64,19 @@ function downloadReciept(airtimeReversalIndex){
 	pushVariables="<%=pushVariables%>"	
 	languageKeyPrefix="AirtimeReversals"
 	entityClass="<%=AirtimeReversals.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="" 
 	addVisible="false" 
 	aaSorting="[[ 4, \"desc\" ]]"
 	deleteVisible="false" 
 	showUpdateLink="false">
   <fnrender columnIndex="3">
-        return '<%=currencySymbol%>' + ' ' + oObj.aData[3];
+        return '<%=currencySymbol%>' + ' ' + row[3];
   </fnrender>
   <fnrender columnIndex="6"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ oObj.aData[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
 	</fnrender>
 </alepo-datatable:datatable>
 

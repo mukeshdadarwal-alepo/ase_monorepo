@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.tools.sql.DBUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 
 <%
@@ -21,13 +21,13 @@
 		affiliateIndex = request.getParameter("affiliateIndex");
 	}
 	String strutsPath = "/ase/agentdetails_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "processDelete");
 	actionURL.setParameter("ENTITY", User.class.getName());
 	
 	//editURL.setWindowState(LiferayWindowState.POP_UP);
-	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", strutsPath);
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", strutsPath);
 	addURL.setParameter("CMD", "u_form");
 	if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
 	    addURL.setParameter("affiliateIndex", affiliateIndex);
@@ -36,12 +36,12 @@
 	addURL.setWindowState(LiferayWindowState.NORMAL);
 	
 	String strutsPath1 = "/ase/usersimport_action";
-	PortletURL importURL = renderResponse.createRenderURL();
-	importURL.setParameter("struts_action", strutsPath1);
+	PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	importURL.setParameter("mvcPath", strutsPath1);
 	importURL.setParameter("CMD", "userimport");
 	importURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	
     Map<Long,String> affiliateAdminRoleMap = RoleBasedAccessUtility.getInstance().getAffiliateAdminRoleMap();
@@ -61,14 +61,14 @@
 
 	function onSuccessExecute(data)
 	{
-		oTableAgentDetails.fnDraw(true);
+		oTableAgentDetails.draw(true);
 	}
 
 	function editURL(id, display){
 	<%
-		PortletURL editURL = renderResponse.createRenderURL();
+		PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 		editURL.setWindowState(LiferayWindowState.NORMAL);
-		editURL.setParameter("struts_action", strutsPath);
+		editURL.setParameter("mvcPath", strutsPath);
 		editURL.setParameter("CMD", "u_edit");
 		if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
 		    editURL.setParameter("affiliateIndex", affiliateIndex);
@@ -155,12 +155,12 @@
 							{"sName" : "table.user_.userId", "bVisible": false, "bSortable": false , "aTargets": [0]},
 							{"sName" : "table.user_.screenName" ,"bSortable": true,  "aTargets": [1],
 								"fnRender": function ( oObj ) {
-								return editURL(oObj.aData[0], oObj.aData[1]);
+								return editURL(row[0], row[1]);
 							}
 							},
 							{"sName" : "table.user_.active_" ,"bSortable": true,  "aTargets": [2],
 								"fnRender": function ( oObj ) {
-								if(oObj.aData[2] == 0) {
+								if(row[2] == 0) {
 									return "Inactive";
 								}else{
 									return "Active";
@@ -171,17 +171,17 @@
 							{"sName" : "phoneNumbers" ,"bSortable": false, "bVisible": false, "aTargets": [4],
 								"fnRender": function ( oObj ) {
 									if(oObj.oSettings.aoColumns[4].bVisible==true){
-										return updatePhoneNo(oObj.aData[0]);
+										return updatePhoneNo(row[0]);
 									}else{
 										return "";
 									}
-									//return "<span id='phoneNo_"+oObj.aData[0]+"'><div class=\"loading-animation-small\">&nbsp;</div></span>";
+									//return "<span id='phoneNo_"+row[0]+"'><div class=\"loading-animation-small\">&nbsp;</div></span>";
 								}},
 							{"sName" : "[d]table.user_.createdate" ,"bSortable": false, "bVisible": false, "aTargets": [5]},
 							{"sName" : "[d]table.user_.modifiedDate" ,"bSortable": false, "bVisible": false, "aTargets": [6]},
 							{"sName" : "table.user_.firstName" ,"bSortable": false,  "aTargets": [7],
 								"fnRender": function ( oObj ) {
-									return (oObj.aData[7]  + " " + oObj.aData[8]);
+									return (row[7]  + " " + row[8]);
 								}
 								},
 							{"sName" : "table.user_.lastName" ,"bSortable": false, "bVisible": false, "aTargets": [8]},
@@ -194,7 +194,7 @@
 							
 							{"sName" : "checkBox" , "bSortable": false, "aTargets": [11],
 								"fnRender": function ( oObj ) {
-									var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value='+oObj.aData[0]+'  />';
+									var checkboxHtml ='<input type="checkbox" name="deleteItem" onclick="checkAllRev(this);" value='+row[0]+'  />';
 			              						return checkboxHtml;
 								}
 							}
@@ -290,7 +290,7 @@
 								<jsp:include page="updateassociation.jsp"></jsp:include>
 						<%}%>
 						<%	if(affiliateIndex == null) { %>
-							<input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="popup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
+							<input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
 						
 						<%}%>	
 					<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchCustomerDetails','#alepo-agentdetails-list');" />

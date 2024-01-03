@@ -1,26 +1,26 @@
-<jsp:directive.page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.SystemUserExtended"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 <%
 		long currentTime = System.currentTimeMillis();
 		long recordId = GetterUtil.getLong(request.getParameter("recId"),0);
 		Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(recordId);
-		Subscriber subscriber = new SubscriberImpl();
+		Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(/* TODO: FIX PRIMARY KEY*/);
 		PortletURL systemUserURL = null;
 		PortletURL transferPolicyURL = null;
 		PortletURL viewPaymentsURL = null;
@@ -35,9 +35,9 @@
 		Boolean IsServiceOrderShowable = GetterUtil.getBoolean(IsServiceOrderShowableworkflow, true);
 		/** AFFILIATE ACCOUNT **/
 		String strutsPath = "/ase/affiliates_view";
-		PortletURL affiliateAccountURL = renderResponse.createRenderURL();
+		PortletURL affiliateAccountURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 		affiliateAccountURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-		affiliateAccountURL.setParameter("struts_action", strutsPath);
+		affiliateAccountURL.setParameter("mvcPath", strutsPath);
 		affiliateAccountURL.setParameter("CMD", "account");
 		affiliateAccountURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 		
@@ -58,9 +58,9 @@
 			troubleTicketURL.setParameter("refreshTime",String.valueOf(currentTime));
 			troubleTicketURL.setParameter("fromAffiliate360","true");
 			  
-			affiliateCustomFielsURL = renderResponse.createRenderURL();
+			affiliateCustomFielsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			affiliateCustomFielsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			affiliateCustomFielsURL.setParameter("struts_action", strutsPath);
+			affiliateCustomFielsURL.setParameter("mvcPath", strutsPath);
 			affiliateCustomFielsURL.setParameter("CMD", "customfield");
 			affiliateCustomFielsURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 			
@@ -68,7 +68,7 @@
 			airtimeTransferHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"airtimeTransactions_WAR_resellermanagement5231", airtimeTransferHistoryPLID ,PortletRequest.RENDER_PHASE);
 			airtimeTransferHistoryURL.setParameter("p_p_state","exclusive");
 			airtimeTransferHistoryURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			airtimeTransferHistoryURL.setParameter("struts_action", "/ase/airtimeTransactions_view");
+			airtimeTransferHistoryURL.setParameter("mvcPath", "/ase/airtimeTransactions_view");
 			airtimeTransferHistoryURL.setParameter("CMD", "view");
 			airtimeTransferHistoryURL.setParameter("affiliateName", String.valueOf(affiliates.getAffiliateName()));
 			airtimeTransferHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
@@ -78,7 +78,7 @@
 			systemUserURL = PortletURLFactoryUtil.create(httpRequest ,"affiliates_WAR_resellermanagement5231", systemUserPLID ,PortletRequest.RENDER_PHASE);
 			systemUserURL.setParameter("p_p_state","exclusive");
 			systemUserURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			systemUserURL.setParameter("struts_action","/ase/agentdetails_action");
+			systemUserURL.setParameter("mvcPath","/ase/agentdetails_action");
 			systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
 			systemUserURL.setParameter("CMD","u_view");
 			systemUserURL.setParameter("displayActive", String.valueOf(true));
@@ -92,7 +92,7 @@
 			transferPolicyURL = PortletURLFactoryUtil.create(httpRequest ,"stocktransferpolicy_WAR_inventorymanagement5231", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
 			transferPolicyURL.setParameter("p_p_state","exclusive");
 			transferPolicyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			transferPolicyURL.setParameter("struts_action","/ase/stocktransferpolicy_view");
+			transferPolicyURL.setParameter("mvcPath","/ase/stocktransferpolicy_view");
 			transferPolicyURL.setParameter("ENTITY",StockTransferPolicy.class.getName());
 			transferPolicyURL.setParameter("CMD","view");
 			transferPolicyURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
@@ -103,7 +103,7 @@
 			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing5231", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
 			viewPaymentsURL.setParameter("p_p_state","exclusive");
 			viewPaymentsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			viewPaymentsURL.setParameter("struts_action","/ase/paymentlogs_action");
+			viewPaymentsURL.setParameter("mvcPath","/ase/paymentlogs_action");
 			viewPaymentsURL.setParameter("ENTITY",Payments.class.getName());
 			viewPaymentsURL.setParameter("CMD","view");
 			viewPaymentsURL.setParameter("userId", subscriber.getSubscriberId());
@@ -124,9 +124,9 @@
 			portletHistoryURL.setParameter("from360","true");
 			portletHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
-			affiliateServiceOrderURL = renderResponse.createRenderURL();
+			affiliateServiceOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			affiliateServiceOrderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			affiliateServiceOrderURL.setParameter("struts_action", strutsPath);
+			affiliateServiceOrderURL.setParameter("mvcPath", strutsPath);
 			affiliateServiceOrderURL.setParameter("CMD", "serviceorders");
 			affiliateServiceOrderURL.setParameter("recId", String.valueOf(affiliates.getAffiliateName()));
 
@@ -134,7 +134,7 @@
 			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(httpRequest ,"affiliatesuserdocuments_WAR_resellermanagement5231", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
 			affiliatesUserdocumentsURL.setParameter("p_p_state","exclusive");
 			affiliatesUserdocumentsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			affiliatesUserdocumentsURL.setParameter("struts_action", "/ase/affiliatesuserdocuments_action");
+			affiliatesUserdocumentsURL.setParameter("mvcPath", "/ase/affiliatesuserdocuments_action");
 			affiliatesUserdocumentsURL.setParameter("CMD", "view");
 			affiliatesUserdocumentsURL.setParameter("userId", subscriber.getSubscriberId());
 			affiliatesUserdocumentsURL.setParameter("userIndex",String.valueOf(subscriber.getSubscriberIndex()));				
@@ -172,8 +172,8 @@
 	});
 </script>
 <style type="text/css">		
-@import "<%=ctxPath%>/html/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css_wizard/wizard_custom.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
 <style>
 .swMain ul.anchor li a{

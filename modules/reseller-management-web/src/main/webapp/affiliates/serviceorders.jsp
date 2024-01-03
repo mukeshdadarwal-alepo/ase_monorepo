@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
+
 
 <%
 		String recId1 = (String) request.getParameter("recId");
@@ -13,4 +13,3 @@
 <table width="100%">
 	<td width="100%"><iframe id="iframe" height="500px" style="border-style:none;width:100%;height="500px" src="<%=omsURL%>" ></iframe></td>
 </table>
-

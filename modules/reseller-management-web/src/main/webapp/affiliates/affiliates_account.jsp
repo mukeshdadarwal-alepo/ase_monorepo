@@ -1,31 +1,31 @@
-<%@page import="com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.reseller.constants.AffiliateState"%>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import ="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page  import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.SystemUserExtended"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page  import="com.alepo.product.ase.model.ServicesTransactions"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil"/>
-<jsp:directive.page  import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page  import="java.util.Map.Entry"/>
-<jsp:directive.page  import="com.alepo.utils.SqlQueriesUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@include file="../init.jsp"%>
 
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	Affiliates affiliates = new AffiliatesImpl();
-	Subscriber subscriber = new SubscriberImpl();
+	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(/* TODO: FIX PRIMARY KEY*/);
+	Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(/* TODO: FIX PRIMARY KEY*/);
 	double walletBalance = 0d;
 	AffiliateHierarchy affiliateHierarchy =new AffiliateHierarchyImpl();
 	PortletURL bankTableRenderURL =null;
@@ -56,35 +56,35 @@
 	long plidVal1 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing5231");
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
  	
-	actionURL.setParameter("struts_action", "/ase/affiliates_view");
+	actionURL.setParameter("mvcPath", "/ase/affiliates_view");
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	//
-	renderURL.setParameter("struts_action", "/ase/affiliates_view");
+	renderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	//
-	PortletURL	renderEdit = renderResponse.createRenderURL();
+	PortletURL	renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderEdit.setWindowState(LiferayWindowState.NORMAL);
-	renderEdit.setParameter("struts_action", "/ase/affiliates_view");
+	renderEdit.setParameter("mvcPath", "/ase/affiliates_view");
 	renderEdit.setParameter("CMD", "form");
 	
-	PortletURL	updateHierarchyRenderURL= renderResponse.createRenderURL();
+	PortletURL	updateHierarchyRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateHierarchyRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	updateHierarchyRenderURL.setParameter("struts_action", "/ase/affiliates_view");
+	updateHierarchyRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	updateHierarchyRenderURL.setParameter("CMD", "update");
 	updateHierarchyRenderURL.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL	airTimeTransferRenderURL= renderResponse.createRenderURL();
+	PortletURL	airTimeTransferRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	airTimeTransferRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	airTimeTransferRenderURL.setParameter("struts_action", "/ase/affiliates_view");
+	airTimeTransferRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	airTimeTransferRenderURL.setParameter("CMD", "airTimeTransfer");
 	airTimeTransferRenderURL.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL	bulkTransfer = renderResponse.createRenderURL();
+	PortletURL	bulkTransfer = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	bulkTransfer.setWindowState(LiferayWindowState.EXCLUSIVE);
-	bulkTransfer.setParameter("struts_action", "/ase/affiliates_view");
+	bulkTransfer.setParameter("mvcPath", "/ase/affiliates_view");
 	bulkTransfer.setParameter("CMD", "bulkTransfer");
 	bulkTransfer.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL	updateAccountStatusRenderURL= renderResponse.createRenderURL();
+	PortletURL	updateAccountStatusRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	if(recordId == 0L){
 		actionURL.setParameter("CMD", "addAffiliate");
 		actionURL.setParameter("generatePrimaryKey", "true");
@@ -100,14 +100,14 @@
 	 	subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(String.valueOf(affiliates.getUserIndex())));
 	 	
 	 	bankTableRenderURL = PortletURLFactoryUtil.create(httpRequest ,"customerview_WAR_subscribermanagement5231", plidVal ,PortletRequest.RENDER_PHASE);
-	 	bankTableRenderURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	 	bankTableRenderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate"); 
 	 	bankTableRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	 	bankTableRenderURL.setParameter("recId", String.valueOf(affiliates.getUserIndex()));
 		walletBalance =BankInstancesLocalServiceUtil.getWalletBalance(affiliates.getUserIndex());
 
 		updateAccountStatusRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-		updateAccountStatusRenderURL.setParameter("struts_action", "/ase/affiliates_view");
+		updateAccountStatusRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
 		updateAccountStatusRenderURL.setParameter("CMD", "updateAccountStatus");
 		updateAccountStatusRenderURL.setParameter("affiliateName", affiliates.getAffiliateName());
 		
@@ -180,9 +180,9 @@
      	 haveSystemUsers = systemUserList.size() >0 ? true:false;
 	}
 	
-	PortletURL	parentAffiliateRenderURL= renderResponse.createRenderURL();
+	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	parentAffiliateRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	parentAffiliateRenderURL.setParameter("struts_action", "/ase/affiliates_view");
+	parentAffiliateRenderURL.setParameter("mvcPath", "/ase/affiliates_view");
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#alepo-affiliates-fm input[name=parentAffiliateName]");
 	parentAffiliateRenderURL.setParameter("affiliateIndex",String.valueOf(recordId));
@@ -403,7 +403,7 @@
 					    
 				    <%} if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){ %>
 					<span>
-					    <a href="javascript: ;;" onClick="popup('<liferay-ui:message key="UPDATEHIERARCHY"/>', 
+					    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', 
 					    		'<%=updateHierarchyRenderURL %>');  return false;">
 								<alepo-core:message key="UPDATEHIERARCHY"/>
 								</a> 
@@ -420,7 +420,7 @@
 					<span class="<%=accountStatus%>" ><%=accountStatus %></span>
 					<% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
 					 ){%>
-					<a href="javascript: ;;"  style="color:#0080C0"  onClick="popup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>', '<%=updateAccountStatusRenderURL %>');  return false;">
+					<a href="javascript: ;;"  style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>', '<%=updateAccountStatusRenderURL %>');  return false;">
 						<div  class="edit-icon" id="block1_edit_accountStatus"></div>
 					</a>							
 					<% }%>
@@ -560,7 +560,7 @@
 				</alepo-core:tr>
 				<% }%>
 		    <% }else{%>
-					<jsp:include page="/html/wizard/product_details.jsp" />					
+					<jsp:include page="/wizard/product_details.jsp" />					
 			<% }%>
 			<alepo-core:tr> <alepo-core:td colspan="4">&nbsp;</alepo-core:td> </alepo-core:tr>
 			<%  if (recordId != 0L){%>
@@ -576,7 +576,7 @@
 						{%>
 						<alepo-core:span dependson="PostPayment">
 						<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal%>" portletName="customerview_WAR_subscribermanagement5231">
-						<liferay-portlet:param name="struts_action" value="/ase/postpayment_action" />
+						<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
 						<liferay-portlet:param name="recId" value="<%=String.valueOf(subscriber.getSubscriberIndex())%>"/>
 						<liferay-portlet:param name="CMD" value="form"/>
 						<liferay-portlet:param name="userId" value='<%=subscriber.getSubscriberId()%>'/>
@@ -635,10 +635,10 @@
 								<label><alepo-core:message key="AIRTIME_Wallet" /></label>
 							</alepo-core:td>
 								<alepo-core:td colspan="3">
-									<a href="javascript: ;;" onClick="popup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', 
+									<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', 
 											'<%=airTimeTransferRenderURL %>');  return false;">
 											<alepo-core:message key="AIRTIME_TRANSFER"/>
-									</a> / <a href="javascript: ;;" onClick="popup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', 
+									</a> / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', 
 											'<%=bulkTransfer %>');  return false;">
 											<alepo-core:message key="WALLET_BULK_TRANSFER"/>
 									</a> 

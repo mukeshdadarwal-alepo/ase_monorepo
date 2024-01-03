@@ -1,8 +1,8 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.BatchImportedRecords"%>
-<%@page import="com.alepo.product.ase.model.BatchImportLogs"%>
-<%@page import="com.alepo.product.ase.service.BatchImportLogsLocalServiceUtil"%>
+
+
+
+
 <%
    long logindex = ParamUtil.getLong(request,"recId");
    boolean fromimport = ParamUtil.getBoolean(request,"fromimport");
@@ -11,7 +11,7 @@
    
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/ase/affiliates_view"; 
-   actionURL.setParameter("struts_action",strutsPath);
+   actionURL.setParameter("mvcPath",strutsPath);
    actionURL.setParameter("CMD", "getImportStatus");   
    
    String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
@@ -105,10 +105,13 @@
    addVisible="false"
    pushVariables="<%=pushVariables %>"
    entityClass="<%=BatchImportedRecords.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
    queryId="importlogs.recordslist"	
    >
    <fnrender columnIndex="1">
-      return oObj.aData[1];
+      return row[1];
    </fnrender>
 </alepo-datatable:datatable>
 <script>
@@ -154,7 +157,7 @@
 	          if(entity.Status == 1){            
 	            setTimeout(function(){updateImportStatus(entity.BatchImportLogIndex);}, 1000);
 	          }  
-	          window['otable'+ entity.BatchImportLogIndex].fnDraw(true);    
+	          window['otable'+ entity.BatchImportLogIndex].draw(true);    
 	        },
 	        error: function(error, data){
 	        }
@@ -163,4 +166,3 @@
 	  }
 	  
 </script> 
-
