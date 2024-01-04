@@ -21,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -28,6 +29,7 @@ import org.apache.commons.lang.StringUtils;
  * The class AddUpdateServiceBanksAndTags allows to create, add and/or update the service
  * banks and tags.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateServiceBanks extends RequestProcessorAbstract
 {
 

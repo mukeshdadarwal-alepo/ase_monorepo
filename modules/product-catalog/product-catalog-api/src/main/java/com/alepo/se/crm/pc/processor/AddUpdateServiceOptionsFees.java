@@ -27,12 +27,14 @@ import java.util.NavigableMap;
 import java.util.SortedMap;
 
 import org.apache.commons.collections.MapUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * @author KailasChougule
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateServiceOptionsFees extends RequestProcessorAbstract
 {
 

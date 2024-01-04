@@ -13,7 +13,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
 
+@Component(service = RequestProcessorAbstract.class)
 public class CloneOverRidenProcessor extends RequestProcessorAbstract
 {
 

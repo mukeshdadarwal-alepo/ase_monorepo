@@ -21,11 +21,14 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The Class AddUpdateParameterMapping.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateParameterMapping extends RequestProcessorAbstract
 {
 

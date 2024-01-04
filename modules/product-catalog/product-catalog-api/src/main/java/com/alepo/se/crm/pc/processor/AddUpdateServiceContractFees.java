@@ -23,12 +23,14 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * @author KailasChougule
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class AddUpdateServiceContractFees extends RequestProcessorAbstract
 {
 
