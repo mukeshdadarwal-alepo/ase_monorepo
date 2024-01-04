@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp" %>
 <%@include file="banktypes.js.jsp" %>
-<%@page import="com.alepo.se.crm.subscriber.model.UserBankLog" %>
+
 
 <%
 	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
@@ -24,7 +24,7 @@
 	{
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			$('[name=table.USERS.USERID]').val('<%=userId%>');    
-			oTableBL.fnDraw(true);
+			oTableBL.draw(true);
 		<%}%>
 	}
 	jQuery(document).ready(function() {

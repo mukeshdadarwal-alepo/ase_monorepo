@@ -1,13 +1,13 @@
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.utils.SqlQueriesUtil"%>
-<%@page import="com.alepo.product.ase.service.persistence.SqlQueryUtil"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
+
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
 	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex", 0);
     actionURL.setParameter("CMD", "updateCashRegister");
@@ -43,7 +43,7 @@
 		makeAjaxSubmit('cashRegister-asignee-fm', false, true);
 	});
 	function onSuccessExecute(data){
-		oTableCashRegister.fnDraw(true);
+		oTableCashRegister.draw(true);
 	}
 </script>
 <form id="cashRegister-asignee-fm" name="cashRegister-asignee-fm" action="${actionURL}" method="POST">

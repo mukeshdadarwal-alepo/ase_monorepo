@@ -1,9 +1,9 @@
 <jsp:directive.include file="../init.jsp" />
-<%@page import="com.liferay.portal.kernel.model.Layout"%>
+
 
 <%
-    PortletURL renderURLResendInvoice = renderResponse.createActionURL();
-    renderURLResendInvoice.setParameter("struts_action", strutsPath);
+    PortletURL renderURLResendInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    renderURLResendInvoice.setParameter("mvcPath", strutsPath);
     renderURLResendInvoice.setParameter("CMD", "resendinvoice");
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
@@ -21,13 +21,13 @@
     ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
 
-	PortletURL openAllocatePaymentPopup = renderResponse.createRenderURL();
-    openAllocatePaymentPopup.setParameter("struts_action", strutsPath);
+	PortletURL openAllocatePaymentPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    openAllocatePaymentPopup.setParameter("mvcPath", strutsPath);
     openAllocatePaymentPopup.setParameter("CMD", "allocatePaymentPopup"); 
     openAllocatePaymentPopup.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	ResourceURL sendEmailURL = renderResponse.createResourceURL();
-	sendEmailURL.setParameter("struts_action", strutsPath);
+	ResourceURL sendEmailURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	sendEmailURL.setParameter("mvcPath", strutsPath);
 	sendEmailURL.setParameter("CMD", "sendInvoice");
 	sendEmailURL.setParameter("templateName","invoice.rptdesign");
 	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
@@ -38,7 +38,7 @@
     Log logger = LogFactoryUtil.getLog(Bills.class);
     try
     {
-        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
+        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
         if (request.getParameter("userIndex") != null)
         {
             dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(request.getParameter("userIndex"))));
@@ -133,7 +133,7 @@ $(document).ready(function() {
 
 	function openPostPaymentPopUp(userIndex, invoiceNumber) { <% PortletURL pUsersURL_1 = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
         pUsersURL_1.setWindowState(LiferayWindowState.POP_UP);
-        pUsersURL_1.setParameter("struts_action", "/ase/postpayment_action");
+        pUsersURL_1.setParameter("mvcPath", "/ase/postpayment_action");
         pUsersURL_1.setParameter("CMD", "form"); %>
         var url_1 = '<%=pUsersURL_1%>' +
             '&userIndex=' + userIndex +
@@ -141,13 +141,13 @@ $(document).ready(function() {
             '_recId=' + userIndex +
             '&outstandingInvoiceNumber=' + invoiceNumber +
             '&refreshTime=<%=currentTime%>';
-        popup("Post Payment", url_1);
+        modalPopup("Post Payment", url_1);
     }
 
     //<!--TODO:REPLACE-START-->
-	function redirectToUser(recId) { <% PortletURL userDetails = renderResponse.createRenderURL();
+	function redirectToUser(recId) { <% PortletURL userDetails = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
         userDetails.setParameter("recId", "<recId>");
-        userDetails.setParameter("struts_action", "<struts_action>");
+        userDetails.setParameter("mvcPath", "<mvcPath>");
         userDetails.setParameter("CMD", "edit");
         userDetails.setParameter("Source", "<Source>"); %>
         var userDetails = "<%=userDetails%>";
@@ -155,7 +155,7 @@ $(document).ready(function() {
         unescaped = unescaped.replace("<recId>", recId);
 
         if ($('[name=queryType]').val() == 'user') {
-            unescaped = unescaped.replace("<struts_action>", "/ase/customerdetails_action");
+            unescaped = unescaped.replace("<mvcPath>", "/ase/customerdetails_action");
             unescaped = unescaped.replace("<Source>", "viewInvoices");
         } 
         window.location = unescaped;
@@ -366,7 +366,7 @@ $(document).ready(function() {
       {
         var allocatePaymentUrl = '<%=openAllocatePaymentPopup%>' +
               '&billIndex=' + invoiceArray;
-          popup("View Payment Allocations", allocatePaymentUrl);
+          modalPopup("View Payment Allocations", allocatePaymentUrl);
       }
       else
         return false;
@@ -467,6 +467,9 @@ $(document).ready(function() {
 	languageKeyPrefix="InvoiceList" 
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="1,7,9,11,14,18"
 	sortedColumnIndex="1,3,5,6,8,13,18" 
 	aaSorting="[[ 11, 'desc' ]]" 
@@ -481,39 +484,39 @@ $(document).ready(function() {
      <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
     </searchColumnValues> 
     <fnrender columnIndex="1">
-        var temp = oObj.aData[1]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+oObj.aData[0]+')">'
+        var temp = row[1]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')">'
     </fnrender>
     <fnrender columnIndex="3">
-        return oObj.aData[3];
+        return row[3];
     </fnrender>   
 	<fnrender columnIndex="6">
-         return getPC(oObj.aData[0]) + ' ' + currencyFormater(getPCInvoiceAmount(oObj.aData[0]),'<%=currencyPattern%>');
+         return getPC(row[0]) + ' ' + currencyFormater(getPCInvoiceAmount(row[0]),'<%=currencyPattern%>');
     </fnrender> 
     <fnrender columnIndex="7">
-        return '<%=currencySymbol%>' + ' ' + currencyFormater(oObj.aData[7],'<%=currencyPattern%>');
+        return '<%=currencySymbol%>' + ' ' + currencyFormater(row[7],'<%=currencyPattern%>');
     </fnrender>
     <fnrender columnIndex="8">
-    	 return getPC(oObj.aData[0]) + ' ' + currencyFormater(getPCUnpaidAmount(oObj.aData[0]),'<%=currencyPattern%>');
+    	 return getPC(row[0]) + ' ' + currencyFormater(getPCUnpaidAmount(row[0]),'<%=currencyPattern%>');
   	</fnrender>    
     <fnrender columnIndex="9">
-        return '<%=currencySymbol%>' + ' ' + currencyFormater(oObj.aData[9],'<%=currencyPattern%>');
+        return '<%=currencySymbol%>' + ' ' + currencyFormater(row[9],'<%=currencyPattern%>');
     </fnrender>
     	<fnrender columnIndex="10">
-    	 return getPC(oObj.aData[0]) + ' ' + currencyFormater(getPCPaidAmount(oObj.aData[0]),'<%=currencyPattern%>');
+    	 return getPC(row[0]) + ' ' + currencyFormater(getPCPaidAmount(row[0]),'<%=currencyPattern%>');
   	</fnrender>
     <fnrender columnIndex="11">
-    	var total = oObj.aData[7];
-    	var unPaid = oObj.aData[9];
+    	var total = row[7];
+    	var unPaid = row[9];
     	var currencySymbol = '<%=currencySymbol%>';
     	total = $.trim(total.replace(currencySymbol, ''));
     	unPaid = $.trim(unPaid.replace(currencySymbol, ''));
         return currencySymbol + ' ' + currencyFormater((parseFloat(total) - parseFloat(unPaid)),'<%=currencyPattern%>');
     </fnrender>
     <fnrender columnIndex="15">
-    	return showStatus(oObj.aData[7],oObj.aData[11],oObj.aData[14],oObj.aData[15]);
+    	return showStatus(row[7],row[11],row[14],row[15]);
   	</fnrender>
     <fnrender columnIndex="16">
-    	return returnMenu(oObj.aData[0]);
+    	return returnMenu(row[0]);
   	</fnrender>
   	<actionHTML>
     	<alepo-core:button id="paymentallocation-button" class="delete-button viewAllocationButton" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
