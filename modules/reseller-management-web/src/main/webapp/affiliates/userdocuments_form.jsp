@@ -127,125 +127,125 @@
 </script>
 <fieldset> 
 <legend><liferay-ui:message key="USERDOCUMENTS_UPLOAD"/></legend>
-<form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="affiliateDocumentType">			
-									<alepo-core:td>
-										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select class="alepo-customtag-element required" name="documentType"  id="documentType" onchange="populateDocument(this)">
-											<option value=""><liferay-ui:message key="SELECT"/></option>
-											<%
-											if(userDocumentsDocTypes!=null){
-												Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
-												while(iter.hasNext()){
-												    String key = iter.next();
-											%>
-												<option systemKey="<%=key %>" value="<%=userDocumentsDocTypes.get(key)%>"><%= userDocumentsDocTypes.get(key)%></option>
-											<%	}
-											}
-											%>
-										</alepo-core:select>
-									
-									</alepo-core:td>
-							</alepo-core:tr>						
-							<alepo-core:tr dependson="affiliateDocument">		
-									<alepo-core:td>
-										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-											<alepo-core:select class="alepo-customtag-element required" name="document"  id="document">
-												<option value=""><liferay-ui:message key="SELECT"/></option>
-											</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="subscriberIndex">		
-									<alepo-core:td>
-										<label><alepo-core:message key="AFFILIATE_NAME" dependson="subscriberIndex"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-									  <%if(!isUser360){%>
-										<alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
-											<option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
-											<%
-											if(mbrUserMap!=null){
-												Iterator<String> iter = mbrUserMap.keySet().iterator();
-												while(iter.hasNext()){
-												    String key = iter.next();
-											%>
-												<option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
-											<%	}
-											}
-											%>
-										</alepo-core:select>
-									  <%}else{%>
-										<label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
-									   <%}%>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="affiliateDataFile">		
-								<alepo-core:td>
-									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									 <input type="file" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
-								</alepo-core:td>				
-							</alepo-core:tr> 
-							<alepo-core:tr>			
-								<alepo-core:td colspan="2">
-					
-										<span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
-										<span class="allfiles">(Only <%=allowedFileExtensions%> file extensions allowed to upload) </span>									
-		
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="affiliateVerificationStatus">
-									<alepo-core:td>
-										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="affiliateVerificationStatus"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select class="alepo-customtag-element" name="verificationStatus">										
-											<%
-											if(userDocumentsVerificationStatus!=null){
-												Iterator<String> iter = userDocumentsVerificationStatus.keySet().iterator();
-												while(iter.hasNext()){
-												    String key = iter.next();
-												    if(!key.equalsIgnoreCase("Verified")) {
-											%>
-												<option value="<%=userDocumentsVerificationStatus.get(key)%>"><%= userDocumentsVerificationStatus.get(key)%></option>
-											<%	} }
-											}
-											%>
-										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="description">
-								<alepo-core:td>
-									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
-								</alepo-core:td>
-								<alepo-core:td>	
-									<alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>					
-					</alepo-core:td>
-			</alepo-core:tr>
-		</table>					
-		<hr/>
-		<br/>
-		<div class="actions">
-			<alepo-core:submit  id="save-button" languageKey="SAVE" dependson="save"/>
-			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
-			
-		</div>
-</form>
+<div class="card">
+    <form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+        <div class="alepo-card-body">
+            <div class="row px-4 taglib-search-iterator">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <div class="row px-4 taglib-search-iterator">
+                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocumentType">			
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <alepo-core:select class="alepo-customtag-element required" name="documentType"  id="documentType" onchange="populateDocument(this)">
+                                        <option value=""><liferay-ui:message key="SELECT"/></option>
+                                        <%
+                                        if(userDocumentsDocTypes!=null){
+                                            Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
+                                            while(iter.hasNext()){
+                                                String key = iter.next();
+                                        %>
+                                            <option systemKey="<%=key %>" value="<%=userDocumentsDocTypes.get(key)%>"><%= userDocumentsDocTypes.get(key)%></option>
+                                        <%	}
+                                        }
+                                        %>
+                                    </alepo-core:select>
+                                </alepo-core:div>
+                            </alepo-core:div>						
+                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocument">		
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <alepo-core:select class="alepo-customtag-element required" name="document"  id="document">
+                                        <option value=""><liferay-ui:message key="SELECT"/></option>
+                                    </alepo-core:select>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">		
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="AFFILIATE_NAME" dependson="subscriberIndex"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <%if(!isUser360){%>
+                                    <alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
+                                        <option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
+                                        <%
+                                        if(mbrUserMap!=null){
+                                            Iterator<String> iter = mbrUserMap.keySet().iterator();
+                                            while(iter.hasNext()){
+                                                String key = iter.next();
+                                        %>
+                                            <option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
+                                        <%	}
+                                        }
+                                        %>
+                                    </alepo-core:select>
+                                    <%}else{%>
+                                    <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
+                                    <%}%>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDataFile">		
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <input type="file" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
+                                </alepo-core:div>				
+                            </alepo-core:div> 
+                            <alepo-core:div class="col-md-6 pb-2">			
+                                <alepo-core:div class="row" colspan="2">
+                                    <span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
+                                    <span class="allfiles">(Only <%=allowedFileExtensions%> file extensions allowed to upload) </span>									
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </div>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" valign="top">
+                        <div class="row px-4 taglib-search-iterator">
+                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateVerificationStatus">
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="affiliateVerificationStatus"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <alepo-core:select class="alepo-customtag-element" name="verificationStatus">										
+                                        <%
+                                        if(userDocumentsVerificationStatus!=null){
+                                            Iterator<String> iter = userDocumentsVerificationStatus.keySet().iterator();
+                                            while(iter.hasNext()){
+                                                String key = iter.next();
+                                                if(!key.equalsIgnoreCase("Verified")) {
+                                        %>
+                                            <option value="<%=userDocumentsVerificationStatus.get(key)%>"><%= userDocumentsVerificationStatus.get(key)%></option>
+                                        <%	} }
+                                        }
+                                        %>
+                                    </alepo-core:select>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                            <alepo-core:div class="col-md-6 pb-2" dependson="description">
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">	
+                                    <alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </div>					
+                    </alepo-core:div>
+                </alepo-core:div>
+            </div>					
+            <hr/>
+            <br/>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <alepo-core:submit  id="save-button" languageKey="SAVE" dependson="save"/>
+            <input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
+            <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
+        </div>
+    </form>
+</div>
 </fieldset>

@@ -190,43 +190,43 @@
 </script>
 
 
+
+         <div class="card">
 <form id="alepo-userdocument-list">
-<fieldset>
-	<legend>
+<div class="alepo-card-header generic-text-color">
 		<liferay-ui:message key="USERDOCUMENTS_LIST" />
-	</legend>
+	</div>
+<div class="alepo-card-body">
 	<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchAffiliateDocument','#alepo-userdocument-list');" />
 	<alepo-core:span dependson="deletecheckbox">
 	<input   class="delete-button" type="Button" style="display: none;"	value="<liferay-ui:message key="USERDOCUMENTS_DELETE"/>" onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableAffiliateDocument,'','','json');" />	 
 	</alepo-core:span>		
 	<br/><br/>
-		<table id="alepo-userdocument-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th><liferay-ui:message key="USERDOCUMENTS_INDEX" /></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_USERID" /></th>				
-				<th></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_DOCUMENTTYPE" /></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_DOCUMENT" /></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_VERIFICATIONSTATUS" /></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_VERIFIEDBY" /></th>
-				<th><liferay-ui:message key="USERDOCUMENTS_ACTIONLINK" /></th>								
-				<th><liferay-ui:message key="USERDOCUMENTS_USERINDEX" /></th>	
-				<th><liferay-ui:message key="USERDOCUMENTS_DESCRIPTION" /></th>					
-				<th><liferay-ui:message key="USERDOCUMENTS_CREATEDDATE" /></th>				
-				<th><liferay-ui:message key="USERDOCUMENTS_MODIFIEDDATE" /></th>				
-				<th><liferay-ui:message key="USERDOCUMENTS_CREATEDBY" /></th>				
-				<th><liferay-ui:message key="USERDOCUMENTS_MODIFIEDBY" /></th>					
-				<th><center><liferay-ui:message key="SELECT_ALL" /><br/><%=checkBox1%></center></th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="7" class="dataTables_empty">
+		<div id="alepo-userdocument-table" class="display row px-4">
+		<div class="col-md-6 pb-2 portlet-section-header results-header">
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_INDEX" /></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_USERID" /></div>				
+				<div class="row"></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_DOCUMENTTYPE" /></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_DOCUMENT" /></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_VERIFICATIONSTATUS" /></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_VERIFIEDBY" /></div>
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_ACTIONLINK" /></div>								
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_USERINDEX" /></div>	
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_DESCRIPTION" /></div>					
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_CREATEDDATE" /></div>				
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_MODIFIEDDATE" /></div>				
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_CREATEDBY" /></div>				
+				<div class="row"><liferay-ui:message key="USERDOCUMENTS_MODIFIEDBY" /></div>					
+				<div class="row"><center><liferay-ui:message key="SELECT_ALL" /><br/><%=checkBox1%></center></div>
+		</div>
+		<div class="col-md-6 pb-2">
+				<div colspan="7" class="dataTables_empty row">
 					Loading data from server
-				</td>
-			</tr>
-		</tbody>
-	</table>
-</fieldset>	
+				</div>
+		</div>
+	</div>
+</div>
+<div class="actions alepo-card-footer p-3 mx-2"></div>
 </form>
+</div>

@@ -82,44 +82,46 @@
 </script>
 
 
+
+         <div class="card">
 <form id="airtime-ReversalPolicy-general-fm" name="updatefm" class="crudform" method="POST" onreset="resetAction()" action="<%=actionURL%>">
 	<!-- Required Hidden Fields -->
 	<input type="hidden" name="affiliateIndex" value="${airTimeReversalPolicy.affiliateIndex}" />
-		<fieldset>
-			<legend>
-				<alepo-core:message key="AIRTIME_REVERSAL_POLICY" />
-			</legend>
-			<table class="taglib-search-iterator">
-				<alepo-core:tr dependson="policyname">
-					<alepo-core:td>
+		<h4 class="alepo-card-header generic-text-color">
+			<alepo-core:message key="AIRTIME_REVERSAL_POLICY" />
+		</h4>
+		<div class="alepo-card-body">
+			<div class="taglib-search-iterator row px-4">
+				<alepo-core:div dependson="policyname" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
 						<label for="policyname">
                                     
               <alepo-core:message key="AIRTIME_REVERSAL_POLICY_NAME" /><font color="red">*</font>
             </label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:input type="text" name="policyname" id="policyname" maxlength="255" value="${airTimeReversalPolicy.policyName}" class="required"/>	
-					</alepo-core:td>
-				</alepo-core:tr> 
-        	<alepo-core:tr dependson="description">
-		                    <alepo-core:td>
+					</alepo-core:div>
+				</alepo-core:div> 
+        	<alepo-core:div dependson="description" class="col-md-6 pb-2">
+		                    <alepo-core:div class="row">
 		                        <label for="description">
 		                            <alepo-core:message key="AIRTIME_REVERSAL_POLICY_DESCRIPTION" dependson="description" />
           							  	</label>
-		                    </alepo-core:td>
-		                    <alepo-core:td>
+		                    </alepo-core:div>
+		                    <alepo-core:div class="row">
 		                        <alepo-core:textarea type="text" id="description" name="description" style="height: 48px;">${airTimeReversalPolicy.description}
                                                     </alepo-core:textarea>
-		                    </alepo-core:td>
-		                </alepo-core:tr>
-         <alepo-core:tr dependson="reversaltimelimit">
-					<alepo-core:td align="right">
+		                    </alepo-core:div>
+		                </alepo-core:div>
+         <alepo-core:div dependson="reversaltimelimit" class="col-md-6 pb-2">
+					<alepo-core:div align="right" class="row">
 						<label for="reversaltimelimit">
                                            <liferay-ui:icon-help message="Time limit post which reversal will not be allowed after transaction" />
               <alepo-core:message key="AIRTIME_REVERSAL_TIME_LIMIT" /><font color="red">*</font>
             </label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:input type="number" name="reversaltimelimit" id="reversaltimelimit" min="0" value="${airTimeReversalPolicy.reversalTimeLimit}"  style="width: 12%;" class="required"/>	
 						<alepo-core:select name="reversaltimeunit" id="reversaltimeunit" style="width: 12.5%;">	
                 <c:forEach items="${timeUnitMap}" var="timeUnitEntry">
@@ -128,34 +130,34 @@
                 </c:forEach>
                 
             </alepo-core:select>
-					</alepo-core:td>
-				</alepo-core:tr>  
+					</alepo-core:div>
+				</alepo-core:div>  
         
-        <alepo-core:tr dependson="limitperday">
-					<alepo-core:td align="right">
+        <alepo-core:div dependson="limitperday" class="col-md-6 pb-2">
+					<alepo-core:div align="right" class="row">
 						<label for="limitperday">
                                      <liferay-ui:icon-help message="0 or blank value would mean no limit is set"/>
               <alepo-core:message key="AIRTIME_REVERSAL_TIME_LIMIT_PERDAY"/>
             </label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:input type="number" value="${airTimeReversalPolicy.limitPerDay}" name="limitperday" id="limitperday" min="0"/>	
-					</alepo-core:td>
-				</alepo-core:tr>              
-    <alepo-core:tr dependson="limitpermonth">
-					<alepo-core:td align="right">
+					</alepo-core:div>
+				</alepo-core:div>              
+    <alepo-core:div dependson="limitpermonth" class="col-md-6 pb-2">
+					<alepo-core:div align="right" class="row">
 						<label for="limitpermonth">
                                        <liferay-ui:icon-help message="0 or blank value would mean no limit is set"/>
               <alepo-core:message key="AIRTIME_REVERSAL_TIME_LIMIT_PERMONTH"/>
             </label>
-					</alepo-core:td>
-					<alepo-core:td>
+					</alepo-core:div>
+					<alepo-core:div class="row">
 						<alepo-core:input type="number" value="${airTimeReversalPolicy.limitPerMonth}" name="limitpermonth" id="limitpermonth" min="0"/>	
-					</alepo-core:td>
-				</alepo-core:tr>          
-				</table>
+					</alepo-core:div>
+				</alepo-core:div>          
+				</div>
 	
-	<div class="actions">
+	<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(isOverride){%>
 			<alepo-core:submit id="update-button" languageKey="Override" dependson="save" onclick="return checkFieldValue();"/>
 			<%}else{%>
@@ -165,6 +167,7 @@
 			<input class="cancel-button" id="cancel" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="back()">
 		</div>
         
-				</fieldset>
+				</div>
 		
 </form>
+</div>

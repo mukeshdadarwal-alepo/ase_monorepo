@@ -84,74 +84,74 @@
     });
 </script>	
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<form id="releaseId" action="${actionURLajx}" method="Post">
-    <table class='taglib-search-iterator'>
-        <alepo-core:tr>
-            <alepo-core:td>
-                <!-- Tabs -->
-                <alepo-core:div id="wizard" class="swMain">
-                    <ul>
-                        <li>
-                            <a href="#step-1" id="step1" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="AFFILIATES_INFORMATION" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-2" id="step2" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="PRODUCT_FIELDS" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-3" id="step3" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="AFFILIATES_CUSTOM_FIELDS" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-4" id="step4" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="STOCK_TRANSFER_POLICY" />
-                                </b>
-                            </a>
-                        </li>
-                    </ul>
-                    <alepo-core:div class="stepContainer" style="width:99%;">
-                        <alepo-core:div id="step-1" style="width: 99%;">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="CUSTOMER_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addsubscriptionswizard/customer_info.jsp" />
-                            </fieldset>
+ 
+
+<div class="card">
+    <form id="releaseId" action="${actionURLajx}" method="Post">
+        <div class='alepo-card-body'>
+            <div class='taglib-search-iterator row px-4'>
+                <alepo-core:div class='col-md-6 pb-2'>
+                    <alepo-core:div class='row'>
+                        <!-- Tabs -->
+                        <alepo-core:div id="wizard" class="swMain">
+                            <ul>
+                                <li>
+                                    <a href="#step-1" id="step1" >
+                                        <b style="font-size:13px;padding-left:45px;" >
+                                            <alepo-core:message key="AFFILIATES_INFORMATION" />
+                                        </b>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#step-2" id="step2" >
+                                        <b style="font-size:13px;padding-left:45px;" >
+                                            <alepo-core:message key="PRODUCT_FIELDS" />
+                                        </b>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#step-3" id="step3" >
+                                        <b style="font-size:13px;padding-left:45px;" >
+                                            <alepo-core:message key="AFFILIATES_CUSTOM_FIELDS" />
+                                        </b>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#step-4" id="step4" >
+                                        <b style="font-size:13px;padding-left:45px;" >
+                                            <alepo-core:message key="STOCK_TRANSFER_POLICY" />
+                                        </b>
+                                    </a>
+                                </li>
+                            </ul>
+                            <alepo-core:div class="stepContainer" style="width:99%;">
+                                <alepo-core:div id="step-1" style="width: 99%;">
+                                    <h2 class="StepTitle">
+                                        <alepo-core:message key="CUSTOMER_INFORMATION" />
+                                    </h2>
+                                    <jsp:include page="/addsubscriptionswizard/customer_info.jsp" />
+                                </alepo-core:div>
+                                <alepo-core:div id="step-2" style="width: 99%;">
+                                    <h2 class="StepTitle">
+                                        <alepo-core:message key="ACCOUNT_INFORMATION" />
+                                    </h2>
+                                    <jsp:include page="/addsubscriptionswizard/product_details.jsp" />
+                                </alepo-core:div>
+                                <alepo-core:div id="step-3" style="width: 99%;">
+                                    <h2 class="StepTitle">
+                                        <alepo-core:message key="CONFIRM_SUBSCRIPTION_INFORMATION" />
+                                    </h2>
+                                    <jsp:include page="/addsubscriptionswizard/confirm_subscription_details.jsp" />
+                                </alepo-core:div>
+                            </alepo-core:div>
                         </alepo-core:div>
-                        <alepo-core:div id="step-2" style="width: 99%;">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="ACCOUNT_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addsubscriptionswizard/product_details.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                        <alepo-core:div id="step-3" style="width: 99%;">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="CONFIRM_SUBSCRIPTION_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addsubscriptionswizard/confirm_subscription_details.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
+                        <!-- End SmartWizard Content -->
                     </alepo-core:div>
                 </alepo-core:div>
-                <!-- End SmartWizard Content -->
-            </alepo-core:td>
-        </alepo-core:tr>
-    </table>
-</form>
+            </div>
+        </div>
+    </form>
+</div>
 <script type="text/javascript">
 $(document).ready(function() {
 	var subscriberMap = new Map();

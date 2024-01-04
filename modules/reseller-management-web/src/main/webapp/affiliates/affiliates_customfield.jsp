@@ -41,22 +41,27 @@
 	}
 </script>
 <fieldset>
-	<form id="alepo-customfields-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<input type="hidden" name="<portlet:namespace/>userIndex" value ="<%=affiliates.getUserIndex() %>"/>
-		<table class="taglib-search-iterator" width="100%">
-			<customfields:customfields entity="Affiliates" recordId="<%=String.valueOf(affiliates.getAffiliateIndex())%>" />
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-			<input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
-	 		<input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
-			<input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
-			<input type="hidden" name="<portlet:namespace/>email" class="email" value="<%=affiliates.getEmail() %>"/>
-			<input type="hidden" name="affiliateName" class=""  value ="<%=affiliates.getAffiliateName() %>"/>
-			<alepo-core:submit  id="update-button" languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/> 
-			<alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
-		</div>
-	</form>
+	
+     <div class="card">
+    <form id="alepo-customfields-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+        <input type="hidden" name="<portlet:namespace/>userIndex" value ="<%=affiliates.getUserIndex() %>"/>
+        <div class="alepo-card-body">
+            <div class="taglib-search-iterator row px-4" width="100%">
+                <customfields:customfields entity="Affiliates" recordId="<%=String.valueOf(affiliates.getAffiliateIndex())%>" />
+            </div>
+            <br/>
+            <hr/>
+            <br/>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
+            <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
+            <input type="hidden" name="<portlet:namespace/>lastName" class="lastName" />
+            <input type="hidden" name="<portlet:namespace/>email" class="email" value="<%=affiliates.getEmail() %>"/>
+            <input type="hidden" name="affiliateName" class=""  value ="<%=affiliates.getAffiliateName() %>"/>
+            <alepo-core:submit  id="update-button" languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/> 
+            <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
+        </div>
+    </form>
+</div>
 </fieldset>

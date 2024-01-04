@@ -77,61 +77,67 @@
 	}
 </script>
 <fieldset>
-	<form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
-		<table  class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<span><%=affiliateHierarchy.getAffiliateName() %></span>
-					<input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateHierarchy.getAffiliateIndex() %>" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr dependson="hierarchy">
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="MOVE_AS_PARENT"  dependson="MOVE_AS_PARENT"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-				<input type="radio" name="<portlet:namespace/>hierarchy" id="parent"  checked="checked" dependson="hierarchy" onchange="javascript:modifyParent();"/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="hierarchy">
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="MOVE_AS_Child"  dependson="MOVE_AS_PARENT"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<input type="radio" name="<portlet:namespace/>hierarchy" id="child" dependson="hierarchy" onchange="javascript:modifyParent();"/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr  class="selectParent">
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="PARENT_AFFILIATE"  dependson="parentAffiliateIndex"/></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%" dependson="parentAffiliateIndex">
-					
-					<input type="text"  name="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
-					<input id="parent-affiliate-assign" class="search-button" type="button" value="&nbsp;"
-					onclick="javascript:modalPopup('Select New Parent','<%=parentAffiliateRenderURL%>');">	
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<td>
-					<label><liferay-ui:message key="Comments" />	<font color="red">*</font></label>
-				</td>
-				<td>
-					<textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
-				</td>
-			</alepo-core:tr>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-			<alepo-core:submit  id="update-button" languageKey="UPDATE" dependson="update"/> 
-			<alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
-		</div>
-	</form>
+	 
+
+<div class="card">
+    <form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
+        <div class="alepo-card-body">
+            <div class="taglib-search-iterator row px-4">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row" width="20%">
+                        <label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" width="30%">
+                        <span><%=affiliateHierarchy.getAffiliateName() %></span>
+                        <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateHierarchy.getAffiliateIndex() %>" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="col-md-6 pb-2" dependson="hierarchy">
+                    <alepo-core:div class="row" width="20%">
+                        <label><alepo-core:message key="MOVE_AS_PARENT"  dependson="MOVE_AS_PARENT"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                    <input type="radio" name="<portlet:namespace/>hierarchy" id="parent"  checked="checked" dependson="hierarchy" onchange="javascript:modifyParent();"/>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2" dependson="hierarchy">
+                    <alepo-core:div class="row" width="20%">
+                        <label><alepo-core:message key="MOVE_AS_Child"  dependson="MOVE_AS_PARENT"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <input type="radio" name="<portlet:namespace/>hierarchy" id="child" dependson="hierarchy" onchange="javascript:modifyParent();"/>
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="col-md-6 pb-2 selectParent">
+                    <alepo-core:div class="row" width="20%">
+                        <label><alepo-core:message key="PARENT_AFFILIATE"  dependson="parentAffiliateIndex"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" width="30%" dependson="parentAffiliateIndex">
+                        
+                        <input type="text"  name="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
+                        <input id="parent-affiliate-assign" class="search-button" type="button" value="&nbsp;"
+                        onclick="javascript:modalPopup('Select New Parent','<%=parentAffiliateRenderURL%>');">    
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <div class="row">
+                        <label><liferay-ui:message key="Comments" />    <font color="red">*</font></label>
+                    </div>
+                    <div class="row">
+                        <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
+                    </div>
+                </alepo-core:div>
+            </div>
+            <br/>
+            <hr/>
+            <br/>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <alepo-core:submit  id="update-button" languageKey="UPDATE" dependson="update"/> 
+            <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
+        </div>
+    </form>
+</div>
 </fieldset>

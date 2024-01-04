@@ -279,77 +279,77 @@
         return data;
 	}
 </script>
-<form id="alepo-agentdetails-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
-	<div class="actions">
-		<table width="100%">
-			<tr>
-				<td>
-					<input id="add-button" type="Button" value="<liferay-ui:message key="ADD_AGENT_DETAILS"/>" onClick="location.href='<%=addURL.toString()%>'" />
-						<%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
-								<jsp:include page="updateassociation.jsp"></jsp:include>
-						<%}%>
-						<%	if(affiliateIndex == null) { %>
-							<input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
-						
-						<%}%>	
-					<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchCustomerDetails','#alepo-agentdetails-list');" />
-					<input id="delete-button"  class="delete-button" type="Button" value="<liferay-ui:message key="DELETE_AGENT_DETAILS"/>" onClick="javascript:confirmDelRecords('delmultiple','<%=actionURL.toString()%>',oTableAgentDetails,'#alepo-agentdetails-list','','json');" style="display: none;"/>
-				
-				</td>
-			</tr>
-		</table>
-	</div>
-	<br/>
-	<table id="alepo-system-users-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<th>
-					<liferay-ui:message key="AGENT_DETAILS_USER_INDEX" />
-				</th>
-				<th>
-					<liferay-ui:message key="SYSUSERUSERID" />
-				</th>
-				<th>
-					<liferay-ui:message key="STATUS" />
-				</th>
-				<th>
-					<liferay-ui:message key="LAST_LOGIN_ON" />
-				</th>
-				<th>
-					<liferay-ui:message key="SYSUSERMOBILE" />
-				</th>				
-				<th>
-					<liferay-ui:message key="CREATE_DATE" />
-				</th>
-				<th>
-					<liferay-ui:message key="LAST_MODIFIED" />
-				</th>
-				<th>
-					<liferay-ui:message key="SYSUSERFIRSTNAME" />
-				</th>
-				<th>
-					<liferay-ui:message key="SYSUSERLASTNAME" />
-				</th>
-				<th>
-					<liferay-ui:message key="SYSUSEREMAIL" />
-				</th>
-								
-				<th>
-					<liferay-ui:message key="SYSUSERLIFERAYROLEID" />
-				</th>
-					
-			<%-- 	<th>
-					<liferay-ui:message key="SYSUSERGROUPS" />
-				</th>	 --%>
-				<th>
-					<%=checkBox1%>
-				</th>
-			</tr>
-		</thead>
-		<tbody>
-			<tr>
-				<td colspan="10" class="dataTables_empty">Loading data from server</td>
-			</tr>
-		</tbody>
-	</table>
-</form>
+<div class="card">
+    <form id="alepo-agentdetails-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
+        <div class="alepo-card-body">
+            <div class="actions alepo-card-footer p-3 mx-2">
+                <div class="row px-4" width="100%">
+                    <div class="col-md-6 pb-2">
+                        <div class="row">
+                            <input id="add-button" type="Button" value="<liferay-ui:message key="ADD_AGENT_DETAILS"/>" onClick="location.href='<%=addURL.toString()%>'" />
+                            <%	if(RoleBasedAccessUtility.getInstance().hasRole("Super Admin",user.getUserId())) { %>
+                                <jsp:include page="updateassociation.jsp"></jsp:include>
+                            <%}%>
+                            <%	if(affiliateIndex == null) { %>
+                                <input id="add-button" type="Button" value="<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>" onClick="modalPopup('<liferay-ui:message key="IMPORT_SYSTEM_USERS"/>','<%=importURL %>')" />
+                            
+                            <%}%>	
+                            <input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchCustomerDetails','#alepo-agentdetails-list');" />
+                            <input id="delete-button"  class="delete-button" type="Button" value="<liferay-ui:message key="DELETE_AGENT_DETAILS"/>" onClick="javascript:confirmDelRecords('delmultiple','<%=actionURL.toString()%>',oTableAgentDetails,'#alepo-agentdetails-list','','json');" style="display: none;"/>
+                        
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <div id="alepo-system-users-table" class="display row px-4">
+                <div class="col-md-6 pb-2 portlet-section-header results-header">
+                    <div class="row">
+                        <liferay-ui:message key="AGENT_DETAILS_USER_INDEX" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSERUSERID" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="STATUS" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="LAST_LOGIN_ON" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSERMOBILE" />
+                    </div>				
+                    <div class="row">
+                        <liferay-ui:message key="CREATE_DATE" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="LAST_MODIFIED" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSERFIRSTNAME" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSERLASTNAME" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSEREMAIL" />
+                    </div>
+                                    
+                    <div class="row">
+                        <liferay-ui:message key="SYSUSERLIFERAYROLEID" />
+                    </div>
+                        
+                <%-- 	<div class="row">
+                        <liferay-ui:message key="SYSUSERGROUPS" />
+                    </div>	 --%>
+                    <div class="row">
+                        <%=checkBox1%>
+                    </div>
+                </div>
+                <div class="col-md-6 pb-2">
+                    <div class="row" colspan="10" class="dataTables_empty">Loading data from server</div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

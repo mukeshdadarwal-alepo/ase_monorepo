@@ -58,74 +58,79 @@
 	 max-width: 80px;
 	}
 </style>
-<form id="searchCustomerDetails">
-	<table class="taglib-search-iterator">
-		<tr>
-			<td>
-				<table class="taglib-search-iterator">					
-					<tr align="left">
-						<td>
-							<label><liferay-ui:message key="OPERATOR_ID" /></label><br/>
-							<select id="screenNameCheck" >
-								<option value="eq">Is</option>
-								<option value="sw">StartsWith</option>
-								<option value="ew">EndsWith</option>
-								<option value="like">Contains</option>
-							</select>
-							<input class="search screenName" type="text" style="width:150px;" name="table.user_.screenName" searchCondition="screenNameCheck">
-						</td>
-						<td>
-							<label><liferay-ui:message key="AGENT_DETAILS_FIRST_NAME" /></label><br/>
-							<select id="firstNameCheck" >
-								<option value="eq">Is</option>
-								<option value="sw">StartsWith</option>
-								<option value="ew">EndsWith</option>
-								<option value="like">Contains</option>
-							</select>
-							<input class="search firstName" type="text" style="width:150px;" name="table.user_.firstName" searchCondition="firstNameCheck">
-						</td>
-						
-						<td>
-							<label><liferay-ui:message key="ROLE" /></label><br/>
-							<input type="hidden" id="liferayRoleIdCheck" value="in" class="fixed">
-							<select class="search liferayRoleId fixed" name="table.role_.roleId" searchCondition="liferayRoleIdCheck" multiple="multiple">
-							
-							<%	for (String roleName : applicationRoleMap.keySet()) {%>
-						 		<option value="<%=applicationRoleMap.get(roleName) %>" selected><%=roleName %></option>
-						 	<%	}	%>
-							</select>
-						</td>
-						
-					</tr>
-					<tr align="left">
-						<td>
-							<label><liferay-ui:message key="EMAIL_ADDRESS" /></label><br/>
-							<select id="emailCheck" >
-								<option value="eq">Is</option>
-								<option value="sw">StartsWith</option>
-								<option value="ew">EndsWith</option>
-								<option value="like">Contains</option>
-							</select>
-							<input class="search email" type="text" style="width:150px;" name="table.user_.emailAddress" searchCondition="emailCheck">
-						</td>	
-						<td>
-							<label><liferay-ui:message key="USER_ACTIVE" /></label><br/>
-							<input type="hidden"" id="activeCheck" value="eq">
-							<select  class="search"  name="table.user_.active_" searchCondition="activeCheck" >
-								<option value=""> Select </option>
-								<option value="1" >True</option>
-								<option value="0" >False</option>
-							</select>
-						</td>					
-						</tr>
-				</table>
-			</td>			
-		</tr>
-	</table>
-	<br/>
-	<hr>
-	<br/>
-	<input  id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAgentDetails.draw(true); return false;"/>
-	<input  id="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableAgentDetails, 'searchCustomerDetails');"/>
-	<input class="hide-search" type="button" onclick="hideSearch('#searchCustomerDetails','#alepo-agentdetails-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
-</form>
+ 
+
+<div class="card">
+    <form id="searchCustomerDetails">
+        <div class="alepo-card-body">
+            <div class="taglib-search-iterator row px-4">
+                <div class="col-md-6 pb-2">
+                    <div class="row">
+                        <div class="taglib-search-iterator row px-4">					
+                            <div align="left" class="col-md-6 pb-2">
+                                <div class="row">
+                                    <label><liferay-ui:message key="OPERATOR_ID" /></label><br/>
+                                    <select id="screenNameCheck" >
+                                        <option value="eq">Is</option>
+                                        <option value="sw">StartsWith</option>
+                                        <option value="ew">EndsWith</option>
+                                        <option value="like">Contains</option>
+                                    </select>
+                                    <input class="search screenName" type="text" style="width:150px;" name="table.user_.screenName" searchCondition="screenNameCheck">
+                                </div>
+                                <div class="row">
+                                    <label><liferay-ui:message key="AGENT_DETAILS_FIRST_NAME" /></label><br/>
+                                    <select id="firstNameCheck" >
+                                        <option value="eq">Is</option>
+                                        <option value="sw">StartsWith</option>
+                                        <option value="ew">EndsWith</option>
+                                        <option value="like">Contains</option>
+                                    </select>
+                                    <input class="search firstName" type="text" style="width:150px;" name="table.user_.firstName" searchCondition="firstNameCheck">
+                                </div>
+                                <div class="row">
+                                    <label><liferay-ui:message key="ROLE" /></label><br/>
+                                    <input type="hidden" id="liferayRoleIdCheck" value="in" class="fixed">
+                                    <select class="search liferayRoleId fixed" name="table.role_.roleId" searchCondition="liferayRoleIdCheck" multiple="multiple">
+                                        <%	for (String roleName : applicationRoleMap.keySet()) {%>
+                                        <option value="<%=applicationRoleMap.get(roleName) %>" selected><%=roleName %></option>
+                                        <%	}	%>
+                                    </select>
+                                </div>
+                            </div>
+                            <div align="left" class="col-md-6 pb-2">
+                                <div class="row">
+                                    <label><liferay-ui:message key="EMAIL_ADDRESS" /></label><br/>
+                                    <select id="emailCheck" >
+                                        <option value="eq">Is</option>
+                                        <option value="sw">StartsWith</option>
+                                        <option value="ew">EndsWith</option>
+                                        <option value="like">Contains</option>
+                                    </select>
+                                    <input class="search email" type="text" style="width:150px;" name="table.user_.emailAddress" searchCondition="emailCheck">
+                                </div>	
+                                <div class="row">
+                                    <label><liferay-ui:message key="USER_ACTIVE" /></label><br/>
+                                    <input type="hidden"" id="activeCheck" value="eq">
+                                    <select  class="search"  name="table.user_.active_" searchCondition="activeCheck" >
+                                        <option value=""> Select </option>
+                                        <option value="1" >True</option>
+                                        <option value="0" >False</option>
+                                    </select>
+                                </div>					
+                            </div>
+                        </div>
+                    </div>			
+                </div>
+            </div>
+            <br/>
+            <hr>
+            <br/>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <input  id="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAgentDetails.draw(true); return false;"/>
+            <input  id="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableAgentDetails, 'searchCustomerDetails');"/>
+            <input class="hide-search" type="button" onclick="hideSearch('#searchCustomerDetails','#alepo-agentdetails-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
+        </div>
+    </form>
+</div>

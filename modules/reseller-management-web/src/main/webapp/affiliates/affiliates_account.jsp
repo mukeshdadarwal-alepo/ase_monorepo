@@ -362,303 +362,308 @@
 	}
 </script>
 <fieldset>
-	<form id="alepo-affiliates-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<input type="hidden" name="<portlet:namespace/>userIndex" value ="<%=affiliates.getUserIndex() %>"/>
-		<table class="taglib-search-iterator" width="100%">
-			<alepo-core:tr>
-			   <alepo-core:td width="20%">
-					<label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<alepo-core:input  id="affiliateName" name="affiliateName" class=""  value ="<%=affiliates.getAffiliateName() %>"/>
-					<div id="AffiliateNameViewer"></div>
-				</alepo-core:td>
-				
-				<alepo-core:td dependson="address" rowspan="2" >
-					<label><alepo-core:message key="ADDRESS" /></label>
-				</alepo-core:td>
-				<alepo-core:td dependson="address"  rowspan="2">
-					<alepo-core:textarea name="address" style="height: 40px;" class="" ><%=affiliates.getAddress() %></alepo-core:textarea>
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr>			
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="PARENT_AFFILIATE"  dependson="parentAffiliateIndex"/></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%" dependson="parentAffiliateIndex" class="">
-					<%if(affiliates.getAffiliateIndex()==0){ %>
-					<%if(affiliateH == null){%>
-						<input type="text"  name="parentAffiliateName" >						
-					<%}else{ %>
-					<input type="text"  name="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >						
-					<%}%>
-					<input id="parent-affiliate-assign" class="search-button" type="button" value="&nbsp;"
-					onclick="javascript:modalPopup('Select Parent','<%=parentAffiliateRenderURL%>');">
-					<%}else{ if(affiliateHierarchy.getParentAffiliateIndex()==0 ){%>
-					    <span> </span> 
-					<%}else{%>
-					    <span><%=AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex()).getAffiliateName()  %> </span>
-					    
-				    <%} if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){ %>
-					<span>
-					    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', 
-					    		'<%=updateHierarchyRenderURL %>');  return false;">
-								<alepo-core:message key="UPDATEHIERARCHY"/>
-								</a> 
-					</span>
-					<%}}%>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<% if (recordId != 0L )  { %>
-			<alepo-core:tr>
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="affiliates_accountStatus" /></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<span class="<%=accountStatus%>" ><%=accountStatus %></span>
-					<% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
-					 ){%>
-					<a href="javascript: ;;"  style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>', '<%=updateAccountStatusRenderURL %>');  return false;">
-						<div  class="edit-icon" id="block1_edit_accountStatus"></div>
-					</a>							
-					<% }%>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<%}%>
-			
-			<alepo-core:tr>
-				<alepo-core:td valign="top">
-					<label><alepo-core:message key="PARTNER_TYPE"  dependson="partnerType"/></label>
-				</alepo-core:td>
-				<alepo-core:td valign="top">
-					<alepo-core:select name="partnerType"  id="partnerType" class="" >
-					<%if(recordId == 0L || !haveSystemUsers){%>
-						<option value="">--Select--</option>
-					<%for (Iterator<String> iterator = partnerKeySet.iterator(); iterator.hasNext();)
-						{
-							String key = iterator.next();
-					%>
-							<option <%=(affiliates.getPartnerType()+"").equals(key) ? "selected" : ""%> value="<%=key%>"><%=partnerTypes.get(key)%></option>
-					<%	}	%>
-					<%} else if(recordId != 0L){%>
-						<option value="<%=affiliates.getPartnerType()%>"><%=partnerTypes.get(affiliates.getPartnerType()+"")%></option>
-				<%}%>
-					</alepo-core:select>
-				</alepo-core:td>
-				<alepo-core:td dependson="zip">
-					<label><alepo-core:message key="ZIP_CODE" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<alepo-core:input  name="zip" class="digits" value="<%=GetterUtil.getString(affiliates.getZip())%>" />					
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr>
-				<alepo-core:td valign="top" >
-				   <alepo-core:span dependson="partnerSubType">
-				   <label><alepo-core:message key="PARTNER_SUB_TYPE"  /></label>
-				   </alepo-core:span>
-			   </alepo-core:td>
-				<alepo-core:td valign="top"> 
-					<alepo-core:select name="partnerSubType"  id="partnerSubType" dependson="partnerSubType" >											
-					</alepo-core:select>
-				</alepo-core:td>
-				<alepo-core:td  >
-					<label><alepo-core:message key="COUNTRY" dependson="country"/></label>
-				</alepo-core:td>
-				<alepo-core:td  valign="top">
-					<alepo-core:select name="country"  id="country" class="" >
-					</alepo-core:select>
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr dependson="email">
-				<alepo-core:td >
-					<label><alepo-core:message key="EMAIL" dependson="email"/><font color="red">*</font></label>
-				</alepo-core:td>
-				<alepo-core:td >
-					<alepo-core:input id="email" name="email" class="email" value="<%=affiliates.getEmail() %>"/>
-				</alepo-core:td>
-				<alepo-core:td  valign="top"  >
-					<label><alepo-core:message key="STATE" dependson="state"/></label>
-				</alepo-core:td>
-				<alepo-core:td >
-					<alepo-core:select name="state"  id="state" class="" >
-					</alepo-core:select>
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr >
-				<alepo-core:td  valign="top" dependson="phone">
-					<label><alepo-core:message key="PHONE" dependson="phone"  /></label>
-				</alepo-core:td>
-				<alepo-core:td  valign="top">
-					<alepo-core:input  name="phone" id="phone" maxlength="14" class="digits"  value="<%=affiliates.getPhone() %>"/>
-				</alepo-core:td>
-				<alepo-core:td width="20%"  dependson="city">
-					<label><alepo-core:message key="CITY" /></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<alepo-core:input  name="city" class="" value="<%=affiliates.getCity() %>"/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr >	
-				<alepo-core:td  valign="top">
-					<label><alepo-core:message key="AFFILIATE_COMMISSION"  dependson="affiliateCommission"/>&nbsp;(%)</label>
-				</alepo-core:td>
-				<alepo-core:td  valign="top">
-					<alepo-core:input  name="affiliateCommission" max="100" min="0" class="number" value="<%=affiliates.getAffiliateCommission() %>"/> 
-				</alepo-core:td>
-	
-				<% if (recordId != 0L) { %>
-				<alepo-core:td width="20%">
-					<label><alepo-core:message key="assign_Ticket_On_Escalation_To" /></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<alepo-core:select name="assignTicketOnEscalationTo"  id="assignTicketOnEscalationTo" >
-						<option value="0"></option>
-						<%for (Map.Entry<Long, String> entry : activeScreenNamesMap.entrySet()) { %>
-						<option <%=(affiliates.getAssignTicketOnEscalationTo()==entry.getKey()) ? "selected" : ""%> value="<%=entry.getKey()%>"><%=entry.getValue()%></option>
-						<%}%>
-					</alepo-core:select>
-				</alepo-core:td>
-				<%}%>
-		
-			</alepo-core:tr>
-			
-			<alepo-core:tr>
-			   <alepo-core:td width="20%">
-					<label><alepo-core:message key="NO_OF_CHILDS_ALLOWED"  dependson="noOfChildAllowed"/></label>
-				</alepo-core:td>
-				<alepo-core:td width="30%">
-					<alepo-core:input  id="noOfChildAllowed" name="noOfChildAllowed" class="digits" value ="<%=affiliateHierarchy.getNoOfChildAllowed() %>"/> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-			<alepo-core:tr>
-				<alepo-core:td colspan="4"><hr/><a class="seperator"  href="javascript: return false;"  ><label><alepo-core:message key="AFFILIATE_DETAILS_ACCOUNT_DETAILS" /></label></a></alepo-core:td>
-			</alepo-core:tr>
-			
-			<%  if (recordId != 0L){
-				if (isAssociateAffiliateWithPlan){%>
-			    <alepo-core:tr >
-					<alepo-core:td dependson="billingPolicyIndex">
-						<label><alepo-core:message key="AFFILIATE_DETAILS_ASSOCIATE_ACCOUNT"/></label>
-					</alepo-core:td>
-					<alepo-core:td dependson="billingPolicyIndex">
-						<%=billingPolicyName%>			
-					</alepo-core:td>
-					<alepo-core:td dependson="productName">
-						<label><alepo-core:message key="PRODUCT_NAME"/></label>
-					</alepo-core:td>
-					<alepo-core:td dependson="productName">
-						<%=planName %>
-					</alepo-core:td>
-				</alepo-core:tr>
-				<% }%>
-		    <% }else{%>
-					<jsp:include page="/wizard/product_details.jsp" />					
-			<% }%>
-			<alepo-core:tr> <alepo-core:td colspan="4">&nbsp;</alepo-core:td> </alepo-core:tr>
-			<%  if (recordId != 0L){%>
-				<alepo-core:tr>
-					<alepo-core:td>
-						<label><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
-					</alepo-core:td>
-					<alepo-core:td >
-						<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
-						
-						<!--- SER-6878--->
-						<% if(loggedInAffiliateId != affiliates.getAffiliateName() )
-						{%>
-						<alepo-core:span dependson="PostPayment">
-						<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal%>" portletName="customerview_WAR_subscribermanagement5231">
-						<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
-						<liferay-portlet:param name="recId" value="<%=String.valueOf(subscriber.getSubscriberIndex())%>"/>
-						<liferay-portlet:param name="CMD" value="form"/>
-						<liferay-portlet:param name="userId" value='<%=subscriber.getSubscriberId()%>'/>
-						<liferay-portlet:param name="userType" value="1"/>
-						<liferay-portlet:param name="isAffiliate" value="true"/>
-						<liferay-portlet:param name="associateAffiliateWithPlan" value='<%=associateAffiliateWithPlan%>'/>
-						</liferay-portlet:renderURL >');  return false;">
-						<alepo-core:message key="POSTPAYMENTS"/>
-						</a> 
-						</alepo-core:span>
-						<%}%>
-					
-					</alepo-core:td>
-					<%if (isAssociateAffiliateWithPlan){%>
-						<alepo-core:td>
-							<label><alepo-core:message key="Service" /></label>
-						</alepo-core:td>
-					
-						<alepo-core:td >
-							<%=serviceName%>
-						</alepo-core:td>
-						<%}%>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
-							<label><alepo-core:message key="ALLOCATED_CREDIT_LIMIT" /></label>
-						</alepo-core:td>
-					
-						<alepo-core:td >
+	<div class="card">
+    <form id="alepo-affiliates-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+        <input type="hidden" name="<portlet:namespace/>userIndex" value="<%=affiliates.getUserIndex() %>"/>
+        <div class="taglib-search-iterator row px-4" width="100%">
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" width="20%">
+                    <label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%">
+                    <alepo-core:input  id="affiliateName" name="affiliateName" class=""  value="<%=affiliates.getAffiliateName() %>"/>
+                    <div id="AffiliateNameViewer"></div>
+                </alepo-core:div>
+                
+                <alepo-core:div class="row" dependson="address" rowspan="2" >
+                    <label><alepo-core:message key="ADDRESS" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" dependson="address"  rowspan="2">
+                    <alepo-core:textarea name="address" style="height: 40px;" class="" ><%=affiliates.getAddress() %></alepo-core:textarea>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2">            
+                <alepo-core:div class="row" width="20%">
+                    <label><alepo-core:message key="PARENT_AFFILIATE"  dependson="parentAffiliateIndex"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%" dependson="parentAffiliateIndex" class="">
+                    <%if(affiliates.getAffiliateIndex()==0){ %>
+                    <%if(affiliateH == null){%>
+                        <input type="text"  name="parentAffiliateName" >                        
+                    <%}else{ %>
+                    <input type="text"  name="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >                        
+                    <%}%>
+                    <input id="parent-affiliate-assign" class="search-button" type="button" value="&nbsp;"
+                    onclick="javascript:modalPopup('Select Parent','<%=parentAffiliateRenderURL%>');">
+                    <%}else{ if(affiliateHierarchy.getParentAffiliateIndex()==0 ){%>
+                        <span> </span> 
+                    <%}else{%>
+                        <span><%=AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex()).getAffiliateName()  %> </span>
+                        
+                    <%} if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){ %>
+                    <span>
+                        <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', 
+                                '<%=updateHierarchyRenderURL %>');  return false;">
+                                <alepo-core:message key="UPDATEHIERARCHY"/>
+                                </a> 
+                    </span>
+                    <%}}%>
+                </alepo-core:div>
+            </alepo-core:div>
+            <% if (recordId != 0L )  { %>
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" width="20%">
+                    <label><alepo-core:message key="affiliates_accountStatus" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%">
+                    <span class="<%=accountStatus%>" ><%=accountStatus %></span>
+                    <% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
+                     ){%>
+                    <a href="javascript: ;;"  style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>', '<%=updateAccountStatusRenderURL %>');  return false;">
+                        <div  class="edit-icon" id="block1_edit_accountStatus"></div>
+                    </a>                            
+                    <% }%>
+                </alepo-core:div>
+            </alepo-core:div>
+            <%}%>
+            
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" valign="top">
+                    <label><alepo-core:message key="PARTNER_TYPE"  dependson="partnerType"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" valign="top">
+                    <alepo-core:select name="partnerType"  id="partnerType" class="" >
+                    <%if(recordId == 0L || !haveSystemUsers){%>
+                        <option value="">--Select--</option>
+                    <%for (Iterator<String> iterator = partnerKeySet.iterator(); iterator.hasNext();)
+                        {
+                            String key = iterator.next();
+                    %>
+                            <option <%=(affiliates.getPartnerType()+"").equals(key) ? "selected" : ""%> value="<%=key%>"><%=partnerTypes.get(key)%></option>
+                    <%   }   %>
+                    <%} else if(recordId != 0L){%>
+                        <option value="<%=affiliates.getPartnerType()%>"><%=partnerTypes.get(affiliates.getPartnerType()+"")%></option>
+                <%}%>
+                    </alepo-core:select>
+                </alepo-core:div>
+                <alepo-core:div class="row" dependson="zip">
+                    <label><alepo-core:message key="ZIP_CODE" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row">
+                    <alepo-core:input  name="zip" class="digits" value="<%=GetterUtil.getString(affiliates.getZip())%>" />                    
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" valign="top" >
+                   <alepo-core:span dependson="partnerSubType">
+                   <label><alepo-core:message key="PARTNER_SUB_TYPE"  /></label>
+                   </alepo-core:span>
+               </alepo-core:div>
+                <alepo-core:div class="row" valign="top"> 
+                    <alepo-core:select name="partnerSubType"  id="partnerSubType" dependson="partnerSubType" >                                            
+                    </alepo-core:select>
+                </alepo-core:div>
+                <alepo-core:div class="row"  >
+                    <label><alepo-core:message key="COUNTRY" dependson="country"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row"  valign="top">
+                    <alepo-core:select name="country"  id="country" class="" >
+                    </alepo-core:select>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2" dependson="email">
+                <alepo-core:div class="row" >
+                    <label><alepo-core:message key="EMAIL" dependson="email"/><font color="red">*</font></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" >
+                    <alepo-core:input id="email" name="email" class="email" value="<%=affiliates.getEmail() %>"/>
+                </alepo-core:div>
+                <alepo-core:div class="row"  valign="top"  >
+                    <label><alepo-core:message key="STATE" dependson="state"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" >
+                    <alepo-core:select name="state"  id="state" class="" >
+                    </alepo-core:select>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2" >
+                <alepo-core:div class="row"  valign="top" dependson="phone">
+                    <label><alepo-core:message key="PHONE" dependson="phone"  /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row"  valign="top">
+                    <alepo-core:input  name="phone" id="phone" maxlength="14" class="digits"  value="<%=affiliates.getPhone() %>"/>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="20%"  dependson="city">
+                    <label><alepo-core:message key="CITY" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%">
+                    <alepo-core:input  name="city" class="" value="<%=affiliates.getCity() %>"/>
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2" >    
+                <alepo-core:div class="row"  valign="top">
+                    <label><alepo-core:message key="AFFILIATE_COMMISSION"  dependson="affiliateCommission"/>&nbsp;(%)</label>
+                </alepo-core:div>
+                <alepo-core:div class="row"  valign="top">
+                    <alepo-core:input  name="affiliateCommission" max="100" min="0" class="number" value="<%=affiliates.getAffiliateCommission() %>"/> 
+                </alepo-core:div>
+    
+                <% if (recordId != 0L) { %>
+                <alepo-core:div class="row" width="20%">
+                    <label><alepo-core:message key="assign_Ticket_On_Escalation_To" /></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%">
+                    <alepo-core:select name="assignTicketOnEscalationTo"  id="assignTicketOnEscalationTo" >
+                        <option value="0"></option>
+                        <%for (Map.Entry<Long, String> entry : activeScreenNamesMap.entrySet()) { %>
+                        <option <%=(affiliates.getAssignTicketOnEscalationTo()==entry.getKey()) ? "selected" : ""%> value="<%=entry.getKey()%>"><%=entry.getValue()%></option>
+                        <%}%>
+                    </alepo-core:select>
+                </alepo-core:div>
+                <%}%>
+        
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" width="20%">
+                    <label><alepo-core:message key="NO_OF_CHILDS_ALLOWED"  dependson="noOfChildAllowed"/></label>
+                </alepo-core:div>
+                <alepo-core:div class="row" width="30%">
+                    <alepo-core:input  id="noOfChildAllowed" name="noOfChildAllowed" class="digits" value="<%=affiliateHierarchy.getNoOfChildAllowed() %>"/> 
+                </alepo-core:div>
+            </alepo-core:div>
+            
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row" colspan="4"><hr/><a class="seperator"  href="javascript: return false;"  ><label><alepo-core:message key="AFFILIATE_DETAILS_ACCOUNT_DETAILS" /></label></a></alepo-core:div>
+            </alepo-core:div>
+            
+            <%  if (recordId != 0L){
+                if (isAssociateAffiliateWithPlan){%>
+                <alepo-core:div class="col-md-6 pb-2" >
+                    <alepo-core:div class="row" dependson="billingPolicyIndex">
+                        <label><alepo-core:message key="AFFILIATE_DETAILS_ASSOCIATE_ACCOUNT"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="billingPolicyIndex">
+                        <%=billingPolicyName%>            
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="productName">
+                        <label><alepo-core:message key="PRODUCT_NAME"/></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" dependson="productName">
+                        <%=planName %>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <% }%>
+            <% }else{%>
+                    <jsp:include page="/wizard/product_details.jsp" />                    
+            <% }%>
+            <alepo-core:div class="col-md-6 pb-2"> <alepo-core:div class="row" colspan="4">&nbsp;</alepo-core:div> </alepo-core:div>
+        </div>
+    </form>
+</div> 
+
+<div class="card">
+	<form>
+		<h4 class="alepo-card-header generic-text-color">
+			<div class="alepo-card-body">
+				<%  if (recordId != 0L){%>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<label><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
 							
-							<%=currencySymbol%><alepo-core:span  id="affMaxl" currencyFormat="true" ><%=allocatedCreditLimit%> </alepo-core:span>
-						</alepo-core:td>
+							<!--- SER-6878--->
+							<% if(loggedInAffiliateId != affiliates.getAffiliateName() )
+							{%>
+							<alepo-core:span dependson="PostPayment">
+							<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal%>" portletName="customerview_WAR_subscribermanagement5231">
+							<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
+							<liferay-portlet:param name="recId" value="<%=String.valueOf(subscriber.getSubscriberIndex())%>"/>
+							<liferay-portlet:param name="CMD" value="form"/>
+							<liferay-portlet:param name="userId" value='<%=subscriber.getSubscriberId()%>'/>
+							<liferay-portlet:param name="userType" value="1"/>
+							<liferay-portlet:param name="isAffiliate" value="true"/>
+							<liferay-portlet:param name="associateAffiliateWithPlan" value='<%=associateAffiliateWithPlan%>'/>
+							</liferay-portlet:renderURL >');  return false;">
+							<alepo-core:message key="POSTPAYMENTS"/>
+							</a> 
+							</alepo-core:span>
+							<%}%>
+						
+						</alepo-core:div>
 						<%if (isAssociateAffiliateWithPlan){%>
-						<alepo-core:td>
-								<label><alepo-core:message key="Service Option" /></label>
-						</alepo-core:td>
-						<alepo-core:td >
-							<%=ServiceOptionName%>
-						</alepo-core:td>
-						<%}%>
-					</alepo-core:tr>
-					
-					<alepo-core:tr>									
-						<alepo-core:td>
-							<label><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
-						</alepo-core:td>					
-						<alepo-core:td >
-							<%=currencySymbol%>
-							<alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
-																					
-						</alepo-core:td>
-						<%--Added following changes for JIRA SER-7596 --%>
-						<%	if (!(loggedInAffiliatePartnerType == 3 && loggedInAffiliateId!=null &&  !loggedInAffiliateId.equals(affiliates.getAffiliateName()) )) 
-					{ %>
-							<alepo-core:td>
-								<label><alepo-core:message key="AIRTIME_Wallet" /></label>
-							</alepo-core:td>
-								<alepo-core:td colspan="3">
-									<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', 
-											'<%=airTimeTransferRenderURL %>');  return false;">
-											<alepo-core:message key="AIRTIME_TRANSFER"/>
-									</a> / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', 
-											'<%=bulkTransfer %>');  return false;">
-											<alepo-core:message key="WALLET_BULK_TRANSFER"/>
-									</a> 
-								</alepo-core:td>
-							<% } %>
-					</alepo-core:tr>
-				<alepo-core:tr>
-					<alepo-core:td colspan="4"><hr/><a class="seperator"  href="javascript: return false;"  ><label><alepo-core:message key="AFFILIATE_AIRTIME_ALLOWANCES" /></label></a></alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr dependson="bankChart">
-						<alepo-core:td colspan="4">
-							<div id="content-panel"></div>
-						</alepo-core:td>
-					</alepo-core:tr>
-			<%	} %>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div >
-			<span class="actions">
+							<alepo-core:div class="row">
+								<label><alepo-core:message key="Service" /></label>
+							</alepo-core:div>
+						
+							<alepo-core:div class="row">
+								<%=serviceName%>
+							</alepo-core:div>
+							<%}%>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
+								<label><alepo-core:message key="ALLOCATED_CREDIT_LIMIT" /></label>
+							</alepo-core:div>
+						
+							<alepo-core:div class="row">
+								
+								<%=currencySymbol%><alepo-core:span  id="affMaxl" currencyFormat="true" ><%=allocatedCreditLimit%> </alepo-core:span>
+							</alepo-core:div>
+							<%if (isAssociateAffiliateWithPlan){%>
+							<alepo-core:div class="row">
+									<label><alepo-core:message key="Service Option" /></label>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<%=ServiceOptionName%>
+							</alepo-core:div>
+							<%}%>
+						</alepo-core:div>
+						
+						<alepo-core:div class="col-md-6 pb-2">									
+							<alepo-core:div class="row">
+								<label><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
+							</alepo-core:div>					
+							<alepo-core:div class="row">
+								<%=currencySymbol%>
+								<alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
+																						
+							</alepo-core:div>
+							<%--Added following changes for JIRA SER-7596 --%>
+							<%	if (!(loggedInAffiliatePartnerType == 3 && loggedInAffiliateId!=null &&  !loggedInAffiliateId.equals(affiliates.getAffiliateName()) )) 
+						{ %>
+								<alepo-core:div class="row">
+									<label><alepo-core:message key="AIRTIME_Wallet" /></label>
+								</alepo-core:div>
+									<alepo-core:div class="row" colspan="3">
+										<a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', 
+												'<%=airTimeTransferRenderURL %>');  return false;">
+												<alepo-core:message key="AIRTIME_TRANSFER"/>
+										</a> / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', 
+												'<%=bulkTransfer %>');  return false;">
+												<alepo-core:message key="WALLET_BULK_TRANSFER"/>
+										</a> 
+									</alepo-core:div>
+								<% } %>
+						</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row" colspan="4"><hr/><a class="seperator"  href="javascript: return false;"  ><label><alepo-core:message key="AFFILIATE_AIRTIME_ALLOWANCES" /></label></a></alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2" dependson="bankChart">
+							<alepo-core:div class="row" colspan="4">
+								<div id="content-panel"></div>
+							</alepo-core:div>
+						</alepo-core:div>
+				<%	} %>
+			</div>
+			<div class="actions alepo-card-footer p-3 mx-2">
 				<%	if (recordId == 0L ) 
 					{ %>
 					<% if(affiliateH == null || (affiliateH != null && affiliateH.getNoOfChildAllowed()>0)){%>
@@ -673,8 +678,9 @@
 							<alepo-core:submit  id="update-button" languageKey="UPDATE"  onclick="return chkFields();" dependson="update"/> 
 				<%	}	%>
 					<input id="reset-button" type="reset" value="<alepo-core:message key="RESET" />">
-			</span>
+			</div>
 			<alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
 		</div>
 	</form>
+</div>
 </fieldset>
