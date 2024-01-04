@@ -4,6 +4,7 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.processor.InventoryTransferData;
 import com.alepo.se.utils.pojo.LogWriterVO;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

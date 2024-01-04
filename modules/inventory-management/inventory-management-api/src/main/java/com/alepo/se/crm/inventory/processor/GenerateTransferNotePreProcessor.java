@@ -6,9 +6,9 @@ package com.alepo.se.crm.inventory.processor;
 import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_FAILED_TO_CREATE_TRANSFER_NOTE;
 import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_TRANSFER_NOTE_INDEX_NOT_PASSED;
 import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_TRANSFER_NOTE_NOT_FOUND;
-import static com.alepo.se.crm.inventory.processor.base.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
 import com.alepo.se.crm.inventory.service.StockTransferNotesLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
@@ -110,7 +110,7 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
             ctx.setValue("transferToMail", null != transferToAffiliate ? transferToAffiliate.getEmail() : "");
             ctx.setValue("comment", stockTransferNotes.getComment());
             ctx.setValue("attachment", downloadFilePath);
-            response.setStatusKey(operation, KEY_SUCCESS);
+            response.setStatusKey(operation, InventoryErrorKeys.KEY_SUCCESS);
         }
         catch (SystemException e)
         {

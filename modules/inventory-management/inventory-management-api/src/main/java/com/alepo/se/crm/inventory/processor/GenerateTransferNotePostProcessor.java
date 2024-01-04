@@ -3,8 +3,7 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
-import static com.alepo.se.crm.inventory.processor.base.BasicErrorCodes.KEY_SUCCESS;
-
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -69,7 +68,7 @@ public class GenerateTransferNotePostProcessor extends RequestProcessor
         {
             logger_.info("un able to find the out put file " + outputFile);
         }
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, InventoryErrorKeys.KEY_SUCCESS);
         return response;
     }
 }

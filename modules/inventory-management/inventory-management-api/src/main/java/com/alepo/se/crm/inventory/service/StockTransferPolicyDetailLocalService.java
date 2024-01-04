@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.inventory.service;
 
+import com.alepo.se.crm.inventory.model.StockTransferPolicy;
 import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK;
 
@@ -102,7 +103,7 @@ public interface StockTransferPolicyDetailLocalService
 	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
 		throws PortalException;
 
-	public PolicyAndDetails deletePolicyAndDetails(long policyIndex)
+	public StockTransferPolicy deletePolicyAndDetails(long policyIndex)
 		throws PortalException, SystemException;
 
 	/**

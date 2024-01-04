@@ -21,6 +21,8 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.apache.commons.lang.StringUtils;
+
 
 public class SalesOrderProcessor extends RequestProcessorAbstract
 {

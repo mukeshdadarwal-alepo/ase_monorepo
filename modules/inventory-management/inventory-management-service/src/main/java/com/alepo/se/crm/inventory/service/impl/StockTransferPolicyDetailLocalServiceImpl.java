@@ -24,9 +24,12 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
@@ -109,7 +112,7 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
     }
 
 
-    public PolicyAndDetails deletePolicyAndDetails(long policyIndex) throws SystemException, PortalException
+    public StockTransferPolicy deletePolicyAndDetails(long policyIndex) throws SystemException, PortalException
     {
         List<StockTransferPolicyDetail> policyDetailsList = getPolicyDetailsByPolicyIndex(policyIndex);
         if (policyDetailsList != null)
@@ -120,7 +123,7 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
                 StockTransferPolicyDetailLocalServiceUtil.deleteStockTransferPolicyDetail(stockTransferPolicyDetail);
             }
         }
-        StockTransferPolicyLocalServiceUtil.deleteStockTransferPolicy(policyIndex);
+        return StockTransferPolicyLocalServiceUtil.deleteStockTransferPolicy(policyIndex);
     }
 
 
@@ -173,7 +176,8 @@ public class StockTransferPolicyDetailLocalServiceImpl extends StockTransferPoli
                 }
                 else
                 {
-                    // if stockTransferPolicy is not available then it will add in the policy details and will return.
+                    // if stockTransferPolicy is not available then it will add in the
+                    // policy details and will return.
                     StockTransferPolicyDetailPK primaryKey;
                     try
                     {

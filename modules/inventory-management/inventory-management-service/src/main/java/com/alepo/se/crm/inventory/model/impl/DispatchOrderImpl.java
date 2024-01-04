@@ -15,10 +15,12 @@ import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
 import com.alepo.se.crm.inventory.service.DispatchOrderDetailLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * The extended model implementation for the DispatchOrder service. Represents a row in

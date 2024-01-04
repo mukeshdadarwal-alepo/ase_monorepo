@@ -1,6 +1,5 @@
 package com.alepo.se.crm.inventory.processor;
 
-import com.alepo.product.ase.model.impl.StockTransferPolicyImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
@@ -46,7 +45,7 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
         StockTransferPolicy stockTransferPolicy;
         try
         {
-            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(), StockTransferPolicyImpl.class);
+            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(), StockTransferPolicy.class);
             if ("deleteStockTransferPolicy".equalsIgnoreCase(ctx.getOperationCode()))
             {
                 try

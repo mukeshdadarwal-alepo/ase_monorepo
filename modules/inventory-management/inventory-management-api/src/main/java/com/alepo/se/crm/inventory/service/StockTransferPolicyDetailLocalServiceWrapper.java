@@ -96,7 +96,8 @@ public class StockTransferPolicyDetailLocalServiceWrapper
 	}
 
 	@Override
-	public PolicyAndDetails deletePolicyAndDetails(long policyIndex)
+	public com.alepo.se.crm.inventory.model.StockTransferPolicy
+			deletePolicyAndDetails(long policyIndex)
 		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException {
 

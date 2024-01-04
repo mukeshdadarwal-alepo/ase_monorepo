@@ -13,12 +13,11 @@ import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.liferay.counter.service.persistence.CounterUtil;
-import com.liferay.portal.json.JSONArrayImpl;
-import com.liferay.portal.json.JSONObjectImpl;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -56,13 +55,13 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
             int index = 0;
             double refundAmount = 0;
             long dispatchOrderIndex = 0;
-            SalesReturn salesReturn = SalesReturnLocalServiceUtil.createSalesReturn(CounterUtil.increment(SalesReturn.class.getName()));
+            SalesReturn salesReturn = SalesReturnLocalServiceUtil.createSalesReturn(CounterLocalServiceUtil.increment(SalesReturn.class.getName()));
             for (index = 0; index < dispatchItemIndexArray.length; index++)
             {
                 DispatchOrderDetail dispatchOrderDetail = DispatchOrderDetailLocalServiceUtil
                         .getDispatchOrderDetail(GetterUtil.getLong(dispatchItemIndexArray[index]));
                 SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil
-                        .createSalesReturnDetail(CounterUtil.increment(SalesReturnDetail.class.getName()));
+                        .createSalesReturnDetail(CounterLocalServiceUtil.increment(SalesReturnDetail.class.getName()));
                 salesReturnDetail.setReturnIndex(salesReturn.getReturnIndex());
                 salesReturnDetail.setDispatchOrderItemIndex(dispatchOrderDetail.getDispatchOrderDetailIndex());
                 salesReturnDetail.setRemark(returnRemarks);
@@ -83,8 +82,8 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
             delegateResponse.setValue("downloadFilePath", downloadFilePath);
             if (refundAmount != 0)
             {
-                JSONArray paymethodArray = new JSONArrayImpl();
-                JSONObject paymentMethod = new JSONObjectImpl();
+                JSONArray paymethodArray = JSONFactoryUtil.createJSONArray();
+                JSONObject paymentMethod = JSONFactoryUtil.createJSONObject();
                 paymentMethod.put("PaymentMethod", "0");
                 paymentMethod.put("Amount", String.valueOf(refundAmount));
                 paymethodArray.put(paymentMethod);

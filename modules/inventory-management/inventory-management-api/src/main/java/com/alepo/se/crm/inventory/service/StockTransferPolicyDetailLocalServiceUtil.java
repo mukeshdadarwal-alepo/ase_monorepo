@@ -99,7 +99,8 @@ public class StockTransferPolicyDetailLocalServiceUtil {
 		return getService().deletePersistedModel(persistedModel);
 	}
 
-	public static PolicyAndDetails deletePolicyAndDetails(long policyIndex)
+	public static com.alepo.se.crm.inventory.model.StockTransferPolicy
+			deletePolicyAndDetails(long policyIndex)
 		throws PortalException, SystemException {
 
 		return getService().deletePolicyAndDetails(policyIndex);

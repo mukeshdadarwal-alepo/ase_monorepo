@@ -58,7 +58,7 @@ public interface DispatchOrder extends DispatchOrderModel, PersistedModel {
 
 		};
 
-	public List<DispatchOrderDetail> getDispatchOrderDetail();
+	public java.util.List<DispatchOrderDetail> getDispatchOrderDetail();
 
 	public String getOrderProcessedBy();
 

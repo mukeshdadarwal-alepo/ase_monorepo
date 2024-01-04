@@ -264,7 +264,7 @@ public class DispatchOrderWrapper
 	}
 
 	@Override
-	public List<DispatchOrderDetail> getDispatchOrderDetail() {
+	public java.util.List<DispatchOrderDetail> getDispatchOrderDetail() {
 		return model.getDispatchOrderDetail();
 	}
 
