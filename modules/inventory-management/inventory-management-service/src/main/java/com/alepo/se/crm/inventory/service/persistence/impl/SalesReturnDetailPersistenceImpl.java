@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service.persistence.impl;
 
 import com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException;
@@ -64,6 +61,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the sales return detail service.
  *
@@ -74,980 +72,911 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {SalesReturnDetailPersistence.class, BasePersistence.class}
-)
-public class SalesReturnDetailPersistenceImpl
-	extends BasePersistenceImpl<SalesReturnDetail>
-	implements SalesReturnDetailPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>SalesReturnDetailUtil</code> to access the sales return detail persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		SalesReturnDetailImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchByDispatchOrderItemIndex;
-	private FinderPath _finderPathCountByDispatchOrderItemIndex;
-
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or throws a <code>NoSuchSalesReturnDetailException</code> if it could not be found.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the matching sales return detail
-	 * @throws NoSuchSalesReturnDetailException if a matching sales return detail could not be found
-	 */
-	@Override
-	public SalesReturnDetail findByDispatchOrderItemIndex(
-			long dispatchOrderItemIndex)
-		throws NoSuchSalesReturnDetailException {
-
-		SalesReturnDetail salesReturnDetail = fetchByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-
-		if (salesReturnDetail == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("dispatchOrderItemIndex=");
-			sb.append(dispatchOrderItemIndex);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchSalesReturnDetailException(sb.toString());
-		}
-
-		return salesReturnDetail;
-	}
-
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the matching sales return detail, or <code>null</code> if a matching sales return detail could not be found
-	 */
-	@Override
-	public SalesReturnDetail fetchByDispatchOrderItemIndex(
-		long dispatchOrderItemIndex) {
-
-		return fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, true);
-	}
-
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching sales return detail, or <code>null</code> if a matching sales return detail could not be found
-	 */
-	@Override
-	public SalesReturnDetail fetchByDispatchOrderItemIndex(
-		long dispatchOrderItemIndex, boolean useFinderCache) {
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {dispatchOrderItemIndex};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = dummyFinderCache.getResult(
-				_finderPathFetchByDispatchOrderItemIndex, finderArgs);
-		}
-
-		if (result instanceof SalesReturnDetail) {
-			SalesReturnDetail salesReturnDetail = (SalesReturnDetail)result;
-
-			if (dispatchOrderItemIndex !=
-					salesReturnDetail.getDispatchOrderItemIndex()) {
-
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_SELECT_SALESRETURNDETAIL_WHERE);
-
-			sb.append(
-				_FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(dispatchOrderItemIndex);
-
-				List<SalesReturnDetail> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						dummyFinderCache.putResult(
-							_finderPathFetchByDispatchOrderItemIndex,
-							finderArgs, list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {
-									dispatchOrderItemIndex
-								};
-							}
-
-							_log.warn(
-								"SalesReturnDetailPersistenceImpl.fetchByDispatchOrderItemIndex(long, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					SalesReturnDetail salesReturnDetail = list.get(0);
-
-					result = salesReturnDetail;
-
-					cacheResult(salesReturnDetail);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (SalesReturnDetail)result;
-		}
-	}
-
-	/**
-	 * Removes the sales return detail where dispatchOrderItemIndex = &#63; from the database.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the sales return detail that was removed
-	 */
-	@Override
-	public SalesReturnDetail removeByDispatchOrderItemIndex(
-			long dispatchOrderItemIndex)
-		throws NoSuchSalesReturnDetailException {
-
-		SalesReturnDetail salesReturnDetail = findByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-
-		return remove(salesReturnDetail);
-	}
-
-	/**
-	 * Returns the number of sales return details where dispatchOrderItemIndex = &#63;.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the number of matching sales return details
-	 */
-	@Override
-	public int countByDispatchOrderItemIndex(long dispatchOrderItemIndex) {
-		FinderPath finderPath = _finderPathCountByDispatchOrderItemIndex;
-
-		Object[] finderArgs = new Object[] {dispatchOrderItemIndex};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_SALESRETURNDETAIL_WHERE);
-
-			sb.append(
-				_FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(dispatchOrderItemIndex);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2 =
-			"salesReturnDetail.dispatchOrderItemIndex = ?";
-
-	public SalesReturnDetailPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("dispatchOrderItemIndex", "DispatchOrderItemIndex");
-		dbColumnNames.put("reason", "Reason");
-		dbColumnNames.put("remark", "Remark");
-		dbColumnNames.put("refund", "Refund");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(SalesReturnDetail.class);
-
-		setModelImplClass(SalesReturnDetailImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(SalesReturnDetailTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the sales return detail in the entity cache if it is enabled.
-	 *
-	 * @param salesReturnDetail the sales return detail
-	 */
-	@Override
-	public void cacheResult(SalesReturnDetail salesReturnDetail) {
-		dummyEntityCache.putResult(
-			SalesReturnDetailImpl.class, salesReturnDetail.getPrimaryKey(),
-			salesReturnDetail);
-
-		dummyFinderCache.putResult(
-			_finderPathFetchByDispatchOrderItemIndex,
-			new Object[] {salesReturnDetail.getDispatchOrderItemIndex()},
-			salesReturnDetail);
-	}
-
-	/**
-	 * Caches the sales return details in the entity cache if it is enabled.
-	 *
-	 * @param salesReturnDetails the sales return details
-	 */
-	@Override
-	public void cacheResult(List<SalesReturnDetail> salesReturnDetails) {
-		for (SalesReturnDetail salesReturnDetail : salesReturnDetails) {
-			if (dummyEntityCache.getResult(
-					SalesReturnDetailImpl.class,
-					salesReturnDetail.getPrimaryKey()) == null) {
-
-				cacheResult(salesReturnDetail);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all sales return details.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(SalesReturnDetailImpl.class);
-
-		dummyFinderCache.clearCache(SalesReturnDetailImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the sales return detail.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(SalesReturnDetail salesReturnDetail) {
-		dummyEntityCache.removeResult(
-			SalesReturnDetailImpl.class, salesReturnDetail);
-	}
-
-	@Override
-	public void clearCache(List<SalesReturnDetail> salesReturnDetails) {
-		for (SalesReturnDetail salesReturnDetail : salesReturnDetails) {
-			dummyEntityCache.removeResult(
-				SalesReturnDetailImpl.class, salesReturnDetail);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(SalesReturnDetailImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				SalesReturnDetailImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(
-		SalesReturnDetailModelImpl salesReturnDetailModelImpl) {
-
-		Object[] args = new Object[] {
-			salesReturnDetailModelImpl.getDispatchOrderItemIndex()
-		};
-
-		dummyFinderCache.putResult(
-			_finderPathCountByDispatchOrderItemIndex, args, Long.valueOf(1));
-		dummyFinderCache.putResult(
-			_finderPathFetchByDispatchOrderItemIndex, args,
-			salesReturnDetailModelImpl);
-	}
-
-	/**
-	 * Creates a new sales return detail with the primary key. Does not add the sales return detail to the database.
-	 *
-	 * @param returnDetailIndex the primary key for the new sales return detail
-	 * @return the new sales return detail
-	 */
-	@Override
-	public SalesReturnDetail create(long returnDetailIndex) {
-		SalesReturnDetail salesReturnDetail = new SalesReturnDetailImpl();
-
-		salesReturnDetail.setNew(true);
-		salesReturnDetail.setPrimaryKey(returnDetailIndex);
-
-		return salesReturnDetail;
-	}
-
-	/**
-	 * Removes the sales return detail with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail that was removed
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	@Override
-	public SalesReturnDetail remove(long returnDetailIndex)
-		throws NoSuchSalesReturnDetailException {
-
-		return remove((Serializable)returnDetailIndex);
-	}
-
-	/**
-	 * Removes the sales return detail with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the sales return detail
-	 * @return the sales return detail that was removed
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	@Override
-	public SalesReturnDetail remove(Serializable primaryKey)
-		throws NoSuchSalesReturnDetailException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			SalesReturnDetail salesReturnDetail =
-				(SalesReturnDetail)session.get(
-					SalesReturnDetailImpl.class, primaryKey);
-
-			if (salesReturnDetail == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchSalesReturnDetailException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(salesReturnDetail);
-		}
-		catch (NoSuchSalesReturnDetailException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected SalesReturnDetail removeImpl(
-		SalesReturnDetail salesReturnDetail) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(salesReturnDetail)) {
-				salesReturnDetail = (SalesReturnDetail)session.get(
-					SalesReturnDetailImpl.class,
-					salesReturnDetail.getPrimaryKeyObj());
-			}
-
-			if (salesReturnDetail != null) {
-				session.delete(salesReturnDetail);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (salesReturnDetail != null) {
-			clearCache(salesReturnDetail);
-		}
-
-		return salesReturnDetail;
-	}
-
-	@Override
-	public SalesReturnDetail updateImpl(SalesReturnDetail salesReturnDetail) {
-		boolean isNew = salesReturnDetail.isNew();
-
-		if (!(salesReturnDetail instanceof SalesReturnDetailModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(salesReturnDetail.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					salesReturnDetail);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in salesReturnDetail proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom SalesReturnDetail implementation " +
-					salesReturnDetail.getClass());
-		}
-
-		SalesReturnDetailModelImpl salesReturnDetailModelImpl =
-			(SalesReturnDetailModelImpl)salesReturnDetail;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(salesReturnDetail);
-			}
-			else {
-				salesReturnDetail = (SalesReturnDetail)session.merge(
-					salesReturnDetail);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			SalesReturnDetailImpl.class, salesReturnDetailModelImpl, false,
-			true);
-
-		cacheUniqueFindersCache(salesReturnDetailModelImpl);
-
-		if (isNew) {
-			salesReturnDetail.setNew(false);
-		}
-
-		salesReturnDetail.resetOriginalValues();
-
-		return salesReturnDetail;
-	}
-
-	/**
-	 * Returns the sales return detail with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the sales return detail
-	 * @return the sales return detail
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	@Override
-	public SalesReturnDetail findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchSalesReturnDetailException {
-
-		SalesReturnDetail salesReturnDetail = fetchByPrimaryKey(primaryKey);
-
-		if (salesReturnDetail == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchSalesReturnDetailException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return salesReturnDetail;
-	}
-
-	/**
-	 * Returns the sales return detail with the primary key or throws a <code>NoSuchSalesReturnDetailException</code> if it could not be found.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	@Override
-	public SalesReturnDetail findByPrimaryKey(long returnDetailIndex)
-		throws NoSuchSalesReturnDetailException {
-
-		return findByPrimaryKey((Serializable)returnDetailIndex);
-	}
-
-	/**
-	 * Returns the sales return detail with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail, or <code>null</code> if a sales return detail with the primary key could not be found
-	 */
-	@Override
-	public SalesReturnDetail fetchByPrimaryKey(long returnDetailIndex) {
-		return fetchByPrimaryKey((Serializable)returnDetailIndex);
-	}
-
-	/**
-	 * Returns all the sales return details.
-	 *
-	 * @return the sales return details
-	 */
-	@Override
-	public List<SalesReturnDetail> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @return the range of sales return details
-	 */
-	@Override
-	public List<SalesReturnDetail> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of sales return details
-	 */
-	@Override
-	public List<SalesReturnDetail> findAll(
-		int start, int end,
-		OrderByComparator<SalesReturnDetail> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of sales return details
-	 */
-	@Override
-	public List<SalesReturnDetail> findAll(
-		int start, int end,
-		OrderByComparator<SalesReturnDetail> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<SalesReturnDetail> list = null;
-
-		if (useFinderCache) {
-			list = (List<SalesReturnDetail>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_SALESRETURNDETAIL);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_SALESRETURNDETAIL;
-
-				sql = sql.concat(SalesReturnDetailModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<SalesReturnDetail>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the sales return details from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (SalesReturnDetail salesReturnDetail : findAll()) {
-			remove(salesReturnDetail);
-		}
-	}
-
-	/**
-	 * Returns the number of sales return details.
-	 *
-	 * @return the number of sales return details
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_SALESRETURNDETAIL);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "returnDetailIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_SALESRETURNDETAIL;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return SalesReturnDetailModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the sales return detail persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new SalesReturnDetailModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchByDispatchOrderItemIndex = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchByDispatchOrderItemIndex",
-			new String[] {Long.class.getName()},
-			new String[] {"DispatchOrderItemIndex"}, true);
-
-		_finderPathCountByDispatchOrderItemIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-			"countByDispatchOrderItemIndex",
-			new String[] {Long.class.getName()},
-			new String[] {"DispatchOrderItemIndex"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(SalesReturnDetailImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_SALESRETURNDETAIL =
-		"SELECT salesReturnDetail FROM SalesReturnDetail salesReturnDetail";
-
-	private static final String _SQL_SELECT_SALESRETURNDETAIL_WHERE =
-		"SELECT salesReturnDetail FROM SalesReturnDetail salesReturnDetail WHERE ";
-
-	private static final String _SQL_COUNT_SALESRETURNDETAIL =
-		"SELECT COUNT(salesReturnDetail) FROM SalesReturnDetail salesReturnDetail";
-
-	private static final String _SQL_COUNT_SALESRETURNDETAIL_WHERE =
-		"SELECT COUNT(salesReturnDetail) FROM SalesReturnDetail salesReturnDetail WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "salesReturnDetail.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No SalesReturnDetail exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No SalesReturnDetail exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		SalesReturnDetailPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"dispatchOrderItemIndex", "reason", "remark", "refund"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class SalesReturnDetailModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			SalesReturnDetailModelImpl salesReturnDetailModelImpl =
-				(SalesReturnDetailModelImpl)baseModel;
-
-			long columnBitmask = salesReturnDetailModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					salesReturnDetailModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						salesReturnDetailModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					salesReturnDetailModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return SalesReturnDetailImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return SalesReturnDetailTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			SalesReturnDetailModelImpl salesReturnDetailModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						salesReturnDetailModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = salesReturnDetailModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {SalesReturnDetailPersistence.class, BasePersistence.class})
+public class SalesReturnDetailPersistenceImpl extends BasePersistenceImpl<SalesReturnDetail> implements SalesReturnDetailPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>SalesReturnDetailUtil</code> to access the sales return detail persistence.
+     * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = SalesReturnDetailImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchByDispatchOrderItemIndex;
+    private FinderPath _finderPathCountByDispatchOrderItemIndex;
+
+
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or throws a
+     * <code>NoSuchSalesReturnDetailException</code> if it could not be found.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the matching sales return detail
+     * @throws NoSuchSalesReturnDetailException if a matching sales return detail could
+     *             not be found
+     */
+    @Override
+    public SalesReturnDetail findByDispatchOrderItemIndex(long dispatchOrderItemIndex) throws NoSuchSalesReturnDetailException
+    {
+        SalesReturnDetail salesReturnDetail = fetchByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        if (salesReturnDetail == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("dispatchOrderItemIndex=");
+            sb.append(dispatchOrderItemIndex);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchSalesReturnDetailException(sb.toString());
+        }
+        return salesReturnDetail;
+    }
+
+
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the matching sales return detail, or <code>null</code> if a matching sales
+     *         return detail could not be found
+     */
+    @Override
+    public SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    {
+        return fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, true);
+    }
+
+
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching sales return detail, or <code>null</code> if a matching sales
+     *         return detail could not be found
+     */
+    @Override
+    public SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex, boolean useFinderCache)
+    {
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{dispatchOrderItemIndex};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByDispatchOrderItemIndex, finderArgs);
+        }
+        if (result instanceof SalesReturnDetail)
+        {
+            SalesReturnDetail salesReturnDetail = (SalesReturnDetail) result;
+            if (dispatchOrderItemIndex != salesReturnDetail.getDispatchOrderItemIndex())
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_SELECT_SALESRETURNDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(dispatchOrderItemIndex);
+                List<SalesReturnDetail> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByDispatchOrderItemIndex, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{dispatchOrderItemIndex};
+                            }
+                            _log.warn("SalesReturnDetailPersistenceImpl.fetchByDispatchOrderItemIndex(long, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    SalesReturnDetail salesReturnDetail = list.get(0);
+                    result = salesReturnDetail;
+                    cacheResult(salesReturnDetail);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (SalesReturnDetail) result;
+        }
+    }
+
+
+    /**
+     * Removes the sales return detail where dispatchOrderItemIndex = &#63; from the
+     * database.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the sales return detail that was removed
+     */
+    @Override
+    public SalesReturnDetail removeByDispatchOrderItemIndex(long dispatchOrderItemIndex) throws NoSuchSalesReturnDetailException
+    {
+        SalesReturnDetail salesReturnDetail = findByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        return remove(salesReturnDetail);
+    }
+
+
+    /**
+     * Returns the number of sales return details where dispatchOrderItemIndex = &#63;.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the number of matching sales return details
+     */
+    @Override
+    public int countByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    {
+        FinderPath finderPath = _finderPathCountByDispatchOrderItemIndex;
+        Object[] finderArgs = new Object[]{dispatchOrderItemIndex};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SALESRETURNDETAIL_WHERE);
+            sb.append(_FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(dispatchOrderItemIndex);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_DISPATCHORDERITEMINDEX_DISPATCHORDERITEMINDEX_2 = "salesReturnDetail.dispatchOrderItemIndex = ?";
+
+
+    public SalesReturnDetailPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("dispatchOrderItemIndex", "DispatchOrderItemIndex");
+        dbColumnNames.put("reason", "Reason");
+        dbColumnNames.put("remark", "Remark");
+        dbColumnNames.put("refund", "Refund");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(SalesReturnDetail.class);
+        setModelImplClass(SalesReturnDetailImpl.class);
+        setModelPKClass(long.class);
+        setTable(SalesReturnDetailTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the sales return detail in the entity cache if it is enabled.
+     *
+     * @param salesReturnDetail the sales return detail
+     */
+    @Override
+    public void cacheResult(SalesReturnDetail salesReturnDetail)
+    {
+        dummyEntityCache.putResult(SalesReturnDetailImpl.class, salesReturnDetail.getPrimaryKey(), salesReturnDetail);
+        dummyFinderCache.putResult(_finderPathFetchByDispatchOrderItemIndex, new Object[]{salesReturnDetail.getDispatchOrderItemIndex()},
+                salesReturnDetail);
+    }
+
+
+    /**
+     * Caches the sales return details in the entity cache if it is enabled.
+     *
+     * @param salesReturnDetails the sales return details
+     */
+    @Override
+    public void cacheResult(List<SalesReturnDetail> salesReturnDetails)
+    {
+        for (SalesReturnDetail salesReturnDetail : salesReturnDetails)
+        {
+            if (dummyEntityCache.getResult(SalesReturnDetailImpl.class, salesReturnDetail.getPrimaryKey()) == null)
+            {
+                cacheResult(salesReturnDetail);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all sales return details.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(SalesReturnDetailImpl.class);
+        dummyFinderCache.clearCache(SalesReturnDetailImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the sales return detail.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(SalesReturnDetail salesReturnDetail)
+    {
+        dummyEntityCache.removeResult(SalesReturnDetailImpl.class, salesReturnDetail);
+    }
+
+
+    @Override
+    public void clearCache(List<SalesReturnDetail> salesReturnDetails)
+    {
+        for (SalesReturnDetail salesReturnDetail : salesReturnDetails)
+        {
+            dummyEntityCache.removeResult(SalesReturnDetailImpl.class, salesReturnDetail);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(SalesReturnDetailImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(SalesReturnDetailImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(SalesReturnDetailModelImpl salesReturnDetailModelImpl)
+    {
+        Object[] args = new Object[]{salesReturnDetailModelImpl.getDispatchOrderItemIndex()};
+        dummyFinderCache.putResult(_finderPathCountByDispatchOrderItemIndex, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByDispatchOrderItemIndex, args, salesReturnDetailModelImpl);
+    }
+
+
+    /**
+     * Creates a new sales return detail with the primary key. Does not add the sales
+     * return detail to the database.
+     *
+     * @param returnDetailIndex the primary key for the new sales return detail
+     * @return the new sales return detail
+     */
+    @Override
+    public SalesReturnDetail create(long returnDetailIndex)
+    {
+        SalesReturnDetail salesReturnDetail = new SalesReturnDetailImpl();
+        salesReturnDetail.setNew(true);
+        salesReturnDetail.setPrimaryKey(returnDetailIndex);
+        return salesReturnDetail;
+    }
+
+
+    /**
+     * Removes the sales return detail with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail that was removed
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    @Override
+    public SalesReturnDetail remove(long returnDetailIndex) throws NoSuchSalesReturnDetailException
+    {
+        return remove((Serializable) returnDetailIndex);
+    }
+
+
+    /**
+     * Removes the sales return detail with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the sales return detail
+     * @return the sales return detail that was removed
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    @Override
+    public SalesReturnDetail remove(Serializable primaryKey) throws NoSuchSalesReturnDetailException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SalesReturnDetail salesReturnDetail = (SalesReturnDetail) session.get(SalesReturnDetailImpl.class, primaryKey);
+            if (salesReturnDetail == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchSalesReturnDetailException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(salesReturnDetail);
+        }
+        catch (NoSuchSalesReturnDetailException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected SalesReturnDetail removeImpl(SalesReturnDetail salesReturnDetail)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(salesReturnDetail))
+            {
+                salesReturnDetail = (SalesReturnDetail) session.get(SalesReturnDetailImpl.class, salesReturnDetail.getPrimaryKeyObj());
+            }
+            if (salesReturnDetail != null)
+            {
+                session.delete(salesReturnDetail);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (salesReturnDetail != null)
+        {
+            clearCache(salesReturnDetail);
+        }
+        return salesReturnDetail;
+    }
+
+
+    @Override
+    public SalesReturnDetail updateImpl(SalesReturnDetail salesReturnDetail)
+    {
+        boolean isNew = salesReturnDetail.isNew();
+        if (!(salesReturnDetail instanceof SalesReturnDetailModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(salesReturnDetail.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(salesReturnDetail);
+                throw new IllegalArgumentException("Implement ModelWrapper in salesReturnDetail proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom SalesReturnDetail implementation " + salesReturnDetail.getClass());
+        }
+        SalesReturnDetailModelImpl salesReturnDetailModelImpl = (SalesReturnDetailModelImpl) salesReturnDetail;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(salesReturnDetail);
+            }
+            else
+            {
+                salesReturnDetail = (SalesReturnDetail) session.merge(salesReturnDetail);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(SalesReturnDetailImpl.class, salesReturnDetailModelImpl, false, true);
+        cacheUniqueFindersCache(salesReturnDetailModelImpl);
+        if (isNew)
+        {
+            salesReturnDetail.setNew(false);
+        }
+        salesReturnDetail.resetOriginalValues();
+        return salesReturnDetail;
+    }
+
+
+    /**
+     * Returns the sales return detail with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the sales return detail
+     * @return the sales return detail
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    @Override
+    public SalesReturnDetail findByPrimaryKey(Serializable primaryKey) throws NoSuchSalesReturnDetailException
+    {
+        SalesReturnDetail salesReturnDetail = fetchByPrimaryKey(primaryKey);
+        if (salesReturnDetail == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchSalesReturnDetailException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return salesReturnDetail;
+    }
+
+
+    /**
+     * Returns the sales return detail with the primary key or throws a
+     * <code>NoSuchSalesReturnDetailException</code> if it could not be found.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    @Override
+    public SalesReturnDetail findByPrimaryKey(long returnDetailIndex) throws NoSuchSalesReturnDetailException
+    {
+        return findByPrimaryKey((Serializable) returnDetailIndex);
+    }
+
+
+    /**
+     * Returns the sales return detail with the primary key or returns <code>null</code>
+     * if it could not be found.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail, or <code>null</code> if a sales return detail with
+     *         the primary key could not be found
+     */
+    @Override
+    public SalesReturnDetail fetchByPrimaryKey(long returnDetailIndex)
+    {
+        return fetchByPrimaryKey((Serializable) returnDetailIndex);
+    }
+
+
+    /**
+     * Returns all the sales return details.
+     *
+     * @return the sales return details
+     */
+    @Override
+    public List<SalesReturnDetail> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @return the range of sales return details
+     */
+    @Override
+    public List<SalesReturnDetail> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of sales return details
+     */
+    @Override
+    public List<SalesReturnDetail> findAll(int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of sales return details
+     */
+    @Override
+    public List<SalesReturnDetail> findAll(int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<SalesReturnDetail> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SalesReturnDetail>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_SALESRETURNDETAIL);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_SALESRETURNDETAIL;
+                sql = sql.concat(SalesReturnDetailModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<SalesReturnDetail>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the sales return details from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (SalesReturnDetail salesReturnDetail : findAll())
+        {
+            remove(salesReturnDetail);
+        }
+    }
+
+
+    /**
+     * Returns the number of sales return details.
+     *
+     * @return the number of sales return details
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_SALESRETURNDETAIL);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "returnDetailIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_SALESRETURNDETAIL;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return SalesReturnDetailModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the sales return detail persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new SalesReturnDetailModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchByDispatchOrderItemIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByDispatchOrderItemIndex",
+                new String[]{Long.class.getName()}, new String[]{"DispatchOrderItemIndex"}, true);
+        _finderPathCountByDispatchOrderItemIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByDispatchOrderItemIndex",
+                new String[]{Long.class.getName()}, new String[]{"DispatchOrderItemIndex"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(SalesReturnDetailImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = FOOPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_SALESRETURNDETAIL = "SELECT salesReturnDetail FROM SalesReturnDetail salesReturnDetail";
+    private static final String _SQL_SELECT_SALESRETURNDETAIL_WHERE = "SELECT salesReturnDetail FROM SalesReturnDetail salesReturnDetail WHERE ";
+    private static final String _SQL_COUNT_SALESRETURNDETAIL = "SELECT COUNT(salesReturnDetail) FROM SalesReturnDetail salesReturnDetail";
+    private static final String _SQL_COUNT_SALESRETURNDETAIL_WHERE = "SELECT COUNT(salesReturnDetail) FROM SalesReturnDetail salesReturnDetail WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "salesReturnDetail.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No SalesReturnDetail exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No SalesReturnDetail exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(SalesReturnDetailPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"dispatchOrderItemIndex", "reason", "remark", "refund"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class SalesReturnDetailModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            SalesReturnDetailModelImpl salesReturnDetailModelImpl = (SalesReturnDetailModelImpl) baseModel;
+            long columnBitmask = salesReturnDetailModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(salesReturnDetailModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= salesReturnDetailModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(salesReturnDetailModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return SalesReturnDetailImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return SalesReturnDetailTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(SalesReturnDetailModelImpl salesReturnDetailModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = salesReturnDetailModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = salesReturnDetailModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

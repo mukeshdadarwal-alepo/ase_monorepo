@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link AirtimeReversalsService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see AirtimeReversalsService
  * @generated
  */
-public class AirtimeReversalsServiceWrapper
-	implements AirtimeReversalsService,
-			   ServiceWrapper<AirtimeReversalsService> {
+public class AirtimeReversalsServiceWrapper implements AirtimeReversalsService, ServiceWrapper<AirtimeReversalsService>
+{
 
-	public AirtimeReversalsServiceWrapper(
-		AirtimeReversalsService airtimeReversalsService) {
+    public AirtimeReversalsServiceWrapper(AirtimeReversalsService airtimeReversalsService)
+    {
+        _airtimeReversalsService = airtimeReversalsService;
+    }
 
-		_airtimeReversalsService = airtimeReversalsService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _airtimeReversalsService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _airtimeReversalsService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public AirtimeReversalsService getWrappedService() {
-		return _airtimeReversalsService;
-	}
 
-	@Override
-	public void setWrappedService(
-		AirtimeReversalsService airtimeReversalsService) {
+    @Override
+    public AirtimeReversalsService getWrappedService()
+    {
+        return _airtimeReversalsService;
+    }
 
-		_airtimeReversalsService = airtimeReversalsService;
-	}
 
-	private AirtimeReversalsService _airtimeReversalsService;
+    @Override
+    public void setWrappedService(AirtimeReversalsService airtimeReversalsService)
+    {
+        _airtimeReversalsService = airtimeReversalsService;
+    }
 
+    private AirtimeReversalsService _airtimeReversalsService;
 }
