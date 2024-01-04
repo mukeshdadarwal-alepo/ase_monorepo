@@ -1,12 +1,12 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.BillingStatistics"/>
+
 
 <%
-	actionURL.setParameter("struts_action", "/ase/billingstatistics_action");
+	actionURL.setParameter("mvcPath", "/ase/billingstatistics_action");
 	actionURL.setParameter("ENTITY",BillingStatistics.class.getName());
-	renderURL.setParameter("struts_action", "/ase/billingstatistics_action");
+	renderURL.setParameter("mvcPath", "/ase/billingstatistics_action");
 	renderURL.setParameter("recId", "replaceRecId");
 %>
 
@@ -38,7 +38,10 @@
         table.billingstatistics.status"
      
 		queryId="BillingStatistics.list" 
-		entityClass="<%=BillingStatistics.class.getName()%>" 
+		entityClass="<%=BillingStatistics.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
     hidddenColumnsIndex="0"
 		deleteVisible="false" 
 		addVisible="false"	

@@ -1,20 +1,20 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '"></script>
-<script type="text/javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=9"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/advanced_search.js?t=9"></script>
 
 <%
     String userType = ParamUtil.get(request, "userType", "");
     String userIndex = ParamUtil.get(request, "userIndex", "");
     String proxyName = ParamUtil.get(request, "proxyName", "");
     String userId = ParamUtil.get(request, "userId", "");
-    PortletURL renderURL3 = renderResponse.createRenderURL();
+    PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     String strutsPath1 = "/ase/customerdetails_action";
-    renderURL3.setParameter("struts_action", strutsPath1);
+    renderURL3.setParameter("mvcPath", strutsPath1);
     renderURL3.setParameter("recId", userIndex);
     renderURL3.setParameter("CMD", "viewpage");
 %>
@@ -91,5 +91,4 @@
 	<input id="reset-button" TYPE="button"	value="Reset" onclick="doReset(oTableInvoices, 'searchInvoices'); doSearch(oTableInvoices, 'searchInvoices');"/>
 	<input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onClick="Liferay.Popup.close(this)">
 </form>
-
 

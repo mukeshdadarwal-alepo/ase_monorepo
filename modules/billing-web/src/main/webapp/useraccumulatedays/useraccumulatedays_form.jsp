@@ -1,5 +1,5 @@
 <jsp:directive.include file="../init.jsp" />
-<%@page import="com.alepo.se.crm.subscriber.model.Subscriber" %>
+
 
 <%
 	

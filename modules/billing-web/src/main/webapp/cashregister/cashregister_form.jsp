@@ -1,14 +1,14 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
+
 <%
 	final Log logger = LogFactoryUtil.getLog("CashRegister.jsp");
 	CashRegister cashRegister=null; 
 	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "recId", 0);
 	logger.info("cashRegisterIndex : "+cashRegisterIndex );
@@ -43,24 +43,24 @@
 	
 	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cashregisterledger_WAR_billing5231");
 	
-	PortletURL withdrawURL = renderResponse.createRenderURL();
-	withdrawURL.setParameter("struts_action", strutsActionPath);
+	PortletURL withdrawURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	withdrawURL.setParameter("mvcPath", strutsActionPath);
 	withdrawURL.setParameter("CMD", "withdraw");
 	withdrawURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	request.setAttribute("withdrawURL", withdrawURL);
 	
-	PortletURL changeStausURL = renderResponse.createActionURL();
+	PortletURL changeStausURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	changeStausURL.setWindowState(WindowState.NORMAL);
-	changeStausURL.setParameter("struts_action", strutsActionPath);
+	changeStausURL.setParameter("mvcPath", strutsActionPath);
 	changeStausURL.setParameter("ENTITY", CashRegister.class.getName());	
 	changeStausURL.setParameter("CMD", "updateCashRegister");
 	request.setAttribute("changeStausURL", changeStausURL);
 	long timeStamp=new Date().getTime();
 %>
-<link href="<%=ctxPath %>/html/cashregister/css/cashregister.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/cashregister/css/cashregister.css?t=<%=timeStamp %>" rel="stylesheet">
 <liferay-portlet:renderURL  varImpl="cashRegisterLedgerRenderURL" windowState="exclusive" plid="<%=plidValRewardStatement%>" 
 	portletName="cashregisterledger_WAR_billing5231">
-	<liferay-portlet:param name="struts_action" value="/ase/cashregisterledger_view" />
+	<liferay-portlet:param name="mvcPath" value="/ase/cashregisterledger_view" />
 	<liferay-portlet:param name="CMD" value="view"/>
 	<liferay-portlet:param name="cashRegisterIndex" value="<%=String.valueOf(cashRegisterIndex) %>"/>
 </liferay-portlet:renderURL >

@@ -1,5 +1,5 @@
 <jsp:directive.include file="../init.jsp" />
-<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+
 
 <%
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
@@ -7,8 +7,8 @@
 	String userId = ParamUtil.getString(request,"userId");
 	String userIndex = ParamUtil.getString(request,"userIndex");
 	long subscriberIndex = GetterUtil.getLong(userIndex,0);
-	PortletURL openPaymentAllocatationPopup = renderResponse.createRenderURL();
-  	openPaymentAllocatationPopup.setParameter("struts_action", "/ase/paymentlogs_action");
+	PortletURL openPaymentAllocatationPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+  	openPaymentAllocatationPopup.setParameter("mvcPath", "/ase/paymentlogs_action");
   	openPaymentAllocatationPopup.setParameter("CMD", "paymentAllocationPopup"); 
   	openPaymentAllocatationPopup.setWindowState(LiferayWindowState.EXCLUSIVE);
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
@@ -47,7 +47,7 @@
 		var downlading;
 			$.ajax({
 				type: 'POST',
-				url: '<%=ctxPath%>/html/paymentlogs/payments_popup.jsp',
+				url: '<%=ctxPath%>/paymentlogs/payments_popup.jsp',
 			//	async:   false,
 				dataType: 'json',
 				data: {"paymentIndex":pKey,"sendEmail":1,"userIndex":"<%=userIndex%>"},
@@ -110,7 +110,7 @@
 					$("#initerswitchstatus").html(" <span style='color:red; font-weight:bold'>Failed to query transaction Reference ["+transactionreference+"] </span>");
 				}
 				$.unblockUI();
-				oPayments.fnDraw(false);
+				oPayments.draw(false);
 			}, 
 			error: function(){
 				$("#initerswitchstatus").html("<span style='color:red; font-weight:bold'>Unable to connect to payment gateway for now!!, for transaction refrence: "+transactionreference+"</span>");
@@ -137,7 +137,7 @@
 		var downloading;
 		$.ajax({
 			type: "GET",
-			url: '<%=ctxPath%>/html/paymentlogs/payments_popup.jsp',
+			url: '<%=ctxPath%>/paymentlogs/payments_popup.jsp',
 		//	async:   false,
 			dataType: 'json',
 			data: {'paymentIndex':invoiceNumber},
@@ -149,7 +149,7 @@
 			{
 				if(data.downloadFilePath!=null&&data.downloadFilePath!='undefined'){
 					
-					popup("View Invoice",'<%=ctxPath%>/html/paymentlogs/download_invoice.jsp?downloadFile='+data.downloadFilePath);	
+					modalPopup("View Invoice",'<%=ctxPath%>/paymentlogs/download_invoice.jsp?downloadFile='+data.downloadFilePath);	
 				}
 				$(ele).html(downloading);
 			},
@@ -181,7 +181,7 @@
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			$('[name=table.users.userId]').val('<%=userId%>');
 			$('[name=table.users.userId]').attr('readonly', 'readonly');
-			oPayments.fnDraw(true);
+			oPayments.draw(true);
 		<%}%>
 	}
 	
@@ -202,7 +202,7 @@
 		{
 		  	var allocatePaymentUrl = '<%=openPaymentAllocatationPopup%>' +
 		        '&paymentIndex=' + paymentArray;
-			popup("Payment Allocations", allocatePaymentUrl);
+			modalPopup("Payment Allocations", allocatePaymentUrl);
 		}
 		else
 		  return false;
@@ -296,6 +296,9 @@
 	queryId="paymentLogs.list" 	
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="4,9,10,11,13,14,15,16,17,18,19,20,21,22,23,25" 
 	sortedColumnIndex="0"

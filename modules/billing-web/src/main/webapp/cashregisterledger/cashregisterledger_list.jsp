@@ -1,15 +1,15 @@
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.CashRegisterLedger"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
-<jsp:directive.page import= "java.util.Map"/>
- <jsp:directive.page import= "java.util.Map.Entry"/>
+
+
+
+
+
+
+
+ 
 <%
 	Long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex");
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
@@ -96,7 +96,10 @@
 	sortedColumnIndex="0"
     aaSorting='[[ 8, "desc" ]]'
 	languageKeyPrefix="CASHREGISTERLEDGER"
-	entityClass="<%=CashRegisterLedger.class.getName()%>" 
+	entityClass="<%=CashRegisterLedger.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 
@@ -111,7 +114,7 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-		var transactionValue=oObj.aData[2];
+		var transactionValue=row[2];
 		if(transactionValue>0){
 			return '<span style="color:green">'+transactionValue+'<span>';
 		}else{
@@ -119,6 +122,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		   return getPaymentMethod(oObj.aData[7]);
+		   return getPaymentMethod(row[7]);
 	</fnrender>
 </alepo-datatable:datatable>
