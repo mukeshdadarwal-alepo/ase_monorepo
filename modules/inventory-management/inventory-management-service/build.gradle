@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:inventory-management:inventory-management-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../inventory-management-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.inventory"
