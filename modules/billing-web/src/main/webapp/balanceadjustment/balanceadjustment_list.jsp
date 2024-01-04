@@ -61,7 +61,7 @@
    		 defaultDate="1"
    		 sortedColumnIndex="1"
 		 aaSorting="[[1,'asc']]"
-   		 popupWidthHeight = "500,500" 
+   		 popupWidthHeight = "550,550" 
    		 dataColumnToAddDefaultDateSerach="table.MANUALBILLING.CREATEDATE">
 
     <searchColumnCriterias columnName="table.USERCATEGORY.CONFIGVALUE">
