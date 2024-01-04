@@ -80,7 +80,8 @@ function OptionvalidateFields() {
 		}
 	}
 	
-	for(var i = 1; i <= 100; i++) {
+	count = $("#tableBankOperations tr.bankRow").length;
+	for(var i = 1; i <= count; i++) {
 
 		selectedValue = "";
 		categoryKey = "";
@@ -497,8 +498,13 @@ function setRatingTokens(isRatecutter)
 		{
 			var ratingTokenArray=ratingTokens[rateplan].split("=");
 			rateplan++;
-			$("#eventChargeLabel-"+rateplan+" option[text=" + ratingTokenArray[0] +"]").attr("selected","selected") ;
-			$("#ratePlanId-"+rateplan+" option[text=" + ratingTokenArray[1] +"]").attr("selected","selected") ;
+			$("#eventChargeLabel-" + rateplan + " option").filter(function() {
+				return $(this).text() == ratingTokenArray[0];
+			}).prop("selected", true);
+
+			$("#ratePlanId-" + rateplan + " option").filter(function() {
+				return $(this).text() == ratingTokenArray[1];
+			}).prop("selected", true);
 		}
 	}
 }
@@ -510,9 +516,15 @@ function setRateCutterTokens() {
       var servicesObj = ratingTokenJsonArray[chargeLabel];
       for (var service in servicesObj) {
          var RatePlanObj = servicesObj[service].RatePlan;
-         for (var i in RatePlanObj) {            
-            $("#eventChargeLabel-" + rateplan + " option[text=" + chargeLabel + "]").attr("selected", "selected");
-            $("#ratePlanId-" + rateplan + " option[text=" + RatePlanObj[i].Name + "]").attr("selected", "selected");
+         for (var i in RatePlanObj) {
+			$("#eventChargeLabel-" + rateplan + " option").filter(function() {
+				return $(this).text() == chargeLabel;
+			}).prop("selected", true);
+
+			$("#ratePlanId-" + rateplan + " option").filter(function() {
+				return $(this).text() == RatePlanObj[i].Name;
+			}).prop("selected", true);
+
             $("#priority-" + rateplan).val(RatePlanObj[i].Priority);
             rateplan++;
          }
@@ -526,7 +538,6 @@ function cloneServiceOptions(title,url)
 {
    if(OptionvalidateFields())
    {
-	  
-	   	modalPopup(title,url);
+		modalPopup(title,url,'400','400');
    }	
 }
