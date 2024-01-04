@@ -39,13 +39,87 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryTypeConfig", service = AopService.class)
 public class InventoryTypeConfigLocalServiceImpl extends InventoryTypeConfigLocalServiceBaseImpl
 {
+
+    public InventoryTypeConfig getConfigByInventoryTypeIndex(Long inventoryTypeIndex)
+    {
+        try
+        {
+            return inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
+
+
+    public DiscountPolicies getDiscountPolicyByInventoryTypeIndex(Long inventoryTypeIndex)
+    {
+        try
+        {
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            if (inventoryConfig == null)
+            {
+                return null;
+            }
+            DiscountPolicies discountPolicy = DiscountPoliciesLocalServiceUtil.getDiscountPolicies(inventoryConfig.getDiscountPolicyIndex());
+            if (discountPolicy.getType() == 0)
+            {
+                return discountPolicy;
+            }
+            return null;
+        }
+        catch (SystemException | PortalException e)
+        {
+            return null;
+        }
+    }
+
+
+    public TaxTypes getTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
+    {
+        try
+        {
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            if (inventoryConfig == null)
+            {
+                return null;
+            }
+            TaxTypes taxTypes = TaxTypesLocalServiceUtil.getTaxTypes(inventoryConfig.getGlobalTaxPolicyIndex());
+            return taxTypes;
+        }
+        catch (SystemException | PortalException e)
+        {
+            return null;
+        }
+    }
+
+
     /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.InventoryTypeConfigLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.InventoryTypeConfigLocalServiceUtil</code>
-     * .
+     * It returns the list of the state taxes on the Inventory Type
      */
+    public List<TaxTypes> getStateTaxTypesByInventoryTypeIndex(Long inventoryTypeIndex)
+    {
+        List<TaxTypes> taxTypesList = new ArrayList<TaxTypes>();
+        try
+        {
+            InventoryTypeConfig inventoryConfig = inventoryTypeConfigPersistence.fetchByinventoryTypeIndex(inventoryTypeIndex);
+            if (inventoryConfig == null)
+            {
+                return taxTypesList;
+            }
+            String[] stateTaxes = inventoryConfig.getStateTaxPolicyIndex().split(",");
+            for (String stateTaxIndex : stateTaxes)
+            {
+                if (!StringPool.BLANK.equals(stateTaxIndex))
+                {
+                    taxTypesList.add(TaxTypesLocalServiceUtil.getTaxTypes(Long.valueOf(stateTaxIndex)));
+                }
+            }
+        }
+        catch (SystemException | PortalException e)
+        {
+        }
+        return taxTypesList;
+    }
 }

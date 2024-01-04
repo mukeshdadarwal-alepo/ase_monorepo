@@ -39,12 +39,21 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesReturnDetail", service = AopService.class)
 public class SalesReturnDetailLocalServiceImpl extends SalesReturnDetailLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.SalesReturnDetailLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.SalesReturnDetailLocalServiceUtil</code>.
-     */
+
+    private static Log logger = LogFactoryUtil.getLog(SalesReturnDetailLocalServiceImpl.class);
+
+
+    public SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    {
+        SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil.createSalesReturnDetail(/* TODO: FIX PRIMARY KEY*/);
+        try
+        {
+            salesReturnDetail = salesReturnDetailPersistence.findByDispatchOrderItemIndex(dispatchOrderItemIndex);
+        }
+        catch (SystemException | NoSuchSalesReturnDetailException e)
+        {
+            logger.warn("SalesReturnDetail corresponding to dispatchOrderItemIndex" + dispatchOrderItemIndex + " not found");
+        }
+        return salesReturnDetail;
+    }
 }

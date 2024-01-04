@@ -38,12 +38,165 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryType", service = AopService.class)
 public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBaseImpl
 {
+
     /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.InventoryTypeLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil</code>.
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.InventoryTypeLocalService#getInventoryType(java.lang.
+     * String)
      */
+    public InventoryType getInventoryType(String inventoryTypeName) throws NoSuchInventoryTypeException, SystemException
+    {
+        try
+        {
+            DynamicQuery query = InventoryTypeLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("inventoryTypeName").eq(inventoryTypeName));
+            return (InventoryType) InventoryTypeLocalServiceUtil.dynamicQuery(query).get(0);
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.base.InventoryTypeLocalServiceBaseImpl#
+     * addInventoryType(com.alepo.product.ase.model.InventoryType)
+     */
+    @Override
+    public InventoryType addInventoryType(InventoryType inventoryType) throws SystemException
+    {
+        InventoryType addInventoryType = super.addInventoryType(inventoryType);
+        try
+        {
+            return getInventoryType(addInventoryType.getInventoryTypeName());
+        }
+        catch (NoSuchInventoryTypeException nex)
+        {
+            throw new SystemException(nex);
+        }
+    }
+
+
+    /**
+     * Deletes the inventory type with specified inventory type object if there is no
+     * inventory repository or service parameter associated with the inventory type.
+     *
+     * @param inventoryType the inventory type
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     */
+    public InventoryType deleteInventoryType(InventoryType inventoryType) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("inventoryType", inventoryType.getInventoryTypeName(), inventoryType);
+        inventoryTypePersistence.remove(inventoryType);
+    }
+
+
+    public List<InventoryType> getSaleableDevices() throws NoSuchInventoryTypeException, SystemException
+    {
+        try
+        {
+            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 3);
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    public List<InventoryType> getSaleableVouchers() throws NoSuchInventoryTypeException, SystemException
+    {
+        try
+        {
+            return inventoryTypePersistence.findByCategoryAndSubcategory(7, 4);
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    public List<InventoryType> getAllSaleableInventory() throws SystemException
+    {
+        try
+        {
+            List<InventoryType> saleableInventoryTypeList = inventoryTypePersistence.findByIsSaleable(true);
+            List<InventoryType> sortedList = ListUtil.sort(saleableInventoryTypeList, new Comparator<InventoryType>()
+            {
+
+                public int compare(InventoryType inventoryType1, InventoryType inventoryType2)
+                {
+                    return inventoryType1.compareTo(inventoryType2);
+                };
+            });
+            return sortedList;
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    /**
+     * This method returns all the inventoryTypes having same salable tags.
+     * 
+     * @param tagName
+     * @return
+     * @throws SystemException
+     */
+    public List<InventoryType> getAllInventoryBySalableTag(String tagName) throws SystemException
+    {
+        try
+        {
+            return inventoryTypePersistence.findBySaleableTag(tagName,true);
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    /**
+     * This method will return all the Salable Tags available in the Inventory Type.
+     */
+    public Set<String> getAllSaleableTags() throws SystemException
+    {
+        try
+        {
+            Set<String> tagList = new HashSet<String>();
+            List<InventoryType> getAllSellableList = getAllSaleableInventory();
+            for (Iterator<InventoryType> iterator = getAllSellableList.iterator(); iterator.hasNext();)
+            {
+                InventoryType inventoryType = (InventoryType) iterator.next();
+                tagList.add(inventoryType.getSaleableTag().toUpperCase());
+            }
+            return tagList;
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
+
+
+    public List<InventoryType> getByCategoryAndSubcategory(int category, int subCategory) throws NoSuchInventoryTypeException, SystemException
+    {
+        try
+        {
+            return inventoryTypePersistence.findByCategoryAndSubcategory(category, subCategory);
+        }
+        catch (Exception ex)
+        {
+            throw new SystemException(ex);
+        }
+    }
 }

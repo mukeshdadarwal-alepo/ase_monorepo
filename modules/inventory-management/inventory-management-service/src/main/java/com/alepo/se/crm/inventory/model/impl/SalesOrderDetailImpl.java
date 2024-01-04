@@ -27,14 +27,21 @@ package com.alepo.se.crm.inventory.model.impl;
 public class SalesOrderDetailImpl extends SalesOrderDetailBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a sales order detail
-     * model instance should use the {@link
-     * com.alepo.se.crm.inventory.model.SalesOrderDetail} interface instead.
-     */
     public SalesOrderDetailImpl()
     {
     }
-}
+
+
+    public String getInventoryTypeName()
+    {
+        try
+        {
+            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(this.getInventoryTypeIndex());
+            return inventoryType.getInventoryTypeName();
+        }
+        catch (PortalException | SystemException e)
+        {
+            return StringPool.BLANK;
+        }
+    }
+}

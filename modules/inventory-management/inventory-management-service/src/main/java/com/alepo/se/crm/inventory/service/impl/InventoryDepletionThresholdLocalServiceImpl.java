@@ -39,13 +39,53 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.InventoryDepletionThreshold", service = AopService.class)
 public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDepletionThresholdLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalService</
-     * code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.
-     * InventoryDepletionThresholdLocalServiceUtil</code>.
-     */
+
+    private static Log logger = LogFactoryUtil.getLog(InventoryDepletionThresholdLocalServiceImpl.class);
+
+
+    public InventoryDepletionThreshold getInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
+    {
+        InventoryDepletionThreshold inventoryDepletionThreshold = InventoryDepletionThresholdLocalServiceUtil.createInventoryDepletionThreshold(/* TODO: FIX PRIMARY KEY*/);
+        try
+        {
+            inventoryDepletionThreshold = inventoryDepletionThresholdPersistence.fetchByInventoryDepletionThreshold(affiliateIndex,
+                    inventoryTypeIndex);
+        }
+        catch (SystemException e)
+        {
+            logger.warn("InventoryDepletionThreshold corresponding to affiliateIndex" + affiliateIndex + " and inventoryTypeIndex"
+                    + inventoryTypeIndex + " not found");
+        }
+        return inventoryDepletionThreshold;
+    }
+
+
+    public List<InventoryDepletionThreshold> getByAffiliateIndex(long affiliateIndex)
+    {
+        List<InventoryDepletionThreshold> inventoryDepletionThreshold = new ArrayList<InventoryDepletionThreshold>();
+        try
+        {
+            return inventoryDepletionThresholdPersistence.findByInventoryDepletionThresholds(affiliateIndex);
+        }
+        catch (SystemException e)
+        {
+            logger.warn("InventoryDepletionThreshold corresponding to affiliateIndex" + affiliateIndex + " not found");
+        }
+        return inventoryDepletionThreshold;
+    }
+
+
+    @SuppressWarnings({"rawtypes"})
+    public Map<Long, Long> getDepletionThresholdList(long affiliateIndex)
+    {
+        Map<Long, Long> affliateInventoryTypeMap = new HashMap<Long, Long>();
+        List<InventoryDepletionThreshold> inventoryDepletionThresholds = getByAffiliateIndex(affiliateIndex);
+        for (Iterator iterator = inventoryDepletionThresholds.iterator(); iterator.hasNext(); )
+        {
+            InventoryDepletionThreshold inventoryDepletionThreshold = (InventoryDepletionThreshold) iterator.next();
+            affliateInventoryTypeMap.put(inventoryDepletionThreshold.getInventoryTypeIndex(),
+                    inventoryDepletionThreshold.getDepletionAlertThreshold());
+        }
+        return affliateInventoryTypeMap;
+    }
 }

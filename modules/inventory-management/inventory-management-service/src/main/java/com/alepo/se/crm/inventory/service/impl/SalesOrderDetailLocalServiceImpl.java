@@ -38,12 +38,43 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesOrderDetail", service = AopService.class)
 public class SalesOrderDetailLocalServiceImpl extends SalesOrderDetailLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.SalesOrderDetailLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil</code>.
-     */
+
+    public List<SalesOrderDetail> getUnDispatchedOrderDetailForSystemUser(Long affiliateIndex, Long systemUserIndex)
+    {
+        try
+        {
+            SalesOrder salesOrder = SalesOrderLocalServiceUtil.getUnDispatchedOrderByAffiliateAndSystemUser(affiliateIndex, systemUserIndex);
+            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrder.getSalesOrderIndex());
+        }
+        catch (NoSuchSalesOrderException | SystemException e)
+        {
+            return new ArrayList<SalesOrderDetail>();
+        }
+    }
+
+
+    public List<SalesOrderDetail> getSalesOrderDetailBySalesOrderIndex(Long salesOrderIndex)
+    {
+        try
+        {
+            return salesOrderDetailPersistence.findBySalesOrderIndex(salesOrderIndex);
+        }
+        catch (SystemException e)
+        {
+            return new ArrayList<SalesOrderDetail>();
+        }
+    }
+
+
+    public SalesOrderDetail getSalesOrderDetailBySalesOrderIndexAndSerialNumber(Long salesOrderIndex, String serialNumber)
+    {
+        try
+        {
+            return salesOrderDetailPersistence.findBySalesOrderIndexAndSerialNumber(salesOrderIndex, serialNumber);
+        }
+        catch (SystemException | NoSuchSalesOrderDetailException e)
+        {
+            return null;
+        }
+    }
 }

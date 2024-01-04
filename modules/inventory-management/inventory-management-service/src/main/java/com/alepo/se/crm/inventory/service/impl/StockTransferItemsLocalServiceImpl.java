@@ -39,12 +39,9 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferItems", service = AopService.class)
 public class StockTransferItemsLocalServiceImpl extends StockTransferItemsLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.StockTransferItemsLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.StockTransferItemsLocalServiceUtil</code>.
-     */
+
+    public List<StockTransferItems> getByTransferNoteIndex(long noteIndex) throws SystemException
+    {
+        return this.stockTransferItemsPersistence.findByNoteIndex(noteIndex);
+    }
 }

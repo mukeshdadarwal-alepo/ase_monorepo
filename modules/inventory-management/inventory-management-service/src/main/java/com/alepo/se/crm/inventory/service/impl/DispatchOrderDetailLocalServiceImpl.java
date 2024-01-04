@@ -39,13 +39,9 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.DispatchOrderDetail", service = AopService.class)
 public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.DispatchOrderDetailLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.DispatchOrderDetailLocalServiceUtil</code>
-     * .
-     */
+
+    public List<DispatchOrderDetail> getDispatchOrderDetails(long dispatchOrderIndex) throws SystemException
+    {
+        return dispatchOrderDetailPersistence.findByDispatchOrderIndex(dispatchOrderIndex);
+    }
 }

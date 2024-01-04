@@ -39,12 +39,16 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.StockTransferNotes", service = AopService.class)
 public class StockTransferNotesLocalServiceImpl extends StockTransferNotesLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
+
+    /**
+     * Returns the list of stock-transfer note for affiliates.
      *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.StockTransferNotesLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.StockTransferNotesLocalServiceUtil</code>.
+     * @param affiliateName the affiliate name
+     * @return the affiliate stocks
+     * @throws SystemException the system exception
      */
+    public List<StockTransferNotes> getAffiliateStocks(String affiliateName) throws SystemException
+    {
+        return this.stockTransferNotesPersistence.findByAffiliateStock(affiliateName);
+    }
 }

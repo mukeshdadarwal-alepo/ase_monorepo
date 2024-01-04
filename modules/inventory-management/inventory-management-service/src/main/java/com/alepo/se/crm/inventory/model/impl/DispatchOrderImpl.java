@@ -27,14 +27,44 @@ package com.alepo.se.crm.inventory.model.impl;
 public class DispatchOrderImpl extends DispatchOrderBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a dispatch order model
-     * instance should use the {@link com.alepo.se.crm.inventory.model.DispatchOrder}
-     * interface instead.
+    /**
+     * 
      */
+    private static final long serialVersionUID = 1L;
+    private static final Log logger = LogFactoryUtil.getLog(DispatchOrderImpl.class);
+
+
     public DispatchOrderImpl()
     {
     }
-}
+
+
+    public List<DispatchOrderDetail> getDispatchOrderDetail()
+    {
+        List<DispatchOrderDetail> dispatchList = new ArrayList<DispatchOrderDetail>();
+        try
+        {
+            dispatchList = DispatchOrderDetailLocalServiceUtil.getDispatchOrderDetails(this.getDispatchOrderIndex());
+        }
+        catch (SystemException e)
+        {
+            logger.warn("DispatchOrderDetail with dispatchOrderIndex = " + this.getDispatchOrderIndex() + " doesn't exist.");
+        }
+        return dispatchList;
+    }
+
+
+    public String getOrderProcessedBy()
+    {
+        String screenName = "";
+        try
+        {
+            screenName = UserLocalServiceUtil.getUser(this.getSystemUserIndex()).getScreenName();
+        }
+        catch (PortalException | SystemException e)
+        {
+            logger.warn("DispatchOrderDetail with dispatchOrderIndex = " + this.getDispatchOrderIndex() + " doesn't exist.");
+        }
+        return screenName;
+    }
+}

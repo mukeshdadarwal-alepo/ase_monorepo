@@ -38,12 +38,10 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.SalesOrder", service = AopService.class)
 public class SalesOrderLocalServiceImpl extends SalesOrderLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.SalesOrderLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil</code>.
-     */
+
+    public SalesOrder getUnDispatchedOrderByAffiliateAndSystemUser(Long affiliateIndex, Long systemUserIndex)
+            throws NoSuchSalesOrderException, SystemException
+    {
+        return salesOrderPersistence.findByAffiliateIndexSystemUserIndex(affiliateIndex, systemUserIndex, false);
+    }
 }

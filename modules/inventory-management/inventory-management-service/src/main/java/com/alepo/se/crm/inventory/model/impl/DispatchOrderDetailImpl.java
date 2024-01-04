@@ -27,14 +27,21 @@ package com.alepo.se.crm.inventory.model.impl;
 public class DispatchOrderDetailImpl extends DispatchOrderDetailBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a dispatch order
-     * detail model instance should use the {@link
-     * com.alepo.se.crm.inventory.model.DispatchOrderDetail} interface instead.
-     */
     public DispatchOrderDetailImpl()
     {
     }
-}
+
+
+    public String getInventoryTypeName()
+    {
+        try
+        {
+            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(this.getInventoryTypeIndex());
+            return inventoryType.getInventoryTypeName();
+        }
+        catch (PortalException | SystemException e)
+        {
+            return StringPool.BLANK;
+        }
+    }
+}

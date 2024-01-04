@@ -38,12 +38,12 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.inventory.model.AirtimeReversals", service = AopService.class)
 public class AirtimeReversalsLocalServiceImpl extends AirtimeReversalsLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.inventory.service.AirtimeReversalsLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.inventory.service.AirtimeReversalsLocalServiceUtil</code>.
-     */
+
+	public AirtimeReversals fetchBydispatchOrderDetailIndex(long index) {
+		try {
+			return airtimeReversalsPersistence.fetchBydispatchOrderDetailIndex(index);
+		} catch (SystemException e) {
+			return null;
+		}
+	}
 }
