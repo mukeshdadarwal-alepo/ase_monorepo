@@ -11,9 +11,23 @@
  */
 package com.alepo.se.crm.inventory.service.impl;
 
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.StockTransferPolicy;
+import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.StockTransferPolicyDetailLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.StockTransferPolicyLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.StockTransferPolicyDetailLocalServiceBaseImpl;
-
+import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.HashMap;
+import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 

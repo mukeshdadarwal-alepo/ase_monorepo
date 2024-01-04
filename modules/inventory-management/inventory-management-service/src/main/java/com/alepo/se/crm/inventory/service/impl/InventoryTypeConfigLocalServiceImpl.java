@@ -11,9 +11,17 @@
  */
 package com.alepo.se.crm.inventory.service.impl;
 
+import com.alepo.se.crm.inventory.model.InventoryTypeConfig;
 import com.alepo.se.crm.inventory.service.base.InventoryTypeConfigLocalServiceBaseImpl;
-
+import com.alepo.se.crm.pc.model.DiscountPolicies;
+import com.alepo.se.crm.pc.model.TaxTypes;
+import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.ArrayList;
 
 import org.osgi.service.component.annotations.Component;
 

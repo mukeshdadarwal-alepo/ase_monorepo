@@ -11,9 +11,11 @@
  */
 package com.alepo.se.crm.inventory.service.impl;
 
+import com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException;
+import com.alepo.se.crm.inventory.model.SalesOrder;
 import com.alepo.se.crm.inventory.service.base.SalesOrderLocalServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 

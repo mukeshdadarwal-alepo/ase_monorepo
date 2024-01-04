@@ -11,9 +11,21 @@
  */
 package com.alepo.se.crm.inventory.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.InventoryTypeLocalServiceBaseImpl;
-
+import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.ListUtil;
+
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
 

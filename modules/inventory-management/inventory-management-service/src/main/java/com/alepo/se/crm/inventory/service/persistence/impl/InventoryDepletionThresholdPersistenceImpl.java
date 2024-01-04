@@ -18,7 +18,6 @@ import com.alepo.se.crm.inventory.model.impl.InventoryDepletionThresholdImpl;
 import com.alepo.se.crm.inventory.model.impl.InventoryDepletionThresholdModelImpl;
 import com.alepo.se.crm.inventory.service.persistence.InventoryDepletionThresholdPersistence;
 import com.alepo.se.crm.inventory.service.persistence.impl.constants.FOOPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,9 +41,7 @@ import com.liferay.portal.kernel.util.SetUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;

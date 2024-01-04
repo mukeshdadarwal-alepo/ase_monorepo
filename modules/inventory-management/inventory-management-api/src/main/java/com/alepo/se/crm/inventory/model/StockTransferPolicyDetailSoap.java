@@ -14,7 +14,6 @@ package com.alepo.se.crm.inventory.model;
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 

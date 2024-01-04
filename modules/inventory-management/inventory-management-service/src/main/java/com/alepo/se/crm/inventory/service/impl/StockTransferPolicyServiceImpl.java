@@ -12,7 +12,6 @@
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.service.base.StockTransferPolicyServiceBaseImpl;
-
 import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;

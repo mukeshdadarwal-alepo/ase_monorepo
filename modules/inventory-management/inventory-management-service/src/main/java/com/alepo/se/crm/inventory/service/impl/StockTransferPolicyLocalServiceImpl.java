@@ -11,9 +11,15 @@
  */
 package com.alepo.se.crm.inventory.service.impl;
 
+import com.alepo.se.crm.inventory.model.StockTransferPolicy;
+import com.alepo.se.crm.inventory.service.StockTransferPolicyLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.StockTransferPolicyLocalServiceBaseImpl;
-
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
 

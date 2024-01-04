@@ -13,7 +13,6 @@ package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchStockTransferItemsException;
 import com.alepo.se.crm.inventory.model.StockTransferItems;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

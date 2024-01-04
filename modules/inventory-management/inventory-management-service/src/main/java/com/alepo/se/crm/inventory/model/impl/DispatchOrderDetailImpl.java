@@ -11,6 +11,11 @@
  */
 package com.alepo.se.crm.inventory.model.impl;
 
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
 /**
  * The extended model implementation for the DispatchOrderDetail service. Represents a row
  * in the &quot;DispatchOrderDetail&quot; database table, with each column mapped to a

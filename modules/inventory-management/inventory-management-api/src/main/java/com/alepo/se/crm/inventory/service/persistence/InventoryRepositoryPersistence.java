@@ -13,7 +13,6 @@ package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Date;
