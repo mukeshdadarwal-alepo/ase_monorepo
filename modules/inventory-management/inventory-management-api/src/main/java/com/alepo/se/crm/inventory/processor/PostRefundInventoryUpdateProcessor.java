@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
 {
 

@@ -12,6 +12,7 @@ import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;

@@ -30,6 +30,7 @@ import java.io.File;
  * generates transfer notes.
  */
 @SuppressWarnings("serial")
+@Component(service = RequestProcessorAbstract.class)
 public class GenerateTransferNotePreProcessor extends RequestProcessor
 {
 
@@ -48,7 +49,7 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override

@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class SalesOrderDeleteProcessor extends RequestProcessorAbstract
 {
 

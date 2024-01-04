@@ -15,7 +15,6 @@
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryDepletionThreshold;
-
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;

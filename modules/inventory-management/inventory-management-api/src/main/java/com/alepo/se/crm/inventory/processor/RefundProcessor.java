@@ -24,6 +24,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class RefundProcessor extends RequestProcessorAbstract
 {
 

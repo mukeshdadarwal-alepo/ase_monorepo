@@ -39,6 +39,7 @@ import org.apache.commons.lang.StringUtils;
  *
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class InventoryRepositoryProcessor extends RequestProcessor
 {
 
@@ -69,7 +70,7 @@ public class InventoryRepositoryProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com .alepo .delegate.handler.DelegateContext)
+     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com .alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -93,7 +94,7 @@ public class InventoryRepositoryProcessor extends RequestProcessor
                 {
                     paramaterName = "inventoryItem";
                 }
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(InventoryRepository.class)
+                DynamicQuery query = InventoryRepositoryLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName(paramaterName).eq(ctx.getValue(paramater)));
                 List<Object> inventoryList = InventoryRepositoryLocalServiceUtil.dynamicQuery(query);
                 if (inventoryList.size() > 0)

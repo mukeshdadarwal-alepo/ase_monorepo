@@ -27,6 +27,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class ReturnInventoryProcessor extends RequestProcessorAbstract
 {
 

@@ -36,7 +36,6 @@ import com.alepo.se.crm.inventory.service.persistence.StockTransferNoteDetailPer
 import com.alepo.se.crm.inventory.service.persistence.StockTransferNotesPersistence;
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPersistence;
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyPersistence;
-
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;

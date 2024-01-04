@@ -21,7 +21,6 @@ import com.alepo.se.crm.inventory.model.impl.InventoryRepositoryImpl;
 import com.alepo.se.crm.inventory.model.impl.InventoryRepositoryModelImpl;
 import com.alepo.se.crm.inventory.service.persistence.InventoryRepositoryPersistence;
 import com.alepo.se.crm.inventory.service.persistence.impl.constants.FOOPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -45,11 +44,8 @@ import com.liferay.portal.kernel.util.SetUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.sql.Timestamp;
-
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;

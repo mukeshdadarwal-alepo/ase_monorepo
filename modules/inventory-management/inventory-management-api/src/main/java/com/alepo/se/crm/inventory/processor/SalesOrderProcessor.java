@@ -24,6 +24,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class SalesOrderProcessor extends RequestProcessorAbstract
 {
 

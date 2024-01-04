@@ -37,6 +37,7 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class InventoryTransferProcessor manages inventory transfer movement from one location to another.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class RejectInventoryTransferProcessor extends RequestProcessor
 {
 
@@ -58,7 +59,7 @@ public class RejectInventoryTransferProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

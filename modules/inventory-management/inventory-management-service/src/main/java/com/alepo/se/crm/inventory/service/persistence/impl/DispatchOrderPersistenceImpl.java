@@ -21,7 +21,6 @@ import com.alepo.se.crm.inventory.model.impl.DispatchOrderImpl;
 import com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl;
 import com.alepo.se.crm.inventory.service.persistence.DispatchOrderPersistence;
 import com.alepo.se.crm.inventory.service.persistence.impl.constants.FOOPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,7 +41,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

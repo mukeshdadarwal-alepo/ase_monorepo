@@ -53,6 +53,7 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+@Component(service = RequestProcessorAbstract.class)
 public class DispatchOrderProcessor extends RequestProcessorAbstract
 {
 
