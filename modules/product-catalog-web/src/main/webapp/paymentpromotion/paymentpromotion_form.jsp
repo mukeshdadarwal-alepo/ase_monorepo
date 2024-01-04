@@ -4,12 +4,13 @@
 
 
 <jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
+<%@page import="java.text.DateFormat"%>
+<%@page import="java.text.SimpleDateFormat"%>
+ <jsp:directive.page import="com.alepo.se.crm.pc.model.PaymentPromotionPolicy" /> 
+<jsp:directive.page import=" com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil" />
+<jsp:directive.page import="com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail" />
+<jsp:directive.page import="com.alepo.se.crm.pc.service.PaymentPromotionPolicyDetailLocalServiceUtil" />
+<jsp:directive.page import="com.alepo.se.crm.pc.model.impl.PaymentPromotionPolicyImpl" />
 
 <%
 
@@ -28,8 +29,7 @@
 	String sd = ""; 
 	String ed = "";
 	DateFormat df=new SimpleDateFormat(AjaxHelper.getAlepoDateFormat());
-	String strutsActionPath = "/ase/paymentpromotion_action";
-	actionURL.setParameter("mvcPath", strutsActionPath);
+	actionURL.setParameter("mvcPath", "/paymentpromotion/paymentpromotion_form.jsp");
 	actionURL.setParameter("ENTITY", PaymentPromotionPolicy.class.getName());
 	PaymentPromotionPolicy paymentPromotionPolicy = null;
 	PaymentPromotionPolicyDetail paymentPromotionPolicyDetail = null;
@@ -43,7 +43,7 @@
 	{
 		actionURL.setParameter("CMD", "addPaymentPromotion");
 		actionURL.setParameter("generatePrimaryKey", "true");
-		paymentPromotionPolicy = PaymentPromotionPolicyLocalServiceUtil.createPaymentPromotionPolicy(/* TODO: FIX PRIMARY KEY*/);
+		paymentPromotionPolicy = PaymentPromotionPolicyLocalServiceUtil.createPaymentPromotionPolicy(0L);
 	} 
 	else
 	{
@@ -65,18 +65,18 @@
 				rowTemplateStr += "<tr id='newRow'>"
 									+ "<td><label>For</label></td>"
 									+ "<td><label>"+currencySymbol+"</label></td>"
-									+ "<td><input type='text' name='minAmount' class='dynamicInput' style='width:70px' value='"+policyDetails.getMinAmount() +"'></td>"
+									+ "<td><input type='text' name='minAmount' class='form-control dynamicInput '  value='"+policyDetails.getMinAmount() +"'></td>"
 									+ "<td><label>to &nbsp"+currencySymbol+"</label></td>"
-									+ "<td><input type='text' name='maxAmount' class='dynamicInput' style='width:70px' value='"+ policyDetails.getMaxAmount()+"'></td>"
+									+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput '  value='"+ policyDetails.getMaxAmount()+"'></td>"
 									+ "<td><label> = </label></td>"
-									+ "<td><input type='text' name='cashbackAmount' class='dynamicInput' style='width:70px' value='"+ policyDetails.getCashback() +"'></td>"
+									+ "<td><input type='text' name='cashbackAmount' class='form-control dynamicInput '  value='"+ policyDetails.getCashback() +"'></td>"
 									+ "<td>"
-									+ "<select name='cashbackType' style='width:80px'>"
+									+ "<select name='cashbackType' class='form-control' >"
 									+ "<option value='1' "+ selected1 +">Flat</option>"
 									+ "<option value='2' "+ selected2 +">Percent</option>"
 									+ "</select></td>"
-									+ "<td><img src='/wintersky-theme/images/ase/plus.png' name='addNewRow' onclick='addnew()'></td>"
-									+ "<td><img src='/wintersky-theme/images/ase/minus.png' name='removerow' onclick='removeRow(this)'><input type='hidden' name='promotionDetailIndex' value='"+ policyDetails.getPromotionDetailIndex() +"'></td>"
+									+ "<td><i class='fa-solid fa-circle-plus' name='addNewRow' onclick='addnew()'></i></td>"
+									+ "<td><i class='fa-solid fa-circle-minus' name='removerow' onclick='removeRow(this)'></i><input type='hidden' name='promotionDetailIndex' value='"+ policyDetails.getPromotionDetailIndex() +"'></td>"
 									+ "</tr>";	
 			}
 		}
@@ -87,9 +87,9 @@
 				rowTemplateStr += "<tr>" 
 									+ "<td><label style='display:block; text-align:center'>"+lblForEvery+"</label></td>"
 									+ "<td><label>"+currencySymbol+"</label></td>"
-									+ "<td><input type='text' name='amountForReawardPoint' class='dynamicInput' style='width:70px' value='"+ policyDetails.getMinAmount() +"'/></td>"
+									+ "<td><input type='text' name='amountForReawardPoint' class=' form-control dynamicInput' style='width:70px' value='"+ policyDetails.getMinAmount() +"'/></td>"
 									+ "<td><label style='display:block; text-align:center'>"+lblGive+"</label></td>" 
-									+ "<td><input type='text' name='rewardPoint' class='dynamicInput' style='width:70px' value='"+ policyDetails.getRewardPoints() +"'/> </td> "
+									+ "<td><input type='text' name='rewardPoint' class='form-control dynamicInput' style='width:70px' value='"+ policyDetails.getRewardPoints() +"'/> </td> "
 									+ "<td><label style='display:inline-block'>"+lblRewardPoints+"</label><input type='hidden' name='promotionDetailIndex' value='"+ policyDetails.getPromotionDetailIndex() +"'></td>" 
 									+ "</tr>";
 			}
@@ -99,7 +99,7 @@
 	
 	
 	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	createURL.setParameter("mvcPath",strutsActionPath);
+	createURL.setParameter("mvcPath","/paymentpromotion/paymentpromotion_view.jsp");
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
 	
@@ -129,45 +129,45 @@ var cashBackEle;
 	}
 
 	function addRowRewardPoints() {
-		var rowTemplate = "<tr>" 
-							+ "<td><label style='display:block; text-align:center'>"+"<%=lblForEvery%>"+" <font color='red'>*</font></label></td>"
-							+ "<td><label>"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><input type='text' name='amountForReawardPoint' class='dynamicInput' style='width:70px'/></td>"
-							+ "<td><label style='display:block; text-align:center'>"+"<%=lblGive%>"+" <font color='red'>*</font></label></td>" 
-							+ "<td><input type='text' name='rewardPoint' class='dynamicInput' style='width:70px'/> </td> "
-							+ "<td><label style='display:inline-block'>"+"<%=lblRewardPoints%>"+"</label><input type='hidden' name='promotionDetailIndex' value='0'></td>" 
-							+ "</tr>";
+		var rowTemplate = "<div class='mt-3 row pt-3 px-4 flex-nowrap'><tr>" 
+							+ "<td><label class='mr-1 pt-1' >"+"<%=lblForEvery%>"+" <font color='red'>*</font></label></td>"
+							+ "<td><label class='mr-2 pt-1'>"+"<%=currencySymbol%>"+"</label></td>"
+							+ "<td><input type='text' name='amountForReawardPoint' class='mr-3 form-control dynamicInput custom-width-70'/></td>"
+							+ "<td><label class='mr-2 pt-1'>"+"<%=lblGive%>"+" <font color='red'>*</font></label></td>" 
+							+ "<td><input type='text' name='rewardPoint' class='mr-3 form-control dynamicInput custom-width-70' /> </td> "
+							+ "<td><label class='mr-2 pt-1'>"+"<%=lblRewardPoints%>"+"</label><input type='hidden' name='promotionDetailIndex' value='0'></td>" 
+							+ "</tr></div>";
 		$("#paymentPromotionDetailTable").append(rowTemplate);
 	}
 
 	function addRowCashback() {
-		var rowTemplate = "<thead><tr>"
+		var rowTemplate = "<table class='table-responsive'><thead style='text-align-last: center;' ><tr>"
 							+ "<td></td>"
 							+ "<td></td>"
-							+ "<td><label style='display:block; text-align:center; width:70px'>"+"<%=lblMin%>"+" <font color='red'>*</font></label></td>"
+							+ "<td><label >"+"<%=lblMin%>"+" <font color='red'>*</font></label></td>"
 							+ "<td></td>"
-							+ "<td> <label style='display:block; text-align:center; width:70px'> "+"<%=lblMax%>"+" <font color='red'>*</font></label></td>"
+							+ "<td> <label> "+"<%=lblMax%>"+" <font color='red'>*</font></label></td>"
 							+ "<td></td>"
-							+ "<td> <label style='display:block; text-align:center; width:70px'> "+"<%=lblCashBack%>"+" <font color='red'>*</font></label></td>"
-							+ "<td> <label style='display:block;` text-align:center; width:70px'> "+"<%=lblType%>"+"</label></td>"
+							+ "<td> <label > "+"<%=lblCashBack%>"+" <font color='red'>*</font></label></td>"
+							+ "<td> <label  > "+"<%=lblType%>"+"</label></td>"
 							+ "<td></td>"
 							+ "</tr></thead>"
 							+ "<tbody id='paymentPromotionTypeBody'><tr>"
 							+ "<td><label>"+"<%=lblFor%>"+"</label></td>"
 							+ "<td><label>"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><input type='text' name='minAmount' class='dynamicInput' style='width:70px'></td>"
+							+ "<td><input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label>to &nbsp"+"<%=currencySymbol%>"+"</label></td>"
-							+ "<td><input type='text' name='maxAmount' class='dynamicInput' style='width:70px'></td>"
+							+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label> = </label></td>"
-							+ "<td><input type='text' name='cashbackAmount' class='dynamicInput' style='width:70px'></td>"
+							+ "<td><input type='text' name='cashbackAmount' class='form-control  dynamicInput' style='width:5rem;' ></td>"
 							+ "<td>"
-							+ "<select id='cashbackType' name='cashbackType' style='width:80px'>"
+							+ "<select id='cashbackType' name='cashbackType' class='form-control' style='width:5.625rem;'>"
 							+ "<option value='1'>Flat</option>"
 							+ "<option value='2'>Percent</option>"
 							+ "</select></td>"
-							+ "<td><img src='/wintersky-theme/images/ase/plus.png' name='addNewRow' onclick='addnew()'></td>"
+							+ "<td><i class='fa-solid fa-circle-plus' name='addNewRow' onclick='addnew()'></i></td>"
 							+ "<input type='hidden' class='cashbackType' name='cashback' value='1'><input type='hidden' name='promotionDetailIndex' value='0'></td>"
-							+ "</tr></tbody>";
+							+ "</tr></tbody></table>";
 		$("#paymentPromotionDetailTable").append(rowTemplate);
 	}
 
@@ -177,18 +177,18 @@ var cashBackEle;
 						"<tr id='newRow'>"
 						+ "<td><label>"+"<%=lblFor%>"+"</label></td>"
 						+ "<td><label>"+"<%=currencySymbol%>"+"</label></td>"
-						+ "<td><input type='text' name='minAmount' class='dynamicInput' style='width:70px'></td>"
+						+ "<td><input type='text' name='minAmount'  class='dynamicInput form-control' style='width:4.375rem;' ></td>"
 						+ "<td><label>to &nbsp"+"<%=currencySymbol%>"+"</label></td>"
-						+ "<td><input type='text' name='maxAmount' class='dynamicInput' style='width:70px'></td>"
+						+ "<td><input type='text' name='maxAmount' class='dynamicInput form-control' style='width:4.375rem;' ></td>"
 						+ "<td><label> = </label></td>"
-						+ "<td><input type='text' name='cashbackAmount' class='dynamicInput' style='width:70px'></td>"
+						+ "<td><input type='text' name='cashbackAmount' class='dynamicInput form-control ' style='width:5rem;' ></td>"
 						+ "<td>"
-						+ "<select name='cashbackType' style='width:80px'>"
+						+ "<select name='cashbackType' class='form-control' style='width:5.625rem;' >"
 						+ "<option value='1'>Flat</option>"
 						+ "<option value='2'>Percent</option>"
 						+ "</select></td>"
-						+ "<td><img src='/wintersky-theme/images/ase/plus.png' name='addNewRow' onclick='addnew()'></td>"
-						+ "<td><img src='/wintersky-theme/images/ase/minus.png' name='removerow' onclick='removeRow(this)'><input type='hidden' name='promotionDetailIndex' value='0'></td>"
+						+ "<td><i class='fa-solid fa-circle-plus' name='addNewRow' onclick='addnew()' ></i></td>"
+						+ "<td><i class='fa-solid fa-circle-minus' name='removerow' onclick='removeRow(this)'></i><input type='hidden' name='promotionDetailIndex' value='0'></td>"
 						+ "</tr>");
 	}
 
@@ -210,12 +210,9 @@ var cashBackEle;
 		
 		$( ".datePicker" ).datepicker({
 			showButtonPanel: true,
-			showOn: "both",
 			changeMonth: true,
 			changeYear: true,
-	        buttonImage: "/wintersky-theme/images/ase/calendar.png",
-	        dateFormat: "dd-MM-yy",
-	        buttonImageOnly: true
+	        dateFormat: "dd-MM-yy"
 		});
 		jQuery('#paymentPromotionDetailTable').dataTable(
 	    {
@@ -286,6 +283,7 @@ var cashBackEle;
 	}
 	function renderURLfun(){
 		var url ='<%= createURL%>';
+		console.log(url);
 		return location.href=url
 	}
 	
@@ -355,113 +353,118 @@ var cashBackEle;
 	    		}
 	    	});
 	    }
+	   
 	    return returnVal;
 	}
 	function isEmpty(val){
 		return (val === undefined || val == null || val.length <= 0) ? true : false;
 	}
 </script>
-<form id="paymentPromotion-general-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
-	<div>
-		<fieldset>
-			<legend>
-				<alepo-core:message key="PAYMENT_PROMOTION" />
-			</legend>
-			<table class="taglib-search-iterator">
-				<alepo-core:tr>
-					<alepo-core:td align="right">
-						<label><alepo-core:message key="PAYMENT_MODE" /><font color="red">*</font></label>
-					</alepo-core:td>
-					<alepo-core:td>	
-						<input type="hidden" name="promotionIndex" value='${paymentPromotionPolicy.promotionIndex}'/>	
-						<alepo-core:select style="width: 200px;" name="paymentMethod" id="paymentMethod" class="required">
-							<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
-								<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
-					   		</c:forEach>
-						</alepo-core:select> 
-					</alepo-core:td>
-					<alepo-core:td align="right">
-						<label><alepo-core:message key="AVAILABLE_FROM" /></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:input type="text" name="availableFrom" readonly="readonly"  id="availableFrom" style="width:190px;" class="datePicker " value='<%= sd %>'></alepo-core:input>
-					</alepo-core:td>
-				</alepo-core:tr>
-				<alepo-core:tr>
-					<alepo-core:td align="right">
-						<label><alepo-core:message key="PROMOTION_DESCRIPTION" /></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:textarea name="Description" maxlength="512" maxchars="512" cols="10" rows="1" style="width:190px;" value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
-					</alepo-core:td>
-					<alepo-core:td align="right">
-						<label><alepo-core:message key="AVAILABLE_UNTIL" /></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:input type="text" name="availableUpto" readonly="readonly" id="availableUpto" style="width:190px;" class="datePicker " value='<%= ed %>'></alepo-core:input>
-					</alepo-core:td>
-				</alepo-core:tr>
 
-				<alepo-core:tr>
-					<alepo-core:td align="right">
-						<label><alepo-core:message key="PROMOTION_TYPE" /><font color="red">*</font></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<alepo-core:select style="width:200px;" name="promotionType" class="required" id="promotionType" onchange="selectedOption()">
-							<option value="">Select One</option>
-							<option value="1" ${paymentPromotionPolicy.promotionType==1 ?'selected':'' }>Cashback</option>
-							<option value="2" ${paymentPromotionPolicy.promotionType==2 ?'selected':'' }>Reward Points</option>
-						</alepo-core:select>
-					</alepo-core:td>
-					<alepo-core:td>&nbsp;</alepo-core:td>
-					<alepo-core:td>&nbsp;</alepo-core:td>
-				</alepo-core:tr>
+<alepo-core:div class="card">
+<form id="paymentPromotion-general-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
+        	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="PAYMENT_PROMOTION"/></h4>
+				<alepo-core:div class="alepo-card-body border-bottom card-border-color">
+					<alepo-core:div class="taglib-search-iterator row px-4">
+					
+						<alepo-core:div class="col-md-6 pb-2 ">
+							<input type="hidden" name="promotionIndex" value='${paymentPromotionPolicy.promotionIndex}'/>	
+							<alepo-core:div class="row pb-2">
+								<label><alepo-core:message key="PAYMENT_MODE" /><font color="red">*</font></label>
+							</alepo-core:div>
+							
+							<alepo-core:div class="row pb-2">
+							
+								<alepo-core:select  name="paymentMethod" id="paymentMethod" class="required">
+									<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
+										<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
+									</c:forEach>
+								</alepo-core:select> 
+								
+							</alepo-core:div>
+							
+							<alepo-core:div class="row pb-2">
+								<label><alepo-core:message key="PROMOTION_DESCRIPTION" /></label>
+							</alepo-core:div>
+
+							<alepo-core:div class="row pb-2">
+								<alepo-core:textarea name="Description" maxlength="512" maxchars="512"  value='<%=paymentPromotionPolicy.getDescription() %>'><%=paymentPromotionPolicy.getDescription() %></alepo-core:textarea>
+							</alepo-core:div>
+
+					
+							<alepo-core:div class="row pb-2" >
+							<label><alepo-core:message key="PROMOTION_TYPE" /><font color="red">*</font></label>
+						</alepo-core:div>
+						
+						<alepo-core:div class="row pb-4">
+							<alepo-core:select  name="promotionType" class="required" id="promotionType" onchange="selectedOption()">
+								<option value="">Select One</option>
+								<option value="1" ${paymentPromotionPolicy.promotionType==1 ?'selected':'' }>Cashback</option>
+								<option value="2" ${paymentPromotionPolicy.promotionType==2 ?'selected':'' }>Reward Points</option>
+							</alepo-core:select>
+						</alepo-core:div>
+						
+						</alepo-core:div>
+						
+						<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row pb-2" >
+							<label><alepo-core:message key="AVAILABLE_UNTIL" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row pb-2">
+							<alepo-core:input type="text" name="availableUpto" readonly="readonly" id="availableUpto"  class="datePicker " value='<%= ed %>'></alepo-core:input>
+						</alepo-core:div>
+						<alepo-core:div class="row pb-2" >
+							<label><alepo-core:message key="AVAILABLE_FROM" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row pb-2">
+							<alepo-core:input type="text" name="availableFrom" readonly="readonly"  id="availableFrom"  class="datePicker " value='<%= sd %>'></alepo-core:input>
+						</alepo-core:div>
+						<alepo-core:div class="row pt-2">
+						
+						<%-- <alepo-core:div class="col-md-6 pb-2"> --%>
+								<alepo-core:div id="paymentPromotionDetailTable" class="taglib-search-iterator">
+								<%
+									if(recordId == 0)
+									{
+										%>
+											<alepo-core:div id="paymentPromotionTypeBody">
+											
+											
+											</alepo-core:div>
+										<%
+									}else if(paymentPromotionPolicy.getPromotionType() == 1){
+										
+										%>
+										
+											<alepo-core:div>
+												<thead>
+													<alepo-core:div>
+														<tr>
+															<th></th>
+															<th></th>
+															<th><label style='display:block; text-align:center; width:70px'> Min </label></th>
+															<th></th>
+															<th><label style='display:block; text-align:center; width:70px'> Max </label></th>
+															<th></th>
+															<th><label style='display:block; text-align:center; width:70px'> Cashback </label></th>
+															<th><label class='ml-3' style='display:block; text-align:center; width:70px'> Type </label></th>
+															<th></th>
+														</tr>
+													</alepo-core:div>
+												</thead>
+											</alepo-core:div>
+								<%
+									}
+								%>
+						</alepo-core:div>
+					</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+					
 				
-				
-				<alepo-core:tr>
-					<alepo-core:td>
-						<label></label>
-					</alepo-core:td>
-					<alepo-core:td align="left" colspan="3" border="1">
-							<table id="paymentPromotionDetailTable" class="taglib-search-iterator" style="width:30px;">
-							<%
-								if(recordId == 0)
-								{
-									%>
-										<tbody id="paymentPromotionTypeBody">
-										</tbody>
-									<%
-								}else if(paymentPromotionPolicy.getPromotionType() == 1){
-									
-									%>
-									
-										<thead>
-											<tr>
-												<th></th>
-												<th></th>
-												<th><label style='display:block; text-align:center; width:70px'> Min </label></th>
-												<th></th>
-												<th><label style='display:block; text-align:center; width:70px'> Max </label></th>
-												<th></th>
-												<th><label style='display:block; text-align:center; width:70px'> Cashback </label></th>
-												<th><label style='display:block; text-align:center; width:70px'> Type </label></th>
-												<th></th>
-											</tr>
-										</thead>
-							<%
-								}
-							%>
-								<tbody id="paymentPromotionTypeBody">
-								</tbody>
-							</table>
-					</alepo-core:td>
-				</alepo-core:tr>
-				
-				</table>
-				
-			<br />
-			<hr>
-			<div class="actions">
+			</alepo-core:div>
+		
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				<%
 					if (recordId == 0) {
 				%>
@@ -475,7 +478,8 @@ var cashBackEle;
 					}
 				%>
 				<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="renderURLfun();" />
-			</div>
-		</fieldset>
-	</div>
+			</alepo-core:div>
+
+	
 </form>
+</alepo-core:div>
