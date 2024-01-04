@@ -3,10 +3,12 @@
  */
 package com.alepo.se.crm.inventory.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 /**
  * The class InventoryErrorKeys provides information on inventory error codes along with the error messages.
  */
-public class InventoryErrorKeys extends BasicErrorCodes
+public interface InventoryErrorKeys extends BasicErrorCodes
 {
 
     /** The Constant KEY_INVENTORY_STATUS. */

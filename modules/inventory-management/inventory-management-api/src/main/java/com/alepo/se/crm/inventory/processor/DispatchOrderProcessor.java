@@ -30,11 +30,12 @@ import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.json.JSONArrayImpl;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -111,7 +112,7 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
         Double totalAmount = dispatchOrder.getTotalPayable();
         try
         {
-            JSONArray paymethodArray = new JSONArrayImpl(ctx.getValue("paymentMethod").toString());
+            JSONArray paymethodArray = JSONFactoryUtil.createJSONArray(ctx.getValue("paymentMethod").toString());
             double totalPaidAmount = 0;
             Double returnAmount = 0d;
             for (int i = 0; i < paymethodArray.length(); i++)
@@ -204,16 +205,16 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
         dispatchOrder.setCustomerName(GetterUtil.getString((String) ctx.getValue("customerName"), ""));
         dispatchOrder.setDispatchDate(ContextHelperUtil.getContextDate());
         Map<String, String> paymentMethodMap = ConfUtil.getInstance().getKeyValues("[paymentmethods]", "admin.conf");
-        JSONArray paymentMethodArray = new JSONArrayImpl();
+        JSONArray paymentMethodArray = JSONFactoryUtil.createJSONArray();
         try
         {
-            paymentMethodArray = new JSONArrayImpl(ctx.getValue("paymentMethod").toString());
+            paymentMethodArray = JSONFactoryUtil.createJSONArray(ctx.getValue("paymentMethod").toString());
         }
         catch (JSONException e)
         {
             throw new AlepoRollBackException(BasicErrorCodes.KEY_FAILED, e.getMessage());
         }
-        JSONArray modifiedPaymentMethodArray = new JSONArrayImpl();
+        JSONArray modifiedPaymentMethodArray = JSONFactoryUtil.createJSONArray();
         for (int i = 0; i < paymentMethodArray.length(); i++)
         {
             JSONObject jsonObject = paymentMethodArray.getJSONObject(i);
