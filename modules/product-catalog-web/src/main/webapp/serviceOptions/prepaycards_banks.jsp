@@ -437,7 +437,8 @@
 	
 	function addNewRow(){
 		if(<%=querysList.size()%> == 0){
-		var currentRow=$("#tableBankOperations tr.bankRow").length;		
+		var currentRow=$("#tableBankOperations tr.bankRow").length;
+		currentRow=currentRow+1;		
 		var rowTemplate = "<tr class='bankRow'>"
 							+"<td><select id='bankType"+currentRow+"' onchange=onChangeBankType('bankType"+currentRow+"','creditBank"+currentRow+"','creditLimitBank"+currentRow+"','bankValidity"+currentRow+"','rollOverRule"+currentRow+"','rolloverpoliciesindex"+currentRow+"'); class='form-control bankType"+currentRow+" noRepeatValue' style='width: 150px;'><option value='0' selected='selected'></option>"+"<% BankTypes bankTypesObj1 = null;for(Object obj : bankTypeList) { String bankName = "";bankTypesObj1 = (BankTypes)obj;if(bankTypesObj1.getIsExternalBank() == 1) {bankName = bankTypesObj1.getBankName() + " (External)";} else {bankName = bankTypesObj1.getBankName();}%><option value='"+"<%=bankTypesObj1.getBankTypeIndex() %>'><%=bankName %></option>"+"<% 	} %></select></td>"
 							+"<td align='center'><input type='checkbox' name='creditBank"+currentRow+"' onclick=chkUnlimited('creditBank"+currentRow+"','creditLimitBank"+currentRow+"','rollOverRule"+currentRow+"'); class='creditBank"+currentRow+"' /></td>"
@@ -464,7 +465,7 @@
 			
 		function deleteNewRow(row){
 			var currentRows=$("#tableBankOperations tr.bankRow").length;			
-			if((currentRows-1 > <%=rowcountvalue%>) || <%=querysList.size()%>==0){
+			if((currentRows > <%=rowcountvalue%>) || <%=querysList.size()%>==0){
 			var d = row.parentNode.parentNode.rowIndex;
 			document.getElementById('tableBankOperations').deleteRow(d);
 			document.getElementById('tableBankOperations').deleteRow(d-1);
@@ -481,7 +482,7 @@
 <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
 	<legend><label><liferay-ui:message key="SERVICE_ALLOWANCES" /></label></legend>
 	<table id="tableBankOperations" width="80%">
-		<tr class="bankRow">
+		<tr>
 			<td style="font-weight: bold">
 				<liferay-ui:message key="BANK_NAME" />
 			</td>
@@ -799,7 +800,7 @@
 			</td>
 			<td>
 				<input type="hidden" style="width: 80px;" size="10" class="numberStringandcolon" maxchars="250"  id="rollOverRule<%=i%>" name="rollOverRule<%=i%>" value="0"/>
-				<select style="width: 80px;" id="rolloverpoliciesindex<%=i%>" name="rolloverpoliciesindex<%=i%>">
+				<select style="width: 120px;" id="rolloverpoliciesindex<%=i%>" name="rolloverpoliciesindex<%=i%>">
 					<option value="0">--NONE--</option>
 				</select> 
 			</td>
