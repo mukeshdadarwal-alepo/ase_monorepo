@@ -1,31 +1,31 @@
-<%@page import="com.alepo.product.ase.NoSuchCashRegisterException"%>
-<jsp:directive.page isELIgnored="false" />
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl" />
+
 <jsp:directive.page
-	import="com.liferay.portal.service.LayoutLocalServiceUtil" />
+	import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil" />
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.CashRegister" />
-<jsp:directive.page import="com.alepo.product.ase.service.CashRegisterLocalServiceUtil" />
+
+
+
 
 
 <%
     		String strutsPath = "/ase/cashregister_view";
-			PortletURL editURL = renderResponse.createRenderURL();
-			editURL.setParameter("struts_action", strutsPath);
+			PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+			editURL.setParameter("mvcPath", strutsPath);
 			editURL.setParameter("CMD", "form");
 			editURL.setParameter("Index", "recId_value");
 
-			PortletURL assignURL = renderResponse.createRenderURL();
-			assignURL.setParameter("struts_action", strutsPath);
+			PortletURL assignURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+			assignURL.setParameter("mvcPath", strutsPath);
 			assignURL.setParameter("CMD", "assign");
 			assignURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 			request.setAttribute("assignURL", assignURL);
 
-			PortletURL withdrawURL = renderResponse.createRenderURL();
-			withdrawURL.setParameter("struts_action", strutsPath);
+			PortletURL withdrawURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+			withdrawURL.setParameter("mvcPath", strutsPath);
 			withdrawURL.setParameter("CMD", "withdraw");
 			withdrawURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 			request.setAttribute("withdrawURL", withdrawURL);
@@ -96,41 +96,43 @@
 	languageKeyPrefix="CASHREGISTER"
 	sortedColumnIndex="0"
 	aaSorting='[[ 0, "asc" ]]'
-	entityClass="<%=CashRegister.class.getName()%>" 
+	entityClass="<%=CashRegister.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	addVisible="<%=addVisible %>"
 	deleteVisible="true"
 	showUpdateLink="true" 
 	addUpdateWithPopup="false" deleteCMD="deleteCashRegister">
 	<fnrender columnIndex="2"> 
-		return withDrawMoney(oObj.aData[0],oObj.aData[2]); 
+		return withDrawMoney(row[0],row[2]); 
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		if(oObj.aData[6]==0){
+		if(row[6]==0){
 			return 'Closed';
 		}else{
 			return 'Open'; 
 		}
 	</fnrender>
 	<fnrender columnIndex="3">
-		if(oObj.aData[3]!=0){
-			return oObj.aData[3]; 
+		if(row[3]!=0){
+			return row[3]; 
 		} else{
 			return ''; 
 		}
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		if(oObj.aData[6]==1 || oObj.aData[6]=='Open')
+		if(row[6]==1 || row[6]=='Open')
 		{
 			return '-';	
 		}
-		return '<a href="javascript: ;;" onClick="assignPopup('+ oObj.aData[0] +');">Assign To</a>'; 
+		return '<a href="javascript: ;;" onClick="assignPopup('+ row[0] +');">Assign To</a>'; 
 	</fnrender>
 	<fnrender columnIndex="8">
 		var disabled=''; 
-		if(oObj.aData[3]!=0 || oObj.aData[6]==1 || oObj.aData[6]=='Open'){
+		if(row[3]!=0 || row[6]==1 || row[6]=='Open'){
 			disabled='disabled';
 		} 
-		return '<input '+disabled+' type="checkbox" onclick="checkAllRev();" value="'+ oObj.aData[0] +'" name="deleteItem" title="Assigned & Open cash Register cant be deleted">'; 
+		return '<input '+disabled+' type="checkbox" onclick="checkAllRev();" value="'+ row[0] +'" name="deleteItem" title="Assigned & Open cash Register cant be deleted">'; 
 	</fnrender>
 </alepo-datatable:datatable>
-

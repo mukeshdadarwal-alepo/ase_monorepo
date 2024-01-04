@@ -1,13 +1,13 @@
-<%@page import="java.text.DecimalFormat"%>
-<%@page import="java.text.NumberFormat"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
+
 
 <alepo-datatable:datatable tableIdentifier="oTableFinancialTransactions"	
 	datatableColumns="
@@ -27,6 +27,9 @@
 	queryId="ASE.FINANCIALTRANSACTIONS.LIST"
 	languageKeyPrefix="FINANCIALTRANSACTIONS"
 	entityClass="<%=FinancialTransactions.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,6"
 	addVisible="false"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
@@ -39,7 +42,7 @@
     </searchColumnValues>
     
     <fnrender columnIndex="5">
-     	if(oObj.aData[5] == 1){
+     	if(row[5] == 1){
      		return "Debit";
      	}else{
      		return "Credit";

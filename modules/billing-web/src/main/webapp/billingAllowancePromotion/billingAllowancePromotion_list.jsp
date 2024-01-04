@@ -1,5 +1,5 @@
 <jsp:directive. include file="../init.jsp" />
-<%@page import="com.alepo.se.crm.subscriber.model.BillingAllowancePromotion" %>
+
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBillingLogs"	
@@ -18,6 +18,9 @@
 	queryId="billingAllowancePromotion.list" 	
 	languageKeyPrefix="BILLINGALLOWANCEPROMOTION"
 	entityClass="<%=BillingAllowancePromotion.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0"  
 	addVisible="false" 

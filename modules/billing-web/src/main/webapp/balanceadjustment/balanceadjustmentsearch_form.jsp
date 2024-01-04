@@ -1,7 +1,7 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.ParamUtil"/>
-<jsp:directive.page import= "org.apache.axis.utils.StringUtils"/>
+
+
+
 
 
 <%
@@ -50,7 +50,7 @@
 		if (formReq != null && formReq.length > 0 ) {
 			$("#userId").val('<%=userId%>');
 		}
-		oTableManulaBillingStatement.fnDraw(true);
+		oTableManulaBillingStatement.draw(true);
 	}
 </script>
 

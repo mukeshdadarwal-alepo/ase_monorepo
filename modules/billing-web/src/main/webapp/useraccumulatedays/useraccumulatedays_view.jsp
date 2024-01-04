@@ -1,4 +1,4 @@
-<%@page import="com.liferay.portal.kernel.util.PortalUtil" %>
+
 <% 
 	request.getSession().setAttribute("USERNAME","");
 	String url=PortalUtil.getCurrentURL(request);

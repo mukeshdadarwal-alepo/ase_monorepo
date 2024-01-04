@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="org.apache.commons.lang.StringUtils" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	actionURL.setParameter("struts_action", "/ase/transferredinvoices_action");
+	actionURL.setParameter("mvcPath", "/ase/transferredinvoices_action");
 
 	boolean isFrom360 = GetterUtil.getBoolean(request.getParameter("from360"), false);
 	String userId = "";

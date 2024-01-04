@@ -1,13 +1,13 @@
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import= "com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.CashRegisterLedger"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
+
+
+
+
+
+
 <%
 	
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
@@ -46,13 +46,16 @@
 	hidddenColumnsIndex="0,6,7,9" 
 	sortedColumnIndex="1"
 	languageKeyPrefix="CASHREGISTERVERIFICATION"
-	entityClass="<%=CashRegisterLedger.class.getName()%>" 
+	entityClass="<%=CashRegisterLedger.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
 	<fnrender columnIndex="6"> 
-		var isVerified=oObj.aData[6];
+		var isVerified=row[6];
 		if(isVerified=='1')
 		{
 			return "Yes";

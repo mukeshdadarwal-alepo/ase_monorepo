@@ -1,4 +1,4 @@
-<%@page import="java.io.File"%>
+
 <jsp:directive.include file="../init.jsp" />
 
 <%
