@@ -12,11 +12,14 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * @author KailasChougule
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class PlanContractAssociationProcessor extends RequestProcessorAbstract
 {
 

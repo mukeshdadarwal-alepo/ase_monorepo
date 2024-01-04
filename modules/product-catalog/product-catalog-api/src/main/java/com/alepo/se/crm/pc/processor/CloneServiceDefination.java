@@ -17,12 +17,15 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The class CloneServiceDefinition extends a request processor class to clone the service
  * parameters.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class CloneServiceDefination extends RequestProcessorAbstract
 {
 
