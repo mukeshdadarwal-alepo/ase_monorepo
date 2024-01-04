@@ -1,24 +1,24 @@
-<%@page import="com.liferay.portal.kernel.util.HtmlUtil"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page  import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page  import="com.liferay.portlet.PortletURLFactoryUtil"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
+
+
+
+
+
+
+
+
+
 <%
 	String strutsPath="/ase/stocktransfer_view";
-	PortletURL deleteStockPolicy = renderResponse.createActionURL();
+	PortletURL deleteStockPolicy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	deleteStockPolicy.setParameter("CMD", "deleteStockTransferPolicy");
-	deleteStockPolicy.setParameter("struts_action", strutsPath);
+	deleteStockPolicy.setParameter("mvcPath", strutsPath);
 	deleteStockPolicy.setParameter("primaryKey", "primaryKey_val");
 
 	long affiliateIndex=GetterUtil.getLong((String) request.getParameter("affiliateIndex"), 0);
@@ -30,28 +30,28 @@
   String queryUserFilter="affiliateIndex="+affiliateIndex+",policyIndex="+policyIndex+",airtimeReversalPolicyIndex="+airtimeReversalPolicyIndex;
 	List<StockTransferPolicy> stockTransferList = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyByAffiliate(affiliateIndex);
 
-	renderURL.setParameter("struts_action", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	renderURL.setParameter("affiliateIndex", affiliateIndex+"");
 	renderURL.setParameter("requestType", "type");
-	PortletURL renderURL1 = renderResponse.createRenderURL();
-	renderURL1.setParameter("struts_action", "/ase/airtimereversalpolicy_action");
+	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
 	renderURL1.setWindowState(LiferayWindowState.NORMAL);
 	renderURL1.setParameter("CMD", "edit");
 	renderURL1.setParameter("policyIndex", "policyIndex_Val");
 	renderURL1.setParameter("affiliateIndex", affiliateIndex+"");
 	renderURL1.setParameter("requestType", "type");
  
-  PortletURL actionURL1 =renderResponse.createActionURL();
-	actionURL1.setParameter("struts_action", "/ase/airtimereversalpolicy_action"); 
+  PortletURL actionURL1 =PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action"); 
 	actionURL1.setParameter("CMD", "deleteAirtimereversalpolicy"); 
 	actionURL1.setParameter("ENTITY", AirTimeReversalPolicy.class.getName());
 	String url = actionURL1.toString();
   url = url.replace("affiliate-overriden-sale-policy","airtime-reversal-policy");
 	url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement5231","airtimereversalpolicy_WAR_resellermanagement5231");
  
-  ResourceURL resourceURL = renderResponse.createResourceURL();
+  ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("queryId", "AFFILIATEPOLICY.LIST");
 %>
@@ -63,7 +63,7 @@ function goToAffiliateAccountPageUrl()
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
 		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("struts_action","/ase/affiliates_view");
+		url.setParameter("mvcPath","/ase/affiliates_view");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");
@@ -201,10 +201,10 @@ function deleteAirtimeReversalPolicy(element){
 								{"sName" : "table.t1.affiliateIndex", "bVisible": false, "bSortable": false, "aTargets": [4]},
                 {"sName" : "override", "bVisible": true, "bSortable": false, "aTargets": [5],
 										"fnRender": function ( oObj ) {										
-										      if(oObj.aData[4] === '0')
-	                    	      return createLink(oObj.aData[0],oObj.aData[2],oObj.aData[1],"Override");
+										      if(row[4] === '0')
+	                    	      return createLink(row[0],row[2],row[1],"Override");
     	                    else
-	                  		        return createLink(oObj.aData[0],oObj.aData[2],oObj.aData[1],"update");
+	                  		        return createLink(row[0],row[2],row[1],"update");
 										}
                 }
 				     		]

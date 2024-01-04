@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp"/>
 
 <table class="taglib-search-iterator">
@@ -48,4 +48,3 @@
 		</alepo-core:td>
 	</alepo-core:tr>
 </table>
-

@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../init.jsp"%>
 <%
     String eleSelector=ParamUtil.getString(request, "affiliateELE");
@@ -27,9 +27,12 @@ jQuery(document).ready(function() {
 		table.affiliates.affiliateName"
 	queryId="<%=affiliateQuery%>" 	
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>

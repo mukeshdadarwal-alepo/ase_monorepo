@@ -1,5 +1,26 @@
 package com.alepo.se.crm.inventory.web;
 
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.crm.inventory.model.DispatchOrder;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.model.SalesOrder;
+import com.alepo.se.crm.inventory.model.SalesOrderDetail;
+import com.alepo.se.crm.inventory.model.SalesReturn;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.DispatchOrderLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.struts.model.ActionMapping;
+
 import java.io.File;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -13,38 +34,16 @@ import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionMapping;
-
-import com.alepo.action.GenericAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.DispatchOrder;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.model.SalesOrder;
-import com.alepo.product.ase.model.SalesOrderDetail;
-import com.alepo.product.ase.model.SalesReturn;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.DispatchOrderLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.alepo.product.ase.service.SalesOrderDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SalesOrderLocalServiceUtil;
-import com.alepo.product.ase.service.SalesReturnLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
-public class DispatchInvoiceAction extends GenericAction
+
+public class DispatchInvoiceAction extends GenericPortlet
 {
 
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(ActionRequest, PortletURL,
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL,
      * Class)
      */
     @Override
@@ -132,7 +131,7 @@ public class DispatchInvoiceAction extends GenericAction
 
 
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+    public void serveResource( ResourceRequest actionRequest,
             ResourceResponse actionResponse) throws Exception
     {
         Map<String, Object> overriderRequest = new HashMap<String, Object>();

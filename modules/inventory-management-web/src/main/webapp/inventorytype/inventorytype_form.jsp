@@ -1,20 +1,20 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="org.apache.axis.utils.StringUtils"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.log.LogFactoryUtil"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.impl.InventoryTypeImpl"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.InventoryType"/>
+
+
+
 
 <%
     Map<String, String> categories = ConfUtil.getConfiguration("admin", "", "InventoryCategories");
     Map<String, String> subcategories = ConfUtil.getConfiguration("admin", "", "InventorySubCategories");
 	String isAutoAccept = ConfUtil.get("IsInventoryTypeAutoAccept");
     String recId = (String) request.getParameter("recId");
-    InventoryType inventoryType = new InventoryTypeImpl();
+    InventoryType inventoryType = InventoryTypeLocalServiceUtil.createInventoryType(/* TODO: FIX PRIMARY KEY*/);
     inventoryType.setTotalCapacity(1);
     inventoryType.setInventoryTypeIndex(0L);
 	inventoryType.setIsAutoAccept(isAutoAccept.equals("1")?true:false);
@@ -35,16 +35,16 @@
     request.setAttribute("showSaleableTag", showSaleableTag);
 %>
 <portlet:actionURL var="updateURL">
-    <portlet:param name="struts_action" value="/ase/inventorytype_action" />
+    <portlet:param name="mvcPath" value="/ase/inventorytype_action" />
     <portlet:param name="CMD" value="updateInventoryTypes" />
-    <portlet:param name="ENTITY" value="com.alepo.product.ase.model.InventoryType" />
+    <portlet:param name="ENTITY" value="com.alepo.se.crm.inventory.model.InventoryType" />
 </portlet:actionURL>
 
 
 <portlet:actionURL var="createURL">
-    <portlet:param name="struts_action" value="/ase/inventorytype_action" />
+    <portlet:param name="mvcPath" value="/ase/inventorytype_action" />
     <portlet:param name="CMD" value="addInventoryTypes" />
-    <portlet:param name="ENTITY" value="com.alepo.product.ase.model.InventoryType" />
+    <portlet:param name="ENTITY" value="com.alepo.se.crm.inventory.model.InventoryType" />
     <portlet:param name="generatePrimaryKey" value="true" />
 </portlet:actionURL>
 

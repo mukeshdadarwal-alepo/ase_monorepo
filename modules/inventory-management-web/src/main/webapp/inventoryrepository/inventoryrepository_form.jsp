@@ -1,35 +1,35 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.service.UserLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.text.SimpleDateFormat"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.DateUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryRepository"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@include file="../init.jsp"%>
-<script type="text/javascript" src="/inventory-management-5.2.3.1/html/js/inventoryrepository.js?t=<%=new Date()%>">
+<script type="text/javascript" src="/inventory-management-5.2.3.1/js/inventoryrepository.js?t=<%=new Date()%>">
 </script>
 
 <%
     String mode = request.getParameter("CMD");
     Map<String, String[]> result = new HashMap<String, String[]>();
     int resultCount = 0;
-	String struts_action="/ase/inventoryrepository_action";
-    PortletURL renderURL2 = renderResponse.createRenderURL();
-    actionURL.setParameter("struts_action", struts_action);
+	String mvcPath="/ase/inventoryrepository_action";
+    PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    actionURL.setParameter("mvcPath", mvcPath);
     actionURL.setParameter("CMD", "addInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
     
-    PortletURL actionInvURL = renderResponse.createActionURL();
+    PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     actionInvURL.setParameter("CMD", "inventoryview");
-    actionInvURL.setParameter("struts_action", struts_action);
+    actionInvURL.setParameter("mvcPath", mvcPath);
     List<InventoryType> inventoryTypeList = InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount());
     request.setAttribute("inventoryTypeList",inventoryTypeList);
     request.setAttribute("states",SystemConfigurationsLocalServiceUtil.getConfiguration("admin","InventoryStatus"));
@@ -402,7 +402,7 @@ jQuery(document).ready(function() {
 		$("#search-list-panel").show();
 		$("#content-panel").html("");
 		$("#content-panel").hide();
-		oTable.fnDraw(false);
+		oTable.draw(false);
 	}
 	function onSuccessExecute(){
 		resetInventoryForm();

@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.util.PropsUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.WindowState"%>
-<script type="text/javascript" src="<%=ctxPath%>/html/js/custom.js"></script>
+
+
+
+
+
+
+
+<script type="text/javascript" src="<%=ctxPath%>/js/custom.js"></script>
 <%
 WindowState state = renderRequest.getWindowState();
 if (state != null && state.toString().equals(LiferayWindowState.POP_UP.toString())){%>
@@ -63,7 +63,7 @@ if (state != null && state.toString().equals(LiferayWindowState.POP_UP.toString(
 	function getAutoPromoCode(){
 		if($('#autoPromoCode').is(':checked')){
 			$.ajax({
-				url:  '<%=ctxPath%>/html/voucherpromotions/getAutoPromoCode.jsp',
+				url:  '<%=ctxPath%>/voucherpromotions/getAutoPromoCode.jsp',
 				type: 'POST', 
 				dataType: 'json',
 				beforeSend: function(){

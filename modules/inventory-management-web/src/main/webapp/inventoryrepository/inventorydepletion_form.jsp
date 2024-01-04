@@ -1,16 +1,16 @@
-<jsp:directive.page isELIgnored="false" />
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryDepletionThresholdLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType" />
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryDepletionThreshold" />
-<jsp:directive.page import="java.util.Map" />
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
+
+
+
+
+
+
+
+
 <%
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
-	InventoryDepletionThreshold inventoryDepletionThreshold = new InventoryDepletionThresholdImpl();
+	InventoryDepletionThreshold inventoryDepletionThreshold = InventoryDepletionThresholdLocalServiceUtil.createInventoryDepletionThreshold(/* TODO: FIX PRIMARY KEY*/);
 	inventoryDepletionThreshold.setInventoryTypeIndex(0L);
 	if (recordId>0)
 	{
@@ -39,11 +39,11 @@
 %>
 
 <portlet:actionURL var="createURL">
-	<portlet:param name="struts_action"
+	<portlet:param name="mvcPath"
 		value="/ase/inventoryrepository_action" />
 	<portlet:param name="CMD" value="addInventoryDepletionThreshold" />
 	<portlet:param name="ENTITY"
-		value="com.alepo.product.ase.model.InventoryDepletionThreshold" />
+		value="com.alepo.se.crm.inventory.model.InventoryDepletionThreshold" />
 	<portlet:param name="generatePrimaryKey" value="true" />
 </portlet:actionURL>
 

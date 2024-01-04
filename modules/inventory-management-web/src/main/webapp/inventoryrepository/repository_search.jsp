@@ -1,18 +1,18 @@
 
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page	import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="java.util.ArrayList"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@ page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil" %>
+
+
+
+
+
+
+
+
+
+
+
+
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryType"%>
+
 
 <%@ include file="../init.jsp" %>
 <%
@@ -22,15 +22,15 @@ Map<String,String> subcategories =  ConfUtil.getConfiguration("admin", "", "Inve
 Map<String,String> states =  ConfUtil.getConfiguration("admin", "", "InventoryStatus");
 logger.info("states >>"+states.size());
 
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#searchInventoryRepository #locationCheckInput");
 		
 %>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 
 <script type="text/javascript">
 var optionMap = new Array();	
@@ -286,7 +286,7 @@ optionMap['<%=key%>'] = optionArray;
 	<br />
 	<hr>
 	<br />
-	<input class="search-button"  TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTable.fnDraw(true);"/>
-	<input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchInventoryRepository');oTable.fnDraw(true);"/> 
-	<input class="search-button" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onclick="oTable.fnDraw(true);"/>
+	<input class="search-button"  TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTable.draw(true);"/>
+	<input class="reset-button" TYPE="button" 	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchInventoryRepository');oTable.draw(true);"/> 
+	<input class="search-button" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onclick="oTable.draw(true);"/>
 </form>

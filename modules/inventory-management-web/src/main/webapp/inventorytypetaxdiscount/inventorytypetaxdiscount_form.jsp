@@ -1,9 +1,9 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.InventoryType"/>
+
+
+
+
 <%
 	List<TaxTypes> taxTypesList = TaxTypesLocalServiceUtil.getTaxTypeses(0, TaxTypesLocalServiceUtil.getTaxTypesesCount());
 	List<DiscountPolicies> discountPoliciesList = DiscountPoliciesLocalServiceUtil.getActiveDiscountPolicies();	
@@ -11,17 +11,17 @@
 	request.setAttribute("discountPoliciesList",discountPoliciesList);
 
 	long recordId = GetterUtil.getLong(request.getParameter("recId"),0L);
-	InventoryTypeConfig inventoryTypeConfig = new InventoryTypeConfigImpl();
+	InventoryTypeConfig inventoryTypeConfig = InventoryTypeConfigLocalServiceUtil.createInventoryTypeConfig(/* TODO: FIX PRIMARY KEY*/);
 	inventoryTypeConfig.setInventoryTypeIndex(0L);
 	boolean taxTypesListFlag = false;
 	String statetaxPolicies = "";
 	long globaltaxPolicies =0L;
 	
-	String struts_actions = "/ase/inventorytypetaxdiscount_action";
-    actionURL.setParameter("struts_action", struts_actions);
+	String mvcPaths = "/ase/inventorytypetaxdiscount_action";
+    actionURL.setParameter("mvcPath", mvcPaths);
 	
 	
-	renderURL.setParameter("struts_action", struts_actions);
+	renderURL.setParameter("mvcPath", mvcPaths);
 	renderURL.setParameter("CMD", "view");
 	if (recordId>0)
 	{
@@ -46,7 +46,7 @@
     String mode = request.getParameter("CMD");
     Map<String, String[]> result = new HashMap<String, String[]>();
     int resultCount = 0;
-	String struts_action="/ase/inventorytypetaxdiscount_action";
+	String mvcPath="/ase/inventorytypetaxdiscount_action";
 
 	
 

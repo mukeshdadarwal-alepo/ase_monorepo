@@ -1,10 +1,10 @@
-<%@page import="javax.portlet.WindowState"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.DispatchOrder"%>
-<%@page import="com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil"%>
+
+
+
+
+
+
+
 <script>
 	var affiliateName='<%=affiliateName%>';
 	jQuery(document).ready(function() {
@@ -34,7 +34,7 @@
 				var ele=$('#searchresult');
 				$.ajax({
 					type: "GET",
-					url: ctxPath+'/html/inventorysale/search_result.jsp',
+					url: ctxPath+'/inventorysale/search_result.jsp',
 					//async:   false,
 					dataType: 'html',
 					data: {'serialNumber':serialNumber,"affiliateName":affiliateName},
@@ -88,7 +88,7 @@
 	String pName = "dispatchorder_WAR_inventorymanagement5231";
 	PortletURL returnRenderURL1 = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	returnRenderURL1.setWindowState(WindowState.NORMAL);
-	returnRenderURL1.setParameter("struts_action", "/ase/dispatchorder_action");
+	returnRenderURL1.setParameter("mvcPath", "/ase/dispatchorder_action");
 	returnRenderURL1.setParameter("CMD", "view");
 %>
 <div>

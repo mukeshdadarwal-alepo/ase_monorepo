@@ -1,21 +1,21 @@
-<%@page import="com.liferay.portal.kernel.util.HtmlUtil"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.ArrayList"/>
+
+
+
+
+
 
 <%
 	String strutsPath="/ase/stocktransfer_view";
-	PortletURL generateStockNote = renderResponse.createActionURL();
+	PortletURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	generateStockNote.setParameter("struts_action", strutsPath);
+	generateStockNote.setParameter("mvcPath", strutsPath);
 	
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
@@ -29,7 +29,7 @@
 	}
 	StringBuilder searchColumns = new StringBuilder("table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME");
 	
-	renderURL.setParameter("struts_action", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	
@@ -62,13 +62,15 @@
   languageKeyPrefix="STOCKTRANSFERPOLICY"
   addUpdateWithPopup="false"
   entityClass="<%=StockTransferPolicy.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
   addVisible="true"
   deleteVisible="true"
   hidddenColumnsIndex="0,3,4" deleteCMD="deleteStockTransferPolicy">
   <fnrender columnIndex="1"> 
-  return createLink(oObj.aData[0],oObj.aData[1]);
+  return createLink(row[0],row[1]);
   </fnrender>
   <actionHTML>
     </actionHTML> 
 </alepo-datatable:datatable>
-

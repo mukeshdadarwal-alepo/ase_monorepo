@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
-<%@page import="com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil"%>
+
+
+
+
+
+
+
+
 <%
 Log logger = LogFactoryUtil.getLog(InventoryRepository.class);
 logger.info("search result");

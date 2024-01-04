@@ -1,14 +1,14 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
+
+
+
+
+
+
+
+
+
 
 <script type="text/javascript">
 
@@ -62,33 +62,36 @@ function renderStatus(inveRepoQuranTime,releasedOn,status)
 	queryId="INVENTORYREPO_HISTORY.LIST"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="INVENTORYREPO_HISTORY"
-	entityClass="<%=InventoryRepositoryHistory.class.getName()%>" 
+	entityClass="<%=InventoryRepositoryHistory.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0,4,6,10,11,12" addVisible="false" >
 	<fnrender columnIndex="3"> 
-		if(oObj.aData[4] && oObj.aData[4]!=''){
-			return oObj.aData[3] +" ("+oObj.aData[4]+")";
+		if(row[4] && row[4]!=''){
+			return row[3] +" ("+row[4]+")";
 		}else{
-		    return oObj.aData[3]	
+		    return row[3]	
 		}
 	</fnrender>
       <fnrender columnIndex="5"> 
-		if(oObj.aData[6] && oObj.aData[6]!=''){
-			return oObj.aData[5]+" ("+oObj.aData[6]+")";
+		if(row[6] && row[6]!=''){
+			return row[5]+" ("+row[6]+")";
 		 }else{
-			return oObj.aData[5]
+			return row[5]
 		 }
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		return renderStatus(oObj.aData[11],oObj.aData[12],oObj.aData[7]);
+		return renderStatus(row[11],row[12],row[7]);
 	</fnrender>
 	<fnrender columnIndex="8"> 
-		return renderStatus(oObj.aData[11],oObj.aData[12],oObj.aData[8]);
+		return renderStatus(row[11],row[12],row[8]);
 	</fnrender>
 	<fnrender columnIndex="9"> 
-		if(oObj.aData[10] && oObj.aData[10]!=''){
-			return oObj.aData[9]+" ("+oObj.aData[10]+")";
+		if(row[10] && row[10]!=''){
+			return row[9]+" ("+row[10]+")";
 		}else{
-			return oObj.aData[9]
+			return row[9]
 		 }
 	</fnrender>
 </alepo-datatable:datatable>

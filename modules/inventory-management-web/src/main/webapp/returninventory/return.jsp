@@ -1,14 +1,14 @@
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.model.DispatchOrderDetail"%>
-<jsp:directive.page isELIgnored="false" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
+
 <%
 	long timeStamp=new Date().getTime();
 	//
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
-	PortletURL processRefundURL= renderResponse.createActionURL();
-	processRefundURL.setParameter("struts_action", "/ase/returninventory_view");
+	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	processRefundURL.setParameter("mvcPath", "/ase/returninventory_view");
 	processRefundURL.setParameter("CMD", "returnInventory");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
@@ -47,7 +47,7 @@ function processRefund(){
 			success: function(data)
 			{
 				if(data.statusCode == 0){												
-			            oTableDispatchOrder.fnDraw(true);
+			            oTableDispatchOrder.draw(true);
 						
 						$('#oTableDispatchOrder-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');						
 						$('#return-inventory-fm').find('#cancel-button').click();
@@ -83,10 +83,10 @@ function clearTheError(){
 	}
 	
 </script>
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 
 <style>
 .taglib-search-iterator th{
@@ -174,4 +174,3 @@ try{
 <script >
 
 </script>
-

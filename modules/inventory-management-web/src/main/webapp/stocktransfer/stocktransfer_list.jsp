@@ -1,31 +1,31 @@
-<%@page import="com.liferay.portal.kernel.util.HtmlUtil"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil"/>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.LiferayExtensionHelper"/>
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.ArrayList"/>
+
+
+
+
+
 <script type="text/javascript">
 var transferTypeMap = new Map();
 <%
 	String strutsPath="/ase/stocktransfer_view";
-    ResourceURL generateStockNote = renderResponse.createResourceURL();
+    ResourceURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	generateStockNote.setParameter("struts_action", strutsPath);
+	generateStockNote.setParameter("mvcPath", strutsPath);
 	generateStockNote.setParameter("generateOperation", "generateOperation");
 	generateStockNote.setParameter("downloadRequest", "downloadRequest");
 	generateStockNote.setParameter("fileName", "fileName");
 	generateStockNote.setParameter("responseAttribute", "pdfFile");
 	
 	String serviceProviderName=PropsUtil.get("ServiceProviderName");
-	PortletURL sendStockNoteMail = renderResponse.createActionURL();
+	PortletURL sendStockNoteMail = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	sendStockNoteMail.setParameter("CMD", "sendStockNoteMail");
-	sendStockNoteMail.setParameter("struts_action", strutsPath);
+	sendStockNoteMail.setParameter("mvcPath", strutsPath);
 	
 	Map<String, String> transferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
 	Set<Entry<String,String>> transferTypeSet = transferTypeMap.entrySet();
@@ -42,8 +42,8 @@ var transferTypeMap = new Map();
         pushVariables+=",table.STOCKTRANSFERNOTES.TRANSFERFROM:"+affiliateName+",table.STOCKTRANSFERNOTES.TRANSFERTO:"+affiliateName+":or";
 	    isAffiliate=true;		
 	}
-	PortletURL acceptRejectActionURL = renderResponse.createActionURL();
-	acceptRejectActionURL.setParameter("struts_action", strutsPath);
+	PortletURL acceptRejectActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	acceptRejectActionURL.setParameter("mvcPath", strutsPath);
 	acceptRejectActionURL.setParameter("CMD", "ACTION"); 
 	
 	Map<String, String> transferStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TransferStatus");
@@ -71,14 +71,14 @@ var transferTypeMap = new Map();
 	searchColumns+="table.StockTransferNotes.STATUS,";
 	searchColumns+="[d]table.STOCKTRANSFERNOTES.CREATIONTIME";
 	
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", strutsPath);
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", strutsPath);
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL.setParameter("affiliateDisplayELE", "#transferFromAffiliates");
 	
-	PortletURL affListURL2 = renderResponse.createRenderURL();
-	affListURL2.setParameter("struts_action", strutsPath);
+	PortletURL affListURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL2.setParameter("mvcPath", strutsPath);
 	affListURL2.setParameter("CMD", "affiliateList");	
 	affListURL2.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL2.setParameter("affiliateDisplayELE", "#transferTo");
@@ -108,14 +108,17 @@ var transferTypeMap = new Map();
   aaSorting='[[5, "desc" ]]'
   languageKeyPrefix="STOCKTRANSFERNOTES"
   entityClass="<%=StockTransferNotes.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
   addVisible="false"
   deleteVisible="false"
   hidddenColumnsIndex="1,3,4">
   <fnrender columnIndex="0"> 
-  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png"	onclick="details(this,'+oObj.aData[1]+')">';
+  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png"	onclick="details(this,'+row[1]+')">';
   </fnrender>
   <fnrender columnIndex="2">
-    return transferTypeMap.get(oObj.aData[2]);
+    return transferTypeMap.get(row[2]);
   </fnrender>
 	
 	   <searchFieldHTML columnName="table.StockTransferNotes.TRANSFERFROM">
@@ -150,40 +153,40 @@ var transferTypeMap = new Map();
 
 
   <fnrender columnIndex="10">
-    return "<a href='javascript:;;' onclick=openTransferNotePopUp('"+oObj.aData[1]+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
+    return "<a href='javascript:;;' onclick=openTransferNotePopUp('"+row[1]+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
   </fnrender>
   <fnrender columnIndex="11">
-    return "<a href='javascript:;;' onclick=sendStockNoteMail('"+oObj.aData[1]+"',this);><liferay-ui:message key="SEND_MAIL" /></a>";
+    return "<a href='javascript:;;' onclick=sendStockNoteMail('"+row[1]+"',this);><liferay-ui:message key="SEND_MAIL" /></a>";
   </fnrender>
   <fnrender columnIndex="12">
-    return getTransferStatus(oObj.aData[12]);
+    return getTransferStatus(row[12]);
   </fnrender>
   <fnrender columnIndex="13">
     var disabled='disabled';
     if('<%=isAffiliate %>'=='true'){
-      if(oObj.aData[8]=='<%=affiliateName %>'){
-        if(oObj.aData[12]=='In-Transit'){
+      if(row[8]=='<%=affiliateName %>'){
+        if(row[12]=='In-Transit'){
           disabled='';
         }
-      }else if(oObj.aData[7]=='<%=affiliateName %>'){
-        if(oObj.aData[12]=='Rejected'){
+      }else if(row[7]=='<%=affiliateName %>'){
+        if(row[12]=='Rejected'){
           disabled='';
         }
       }
     }else{
-      if(oObj.aData[12]=='Rejected'){
+      if(row[12]=='Rejected'){
         disabled='';
       }
 	  <%if(isShowable("canChangeInTransit")){%>
-			if(oObj.aData[8] == '<%=serviceProviderName%>'){
-				if(oObj.aData[12]=='In-Transit'){
+			if(row[8] == '<%=serviceProviderName%>'){
+				if(row[12]=='In-Transit'){
 					disabled='';
 				}
 			}
 	  <%}%>
     }
 	
-    return '<input '+disabled+'  type="checkbox" onclick="checkAllRev();" value="'+ oObj.aData[1] +'" name="deleteItem" title="Only In-Transit transfer can be accepted!" >'; 
+    return '<input '+disabled+'  type="checkbox" onclick="checkAllRev();" value="'+ row[1] +'" name="deleteItem" title="Only In-Transit transfer can be accepted!" >'; 
   </fnrender>
   <actionHTML>
       <alepo-core:button id="accept-button" class="delete-button apply-button" style="display:none;" languageKey="ACCEPT" onClick="return acceptTransfer(this);"/>
@@ -306,7 +309,7 @@ function sendStockNoteMail(noteIndex,ele){
 					}					
 					$("#oTableStockTransferNotes-list").before(msgString);
 					$(ele).html(downloading);
-					oTableStockTransferNotes.fnDraw(true);
+					oTableStockTransferNotes.draw(true);
 					$('.response').fadeOut(10000);
 				},
 				error: function(data)
@@ -450,7 +453,7 @@ function sendStockNoteMail(noteIndex,ele){
                 "bSortable": true,
                 "aTargets": [2],
 				"fnRender": function(oObj) {
-                    return getTransferStatus(oObj.aData[2]);
+                    return getTransferStatus(row[2]);
                 }
             }, {
                 "sName": "table.stockTransferHistory.transactionDate",

@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 
-<alepo-core:help name="inventoryRepository-guide"/>
+
 <div id="search-list-panel">
 	<fieldset style="display:none;">
 		<legend>
@@ -16,4 +16,3 @@
 	</fieldset>
 </div>
 <div id="content-panel" style="display:none"></div>
-

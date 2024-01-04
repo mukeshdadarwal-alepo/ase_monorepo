@@ -1,7 +1,7 @@
-<%@page import="com.alepo.product.ase.model.DispatchOrderDetail"%>
-<%@page import="com.alepo.product.ase.service.DispatchOrderDetailLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
+
+
+
+
 <% 
 
 String[] returnItems=request.getParameterValues("returnItems");

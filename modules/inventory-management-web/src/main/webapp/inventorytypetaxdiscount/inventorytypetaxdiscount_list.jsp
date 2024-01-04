@@ -1,21 +1,21 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.Map" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
-<jsp:directive.page import= "com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<alepo-core:help name="inventoryDefinition-guide"/>
+
+
+
+
+
 <%
     int countColumn = 0;
     String strutsPath = "/ase/inventorytypetaxdiscount_action";
-    actionURL.setParameter("struts_action", strutsPath);
+    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "deleteInventoryPolicy");
     actionURL.setParameter("ENTITY", InventoryTypeConfig.class.getName());
     
-    renderURL = renderResponse.createRenderURL();
-    renderURL.setParameter("struts_action", strutsPath);
+    renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURL.setParameter("mvcPath", strutsPath);
     renderURL.setParameter("CMD", "updateInventoryPolicy");
     renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 %>
@@ -120,7 +120,7 @@ function returnRenderURL(dataValue,policyName)
 		url.setParameter("CMD","edit");
 		url.setParameter("fromInventorySales","true");
 		url.setPortletMode("view");
-		url.setParameter("struts_action","/ase/taxtypes_action");
+		url.setParameter("mvcPath","/ase/taxtypes_action");
 		url.setParameter("recId",dataValue);		
 
 
@@ -141,7 +141,10 @@ function returnRenderURL(dataValue,policyName)
 				TAXPOLICY@TAX_POLICY,
 				checkbox" 
 		queryId="inventorytypeconfig.list" 
-		entityClass="<%=InventoryTypeConfig.class.getName()%>" 
+		entityClass="<%=InventoryTypeConfig.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		deleteCMD="deleteInventoryPolicy" 
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
 		hidddenColumnsIndex="0,4,5,6"
@@ -150,6 +153,6 @@ function returnRenderURL(dataValue,policyName)
 		showUpdateLink="true" 
 		addUpdateWithPopup="false">
 		<fnrender columnIndex="7"> 
-			return getTaxPolicy(oObj.aData[6]);
+			return getTaxPolicy(row[6]);
 		</fnrender>
 </alepo-datatable:datatable>

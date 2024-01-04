@@ -1,18 +1,18 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="org.apache.axis.utils.StringUtils"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import= "com.liferay.portal.kernel.log.LogFactoryUtil"/>
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.impl.InventoryTypeImpl"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.InventoryType"/>
+
+
+
 
 <portlet:actionURL var="createURL">
-    <portlet:param name="struts_action" value="/ase/inventorytype_action" />
+    <portlet:param name="mvcPath" value="/ase/inventorytype_action" />
     <portlet:param name="CMD" value="updateInventorySalesPolicy" />
-    <portlet:param name="ENTITY" value="com.alepo.product.ase.model.InventoryType" />
+    <portlet:param name="ENTITY" value="com.alepo.se.crm.inventory.model.InventoryType" />
     <portlet:param name="generatePrimaryKey" value="true" />
 </portlet:actionURL>
 

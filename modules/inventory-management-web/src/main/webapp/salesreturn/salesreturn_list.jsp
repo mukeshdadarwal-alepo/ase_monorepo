@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.Map" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
+
+
+
 <%
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 	String pushVariables="";
@@ -12,12 +12,12 @@
 	if (loggedInAffiliateIndex > 0) {
 		pushVariables += "appFilter=table.dispatchorder.affiliateIndex:" + loggedInAffiliateIndex;
 	}
-	ResourceURL downloadURL = renderResponse.createResourceURL();
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	String strutsPath="/ase/dispatchorder_action";
-	downloadURL.setParameter("struts_action", strutsPath);
+	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 	
-    renderURL.setParameter("struts_action", "/ase/inventoryreturn_action");
+    renderURL.setParameter("mvcPath", "/ase/inventoryreturn_action");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     
@@ -60,6 +60,6 @@ function downloadReciept(returnIndex){
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="8"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ oObj.aData[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
 		</fnrender>
 </alepo-datatable:datatable>

@@ -1,34 +1,34 @@
-<%@page import="com.liferay.portal.security.auth.UserObjectThreadLocal"%>
-<%@page import="java.text.DateFormat"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="java.util.ArrayList"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<jsp:directive.page isELIgnored="false" />
+
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
+
 
 <%long timeStamp=new Date().getTime(); 
-PortletURL addOrderToCartURL= renderResponse.createActionURL();
+PortletURL addOrderToCartURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 addOrderToCartURL.setWindowState(WindowState.NORMAL);
-addOrderToCartURL.setParameter("struts_action", "/ase/inventorysale_action");
+addOrderToCartURL.setParameter("mvcPath", "/ase/inventorysale_action");
 addOrderToCartURL.setParameter("CMD", "addOrderToCart");
 request.setAttribute("addOrderToCartURL",addOrderToCartURL);
 
-PortletURL removeItemFromOrderURL= renderResponse.createActionURL();
+PortletURL removeItemFromOrderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 removeItemFromOrderURL.setWindowState(WindowState.NORMAL);
-removeItemFromOrderURL.setParameter("struts_action", "/ase/inventorysale_action");
+removeItemFromOrderURL.setParameter("mvcPath", "/ase/inventorysale_action");
 removeItemFromOrderURL.setParameter("CMD", "removeItemFromOrder");
 request.setAttribute("removeItemFromOrderURL",removeItemFromOrderURL);
 
-PortletURL createDispatchOrderURL = renderResponse.createActionURL();
+PortletURL createDispatchOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 createDispatchOrderURL.setWindowState(WindowState.NORMAL);
-createDispatchOrderURL.setParameter("struts_action", "/ase/inventorysale_action");
+createDispatchOrderURL.setParameter("mvcPath", "/ase/inventorysale_action");
 createDispatchOrderURL.setParameter("CMD", "createDispatchOrder");
 request.setAttribute("createDispatchOrderURL",createDispatchOrderURL.toString());
 
@@ -39,7 +39,7 @@ long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true
 String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
 PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
 downloadURL.setWindowState(WindowState.NORMAL);
-downloadURL.setParameter("struts_action", "/ase/dispatchorder_action");
+downloadURL.setParameter("mvcPath", "/ase/dispatchorder_action");
 downloadURL.setParameter("CMD", "downloadFile");
 
 
@@ -57,11 +57,11 @@ downloadURL.setParameter("CMD", "downloadFile");
     }
 	
 </script>
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script src="<%=ctxPath %>/html/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
+<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
+<script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
 <%
 try{
 	String affiliateName="";

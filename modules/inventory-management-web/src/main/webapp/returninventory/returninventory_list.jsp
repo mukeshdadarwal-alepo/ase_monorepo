@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.Map" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
+
+
+
 <%
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 	String pushVariables="ADD_NO_SELECT=ADD_NO_SELECT";
@@ -13,7 +13,7 @@
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 
-    renderURL.setParameter("struts_action", "/ase/returninventory_action");
+    renderURL.setParameter("mvcPath", "/ase/returninventory_action");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItems","replaceDispatchOrderItems");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -166,7 +166,7 @@ function details(dispatchOrderIndex) {
                 "bSortable": false,
                 "aTargets": [5],
 				"fnRender": function ( oObj ) {
-		               return currencyFormater(oObj.aData[5],'<%=currencyPattern%>');
+		               return currencyFormater(row[5],'<%=currencyPattern%>');
 				}	
             }
 			, {
@@ -182,18 +182,18 @@ function details(dispatchOrderIndex) {
                 "aTargets": [7],
 				"fnRender": function(oObj)
 				{
-					//console.log("checked ::::" + checked +""+oObj.aData[6]);
-					if(checked==="checked" && oObj.aData[6]==0){
-						//console.log("checked " + oObj.aData[0]);
-						orderItems.add( oObj.aData[0] );
+					//console.log("checked ::::" + checked +""+row[6]);
+					if(checked==="checked" && row[6]==0){
+						//console.log("checked " + row[0]);
+						orderItems.add( row[0] );
 					}
-					else if(checked=="unchecked" && oObj.aData[6]==0){
-						orderItems.delete( oObj.aData[0] );
-						//console.log("unchecked " + oObj.aData[0] + "asjdhjsaf" + dispatchOrderIndex + "aw");
+					else if(checked=="unchecked" && row[6]==0){
+						orderItems.delete( row[0] );
+						//console.log("unchecked " + row[0] + "asjdhjsaf" + dispatchOrderIndex + "aw");
 						
 					}
-					//alert(oObj.aData[5]);
-					var checkBox = '<input type="checkbox" name="dispatchOrderItem-' + oObj.aData[1] + '" id="orderItemDetail-' + oObj.aData[0] + '" onClick="checkAllSelected(' + oObj.aData[1] + ',' + oObj.aData[0] + '); " ' + (oObj.aData[6]==1?'disabled':(checked=='checked'||orderItems.has(oObj.aData[0])?'checked':' ' )) + ' />';
+					//alert(row[5]);
+					var checkBox = '<input type="checkbox" name="dispatchOrderItem-' + row[1] + '" id="orderItemDetail-' + row[0] + '" onClick="checkAllSelected(' + row[1] + ',' + row[0] + '); " ' + (row[6]==1?'disabled':(checked=='checked'||orderItems.has(row[0])?'checked':' ' )) + ' />';
 					
 					return checkBox;
 				}
@@ -296,11 +296,11 @@ function details(dispatchOrderIndex) {
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="0"> 
-		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + oObj.aData[1] + '" onclick="details('+oObj.aData[1]+')">';
+		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + row[1] + '" onclick="details('+row[1]+')">';
 		  </fnrender>
 		<fnrender columnIndex="12"> 
-			var checkBox = '<input type="checkbox" name="deleteItem" id="dispatchOrder-' + oObj.aData[1] + '" 
-						onClick="checksAllRev(' + oObj.aData[1] + ');" />';
+			var checkBox = '<input type="checkbox" name="deleteItem" id="dispatchOrder-' + row[1] + '" 
+						onClick="checksAllRev(' + row[1] + ');" />';
 		return checkBox;
 		</fnrender>
 		
@@ -309,4 +309,3 @@ function details(dispatchOrderIndex) {
 		
 		</actionHTML>
 </alepo-datatable:datatable>
-

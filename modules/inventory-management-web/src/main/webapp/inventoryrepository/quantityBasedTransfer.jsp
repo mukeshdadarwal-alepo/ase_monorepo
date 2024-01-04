@@ -1,15 +1,15 @@
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@ page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil" %>
+
+
+
+
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryType"%>
+
 
 <%@ include file="../init.jsp" %>
 <%
 	Log logger=LogFactoryUtil.getLog("repository_search.jsp");
-	PortletURL availableInventoriesUrl = renderResponse.createActionURL();
-	availableInventoriesUrl.setParameter("struts_action", "/ase/inventoryrepository_action");
+	PortletURL availableInventoriesUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	availableInventoriesUrl.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	availableInventoriesUrl.setParameter("CMD", "getInventoryByQuantity");
 	String origAffiliateName = "";
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
@@ -22,15 +22,15 @@
 		origAffiliateName = PropsUtil.get("ServiceProviderName");
 	}
 	
-	PortletURL transferURL = renderResponse.createRenderURL();
-    transferURL.setParameter("struts_action","/ase/inventoryrepository_action");
+	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    transferURL.setParameter("mvcPath","/ase/inventoryrepository_action");
     transferURL.setParameter("CMD","transfer");
     transferURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	transferURL.setParameter("origAffiliateName",origAffiliateName);	
 	transferURL.setParameter("isQuantityBasedTransfer","true");
 %>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 <script type="text/javascript">
 var rowIndex = 1;
 var rowToappend = "";

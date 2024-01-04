@@ -29,6 +29,9 @@
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
 <!-- Applicatin Dependancies -->
+<%@page import="com.alepo.se.crm.inventory.model.*"%>
+<%@page import="com.alepo.se.crm.inventory.service.persistence.*"%>
+<%@page import="com.alepo.se.crm.inventory.service.*"%>
 <%@page import="com.alepo.se.administrator.conf.*"%>
 <%@page import="com.alepo.se.workflow.utils.*"%>
 <%@page import="com.alepo.se.administrator.processor.list.*"%>

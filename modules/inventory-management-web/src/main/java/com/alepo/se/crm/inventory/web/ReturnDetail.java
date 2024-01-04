@@ -1,10 +1,10 @@
 package com.alepo.se.crm.inventory.web;
 
-import java.io.Serializable;
+import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.model.SalesReturnDetail;
 
-import com.alepo.product.ase.model.DispatchOrderDetail;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.model.SalesReturnDetail;
+import java.io.Serializable;
 
 
 public class ReturnDetail implements Serializable

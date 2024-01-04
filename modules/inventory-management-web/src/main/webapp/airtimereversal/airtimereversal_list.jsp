@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="java.util.Map" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.HttpUtil" />
+
+
+
 <%
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 	String pushVariables="ADD_NO_SELECT=ADD_NO_SELECT";
@@ -13,7 +13,7 @@
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 
-    renderURL.setParameter("struts_action", "/ase/airtimereversal_action");
+    renderURL.setParameter("mvcPath", "/ase/airtimereversal_action");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItem","replaceDispatchOrderItem");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -163,7 +163,7 @@
                 "bSortable": false,
                 "aTargets": [5],
 				"fnRender": function ( oObj ) {
-		               return currencyFormater(oObj.aData[5],'<%=currencyPattern%>');
+		               return currencyFormater(row[5],'<%=currencyPattern%>');
 				}	
             }
 			, {
@@ -179,7 +179,7 @@
                 "aTargets": [7],
 				"fnRender": function(oObj)
 				{
-					orderItem = oObj.aData[0];
+					orderItem = row[0];
 					return '<a style="cursor:pointer" onClick="displayPopup();">' + "Reverse" +'<a>';
 				}
             }]
@@ -222,11 +222,10 @@
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="0"> 
-		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + oObj.aData[1] + '" onclick="details('+oObj.aData[1]+')">';
+		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + row[1] + '" onclick="details('+row[1]+')">';
 		  </fnrender>
 		
 		 <actionHTML>
 		
 		</actionHTML>
 </alepo-datatable:datatable>
-

@@ -1,5 +1,5 @@
-<%@page import="com.alepo.product.ase.NoSuchAffiliatesException"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
 <%@ include file="../init.jsp"%>
 <%
 	long affiliateIndex=GetterUtil.getLong((String) request.getParameter("affiliateIndex"), 0);
@@ -16,10 +16,10 @@
 		
 	}
 	boolean isOverride = "Override".equalsIgnoreCase(requestType);
-	actionURL.setParameter("struts_action", "/ase/stocktransferpolicy_view");
+	actionURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
 	actionURL.setParameter("ENTITY", StockTransferPolicy.class.getName());
 	actionURL.setParameter("CMD", "createOrUpdateStockTransferPolicy");
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	//
 	StockTransferPolicy stockTransferPolicy=new StockTransferPolicyImpl();
 	Map<Long, StockTransferPolicyDetail> inventoryTypeWiseCostMap=new HashMap<Long, StockTransferPolicyDetail>();
@@ -61,7 +61,7 @@
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
 		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("struts_action","/ase/affiliates_view");
+		url.setParameter("mvcPath","/ase/affiliates_view");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");

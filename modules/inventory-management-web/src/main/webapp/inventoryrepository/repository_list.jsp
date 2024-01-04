@@ -1,13 +1,13 @@
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@ page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@ page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@ page import="com.alepo.utils.AjaxHelper"%>
+
+
+
+
+
+
+<%@ page import="com.alepo.se.crm.inventory.model.InventoryRepository"%>
+<%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@ page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@ page import="java.io.File"%>
 <%
 long timeStamp=new Date().getTime();
@@ -15,69 +15,69 @@ long timeStamp=new Date().getTime();
 
 <%@ include file="../init.jsp" %>
 
-<script type="text/javascript" src="/inventory-management-5.2.3.1/html/js/inventoryrepository.js?t=<%=timeStamp %>">
+<script type="text/javascript" src="/inventory-management-5.2.3.1/js/inventoryrepository.js?t=<%=timeStamp %>">
 </script>
 <%
-	ResourceURL downloadResource = renderResponse.createResourceURL();
-  	downloadResource.setParameter("struts_action", "/ase/inventorytype_view");
+	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+  	downloadResource.setParameter("mvcPath", "/ase/inventorytype_view");
   	downloadResource.setParameter("dir", "stock_transfer_notes");
   	downloadResource.setParameter("group", "Misc");
   	downloadResource.setParameter("key", "GlobalFileBasePath");
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	String dir =  "logs" + File.separator + "import" + File.separator;
-	ResourceURL downloaderrorResource = renderResponse.createResourceURL();
-  	downloaderrorResource.setParameter("struts_action", "/ase/inventorytype_view");
+	ResourceURL downloaderrorResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+  	downloaderrorResource.setParameter("mvcPath", "/ase/inventorytype_view");
   	downloaderrorResource.setParameter("dir", dir);
   	downloaderrorResource.setParameter("downloadRequest", "downloadRequest");
 	
 	int countColumn = 0;
     String strutsPath = "/ase/inventoryrepository_action";
-    actionURL.setParameter("struts_action", strutsPath);
+    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "deleteInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
     String checkBox1 = "<input type='checkbox' name='" + plns + "check' onClick='checkAllInventory(this);'/>";
     
-    PortletURL editURL = renderResponse.createRenderURL();
-    editURL.setParameter("struts_action",strutsPath);
+    PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    editURL.setParameter("mvcPath",strutsPath);
     editURL.setParameter("CMD","transfer");
     editURL.setWindowState(LiferayWindowState.EXCLUSIVE);
         
    
-    PortletURL historyURL = renderResponse.createRenderURL();
-    historyURL.setParameter("struts_action",strutsPath);
+    PortletURL historyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    historyURL.setParameter("mvcPath",strutsPath);
     historyURL.setParameter("CMD","inventoryRepHistory");
     historyURL.setParameter("inventoryRepositoryIndex","inventory_Repository_Index");
     historyURL.setWindowState(LiferayWindowState.POP_UP);
 
  
-    PortletURL addURL = renderResponse.createRenderURL();
-    addURL.setParameter("struts_action", strutsPath);
+    PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    addURL.setParameter("mvcPath", strutsPath);
     addURL.setParameter("CMD", "form");
     addURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     
-    PortletURL blackListURL = renderResponse.createActionURL();
-    blackListURL.setParameter("struts_action", strutsPath);
+    PortletURL blackListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    blackListURL.setParameter("mvcPath", strutsPath);
 	blackListURL.setParameter("CMD", "doBlackList");
 	blackListURL.setParameter("ENTITY", InventoryRepository.class.getName());
 	
-	PortletURL whiteListURL = renderResponse.createActionURL();
-	whiteListURL.setParameter("struts_action", strutsPath);
+	PortletURL whiteListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	whiteListURL.setParameter("mvcPath", strutsPath);
 	whiteListURL.setParameter("CMD", "doWhiteList");
 	whiteListURL.setParameter("ENTITY", InventoryRepository.class.getName());
 	
-	PortletURL editURL2 = renderResponse.createRenderURL();
-    editURL2.setParameter("struts_action", strutsPath);
+	PortletURL editURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    editURL2.setParameter("mvcPath", strutsPath);
     editURL2.setParameter("CMD", "edit");
     editURL2.setParameter("recId", "recId_value");
     editURL2.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL depletion = renderResponse.createRenderURL();
-    depletion.setParameter("struts_action", strutsPath);
+	PortletURL depletion = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    depletion.setParameter("mvcPath", strutsPath);
     depletion.setParameter("CMD", "depletion");
     depletion.setWindowState(LiferayWindowState.EXCLUSIVE);
     
-	PortletURL bulkTransferPopupUrl = renderResponse.createRenderURL();
-    bulkTransferPopupUrl.setParameter("struts_action",strutsPath);
+	PortletURL bulkTransferPopupUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    bulkTransferPopupUrl.setParameter("mvcPath",strutsPath);
     bulkTransferPopupUrl.setParameter("CMD","bulkTransfer");
     bulkTransferPopupUrl.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -310,7 +310,7 @@ long timeStamp=new Date().getTime();
 		String pName = "customerview_WAR_subscribermanagement5231";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime = String.valueOf(System.currentTimeMillis());
 		%>
@@ -398,29 +398,29 @@ long timeStamp=new Date().getTime();
 								{"sName" : "table.inventoryrepository.inventoryitem", "bVisible": true, "bSortable": true ,"aTargets": [1]
 								,
 									"fnRender": function ( oObj ) {	
-										return '<a href="javascript:;;" onclick="return createLink('+oObj.aData[11]+')">' + oObj.aData[1] + '</a>';
+										return '<a href="javascript:;;" onclick="return createLink('+row[11]+')">' + row[1] + '</a>';
 											}										
 								},
 								{"sName" : "table.users.userid", "bVisible": true, "bSortable": true,  "aTargets": [2],
 									"fnRender": function ( oObj ) {									
-										return renderURL(oObj.aData[2],oObj.aData[10]) ;
+										return renderURL(row[2],row[10]) ;
 									}
 								},
 								{"sName" : "[d]table.inventoryrepository.dateofuse" , "bVisible": true, "bSortable":false,  "aTargets": [3],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[3]);
+		                				return toDateTimeFormat(row[3]);
 									}
 								},
 								{"sName" : "table.inventorytype.inventorytypename" , "bVisible": true, "bSortable":false,  "aTargets": [4]},
 								{"sName" : "table.inventoryrepository.quarantineperiod repopqp" , "bVisible": false, "bSortable":false,  "aTargets": [5]},
 								{"sName" : "[d]table.inventoryrepository.releasedate" , "bVisible": true, "bSortable": false,  "aTargets": [6],
 											"fnRender": function ( oObj ) {
-				                				return toDateTimeFormat(oObj.aData[6]);
+				                				return toDateTimeFormat(row[6]);
 											}
 								},
 								{"sName" : "table.inventoryrepository.status" , "bVisible": true, "bSortable": false,  "aTargets": [7],
 										"fnRender": function ( oObj ) {									
-										 return renderStatus(oObj.aData[5],oObj.aData[79],oObj.aData[7],oObj.aData[72]);
+										 return renderStatus(row[5],row[79],row[7],row[72]);
 									}
 								},
 								{"sName" : "table.inventoryrepository.batchNumber" , "bVisible": true, "bSortable": false,  "aTargets": [8]},
@@ -492,47 +492,47 @@ long timeStamp=new Date().getTime();
 								{"sName" : "table.inventorytype.quarantineperiod typeqp" , "bVisible": false, "bSortable": false,  "aTargets": [72]},
 								{"sName" : "[d]table.inventoryrepository.createDate" , "bVisible": false, "bSortable": false,  "aTargets": [73],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[73]);
+		                				return toDateTimeFormat(row[73]);
 									}	
 								},
 								{"sName" : "table.inventoryrepository.cost" , "bVisible": false, "bSortable": false,  "aTargets": [74],
 									"fnRender": function ( oObj ) {
-		                					return currencyFormater(oObj.aData[74],'<%=currencyPattern%>');
+		                					return currencyFormater(row[74],'<%=currencyPattern%>');
 									}	
 								},
 								{"sName" : "table.inventoryrepository.serialNumber" , "bVisible": false, "bSortable": false,  "aTargets": [75]},
 								{"sName" : "table.inventoryrepository.totalCapacity" , "bVisible": false, "bSortable": false,  "aTargets": [76]},
 								{"sName" : "table.inventoryrepository.availableCapacity" , "bVisible": false, "bSortable": false,  "aTargets": [77],
 									"fnRender": function( oObj ){
-										 return oObj.aData[77];
+										 return row[77];
 									}
 								},
 								{"sName" : "table.inventoryrepository.reservedCapacity" , "bVisible": false, "bSortable": false,  "aTargets": [78]},
 								{"sName" : "[d]table.inventoryrepository.releasedate" , "bVisible": false, "bSortable": false,  "aTargets": [79]},
 								{"sName" : "table.inventorytype.isAutoAccept" , "bVisible": false, "bSortable":false,        "aTargets": [80],
 										"fnRender": function( oObj ){
-										 return capitalize(oObj.aData[80]);
+										 return capitalize(row[80]);
 									}
 								},
 								<%if(showHistoryLink){%>
 								{"sName" : "history" , "bSortable": false, "aTargets": [81],
 									"fnRender": function( oObj ){
-										 return '<a href="javascript:;;" onclick="return historyPopup('+oObj.aData[11]+')">History</a>';
+										 return '<a href="javascript:;;" onclick="return historyPopup('+row[11]+')">History</a>';
 									}
 								},
 								{"sName" : "checkBox" , "bSortable": false, "aTargets": [82],
 									"fnRender": function( oObj ){
-										 return "<center>&nbsp;&nbsp;<input type='checkbox' name='" + "<%=plns%>" + "deleteItem' value='" + oObj.aData[11] + "-"+oObj.aData[7]+"-"+oObj.aData[9]+"' onClick='"
+										 return "<center>&nbsp;&nbsp;<input type='checkbox' name='" + "<%=plns%>" + "deleteItem' value='" + row[11] + "-"+row[7]+"-"+row[9]+"' onClick='"
 											+ "" + "checkAllRevInventory(this);' /></center>"
-											+"<input type='hidden' id='isAutoAccept-" + oObj.aData[11]+"' value='"+oObj.aData[80]+"'/>";
+											+"<input type='hidden' id='isAutoAccept-" + row[11]+"' value='"+row[80]+"'/>";
 									}
 								}
 								<%}else{%>
 								{"sName" : "checkBox" , "bSortable": false, "aTargets": [81],
 									"fnRender": function( oObj ){
-										 return "<center>&nbsp;&nbsp;<input type='checkbox' name='" + "<%=plns%>" + "deleteItem' value='" + oObj.aData[11] + "-"+oObj.aData[7]+"-"+oObj.aData[9]+"' onClick='"
+										 return "<center>&nbsp;&nbsp;<input type='checkbox' name='" + "<%=plns%>" + "deleteItem' value='" + row[11] + "-"+row[7]+"-"+row[9]+"' onClick='"
 											+ "" + "checkAllRevInventory(this);' /></center>"
-											+"<input type='hidden' id='isAutoAccept-" + oObj.aData[11]+"' value='"+oObj.aData[80]+"'/>";
+											+"<input type='hidden' id='isAutoAccept-" + row[11]+"' value='"+row[80]+"'/>";
 									}
 								}
 								<%}%>

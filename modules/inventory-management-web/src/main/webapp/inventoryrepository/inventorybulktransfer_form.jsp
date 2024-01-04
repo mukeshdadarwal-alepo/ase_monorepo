@@ -1,13 +1,13 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.AlepoRollBackException"/>
-<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
+
+
+
+
+
+
+
+
+
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorybulktransfer_form.jsp");
@@ -15,9 +15,9 @@
 	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport5231");
 	PortletURL templateURL = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("struts_action","/importutility/importutility_action");
+	templateURL.setParameter("mvcPath","/importutility/importutility_action");
 	templateURL.setParameter("CMD","viewtemplate");
-	actionURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	actionURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	actionURL.setParameter("CMD","bulkInventoryTransfer"); 
 	actionURL.setParameter("notesInsertFlag","");
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());	
@@ -91,7 +91,7 @@
 	    			msgString+='</span>';
 	    			
 	                $("#alepo-list").before(msgString);
-					oTable.fnDraw(true);
+					oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}else{
@@ -102,7 +102,7 @@
 	    			}
 	    			msgString+='</span>';
 	                $("#alepo-list").before(msgString);
-					oTable.fnDraw(true);
+					oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}
@@ -113,7 +113,7 @@
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
 				$("#alepo-list").before(msgString);
-				oTable.fnDraw(true);
+				oTable.draw(true);
 				$('.cancel').click();
 				$('.response').fadeOut(10000);
 				
@@ -137,7 +137,7 @@
 	
 	
 		   function showTemplate(){
-					popup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=templateURL%>&templateName=bulkInventoryTransfer');
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=templateURL%>&templateName=bulkInventoryTransfer');
 					return false;
 			}
 	

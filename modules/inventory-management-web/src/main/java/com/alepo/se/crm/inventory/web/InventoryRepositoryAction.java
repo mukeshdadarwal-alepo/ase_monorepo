@@ -3,6 +3,29 @@
  */
 package com.alepo.se.crm.inventory.web;
 
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.upload.UploadPortletRequest;
+import com.liferay.portal.kernel.util.FileUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.struts.model.ActionMapping;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -21,31 +44,7 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionMapping;
-import org.json.JSONArray;
-import org.json.JSONException;
 
-import com.alepo.action.GenericAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.util.StringPoolExt;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.upload.UploadPortletRequest;
-import com.liferay.portal.kernel.util.FileUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
 
 
 // TODO: Auto-generated Javadoc
@@ -53,13 +52,13 @@ import com.liferay.portal.util.PortalUtil;
  * The class InventoryRepositoryAction allows to perform action on the inventory type and list the inventory details.
  */
 @SuppressWarnings("serial")
-public class InventoryRepositoryAction extends GenericAction
+public class InventoryRepositoryAction extends GenericPortlet
 {
 
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(ActionRequest, PortletURL, Class)
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL, Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -142,11 +141,11 @@ public class InventoryRepositoryAction extends GenericAction
     /*
      * Serves the resource.
      * 
-     * @see com.liferay.portal.struts.PortletAction#serveResource(org.apache.struts. action. ActionMapping, org.apache.struts.action.ActionForm,
+     * @see com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#serveResource(org.apache.struts. action. ActionMapping, org.apache.struts.action.ActionForm,
      * javax.portlet.PortletConfig, javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
      */
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+    public void serveResource( ResourceRequest actionRequest,
             ResourceResponse actionResponse) throws Exception
     {
         super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);

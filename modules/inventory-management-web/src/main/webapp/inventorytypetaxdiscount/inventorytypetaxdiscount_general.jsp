@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp"/>
        
 

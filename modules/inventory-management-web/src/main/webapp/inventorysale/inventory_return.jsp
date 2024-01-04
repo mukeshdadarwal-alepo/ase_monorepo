@@ -1,22 +1,22 @@
-<%@page import="java.util.List"%> 
-<%@page import="com.alepo.product.ase.model.DispatchOrderDetail"%>
-<jsp:directive.page isELIgnored="false" />
+ 
+
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil" />
+
 <%
 	long timeStamp=new Date().getTime();
 	//
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
-	PortletURL processRefundURL= renderResponse.createActionURL();
+	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	processRefundURL.setWindowState(WindowState.NORMAL);
-	processRefundURL.setParameter("struts_action", "/ase/inventorysale_action");
+	processRefundURL.setParameter("mvcPath", "/ase/inventorysale_action");
 	processRefundURL.setParameter("CMD", "returnInventory");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
 	
-	PortletURL goToReturnURL = renderResponse.createRenderURL();
+	PortletURL goToReturnURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	goToReturnURL .setWindowState(WindowState.NORMAL);
-	goToReturnURL .setParameter("struts_action", "/ase/inventoryreturn_action");
+	goToReturnURL .setParameter("mvcPath", "/ase/inventoryreturn_action");
 	goToReturnURL .setParameter("CMD", "return");
 	goToReturnURL .setParameter("ENTITY", DispatchOrder.class.getName());
 	
@@ -24,7 +24,7 @@
 	String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
 	PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
 	downloadURL.setWindowState(WindowState.NORMAL);
-	downloadURL.setParameter("struts_action", "/ase/dispatchorder_action");
+	downloadURL.setParameter("mvcPath", "/ase/dispatchorder_action");
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 %>
 <script type="text/javascript">
@@ -40,11 +40,11 @@ function downloadRecieptForReturn(returnIndex){
 	return false;
 }
 </script>
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script src="<%=ctxPath %>/html/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
+<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
+<script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
 
 <%
 try{

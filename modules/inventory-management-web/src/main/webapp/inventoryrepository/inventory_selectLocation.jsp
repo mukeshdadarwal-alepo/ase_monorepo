@@ -1,7 +1,7 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
 <%
 	Map<String, String> PartnerTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerType");
 %>
@@ -27,6 +27,9 @@
     deleteVisible="false"
     languageKeyPrefix="AFFILIATES"
     entityClass="<%=Subscriber.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0"
 	addVisible="false"
 	
@@ -37,12 +40,12 @@
 			  <%=SearchCriteriasHelper.getCriteriaByMap(PartnerTypeMap, true) %>			
 	</searchColumnValues>
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="2">
-		if(oObj.aData[2]==1){
+		if(row[2]==1){
 			return "Internal Affiliate";
-		}else if(oObj.aData[2]==3){
+		}else if(row[2]==3){
 			return "External Affiliate";
 		}
 	</fnrender>

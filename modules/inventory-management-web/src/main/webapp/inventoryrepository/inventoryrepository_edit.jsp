@@ -1,37 +1,37 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.text.SimpleDateFormat"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.DateUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryRepository"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InventoryType"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <%
 	Map<String,String[]> result = new HashMap<String,String[]>();
 	int resultCount = 0;
 	int optionId3=0;
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			
 	String recId = request.getParameter("recId");
 	String strustAction="/ase/inventoryrepository_action";
-	actionURL.setParameter("struts_action", strustAction);
+	actionURL.setParameter("mvcPath", strustAction);
 	actionURL.setParameter("CMD", "updateInventoryItem");
 	actionURL.setParameter("recId", recId);
-	renderURL.setParameter("struts_action", strustAction);
-	renderURL2.setParameter("struts_action", strustAction);
+	renderURL.setParameter("mvcPath", strustAction);
+	renderURL2.setParameter("mvcPath", strustAction);
 	InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(Long.parseLong(recId));
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());
 	
-	PortletURL actionInvURL = renderResponse.createActionURL();
+	PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     actionInvURL.setParameter("CMD", "inventoryview");
-    actionInvURL.setParameter("struts_action", strustAction);
+    actionInvURL.setParameter("mvcPath", strustAction);
     
 	request.setAttribute("inventoryRepository",inventoryRepository);
 	request.setAttribute("states", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus"));
@@ -61,7 +61,7 @@ function cancelPage(){
 	$("#search-list-panel").show();
 	$("#content-panel").html("");
 	$("#content-panel").hide();
-	oTable.fnDraw(false);
+	oTable.draw(false);
 }
 
 function validateStatusTo(){

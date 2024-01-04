@@ -1,13 +1,13 @@
-<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.AlepoRollBackException"/>
+
+
+
+
+
+
+
+
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorytransfer_form.jsp");
@@ -23,7 +23,7 @@
 		 deleteItem = request.getParameterValues("deleteItem");
 	}	
 	logger.info("deleteItem : "+Arrays.toString(deleteItem) );
-	actionURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	actionURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	actionURL.setParameter("CMD","inventoryTransfer"); 
 	actionURL.setParameter("notesInsertFlag","");
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());
@@ -74,8 +74,8 @@
             "StockTransferType"));
 	request.setAttribute("deleteItem",deleteItem);
 	  
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-inventorytransfer-fm #affiliateIndex");
@@ -128,7 +128,7 @@
 	    			msgString+='</span>';
 	    			
 	                $("#alepo-list").before(msgString);
-					oTable.fnDraw(true);
+					oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}else{
@@ -139,7 +139,7 @@
 	    			}
 	    			msgString+='</span>';
 	                $("#alepo-list").before(msgString);
-					oTable.fnDraw(true);
+					oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}
@@ -151,7 +151,7 @@
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
 				$("#alepo-list").before(msgString);
-				oTable.fnDraw(true);
+				oTable.draw(true);
 				$('.cancel').click();
 				$('.response').fadeOut(10000);
 				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');

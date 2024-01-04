@@ -1,16 +1,16 @@
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.service.InventoryTypeLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.InventoryRepository"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 
@@ -74,7 +74,7 @@
 		logger.debug("keyValueMap : "+keyValueMap.toString()); 
 	}
   	StringBuilder templatePath1 = new StringBuilder(); 
-  	templatePath1.append(renderResponse.createResourceURL()+"&");
+  	templatePath1.append(PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE)+"&");
   	templatePath1.append("iDisplayLength=1&");
   	templatePath1.append("modelClass="+InventoryRepository.class.getName()+"&");    
   	templatePath1.append("sColumns="+columns+"&");    
@@ -83,7 +83,7 @@
   	inputColumns.append("InputData1%2CInputData2%2CInputData3%2CInputData4%2CInputData5%2CInputData6%2CInputData7%2CInputData8%2CInputData9%2CInputData10%2CInputData11%2CInputData12%2CInputData13%2CInputData14%2CInputData15%2CInputData16"+
   	  		"%2CInputData17%2CInputData18%2CInputData19%2CInputData20%2CInputData21%2CInputData22%2CInputData23%2CInputData24%2CInputData25%2CInputData26%2CInputData27%2CInputData28%2CInputData29%2CInputData30");
   	StringBuilder getInputParam = new StringBuilder();
-  	getInputParam.append(renderResponse.createResourceURL()+"&");
+  	getInputParam.append(PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE)+"&");
   	getInputParam.append("iDisplayLength=1&");
   	getInputParam.append("modelClass="+InventoryRepository.class.getName()+"&");    
   	getInputParam.append("sColumns="+inputColumns+"&");
@@ -344,7 +344,7 @@
 	}
 	
 	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = '<%=ctxPath%>/html/media/swf/ZeroClipboard.swf';
+		TableToolsInit.sSwfPath = '<%=ctxPath%>/media/swf/ZeroClipboard.swf';
 		TableToolsInit.oFeatures.bPrint = false;
 		TableToolsInit.oFeatures.bCopy = false;
 		TableToolsInit.oFeatures.bXls = false;
@@ -391,7 +391,7 @@
 								{"sName" : "table.inventoryitem", "bVisible": true, "bSortable": false ,"aTargets": [2],
 									"fnRender": function ( oObj ) 
 									{
-										return "<a id="+oObj.aData[1]+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+oObj.aData[1]+"');>"+oObj.aData[2]+"</a>";
+										return "<a id="+row[1]+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+row[1]+"');>"+row[2]+"</a>";
 									}
 								},
 								{"sName" : "table.batchNumber" , "bVisible": true, "bSortable": true,  "aTargets": [3]},
@@ -409,7 +409,7 @@
 <input type="hidden" id ="index" name="indexData">
 <fieldset>
 		<legend>List</legend>
-		<jsp:include page="/html/inventoryrepository/inventoryrepository_search.jsp" />
+		<jsp:include page="/inventoryrepository/inventoryrepository_search.jsp" />
 <table id="alepo-table" class="display"> 
 	<thead> 
 		<tr class="portlet-section-header results-header">
