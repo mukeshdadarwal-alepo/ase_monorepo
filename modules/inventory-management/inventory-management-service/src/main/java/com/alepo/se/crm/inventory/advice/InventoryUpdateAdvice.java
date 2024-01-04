@@ -1,25 +1,24 @@
 package com.alepo.se.crm.inventory.advice;
 
-import java.util.List;
-
-import org.aspectj.lang.JoinPoint;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.InventoryDepletionThreshold;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryDepletionThresholdLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.inventory.model.InventoryDepletionThreshold;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
+
+import java.util.List;
+
+import org.aspectj.lang.JoinPoint;
 
 
 /**

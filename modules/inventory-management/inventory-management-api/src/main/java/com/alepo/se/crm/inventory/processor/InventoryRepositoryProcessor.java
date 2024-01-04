@@ -3,34 +3,31 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchInventoryTypeException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.inventory.processor.base.RequestProcessor;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
-
-import liquibase.util.StringUtils;
 
 
 /**

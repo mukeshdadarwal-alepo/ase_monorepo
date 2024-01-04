@@ -3,31 +3,25 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
-import java.text.DecimalFormat;
-import java.util.Arrays;
-import java.util.Map;
-import java.util.Map.Entry;
-
-import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.StockTransferNoteDetail;
-import com.alepo.product.ase.model.StockTransferNotes;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.StockTransferNoteDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.ase.service.persistence.StockTransferNoteDetailUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.inventory.processor.base.RequestProcessor;
-import com.alepo.se.crm.inventory.processor.base.ResellerErrorCode;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.inventory.model.StockTransferNoteDetail;
+import com.alepo.se.crm.inventory.model.StockTransferNotes;
+import com.alepo.se.crm.inventory.service.StockTransferNoteDetailLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.persistence.StockTransferNoteDetailUtil;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
+
+import java.text.DecimalFormat;
+import java.util.Map;
+import java.util.Map.Entry;
 
 
 /**

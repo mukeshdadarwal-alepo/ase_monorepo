@@ -3,6 +3,27 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.StockTransferItems;
+import com.alepo.se.crm.inventory.model.StockTransferNotes;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.StockTransferItemsLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.StockTransferNotesLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.pojo.LogWriterVO;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -14,27 +35,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.LogWriterVO;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.StockTransferItems;
-import com.alepo.product.ase.model.StockTransferNotes;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
-import com.alepo.product.ase.service.StockTransferItemsLocalServiceUtil;
-import com.alepo.product.ase.service.StockTransferNotesLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.inventory.processor.base.RequestProcessor;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
 
 
 // TODO: Auto-generated Javadoc

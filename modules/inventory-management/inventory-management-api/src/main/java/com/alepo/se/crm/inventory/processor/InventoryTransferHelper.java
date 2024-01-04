@@ -1,11 +1,11 @@
 package com.alepo.se.crm.inventory.processor;
 
-import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
-import com.alepo.product.ase.model.TaxTypes;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.TaxTypesLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.pc.model.TaxTypes;
+import com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class InventoryTransferHelper

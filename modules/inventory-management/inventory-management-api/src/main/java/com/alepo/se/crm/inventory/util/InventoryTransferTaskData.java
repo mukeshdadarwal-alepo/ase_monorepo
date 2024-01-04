@@ -1,19 +1,18 @@
 package com.alepo.se.crm.inventory.util;
 
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.processor.InventoryTransferData;
+import com.alepo.se.utils.pojo.LogWriterVO;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
-
-import com.alepo.ase.utils.LogWriterVO;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.se.crm.inventory.processor.InventoryTransferData;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 public class InventoryTransferTaskData
 {

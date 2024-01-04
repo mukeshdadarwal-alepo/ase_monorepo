@@ -1,6 +1,6 @@
 package com.alepo.se.crm.inventory.processor;
 
-import com.alepo.product.ase.model.StockTransferPolicyDetail;
+import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
 
 
 public class InventoryTransferData

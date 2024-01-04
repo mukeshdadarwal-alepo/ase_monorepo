@@ -3,23 +3,23 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.StockTransferPolicyDetailLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.StockTransferPolicyDetail;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
-import com.alepo.product.ase.service.StockTransferPolicyDetailLocalServiceUtil;
-import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.inventory.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**

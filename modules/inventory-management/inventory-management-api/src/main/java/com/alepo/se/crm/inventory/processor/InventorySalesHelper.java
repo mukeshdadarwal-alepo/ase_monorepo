@@ -1,13 +1,13 @@
 package com.alepo.se.crm.inventory.processor;
 
-import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
-import com.alepo.product.ase.model.DiscountPolicies;
-import com.alepo.product.ase.model.SalesOrderDetail;
-import com.alepo.product.ase.model.TaxTypes;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeConfigLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.inventory.model.SalesOrderDetail;
+import com.alepo.se.crm.inventory.service.InventoryTypeConfigLocalServiceUtil;
+import com.alepo.se.crm.pc.model.DiscountPolicies;
+import com.alepo.se.crm.pc.model.TaxTypes;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class InventorySalesHelper

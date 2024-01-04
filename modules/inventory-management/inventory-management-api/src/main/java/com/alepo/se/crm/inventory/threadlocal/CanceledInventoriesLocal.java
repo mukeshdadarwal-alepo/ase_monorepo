@@ -1,11 +1,11 @@
 package com.alepo.se.crm.inventory.threadlocal;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import com.alepo.product.ase.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class CanceledInventoriesLocal

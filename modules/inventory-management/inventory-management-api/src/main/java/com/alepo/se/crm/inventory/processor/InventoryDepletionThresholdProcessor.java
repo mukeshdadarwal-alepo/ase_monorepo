@@ -3,13 +3,13 @@
  */
 package com.alepo.se.crm.inventory.processor;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.InventoryDepletionThreshold;
-import com.alepo.product.ase.service.InventoryDepletionThresholdLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.inventory.processor.base.GenericEntityProcessor;
+import com.alepo.se.crm.inventory.model.InventoryDepletionThreshold;
+import com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 

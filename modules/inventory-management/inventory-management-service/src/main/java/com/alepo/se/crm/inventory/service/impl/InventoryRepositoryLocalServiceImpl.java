@@ -13,6 +13,7 @@ package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -26,6 +27,7 @@ import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.StockTransferItemsLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl;
+import com.alepo.se.crm.inventory.util.InventoryDepletionThread;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
