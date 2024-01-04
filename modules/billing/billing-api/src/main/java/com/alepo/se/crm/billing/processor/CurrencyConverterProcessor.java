@@ -15,11 +15,14 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class CurrencyConverterProcessor extends a request processor to convert currency
  * into the desired currency.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class CurrencyConverterProcessor extends RequestProcessorAbstract
 {
 
