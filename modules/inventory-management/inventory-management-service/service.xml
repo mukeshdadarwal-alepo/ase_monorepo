@@ -6,7 +6,7 @@
 	<!-- Inventory-management -->
 	<entity name="InventoryRepository" table="inventoryrepository"
 		local-service="true" cache-enabled="false">
-		<column name="inventoryRepositoryIndex" type="Long" primary="true"
+		<column name="inventoryRepositoryIndex" type="long" primary="true"
 			db-name="InventoryRepositoryIndex" /> <!--Not Null -->
 		<column name="inventoryItem" type="String" db-name="InventoryItem" /> <!--Not Null -->
 		<column name="userIndex" type="long" db-name="UserIndex" />
@@ -115,7 +115,7 @@
 	</entity>
 	<entity name="InventoryType" table="inventorytype"
 		local-service="true" cache-enabled="true">
-		<column name="inventoryTypeIndex" type="Long" primary="true"
+		<column name="inventoryTypeIndex" type="long" primary="true"
 			db-name="InventoryTypeIndex" /> <!--Not Null -->
 		<column name="inventoryTypeName" type="String" db-name="InventoryTypeName" /> <!--Not Null -->
 		<column name="description" type="String" db-name="Description" />
