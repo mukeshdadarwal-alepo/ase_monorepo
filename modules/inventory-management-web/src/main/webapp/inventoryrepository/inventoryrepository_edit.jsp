@@ -1,37 +1,22 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
+<%@page import="java.text.*" %>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil" %>
+<script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>"></script>
+
 <%
 	Map<String,String[]> result = new HashMap<String,String[]>();
 	int resultCount = 0;
 	int optionId3=0;
-	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			
 	String recId = request.getParameter("recId");
-	String strustAction="/ase/inventoryrepository_action";
-	actionURL.setParameter("mvcPath", strustAction);
 	actionURL.setParameter("CMD", "updateInventoryItem");
 	actionURL.setParameter("recId", recId);
-	renderURL.setParameter("mvcPath", strustAction);
-	renderURL2.setParameter("mvcPath", strustAction);
 	InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(Long.parseLong(recId));
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());
 	
 	PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     actionInvURL.setParameter("CMD", "inventoryview");
-    actionInvURL.setParameter("mvcPath", strustAction);
     
 	request.setAttribute("inventoryRepository",inventoryRepository);
 	request.setAttribute("states", SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus"));
@@ -58,10 +43,7 @@ jQuery(document).ready(function() {
 	makeAjaxSubmit("alepo-inventory-fm",false,false);	
 });	
 function cancelPage(){
-	$("#search-list-panel").show();
-	$("#content-panel").html("");
-	$("#content-panel").hide();
-	oTable.draw(false);
+	location.href='<%=renderURL.toString()%>'
 }
 
 function validateStatusTo(){
@@ -74,15 +56,7 @@ function validateStatusTo(){
 	   return true;
 }
 </script>
-<style type="text/css">
-select {
- min-width: 257px;
- max-width: 257px;
-}
-input[type=text] {
-     width: 250px;
-}
-</style>
+<alepo-core:div class="card">
 <form id="alepo-inventory-fm" name="
     <portlet:namespace/>fm" action="<%= actionURL %>" method="POST" onsubmit="validateStatusTo()">
     <input type="hidden" name="
@@ -248,7 +222,7 @@ input[type=text] {
                     <alepo-core:input readonly="readonly" name="location" class="" value="${inventoryRepository.location}"/>
                 </alepo-core:td>
             </alepo-core:tr>
-            
+            <!--TODO:REPLACE-START-->
             <alepo-core:tr>
                 <alepo-core:td  width="15%">
                     <label>
@@ -279,6 +253,7 @@ input[type=text] {
 					<span id="availableCapacity">${inventoryRepository.availableCapacity - inventoryRepository.reservedCapacity}</span>
 				</alepo-core:td>
 			</alepo-core:tr>
+            <!--TODO:REPLACE-END-->
         </table>
         <table  width="100%" class="taglib-search-iterator">
             <alepo-core:tr>
@@ -685,17 +660,17 @@ input[type=text] {
             <c:if test="${(inventoryRepository.status !='1')}">
                 <alepo-core:submit  id="update-button" languageKey="UPDATE" dependson="update"/>
             </c:if>
-            <alepo-core:button  id="cancel-button"  onclick="cancelPage()" languageKey="CANCEL"/>
+            <alepo-core:button  id="cancel-button"  onclick="cancelPage();" languageKey="CANCEL"/>
         </alepo-core:div>
     </fieldset>
 </form>
+</alepo-core:div>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		var defaultLabel= '<liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_1" />';
 		var inventoryType='<%=inventoryRepository.getInventoryTypeIndex()%>';
 		var url='<%=actionInvURL%>';
-		onChangeInventoryType(inventoryType,defaultLabel,url,'update');
-		$('#cost').val('<%=inventoryRepository.getCost()%>');
+		onChangeInventoryType(inventoryType,defaultLabel,url);
 	});
 
 </script>

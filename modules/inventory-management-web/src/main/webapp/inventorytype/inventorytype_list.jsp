@@ -1,26 +1,11 @@
-
-
-
-
 <jsp:directive.include file="../init.jsp" />
-
-
-
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
 <%
     int countColumn = 0;
-    String strutsPath = "/ase/inventorytype_action";
-    actionURL.setParameter("mvcPath", strutsPath);
-    actionURL.setParameter("CMD", "deleteInventoryTypes");
-    actionURL.setParameter("ENTITY", InventoryType.class.getName());
-    renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    renderURL.setParameter("mvcPath", strutsPath);
-    renderURL.setParameter("CMD", "updateInventoryTypes");
-    renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     String categoryName = null;
     Map<String, String> categories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryCategories");
     Map<String, String> subcategories = ConfUtil.getConfiguration("admin", "", "InventorySubCategories");
-
     Map<String, String> inventoryStatusList = ConfUtil.getConfiguration("admin", "", "InventoryStatus");
     StringBuilder categoriesString = new StringBuilder();
     categoriesString.append("=ALL");
@@ -55,9 +40,7 @@ var inventoryMap = new Array();
                 while (iter.hasNext())
                 {
                     String key = iter.next();%>
-subcategoryMap['<%=key%>']='<%=subcategories.get(key)%>';   
-
-  
+subcategoryMap['<%=key%>']='<%=subcategories.get(key)%>';     
 <%}
             }%>
 	function createURL(inventoryTypeIndex){
@@ -88,10 +71,11 @@ function getInventorySubType(InventorySubType) {
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryType" 
 		datatableColumns="
+				checkbox,
 				table.inventorytype.inventoryTypeIndex,
 				table.inventorytype.inventoryTypeName,
 				table.inventorytype.description,
-				table.systemconfigurations.configvalue@InventoryType,
+				table.systemconfigurations.configvalue,
 				table.inventorytype.InventorySubType,
 				table.inventorytype.QuarantinePeriod,
 				table.inventorytype.DepletionalertThreshold,
@@ -127,24 +111,26 @@ function getInventorySubType(InventorySubType) {
 				table.inventorytype.inputDataLabel30,
 				[cf]table.inventorytype.cost,
 				table.inventorytype.totalCapacity,
-				table.inventorytype.isAutoAccept,
-				checkbox" 
+				table.inventorytype.isAutoAccept"
 		searchColumns="
 				table.inventorytype.inventoryTypeName,
 				table.systemconfigurations.configkey@InventoryType,
 				table.inventorytype.isAutoAccept" 
 		queryId="inventorytype.list" 
 		entityClass="<%=InventoryType.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		addMvcPath="/inventorytype/inventorytype_form.jsp"
+		updateMvcPath="/inventorytype/inventorytype_form.jsp" 
 		deleteCMD="deleteInventoryTypes" 
 		languageKeyPrefix="INVENTORYTYPES" 
-		hidddenColumnsIndex="0,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,39" 
+		hidddenColumnsIndex="1,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,38,40" 
+		linkColumnIndex="2"
+		deleteKeyColumnIndex="1"
 		deleteVisible="true" 
 		addVisible="true" 
 		showUpdateLink="true" 
-		addUpdateWithPopup="false">
+		addUpdateWithPopup="false"
+		usePostMethod="true">
 
     <searchColumnCriterias columnName="table.systemconfigurations.configkey">
     </searchColumnCriterias>
@@ -159,14 +145,14 @@ function getInventorySubType(InventorySubType) {
 	<searchColumnValues columnName="table.inventorytype.isAutoAccept">
 		<%=isAutoAcceptFilter%>
     </searchColumnValues>
-
+	
+	<fnrender columnIndex="5">
+        return getInventorySubType(row['InventorySubType'])
+    </fnrender>
     <fnrender columnIndex="4">
-        return getInventorySubType(row[4]);
+        return row['configvalue']!=null ?row['configvalue'].substring(0,row['configvalue'].indexOf(":")) : "";
     </fnrender>
-    <fnrender columnIndex="3">
-        return row[3]!=null ?row[3].substring(0,row[3].indexOf(":")) : "";
-    </fnrender>
-	<fnrender columnIndex="39">
-	 return capitalize(row[39]) ;       
-    </fnrender>
+    <fnrender columnIndex="40">
+		return capitalize(row['isAutoAccept']) ;       
+	   </fnrender>
 </alepo-datatable:datatable>

@@ -78,7 +78,7 @@ function transferInventory(url,plns)
 			{
 				alert("The inventory should be in 'Available' state");
 				return false;
-			}	
+			}
 			if(currentAutoAccept != isAutoAcceptString)
 			{		
 				isDifferentAutoAccept=true;								
@@ -118,13 +118,10 @@ function transferInventory(url,plns)
 		return false;
 	}
 	data['origAffiliateName'].push(affiliateIndexArray);
-
-	// url = url.replace("origAffiliateName_value",affiliateIndexArray);
-	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept; 
-	popupWithData('Transfer Inventory', url, data);
-	return true;
+	// url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept;
+	modalPopup('Transfer Inventory', url, '500','500');
 }
-	
 function checkAllInventory(obj) 
 {
 	
@@ -148,19 +145,19 @@ function checkDeleteAllInventory() {
 	        }
 		}
        	if(checkedCount >= 1){
-       		if(inventoryStatus == '3'){
-       		    showWhiteList();
-       			hideBlackList();
-       		}else if(inventoryStatus == '0' || inventoryStatus == '1'){   //for time being status = 1 i.e. Allocated is kept but as these records are freezed, it may not be needed.
-       			showBlackList();
-       			hideWhiteList();
-       		}
-       		showDelete();
+			if(inventoryStatus == '3'){
+				showWhiteList();
+				hideBlackList();
+			}else if(inventoryStatus == '0' || inventoryStatus == '1'){   //for time being status = 1 i.e. Allocated is kept but as these records are freezed, it may not be needed.
+				showBlackList();
+				hideWhiteList();
+			}
+			showDelete();
        		$('#transfer-button').css('display', '');
        	}else{
-       		hideWhiteList();
-       		hideBlackList();
-       		hideDelete();
+			hideWhiteList();
+			hideBlackList();
+			hideDelete();
        		$('#transfer-button').css('display', 'none');
        	}
 		return false;
@@ -238,16 +235,18 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 						success:    function(data) {
 							if(data.statusCode == 0)
 							{
-								$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
-								oTable.fnDraw(true);
+								//$(boundary).before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+								showSuccessAlert('', data.statusText);
+								oTableInventory.draw(true);
 							}
 							else
 							{
-								$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+								//$(boundary).before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+								showErrorAlert('', data.statusText);
 							}
-							$(boundary).find('.actions').html(actionHTML);
+							//$(boundary).find('.actions').html(actionHTML);
 							$(".response").fadeOut(10000);
-					    	$('#whiteList-button').css('display', 'none');
+							$('#whiteList-button').css('display', 'none');
 							$('#blackList-button').css('display', 'none');
 							$('#delete-button').css('display', 'none');
 							$('#transfer-button').css('display', 'none');
@@ -255,8 +254,9 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 						},
 						error: function(data)
 						{
-							$(boundary).before('<span class="response portlet-msg-error"> Unkown Error </span>');
-							$(boundary).find('.actions').html(actionHTML);
+							/*$(boundary).before('<span class="response portlet-msg-error"> Unkown Error </span>');
+							$(boundary).find('.actions').html(actionHTML);*/
+							showErrorAlert('', data.statusText);
 						}
 						
 					});

@@ -14,26 +14,19 @@
 
 
 <%@include file="../init.jsp"%>
-<script type="text/javascript" src="/inventory-management-5.2.3.1/js/inventoryrepository.js?t=<%=new Date()%>">
+<script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>">
 </script>
 
 <%
-    String mode = request.getParameter("CMD");
-    Map<String, String[]> result = new HashMap<String, String[]>();
-    int resultCount = 0;
-	String mvcPath="/ase/inventoryrepository_action";
-    PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    actionURL.setParameter("mvcPath", mvcPath);
     actionURL.setParameter("CMD", "addInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
     
     PortletURL actionInvURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     actionInvURL.setParameter("CMD", "inventoryview");
-    actionInvURL.setParameter("mvcPath", mvcPath);
     List<InventoryType> inventoryTypeList = InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount());
     request.setAttribute("inventoryTypeList",inventoryTypeList);
     request.setAttribute("states",SystemConfigurationsLocalServiceUtil.getConfiguration("admin","InventoryStatus"));
-    String locationName=PropsUtil.get("ServiceProviderName");
+	String locationName=PropsUtil.get("ServiceProviderName");
     if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
 	    Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex());
 	    locationName=affiliate.getAffiliateName();		
@@ -41,6 +34,7 @@
 %>
 
 
+<alepo-core:div class="card">
 <form id="alepo-inventory-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<fieldset>
 		<legend>
@@ -378,7 +372,7 @@
 	</alepo-core:div>
 	</fieldset>
 </form>
-
+</alepo-core:div>
 
 <script type="text/javascript">
 
@@ -391,7 +385,7 @@ jQuery(document).ready(function() {
 		var url='<%=actionInvURL%>';
 		onChangeInventoryType(inventoryType,defaultLabel,url,'add');
 		$('#inventoryTypeIndex').change(function(){
-				onChangeInventoryType($(this).val(),defaultLabel,url,'add');			
+			onChangeInventoryType($(this).val(),defaultLabel,url,'add');			
 		});
 	});
 	$("#reset-button").click(function(){
@@ -403,13 +397,15 @@ jQuery(document).ready(function() {
 		$("#content-panel").html("");
 		$("#content-panel").hide();
 		oTable.draw(false);
+		location.href='<%=renderURL.toString()%>'
 	}
 	function onSuccessExecute(){
+		oTableInventory.draw(true);
 		resetInventoryForm();
 	}
 	function resetInventoryForm(){
 		 resetForm('alepo-inventory-fm');
-		$("[name=_inventoryrepository_WAR_inventorymanagement5231_location]").val('<%=locationName%>');
+		$("[name=_inventoryrepository_WAR_inventorymanagement5231_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
 	}
 	
 </script>

@@ -1,22 +1,7 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
+<%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@ page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 
-<head>
-	<meta http-equiv="X-UA-Compatible" content="IE=8">
-</head>
 <%
 	Log logger = LogFactoryUtil.getLog("inventory_popup_jsp");
 	boolean fromAddSubscriber = ParamUtil.getBoolean(request, "fromAddSubscriber",false);
@@ -93,6 +78,31 @@
 %>
 <script type="text/javascript">
 	
+	$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableInventoryPopup-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableInventoryPopup.row(tr);
+
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(getTableData()).show();
+			tr.addClass('shown');
+		}
+	});
+});
+
+	function getAppFilter(formId, data)
+	{	
+		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+
+		<%if(!StringUtils.isEmpty(affiliateName)) { %>
+		",table.location:"+<%=affiliateName%>
+		<%}%>;
+	}
 	function setInventory(inventoryRespositoryIndex)
 	{
 		var columns = '<%=columns%>'.split('%2C');
@@ -313,7 +323,7 @@
 		return sOut;
 	}
 	
-	var oTableInventoryPopup;
+	
 	function sessionCallsDetails(id) 
 	{
 		var nTr = id.parentNode.parentNode;
@@ -342,114 +352,35 @@
 			});
 		}
 	}
-	
-	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = '<%=ctxPath%>/media/swf/ZeroClipboard.swf';
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableInventoryPopup = jQuery('#alepo-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-			 	var searches = getSearchCriteria('searchInventoryRepository');
-				<%	String criteriastr = request.getParameter("advanceCriteria");
-					if(!StringUtils.isEmpty(criteriastr)){
-					    String[] criterials = criteriastr.split(":",-1);
-					    %>
-					    searches['SEARCH_COLUMNS'] = searches['SEARCH_COLUMNS']+'<%=criterials[0]%>';
-					    searches['SEARCH_VALUES'] = searches['SEARCH_VALUES']+'<%=criterials[2]%>';
-					    searches['SEARCH_CONDITIONS'] = searches['SEARCH_CONDITIONS']+'<%=criterials[1]%>';
-				<%	}	%>
-				aoData.push( 
-					{"name": "processorType","value": '<%=SQLTableAjaxProcessor.class.getName()%>'},
-					{"name": "appFilter","value": 'table.inventorytype.inventorytypeindex:'  + '<%=inventoryTypeIndex%>'
-					<%if(!StringUtils.isEmpty(affiliateName)) { %>+',table.location:'  + '<%=affiliateName%>' <%}%>
-					},
-   					{"name": "queryId",				"value": '<%=queryId%>'},
-   					{"name": "searchColumns", 		"value": searches['SEARCH_COLUMNS']},
-					{"name": "searchValues", 		"value": searches['SEARCH_VALUES']},
-					{"name": "searchConditions", 	"value": searches['SEARCH_CONDITIONS']},
-					{"name": "replaceValues", 	"value": "<%=queryUserFilter%>"}
-				);
-				jQuery.getJSON( sSource, aoData, function (json) { 
-					fnCallback(json)
-				});
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 0, "asc" ]],
-			"aoColumnDefs": [
-								{"sName" : "details",
-									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="sessionCallsDetails(this)">';
-									}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
-								},	
-								{"sName" : "table.inventoryrepositoryindex", "bVisible": false, "bSortable": true,  "aTargets": [1]},
-								{"sName" : "table.inventoryitem", "bVisible": true, "bSortable": false ,"aTargets": [2],
-									"fnRender": function ( oObj ) 
-									{
-										return "<a id="+row[1]+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+row[1]+"');>"+row[2]+"</a>";
-									}
-								},
-								{"sName" : "table.batchNumber" , "bVisible": true, "bSortable": true,  "aTargets": [3]},
-								{"sName" : "table.location" , "bVisible": true, "bSortable": true,  "aTargets": [4]},
-								{"sName" : "table.inputData1" , "bVisible": false, "bSortable": true,  "aTargets": [5]},
-								{"sName" : "table.inputData2" , "bVisible": false, "bSortable": true,  "aTargets": [6]},
-								{"sName" : "table.inputData3" , "bVisible": false, "bSortable": true,  "aTargets": [7]},
-								{"sName" : "table.inputData4" , "bVisible": false, "bSortable": true,  "aTargets": [8]},
-								{"sName" : "table.inputData5" , "bVisible": false, "bSortable": true,  "aTargets": [9]},
-								{"sName" : "table.inventoryType.inventoryTypeIndex" , "bVisible": false, "bSortable": true,  "aTargets": [10]}
-								]
-		});
-	});
 </script>
-<input type="hidden" id ="index" name="indexData">
-<fieldset>
-		<legend>List</legend>
-		<jsp:include page="/inventoryrepository/inventoryrepository_search.jsp" />
-<table id="alepo-table" class="display"> 
-	<thead> 
-		<tr class="portlet-section-header results-header">
-			<th></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INDEX" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INVENTORY_ITEM" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_BATCH_NUMBER" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_LOCATION" /></th>
-			<% if(!GetterUtil.getString(typedata.getInputDataLabel1()).equals("")){%>
-				<th><%=typedata.getInputDataLabel1() %></th>
-			<% }else {%>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_1" /></th>
-			<%}%>
-			<% if(!GetterUtil.getString(typedata.getInputDataLabel2()).equals("")){%>
-				<th><%=typedata.getInputDataLabel2() %></th>
-			<% }else {%>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_2" /></th>
-			<% }%>
-			<% if(!GetterUtil.getString(typedata.getInputDataLabel3()).equals("")){%>
-				<th><%=typedata.getInputDataLabel3() %></th>
-			<% }else {%>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_3" /></th>
-			<%}%>
-			<% if(!GetterUtil.getString(typedata.getInputDataLabel4()).equals("")){%>
-				<th><%=typedata.getInputDataLabel4() %></th>
-			<% }else {%>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_4" /></th>
-			<%}%>
-			<% if(!GetterUtil.getString(typedata.getInputDataLabel5()).equals("")){%>
-				<th><%=typedata.getInputDataLabel5() %></th>
-			<% }else {%>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_5" /></th>
-			<%}%>
-			<th><liferay-ui:message key="INVENTORYTYPE_INVENTORY_TYPE_INDEX" /></th> 
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="5" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-</table>
-</fieldset>
+
+<alepo-datatable:datatable tableIdentifier="oTableInventoryPopup" 
+		datatableColumns="
+				table.inventoryrepositoryindex,
+				table.inventoryitem,
+				table.batchNumber,
+				table.location,
+				table.inputData1,
+				table.inputData2,
+				table.inputData3,
+				table.inputData4,
+				table.inputData5,
+				table.inventoryType.inventoryTypeIndex,
+				null"
+		searchColumns="table.inventoryitem"
+		queryId="inventory_allocation.list"
+		entityClass="<%=InventoryRepository.class.getName()%>"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		languageKeyPrefix="INVENTORY_REPOSITORY"
+		sortedColumnIndex="0,2,3,4,5,6,7,8" 
+		hidddenColumnsIndex="0,4,5,6,7,8,9" 
+		deleteVisible="false" 
+		addVisible="false" 
+		showUpdateLink="false" 
+		beforecallbackfunction="getAppFilter">
+		
+		<fnrender columnIndex="1">
+        	return "<a id="+row['inventoryrepositoryindex']+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+row['inventoryrepositoryindex']+"');>"+row['inventoryitem']+"</a>";
+    	</fnrender>
+
+</alepo-datatable:datatable>

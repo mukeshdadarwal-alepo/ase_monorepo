@@ -38,6 +38,8 @@
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
+<%@page import="com.alepo.se.extension.service.*"%>
+<%@page import="com.alepo.se.extension.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
