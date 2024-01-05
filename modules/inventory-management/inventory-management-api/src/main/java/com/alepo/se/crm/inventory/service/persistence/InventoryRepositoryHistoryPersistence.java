@@ -16,7 +16,6 @@ package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryHistoryException;
 import com.alepo.se.crm.inventory.model.InventoryRepositoryHistory;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

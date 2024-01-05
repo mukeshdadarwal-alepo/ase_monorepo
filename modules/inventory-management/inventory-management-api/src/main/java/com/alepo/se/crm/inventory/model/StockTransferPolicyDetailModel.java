@@ -15,7 +15,6 @@
 package com.alepo.se.crm.inventory.model;
 
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailPK;
-
 import com.liferay.portal.kernel.model.BaseModel;
 
 import org.osgi.annotation.versioning.ProviderType;
