@@ -7,10 +7,12 @@ import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 
 import java.io.File;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -18,8 +20,6 @@ import java.io.File;
  * The class GenerateTransferNotePostProcessor is used to generate the transfer note when
  * an inventory is transferred from one place to another.
  */
-import org.osgi.service.component.annotations.Component;
-
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateTransferNotePostProcessor extends RequestProcessor
 {
@@ -39,8 +39,8 @@ public class GenerateTransferNotePostProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

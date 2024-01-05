@@ -17,8 +17,8 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-
 import org.osgi.service.component.annotations.Component;
+
 
 @Component(service = RequestProcessorAbstract.class)
 public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
@@ -44,7 +44,6 @@ public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
         String serialNumber = "";
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_SUCCESS);
-        
         try
         {
             if (LiferayExtensionHelper.getLoggedInAffiliateIndex() > 0)
@@ -70,7 +69,7 @@ public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
                 inventoryRepository.setInputData30("updated");
                 InventoryRepositoryLocalServiceUtil.updateInventoryRepository(inventoryRepository);
             }
-        }   
+        }
         catch (SystemException | PortalException e)
         {
             response.setStatusKey(operation, BasicErrorCodes.KEY_FAILED, e.getMessage());

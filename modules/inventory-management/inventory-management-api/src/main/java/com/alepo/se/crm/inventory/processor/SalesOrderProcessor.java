@@ -22,9 +22,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
-
-
 import org.osgi.service.component.annotations.Component;
+
 
 @Component(service = RequestProcessorAbstract.class)
 public class SalesOrderProcessor extends RequestProcessorAbstract
@@ -130,7 +129,7 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
             throws PortalException, SystemException, AlepoCustomException
     {
         SalesOrderDetail salesOrderDetail = null;
-        double inventoryCost  = cost;
+        double inventoryCost = cost;
         String serialNumberValue = serialNumber;
         if (StringUtils.isEmpty(serialNumberValue))
         {

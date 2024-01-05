@@ -15,6 +15,7 @@ import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
@@ -22,13 +23,13 @@ import com.liferay.portal.kernel.util.PropsUtil;
 import java.text.DecimalFormat;
 import java.util.Map;
 import java.util.Map.Entry;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class CalculateChargesForTransferProcessor manages inventory transfer operation
  * from one location to another.
  */
-import org.osgi.service.component.annotations.Component;
 
 @Component(service = RequestProcessorAbstract.class)
 public class CalculateChargesForTransferProcessor extends RequestProcessor
@@ -53,8 +54,8 @@ public class CalculateChargesForTransferProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

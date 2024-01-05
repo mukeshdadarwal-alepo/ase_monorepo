@@ -13,21 +13,21 @@ import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.osgi.service.component.annotations.Component;
+
 
 /**
  * The class FetchPolicyForTransferProcessor manages inventory transfer operation from one
  * location to another.
  */
-import org.osgi.service.component.annotations.Component;
-
 @Component(service = RequestProcessorAbstract.class)
 public class FetchPolicyForTransferProcessor extends RequestProcessor
 {
@@ -47,8 +47,8 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

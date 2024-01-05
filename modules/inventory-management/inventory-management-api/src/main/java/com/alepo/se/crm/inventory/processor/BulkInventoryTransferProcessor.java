@@ -18,6 +18,7 @@ import com.alepo.se.utils.pojo.LogWriterVO;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -36,6 +37,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
@@ -43,30 +46,27 @@ import java.util.Set;
  * location to another.
  */
 @SuppressWarnings("serial")
-import org.osgi.service.component.annotations.Component;
-
 @Component(service = RequestProcessorAbstract.class)
 public class BulkInventoryTransferProcessor extends RequestProcessor
 {
-    private Map<String,String>  StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");    
+
+    private Map<String, String> StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
     private Map<String, String> statusMap = new HashMap<String, String>();
-    private List<String>[] dataItemArray  = new List[5];
-    private String[] columns = new String[5] ;
-    private Map<String, Integer> columnNameIndex = new HashMap<String,Integer>();
-    private Map<String,String> affiliateNameMap =  new HashMap<String, String>();
-    List<Affiliates> affiliateList = AffiliatesLocalServiceUtil.getAffiliateses(0,AffiliatesLocalServiceUtil.getAffiliatesesCount());
-   
+    private List<String>[] dataItemArray = new List[5];
+    private String[] columns = new String[5];
+    private Map<String, Integer> columnNameIndex = new HashMap<String, Integer>();
+    private Map<String, String> affiliateNameMap = new HashMap<String, String>();
+    List<Affiliates> affiliateList = AffiliatesLocalServiceUtil.getAffiliateses(0, AffiliatesLocalServiceUtil.getAffiliatesesCount());
+
+
     /**
      * Instantiates a new Bulk inventory transfer processor.
      * 
      * @throws Exception the exception
      */
-
-    
     public BulkInventoryTransferProcessor() throws Exception
     {
         super(null, false);
-     
     }
 
 
@@ -74,75 +74,73 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         return transferBulkInventory(ctx);
     }
-    
-   
-    private void templateParser(BufferedReader br){
-        String line ="";
+
+
+    private void templateParser(BufferedReader br)
+    {
+        String line = "";
         boolean first = true;
-        int index = 0; 
-        int dataIndex = 0; 
-        for(int i =0 ; i<5;i++)
+        int index = 0;
+        int dataIndex = 0;
+        for (int i = 0; i < 5; i++)
         {
             dataItemArray[i] = null;
             dataItemArray[i] = new ArrayList<>();
         }
-         columnNameIndex = null;
-         columnNameIndex = new HashMap<String,Integer>();
+        columnNameIndex = null;
+        columnNameIndex = new HashMap<String, Integer>();
         try
         {
             while ((line = br.readLine()) != null)
-            { 
+            {
                 if (first)
                 {
                     columns = line.split("\\|", -1);
-                    if(columns.length > 1) 
+                    if (columns.length > 1)
                     {
-                        
                         first = false;
                         for (String str : columns)
                         {
-                            if(!(str.isEmpty()))
+                            if (!(str.isEmpty()))
                             {
                                 columnNameIndex.put(str.replace("@", "").trim(), index);
                                 index++;
                             }
                         }
                         logger_.debug("Import Header [" + columnNameIndex.toString() + "]");
-                     }
+                    }
                 }
                 else
                 {
-                    String[] dataArray = line.split("\\|",-1);
-                    logger_.debug("Data Array"+line);
-                    try                        
-                    {  
-                        if(dataArray.length > 1) 
+                    String[] dataArray = line.split("\\|", -1);
+                    logger_.debug("Data Array" + line);
+                    try
+                    {
+                        if (dataArray.length > 1)
                         {
                             dataIndex = 0;
-                            for (String str : dataArray) 
-                            {                         
-                                if(!(str.isEmpty())) 
-                                {                                   
+                            for (String str : dataArray)
+                            {
+                                if (!(str.isEmpty()))
+                                {
                                     dataItemArray[dataIndex].add(str.trim());
                                     dataIndex++;
                                 }
                             }
-                       }      
+                        }
                     }
                     catch (Exception e)
                     {
-                        
                     }
-                   
-                }  
+                }
             }
             br.close();
         }
@@ -150,85 +148,80 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         {
             logger_.error(e);
         }
-           
-      }
-     
-      
-  
-    
+    }
+
+
     /**
      * Accepts the delegate context and transfers the inventory to a selected location.
      * 
      * @param ctx the ctx
      * @return the delegate response
      */
-    
     private DelegateResponse transferBulkInventory(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
         try
         {
             String logFilePath = "";
-            boolean transferTypeCheck = true ;
+            boolean transferTypeCheck = true;
             int methodCode = 0;
-            Object[]   inventoryItemArray =  null;
-            Object[]   inventoryserialNumberArray =  null;
+            Object[] inventoryItemArray = null;
+            Object[] inventoryserialNumberArray = null;
             for (Iterator<Affiliates> iterator = affiliateList.iterator(); iterator.hasNext();)
             {
-            Affiliates affiliates=  iterator.next();
-            affiliateNameMap.put(affiliates.getAffiliateName(),"value");
+                Affiliates affiliates = iterator.next();
+                affiliateNameMap.put(affiliates.getAffiliateName(), "value");
             }
-            affiliateNameMap.put(PropsUtil.get("ServiceProviderName"),"value");
-            Map<String, Object> KeyparamMap  = ctx.getKeyparamMap();
-            BufferedReader br  =    (BufferedReader) KeyparamMap.get("BufferedReader");
+            affiliateNameMap.put(PropsUtil.get("ServiceProviderName"), "value");
+            Map<String, Object> KeyparamMap = ctx.getKeyparamMap();
+            BufferedReader br = (BufferedReader) KeyparamMap.get("BufferedReader");
             templateParser(br);
             br = null;
-         
             Object[] inventoryArray = null;
             Map<String, String[]> parameterMap = ctx.getHTTPParameterMap();
-            
             String transferFrom = dataItemArray[columnNameIndex.get("transferFrom")].get(0);
-            String transferTo = dataItemArray[columnNameIndex.get("transferTo")].get(0); 
+            String transferTo = dataItemArray[columnNameIndex.get("transferTo")].get(0);
             String transferType = dataItemArray[columnNameIndex.get("transferType")].get(0);
-            Set<Entry<String,String>> transferTypeSet = StockTransferTypeMap.entrySet();
-            for (Entry<String,String> entry: transferTypeSet) {
-                if(transferType.equals(entry.getValue()))  { 
-                transferType = entry.getKey();
-                transferTypeCheck = false ;
-                   break;
+            Set<Entry<String, String>> transferTypeSet = StockTransferTypeMap.entrySet();
+            for (Entry<String, String> entry : transferTypeSet)
+            {
+                if (transferType.equals(entry.getValue()))
+                {
+                    transferType = entry.getKey();
+                    transferTypeCheck = false;
+                    break;
                 }
-                
             }
-          
-           String affiliatecheck = affiliateNameMap.get(transferTo);
-           if(affiliatecheck.isEmpty() || transferTypeCheck )
-           {
-               throw new SystemException("Invalid affiliate OR transferType") ;
-           }  
+            String affiliatecheck = affiliateNameMap.get(transferTo);
+            if (affiliatecheck.isEmpty() || transferTypeCheck)
+            {
+                throw new SystemException("Invalid affiliate OR transferType");
+            }
             String issuedBy = String.valueOf(parameterMap.get("issuedBy")[0]);
             String comment = String.valueOf(parameterMap.get("comment")[0]);
-                if(columnNameIndex.get("inventoryItem") != null) {
-                  inventoryItemArray =  dataItemArray[columnNameIndex.get("inventoryItem")].toArray();
-                  inventoryArray = inventoryItemArray ;
-                }else if(columnNameIndex.get("serialNumber") != null) {
-                 methodCode = 1;
-                 inventoryserialNumberArray =  dataItemArray[columnNameIndex.get("serialNumber")].toArray();
-                 inventoryArray = inventoryserialNumberArray ;
-                }
-          
-             KeyparamMap.clear();
-            logger_.debug(" transferFrom check:" + transferFrom + "\n transferTo :" + transferTo + "\n issuedBy :" + issuedBy + "\n comment :" + comment
-                    + "\n inventoryItemArray " + Arrays.toString(inventoryItemArray)+ "\n inventoryserialNumberArray: "+Arrays.toString(inventoryserialNumberArray)+ "\n inventoryArray: "+Arrays.toString(inventoryArray)+"\n methodCode: "+methodCode);
+            if (columnNameIndex.get("inventoryItem") != null)
+            {
+                inventoryItemArray = dataItemArray[columnNameIndex.get("inventoryItem")].toArray();
+                inventoryArray = inventoryItemArray;
+            }
+            else if (columnNameIndex.get("serialNumber") != null)
+            {
+                methodCode = 1;
+                inventoryserialNumberArray = dataItemArray[columnNameIndex.get("serialNumber")].toArray();
+                inventoryArray = inventoryserialNumberArray;
+            }
+            KeyparamMap.clear();
+            logger_.debug(" transferFrom check:" + transferFrom + "\n transferTo :" + transferTo + "\n issuedBy :" + issuedBy + "\n comment :"
+                    + comment + "\n inventoryItemArray " + Arrays.toString(inventoryItemArray) + "\n inventoryserialNumberArray: "
+                    + Arrays.toString(inventoryserialNumberArray) + "\n inventoryArray: " + Arrays.toString(inventoryArray) + "\n methodCode: "
+                    + methodCode);
             long noteIndex = CounterLocalServiceUtil.increment(StockTransferNotes.class.getName());
             statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus");
             /**
              * First Insert the stock transfer Items , If all inserted successfully then
              * insert stock note.
              */
-     
-      
             long successCount = insertStockTransferItems(transferTo, noteIndex, inventoryArray, ctx, methodCode);
-        
             /**
              * Inserting StockTransferNotes entry after all items are transfered.
              */
@@ -267,7 +260,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         {
             logger_.error(ex.getMessage());
             logger_.debug(ex);
-            response.setStatus(ex); 
+            response.setStatus(ex);
         }
         catch (SystemException e)
         {
@@ -277,7 +270,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         }
         catch (PortalException e)
         {
-
             logger_.error(e);
         }
         catch (Exception e)
@@ -287,14 +279,13 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         }
         try
         {
-        
             super.finalize();
         }
         catch (Throwable e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();
-        }  
+        }
         return response;
     }
 
@@ -309,7 +300,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      * @return the long
      * @throws AlepoCustomException the alepo custom exception
      */
-    private long insertStockTransferItems(String transferTo, long noteIndex, Object[] inventoryArray, DelegateContext context,int methodCode)
+    private long insertStockTransferItems(String transferTo, long noteIndex, Object[] inventoryArray, DelegateContext context, int methodCode)
             throws AlepoCustomException, PortalException
     {
         long successCount = 0, failedCount = 0;
@@ -318,18 +309,19 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
             List<LogWriterVO> listLogWriterVO = new ArrayList<LogWriterVO>();
             for (Object inventoryItem : inventoryArray)
             {
-           
                 logger_.debug("inventoryItem is :" + inventoryItem);
                 /**
                  * Update Location of the inventory
                  */
                 InventoryRepository inventoryRepository = null;
-                   if (methodCode == 0) {
-                      inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(inventoryItem+"");
-                   }
-                   else if(methodCode == 1) {
-                      inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryBySerialNumber(inventoryItem+"");  
-                     }
+                if (methodCode == 0)
+                {
+                    inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryRepository(inventoryItem + "");
+                }
+                else if (methodCode == 1)
+                {
+                    inventoryRepository = InventoryRepositoryLocalServiceUtil.getInventoryBySerialNumber(inventoryItem + "");
+                }
                 if (inventoryRepository.getLocation().equalsIgnoreCase(transferTo))
                 {
                     throw new AlepoCustomException(operation, InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_TO_SAME_AFFILIATE);

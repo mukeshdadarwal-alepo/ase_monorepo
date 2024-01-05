@@ -23,8 +23,8 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-
 import org.osgi.service.component.annotations.Component;
+
 
 @Component(service = RequestProcessorAbstract.class)
 public class RefundProcessor extends RequestProcessorAbstract
@@ -65,7 +65,7 @@ public class RefundProcessor extends RequestProcessorAbstract
                 String returnRemark = GetterUtil.getString(returnRemarksArray[index], "");
                 //
                 SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil
-                        .createSalesReturnDetail(CounterLocalServiceUtil .increment(SalesReturnDetail.class.getName()));
+                        .createSalesReturnDetail(CounterLocalServiceUtil.increment(SalesReturnDetail.class.getName()));
                 salesReturnDetail.setReturnIndex(salesReturn.getReturnIndex());
                 salesReturnDetail.setDispatchOrderItemIndex(dispatchOrderDetail.getDispatchOrderDetailIndex());
                 salesReturnDetail.setReason(returnReason);

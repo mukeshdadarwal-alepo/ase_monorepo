@@ -56,7 +56,7 @@ public class InventorySalesHelper
         {
             totalAmount = totalAmount / (1 + (taxPercent / 100));
         }
-        return totalAmount > 0 ? totalAmount : 0d ;
+        return totalAmount > 0 ? totalAmount : 0d;
     }
 
 
@@ -151,7 +151,8 @@ public class InventorySalesHelper
         }
         return 0;
     }
-    
+
+
     /*
      * It calculates tax percentage that is applied on the products at the time of sale
      * according to the state of the affiliate

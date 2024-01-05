@@ -20,6 +20,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -29,16 +30,15 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Locale;
 import java.util.Map;
-
+import org.osgi.service.component.annotations.Component;
 import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class InventoryTransferProcessor manages inventory transfer movement from one location to another.
+ * The class InventoryTransferProcessor manages inventory transfer movement from one
+ * location to another.
  */
-import org.osgi.service.component.annotations.Component;
-
 @Component(service = RequestProcessorAbstract.class)
 public class RejectInventoryTransferProcessor extends RequestProcessor
 {
@@ -61,7 +61,9 @@ public class RejectInventoryTransferProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -13,11 +13,11 @@ import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -31,15 +31,14 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
-
-
+import org.osgi.service.component.annotations.Component;
 /**
  * 
- * This pipeline Processor will fetch Inventory details on the request of any parameter of the requesting inventory.
+ * This pipeline Processor will fetch Inventory details on the request of any parameter of
+ * the requesting inventory.
  *
  *
  */
-import org.osgi.service.component.annotations.Component;
 
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryRepositoryProcessor extends RequestProcessor
@@ -72,7 +71,9 @@ public class InventoryRepositoryProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com .alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com
+     * .alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -145,7 +146,7 @@ public class InventoryRepositoryProcessor extends RequestProcessor
         Map<String, Object> responseMap = new HashMap<String, Object>();
         Iterator<String> iter = methods.keySet().iterator();
         if (!inventoryTypeMethod.containsKey(String.valueOf(inventoryRepository.getInventoryTypeIndex())))
-        {            
+        {
             InventoryType inventoryType = InventoryTypeLocalServiceUtil
                     .getInventoryType(Long.parseLong(String.valueOf(inventoryRepository.getInventoryTypeIndex())));
             getParameterName(inventoryType, paramater);

@@ -10,16 +10,17 @@ import com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalServic
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
-
+import org.osgi.service.component.annotations.Component;
 
 // TODO: Auto-generated Javadoc
 /**
- * * The class InventoryDepletionThresholdProcessor instantiate a new InventoryDepletionThreshold Processor and adds/updates the
+ * * The class InventoryDepletionThresholdProcessor instantiate a new
+ * InventoryDepletionThreshold Processor and adds/updates the
  * InventoryDepletionThresholdProcessor.
  *
  */
-import org.osgi.service.component.annotations.Component;
 
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryDepletionThresholdProcessor extends GenericEntityProcessor
