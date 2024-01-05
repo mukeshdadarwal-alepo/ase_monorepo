@@ -1,14 +1,8 @@
-
-
-
-
-<jsp:directive.include file="../init.jsp" />
+<%@include file="../init.jsp"%>
 
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
     CashRegister cashRegister=null; 
-	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex", 0);
     actionURL.setParameter("CMD", "creditDebitFromCashRegister");
@@ -34,22 +28,19 @@
 		oTableCashRegister_cancelPage();
 	}
 </script>
-<form id="cashRegister-withdraw-fm" name="cashRegister-withdraw-fm"
-	action="${actionURL}" method="POST">
-	<fieldset>
-		<legend></legend>
-		<div class="taglib-search-iterator row px-4">
+<alepo-core:div class="container-fluid">
+<form id="cashRegister-withdraw-fm" name="cashRegister-withdraw-fm"	action="${actionURL}" method="POST">
+		<alepo-core:div class="taglib-search-iterator row px-4">
 			<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
 				<alepo-core:div class="row">
-					<alepo-core:span class="cashRegisterId">
-						<label><alepo-core:message key="CD_cashRegisterId"
-								dependson="cashRegisterId" /></label>
-					</alepo-core:span>
+						<alepo-core:span class="cashRegisterId">
+							<label><alepo-core:message key="CD_cashRegisterId"
+									dependson="cashRegisterId" /></label>
+						</alepo-core:span>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
-					<input type="hidden" name="cashRegisterIndex"
-						value="${cashRegister.cashRegisterIndex}" />
+						<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
+						<input type="hidden" name="cashRegisterIndex" value="${cashRegister.cashRegisterIndex}" />
 				</alepo-core:div>
 			</alepo-core:div>
 
@@ -110,7 +101,7 @@
 					<input type="text" name="amount" class="required" min="0.0001" />
 				</alepo-core:div>
 			</alepo-core:div>
-			<div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div dependson="remarks" class="row">
 					<alepo-core:span class="remarks">
 						<label><alepo-core:message key="CD_description" /><FONT
@@ -121,16 +112,12 @@
 					<textarea id="remarks" name="remarks" maxchars="250" cols="50"
 						rows="5" class="required"></textarea>
 				</alepo-core:div>
-			</div>
-		</div>
-		<br />
-		<hr />
-		<br />
-		<div class="actions">
-			<alepo-core:submit id="update-button" class="submitbutton"
-				languageKey='SUBMIT' dependson="withdraw" />
-			<alepo-core:button class="cancel-button" languageKey="CANCEL"
-				onClick="popupClose(this);" />
-		</div>
-	</fieldset>
+			</alepo-core:div>
+		</alepo-core:div>
+
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:submit id="update-button" class="submitbutton" languageKey='SUBMIT' dependson="withdraw" />
+			<alepo-core:button class="cancel-button" languageKey="CANCEL" onClick="popupClose(this);" />
+		</alepo-core:div>
 </form>
+</alepo-core:div>

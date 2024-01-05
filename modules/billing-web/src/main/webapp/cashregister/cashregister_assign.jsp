@@ -1,13 +1,7 @@
-
-
-
-
-<jsp:directive.include file="../init.jsp" />
+<%@include file="../init.jsp"%>
 
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
-	String strutsActionPath = "/ase/cashregister_view";
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
 	long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex", 0);
     actionURL.setParameter("CMD", "updateCashRegister");
@@ -46,10 +40,9 @@
 		oTableCashRegister.draw(true);
 	}
 </script>
+<alepo-core:div class="container-fluid">
 <form id="cashRegister-asignee-fm" name="cashRegister-asignee-fm" action="${actionURL}" method="POST">
-	<fieldset>
-		<legend></legend>
-			<div class="taglib-search-iterator row px-4">	
+			<alepo-core:div class="taglib-search-iterator row px-4">	
 				<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
 					<alepo-core:div class="row">
 						<alepo-core:span class="cashRegisterId">
@@ -68,7 +61,7 @@
 						</alepo-core:span>
 					</alepo-core:div>
 					<alepo-core:div class="row">
-						<alepo-core:select style="width: 150px;" name="assignedTo" id="assignedTo" class="required">
+						<alepo-core:select name="assignedTo" id="assignedTo" class="required">
 							<option value="0">None</option>
 							<c:forEach items="${affilaiteUserMap}" var="affilaiteUserEntry">
 								<option value="${affilaiteUserEntry.key}" <c:out value="${cashRegister.assignedTo == affilaiteUserEntry.key?'selected':''}"   />>${affilaiteUserEntry.value}</option>
@@ -78,13 +71,10 @@
 						<input type="hidden" name="updatedDate"  value="<%=AjaxHelper.formatDate(new Date())%>"/>			
 					</alepo-core:div>
 				</alepo-core:div>
-			</div>
-			<br/>
-			<hr/>
-			<br/>
-			<div class="actions">
+			</alepo-core:div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
 				<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
-			</div>
-	</fieldset>	
+			</alepo-core:div>
 </form>
+</alepo-core:div>
