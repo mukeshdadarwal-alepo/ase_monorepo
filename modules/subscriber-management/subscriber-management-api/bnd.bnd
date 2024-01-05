@@ -1,0 +1,10 @@
+Bundle-Name: subscriber-management-api
+Bundle-SymbolicName: com.alepo.se.crm.subscriber.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.alepo.se.crm.subscriber.exception,\
+	com.alepo.se.crm.subscriber.model,\
+	com.alepo.se.crm.subscriber.service,\
+	com.alepo.se.crm.subscriber.service.persistence
+-check: EXPORTS
+-includeresource: META-INF/service.xml=../subscriber-management-service/service.xml

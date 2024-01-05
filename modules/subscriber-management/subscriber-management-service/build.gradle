@@ -1,0 +1,11 @@
+dependencies {
+	compile project(":modules:subscriber-management:subscriber-management-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../subscriber-management-api/src/main/java"
+}
+
+group = "com.alepo.se.crm.subscriber"
