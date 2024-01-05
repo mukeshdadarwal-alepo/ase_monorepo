@@ -3,19 +3,18 @@
  */
 package com.alepo.se.crm.subscriber.pojo;
 
-import java.time.LocalDate;
-import java.time.Period;
-import java.time.ZoneId;
-import java.util.Date;
-
-import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.se.crm.pc.model.Contract;
-import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.ZoneId;
+import java.util.Date;
 
 
 /**
@@ -76,7 +75,7 @@ public class ContractInfo
         LocalDate purchaseLocalDate = purchaseDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         LocalDate contextLocalDate = new Date().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
         Period period = Period.between(purchaseLocalDate, contextLocalDate);
-        this.timeSpentInContract = (period.getYears()*12) + period.getMonths();
+        this.timeSpentInContract = (period.getYears() * 12) + period.getMonths();
     }
 
 

@@ -11,9 +11,66 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.administrator.utils.Result;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.custom.DeleteSubscriberSQLUtil;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.enums.SubscriberType;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.model.util.BaseModelComparator;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.SubscriberLocalServiceBaseImpl;
+import com.alepo.se.utils.TokenHandler;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.bean.BeanReference;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.Session;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.math.BigDecimal;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Random;
+import java.util.TreeMap;
+
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -49,7 +106,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
     private static final int BARRED = 1;
     /** The Constant UNBARRED. */
     private static final int UNBARRED = 0;
-    SubscriberIndexer subscriberIndexer = new SubscriberIndexer();
+    // SubscriberIndexer subscriberIndexer = new SubscriberIndexer();
     public static final String MOBILENUMBER = "mobileNumber";
     public static final String SUBSCRIBER_STATE = "subscriberState";
     public static final String EMAIL = "email";
@@ -79,7 +136,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws AlepoRollBackException the alepo roll back exception
      */
     @Override
-    public Subscriber addSubscriber(Subscriber subscriber) throws PortalException, SystemException, AlepoRollBackException
+    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException, AlepoRollBackException
     {
         // LicenseValidator.getInstance().validateLicense();
         // subscriber.checkSubscriberIdForDuplicate();
@@ -579,7 +636,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws SystemException the system exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public AlepoUsers deleteAlepoUsers(long subscriberIndex, Boolean doNotTakeBackUp) throws PortalException, SystemException, AlepoRollBackException
+    public void deleteAlepoUsers(long subscriberIndex, Boolean doNotTakeBackUp) throws PortalException, SystemException, AlepoRollBackException
     {
         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
         checkIfSubscriberIsMBR(subscriberDetail);
@@ -595,7 +652,6 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
         try
         {
             Subscriber deleteSubscriber = getSubscriber(subscriberIndex);
-            deleteEntry(deleteSubscriber);
         }
         catch (Exception e)
         {
@@ -617,8 +673,8 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
     {
         Integer index = (int) subscriberIndex;
         List<Object> listUserIndex;
-        listUserIndex = dynamicQuery(SubscriberLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("referredByUserIndex").eq(index)).setProjection(ProjectionFactoryUtil.property("subscriberIndex")));
+        listUserIndex = dynamicQuery(SubscriberLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("referredByUserIndex").eq(index))
+                .setProjection(ProjectionFactoryUtil.property("subscriberIndex")));
         if (listUserIndex.size() > 0)
         {
             logger.debug("List of subscribers referenced :: " + listUserIndex.toString());
@@ -647,7 +703,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
         if (subscriberDetail.isIsMbr())
         {
             List<Object> userMbrList = SubscriberDetailLocalServiceUtil.dynamicQuery(SubscriberDetailLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("mbrUserIndex").eq(subscriberDetail.getUserIndex().intValue())));
+                    .add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int) subscriberDetail.getUserIndex())));
             if (userMbrList.size() > 0)
             {
                 throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SUBSCRIBER_DELETE_FAILED_IS_MBR_USER);
@@ -711,10 +767,10 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws AlepoRollBackException the alepo roll back exception
      */
     @Override
-    public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException, PortalException, AlepoRollBackException
+    public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException, AlepoRollBackException
     {
         subscriber.setLastModify(new Date());
-        return return super.updateSubscriber(subscriber);
+        return super.updateSubscriber(subscriber);
     }
 
 
@@ -1319,21 +1375,12 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
     }
 
 
-    public void reIndex(long entryId) throws SystemException
-    {
-        if (SearchEngineUtil.isIndexReadOnly())
-        {
-            return;
-        }
-        Subscriber entry = subscriberPersistence.fetchByPrimaryKey(entryId);
-        if (entry == null)
-        {
-            return;
-        }
-        reIndex(entry);
-    }
-
-
+    /*
+     * public void reIndex(long entryId) throws SystemException { if
+     * (SearchEngineUtil.isIndexReadOnly()) { return; } Subscriber entry =
+     * subscriberPersistence.fetchByPrimaryKey(entryId); if (entry == null) { return; }
+     * reIndex(entry); }
+     */
     /**
      * This method is used in case of insufficient balance.Charge Amount gets deducted
      * from UPB.
@@ -1356,187 +1403,6 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
             logger.debug("Deduct from UPB charge:" + charge);
         }
         return subscriber;
-    }
-
-
-    public void reIndex(Subscriber entry) throws SystemException
-    {
-        try
-        {
-            if (entry.isAffilaiteSubscriber())
-            {
-                return;
-            }
-            ExpandoBridge expandoBridge = null;
-            subscriberIndexer.updateEntry(entry, expandoBridge);
-        }
-        catch (AlepoRollBackException | SearchException se)
-        {
-            logger.fatal(se.getMessage());
-            logger.debug(se);
-        }
-        catch (PortalException se)
-        {
-            logger.fatal(se.getMessage());
-            logger.debug(se);
-        }
-    }
-
-
-    public void reIndex(String[] ids) throws SystemException
-    {
-        if (SearchEngineUtil.isIndexReadOnly())
-        {
-            return;
-        }
-        try
-        {
-            for (String id : ids)
-            {
-                Subscriber subscriberObject;
-                subscriberObject = getSubscriber(Long.parseLong(id));
-                reIndex(subscriberObject);
-            }
-        }
-        catch (NumberFormatException | PortalException e)
-        {
-            logger.fatal(e.getMessage());
-            logger.debug(e);
-        }
-    }
-
-
-    public void reIndexAllEntries() throws SystemException
-    {
-        List<Subscriber> entries = subscriberPersistence.findAll(0, getSubscribersCount());
-        for (Subscriber entry : entries)
-        {
-            reIndex(entry);
-        }
-    }
-
-
-    public Hits search(long companyIndex, long groupIndex, long userIndex, String keywords, int start, int end) throws SystemException
-    {
-        try
-        {
-            logger.debug("Search Document Company Group User Index : " + companyIndex + "  " + groupIndex + "  " + userIndex);
-            BooleanQuery contextQuery = BooleanQueryFactoryUtil.create();
-            contextQuery.addRequiredTerm(Field.PORTLET_ID, SubscriberIndexer.PORTLET_ID);
-            contextQuery.addRequiredTerm(Field.GROUP_ID, groupIndex);
-            // contextQuery.addRequiredTerm(Field.USER_ID, userIndex);
-            BooleanQuery searchQuery = BooleanQueryFactoryUtil.create();
-            if (Validator.isNotNull(keywords))
-            {
-                searchQuery.addTerm(Field.TITLE, keywords, true);
-                searchQuery.addTerm(Field.CONTENT, keywords, true);
-                searchQuery.addTerm(PLANNAME, keywords, true);
-                searchQuery.addTerm(FIRSTNAME, keywords, true);
-                searchQuery.addTerm(LASTNAME, keywords, true);
-                searchQuery.addTerm(MOBILENUMBER, keywords, true);
-                searchQuery.addTerm(SUBSCRIBER_STATE, keywords, true);
-                searchQuery.addTerm(EMAIL, keywords, true);
-                searchQuery.addTerm(PASSPORT, keywords, true);
-                searchQuery.addTerm(CONTRACT_TYPE, keywords, true);
-                searchQuery = getSearchQueryWithConfiguredField(searchQuery, keywords);
-                searchQuery = getSearchQueryWithConfiguredSearchField(searchQuery, keywords);
-            }
-            BooleanQuery fullQuery = BooleanQueryFactoryUtil.create();
-            fullQuery.add(contextQuery, BooleanClauseOccur.MUST);
-            if (searchQuery.clauses().size() > 0)
-            {
-                fullQuery.add(searchQuery, BooleanClauseOccur.MUST);
-            }
-            long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
-            if (loggedInAffiliateIndex <= 0)
-            {
-                userIndex = 0;
-            }
-            return SearchEngineUtil.search(companyIndex, groupIndex, userIndex, Subscriber.class.getName(), fullQuery, start, end);
-        }
-        catch (Exception e)
-        {
-            throw new SystemException(e);
-        }
-    }
-
-
-    private BooleanQuery getSearchQueryWithConfiguredField(BooleanQuery searchQuery, final String keywords)
-    {
-        BooleanQuery tempSearchQuery = searchQuery;
-        try
-        {
-            List<String> configuredFields = SubscriberIndexerHelper.getInstance().getConfiguredFields();
-            if (configuredFields != null)
-            {
-                for (String field : configuredFields)
-                {
-                    logger.debug("Configured Field : " + field);
-                    tempSearchQuery.addTerm(field, keywords, true);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger.debug("Unable to add configured field " + e.getMessage());
-        }
-        return tempSearchQuery;
-    }
-
-
-    /*
-     * This creates a search query for the Subscription identifier configured in System
-     * Config
-     */
-    private BooleanQuery getSearchQueryWithConfiguredSearchField(BooleanQuery searchQuery, final String keywords)
-    {
-        List<String> searchColumns = Arrays.asList(SubscriberIndexerHelper.getSearchColumns());
-        BooleanQuery tempSearchQuery = searchQuery;
-        try
-        {
-            if (searchColumns != null)
-            {
-                for (String field : searchColumns)
-                {
-                    logger.info("Configured Search Field : " + searchColumns);
-                    tempSearchQuery.addTerm(field, keywords, true);
-                }
-            }
-        }
-        catch (Exception e)
-        {
-            logger.debug("Unable to add configured Search field " + e.getMessage());
-        }
-        return tempSearchQuery;
-    }
-
-
-    @Override
-    public Entry deleteEntry(Subscriber entry) throws PortalException, SystemException
-    {
-        // Indexer
-        try
-        {
-            subscriberIndexer.deleteEntry(entry.getSubscriberIndex());
-        }
-        catch (SearchException se)
-        {
-            logger.error("Deleting index " + entry.getSubscriberIndex(), se);
-        }
-    }
-
-
-    public Entry deleteEntry(long subscriberIndex) throws PortalException, SystemException
-    {
-        // Indexer
-        try
-        {
-            subscriberIndexer.deleteEntry(subscriberIndex);
-        }
-        catch (SearchException se)
-        {
-            logger.error("Deleting index " + subscriberIndex, se);
-        }
     }
 
 
@@ -1622,5 +1488,27 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
     {
         subscriber.setAccountStatus(SubscriberState.FINALIZED.getIntValue());
         updateSubscriber(subscriber);
+    }
+
+
+    public Map<String, Result> compareWithOriginal(Subscriber subscriber)
+    {
+        Map<String, Result> compareResult = new TreeMap<String, Result>();
+        Session session = null;
+        try
+        {
+            session = subscriberPersistence.openSession();
+            BaseModelComparator<Subscriber> comparator = new BaseModelComparator<>();
+            compareResult = comparator.compareWithOriginal(session, subscriber);
+        }
+        catch (Exception e)
+        {
+            logger.error("Error occurred  !" + e.getMessage());
+        }
+        finally
+        {
+            subscriberPersistence.closeSession(session);
+        }
+        return compareResult;
     }
 }

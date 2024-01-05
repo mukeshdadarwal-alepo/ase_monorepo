@@ -142,6 +142,20 @@
 		<field name="gifterSubscriptionIdentifier" type="String" />
 		<field name="gifteeSubscriptionIdentifier" type="String" />
 	</model>
+	<model name="com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy">
+		<field name="policyIndex" type="long" />
+		<field name="pattern" type="String" />
+		<field name="uniquePasswordCount" type="int" />
+		<field name="validity" type="int" />
+		<field name="validityUnit" type="int" />
+		<field name="lockout" type="boolean" />
+		<field name="retryAttempts" type="int" />
+		<field name="lockoutDuration" type="int" />
+		<field name="lockoutDurationUnit" type="int" />
+		<field name="notificationEnabled" type="boolean" />
+		<field name="notificationPeriod" type="int" />
+		<field name="notificationPeriodUnit" type="int" />
+	</model>
 	<model name="com.alepo.se.crm.subscriber.model.CustomerViewHistoryTab">
 		<field name="tabIndex" type="long" />
 		<field name="tabName" type="String" />

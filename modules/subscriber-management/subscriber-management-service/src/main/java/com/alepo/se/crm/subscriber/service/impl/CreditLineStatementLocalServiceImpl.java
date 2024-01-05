@@ -11,8 +11,27 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.CreditLineStatementLocalServiceBaseImpl;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -57,7 +76,7 @@ public class CreditLineStatementLocalServiceImpl extends CreditLineStatementLoca
     }
 
 
-    public void isActiveCreditLineExist(long subscriberIndex) throws SystemException, AlepoRollBackException
+    public void isActiveCreditLineExist(long subscriberIndex) throws SystemException, AlepoRollBackException, AlepoCustomException
     {
         String query = SqlQueriesUtil.getInstance().getQuery("GETACTIVECREDITLINE");
         query = query.replace("@USERINDEX@", String.valueOf(subscriberIndex));
@@ -73,7 +92,7 @@ public class CreditLineStatementLocalServiceImpl extends CreditLineStatementLoca
     }
 
 
-    public List<Object> getActiveCreditLines(long subscriberIndex) throws SystemException, AlepoRollBackException
+    public List<Object> getActiveCreditLines(long subscriberIndex) throws SystemException, AlepoRollBackException, AlepoCustomException
     {
         String query = SqlQueriesUtil.getInstance().getQuery("GETACTIVECREDITLINE");
         query = query.replace("@USERINDEX@", String.valueOf(subscriberIndex));
@@ -118,7 +137,8 @@ public class CreditLineStatementLocalServiceImpl extends CreditLineStatementLoca
     {
         /* CreditLine will be fetched irrespective of CreditLineexpirydate */
         DynamicQuery query = CreditLineStatementLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex)).add(PropertyFactoryUtil.forName("reset").eq(isRecovered)).add(PropertyFactoryUtil.forName("expiryDate").gt(expiryDate));
+                .add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex)).add(PropertyFactoryUtil.forName("reset").eq(isRecovered))
+                .add(PropertyFactoryUtil.forName("expiryDate").gt(expiryDate));
         List<CreditLineStatement> creditLineStatements = (List) dynamicQuery(query);
         if (!creditLineStatements.isEmpty())
         {

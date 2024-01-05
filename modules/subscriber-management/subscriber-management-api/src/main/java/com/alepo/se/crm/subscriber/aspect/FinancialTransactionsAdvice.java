@@ -3,6 +3,31 @@
  */
 package com.alepo.se.crm.subscriber.aspect;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.FinancialTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -10,34 +35,10 @@ import java.util.Date;
 import org.apache.commons.lang.StringUtils;
 import org.aspectj.lang.JoinPoint;
 
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
-import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.rc.model.BankTypes;
-import com.alepo.se.crm.subscriber.model.CreditLineStatement;
-import com.alepo.se.administrator.model.OperationsEvent;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
-import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.FinancialTransactionsLocalServiceUtil;
-import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
-import com.alepo.se.workflow.utils.AjaxHelper;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-
 
 /**
- * The class FinancialTransactionsAdvice maintains the cross cutting concerns for adding entry in Financial Transaction. For UPB and Main Wallet Bank.
+ * The class FinancialTransactionsAdvice maintains the cross cutting concerns for adding
+ * entry in Financial Transaction. For UPB and Main Wallet Bank.
  */
 public class FinancialTransactionsAdvice
 {
@@ -62,7 +63,9 @@ public class FinancialTransactionsAdvice
             {
                 logger.debug("Subscriber : " + subscriber + " amount : " + amount);
                 /*
-                 * DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext(); if (ctx.containsKey("amount")) { amount =
+                 * DelegateContext ctx =
+                 * DelegateHandlerThreadLocal.getThreadObect().getContext(); if
+                 * (ctx.containsKey("amount")) { amount =
                  * GetterUtil.getDouble(String.valueOf(ctx.getValue("amount"))); }
                  */
                 if (!subscriber.isPrepaid())
@@ -133,7 +136,8 @@ public class FinancialTransactionsAdvice
 
 
     /**
-     * Cross cutting concern to add a new add FinancialTransactions for UPB in case of debit call.
+     * Cross cutting concern to add a new add FinancialTransactions for UPB in case of
+     * debit call.
      *
      * @param jp the jp
      *

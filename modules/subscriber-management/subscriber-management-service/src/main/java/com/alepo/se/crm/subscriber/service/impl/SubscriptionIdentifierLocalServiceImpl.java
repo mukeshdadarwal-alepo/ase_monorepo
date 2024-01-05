@@ -11,9 +11,42 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.exception.NoSuchServicesTransactionsException;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriptionIdentifierException;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.SubscriptionIdentifierLocalServiceBaseImpl;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -96,7 +129,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
             else
             {
                 subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
-                        .createSubscriptionIdentifier(CounterUtil.increment(SubscriptionIdentifier.class.getName()));
+                        .createSubscriptionIdentifier(CounterLocalServiceUtil.increment(SubscriptionIdentifier.class.getName()));
                 subscriptionIdentifier.setSubscriberIndex(servicesTransaction.getUserIndex());
                 subscriptionIdentifier.setSubscriptionType(service.getSubscriptionType());
                 subscriptionIdentifier.setIdentifierKey(identifierKey);
@@ -143,7 +176,7 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
                     .getServiceTransactionsBySubscriptionIdentifierIndex(mainTransaction.getSubscriptionIdentifierIndex());
             for (ServicesTransactions servicesTransaction : transactionList)
             {
-                if (!mainTransaction.getServiceTransactionIndex().equals(servicesTransaction.getServiceTransactionIndex()))
+                if (mainTransaction.getServiceTransactionIndex() != servicesTransaction.getServiceTransactionIndex())
                 {
                     servicesTransaction.setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
                     updateStoreInValueColumn(identifierValue, serviceParameter.getServiceTransactionColumn(), servicesTransaction);

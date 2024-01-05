@@ -11,8 +11,18 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.CreditTransferHistory;
+import com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.CreditTransferHistoryLocalServiceBaseImpl;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Date;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -116,29 +126,29 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
         return 0.0;
     }
     
-	public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate,
-			String endDate) throws SystemException {
-		String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
-				+ sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
-				+ " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
-		logger.info("query to execute: " + query);
-		List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-		if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
-			return (double) balanceObj.get(0);
-		}
-		return 0.0;
-	}
+    public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate,
+            String endDate) throws SystemException {
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
+                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
+                + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+        logger.info("query to execute: " + query);
+        List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+            return (double) balanceObj.get(0);
+        }
+        return 0.0;
+    }
     
-	public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate,
-			String endDate) throws SystemException {
-		String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
-				+ sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
-				+ " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
-		logger.info("query to execute: " + query);
-		List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-		if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
-			return (double) balanceObj.get(0);
-		}
-		return 0.0;
-	}
+    public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate,
+            String endDate) throws SystemException {
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
+                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
+                + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+        logger.info("query to execute: " + query);
+        List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+            return (double) balanceObj.get(0);
+        }
+        return 0.0;
+    }
 }

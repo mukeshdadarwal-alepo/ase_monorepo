@@ -11,8 +11,11 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.model.PasswordHistory;
 import com.alepo.se.crm.subscriber.service.base.PasswordHistoryLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -37,11 +40,11 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.PasswordHistory", service = AopService.class)
 public class PasswordHistoryLocalServiceImpl extends PasswordHistoryLocalServiceBaseImpl
 {
-	public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex) {
-		try {
-			return passwordHistoryPersistence.findBySubscriberIndex(subscriberIndex);
-		} catch (Exception e) {
-			return null;
-		}
-	}
+    public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex) {
+        try {
+            return passwordHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

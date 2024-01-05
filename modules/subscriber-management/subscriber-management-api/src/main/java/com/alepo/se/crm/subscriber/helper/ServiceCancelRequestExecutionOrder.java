@@ -3,10 +3,10 @@
  */
 package com.alepo.se.crm.subscriber.helper;
 
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+
 import java.io.Serializable;
 import java.util.Comparator;
-
-import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
 
 
 // TODO: Auto-generated Javadoc
@@ -26,6 +26,6 @@ public class ServiceCancelRequestExecutionOrder implements Comparator<ServiceReq
     @Override
     public int compare(ServiceRequest o1, ServiceRequest o2)
     {
-        return (ExecutionOrderUtil.compare(o1, o2) * -1) ;
+        return (ExecutionOrderUtil.compare(o1, o2) * -1);
     }
 }

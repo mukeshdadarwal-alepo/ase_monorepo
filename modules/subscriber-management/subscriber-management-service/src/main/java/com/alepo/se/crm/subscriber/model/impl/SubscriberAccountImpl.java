@@ -11,6 +11,9 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+
 /**
  * The extended model implementation for the SubscriberAccount service. Represents a row
  * in the &quot;blogs&quot; database table, with each column mapped to a property of this
@@ -350,4 +353,4 @@ public class SubscriberAccountImpl extends SubscriberAccountBaseImpl
             return null;
         }
     }
-}
+}

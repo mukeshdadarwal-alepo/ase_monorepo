@@ -11,8 +11,23 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.UserDocuments;
+import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.UserDocumentsLocalServiceBaseImpl;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -46,7 +61,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
      */
     public UserDocuments uploadDocument(Map<String, Object> keyparamMap) throws SystemException
     {
-        UserDocuments userdoucment = UserDocumentsLocalServiceUtil.createUserDocuments(/* TODO: FIX PRIMARY KEY*/);
+        UserDocuments userdoucment = UserDocumentsLocalServiceUtil.createUserDocuments(0L);
         userdoucment.setDocumentIndex(CounterLocalServiceUtil.increment(UserDocuments.class.getName()));;
         userdoucment.setCreatedDate(new Date());
         userdoucment.setCreatedBy(GetterUtil.getLong(keyparamMap.getOrDefault("createdBy", "0").toString()));
@@ -59,14 +74,14 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
         userdoucment.setSubscriberIndex(GetterUtil.getLong(keyparamMap.get("subscriberIndex").toString(), 0));
         userdoucment.setDocumentType(GetterUtil.getString(keyparamMap.getOrDefault("documentType", "").toString()));
         userdoucment.setDocument(GetterUtil.getString(keyparamMap.getOrDefault("document", "").toString()));
-        userdoucment.setVerificationStatus(GetterUtil.getString(keyparamMap.getOrDefault("verificationStatus", "").toString()));   
+        userdoucment.setVerificationStatus(GetterUtil.getString(keyparamMap.getOrDefault("verificationStatus", "").toString()));
         userdoucment.setIsAffiliateDocument(GetterUtil.getBoolean(keyparamMap.getOrDefault("isAffiliateDocument", "false").toString()));
         userdoucment = UserDocumentsLocalServiceUtil.addUserDocuments(userdoucment);
         return userdoucment;
     }
 
 
-    public PhotoOfSubscriber deletePhotoOfSubscriber(long subscriberIndex)
+    public void deletePhotoOfSubscriber(long subscriberIndex)
     {
         String deleteQuery = "delete from userdocuments where document='Subscriber Photograph' and subscriberindex= " + subscriberIndex;
         try
@@ -85,7 +100,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     {
         userDocuments.setNew(false);
         userDocuments.setLastModifiedDate(new Date());
-        return userDocumentsPersistence.update(userDocuments, true);
+        return userDocumentsPersistence.update(userDocuments);
     }
 
 

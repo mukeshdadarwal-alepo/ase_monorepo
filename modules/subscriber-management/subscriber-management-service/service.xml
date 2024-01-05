@@ -1055,4 +1055,19 @@
         <column name="banktypeindex" type="Long" db-name="banktypeindex"></column>
     </entity>
   
+  	<entity name="CustomerPasswordPolicy" table="customerpasswordpolicy"
+		local-service="true" cache-enabled="true" remote-service="false">
+		<column name="policyIndex" type="long" primary="true" db-name="policyindex" />
+		<column name="pattern" type="String" db-name="pattern" />
+		<column name="uniquePasswordCount" type="int" db-name="uniquepasswordcount" />
+		<column name="validity" type="int" db-name="validity" />
+		<column name="validityUnit" type="int" db-name="validityunit" />
+		<column name="lockout" type="boolean" db-name="lockout" />
+		<column name="retryAttempts" type="int" db-name="retryattempts" />
+		<column name="lockoutDuration" type="int" db-name="lockoutduration" />
+		<column name="lockoutDurationUnit" type="int" db-name="lockoutdurationunit" />
+		<column name="notificationEnabled" type="boolean" db-name="notificationenabled" />
+		<column name="notificationPeriod" type="int" db-name="notificationperiod" />
+		<column name="notificationPeriodUnit" type="int" db-name="notificationperiodunit" />
+	</entity>
 </service-builder>

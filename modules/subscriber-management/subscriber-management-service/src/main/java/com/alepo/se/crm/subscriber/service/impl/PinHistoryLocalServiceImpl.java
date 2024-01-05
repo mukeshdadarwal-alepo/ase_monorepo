@@ -11,8 +11,11 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.model.PinHistory;
 import com.alepo.se.crm.subscriber.service.base.PinHistoryLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -38,11 +41,15 @@ import org.osgi.service.component.annotations.Component;
 public class PinHistoryLocalServiceImpl extends PinHistoryLocalServiceBaseImpl
 {
 
-	public List<PinHistory> findBySubscriberIndex(Long subscriberIndex) {
-		try {
-			return pinHistoryPersistence.findBySubscriberIndex(subscriberIndex);
-		} catch (Exception e) {
-			return null;
-		}
-	}
+    public List<PinHistory> findBySubscriberIndex(Long subscriberIndex)
+    {
+        try
+        {
+            return pinHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+        }
+        catch (Exception e)
+        {
+            return null;
+        }
+    }
 }

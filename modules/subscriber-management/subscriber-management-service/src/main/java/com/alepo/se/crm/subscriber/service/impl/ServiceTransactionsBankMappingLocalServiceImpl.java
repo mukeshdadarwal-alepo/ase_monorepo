@@ -11,8 +11,24 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServiceTransactionsBankMappingLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.ServiceTransactionsBankMappingLocalServiceBaseImpl;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -51,8 +67,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
     public ServiceTransactionsBankMapping createServiceBankMapping(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
             throws SystemException, PortalException, AlepoRollBackException
     {
-        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(CounterLocalServiceUtil
-                .increment(ServiceTransactionsBankMapping.class.getName()));
+        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(
+                CounterLocalServiceUtil.increment(ServiceTransactionsBankMapping.class.getName()));
         serviceTransactionsBankMapping.setBankInstanceIndex(bankInstancesIndex);
         serviceTransactionsBankMapping.setServiceTransactionIndex(serviceTransactionIndex);
         try
@@ -106,13 +122,13 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
      * (com.alepo.product.ase.model.ServiceTransactionsBankMapping)
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public ServiceTransactionsBankMapping refresh(ServiceTransactionsBankMapping serviceTransactionsBankMapping) throws SystemException,
-            AlepoRollBackException
+    public ServiceTransactionsBankMapping refresh(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
+            throws SystemException, AlepoRollBackException
     {
-        List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = (List) dynamicQuery(DynamicQueryFactoryUtil
-                .forClass(ServiceTransactionsBankMapping.class)
-                .add(PropertyFactoryUtil.forName("serviceTransactionIndex").eq(serviceTransactionsBankMapping.getServiceTransactionIndex()))
-                .add(PropertyFactoryUtil.forName("bankInstanceIndex").eq(serviceTransactionsBankMapping.getBankInstanceIndex())));
+        List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = (List) dynamicQuery(
+                DynamicQueryFactoryUtil.forClass(ServiceTransactionsBankMapping.class)
+                        .add(PropertyFactoryUtil.forName("serviceTransactionIndex").eq(serviceTransactionsBankMapping.getServiceTransactionIndex()))
+                        .add(PropertyFactoryUtil.forName("bankInstanceIndex").eq(serviceTransactionsBankMapping.getBankInstanceIndex())));
         if (listOfServiceTransactionsBankMapping.size() == 1)
         {
             return listOfServiceTransactionsBankMapping.get(0);
@@ -124,8 +140,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
     }
 
 
-    public List<ServiceTransactionsBankMapping> getAssoiceteServiceTransactions(long bankInstanceIndex) throws SystemException, PortalException,
-            AlepoRollBackException
+    public List<ServiceTransactionsBankMapping> getAssoiceteServiceTransactions(long bankInstanceIndex)
+            throws SystemException, PortalException, AlepoRollBackException
     {
         List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = getAssociatedServiceTransactions(bankInstanceIndex);
         if (listOfServiceTransactionsBankMapping.size() > 0)
@@ -134,7 +150,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
         }
         else
         {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_BANK_DOSE_NOT_BELONG_TO_ANY_SERVICE, String.valueOf(bankInstanceIndex));
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_BANK_DOSE_NOT_BELONG_TO_ANY_SERVICE,
+                    String.valueOf(bankInstanceIndex));
         }
     }
 
@@ -142,8 +159,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
     @SuppressWarnings({"unchecked", "rawtypes"})
     public List<ServiceTransactionsBankMapping> getAssociatedServiceTransactions(long bankInstanceIndex) throws SystemException
     {
-        return (List) dynamicQuery(ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("bankInstanceIndex").eq(bankInstanceIndex)));
+        return (List) dynamicQuery(ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("bankInstanceIndex").eq(bankInstanceIndex)));
     }
 
 
@@ -153,8 +170,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
         List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = getAssociatedServiceTransactions(bankInstanceIndex);
         for (ServiceTransactionsBankMapping serviceTransactionsBankMapping : listOfServiceTransactionsBankMapping)
         {
-            ServicesTransactions serviceTransctions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionsBankMapping
-                    .getServiceTransactionIndex());
+            ServicesTransactions serviceTransctions = ServicesTransactionsLocalServiceUtil
+                    .getServicesTransactions(serviceTransactionsBankMapping.getServiceTransactionIndex());
             logger.trace("serviceTransctions :" + serviceTransctions);
             if (serviceTransctions.isActive())
             {
@@ -178,7 +195,7 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
         return serviceTransactionsBankMappingPersistence.findByServiceTransactionIndex(serviceTransactionIndex);
     }
 
-	 
+
     /*
      * (non-Javadoc)
      * 
@@ -188,8 +205,8 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
     public void createServiceBankMappingForMigration(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
             throws SystemException, PortalException, AlepoRollBackException
     {
-        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(CounterLocalServiceUtil
-                .increment(ServiceTransactionsBankMapping.class.getName()));
+        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(
+                CounterLocalServiceUtil.increment(ServiceTransactionsBankMapping.class.getName()));
         serviceTransactionsBankMapping.setBankInstanceIndex(bankInstancesIndex);
         serviceTransactionsBankMapping.setServiceTransactionIndex(serviceTransactionIndex);
         super.addServiceTransactionsBankMapping(serviceTransactionsBankMapping);

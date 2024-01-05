@@ -16,9 +16,7 @@ Export-Package: \
 	com.alepo.se.crm.subscriber.threadlocal,\
 	com.alepo.se.crm.subscriber.helper,\
 	com.alepo.se.crm.subscriber.advice.helper,\
-	com.alepo.se.crm.subscriber.action.utils,\
-	com.alepo.se.crm.subscriber.processor.add,\
-	com.alepo.se.crm.subscriber.processor.users
+	com.alepo.se.crm.subscriber.action.utils
 DynamicImport-Package: com.alepo.se.crm.provisioning.advice
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../subscriber-management-service/service.xml

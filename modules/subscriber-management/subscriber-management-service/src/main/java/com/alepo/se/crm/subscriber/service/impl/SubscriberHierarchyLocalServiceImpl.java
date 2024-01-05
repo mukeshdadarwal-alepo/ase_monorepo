@@ -11,8 +11,17 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException;
+import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
 import com.alepo.se.crm.subscriber.service.base.SubscriberHierarchyLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -39,62 +48,64 @@ import org.osgi.service.component.annotations.Component;
 public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLocalServiceBaseImpl
 {
 
-	private final static Log logger = LogFactoryUtil.getLog(SubscriberHierarchyLocalServiceImpl.class);
+    private final static Log logger = LogFactoryUtil.getLog(SubscriberHierarchyLocalServiceImpl.class);
 
-	public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex) {
-		try {
-			return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
-		} catch (SystemException | NoSuchSubscriberHierarchyException e) {
-			return null;
-		}
-	}
+    public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex) {
+        try {
+            return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
+        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
+            return null;
+        }
+    }
 
-	public SubscriberHierarchy findBySubscriberId(String subscriberId) {
-		try {
-			return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
-		} catch (SystemException | NoSuchSubscriberHierarchyException e) {
-			return null;
-		}
-	}
+    public SubscriberHierarchy findBySubscriberId(String subscriberId) {
+        try {
+            return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
+        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
+            return null;
+        }
+    }
 
-	public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException {
-		try {
-			return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
-		} catch (SystemException e) {
-			return null;
-		}
-	}
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException {
+        try {
+            return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
+        } catch (SystemException e) {
+            return null;
+        }
+    }
 
-	/**
-	 * Method to get the subscriber hierarchy.
-	 *
-	 * @param subscriberIndex the subscriber index.
-	 * @return the map of level and {@link SubscriberHierarchy} object
-	 */
-	public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex) {
-		Map<Integer, SubscriberHierarchy> levelMap = new TreeMap<>();
-		logger.info("Getting Hierarchy for Subscriber " + subscriberIndex);
-		try {
-			SubscriberHierarchy hierarchy = getSubscriberHierarchy(subscriberIndex);
-			if (hierarchy == null) {
-				logger.info("Subscriber Hierarchy not found for user.");
-				return levelMap;
-			}
-			int level = hierarchy.getLevel();
-			levelMap.put(level, hierarchy);
-			Long parentIndex = hierarchy.getParentSubscriberIndex();
+    /**
+     * Method to get the subscriber hierarchy.
+     *
+     * @param subscriberIndex the subscriber index.
+     * @return the map of level and {@link SubscriberHierarchy} object
+     */
+    public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex) {
+        Map<Integer, SubscriberHierarchy> levelMap = new TreeMap<>();
+        logger.info("Getting Hierarchy for Subscriber " + subscriberIndex);
+        try {
+            SubscriberHierarchy hierarchy = getSubscriberHierarchy(subscriberIndex);
+            if (hierarchy == null) {
+                logger.info("Subscriber Hierarchy not found for user.");
+                return levelMap;
+            }
+            int level = hierarchy.getLevel();
+            levelMap.put(level, hierarchy);
+            Long parentIndex = hierarchy.getParentSubscriberIndex();
 
-			while (parentIndex != 0) {
-				SubscriberHierarchy subHierarchy = getSubscriberHierarchy(parentIndex);
-				if (subHierarchy != null) {
-					parentIndex = subHierarchy.getParentSubscriberIndex();
-					levelMap.put(subHierarchy.getLevel(), subHierarchy);
-				}
-			}
-			return levelMap;
-		} catch (Exception ex) {
-			logger.error("Error while fetching subscriber hierarchy for index " + subscriberIndex, ex);
-			return null;
-		}
-	}
+            while (parentIndex != 0) {
+                SubscriberHierarchy subHierarchy = getSubscriberHierarchy(parentIndex);
+                if (subHierarchy != null) {
+                    parentIndex = subHierarchy.getParentSubscriberIndex();
+                    levelMap.put(subHierarchy.getLevel(), subHierarchy);
+                }
+            }
+            return levelMap;
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error while fetching subscriber hierarchy for index " + subscriberIndex, ex);
+            return null;
+        }
+    }
 }

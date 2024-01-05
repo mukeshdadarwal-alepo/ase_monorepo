@@ -11,8 +11,21 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.ServicesTransactionsUpdateHistoryLocalServiceBaseImpl;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 

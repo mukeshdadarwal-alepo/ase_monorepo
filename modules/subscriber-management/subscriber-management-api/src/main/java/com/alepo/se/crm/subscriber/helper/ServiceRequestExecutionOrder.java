@@ -3,10 +3,10 @@
  */
 package com.alepo.se.crm.subscriber.helper;
 
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+
 import java.io.Serializable;
 import java.util.Comparator;
-
-import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
 
 
 // TODO: Auto-generated Javadoc

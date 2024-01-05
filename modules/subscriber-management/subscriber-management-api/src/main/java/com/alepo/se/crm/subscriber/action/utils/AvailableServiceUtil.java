@@ -3,19 +3,20 @@
  */
 package com.alepo.se.crm.subscriber.action.utils;
 
-import java.util.Map;
-
+import com.alepo.se.workflow.constants.Operations;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.product.customclass.Operations;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Map;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class AvailableServiceUtil provides information on the available services of a subscriber.
+ * The class AvailableServiceUtil provides information on the available services of a
+ * subscriber.
  */
 public class AvailableServiceUtil
 {
@@ -25,7 +26,8 @@ public class AvailableServiceUtil
 
 
     /**
-     * Returns the available service row map based on subscriber id, service name and service option name.
+     * Returns the available service row map based on subscriber id, service name and
+     * service option name.
      * 
      * @param subscriberId the subscriber id
      * @param serviceName the service name

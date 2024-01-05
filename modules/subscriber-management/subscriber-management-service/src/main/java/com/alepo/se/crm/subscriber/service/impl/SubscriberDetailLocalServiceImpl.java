@@ -11,9 +11,43 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.administrator.utils.Result;
+import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.enums.SubscriberType;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
+import com.alepo.se.crm.subscriber.model.util.BaseModelComparator;
+import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.SubscriberDetailLocalServiceBaseImpl;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.Session;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.TreeMap;
+
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -42,6 +76,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(SubscriberDetailLocalServiceImpl.class);
 
+
     /**
      * Add subscriber detail method is overridden to perform various validations before
      * adding the subscriber details to the database.
@@ -58,12 +93,19 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * @throws PortalException the portal exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public SubscriberDetail addSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException, PortalException, AlepoRollBackException
+    public SubscriberDetail addSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException, AlepoRollBackException
     {
-        validateMBR(subscriberDetail);
-        setAffiliateIndex(subscriberDetail);
-        subscriberDetail = setDefaultValue(subscriberDetail);
-        subscriberDetail.setLastModify(new Date());
+        try
+        {
+            validateMBR(subscriberDetail);
+            setAffiliateIndex(subscriberDetail);
+            subscriberDetail = setDefaultValue(subscriberDetail);
+            subscriberDetail.setLastModify(new Date());
+        }
+        catch (PortalException e)
+        {
+            throw new SystemException(e);
+        }
         SubscriberDetail subscriberDetailDb = super.addSubscriberDetail(subscriberDetail);
         return subscriberDetailDb;
     }
@@ -100,7 +142,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
         SubscriberDetail mBRUserDetails = getSubscriberDetails(subscriberDetail.getParentUserID());
         if (mBRUserDetails.isIsMbr())
         {
-            subscriberDetail.setMbrUserIndex(mBRUserDetails.getUserIndex().intValue());
+            subscriberDetail.setMbrUserIndex((int) mBRUserDetails.getUserIndex());
         }
     }
 
@@ -155,7 +197,6 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
     {
         Iterator<String> keys = ConfUtil.getInstance().getKeyValues("PreferredCurrency", "Message.properties").keySet().iterator();
         String preferredCurrency = String.valueOf(keys.next());
-        
         if (subscriberDetail.getCreateDate() == null)
         {
             DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
@@ -220,7 +261,8 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
     public SubscriberDetail addSubscriberDetailAsAffiliate(SubscriberDetail subscriberDetail)
             throws PortalException, SystemException, AlepoRollBackException
     {
-        //Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());
+        // Subscriber subscriber =
+        // SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());
         setDefaultValue(subscriberDetail);
         return super.addSubscriberDetail(subscriberDetail);
     }
@@ -244,13 +286,15 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
                 int currentStatus = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAccountStatus();
                 if (currentStatus != AffiliateState.Active.getIntValue())
                 {
-                    throw new AlepoRollBackException(KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE, subscriberDetail.getAffiliateName());
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE,
+                            subscriberDetail.getAffiliateName());
                 }
                 subscriberDetail.setAffiliateIndex(affiliateIndex.intValue());
             }
             catch (NoSuchAffiliatesException e)
             {
-                throw new AlepoRollBackException(AFFILIATE_NOT_PRESENT_FOR_GIVEN_NAME, subscriberDetail.getAffiliateName());
+                throw new AlepoRollBackException(SubscriberManagementErrorKeys.AFFILIATE_NOT_PRESENT_FOR_GIVEN_NAME,
+                        subscriberDetail.getAffiliateName());
             }
         }
     }
@@ -305,24 +349,8 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
     public SubscriberDetail updateSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException
     {
         subscriberDetail.setLastModify(new Date());
-        SubscriberDetail updateSubscriberDetail = super.updateSubscriberDetail(subscriberDetail);       
+        SubscriberDetail updateSubscriberDetail = super.updateSubscriberDetail(subscriberDetail);
         return updateSubscriberDetail;
-    }
-
-
-    public void reIndex(SubscriberDetail entry) throws SystemException
-    {
-        try
-        {
-            SubscriberIndexer subscriberIndexer = new SubscriberIndexer();
-            ExpandoBridge expandoBridge = null;
-            subscriberIndexer.updateEntry(entry, expandoBridge);
-        }
-        catch (SearchException se)
-        {
-            logger.fatal(se.getMessage());
-            logger.debug(se);
-        }
     }
 
 
@@ -332,14 +360,39 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
         subscriberDetail.setOnExpireAction(0);
         updateSubscriberDetail(subscriberDetail);
     }
-    
-    public String getUserAccountType(long subscriberIndex) {
-    	Locale locale = CommonUtils.getUserLocale();
-    	String statusMessage = LanguageUtil.get(locale, "ACCOUNT_TYPE_LEVEL1");
-    	SubscriberHierarchy subHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(subscriberIndex);
-    	if(subHierarchy != null) {
-    		statusMessage = "Level " + subHierarchy.getLevel();
-    	}
-    	return statusMessage;
+
+
+    public String getUserAccountType(long subscriberIndex)
+    {
+        Locale locale = CommonUtils.getUserLocale();
+        String statusMessage = LanguageUtil.get(locale, "ACCOUNT_TYPE_LEVEL1");
+        SubscriberHierarchy subHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(subscriberIndex);
+        if (subHierarchy != null)
+        {
+            statusMessage = "Level " + subHierarchy.getLevel();
+        }
+        return statusMessage;
+    }
+
+
+    public Map<String, Result> compareWithOriginal(SubscriberDetail subscriberDetail)
+    {
+        Map<String, Result> compareResult = new TreeMap<String, Result>();
+        Session session = null;
+        try
+        {
+            session = subscriberDetailPersistence.openSession();
+            BaseModelComparator<SubscriberDetail> comparator = new BaseModelComparator<>();
+            compareResult = comparator.compareWithOriginal(session, subscriberDetail);
+        }
+        catch (Exception e)
+        {
+            logger.error("Error occurred  !" + e.getMessage());
+        }
+        finally
+        {
+            subscriberDetailPersistence.closeSession(session);
+        }
+        return compareResult;
     }
 }

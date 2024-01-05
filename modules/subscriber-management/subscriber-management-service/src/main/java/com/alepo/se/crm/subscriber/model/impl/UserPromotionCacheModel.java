@@ -1,17 +1,21 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.crm.subscriber.model.UserPromotion;
+
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;
@@ -20,8 +24,8 @@ import java.io.Externalizable;
 import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
-import java.util.Date;
 
+import java.util.Date;
 
 /**
  * The cache model class for representing UserPromotion in entity cache.
@@ -29,106 +33,112 @@ import java.util.Date;
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class UserPromotionCacheModel implements CacheModel<UserPromotion>, Externalizable
-{
+public class UserPromotionCacheModel
+	implements CacheModel<UserPromotion>, Externalizable {
 
-    @Override
-    public boolean equals(Object object)
-    {
-        if (this == object)
-        {
-            return true;
-        }
-        if (!(object instanceof UserPromotionCacheModel))
-        {
-            return false;
-        }
-        UserPromotionCacheModel userPromotionCacheModel = (UserPromotionCacheModel) object;
-        if (userPromotionIndex == userPromotionCacheModel.userPromotionIndex)
-        {
-            return true;
-        }
-        return false;
-    }
+	@Override
+	public boolean equals(Object object) {
+		if (this == object) {
+			return true;
+		}
 
+		if (!(object instanceof UserPromotionCacheModel)) {
+			return false;
+		}
 
-    @Override
-    public int hashCode()
-    {
-        return HashUtil.hash(0, userPromotionIndex);
-    }
+		UserPromotionCacheModel userPromotionCacheModel =
+			(UserPromotionCacheModel)object;
 
+		if (userPromotionIndex == userPromotionCacheModel.userPromotionIndex) {
+			return true;
+		}
 
-    @Override
-    public String toString()
-    {
-        StringBundler sb = new StringBundler(13);
-        sb.append("{userPromotionIndex=");
-        sb.append(userPromotionIndex);
-        sb.append(", userIndex=");
-        sb.append(userIndex);
-        sb.append(", promotionOfferedDate=");
-        sb.append(promotionOfferedDate);
-        sb.append(", promotionalOfferIndex=");
-        sb.append(promotionalOfferIndex);
-        sb.append(", priority=");
-        sb.append(priority);
-        sb.append(", purchased=");
-        sb.append(purchased);
-        sb.append("}");
-        return sb.toString();
-    }
+		return false;
+	}
 
+	@Override
+	public int hashCode() {
+		return HashUtil.hash(0, userPromotionIndex);
+	}
 
-    @Override
-    public UserPromotion toEntityModel()
-    {
-        UserPromotionImpl userPromotionImpl = new UserPromotionImpl();
-        userPromotionImpl.setUserPromotionIndex(userPromotionIndex);
-        userPromotionImpl.setUserIndex(userIndex);
-        if (promotionOfferedDate == Long.MIN_VALUE)
-        {
-            userPromotionImpl.setPromotionOfferedDate(null);
-        }
-        else
-        {
-            userPromotionImpl.setPromotionOfferedDate(new Date(promotionOfferedDate));
-        }
-        userPromotionImpl.setPromotionalOfferIndex(promotionalOfferIndex);
-        userPromotionImpl.setPriority(priority);
-        userPromotionImpl.setPurchased(purchased);
-        userPromotionImpl.resetOriginalValues();
-        return userPromotionImpl;
-    }
+	@Override
+	public String toString() {
+		StringBundler sb = new StringBundler(13);
 
+		sb.append("{userPromotionIndex=");
+		sb.append(userPromotionIndex);
+		sb.append(", userIndex=");
+		sb.append(userIndex);
+		sb.append(", promotionOfferedDate=");
+		sb.append(promotionOfferedDate);
+		sb.append(", promotionalOfferIndex=");
+		sb.append(promotionalOfferIndex);
+		sb.append(", priority=");
+		sb.append(priority);
+		sb.append(", purchased=");
+		sb.append(purchased);
+		sb.append("}");
 
-    @Override
-    public void readExternal(ObjectInput objectInput) throws IOException
-    {
-        userPromotionIndex = objectInput.readLong();
-        userIndex = objectInput.readInt();
-        promotionOfferedDate = objectInput.readLong();
-        promotionalOfferIndex = objectInput.readInt();
-        priority = objectInput.readInt();
-        purchased = objectInput.readInt();
-    }
+		return sb.toString();
+	}
 
+	@Override
+	public UserPromotion toEntityModel() {
+		UserPromotionImpl userPromotionImpl = new UserPromotionImpl();
 
-    @Override
-    public void writeExternal(ObjectOutput objectOutput) throws IOException
-    {
-        objectOutput.writeLong(userPromotionIndex);
-        objectOutput.writeInt(userIndex);
-        objectOutput.writeLong(promotionOfferedDate);
-        objectOutput.writeInt(promotionalOfferIndex);
-        objectOutput.writeInt(priority);
-        objectOutput.writeInt(purchased);
-    }
+		userPromotionImpl.setUserPromotionIndex(userPromotionIndex);
+		userPromotionImpl.setUserIndex(userIndex);
 
-    public long userPromotionIndex;
-    public int userIndex;
-    public long promotionOfferedDate;
-    public int promotionalOfferIndex;
-    public int priority;
-    public int purchased;
+		if (promotionOfferedDate == Long.MIN_VALUE) {
+			userPromotionImpl.setPromotionOfferedDate(null);
+		}
+		else {
+			userPromotionImpl.setPromotionOfferedDate(
+				new Date(promotionOfferedDate));
+		}
+
+		userPromotionImpl.setPromotionalOfferIndex(promotionalOfferIndex);
+		userPromotionImpl.setPriority(priority);
+		userPromotionImpl.setPurchased(purchased);
+
+		userPromotionImpl.resetOriginalValues();
+
+		return userPromotionImpl;
+	}
+
+	@Override
+	public void readExternal(ObjectInput objectInput) throws IOException {
+		userPromotionIndex = objectInput.readLong();
+
+		userIndex = objectInput.readInt();
+		promotionOfferedDate = objectInput.readLong();
+
+		promotionalOfferIndex = objectInput.readInt();
+
+		priority = objectInput.readInt();
+
+		purchased = objectInput.readInt();
+	}
+
+	@Override
+	public void writeExternal(ObjectOutput objectOutput) throws IOException {
+		objectOutput.writeLong(userPromotionIndex);
+
+		objectOutput.writeInt(userIndex);
+		objectOutput.writeLong(promotionOfferedDate);
+
+		objectOutput.writeInt(promotionalOfferIndex);
+
+		objectOutput.writeInt(priority);
+
+		objectOutput.writeInt(purchased);
+	}
+
+	public long userPromotionIndex;
+	public int userIndex;
+	public long promotionOfferedDate;
+	public int promotionalOfferIndex;
+	public int priority;
+	public int purchased;
+
 }

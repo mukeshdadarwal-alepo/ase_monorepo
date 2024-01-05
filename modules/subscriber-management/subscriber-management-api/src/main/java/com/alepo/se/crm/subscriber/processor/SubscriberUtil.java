@@ -1,31 +1,32 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.se.crm.subscriber.activity.processor;
+package com.alepo.se.crm.subscriber.processor;
+
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.helpers.PipelineOperationsConstants;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.wsrc.processor.GetSubscriberInfoProcessor;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 
 // TODO: Auto-generated Javadoc
@@ -37,6 +38,7 @@ public class SubscriberUtil
 
     /** The Constant logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(SubscriberUtil.class.getName());
+
 
     /**
      * Adds the subscriber.
@@ -73,19 +75,20 @@ public class SubscriberUtil
             ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
             if (PipelineOperationsConstants.UPDATEACCOUNTTYPE.equals(ctx.getOperationCode()))
             {
-            	String inputMbrUserIndex = ctx.getStringValue("mbrUserindex");
-            	if (StringUtils.isNotBlank(inputMbrUserIndex))
-            	{
-            		ctx.setValue("eventType", "NEWCHILDLINK");
-            	}
-            	else
-            	{
-            		Integer existingIndex = subscriberDetail.getMbrUserIndex();
-            		if (existingIndex != null && existingIndex != 0) {
-            			ctx.setValue("eventType", "CHILDUNLINK");
-                		ctx.setValue("oldMbrIndex", existingIndex.toString());
-            		}
-            	}
+                String inputMbrUserIndex = ctx.getStringValue("mbrUserindex");
+                if (StringUtils.isNotBlank(inputMbrUserIndex))
+                {
+                    ctx.setValue("eventType", "NEWCHILDLINK");
+                }
+                else
+                {
+                    Integer existingIndex = subscriberDetail.getMbrUserIndex();
+                    if (existingIndex != null && existingIndex != 0)
+                    {
+                        ctx.setValue("eventType", "CHILDUNLINK");
+                        ctx.setValue("oldMbrIndex", existingIndex.toString());
+                    }
+                }
             }
             response = validateSubcriberStateForSelfcare(ctx, subscriber);
             if (!ctx.containsKey("oldObject"))
@@ -118,8 +121,8 @@ public class SubscriberUtil
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         // SER-6992 and SER-7020
-        if (DelegateContext.SOURCE_WSRC.equalsIgnoreCase(ctx.getUser().getScreenName())
-                || DelegateContext.WSRC_SUBSYSTEM.equalsIgnoreCase(ctx.getUser().getScreenName()))
+        if (StringPoolExt.SOURCE_WSRC.equalsIgnoreCase(ctx.getUser().getScreenName())
+                || StringPoolExt.WSRC_SUBSYSTEM.equalsIgnoreCase(ctx.getUser().getScreenName()))
         {
             String configurationValue = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("wsrc", "CustomConfiguration",
                     "DisallowOperationForState");

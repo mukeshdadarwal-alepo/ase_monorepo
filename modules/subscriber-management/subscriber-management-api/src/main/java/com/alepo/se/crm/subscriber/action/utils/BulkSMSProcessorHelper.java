@@ -1,5 +1,25 @@
 package com.alepo.se.crm.subscriber.action.utils;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -9,26 +29,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.notification.processors.vo.DataItem;
-import com.alepo.notification.processors.vo.TriggerRequest;
-import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.NotificationServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
 
 
 public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Runnable
@@ -40,7 +40,7 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
 
     public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode) throws Exception
     {
-        super(propertyFile, blockMode);
+        super();
         this.req = req;
         logger.debug("Bulk SMS Processing Helper Created");
     }

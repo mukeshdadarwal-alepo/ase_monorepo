@@ -11,6 +11,74 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.FreezeAccountPolicy;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
+import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.enums.SubscriberType;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.stateful.definer.SubscriberExtendedStateDefiner;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.stateful.StateFul;
+import com.alepo.stateful.context.StateFullContext;
+import com.alepo.stateful.exception.NoTransitionDefinedException;
+import com.alepo.stateful.exception.NoTransitionPossibleExeption;
+import com.alepo.stateful.exception.TargetStateMisMatchException;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.text.DecimalFormat;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TimeZone;
+import java.util.stream.Collectors;
+
+import org.apache.commons.lang.StringUtils;
+
+
 /**
  * The extended model implementation for the Subscriber service. Represents a row in the
  * &quot;users&quot; database table, with each column mapped to a property of this class.
@@ -303,8 +371,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
 
 
     /*
-     * (non-Javadoc) this method is introduced to get all banks of the subscriber nonactive also so in case of expired prepaid user we can see
-     * userbalance with wallet amount
+     * (non-Javadoc) this method is introduced to get all banks of the subscriber
+     * nonactive also so in case of expired prepaid user we can see userbalance with
+     * wallet amount
      * 
      * @see com.alepo.product.ase.model.Subscriber#subscriberAllBanks()
      */
@@ -337,8 +406,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
     @SuppressWarnings("unchecked")
     public List<SubscriberDetail> fetchChildSubscribersDetails() throws SystemException
     {
-        List<?> userMbrList = SubscriberDetailLocalServiceUtil.dynamicQuery(SubscriberDetailLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("mbrUserIndex").eq(getSubscriberIndex().intValue())));
+        List<?> userMbrList = SubscriberDetailLocalServiceUtil.dynamicQuery(
+                SubscriberDetailLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int) getSubscriberIndex())));
         return (List<SubscriberDetail>) userMbrList;
     }
 
@@ -376,7 +445,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         List<Object> provisioningParameters = CustomQueryLocalServiceUtil
                 .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);
         String provisioningStatusQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONINGSTATUS.QUERY");
-        provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", getSubscriberIndex().toString());
+        provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", String.valueOf(getSubscriberIndex()));
         List<Object> provisioningFailureLogs = CustomQueryLocalServiceUtil.queryResultSet(provisioningStatusQuery, provisioningParameters.size());
         for (Object object : provisioningFailureLogs)
         {
@@ -423,7 +492,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
 
 
     /**
-     * Validates whether the referred subscriber exists in the system. If it exists, the referral count is incremented for the referred subscriber.
+     * Validates whether the referred subscriber exists in the system. If it exists, the
+     * referral count is incremented for the referred subscriber.
      * 
      * @throws SystemException the system exception
      * @throws PortalException the portal exception
@@ -451,9 +521,11 @@ public class SubscriberImpl extends SubscriberBaseImpl
             SubscriberLocalServiceUtil.updateSubscriber(referredSubscriber);
         }
     }
-    
+
+
     /**
-     * Validates whether the referred subscriber exists in the system. If it exists, the referral count is decrement for the referred subscriber.
+     * Validates whether the referred subscriber exists in the system. If it exists, the
+     * referral count is decrement for the referred subscriber.
      * 
      * @throws SystemException the system exception
      * @throws PortalException the portal exception
@@ -464,9 +536,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getReferredByUserIndex() != null && getReferredByUserIndex() != 0)
         {
-        	if (checkIfReferralCountCanBeDecrement())
-        	{
-        		Subscriber referredSubscriber = null;;
+            if (checkIfReferralCountCanBeDecrement())
+            {
+                Subscriber referredSubscriber = null;;
                 try
                 {
                     referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(getReferredByUserIndex().longValue());
@@ -478,17 +550,18 @@ public class SubscriberImpl extends SubscriberBaseImpl
                 Integer referralCount = referredSubscriber.getReferralCount();
                 if (referralCount != null && referralCount > 0)
                 {
-                	referredSubscriber.setReferralCount(referralCount - 1);
+                    referredSubscriber.setReferralCount(referralCount - 1);
                     SubscriberLocalServiceUtil.updateSubscriber(referredSubscriber);
                     log_.info("Subscriber referral count decremented, new count = " + referredSubscriber.getReferralCount());
                 }
-        	}
+            }
         }
     }
 
 
     /**
-     * Validates the discount policy and checks for discount type which can be referral or flat.
+     * Validates the discount policy and checks for discount type which can be referral or
+     * flat.
      * 
      * @throws NumberFormatException the number format exception
      * @throws PortalException the portal exception
@@ -646,7 +719,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.model.Subscriber#calculateAndSetSubscriberRatingTokens(com .alepo.product.ase.model.ServiceOptions)
+     * @see
+     * com.alepo.product.ase.model.Subscriber#calculateAndSetSubscriberRatingTokens(com
+     * .alepo.product.ase.model.ServiceOptions)
      */
     public void calculateAndSetSubscriberRatingTokens(ServiceOptions serviceOption)
     {
@@ -669,7 +744,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
 
 
     /**
-     * Method objective to to store and provision only unique set of rating token SER-4824:CRM Tables Columns Lengths are insufficient .
+     * Method objective to to store and provision only unique set of rating token
+     * SER-4824:CRM Tables Columns Lengths are insufficient .
      * 
      * @param ratingTokens
      */
@@ -689,7 +765,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.model.Subscriber#calculateAndSetSubscriberTokens(com.alepo .product.ase.model.ServiceOptions)
+     * @see
+     * com.alepo.product.ase.model.Subscriber#calculateAndSetSubscriberTokens(com.alepo
+     * .product.ase.model.ServiceOptions)
      */
     public void calculateAndSetSubscriberTokens(ServiceOptions serviceOption) throws PortalException, SystemException
     {
@@ -976,19 +1054,20 @@ public class SubscriberImpl extends SubscriberBaseImpl
         {
             log_.error(e.getMessage());
             log_.trace(e);
-            throw new AlepoRollBackException(OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, e, getState().toString());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, e, getState().toString());
         }
         catch (NoTransitionPossibleExeption e)
         {
             log_.error(e.getMessage());
             log_.trace(e);
-            throw new AlepoRollBackException(OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, e, getState().toString());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, e, getState().toString());
         }
         catch (TargetStateMisMatchException e)
         {
             log_.error(e.getMessage());
             log_.trace(e);
-            throw new AlepoRollBackException(OPERATION_NOT_ALLOWED_IN_CURRENT_STATE_TARGET_MISMATCH, e, getState().toString());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE_TARGET_MISMATCH, e,
+                    getState().toString());
         }
     }
 
@@ -1135,8 +1214,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
         List<Subscriber> subscriberList = new ArrayList<Subscriber>();
         try
         {
-            List<SubscriberDetail> subscriberDetailList = SubscriberDetailLocalServiceUtil
-                    .getChlidSubscriberDetails(this.getSubscriberIndex().intValue());
+            List<SubscriberDetail> subscriberDetailList = SubscriberDetailLocalServiceUtil.getChlidSubscriberDetails((int) this.getSubscriberIndex());
             for (SubscriberDetail subscriberDetail : subscriberDetailList)
             {
                 subscriberList.add(SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex()));
@@ -1185,7 +1263,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
         {
             if (!this.fetchBillingPolicy().isIsPrepaid() && this.getExpiryDate() != null)
             {
-                int daysBetween = DateUtil.getDaysBetween(this.getExpiryDate(), new Date(), TimeZone.getDefault());
+                // TODO: resolve DateUtil method
+                int daysBetween = 0;// DateUtil.getDaysBetween(this.getExpiryDate(), new
+                                    // Date(), TimeZone.getDefault());
                 if (daysBetween > 0)
                 {
                     daysRemaining = daysBetween + " day(s)";
@@ -1262,7 +1342,7 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         try
         {
-            return SubscriberLocalServiceUtil.getChildSubscribersForParentSubscriber(getSubscriberIndex().intValue());
+            return SubscriberLocalServiceUtil.getChildSubscribersForParentSubscriber((int) getSubscriberIndex());
         }
         catch (Exception e)
         {
@@ -1504,7 +1584,14 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         if (getContractIndex() != 0)
         {
-            setPurchaseContractDate(AjaxHelper.convertStringToDate(AjaxHelper.formatDate(new Date())));
+            try
+            {
+                setPurchaseContractDate(AjaxHelper.convertStringToDate(AjaxHelper.formatDate(new Date())));
+            }
+            catch (AlepoCustomException e)
+            {
+                throw new SystemException(e.getMessage());
+            }
         }
     }
 
@@ -1532,7 +1619,8 @@ public class SubscriberImpl extends SubscriberBaseImpl
     /**
      * Fetch freeze account policy associated with subscriber
      * 
-     * Return if freeze policy is associated to billing policy than it will return freezeAccountPolicyIndex otherwise 0
+     * Return if freeze policy is associated to billing policy than it will return
+     * freezeAccountPolicyIndex otherwise 0
      * 
      * @return
      */
@@ -1598,88 +1686,105 @@ public class SubscriberImpl extends SubscriberBaseImpl
         //
         this.setMaxDebt(billingPolicy.getMaxPaymentDebt());
     }
-    
-	public String getAutoTopupOnName() throws SystemException {
-		Map<String, String> autoTopupOnMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin",
-				"AutoDataTopupOn");
-		if (!autoTopupOnMap.isEmpty() && autoTopupOnMap.get(String.valueOf(getAutoTopup())) != null) {
-			return autoTopupOnMap.get(String.valueOf(getAutoTopup()));
-		} else {
-			return "Unknown";
-		}
-	}
-	
-	public String getAutoTopupFrequencyPeriod() throws SystemException {
-		Map<String, String> autoTopupFrequencyMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin",
-				"AutoDataTopupFrequency");
-		if (!autoTopupFrequencyMap.isEmpty()) {
-			for (String key : autoTopupFrequencyMap.keySet()) {
-				if (autoTopupFrequencyMap.get(key).equals(String.valueOf(getFrequencyPeriod()))) {
-					return key;
-				}
-			}
-		}
-		return "";
-	}
-	
-	public String getAutoTopupFrequency() throws SystemException {
-		int frequency = getFrequency();
-		String returnValue = String.valueOf(frequency == 0 ? "" : frequency);
-		if (getAutoTopupFrequencyPeriod().equalsIgnoreCase("weekly")) {
-			Map<String, String> daysOfWeek = SystemConfigurationsLocalServiceUtil.getConfiguration("admin",
-					"DaysOfWeek");
-			if (!daysOfWeek.isEmpty() && daysOfWeek.get(String.valueOf(getFrequency())) != null) {
-				returnValue = daysOfWeek.get(String.valueOf(getFrequency()));
-			} else {
-				returnValue = "";
-			}
-		}
-		return returnValue;
-	}
 
-	/**
-	 * Method to check if referral count can be decrement based on date. 
-	 *
-	 * @return true if count can be decrement
-	 */
-	private boolean checkIfReferralCountCanBeDecrement()
-	{
-		String referralValidDays = GetterUtil.getString(ConfUtil.getInstance().getKeyValue("Misc", "referralValidDays", ""));
-		if (StringUtils.isBlank(referralValidDays))
-		{
-			return false;
-		}
-		try
-		{
-			Integer validDays = Integer.parseInt(referralValidDays);
-			Calendar calendar = Calendar.getInstance();
-			calendar.setTime(getStartDate());
+
+    public String getAutoTopupOnName() throws SystemException
+    {
+        Map<String, String> autoTopupOnMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "AutoDataTopupOn");
+        if (!autoTopupOnMap.isEmpty() && autoTopupOnMap.get(String.valueOf(getAutoTopup())) != null)
+        {
+            return autoTopupOnMap.get(String.valueOf(getAutoTopup()));
+        }
+        else
+        {
+            return "Unknown";
+        }
+    }
+
+
+    public String getAutoTopupFrequencyPeriod() throws SystemException
+    {
+        Map<String, String> autoTopupFrequencyMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "AutoDataTopupFrequency");
+        if (!autoTopupFrequencyMap.isEmpty())
+        {
+            for (String key : autoTopupFrequencyMap.keySet())
+            {
+                if (autoTopupFrequencyMap.get(key).equals(String.valueOf(getFrequencyPeriod())))
+                {
+                    return key;
+                }
+            }
+        }
+        return "";
+    }
+
+
+    public String getAutoTopupFrequency() throws SystemException
+    {
+        int frequency = getFrequency();
+        String returnValue = String.valueOf(frequency == 0 ? "" : frequency);
+        if (getAutoTopupFrequencyPeriod().equalsIgnoreCase("weekly"))
+        {
+            Map<String, String> daysOfWeek = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "DaysOfWeek");
+            if (!daysOfWeek.isEmpty() && daysOfWeek.get(String.valueOf(getFrequency())) != null)
+            {
+                returnValue = daysOfWeek.get(String.valueOf(getFrequency()));
+            }
+            else
+            {
+                returnValue = "";
+            }
+        }
+        return returnValue;
+    }
+
+
+    /**
+     * Method to check if referral count can be decrement based on date.
+     *
+     * @return true if count can be decrement
+     */
+    private boolean checkIfReferralCountCanBeDecrement()
+    {
+        String referralValidDays = GetterUtil.getString(ConfUtil.getInstance().getKeyValue("Misc", "referralValidDays", ""));
+        if (StringUtils.isBlank(referralValidDays))
+        {
+            return false;
+        }
+        try
+        {
+            Integer validDays = Integer.parseInt(referralValidDays);
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(getStartDate());
             calendar.add(Calendar.DAY_OF_MONTH, validDays);
-            
             Date referralValidDate = calendar.getTime();
-			return new Date().before(referralValidDate);
-		}
-		catch (Exception e)
-		{
-			log_.error("Error while checking if referral count can be decremented ", e);
-			return false;
-		}
-	}
-	
-	public List<Subscriber> getAllChildrenInHierarchy() {
-		List<Subscriber> subscriberList = new ArrayList<Subscriber>();
-		return subscriberList;
-	}
+            return new Date().before(referralValidDate);
+        }
+        catch (Exception e)
+        {
+            log_.error("Error while checking if referral count can be decremented ", e);
+            return false;
+        }
+    }
 
-	
-	public String getPasswordExpiry(){
-		String expiryDate = PasswordHistoryImpl.getPasswordExpiry(getSubscriberIndex());
-		return expiryDate;
-	}
-	
-	public String getPinExpiry(){
-		String expiryDate = PinHistoryImpl.getPinExpiry(getSubscriberIndex());
-		return expiryDate;
-	}
-	
-}
+
+    public List<Subscriber> getAllChildrenInHierarchy()
+    {
+        List<Subscriber> subscriberList = new ArrayList<Subscriber>();
+        return subscriberList;
+    }
+
+
+    public String getPasswordExpiry()
+    {
+        String expiryDate = PasswordHistoryImpl.getPasswordExpiry(getSubscriberIndex());
+        return expiryDate;
+    }
+
+
+    public String getPinExpiry()
+    {
+        String expiryDate = PinHistoryImpl.getPinExpiry(getSubscriberIndex());
+        return expiryDate;
+    }
+}

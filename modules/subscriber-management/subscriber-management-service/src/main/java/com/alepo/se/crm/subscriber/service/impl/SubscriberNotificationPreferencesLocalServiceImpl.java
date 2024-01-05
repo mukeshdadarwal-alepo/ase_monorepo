@@ -11,8 +11,15 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberNotificationPreferencesException;
+import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences;
 import com.alepo.se.crm.subscriber.service.base.SubscriberNotificationPreferencesLocalServiceBaseImpl;
+import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -97,10 +104,11 @@ public class SubscriberNotificationPreferencesLocalServiceImpl extends Subscribe
      * @throws SystemException
      * @throws PortalException
      */
-    public SubNotificationPreferences deleteSubNotificationPreferences(String eventName, long subscriberIndex) throws SystemException, PortalException
+    public SubscriberNotificationPreferences deleteSubNotificationPreferences(String eventName, long subscriberIndex)
+            throws SystemException, PortalException
     {
         SubscriberNotificationPreferencesPK primaryKey = new SubscriberNotificationPreferencesPK(eventName, subscriberIndex);
-        this.subscriberNotificationPreferencesLocalService.deleteSubscriberNotificationPreferences(primaryKey);
+        return this.subscriberNotificationPreferencesLocalService.deleteSubscriberNotificationPreferences(primaryKey);
     }
 
 

@@ -3,27 +3,29 @@
  */
 package com.alepo.se.crm.subscriber.custom.impl;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.Map;
-
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.custom.DeleteSubscriberSQLUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.kernel.dao.db.DBManagerUtil;
+import com.liferay.portal.kernel.dao.db.DBType;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.tools.sql.DBUtil;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class DeleteSubscriberSQLUtilImpl contains the utility methods to delete the stored subscriber and represent the result.
+ * The class DeleteSubscriberSQLUtilImpl contains the utility methods to delete the stored
+ * subscriber and represent the result.
  */
 public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
 {
@@ -68,7 +70,7 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "DELETE FROM FREEZEREQUESTS WHERE SUBSCRIBERINDEX = '[USERINDEX]'",
             // Creditlinestatements
             "DELETE FROM CREDITLINESTATEMENTS WHERE SUBSCRIBERINDEX = '[USERINDEX]'",
-            //tickethierarchy
+            // tickethierarchy
             "DELETE FROM tickethierarchy WHERE ticketIndex in (select TROUBLETICKETINDEX from troubletickets where USERINDEX='[USERINDEX]')",
             // TroubleTickets
             "INSERT INTO DELETEDTROUBLETICKETSHISTORY SELECT [SYSTEM_DATE] AS HISTORYDATE, TROUBLETICKETS.* FROM TROUBLETICKETS WHERE USERINDEX = '[USERINDEX]'",
@@ -97,7 +99,8 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.custom.DeleteSubscriberSQLUtil#executeAll(java.lang.String)
+     * @see
+     * com.alepo.product.ase.custom.DeleteSubscriberSQLUtil#executeAll(java.lang.String)
      */
     @Override
     public void executeAll(String userIndex)
@@ -157,7 +160,7 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
     {
         String updatedQuery = query;
         String dateSQL = "sysdate";
-        if (DBUtil.getInstance().getType().equalsIgnoreCase(DBUtil.TYPE_MYSQL))
+        if (DBManagerUtil.getDB().getDBType().equals(DBType.MARIADB))
         {
             dateSQL = "now()";
         }
@@ -177,7 +180,9 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.custom.DeleteSubscriberSQLUtil#executeDeleteOnly(java.lang. String)
+     * @see
+     * com.alepo.product.ase.custom.DeleteSubscriberSQLUtil#executeDeleteOnly(java.lang.
+     * String)
      */
     @Override
     public void executeDeleteOnly(String userIndex)

@@ -3,6 +3,40 @@
  */
 package com.alepo.se.crm.subscriber.wsrc.processor;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
+import com.alepo.se.crm.pc.model.Contract;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
+import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
@@ -12,41 +46,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
-import com.alepo.se.crm.billing.model.Bills;
-import com.alepo.se.crm.pc.model.Contract;
-import com.alepo.se.crm.subscriber.model.FreezeRequests;
-import com.alepo.se.crm.pc.model.Plan;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
-import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
-import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
-import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
-import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
-import com.alepo.se.workflow.utils.AjaxHelper;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.json.JSONArrayImpl;
-import com.liferay.portal.json.JSONObjectImpl;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-
 // TODO: Auto-generated Javadoc
 /**
  * The class GetSubscriberInfoProcessor extends a request processor class which fetches
@@ -54,11 +53,14 @@ import com.liferay.portal.kernel.util.GetterUtil;
  */
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessor
 {
 
-	private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
+    private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
+
+
     /**
      * Instantiates a new get subscriber info processor.
      * 
@@ -74,8 +76,8 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
-     * .delegate.handler.DelegateContext)
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -99,7 +101,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
         response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SUCCESS);
         try
         {
-        	
             Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
             Map<String, String> invoicePreferenceMap = ConfUtil.getInstance().getKeyValues("[invoicePreference]", "rbs.conf");
             String currencySymbol = constantsMap.get("CurrencySymbol");
@@ -115,7 +116,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
             subscriberObjectMap.remove("lockoutTime");
             subscriberObjectMap.remove("pushNotificationToken");
             response.getKeyparamMap().putAll(subscriberObjectMap);
-           
             // For backward compatibility , setting in userIndex & userId
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
@@ -125,7 +125,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
             response.setValue("timeRemaining", subscriber.fetchDaysToExpire());
             response.setValue("userName", subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName());
             response.setValue("paymentDueDate", subscriber.getPaymentDueDate());
-			
             if (subscriber.isPrepaid())
             {
                 response.setValue("manualExpirationDate", AjaxHelper.formatDate(expiryDate).split(" ")[0]);
@@ -135,28 +134,26 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
             {
                 response.setValue("userExpiryDate", AjaxHelper.formatDate(expiryDate).split(" ")[0]);
                 response.setValue("manualExpirationDate", "");
-                
-				if (subscriber.fetchBillingPolicy().isIsBillInAdvance()) 
-				{
-					Bills lastBill = BillsLocalServiceUtil.getLastBill(subscriber.getSubscriberIndex());
-					if(null!=lastBill && null!=lastBill.getDueDate())
-					{
-						Calendar calendar = Calendar.getInstance();
-						calendar.setTime(lastBill.getDueDate());
-						response.setValue("billsPaymentDueDate", calendar.getTime());
-					}
-					else
-					{
-						response.setValue("billsPaymentDueDate", "");
-					}
-				}
-                else 
+                if (subscriber.fetchBillingPolicy().isIsBillInAdvance())
                 {
-                	response.setValue("billsPaymentDueDate", subscriber.getPaymentDueDate());
+                    Bills lastBill = BillsLocalServiceUtil.getLastBill(subscriber.getSubscriberIndex());
+                    if (null != lastBill && null != lastBill.getDueDate())
+                    {
+                        Calendar calendar = Calendar.getInstance();
+                        calendar.setTime(lastBill.getDueDate());
+                        response.setValue("billsPaymentDueDate", calendar.getTime());
+                    }
+                    else
+                    {
+                        response.setValue("billsPaymentDueDate", "");
+                    }
+                }
+                else
+                {
+                    response.setValue("billsPaymentDueDate", subscriber.getPaymentDueDate());
                 }
             }
             // TODO upbCharge to set according
-        
             response.setValue("upbCharge", "Disabled");
             response.setValue("createDate", AjaxHelper.formatDate(expiryDate));
             response.setValue("isPrepaid", subscriber.isPrepaid());
@@ -168,7 +165,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
                         .getSubscriberCurrentYearActiveFreezeRequests(subscriber.getSubscriberIndex());
                 if (freezeReqList != null)
                 {
-                	
                     FreezeRequests freezeRequests = freezeReqList.get(0);
                     String endFreezeDate = AjaxHelper.formatDate(freezeRequests.getEndFreezeDate());
                     response.setValue("endFreezeDate", endFreezeDate);
@@ -180,13 +176,11 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
                         .getAffiliateHierarchy(GetterUtil.getLong(String.valueOf(subscriberDetail.getAffiliateIndex())));
                 if (affiliateHierarchy.getIsRoot())
                 {
-                	
                     response.setValue("rootAffiliateIndex", affiliateHierarchy.getAffiliateIndex());
                     response.setValue("rootAffiliateName", affiliateHierarchy.getAffiliateName());
                 }
                 else
                 {
-               
                     AffiliateHierarchy rootAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil
                             .getAffiliateHierarchy(GetterUtil.getLong(String.valueOf(affiliateHierarchy.getRootParent())));
                     response.setValue("rootAffiliateIndex", rootAffiliateHierarchy.getAffiliateIndex());
@@ -204,11 +198,9 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
                 {
                     accountExpirationDate = AjaxHelper.formatDate(expiryDate);
                 }
-            
                 response.setValue("advancePayment",
                         currencySymbol + " " + PaymentAllocationLocalServiceUtil.getAdvancePayment(subscriber.getSubscriberIndex()));
             }
-       
             response.setValue("accountExpirationDate", accountExpirationDate);
             response.setValue("productName", subscriber.fetchPlan().getPlanName());
             response.setValue("productDescription", subscriber.fetchPlan().getDescription());
@@ -217,38 +209,35 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
                 Subscriber mbrParentUser = subscriber.fetchParentSubscriber();
                 SubscriberDetail parentSubscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(mbrParentUser.getSubscriberIndex());
                 response.setValue("mbrParentUserId", mbrParentUser.getSubscriberId());
-                JSONObject parentObject = new JSONObjectImpl();
+                JSONObject parentObject = JSONFactoryUtil.createJSONObject();
                 parentObject.put("subscriberIndex", mbrParentUser.getSubscriberIndex());
                 parentObject.put("subscriberId", mbrParentUser.getSubscriberId());
                 parentObject.put("firstName", parentSubscriberDetail.getFirstName());
                 parentObject.put("lastName", parentSubscriberDetail.getLastName());
-                
                 response.setValue("parentSubscriber", parentObject);
             }
-            
-                List<Subscriber> childUsers = subscriber.fetchChlidSubscribers();
-                String[] childUsersArr = new String[childUsers.size()];
-                String[] mbrListWithIndex = new String[childUsers.size()];
-                int counter = 0;
-                JSONArray childSubscribers = new JSONArrayImpl();
-                for (Subscriber userObj : childUsers)
-                {
-                    childUsersArr[counter] = userObj.getSubscriberId();
-                    mbrListWithIndex[counter++] = userObj.getSubscriberIndex() + "=" + userObj.getSubscriberId();
-                    JSONObject childObject = new JSONObjectImpl();
-                    SubscriberDetail childSubscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userObj.getSubscriberIndex());
-                    childObject.put("subscriberIndex", userObj.getSubscriberIndex());
-                    childObject.put("subscriberId", userObj.getSubscriberId());
-                    childObject.put("firstName", childSubscriberDetail.getFirstName());
-                    childObject.put("lastName", childSubscriberDetail.getLastName());
-                    childObject.put("imageUri",userObj.getCustomField1());
-                    childObject.put("accountStatus",userObj.getState().name());
-                    childSubscribers.put(childObject);
-                }
-                response.setValue("childMbrUsers", StringUtils.join(childUsersArr, ","));
-                response.setValue("childMbrWithUserIndex", StringUtils.join(mbrListWithIndex, ","));
-                response.setValue("childSubscribers", childSubscribers);
-            
+            List<Subscriber> childUsers = subscriber.fetchChlidSubscribers();
+            String[] childUsersArr = new String[childUsers.size()];
+            String[] mbrListWithIndex = new String[childUsers.size()];
+            int counter = 0;
+            JSONArray childSubscribers = JSONFactoryUtil.createJSONArray();
+            for (Subscriber userObj : childUsers)
+            {
+                childUsersArr[counter] = userObj.getSubscriberId();
+                mbrListWithIndex[counter++] = userObj.getSubscriberIndex() + "=" + userObj.getSubscriberId();
+                JSONObject childObject = JSONFactoryUtil.createJSONObject();
+                SubscriberDetail childSubscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userObj.getSubscriberIndex());
+                childObject.put("subscriberIndex", userObj.getSubscriberIndex());
+                childObject.put("subscriberId", userObj.getSubscriberId());
+                childObject.put("firstName", childSubscriberDetail.getFirstName());
+                childObject.put("lastName", childSubscriberDetail.getLastName());
+                childObject.put("imageUri", userObj.getCustomField1());
+                childObject.put("accountStatus", userObj.getState().name());
+                childSubscribers.put(childObject);
+            }
+            response.setValue("childMbrUsers", StringUtils.join(childUsersArr, ","));
+            response.setValue("childMbrWithUserIndex", StringUtils.join(mbrListWithIndex, ","));
+            response.setValue("childSubscribers", childSubscribers);
             // TODO : userBonusPoints to be named as rewardPoints and should be
             // brought from users tables column
             response.setValue("userBonusPoints", getRewardPoint(subscriber));
@@ -265,13 +254,13 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
             response.setValue("destinationPlanName", "");
             response.setValue("destinationPlanDescription", "");
             response.setValue("planChangeScheduled", "");
-            if(subscriberDetail.getNewPlanIndex() != 0){
-            	Plan destinationPlan=PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));
-            	response.setValue("destinationPlanName",destinationPlan.getPlanName());
-            	response.setValue("destinationPlanDescription",destinationPlan.getDescription());
-            	response.setValue("planChangeScheduled",subscriber.getExpiryDate());
-           }
-
+            if (subscriberDetail.getNewPlanIndex() != 0)
+            {
+                Plan destinationPlan = PlanLocalServiceUtil.getPlan(Long.parseLong(String.valueOf(subscriberDetail.getNewPlanIndex())));
+                response.setValue("destinationPlanName", destinationPlan.getPlanName());
+                response.setValue("destinationPlanDescription", destinationPlan.getDescription());
+                response.setValue("planChangeScheduled", subscriber.getExpiryDate());
+            }
             if (StringUtils.isBlank(subscriber.getPin()))
             {
                 response.setValue("isPinSet", false);
@@ -288,7 +277,6 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
                 response.setValue("contractDescription", contractObj.getDescription());
                 response.setValue("contractTenure", contractObj.getTenure());
                 response.setValue("timeSpentInContract", String.valueOf(getTimeSpentInContract(subscriber.getPurchaseContractDate())));
-                
             }
         }
         catch (Exception e)

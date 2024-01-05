@@ -3,24 +3,24 @@
  */
 package com.alepo.se.crm.subscriber.action.utils;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-import org.apache.commons.lang.StringUtils;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc
@@ -255,6 +255,4 @@ public final class ServiceUtil
             ctx.setValue(ctx.getValue("serviceName") + "_parameters", parameterNameValuesString);
         }
     }
-    
-    
 }

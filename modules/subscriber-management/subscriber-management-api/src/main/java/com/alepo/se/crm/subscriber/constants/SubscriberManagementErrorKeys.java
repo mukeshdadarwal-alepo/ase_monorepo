@@ -3,9 +3,13 @@
  */
 package com.alepo.se.crm.subscriber.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
+
 // TODO: Auto-generated Javadoc
 /**
- * The class SubscriberManagementErrorKeys provides information on subscriber management error codes along with the error messages.
+ * The class SubscriberManagementErrorKeys provides information on subscriber management
+ * error codes along with the error messages.
  */
 public interface SubscriberManagementErrorKeys extends BasicErrorCodes
 {
@@ -127,11 +131,11 @@ public interface SubscriberManagementErrorKeys extends BasicErrorCodes
     public static final String KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE = "OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE";
     public static final String KEY_FILE_SIZE_BIGGER_THAN_ALLOWED = "FILE_SIZE_BIGGER_THAN_ALLOWED";
     public static final String KEY_FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES = "FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES";
-	public static final String KEY_INVENTORY_NOT_OWNED_BY_AFFILIATE = "INVENTORY_NOT_OWNED_BY_AFFILIATE";
+    public static final String KEY_INVENTORY_NOT_OWNED_BY_AFFILIATE = "INVENTORY_NOT_OWNED_BY_AFFILIATE";
     /** The Constant KEY_SERVICE_NOT_ASSOCIATED_WITH_PLAN. */
-    public static final String KEY_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "SERVICE_NOT_ASSOCIATED_WITH_PLAN";	
-	public static final String KEY_ERROR_WHILE_FETCHING_DETAILS = "ERROR_WHILE_FETCHING_DETAILS";
-	public static final String KEY_REQUEST_INITIATED = "REQUEST_INITIATED";
+    public static final String KEY_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "SERVICE_NOT_ASSOCIATED_WITH_PLAN";
+    public static final String KEY_ERROR_WHILE_FETCHING_DETAILS = "ERROR_WHILE_FETCHING_DETAILS";
+    public static final String KEY_REQUEST_INITIATED = "REQUEST_INITIATED";
     public static final String KEY_MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN = "MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN";
     public static final String KEY_FAILED_TO_FETCH_THE_DATA_FROM_DB = "FAILED_TO_FETCH_THE_DATA_FROM_DB";
     public static final String KEY_PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN";

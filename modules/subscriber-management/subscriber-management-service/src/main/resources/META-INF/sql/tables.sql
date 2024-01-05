@@ -210,6 +210,21 @@ create table creditTransferHistory (
 	gifteeSubscriptionIdentifier VARCHAR(75) null
 );
 
+create table customerpasswordpolicy (
+	policyindex LONG not null primary key,
+	pattern VARCHAR(75) null,
+	uniquepasswordcount INTEGER,
+	validity INTEGER,
+	validityunit INTEGER,
+	lockout BOOLEAN,
+	retryattempts INTEGER,
+	lockoutduration INTEGER,
+	lockoutdurationunit INTEGER,
+	notificationenabled BOOLEAN,
+	notificationperiod INTEGER,
+	notificationperiodunit INTEGER
+);
+
 create table customerviewhistorytabs (
 	tabIndex LONG not null primary key,
 	tabName VARCHAR(75) null,

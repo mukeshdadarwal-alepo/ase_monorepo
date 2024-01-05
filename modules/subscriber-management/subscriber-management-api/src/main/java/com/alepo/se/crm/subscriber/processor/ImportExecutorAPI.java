@@ -1,18 +1,17 @@
 package com.alepo.se.crm.subscriber.processor;
 
-import java.util.Iterator;
-
-import org.apache.log4j.Logger;
-import org.json.JSONException;
-import org.json.JSONObject;
-
+import com.alepo.se.batchjob.importutil.StatusReporter;
+import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.product.importutil.ImportExecutor;
-import com.alepo.product.importutil.StatusReporter;
-import com.alepo.product.importutil.vo.BatchImportData;
-import com.liferay.portal.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+
+import java.util.Iterator;
+
+import org.json.JSONObject;
 
 
 public class ImportExecutorAPI implements Runnable
@@ -21,13 +20,14 @@ public class ImportExecutorAPI implements Runnable
     /** The command_. */
     private final String command_;
     /** The logger. */
-    private final Logger logger = Logger.getLogger(ImportExecutor.class);
+    private final Log logger = LogFactoryUtil.getLog(this.getClass().getName());
     /** The company id. */
     private final long companyId;
     /** The status reporter_. */
     private StatusReporter statusReporter_;
     BatchImportData importDataObject;
     JSONObject importData;
+
 
     public ImportExecutorAPI(JSONObject importData, String command_, long companyId, BatchImportData importDataObject)
     {
@@ -45,7 +45,7 @@ public class ImportExecutorAPI implements Runnable
     }
 
 
-    public Logger getLogger()
+    public Log getLogger()
     {
         return logger;
     }
@@ -90,7 +90,7 @@ public class ImportExecutorAPI implements Runnable
                 statusReporter_.logFailure(response.getStatusCode(), response.getStatusMessage(), logArray);
             }
         }
-        catch (RuntimeException | JSONException e)
+        catch (RuntimeException e)
         {
             logger.error(e);
             statusReporter_.logFailure(-9999, e.getMessage(), logArray);

@@ -1,19 +1,19 @@
 package com.alepo.se.crm.subscriber.helper;
 
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
-import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceParameters;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 public class ExecutionOrderUtil
@@ -73,49 +73,17 @@ public class ExecutionOrderUtil
     }
 
 
-/*       public static int compare(ServiceRequest o1, ServiceRequest o2)
-    {
-        boolean isMainService = isMainService(o1, o2);
-        boolean hasInventoryParameter = hasInventoryParameter(o1);
-        if (o1.getPurchaseOption() == 0 && hasInventoryParameter)
-        {
-            if (isMainService)
-            {
-                return -1;
-            }
-            else
-            {
-                return 1;
-            }
-        }
-        else if (hasInventoryParameter)
-        {
-            if (isMainService)
-            {
-                return -1;
-            }
-            else
-            {
-                return 1;
-            }
-        }
-        else
-        {
-            if (isMainService)
-            {
-                return -1;
-            }
-            else
-            {
-                return 1;
-            }
-        }
-    }
-
-*/
-
+    /*
+     * public static int compare(ServiceRequest o1, ServiceRequest o2) { boolean
+     * isMainService = isMainService(o1, o2); boolean hasInventoryParameter =
+     * hasInventoryParameter(o1); if (o1.getPurchaseOption() == 0 &&
+     * hasInventoryParameter) { if (isMainService) { return -1; } else { return 1; } }
+     * else if (hasInventoryParameter) { if (isMainService) { return -1; } else { return
+     * 1; } } else { if (isMainService) { return -1; } else { return 1; } } }
+     * 
+     */
     private static boolean isMainService(ServiceRequest o1, ServiceRequest o2)
-    { 
+    {
         if (StringUtils.isNotEmpty(o1.getProvideTokens()))
         {
             List<String> sTokenList = Arrays.asList(o1.getProvideTokens().split(","));

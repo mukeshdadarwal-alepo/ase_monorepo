@@ -1,5 +1,23 @@
 package com.alepo.se.crm.subscriber.action.utils;
 
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.util.Iterator;
 
 import javax.portlet.ActionRequest;
@@ -7,24 +25,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.notification.processors.vo.DataItem;
-import com.alepo.notification.processors.vo.TriggerRequest;
-import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.NotificationServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
 
 
 public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements Runnable
@@ -36,7 +36,7 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
 
     public BulkEmailProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode) throws Exception
     {
-        super(propertyFile, blockMode);
+        super();
         this.req = req;
         logger.debug("Bulk Email Processing Helper Created");
     }
@@ -84,9 +84,9 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
         String emailBody = GetterUtil.getString(req.getParameter("body"));
         String emailFrom = req.getParameter("from");
         String emailCc = "";
-		emailCc = req.getParameter("cc");
+        emailCc = req.getParameter("cc");
         String emailBcc = "";
-		emailBcc = req.getParameter("bcc");
+        emailBcc = req.getParameter("bcc");
         if ("Other".equalsIgnoreCase(emailFrom.trim()))
         {
             emailFrom = req.getParameter("other");
@@ -164,21 +164,21 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
     {
         HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
         String emailTo = "";
-		emailTo = GetterUtil.getString(req.getParameter("to")).replaceAll(";", ",");
+        emailTo = GetterUtil.getString(req.getParameter("to")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailTo))
         {
             emailTo = (String) request.getSession().getAttribute("to");
         }
         String emailCc = "";
-		emailCc = GetterUtil.getString(req.getParameter("cc")).replaceAll(";", ",");
+        emailCc = GetterUtil.getString(req.getParameter("cc")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailCc))
         {
-        	emailCc = (String) request.getSession().getAttribute("cc");
+            emailCc = (String) request.getSession().getAttribute("cc");
         }
         String emailBcc = GetterUtil.getString(req.getParameter("bcc")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailBcc))
         {
-        	emailBcc = (String) request.getSession().getAttribute("bcc");
+            emailBcc = (String) request.getSession().getAttribute("bcc");
         }
         String emailSubject = GetterUtil.getString(req.getParameter("subject"));
         String emailBody = GetterUtil.getString(req.getParameter("body"));
@@ -188,48 +188,48 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
             emailFrom = req.getParameter("other");
         }
         TriggerRequest[] soapRequest = new TriggerRequest[1];
-		TriggerRequest notif = new TriggerRequest();
-		notif.setEventName(GetterUtil.getString(eventName));
-		notif.setPriority(4);
-		notif.setTimeToLive(0L);
-		notif.setSync(false);
-		DataItem dataItem = new DataItem("EMAIL_TO", emailTo);
-		DataItem dataItem1 = new DataItem("EMAIL_FROM", emailFrom);
-		DataItem dataItem2 = new DataItem("CC", emailCc);
-		DataItem dataItem3 = new DataItem("BCC", emailBcc);
-		DataItem dataItem4 = new DataItem("EMAIL_SUBJECT", emailSubject);
-		DataItem dataItem5 = new DataItem("EMAIL_BODY", emailBody);
-		try
-		{
-			HttpSession session = request.getSession();
-			String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
-			DataItem dataItem6 = new DataItem("CALLERUSER", GetterUtil.getString(loggedUser));
-			DataItem[] dataItems = {dataItem, dataItem1, dataItem2, dataItem3, dataItem4, dataItem5, dataItem6};
-			notif.setDataItems(dataItems);
-			soapRequest[0] = notif;
-			TriggerResponse[] respArray = NotificationServiceUtil.trigger(soapRequest);
-			if (respArray != null)
-			{
-				logger.debug("Response array lenght is: " + respArray.length);
-				if (respArray.length > 0)
-				{
-					logger.debug("Response code from notification is: " + respArray[0].getStatusCode());
-					if (respArray[0].getStatusCode() == 102)
-					{
-						logger.info("Email sent successfully from " + emailFrom + ", Response =" + respArray[0].getStatusMessage());
-					}
-					else
-					{
-						logger.error("Failed to send email from " + emailFrom + ", Response =" + respArray[0].getStatusMessage());
-					}
-				}
-			}
-		}
-		catch (RuntimeException e)
-		{
-			logger.error("failed to queue Email for :" + emailTo);
-			logger.debug(e);
-		}
+        TriggerRequest notif = new TriggerRequest();
+        notif.setEventName(GetterUtil.getString(eventName));
+        notif.setPriority(4);
+        notif.setTimeToLive(0L);
+        notif.setSync(false);
+        DataItem dataItem = new DataItem("EMAIL_TO", emailTo);
+        DataItem dataItem1 = new DataItem("EMAIL_FROM", emailFrom);
+        DataItem dataItem2 = new DataItem("CC", emailCc);
+        DataItem dataItem3 = new DataItem("BCC", emailBcc);
+        DataItem dataItem4 = new DataItem("EMAIL_SUBJECT", emailSubject);
+        DataItem dataItem5 = new DataItem("EMAIL_BODY", emailBody);
+        try
+        {
+            HttpSession session = request.getSession();
+            String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+            DataItem dataItem6 = new DataItem("CALLERUSER", GetterUtil.getString(loggedUser));
+            DataItem[] dataItems = {dataItem, dataItem1, dataItem2, dataItem3, dataItem4, dataItem5, dataItem6};
+            notif.setDataItems(dataItems);
+            soapRequest[0] = notif;
+            TriggerResponse[] respArray = NotificationServiceUtil.trigger(soapRequest);
+            if (respArray != null)
+            {
+                logger.debug("Response array lenght is: " + respArray.length);
+                if (respArray.length > 0)
+                {
+                    logger.debug("Response code from notification is: " + respArray[0].getStatusCode());
+                    if (respArray[0].getStatusCode() == 102)
+                    {
+                        logger.info("Email sent successfully from " + emailFrom + ", Response =" + respArray[0].getStatusMessage());
+                    }
+                    else
+                    {
+                        logger.error("Failed to send email from " + emailFrom + ", Response =" + respArray[0].getStatusMessage());
+                    }
+                }
+            }
+        }
+        catch (RuntimeException e)
+        {
+            logger.error("failed to queue Email for :" + emailTo);
+            logger.debug(e);
+        }
     }
 
 
@@ -240,9 +240,9 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
         String emailBody = GetterUtil.getString(req.getParameter("body"));
         String emailFrom = req.getParameter("from");
         String emailCc = "";
-		emailCc = req.getParameter("cc");
+        emailCc = req.getParameter("cc");
         String emailBcc = "";
-		emailBcc = req.getParameter("bcc");
+        emailBcc = req.getParameter("bcc");
         long sleepTime = GetterUtil.getLong(req.getParameter("sleepTime"));
         if ("Other".equalsIgnoreCase(emailFrom.trim()))
         {

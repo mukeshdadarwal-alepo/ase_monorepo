@@ -11,6 +11,26 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.enums.BankInstanceState;
+import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.text.DecimalFormat;
+import java.util.Date;
+import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
+
+
 /**
  * The extended model implementation for the BankInstances service. Represents a row in
  * the &quot;bankinstances&quot; database table, with each column mapped to a property of
@@ -108,7 +128,8 @@ public class BankInstancesImpl extends BankInstancesBaseImpl
         }
         return ((int) total) + "";
     }
-    
+
+
     public String getUsageWithUnit()
     {
         double total = getAccumulatedUsage();
@@ -134,11 +155,13 @@ public class BankInstancesImpl extends BankInstancesBaseImpl
         }
         return ((int) total) + "";
     }
-    
+
+
     public String getUsedBalancePercentage()
     {
         double totalUage = getAccumulatedUsage();
-        if(totalUage == 0){
+        if (totalUage == 0)
+        {
             return "0";
         }
         double totalBalance = getCreditLimit() + getBalance() + (getCreditLine() == null ? 0 : getCreditLine());
@@ -329,4 +352,4 @@ public class BankInstancesImpl extends BankInstancesBaseImpl
     private static int WALLET_BANK = 1;
     private static int DATA_BANK = 3;
     private static int TIME_BANK = 2;
-}
+}

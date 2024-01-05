@@ -1,11 +1,11 @@
 package com.alepo.se.crm.subscriber.threadlocal;
 
-import java.util.List;
-import java.util.Map;
-
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
+import java.util.Map;
 
 
 public class CanceledBankInstancesThreadLocal

@@ -10,6 +10,7 @@
 	<import class="com.alepo.se.crm.subscriber.model.ChatbotLogs" />
 	<import class="com.alepo.se.crm.subscriber.model.CreditLineStatement" />
 	<import class="com.alepo.se.crm.subscriber.model.CreditTransferHistory" />
+	<import class="com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy" />
 	<import class="com.alepo.se.crm.subscriber.model.CustomerViewHistoryTab" />
 	<import class="com.alepo.se.crm.subscriber.model.CustomerViewTab" />
 	<import class="com.alepo.se.crm.subscriber.model.DunningNotificationLogs" />
@@ -194,6 +195,22 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="comments" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="gifterSubscriptionIdentifier" type="com.liferay.portal.dao.orm.hibernate.StringType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="gifteeSubscriptionIdentifier" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+	</class>
+	<class name="com.alepo.se.crm.subscriber.model.impl.CustomerPasswordPolicyImpl" table="customerpasswordpolicy">
+		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="policyindex" name="policyIndex" type="long">
+			<generator class="assigned" />
+		</id>
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="pattern" type="com.liferay.portal.dao.orm.hibernate.StringType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="uniquepasswordcount" name="uniquePasswordCount" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="validity" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="validityunit" name="validityUnit" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="lockout" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="retryattempts" name="retryAttempts" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="lockoutduration" name="lockoutDuration" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="lockoutdurationunit" name="lockoutDurationUnit" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="notificationenabled" name="notificationEnabled" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="notificationperiod" name="notificationPeriod" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="notificationperiodunit" name="notificationPeriodUnit" type="com.liferay.portal.dao.orm.hibernate.IntegerType" />
 	</class>
 	<class name="com.alepo.se.crm.subscriber.model.impl.CustomerViewHistoryTabImpl" table="customerviewhistorytabs">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="tabIndex" type="long">

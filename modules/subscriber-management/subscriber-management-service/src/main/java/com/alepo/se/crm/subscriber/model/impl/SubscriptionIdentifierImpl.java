@@ -11,6 +11,15 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.apache.commons.lang.StringUtils;
+
 /**
  * The extended model implementation for the SubscriptionIdentifier service. Represents a
  * row in the &quot;subscriptionIdentifier&quot; database table, with each column mapped
@@ -53,4 +62,4 @@ public class SubscriptionIdentifierImpl extends SubscriptionIdentifierBaseImpl
         }
         return isExtenalActivationRequired;
     }
-}
+}

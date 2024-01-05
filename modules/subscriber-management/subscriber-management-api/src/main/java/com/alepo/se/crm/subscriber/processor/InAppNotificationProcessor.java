@@ -1,24 +1,24 @@
-package com.alepo.se.crm.subscriber.activity.processor;
+package com.alepo.se.crm.subscriber.processor;
+
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.notification.processors.vo.Notification;
+import com.alepo.notification.processors.vo.TriggerResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.notification.exception.custom.TriggerProcessException;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
-
-import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
-import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.notification.processors.exception.TriggerProcessException;
-import com.alepo.notification.processors.vo.Notification;
-import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 public class InAppNotificationProcessor extends Notification
@@ -86,7 +86,7 @@ public class InAppNotificationProcessor extends Notification
             else
             {
                 Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(notificationDataMap.get("subscriberId"));
-                notificationDataMap.put("subscriberIndex", subscriber.getSubscriberIndex().toString());
+                notificationDataMap.put("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
                 logger.info("Sending In App Notification to the subscriber with subscriber Id " + notificationDataMap.get("subscriberId")
                         + " on the url " + restURL);
             }

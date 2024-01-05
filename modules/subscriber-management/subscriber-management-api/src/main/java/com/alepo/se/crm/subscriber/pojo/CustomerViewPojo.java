@@ -1,18 +1,17 @@
 package com.alepo.se.crm.subscriber.pojo;
 
-import java.lang.reflect.Method;
-import java.util.Date;
-
+import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.UserDocuments;
-import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Date;
 
 
 public class CustomerViewPojo
@@ -28,7 +27,6 @@ public class CustomerViewPojo
             this.subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
             this.subscriber.setLockout(subscriber.getLockout() && subscriber.getLockoutTime().after(new Date()));
             this.subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-            
         }
         catch (Exception e)
         {
@@ -81,34 +79,28 @@ public class CustomerViewPojo
 
     public Integer getTroubleTicketCount()
     {
-       /** try
-        {
-            Class clazz = Class.forName("com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil");
-            Method method = clazz.getMethod("getTroubleTicketCount", long.class, int.class);
-            Object obj = method.invoke(null, getSubscriber().getSubscriberIndex(), -1);
-            return 0;
-        }
-        catch (Exception ex)
-        {
-            log.error(ex);
-        }**/
+        /**
+         * try { Class clazz =
+         * Class.forName("com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil");
+         * Method method = clazz.getMethod("getTroubleTicketCount", long.class,
+         * int.class); Object obj = method.invoke(null,
+         * getSubscriber().getSubscriberIndex(), -1); return 0; } catch (Exception ex) {
+         * log.error(ex); }
+         **/
         return 0;
     }
 
 
     public Integer getTroubleTicketOpenCount()
     {
-        /**try
-        {
-            Class clazz = Class.forName("com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil");
-            Method method = clazz.getMethod("getOpenTroubleTicketCountOfSubscriber", long.class);
-            Object obj = method.invoke(null, getSubscriber().getSubscriberIndex());
-            return (Integer) obj;
-        }
-        catch (Exception ex)
-        {
-            log.error(ex);
-        }**/
+        /**
+         * try { Class clazz =
+         * Class.forName("com.alepo.product.ase.service.TroubleTicketsLocalServiceUtil");
+         * Method method = clazz.getMethod("getOpenTroubleTicketCountOfSubscriber",
+         * long.class); Object obj = method.invoke(null,
+         * getSubscriber().getSubscriberIndex()); return (Integer) obj; } catch (Exception
+         * ex) { log.error(ex); }
+         **/
         return 0;
     }
 
@@ -130,14 +122,11 @@ public class CustomerViewPojo
 
     public boolean getIsProfilePicAvailable()
     {
-        /**try
-        {
-            return UserDocumentsLocalServiceUtil.isPhotoPresent(subscriber.getSubscriberIndex());
-        }
-        catch (SystemException e)
-        {
-            log.error(e);
-        }**/
+        /**
+         * try { return
+         * UserDocumentsLocalServiceUtil.isPhotoPresent(subscriber.getSubscriberIndex());
+         * } catch (SystemException e) { log.error(e); }
+         **/
         return true;
     }
 

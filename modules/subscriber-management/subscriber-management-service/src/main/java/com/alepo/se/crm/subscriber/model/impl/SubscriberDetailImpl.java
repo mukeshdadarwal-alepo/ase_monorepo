@@ -11,6 +11,31 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.language.LanguageUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Country;
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.service.CountryServiceUtil;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
+
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Locale;
+
+import org.apache.commons.lang.StringUtils;
+
+
 /**
  * The extended model implementation for the SubscriberDetail service. Represents a row in
  * the &quot;userdetails&quot; database table, with each column mapped to a property of
@@ -63,7 +88,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.model.SubscriberDetail#setAffiliateName(java.lang. String)
+     * @see com.alepo.product.ase.model.SubscriberDetail#setAffiliateName(java.lang.
+     * String)
      */
     public void setAffiliateName(String affiliateName)
     {
@@ -77,7 +103,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
                     Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(this._affiliateName);
                     if (affiliate != null)
                     {
-                        this.setAffiliateIndex(affiliate.getAffiliateIndex().intValue());
+                        this.setAffiliateIndex((int) affiliate.getAffiliateIndex());
                     }
                 }
                 catch (Exception e)
@@ -152,7 +178,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
             }
             else
             {
-            	return SubscriberDetailLocalServiceUtil.getUserAccountType(getUserIndex());
+                return SubscriberDetailLocalServiceUtil.getUserAccountType(getUserIndex());
             }
         }
     }
@@ -205,6 +231,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         return "";
     }
 
+
     public String getShippingCountryName()
     {
         String sCountry = getShippingcountry();
@@ -245,6 +272,7 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         }
         return "";
     }
+
 
     public String getDateOfBirthString()
     {
@@ -487,4 +515,4 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append("}");
         return sb.toString();
     }
-}
+}

@@ -11,8 +11,12 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.model.ChatbotLogs;
 import com.alepo.se.crm.subscriber.service.base.ChatbotLogsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -38,23 +42,32 @@ import org.osgi.service.component.annotations.Component;
 public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
 {
 
-	/**
-	 * @param SubscriberIndex
-	 * @return
-	 */
-	public List<ChatbotLogs> findBySubscriberIndex(long SubscriberIndex) {
-		try {
-			return this.chatbotLogsPersistence.findBySubscriberIndex(SubscriberIndex);
-		} catch (SystemException e) {
-			return null;
-		}
-	}
+    /**
+     * @param SubscriberIndex
+     * @return
+     */
+    public List<ChatbotLogs> findBySubscriberIndex(long SubscriberIndex)
+    {
+        try
+        {
+            return this.chatbotLogsPersistence.findBySubscriberIndex(SubscriberIndex);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
 
-	public List<ChatbotLogs> findBySubscriberId(String subscriberId) {
-		try {
-			return this.chatbotLogsPersistence.findBySubscriberId(subscriberId);
-		} catch (SystemException e) {
-			return null;
-		}
-	}
+
+    public List<ChatbotLogs> findBySubscriberId(String subscriberId)
+    {
+        try
+        {
+            return this.chatbotLogsPersistence.findBySubscriberId(subscriberId);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
 }

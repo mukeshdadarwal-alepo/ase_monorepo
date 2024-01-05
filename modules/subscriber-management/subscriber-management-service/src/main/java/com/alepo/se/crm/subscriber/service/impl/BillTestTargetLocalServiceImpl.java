@@ -11,8 +11,13 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException;
+import com.alepo.se.crm.subscriber.model.BillTestTarget;
 import com.alepo.se.crm.subscriber.service.base.BillTestTargetLocalServiceBaseImpl;
+import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -42,10 +47,13 @@ public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBa
     {
         return billTestTargetPersistence.findByBillTestTargetByTargetName(billTestTargetName);
     }
-    
+
+
     /**
-     * Purpose of this function is to check wither given bill target is associated with Bill Test Users.
-     * @throws AlepoRollBackException 
+     * Purpose of this function is to check wither given bill target is associated with
+     * Bill Test Users.
+     * 
+     * @throws AlepoRollBackException
      * 
      */
     public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException, AlepoRollBackException

@@ -11,8 +11,13 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberOTPLogException;
+import com.alepo.se.crm.subscriber.model.SubscriberOTPLog;
 import com.alepo.se.crm.subscriber.service.base.SubscriberOTPLogLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -41,6 +46,7 @@ public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServi
 
     static Log logger = LogFactoryUtil.getLog(SubscriberOTPLogLocalServiceImpl.class);
 
+
     public SubscriberOTPLog getSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         try
@@ -55,7 +61,7 @@ public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServi
     }
 
 
-    public SubscriberOTPLogByEmailOrMobile deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
+    public void deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
     {
         try
         {

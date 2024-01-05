@@ -11,10 +11,109 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.administrator.utils.Result;
+import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
+import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.constants.ServiceOptionType;
+import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
+import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.enums.RenewalOptions;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.enums.SubscriberType;
+import com.alepo.se.crm.subscriber.exception.NoSuchServicesTransactionsException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.model.impl.ServicesTransactionsImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberModelImpl;
+import com.alepo.se.crm.subscriber.model.util.BaseModelComparator;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsUpdateHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.ServicesTransactionsLocalServiceBaseImpl;
+import com.alepo.se.crm.subscriber.utils.MetaDataUtils;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.google.common.collect.Sets;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.Session;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.lang.reflect.Method;
+import java.math.BigInteger;
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Calendar;
+import java.util.Comparator;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+import java.util.StringJoiner;
+import java.util.TimeZone;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
+
 
 
 /**
@@ -116,7 +215,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             servicesTransaction.setState(ServiceState.ACTIVE.getIntValue());
         }
         servicesTransaction.setServicePurchaseDate(ContextHelperUtil.getContextDate());
-        servicesTransaction.setServiceOptionIndex(serviceOption.getServiceOptionIndex().intValue());
+        servicesTransaction.setServiceOptionIndex((int) serviceOption.getServiceOptionIndex());
         servicesTransaction.setPlanIndex(subscriber.getProductIndex());
         servicesTransaction.setBarringStatus(subscriber.getBarringStatus());
         servicesTransaction.setSuspendDate(subscriber.getSuspendDate());
@@ -967,7 +1066,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         try
         {
             logger.trace("Column : " + columnName);
-            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, tableName);
+            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, SubscriberModelImpl.class);
             logger.trace("returnValue from " + tableName + "  : " + returnValue);
             Object object = servicesTransaction;
             Method pkMethod = servicesTransactionsImplMethodMap.get(columnName);
@@ -1656,7 +1755,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     public boolean isSubscriberHaveThisServiceOption(long subscriberIndex, ServiceOptions serviceOption) throws SystemException
     {
         List<ServicesTransactions> serviceTransactions = getServiceTransactions(subscriberIndex, serviceOption.getServiceIndex(),
-                serviceOption.getServiceOptionIndex().intValue());
+                (int) serviceOption.getServiceOptionIndex());
         for (ServicesTransactions ServiceTransaction : serviceTransactions)
         {
             if (ServiceTransaction.getState() == ServiceState.ACTIVE.getIntValue()
@@ -1978,6 +2077,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
      * @return the max service date
      * @throws SystemException the system exception
      * @throws ParseException the parse exception
+     * @throws java.text.ParseException
      */
     public Date getMaxServiceDate(long subscriberIndex, long productIndex, List<Long> serviceIndexes) throws SystemException, ParseException
     {
@@ -2257,7 +2357,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 if ((txnToPrcs.getEndDate() != null && oldTxn.getEndDate() != null
                         && txnToPrcs.getEndDate().getTime() < oldTxn.getEndDate().getTime())
                         || (txnToPrcs.getEndDate() == null && oldTxn.getEndDate() == null
-                                && txnToPrcs.getServiceTransactionIndex().longValue() < oldTxn.getServiceTransactionIndex().longValue()))
+                                && txnToPrcs.getServiceTransactionIndex() < oldTxn.getServiceTransactionIndex()))
                     isAdd = false;
             }
             if (isAdd)
@@ -2975,7 +3075,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         logger.info("updating enddate in prioritytokens JSON :" + endDate);
         try
         {
-            JSONObject prTokenJson = new JSONObject(serviceTxn.getPriorityTokens());
+            JSONObject prTokenJson = JSONFactoryUtil.createJSONObject(serviceTxn.getPriorityTokens());
             Iterator<String> chargeLableKeys = prTokenJson.keys();
             while (chargeLableKeys.hasNext())
             {
@@ -3002,5 +3102,27 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         //
         List activeServiceTxnList = ServicesTransactionsLocalServiceUtil.dynamicQuery(activeTransaction);
         return (List<ServicesTransactions>) activeServiceTxnList;
+    }
+
+
+    public Map<String, Result> compareWithOriginal(ServicesTransactions servicesTransactions)
+    {
+        Map<String, Result> compareResult = new TreeMap<String, Result>();
+        Session session = null;
+        try
+        {
+            session = subscriberPersistence.openSession();
+            BaseModelComparator<ServicesTransactions> comparator = new BaseModelComparator<>();
+            compareResult = comparator.compareWithOriginal(session, servicesTransactions);
+        }
+        catch (Exception e)
+        {
+            logger.error("Error occurred  !" + e.getMessage());
+        }
+        finally
+        {
+            subscriberPersistence.closeSession(session);
+        }
+        return compareResult;
     }
 }

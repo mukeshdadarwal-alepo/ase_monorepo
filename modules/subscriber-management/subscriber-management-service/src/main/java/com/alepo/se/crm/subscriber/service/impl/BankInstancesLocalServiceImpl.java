@@ -11,9 +11,66 @@
  */
 package com.alepo.se.crm.subscriber.service.impl;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
+import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.crm.billing.exception.NoSuchUserAccumulateDaysException;
+import com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil;
+import com.alepo.se.crm.pc.constants.ServiceOptionType;
+import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.ServiceAllowance;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceAllowanceLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.rc.exception.NoSuchBankTypesException;
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.model.Subscriptions;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.enums.BankInstanceState;
+import com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.pojo.RefillBank;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServiceTransactionsBankMappingLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.BankInstancesLocalServiceBaseImpl;
+import com.alepo.se.crm.subscriber.threadlocal.CanceledBankInstancesThreadLocal;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.search.ParseException;
+import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.math.BigDecimal;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -119,8 +176,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
 
 
     /**
-     * Returns the subscriber bank object based on the bank type index. Returns null if no bank exist with bank type index associated with the
-     * subscriber.
+     * Returns the subscriber bank object based on the bank type index. Returns null if no
+     * bank exist with bank type index associated with the subscriber.
      * 
      * @param subscriberIndex the subscriber index
      * @param bankTypeIndex the bank type index
@@ -144,8 +201,9 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
 
 
     /**
-     * Returns the subscriber bank object based on the bank type index and service transaction index. Returns null if no bank exist with bank type
-     * index associated with the subscriber.
+     * Returns the subscriber bank object based on the bank type index and service
+     * transaction index. Returns null if no bank exist with bank type index associated
+     * with the subscriber.
      * 
      * @param subscriberIndex the subscriber index
      * @param bankTypeIndex the bank type index
@@ -175,7 +233,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
 
 
     /**
-     * Returns the list of subscriber banks with negative balance. Returns null, if subscriber bank balance is not negative.
+     * Returns the list of subscriber banks with negative balance. Returns null, if
+     * subscriber bank balance is not negative.
      * 
      * @param subscriberIndex the subscriber index
      * @return the subscriber negative balance bank
@@ -423,7 +482,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
 
 
     /**
-     * This method adjust the bank validity but not check the adjusted validity date with current date.
+     * This method adjust the bank validity but not check the adjusted validity date with
+     * current date.
      * 
      * @param subscriberIndex the subscriber index
      * @param bankName the bank name
@@ -468,7 +528,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService# allocatedSubscriberBank (com.alepo.product.ase.model.ServiceAllowance,
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#
+     * allocatedSubscriberBank (com.alepo.product.ase.model.ServiceAllowance,
      * java.lang.Long, java.util.Date)
      */
     @Deprecated
@@ -542,8 +603,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService#addBankInstances( com.alepo .product.ase.model.ServiceAllowance, java.lang.Long,
-     * java.util.Date)
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#addBankInstances(
+     * com.alepo .product.ase.model.ServiceAllowance, java.lang.Long, java.util.Date)
      */
     @Deprecated
     public BankInstances addBankInstances(ServiceAllowance serviceBank, Long subscriberIndex, Date serviceEndDate, ServicesTransactions transaction)
@@ -562,12 +623,13 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         BankInstances bankInstances = createBankInstances(CounterLocalServiceUtil.increment(BankInstances.class.getName()));
         bankInstances.setBalance(0d);
         bankInstances.setCreditLimit((double) serviceBank.getCreditLimit());
-        /*Subscriptions sub = SubscriptionsLocalServiceUtil.getSubscriptionsBySubscriberIndex(subscriber.getSubscriberIndex()+"");
-        if(sub != null)
-            bankInstances.setSubscriptionIndex(sub.getSubscriptionIndex());
-        */
-        DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery()
-                .setProjection(ProjectionFactoryUtil.property("subscriptionIndex"))
+        /*
+         * Subscriptions sub =
+         * SubscriptionsLocalServiceUtil.getSubscriptionsBySubscriberIndex(subscriber.
+         * getSubscriberIndex()+""); if(sub != null)
+         * bankInstances.setSubscriptionIndex(sub.getSubscriptionIndex());
+         */
+        DynamicQuery dynamicQuery = SubscriptionsLocalServiceUtil.dynamicQuery().setProjection(ProjectionFactoryUtil.property("subscriptionIndex"))
                 .add(PropertyFactoryUtil.forName("subscriberId").eq(subscriber.getSubscriberIndex() + ""));
         List<Long> subscriptionIndex = (List) SubscriptionsLocalServiceUtil.dynamicQuery(dynamicQuery, 0, 1);
         if (!subscriptionIndex.isEmpty())
@@ -612,7 +674,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService# updateBankInstances(com .alepo.product.ase.model.BankInstances,
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#
+     * updateBankInstances(com .alepo.product.ase.model.BankInstances,
      * com.alepo.product.ase.model.ServiceAllowance, java.util.Date)
      */
     @Deprecated
@@ -631,7 +694,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         {
             logger_.info("Service Allowence is Unlimited so we will update the bank instance with Unlimited bank.");
             bankInstances.setIsUnlimitedBank(1);
-            bankInstances.setCreditLimit(new Long(serviceBank.getCreditLimit()).doubleValue());
+            bankInstances.setCreditLimit((double) serviceBank.getCreditLimit());
             bankInstances.setBalance(0d);
             logger_.debug("For Unlimited bank we set balance to ZERO and credit limit set as " + serviceBank.getCreditLimit());
         }
@@ -639,7 +702,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         {
             logger_.info("Service Allowence is not unlimited bank.");
             bankInstances.setIsUnlimitedBank(0);
-            bankInstances.setCreditLimit(new Long(serviceBank.getCreditLimit()).doubleValue());
+            bankInstances.setCreditLimit((double) serviceBank.getCreditLimit());
             logger_.debug("We set credit limit set as " + serviceBank.getCreditLimit());
         }
         calculateBankBalance(bankInstances, serviceBank, serviceEndDate, subscriber.getBillingPolicyIndex());
@@ -717,12 +780,11 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             logger_.info("Bank is unlimited");
             return;
         }
-        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();       
+        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
         logger_.info(ctx.getValue("transferRolloverBank") + ":::" + bankInstance.getBankTypeIndex());
         if (ctx != null && ctx.containsKey("transferRolloverBank")
                 && String.valueOf(bankInstance.getBankTypeIndex()).equals(ctx.getStringValue("transferRolloverBank")))
         {
-        	
             prorateCoefficient = 1d;
         }
         else
@@ -754,7 +816,6 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             logger_.debug("Bank is Active.so data can be Accumulated/Rollovered");
             bankInstance.setBalance(bankInstance.getBalance() + proratedBalance);
         }
-        
     }
 
 
@@ -786,7 +847,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
      * 
      * @param subscriberIndex the subscriber index
      * @param serviceOptionIndex the service option index
-     * @return the rollOvered balance or no prorated balance if service option is not AUTORENEW type
+     * @return the rollOvered balance or no prorated balance if service option is not
+     *         AUTORENEW type
      * @throws SystemException the system exception
      * @throws PortalException the portal exception
      */
@@ -844,7 +906,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
      * @param serviceEndDate the service end date
      * @param subscriberIndex the subscriber index
      * @param serviceOptionIndex the service option index
-     * @return the proreated balance or no prorated balance if service option is not AUTORENEW type
+     * @return the proreated balance or no prorated balance if service option is not
+     *         AUTORENEW type
      * @throws SystemException the system exception
      * @throws PortalException the portal exception
      */
@@ -869,8 +932,9 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     {
         double proratedCofficent = 1;
         BillingPolicy billingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(billingPolicyIndex);
-     // CSUP-3453 ,SER-8867 : If the subcriber is added after billing date of the current month then period length calculation is wrong 
-        // we have not handled multicycle billing case   
+        // CSUP-3453 ,SER-8867 : If the subcriber is added after billing date of the
+        // current month then period length calculation is wrong
+        // we have not handled multicycle billing case
         double totalDuration = billingPolicy.getBillingPolicyDuration(); // getTotalServiceCycleDays(servicEndDate);
         String operationCode = ContextHelperUtil.getOpereationCode();
         if (PipelineOperationsConstants.RENEWSUBSCRIBERSERVICE.equalsIgnoreCase(operationCode))
@@ -1022,7 +1086,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService#getWalletBalance( java.lang .Long)
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#getWalletBalance(
+     * java.lang .Long)
      */
     public double getWalletBalance(Long subscriberIndex)
     {
@@ -1053,8 +1118,9 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService#transferBanks(com .alepo .product.ase.model.BankInstances,
-     * com.alepo.product.ase.model.BankInstances, float)
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#transferBanks(com
+     * .alepo .product.ase.model.BankInstances, com.alepo.product.ase.model.BankInstances,
+     * float)
      */
     public void transferBanks(BankInstances sourceInstance, BankInstances destinationInstance, float valueToTransfer, String comments)
             throws AlepoRollBackException, SystemException, NoSuchOperationsEventException
@@ -1289,7 +1355,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
         String operationComment = GetterUtil.getString(String.valueOf(ctx.getValue("operationComment")), "");
         bankInstance.setSubscriptionIdentifierIndex(subscriptionIdentifier.getSubscriptionIdentifierIndex());
         bankInstance = BankInstancesLocalServiceUtil.addBankInstances(bankInstance);
-        UserBankLogLocalServiceUtil.addUserBankLog(refillBank.getCrmSystemId(), refillBank.getBalance(), bankTypeIndex, "credit",operationComment);
+        UserBankLogLocalServiceUtil.addUserBankLog(refillBank.getCrmSystemId(), refillBank.getBalance(), bankTypeIndex, "credit", operationComment);
         return bankInstance;
     }
 
@@ -1521,15 +1587,9 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     public BankInstances getSubscriberActiveBankBySubscriptionIdentifierIndex(String crmSystemId, long bankTypeIndex,
             long subscriptionIdentifierIndex) throws SystemException
     {
-        try
-        {
-            return bankInstancesPersistence.findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId, bankTypeIndex,
-                    subscriptionIdentifierIndex, new Date());
-        }
-        catch (NoSuchBankInstancesException e)
-        {
-            return null;
-        }
+        List<BankInstances> bankInstancesList = bankInstancesPersistence.findByBankTypeIndexAndSubscriptionIdentifierIndexAndValidity(crmSystemId,
+                bankTypeIndex, subscriptionIdentifierIndex, new Date());
+        return bankInstancesList.get(0);
     }
 
 
@@ -1549,7 +1609,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService# allocatedSubscriberBank (com.alepo.product.ase.model.ServiceAllowance,
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#
+     * allocatedSubscriberBank (com.alepo.product.ase.model.ServiceAllowance,
      * java.lang.Long, java.util.Date)
      */
     public long allocateSubscriberBankForMigration(ServiceAllowance serviceBank, long serviceTransactionIndex, Long subscriberIndex,
@@ -1577,8 +1638,8 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankInstancesLocalService#addBankInstances( com.alepo .product.ase.model.ServiceAllowance, java.lang.Long,
-     * java.util.Date)
+     * @see com.alepo.product.ase.service.BankInstancesLocalService#addBankInstances(
+     * com.alepo .product.ase.model.ServiceAllowance, java.lang.Long, java.util.Date)
      */
     public BankInstances addBankInstancesForMigration(ServiceAllowance serviceBank, Long subscriberIndex, Date serviceEndDate,
             ServicesTransactions transaction) throws SystemException, PortalException, AlepoRollBackException

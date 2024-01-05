@@ -11,6 +11,10 @@
  */
 package com.alepo.se.crm.subscriber.model.impl;
 
+import java.io.File;
+
+import org.apache.commons.lang.StringUtils;
+
 /**
  * The extended model implementation for the UserDocuments service. Represents a row in
  * the &quot;userdocuments&quot; database table, with each column mapped to a property of
@@ -27,10 +31,10 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class UserDocumentsImpl extends UserDocumentsBaseImpl
 {
 
-	public String getFilePathForBrowserDisplay() {
-		if (!StringUtils.isEmpty(getFilePath())) {
-			return new File(getFilePath().replace("\\", "//")).getName();
-		}
-		return "";
-	}
-}
+    public String getFilePathForBrowserDisplay() {
+        if (!StringUtils.isEmpty(getFilePath())) {
+            return new File(getFilePath().replace("\\", "//")).getName();
+        }
+        return "";
+    }
+}

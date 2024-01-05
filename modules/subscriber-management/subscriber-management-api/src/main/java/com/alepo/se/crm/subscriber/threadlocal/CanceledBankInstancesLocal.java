@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.threadlocal;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

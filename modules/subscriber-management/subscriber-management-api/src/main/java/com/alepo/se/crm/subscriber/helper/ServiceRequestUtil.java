@@ -3,6 +3,44 @@
  */
 package com.alepo.se.crm.subscriber.helper;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.exception.NoSuchPlanServiceOptionsException;
+import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
+import com.alepo.se.crm.pc.exception.NoSuchServicesException;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.model.PlanServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -15,48 +53,11 @@ import java.util.Map.Entry;
 import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.constants.ServiceState;
-import com.alepo.delegate.context.ContextHelperUtil;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.processor.base.ProductCatalogErrorKeys;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
-import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
-import com.alepo.product.ase.NoSuchPlanServiceOptionsException;
-import com.alepo.product.ase.NoSuchServiceOptionsException;
-import com.alepo.product.ase.NoSuchServicesException;
-import com.alepo.se.crm.inventory.model.InventoryRepository;
-import com.alepo.se.crm.pc.model.Plan;
-import com.alepo.se.crm.pc.model.PlanServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.Services;
-import com.alepo.se.crm.pc.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
-import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
-import com.alepo.se.crm.pc.service.PlanServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ServiceRequestUtil provides methods for parsing service response from the server.
+ * The class ServiceRequestUtil provides methods for parsing service response from the
+ * server.
  */
 public final class ServiceRequestUtil
 {
@@ -82,7 +83,6 @@ public final class ServiceRequestUtil
     private static final String ADD_AFFILIATE_WITH_PLAN_SERVICE = "addAffiliateWithPlan";
     private final static String SERVICE_OPTIONS_ASSOCIATED_WITH_PLAN = "getPlansServiceOptions.list";
     protected static final Log logger_ = LogFactoryUtil.getLog(ServiceRequestUtil.class.getName());
-    
 
 
     /**
@@ -106,10 +106,11 @@ public final class ServiceRequestUtil
     {
         Map<String, Object> ctxRequestMap = ctx.getKeyparamMap();
         String productName = ctx.getStringValue("productName");
-        boolean isFromPurchaseServices =GetterUtil.getBoolean(ctx.getStringValue("fromPurchaseServices"),false);
+        boolean isFromPurchaseServices = GetterUtil.getBoolean(ctx.getStringValue("fromPurchaseServices"), false);
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         List<ServiceRequest> returnServiceRequestObject = new ArrayList<ServiceRequest>();
-        //List<ServiceOptions> serviceOptsToDriveAccValidity = new ArrayList<ServiceOptions>();
+        // List<ServiceOptions> serviceOptsToDriveAccValidity = new
+        // ArrayList<ServiceOptions>();
         try
         {
             Plan planObj = PlanLocalServiceUtil.getPlan(productName);
@@ -162,12 +163,13 @@ public final class ServiceRequestUtil
                         }
                     }
                 }
-                String mandatoryServiceCheckAssociatedWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "mandatoryServiceCheckAssociatedWithPlan");
+                String mandatoryServiceCheckAssociatedWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                        "mandatoryServiceCheckAssociatedWithPlan");
                 if (ctx.getOperationCode().equalsIgnoreCase(ADD_SUBSCRIBER) && "true".equalsIgnoreCase(mandatoryServiceCheckAssociatedWithPlan))
                 {
                     String query = SqlQueriesUtil.getInstance().getQuery(SERVICE_OPTIONS_ASSOCIATED_WITH_PLAN);
-                    query=query.replace("SELECT_CLAUSE", "count(distinct(so.SERVICEINDEX))");
-                    query=query.replace("WHERE_CLAUSE", "PLANINDEX=" + planObj.getPlanIndex() + " and so.PURCHASEOPTION=0");
+                    query = query.replace("SELECT_CLAUSE", "count(distinct(so.SERVICEINDEX))");
+                    query = query.replace("WHERE_CLAUSE", "PLANINDEX=" + planObj.getPlanIndex() + " and so.PURCHASEOPTION=0");
                     logger_.info("Excuting query : " + query);
                     List<Object> sOptionList = new ArrayList<Object>();
                     sOptionList = CustomQueryLocalServiceUtil.queryResultSet(query, 100);
@@ -178,14 +180,13 @@ public final class ServiceRequestUtil
                                 SubscriberManagementErrorKeys.KEY_MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN);
                     }
                 }
-                
-					/*
-					 * SER-7001 As a catalog manager I want flexibility to configure which service
-					 * validity should be considered for setting account validity
-					 * ctx.setValue("serviceOptsToDriveAccValidity", serviceOptsToDriveAccValidity);
-					 */
-
-				}
+                /*
+                 * SER-7001 As a catalog manager I want flexibility to configure which
+                 * service validity should be considered for setting account validity
+                 * ctx.setValue("serviceOptsToDriveAccValidity",
+                 * serviceOptsToDriveAccValidity);
+                 */
+            }
             if (!ctx.containsKey("isMigration"))
             {
                 setExceQutionOrder(returnServiceRequestObject);
@@ -195,67 +196,72 @@ public final class ServiceRequestUtil
         {
             logger_.error(e);
             throw new AlepoRollBackException(ctx.getOperationCode(), SubscriberManagementErrorKeys.KEY_TO_FAILED_ADD_SERVICE, e.getMessage());
-        } catch (PortalException e) {
-			logger_.error(e.getStackTrace());
-		}
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e.getStackTrace());
+        }
         return returnServiceRequestObject;
     }
 
-    private static void processServiceRequest(DelegateContext ctx, Map<String, Object> ctxRequestMap,
-			List<ServiceRequest> returnServiceRequestObject, String serviceName, String serviceOptionName,
-			Services service) throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException {
-		{
-			ServiceOptions serviceOption = (ServiceOptions) ServiceOptionsLocalServiceUtil
-					.getServiceOptions(serviceOptionName);
-			Map<String, String> inputDataParameters = getInputParameterMap(ctxRequestMap, serviceName);
-			String affiliateName = ctx.getStringValue("affiliateName");
-			ServiceRequest serviceRequest = ServiceRequest.createServiceRequest();
-			serviceRequest.setServiceName(serviceName);
-			serviceRequest.setServiceOptionName(serviceOptionName);
-			serviceRequest.setInputDataParameters(inputDataParameters);
-			serviceRequest.setEventType(getEventType(ctx.getOperationCode()));
-			serviceRequest.setPurchaseOption(serviceOption.getPurchaseOption());
-			serviceRequest.setServiceTransactionIndex(getServiceTransactionIndex(ctx, service, serviceOption));
-			serviceRequest.setProvideTokens(serviceOption.getProvidesTokens());
-			serviceRequest.setRequiredTokens(serviceOption.getRequiredTokens());
-			serviceRequest.setDisallowedTokens(serviceOption.getDisallowedTokens());
-			if (!ctx.containsKey("isMigration")) {
-				validate(serviceRequest);
-			}
-			/*
-			 * if (serviceOption.isDriveAccountValidity()) {
-			 * serviceOptsToDriveAccValidity.add(serviceOption); }
-			 */
-			returnServiceRequestObject.add(serviceRequest);
-		}
-	}
+
+    private static void processServiceRequest(DelegateContext ctx, Map<String, Object> ctxRequestMap, List<ServiceRequest> returnServiceRequestObject,
+            String serviceName, String serviceOptionName, Services service)
+            throws NoSuchServiceOptionsException, SystemException, AlepoRollBackException
+    {
+        {
+            ServiceOptions serviceOption = (ServiceOptions) ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
+            Map<String, String> inputDataParameters = getInputParameterMap(ctxRequestMap, serviceName);
+            String affiliateName = ctx.getStringValue("affiliateName");
+            ServiceRequest serviceRequest = ServiceRequest.createServiceRequest();
+            serviceRequest.setServiceName(serviceName);
+            serviceRequest.setServiceOptionName(serviceOptionName);
+            serviceRequest.setInputDataParameters(inputDataParameters);
+            serviceRequest.setEventType(getEventType(ctx.getOperationCode()));
+            serviceRequest.setPurchaseOption(serviceOption.getPurchaseOption());
+            serviceRequest.setServiceTransactionIndex(getServiceTransactionIndex(ctx, service, serviceOption));
+            serviceRequest.setProvideTokens(serviceOption.getProvidesTokens());
+            serviceRequest.setRequiredTokens(serviceOption.getRequiredTokens());
+            serviceRequest.setDisallowedTokens(serviceOption.getDisallowedTokens());
+            if (!ctx.containsKey("isMigration"))
+            {
+                validate(serviceRequest);
+            }
+            /*
+             * if (serviceOption.isDriveAccountValidity()) {
+             * serviceOptsToDriveAccValidity.add(serviceOption); }
+             */
+            returnServiceRequestObject.add(serviceRequest);
+        }
+    }
 
 
-     
-    
-	public static boolean isServiceAssociatedWithPlan(long serviceIndex, long planIndex, long serviceOptionIndex)
-			throws SystemException {
+    public static boolean isServiceAssociatedWithPlan(long serviceIndex, long planIndex, long serviceOptionIndex) throws SystemException
+    {
+        try
+        {
+            PlanServiceOptions planServiceOptions = PlanServiceOptionsLocalServiceUtil.getPlanServiceOptions(planIndex, serviceIndex,
+                    serviceOptionIndex);
+            logger_.info("planServiceOptions:" + planServiceOptions);
+            if (null != planServiceOptions)
+            {
+                return true;
+            }
+            else
+                return false;
+        }
+        catch (NoSuchPlanServiceOptionsException e)
+        {
+            logger_.error(e.getMessage());
+        }
+        return false;
+    }
 
-		try {
-			PlanServiceOptions planServiceOptions = PlanServiceOptionsLocalServiceUtil.getPlanServiceOptions(planIndex,
-					serviceIndex, serviceOptionIndex);
-			logger_.info("planServiceOptions:" + planServiceOptions);
-			if (null != planServiceOptions) {
-				return true;
-			} else
-				return false;
-		} catch (NoSuchPlanServiceOptionsException e) {
-			logger_.error(e.getMessage());
-		}
-		return false;
 
-	}
-		
-    
-    
     /**
-     * This method was added to support bulk service update where serviceTransactionIndex is not present in the request and has to be parsed based on
-     * input serviceName & option name
+     * This method was added to support bulk service update where serviceTransactionIndex
+     * is not present in the request and has to be parsed based on input serviceName &
+     * option name
      * 
      * @param ctx the ctx
      * @param Services
@@ -278,17 +284,16 @@ public final class ServiceRequestUtil
                 {
                     List<Object> transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
                             .forClass(ServicesTransactions.class).add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
-                            .add(RestrictionsFactoryUtil.eq("serviceIndex", service.getServiceIndex().intValue()))
-                            .add(RestrictionsFactoryUtil.eq("serviceOptionIndex", serviceOption.getServiceOptionIndex().intValue()))
+                            .add(RestrictionsFactoryUtil.eq("serviceIndex", (int) service.getServiceIndex()))
+                            .add(RestrictionsFactoryUtil.eq("serviceOptionIndex", (int) serviceOption.getServiceOptionIndex()))
                             .add(RestrictionsFactoryUtil.eq("state", ServiceState.ACTIVE.getIntValue())).add(RestrictionsFactoryUtil
                                     .or(PropertyFactoryUtil.forName("endDate").ge(new Date()), PropertyFactoryUtil.forName("endDate").isNull()))
                             .addOrder(OrderFactoryUtil.desc("startDate")));
                     if (!transactions.isEmpty())
                     {
                         ServicesTransactions servicesTransactions = (ServicesTransactions) transactions.get(0);
-                        serviceTransactionIndex = servicesTransactions.getServiceTransactionIndex().toString();
-                        ctx.getKeyparamMap().put(service.getServiceName() + "_identifier",
-                                servicesTransactions.getServiceTransactionIndex().toString());
+                        serviceTransactionIndex = String.valueOf(servicesTransactions.getServiceTransactionIndex());
+                        ctx.getKeyparamMap().put(service.getServiceName() + "_identifier", serviceTransactionIndex);
                     }
                 }
             }
@@ -469,43 +474,43 @@ public final class ServiceRequestUtil
         Collections.sort(serviceRequests, new ServiceRequestExecutionOrder());
     }
 
-	/**
-	 * Method to verify inventory is owned by affiliate.
-	 *
-	 * @param affiliateName       the affiliate name.
-	 * @param inputDataParameters the input data parameters map.
-	 * @throws AlepoRollBackException the alepo rollback exception.
-	 */
-	private static void verifyInventoryOwnedByAffiliate(final String affiliateName,
-			final Map<String, String> inputDataParameters) throws AlepoRollBackException
-	{
-		try
-		{
-			for (final Map.Entry<String, String> entry : inputDataParameters.entrySet())
-			{
-				final String inventoryItem = entry.getValue();
-				final InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil
-						.findByInventoryItem(inventoryItem);
-				if (inventoryRepository == null || !affiliateName.equals(inventoryRepository.getLocation()))
-				{
-					logger_.error("The entered inventory " + inventoryItem + " does not owned by affiliate "
-							+ affiliateName + " Cannot Proceed with adding subscriber");
-					throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVENTORY_NOT_OWNED_BY_AFFILIATE);
-				}
-			}
-		}
-		catch (SystemException | NoSuchInventoryRepositoryException | AlepoRollBackException exception)
-		{
-			final String errorMessage;
-			if (exception instanceof AlepoRollBackException)
-			{
-				errorMessage = ((AlepoRollBackException) exception).getErrorKey();
-			}
-			else
-			{
-				errorMessage = exception.getMessage();
-			}
-			throw new AlepoRollBackException(errorMessage);
-		}
-	}
+
+    /**
+     * Method to verify inventory is owned by affiliate.
+     *
+     * @param affiliateName the affiliate name.
+     * @param inputDataParameters the input data parameters map.
+     * @throws AlepoRollBackException the alepo rollback exception.
+     */
+    private static void verifyInventoryOwnedByAffiliate(final String affiliateName, final Map<String, String> inputDataParameters)
+            throws AlepoRollBackException
+    {
+        try
+        {
+            for (final Map.Entry<String, String> entry : inputDataParameters.entrySet())
+            {
+                final String inventoryItem = entry.getValue();
+                final InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.findByInventoryItem(inventoryItem);
+                if (inventoryRepository == null || !affiliateName.equals(inventoryRepository.getLocation()))
+                {
+                    logger_.error("The entered inventory " + inventoryItem + " does not owned by affiliate " + affiliateName
+                            + " Cannot Proceed with adding subscriber");
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_INVENTORY_NOT_OWNED_BY_AFFILIATE);
+                }
+            }
+        }
+        catch (SystemException | NoSuchInventoryRepositoryException | AlepoRollBackException exception)
+        {
+            final String errorMessage;
+            if (exception instanceof AlepoRollBackException)
+            {
+                errorMessage = ((AlepoRollBackException) exception).getErrorKey();
+            }
+            else
+            {
+                errorMessage = exception.getMessage();
+            }
+            throw new AlepoRollBackException(errorMessage);
+        }
+    }
 }
