@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?><display>
+    <category name="Deleted History">
+        <portlet id="userhistory"/>
+        <portlet id="sessioncallshistory"/>
+        <portlet id="PcrfUserBankLogHistory"/>
+        <portlet id="invoiceshistory"/>
+        <portlet id="paymentshistory"/>
+        <portlet id="balancecrdbhistory"/>
+        <portlet id="bankcrdbhistory"/>
+        <portlet id="timecrdbhistory"/>
+        <portlet id="transactionshistory"/>
+        <portlet id="bundledpkgtranstransactionhistory"/>
+        <portlet id="invoiceview"/>
+        <portlet id="purgedata"/>
+        <portlet id="customerviewhistory"/>
+        <portlet id="Deleted Subscribers"/>
+        <portlet id="customercareaudittrail"/>
+    </category>
+</display>

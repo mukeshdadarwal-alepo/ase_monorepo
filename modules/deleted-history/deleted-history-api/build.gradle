@@ -1,0 +1,5 @@
+dependencies {
+	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}

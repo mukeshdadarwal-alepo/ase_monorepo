@@ -1,0 +1,12 @@
+dependencies {
+	compile project(":modules:deleted-history:deleted-history-api")
+
+	compileOnly group: "com.liferay.portal", name: "release.portal.api"
+}
+
+buildService {
+	apiDir = "../deleted-history-api/src/main/java"
+	buildNumberIncrement=false
+}
+
+group = "com.alepo.se.crm.archive"
