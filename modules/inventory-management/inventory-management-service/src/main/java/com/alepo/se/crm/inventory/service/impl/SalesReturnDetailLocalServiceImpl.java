@@ -17,6 +17,7 @@ import com.alepo.se.crm.inventory.service.SalesReturnDetailLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.SalesReturnDetailLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
@@ -49,7 +50,7 @@ public class SalesReturnDetailLocalServiceImpl extends SalesReturnDetailLocalSer
 
     public SalesReturnDetail getByDispatchOrderItemIndex(long dispatchOrderItemIndex)
     {
-        SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil.createSalesReturnDetail(/* TODO: FIX PRIMARY KEY*/);
+        SalesReturnDetail salesReturnDetail = SalesReturnDetailLocalServiceUtil.createSalesReturnDetail(0L);
         try
         {
             salesReturnDetail = salesReturnDetailPersistence.findByDispatchOrderItemIndex(dispatchOrderItemIndex);

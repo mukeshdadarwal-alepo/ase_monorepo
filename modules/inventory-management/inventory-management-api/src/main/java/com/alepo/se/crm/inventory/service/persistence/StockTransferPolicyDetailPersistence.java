@@ -16,6 +16,7 @@ package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchStockTransferPolicyDetailException;
 import com.alepo.se.crm.inventory.model.StockTransferPolicyDetail;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Set;

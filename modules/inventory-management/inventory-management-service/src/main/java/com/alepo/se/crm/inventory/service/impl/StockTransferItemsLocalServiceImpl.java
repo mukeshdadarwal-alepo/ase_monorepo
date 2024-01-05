@@ -16,6 +16,8 @@ import com.alepo.se.crm.inventory.service.base.StockTransferItemsLocalServiceBas
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.List;
+
 import org.osgi.service.component.annotations.Component;
 
 

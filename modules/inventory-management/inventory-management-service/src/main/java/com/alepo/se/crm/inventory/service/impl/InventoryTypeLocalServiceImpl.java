@@ -25,6 +25,8 @@ import com.liferay.portal.kernel.util.ListUtil;
 
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
@@ -105,7 +107,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     public InventoryType deleteInventoryType(InventoryType inventoryType) throws SystemException, AlepoRollBackException
     {
         DependentCheckUtil.getInstance().validateDependencies("inventoryType", inventoryType.getInventoryTypeName(), inventoryType);
-        inventoryTypePersistence.remove(inventoryType);
+        return inventoryTypePersistence.remove(inventoryType);
     }
 
 
@@ -168,7 +170,7 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     {
         try
         {
-            return inventoryTypePersistence.findBySaleableTag(tagName,true);
+            return inventoryTypePersistence.findBySaleableTag(tagName, true);
         }
         catch (Exception ex)
         {

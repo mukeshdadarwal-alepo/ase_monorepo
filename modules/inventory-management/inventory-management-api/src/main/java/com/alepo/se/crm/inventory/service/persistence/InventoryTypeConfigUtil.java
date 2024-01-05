@@ -14,13 +14,14 @@
 
 package com.alepo.se.crm.inventory.service.persistence;
 
-import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeConfigException;
 import com.alepo.se.crm.inventory.model.InventoryTypeConfig;
+
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

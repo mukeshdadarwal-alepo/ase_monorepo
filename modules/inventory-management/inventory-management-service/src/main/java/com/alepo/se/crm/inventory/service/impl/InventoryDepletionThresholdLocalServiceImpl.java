@@ -16,10 +16,13 @@ import com.alepo.se.crm.inventory.service.InventoryDepletionThresholdLocalServic
 import com.alepo.se.crm.inventory.service.base.InventoryDepletionThresholdLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
@@ -52,7 +55,7 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
 
     public InventoryDepletionThreshold getInventoryDepletionThreshold(long affiliateIndex, long inventoryTypeIndex)
     {
-        InventoryDepletionThreshold inventoryDepletionThreshold = InventoryDepletionThresholdLocalServiceUtil.createInventoryDepletionThreshold(/* TODO: FIX PRIMARY KEY*/);
+        InventoryDepletionThreshold inventoryDepletionThreshold = InventoryDepletionThresholdLocalServiceUtil.createInventoryDepletionThreshold(0L);
         try
         {
             inventoryDepletionThreshold = inventoryDepletionThresholdPersistence.fetchByInventoryDepletionThreshold(affiliateIndex,

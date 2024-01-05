@@ -34,19 +34,26 @@ import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -86,6 +93,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
     private static final int BLOCKED_INVENTORY = 3;
     private long releaseInventoryAssociatedSubscriberIndex = 0;
 
+
     /*
      * (non-Javadoc)
      * 
@@ -101,7 +109,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         if (StringUtils.isEmpty(inventoryRepository.getSerialNumber()))
         {
-            inventoryRepository.setSerialNumber(inventoryRepository.getPrimaryKey().toString());
+            inventoryRepository.setSerialNumber(String.valueOf(inventoryRepository.getPrimaryKey()));
         }
         super.addInventoryRepository(inventoryRepository);
         return getInventoryRepositoryDB(inventoryRepository.getInventoryItem());
@@ -534,7 +542,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
      * @throws PortalException the portal exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public InventoryRepository deleteInventoryRepository(InventoryRepository inventoryRepository) throws SystemException, PortalException, AlepoRollBackException
+    public InventoryRepository deleteInventoryRepository(InventoryRepository inventoryRepository)
+            throws SystemException, PortalException, AlepoRollBackException
     {
         DependentCheckUtil.getInstance().validateDependencies("inventoryRepository", inventoryRepository.getInventoryItem(), inventoryRepository);
         return super.deleteInventoryRepository(inventoryRepository);
@@ -680,7 +689,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         String columnName = array[2];
         InventoryType objInventoryType = InventoryTypeLocalServiceUtil.getInventoryType(bundledInventoryName);
         List<Object> inventoryList = InventoryRepositoryLocalServiceUtil.dynamicQuery(InventoryRepositoryLocalServiceUtil.dynamicQuery()
-                .add(RestrictionsFactoryUtil.eq("inventoryTypeIndex", objInventoryType.getInventoryTypeIndex().intValue()))
+                .add(RestrictionsFactoryUtil.eq("inventoryTypeIndex", (int) objInventoryType.getInventoryTypeIndex()))
                 .add(RestrictionsFactoryUtil.eq("userIndex", userIndex)));
         if (inventoryList.size() != 0)
         {

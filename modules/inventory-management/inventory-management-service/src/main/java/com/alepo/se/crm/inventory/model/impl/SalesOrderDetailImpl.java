@@ -13,8 +13,10 @@ package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+
 
 /**
  * The extended model implementation for the SalesOrderDetail service. Represents a row in
@@ -49,4 +51,4 @@ public class SalesOrderDetailImpl extends SalesOrderDetailBaseImpl
             return StringPool.BLANK;
         }
     }
-}
+}

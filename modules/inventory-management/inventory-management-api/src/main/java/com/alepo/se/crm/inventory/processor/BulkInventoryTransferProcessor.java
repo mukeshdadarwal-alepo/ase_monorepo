@@ -45,14 +45,14 @@ import org.osgi.service.component.annotations.Component;
  * The class InventoryTransferProcessor manages inventory transfer movement from one
  * location to another.
  */
-@SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
 public class BulkInventoryTransferProcessor extends RequestProcessor
 {
 
     private Map<String, String> StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
     private Map<String, String> statusMap = new HashMap<String, String>();
-    private List<String>[] dataItemArray = new List[5];
+    @SuppressWarnings("unchecked")
+    private List<String>[] dataItemArray = (List<String>[]) new List<?>[5];
     private String[] columns = new String[5];
     private Map<String, Integer> columnNameIndex = new HashMap<String, Integer>();
     private Map<String, String> affiliateNameMap = new HashMap<String, String>();
@@ -273,15 +273,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
             logger_.error(e);
         }
         catch (Exception e)
-        {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        try
-        {
-            super.finalize();
-        }
-        catch (Throwable e)
         {
             // TODO Auto-generated catch block
             e.printStackTrace();

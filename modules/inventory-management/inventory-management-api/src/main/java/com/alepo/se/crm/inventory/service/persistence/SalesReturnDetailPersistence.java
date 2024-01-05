@@ -16,6 +16,7 @@ package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException;
 import com.alepo.se.crm.inventory.model.SalesReturnDetail;
+
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
