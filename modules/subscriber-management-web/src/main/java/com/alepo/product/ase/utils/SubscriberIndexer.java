@@ -9,12 +9,12 @@ import java.util.List;
 
 import javax.portlet.PortletURL;
 
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.search.Document;
@@ -25,10 +25,10 @@ import com.liferay.portal.kernel.search.Indexer;
 import com.liferay.portal.kernel.search.SearchEngineUtil;
 import com.liferay.portal.kernel.search.SearchException;
 import com.liferay.portal.kernel.util.StringUtil;
-import com.liferay.portal.model.Group;
+import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.security.auth.CompanyThreadLocal;
-import com.liferay.portal.service.GroupLocalServiceUtil;
-import com.liferay.portal.service.UserLocalServiceUtil;
+import com.liferay.portal.kernel.service.GroupLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.util.PortalUtil;
 import com.liferay.portlet.expando.model.ExpandoBridge;
 import com.liferay.portlet.expando.util.ExpandoBridgeIndexerUtil;
@@ -104,7 +104,7 @@ public class SubscriberIndexer implements Indexer
         String content = doc.get("firstName");
         content = StringUtil.shorten(content, 200);
         String entryId = doc.get(Field.ENTRY_CLASS_PK);
-        portletURL.setParameter("struts_action", "/ase/subscriberdetails_action");
+        portletURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
         portletURL.setParameter("CMD", "view");
         portletURL.setParameter("entryId", entryId);
         return new DocumentSummary(title, content, portletURL);
@@ -165,7 +165,7 @@ public class SubscriberIndexer implements Indexer
         logger.debug("Document Entry Company Group User Index : " + companyId + "  " + groupId + "  " + userId);
         String contractType = null;
         String localUserName = PortalUtil.getUserName(userId, userName);
-        Document doc = new DocumentImpl();
+        Document doc = DocumentLocalServiceUtil.createDocument(/* TODO: FIX PRIMARY KEY*/);
         doc.addUID(PORTLET_ID, subscriber.getSubscriberIndex());
         doc.addModifiedDate(new Date());
         doc.addKeyword(Field.COMPANY_ID, companyId);
@@ -237,7 +237,7 @@ public class SubscriberIndexer implements Indexer
     }
 
 
-    public void deleteEntry(long entryId) throws SearchException
+    public Entry deleteEntry(long entryId) throws SearchException
     {
         SearchEngineUtil.deleteDocument(companyId, getEntryUID(entryId));
     }
@@ -245,7 +245,7 @@ public class SubscriberIndexer implements Indexer
 
     public String getEntryUID(long entryId)
     {
-        Document doc = new DocumentImpl();
+        Document doc = DocumentLocalServiceUtil.createDocument(/* TODO: FIX PRIMARY KEY*/);
         doc.addUID(PORTLET_ID, entryId);
         return doc.get(Field.UID);
     }

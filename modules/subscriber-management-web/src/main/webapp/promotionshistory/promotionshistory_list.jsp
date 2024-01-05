@@ -1,4 +1,4 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%
 	String userIndex1 = (String)request.getAttribute("userIndex");
 %>
@@ -10,7 +10,7 @@
 	var searchConditions='';
 	jQuery(document).ready(function() 
 	{
-		TableToolsInit.sSwfPath = '<%=ctxPath%>/html/media/swf/ZeroClipboard.swf';
+		TableToolsInit.sSwfPath = '<%=ctxPath%>/media/swf/ZeroClipboard.swf';
 		TableToolsInit.oFeatures.bPrint = false;
 		TableToolsInit.oFeatures.bCopy = false;
 		TableToolsInit.oFeatures.bXls = false;
@@ -46,7 +46,7 @@
 				{"sName" : "table.f.purchased", "bVisible": true, "bSortable": true,  "aTargets": [5],
 					"fnRender": function ( oObj ) 
 					{									
-						if(parseInt(oObj.aData[5]) == 0)
+						if(parseInt(row[5]) == 0)
 						{
 							return "No";
 						}
@@ -56,7 +56,7 @@
 				{"sName" : "[d]table.f.promotionOfferedDate", "bVisible": true, "bSortable": true ,"aTargets": [6],
 					"fnRender": function ( oObj ) 
 					{																		
-						return toDateTimeFormat(oObj.aData[6]);
+						return toDateTimeFormat(row[6]);
 					}								
 				},
 				{"sName" : "table.e.promotionType", "bVisible": false, "bSortable": false,  "aTargets": [7]},
@@ -69,7 +69,7 @@
 	
 	function onSuccessExecute(data)
 	{
-		oTablePromotionHistory.fnDraw(true);
+		oTablePromotionHistory.draw(true);
 	}
 </script>
 <fieldset>

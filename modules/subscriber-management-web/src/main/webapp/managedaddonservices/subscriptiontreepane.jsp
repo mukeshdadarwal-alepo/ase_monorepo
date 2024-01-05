@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.model.SubscriptionIdentifier"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <%
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);

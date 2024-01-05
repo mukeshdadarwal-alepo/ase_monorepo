@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp" %>
 
-<%@page import="java.util.Map"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
+
 
 <%
 	Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String, String[]>>) request.getAttribute("productResultMap");
@@ -47,8 +47,8 @@
 
 		
 	
-	PortletURL affListURL = renderResponse.createRenderURL();
-	affListURL.setParameter("struts_action", "/ase/subscriberdetails_action");
+	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	affListURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#searchCustomerDetails #checkAffiliateIndexValue");

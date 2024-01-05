@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <%@ include file="../init.jsp" %>
 <%@include file="../bankcrdbview/banktypes.js.jsp" %>
 <%
@@ -9,7 +9,7 @@
 	String remainder= ParamUtil.getString(request, "remainder");
 	String subscriberId=ParamUtil.getString(request, "subscriberId");
 	String accumulatorType=ParamUtil.getString(request, "accumulatorType");
-	actionURL.setParameter("struts_action", "/ase/bankcrdb_action");
+	actionURL.setParameter("mvcPath", "/ase/bankcrdb_action");
 	if(accumulatorType.equalsIgnoreCase("datapass")){
 	    passId=ParamUtil.getString(request, "passId");
 	    passName=ParamUtil.getString(request, "passName");

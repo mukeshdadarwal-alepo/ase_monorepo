@@ -17,33 +17,33 @@ import javax.portlet.RenderResponse;
 import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+
+
+
 
 import com.alepo.action.pojo.BillingInfo;
 import com.alepo.action.pojo.ContractInfo;
 import com.alepo.action.pojo.CustomerViewPojo;
 import com.alepo.action.pojo.SubscriptionDetails;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.constant.RoleBasedAccessConstants;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.BankInstances;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
-import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
-import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.util.StringPoolExt;
-import com.alepo.utils.SqlQueriesUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.google.gson.Gson;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -52,7 +52,7 @@ import com.liferay.portal.kernel.util.StringPool;
 import com.liferay.portal.util.PortalUtil;
 
 
-public class CustomerViewAction extends GenericAction
+public class CustomerViewAction extends GenericPortlet
 {
 
     private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
@@ -170,7 +170,7 @@ public class CustomerViewAction extends GenericAction
     }
 
 
-    public ActionForward renderSpecific(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    public ActionForward renderSpecific( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter("CMD");

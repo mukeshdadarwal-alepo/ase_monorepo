@@ -1,23 +1,23 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../../init.jsp"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import="com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
+
+
+
+
+
 
 	
 
 <%
     String recId = (String) request.getParameter("recId");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
-    PortletURL addDataPassURL = renderResponse.createActionURL();
+    PortletURL addDataPassURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     addDataPassURL.setParameter("subscriberIndex", recId);
-    addDataPassURL.setParameter("struts_action", "/ase/customerview_action");
+    addDataPassURL.setParameter("mvcPath", "/ase/customerview_action");
     addDataPassURL.setParameter("callMethod", "addDataPass");
     addDataPassURL.setParameter("CMD", "AddDataPass");
     addDataPassURL.setParameter("ENTITY", Subscriber.class.getName());

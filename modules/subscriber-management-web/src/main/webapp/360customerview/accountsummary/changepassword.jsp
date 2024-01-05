@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../init.jsp"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
+
+
+
+
+
+
 <%
 	final Log logger = LogFactoryUtil.getLog("changepassword.jsp");
 	String recId = (String) request.getParameter("recId");
@@ -18,7 +18,7 @@
 	boolean forceChangePassword=SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId)).getForceChangePassword();	
 	logger.info("force change password :"+forceChangePassword);
 			
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("CMD", "changePassword");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 %>

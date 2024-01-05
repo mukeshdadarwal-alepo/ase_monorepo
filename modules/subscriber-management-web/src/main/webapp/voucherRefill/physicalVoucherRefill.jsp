@@ -1,12 +1,12 @@
-<%@page import="java.util.Map.Entry"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
 <%@ include file="../init.jsp"%>
 
 <%
 	//Log logger_ = LogFactoryUtil.getLog(this.getClass());
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	actionURL.setParameter("CMD", "refillAccountByVoucher");

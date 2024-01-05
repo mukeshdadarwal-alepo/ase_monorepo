@@ -8,13 +8,13 @@ import java.util.Map;
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.util.StringPoolExt;
-import com.alepo.utils.UIHelper;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 
@@ -22,7 +22,7 @@ import com.liferay.portal.kernel.util.ParamUtil;
  * @author alepo
  *
  */
-public class ManageSharingAction extends GenericAction
+public class ManageSharingAction extends GenericPortlet
 {
 
     /**

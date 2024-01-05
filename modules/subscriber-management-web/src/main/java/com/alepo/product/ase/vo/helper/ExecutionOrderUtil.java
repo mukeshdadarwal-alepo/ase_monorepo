@@ -7,11 +7,11 @@ import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.delegate.vo.ServiceRequest;
-import com.alepo.product.ase.model.ServiceOptions;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

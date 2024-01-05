@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 
 <%
-	actionURL.setParameter("struts_action","/ase/quickPayment");
+	actionURL.setParameter("mvcPath","/ase/quickPayment");
 	actionURL.setParameter("CMD","getOutstandingInvoicesOfSubscriber");	
 %>
 <script type="text/javascript">

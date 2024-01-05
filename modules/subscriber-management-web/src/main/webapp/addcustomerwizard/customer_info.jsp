@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <% 
@@ -304,7 +304,7 @@
 								<alepo-core:td><input type="hidden" name="referredByUserIndex" id="userIndex"/>
 									<alepo-core:input type="text" readonly="readonly" id="referredByUserId"  name="referredByUserId" class="" />
 									<portlet:renderURL var="referredByUrl" windowState="pop_up">
-											<portlet:param name="struts_action" value="/ase/addcustomerwizard_action" />
+											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
 									<input type="button" name="searchReferingUser" id="search-button" onclick="var acWindow = modalPopup('Referred By User','${referredByUrl}'); acWindow.focus();" class="hight22px">
@@ -327,7 +327,7 @@
 								<alepo-core:input type="text" readonly="readonly" id="affiliateName"  value="<%=loggedInAffiliateId%>" name="affiliateName" class="" />
 								<% if (loggedInAffiliateIndex <=	 0){%>
 									<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
-											<portlet:param name="struts_action" value="/ase/addcustomerwizard_action" />
+											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="affiliate_popup" />
 									</portlet:renderURL>
 									<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('Affiliate Active Users','${affiliateByUrl}'); acWindow.focus();" class="hight22px">

@@ -1,43 +1,43 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="org.apache.commons.lang.StringEscapeUtils"/>
-<jsp:directive.page import="com.liferay.portal.model.Role"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.service.PlanLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="java.text.DateFormatSymbols"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="java.text.Format"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.ase.utils.CommonUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Plan"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Affiliates"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="java.util.ArrayList"/>
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <%
 	long subscriberIndex=(Long)request.getAttribute("subscriberIndex");
-	PortletURL renderServices = renderResponse.createRenderURL();
+	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","serviceoptionslist");
-	renderServices.setParameter("struts_action","/ase/addcustomerwizard_action");
+	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
 	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 	//Added on 23 july 2018
 	renderServices.setParameter("subscriberIndex",""+subscriberIndex);
@@ -139,7 +139,7 @@
 
 <div id="loadingdivcontent" style="display:none;">
 	<div class="loadingdiv" style="text-align:center">
-		<img src="${pageContext.request.contextPath}/html/images/loading.gif" />
+		<img src="${pageContext.request.contextPath}/images/loading.gif" />
 	</div>
 </div>
 <script type="text/javascript">

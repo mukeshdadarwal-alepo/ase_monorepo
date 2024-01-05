@@ -1,6 +1,6 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
 	
 <%@ include file="../../../init.jsp"%>
 <%@include file="banktypes.js.jsp" %>
@@ -45,7 +45,7 @@
 								{"sName" : "table.bts.bankName" ,"bVisible": true, "bSortable": true,"aTargets": [2]},
                 {"sName" : "table.rgt.amountToTransfer" ,"bVisible": true, "bSortable": true,"aTargets": [3],
                 "fnRender": function ( oObj ) {	
-                return oObj.aData[3]+" "+oObj.aData[4];
+                return row[3]+" "+row[4];
                   }
                 },
                 {"sName" : "table.rgt.unit" ,"bVisible": true, "bSortable": true,"aTargets": [4],
@@ -88,7 +88,6 @@
 </fieldset>
 	<hr/>
 	<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-
 
 
 

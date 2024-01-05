@@ -1,30 +1,30 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "java.time.temporal.ChronoUnit"/>
-<jsp:directive.page import= "org.apache.commons.lang.time.DateUtils"/>
-<jsp:directive.page import= "com.alepo.utils.AjaxHelper"/>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.constants.FeesTypeGLCodeConstant"%>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>	
+
+
+
+
+
+
+
+
+
+	
 <%
 Log logger=LogFactoryUtil.getLog("com.alepo.purchaseContract_view_jsp");
 String subscriberIndexdTC = (String) request.getParameter("subscriberIndex");
 Subscriber subscriberTC = SubscriberLocalServiceUtil.getSubscriber(new Long(subscriberIndexdTC));
 String productIndex=String.valueOf(subscriberTC.getProductIndex());
 
-PortletURL renderServices=renderResponse.createRenderURL();
+PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 renderServices.setParameter("CMD","contractServicelist");
-renderServices.setParameter("struts_action","/ase/openPageOn360Action");
+renderServices.setParameter("mvcPath","/ase/openPageOn360Action");
 renderServices.setParameter("planIndex",productIndex);
 renderServices.setParameter("subscriberIndex",subscriberIndexdTC);
 renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 
-PortletURL purchaseContractURL = renderResponse.createActionURL();
-purchaseContractURL.setParameter("struts_action", "/ase/openPageOn360Action");
+PortletURL purchaseContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+purchaseContractURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 purchaseContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 purchaseContractURL.setParameter("CMD", "purchaseContract");
 

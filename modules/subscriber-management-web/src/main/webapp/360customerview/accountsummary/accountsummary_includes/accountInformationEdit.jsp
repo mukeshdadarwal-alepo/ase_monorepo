@@ -1,14 +1,14 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../../init.jsp"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import="com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
+
+
+
+
+
+
+
+
+
 
 <% if(request.getParameter("conditional")!=null && request.getParameter("conditional").equals("true") ){ %>
 	<style>
@@ -27,10 +27,10 @@
 <%
     String recId = (String) request.getParameter("recId");
     Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
-    PortletURL accountInforUpdateURL = renderResponse.createActionURL();
+    PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     request.setAttribute("subscriber", subscriber);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+    accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     accountInforUpdateURL.setParameter("CMD", "UpdateAccountInformation");
     accountInforUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
 %>
@@ -50,7 +50,7 @@
 		
 			$('#reload-account-summary').click();
 		
-		//var url ="http://localhost:8080/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement5231&p_p_lifecycle=0&p_p_state=normal&p_p_col_id=column-1&p_p_col_count=1&_customerview_WAR_subscribermanagement5231_struts_action=%2Fase%2Fcustomerview_action&_customerview_WAR_subscribermanagement5231_CMD=view&recId=MyId&refreshTime=1463121864880";
+		//var url ="http://localhost:8080/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement5231&p_p_lifecycle=0&p_p_state=normal&p_p_col_id=column-1&p_p_col_count=1&_customerview_WAR_subscribermanagement5231_mvcPath=%2Fase%2Fcustomerview_action&_customerview_WAR_subscribermanagement5231_CMD=view&recId=MyId&refreshTime=1463121864880";
 		// url = url.replace("MyId","<%= request.getParameter("recId")%>");
 		
 		 //window.location.assign(url);

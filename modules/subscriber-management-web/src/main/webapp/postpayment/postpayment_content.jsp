@@ -1,5 +1,5 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
 <%@ include file="../init.jsp" %>
 <%
 	String userIndex=(String) request.getParameter("recId");
@@ -48,24 +48,24 @@
 								{"sName" : "table.a.BillIndex","bVisible": true, "bSortable": false, "aTargets": [0],
 									"fnRender": function ( oObj ) {
 										unPaidInvoiceRowCount +=parseInt(unPaidInvoiceRowCount + 1);
-										var textboxHtml = '<input type="hidden" name="billIndex" value="'+oObj.aData[0]+'">'+oObj.aData[0]+'';
+										var textboxHtml = '<input type="hidden" name="billIndex" value="'+row[0]+'">'+row[0]+'';
                   						return textboxHtml;
 									}
 								},
 								{"sName" : "[d]table.a.dueDate","bVisible": false,"aTargets": [1],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[1]);
+										return toDateTimeFormat(row[1]);
 									}
 								},
 								{"sName" : "table.a.total","bVisible": true,"aTargets": [2],
 									"fnRender": function ( oObj ) {
-										var num = parseFloat(oObj.aData[2]).toFixed(4);
+										var num = parseFloat(row[2]).toFixed(4);
 										return '<%=systemCurrencySymbol%>'+num;
 									}
 								},
 								{"sName" : "table.a.UnpaidAmount","bVisible": true, "bSortable": false, "aTargets": [3],
 									"fnRender": function ( oObj ) {
-										var num=parseFloat(oObj.aData[3]).toFixed(4);
+										var num=parseFloat(row[3]).toFixed(4);
 										return '<%=systemCurrencySymbol%>'+num;
 									}
 								},
@@ -112,7 +112,7 @@
 	});
 	
 	function onSuccessExecute(data){
-		oTablePaymetAllocation.fnDraw(true);
+		oTablePaymetAllocation.draw(true);
 		if(unPaidInvoiceRowCount > 0)
 		{
 			$("#alepo-unpaidinvoice-list").show();

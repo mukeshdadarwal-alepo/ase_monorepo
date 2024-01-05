@@ -5,16 +5,16 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.aspectj.lang.JoinPoint;
-import com.alepo.ase.util.BaseModalComparator;
-import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
-import com.alepo.product.ase.model.ServiceStatusHistory;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.helper.BaseModalComparator;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.crm.subscriber.model.ServiceStatusHistory;
+import com.alepo.se.crm.pc.model.ServicesTransactions;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceStatusHistoryLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServiceStatusHistoryLocalServiceUtil;
 
 
 /**
@@ -83,7 +83,7 @@ public class ServiceStatusUpdateAdvice
      * @method deleteServiceStatus This method will delete all the entries corresponding to the subscriber getting deleted
      * @param jp
      */
-    public void deleteServiceStatus(JoinPoint jp)
+    public ServiceStatus deleteServiceStatus(JoinPoint jp)
     {
         Long subscriberIndex = (Long) jp.getArgs()[0];
         logger.info("deleting entries of ServiceStatusHistory with subscriberIndex:" + subscriberIndex);

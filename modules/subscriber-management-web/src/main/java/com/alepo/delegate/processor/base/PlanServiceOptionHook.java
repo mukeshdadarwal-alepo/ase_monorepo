@@ -1,5 +1,5 @@
 
-package com.alepo.delegate.processor.base;
+package com.alepo.se.workflow.processor.base;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -9,17 +9,17 @@ import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.ChargeableEvent;
-import com.alepo.product.ase.model.RatePlan;
-import com.alepo.product.ase.model.ServiceOptions;
-import com.alepo.product.ase.model.TieredTariffPolicy;
-import com.alepo.product.ase.service.ChargeableEventLocalServiceUtil;
-import com.alepo.product.ase.service.RatePlanLocalServiceUtil;
-import com.alepo.product.ase.service.TieredTariffPolicyLocalServiceUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.crm.rc.model.ChargeableEvent;
+import com.alepo.se.crm.rc.model.RatePlan;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.rc.model.TieredTariffPolicy;
+import com.alepo.se.crm.rc.service.ChargeableEventLocalServiceUtil;
+import com.alepo.se.crm.rc.service.RatePlanLocalServiceUtil;
+import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -43,7 +43,7 @@ public class PlanServiceOptionHook implements ImportExportHook {
 				}
 			}
 		}
-		DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(ChargeableEvent.class);
+		DynamicQuery dynamicQuery = ChargeableEventLocalServiceUtil.dynamicQuery();
 		dynamicQuery.add(PropertyFactoryUtil.forName("eventName").in(chargableEventNames.toArray()));
 		try {
 			List<ChargeableEvent> chargableEvents = (List) ChargeableEventLocalServiceUtil.dynamicQuery(dynamicQuery);
@@ -64,7 +64,7 @@ public class PlanServiceOptionHook implements ImportExportHook {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		DynamicQuery dynamicQuery2 = DynamicQueryFactoryUtil.forClass(RatePlan.class);
+		DynamicQuery dynamicQuery2 = RatePlanLocalServiceUtil.dynamicQuery();
 		dynamicQuery2.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
 		try {
 			List<RatePlan> ratePlans = (List) RatePlanLocalServiceUtil.dynamicQuery(dynamicQuery2);
@@ -84,7 +84,7 @@ public class PlanServiceOptionHook implements ImportExportHook {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		DynamicQuery dynamicQuery3 = DynamicQueryFactoryUtil.forClass(TieredTariffPolicy.class);
+		DynamicQuery dynamicQuery3 = TieredTariffPolicyLocalServiceUtil.dynamicQuery();
 		dynamicQuery3.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
 		try {
 			List<TieredTariffPolicy> tieredTariffPolicies = (List) TieredTariffPolicyLocalServiceUtil

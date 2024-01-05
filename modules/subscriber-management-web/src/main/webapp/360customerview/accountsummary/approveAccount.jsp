@@ -4,7 +4,7 @@
 	
 
 	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "approveSubscriber");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");

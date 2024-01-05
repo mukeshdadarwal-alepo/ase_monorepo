@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
 
 <alepo-datatable:datatable tableIdentifier="oDunningNotificationLogs"	
@@ -14,15 +14,18 @@
 		[d]table.dunning.timeStamp"	 
 	queryId="DUNNINGLOGS.LIST" 	
 	languageKeyPrefix="DunningNotificationLogs"
-	entityClass="<%= DunningNotificationLogs.class.getName()%>" 		
+	entityClass="<%= DunningNotificationLogs.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 		
 	hidddenColumnsIndex="0" 
 	addVisible="false"
 	defaultDate="1"
 	dataColumnToAddDefaultDateSerach="table.dunning.timeStamp">
 	<fnrender columnIndex="3">
-			if(oObj.aData[3]=='0'){
+			if(row[3]=='0'){
 				return 'No';
-			}else if(oObj.aData[3]=='1'){
+			}else if(row[3]=='1'){
 				return 'Yes';
 			}else{
 				return 'Unknown';

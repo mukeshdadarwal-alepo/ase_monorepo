@@ -1,3 +1,2 @@
-<jsp:include page="/html/360customerview/customer_view.jsp" />
-
+<jsp:include page="/360customerview/customer_view.jsp" />
 

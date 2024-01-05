@@ -5,7 +5,7 @@
 	String suspendUserId=request.getParameter("recId");
 	String suspendUserIndex=request.getParameter("userIndex");
 	String blcokUnBlockMessage = "";
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	if(mode.equals("Block")){
 		blcokUnBlockMessage="Are you sure you want to Block customer account?";
 		actionURL.setParameter("CMD","BlockSubscriber");

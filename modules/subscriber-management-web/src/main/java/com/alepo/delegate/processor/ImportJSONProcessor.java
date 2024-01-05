@@ -5,15 +5,18 @@ import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class ImportJSONProcessor extends RequestProcessor
 {
 

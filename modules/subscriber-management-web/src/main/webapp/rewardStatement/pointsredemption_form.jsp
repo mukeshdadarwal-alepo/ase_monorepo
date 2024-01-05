@@ -1,13 +1,13 @@
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
 <%@ include file="../init.jsp"%>
 <%
 	String userId=request.getParameter("userId");
     Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(userId);
     String userRewardPoint=String.valueOf(SubscriberRewardPointLocalServiceUtil.getRewardPoint(subscriber.getSubscriberIndex()));
-    actionURL.setParameter("struts_action","/ase/openPageOn360Action");
+    actionURL.setParameter("mvcPath","/ase/openPageOn360Action");
     actionURL.setParameter("CMD","redeemRewardPoints");
     actionURL.setParameter("subscriberId",userId);
     

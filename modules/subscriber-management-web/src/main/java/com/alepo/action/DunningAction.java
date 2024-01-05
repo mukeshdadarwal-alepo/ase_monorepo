@@ -1,13 +1,13 @@
 package com.alepo.action;
 
-import com.alepo.ase.action.ActionResponseClass;
+import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.liferay.portal.kernel.util.StringPool;
 import javax.portlet.ActionRequest;
 import com.liferay.portal.kernel.util.StringPool;
-import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateContext;
 import javax.portlet.PortletURL;
 
-public class DunningAction extends GenericAction
+public class DunningAction extends GenericPortlet
 {
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {

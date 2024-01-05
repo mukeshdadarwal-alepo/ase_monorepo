@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.delegate.processor.voucher.ListOfferFacade"%>
-<%@page import="java.util.Map.Entry"%>
+
+
+
 <%@ include file="../init.jsp"%>
 
 <%
@@ -8,7 +8,7 @@
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
 	String planIndex=ParamUtil.getString(request, "planIndex");
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	actionURL.setParameter("CMD", "refillAccountByOffer");

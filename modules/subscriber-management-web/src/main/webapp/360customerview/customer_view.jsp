@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
+
 <%@ page isELIgnored="false" %>
 
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.model.CustomerViewTab"%>
-<%@page import="com.alepo.product.ase.service.CustomerViewTabLocalServiceUtil"%>
-<script type="text/javascript" src="<%=ctxPath %>/html/js/ckeditor/ckeditor.js"></script>
+
+
+<script type="text/javascript" src="<%=ctxPath %>/js/ckeditor/ckeditor.js"></script>
 <%
 	String recId = (String) request.getParameter("recId");
 	try{
@@ -51,15 +51,15 @@
 	}
 
 %>
-<link href="<%=ctxPath %>/html/360customerview/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/360customerview/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/360customerview/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/html/360customerview/css/custom.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/360customerview/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/360customerview/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/360customerview/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/360customerview/css/custom.css?t=<%=timeStamp %>" rel="stylesheet">
 
 
 <liferay-portlet:renderURL plid="<%=plidsubscriberDetails%>" 
 										portletName="subscriberdetails_WAR_subscribermanagement5231" windowState="exclusive" varImpl="sendMailUrl">
-				<portlet:param name="struts_action" value="/ase/processSmsEmail_action" />
+				<portlet:param name="mvcPath" value="/ase/processSmsEmail_action" />
 				<portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 			</liferay-portlet:renderURL>

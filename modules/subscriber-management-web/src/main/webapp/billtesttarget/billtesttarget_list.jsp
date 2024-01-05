@@ -1,16 +1,16 @@
-<jsp:directive.page isELIgnored="false" />
+
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
-	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.BillTestTarget" />
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+
+
 
 <%
     String strutsPath = "/ase/billtesttarget_view";
-			actionURL.setParameter("struts_action", strutsPath);
-			renderURL.setParameter("struts_action", strutsPath);
+			actionURL.setParameter("mvcPath", strutsPath);
+			renderURL.setParameter("mvcPath", strutsPath);
 			renderURL.setParameter("recId", "replaceRecId");
 			boolean success = GetterUtil.getBoolean((String) session.getAttribute("success"), false);
 			session.removeAttribute("success");
@@ -44,7 +44,10 @@ function createURL(){
 		searchColumns="
 				table.billTestTarget.billTestTargetName"
 		queryId="billtesttarget.list" 
-		entityClass="<%=BillTestTarget.class.getName()%>" 
+		entityClass="<%=BillTestTarget.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		deleteCMD="deleteBillTestTargets" 
 		languageKeyPrefix="BILLTESTTARGETS" 
 		deleteVisible="true" 

@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
+
+
 <%@ include file="../../../init.jsp"%>
 <%
 	Log logger=LogFactoryUtil.getLog("expiredServicesList.jsp");
@@ -19,10 +19,10 @@
 			logger.info("UserId : "+ userId);
 	}
 	String strutsPath = "/ase/managedaddonservices_action";
-	PortletURL updateURL=renderResponse.createRenderURL();
+	PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateURL.setParameter("userIndex",userIndex);
 	updateURL.setParameter("subscriberId",userId);
-	updateURL.setParameter("struts_action",strutsPath);
+	updateURL.setParameter("mvcPath",strutsPath);
 	updateURL.setParameter("CMD","form");
 	updateURL.setParameter("Name","serviceName");
 	updateURL.setParameter("OptionName","serviceOptionName");
@@ -72,7 +72,7 @@
 								{"sName" : "table.servicesTransactions.Item" , "bSortable": false,"aTargets": [7]},
 								{"sName" : "table.[d]servicestransactions.startdate" ,"bSortable": true,  "bVisible": true,"aTargets": [8],
 									"fnRender": function ( oObj ) {					
-		                				return toDateTimeFormat(oObj.aData[8]);
+		                				return toDateTimeFormat(row[8]);
 									}
 								},
 								
@@ -80,7 +80,7 @@
 								{"sName" : "table.servicesTransactions.ServiceTransactionIndex", "bVisible": false, "bSortable": false , "aTargets": [10]},
 								{"sName" : "table.[d]servicestransactions.enddate" ,"bSortable": true,  "bVisible": true,"aTargets": [11],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[11]);
+		                				return toDateTimeFormat(row[11]);
 									}
 								},	
 								{"sName" : "Update" , "bVisible": true, "bSortable": true , "aTargets": [12],
@@ -88,10 +88,10 @@
           						 	{
           						 		var actionString = "";
           						 	<%	if(currentState != SubscriberState.FINALIZED) { %>
-          						 			if(oObj.aData[9] != 3)
+          						 			if(row[9] != 3)
           						 			{
           						 		  		
-													actionString+= "<a href='#' onclick=\"addParamToUpdateLink('"+oObj.aData[0]+"','"+oObj.aData[1]+"','"+oObj.aData[10]+"');\">Update</a>";
+													actionString+= "<a href='#' onclick=\"addParamToUpdateLink('"+row[0]+"','"+row[1]+"','"+row[10]+"');\">Update</a>";
 	          						 			
 	          						 		}
 	          						 <%	} %>
@@ -107,7 +107,7 @@
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		popup('Update Services',url,"500","400");
+		modalPopup('Update Services',url,"500","400");
 		return url;
 	}
 

@@ -1,21 +1,21 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
 <%@include file="../init.jsp"%>
-<jsp:directive.page import="java.util.List" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log" />
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.ServiceOptions" />
-<jsp:directive.page import="com.alepo.action.ServiceOptionConf" />
-<jsp:directive.page import="com.liferay.portal.security.auth.UserObjectThreadLocal" />
+
+
+
+
+
+
+
 
 <%
     Log logger = LogFactoryUtil.getLog("com.alepo.serviceoptionslist_jsp");
     long timeStamp=new Date().getTime();
     String subscriberIndex=ParamUtil.getString(request, "subscriberIndex","0");
     String strutsPath = "/ase/addcustomerwizard_action";
-    PortletURL serviceParamURL=renderResponse.createRenderURL();
+    PortletURL serviceParamURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     serviceParamURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-    serviceParamURL.setParameter("struts_action", strutsPath);
+    serviceParamURL.setParameter("mvcPath", strutsPath);
     serviceParamURL.setParameter("subscriberIndex",subscriberIndex);
     serviceParamURL.setParameter("CMD", "serviceparameterpage");
     //

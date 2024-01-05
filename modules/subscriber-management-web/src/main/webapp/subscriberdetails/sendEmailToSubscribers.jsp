@@ -1,15 +1,15 @@
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.mail.MailMessage"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp"%>
 
@@ -23,7 +23,7 @@
 		LocalDomain = confMap.get("LocalDomain");
 		SysopEmail = confMap.get("SysopEmail");
 	}
-	actionURL.setParameter("struts_action", "/ase/processemail_action");
+	actionURL.setParameter("mvcPath", "/ase/processemail_action");
 	actionURL.setParameter("CMD", "sendemail");	
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	
@@ -41,7 +41,7 @@
 	    	data[i] = Long.valueOf(users[i]);
 		}
 	    StringBuilder sendUserNames = new StringBuilder();
-	    DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(Subscriber.class).add(PropertyFactoryUtil.forName("subscriberIndex").in(data));
+	    DynamicQuery query1 = SubscriberLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("subscriberIndex").in(data));
 		List selectedUsers = SubscriberLocalServiceUtil.dynamicQuery(query1);
 	    for (Object obj : selectedUsers)
 	    {

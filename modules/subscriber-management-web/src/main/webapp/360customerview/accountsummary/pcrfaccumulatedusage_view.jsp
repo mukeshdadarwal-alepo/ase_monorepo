@@ -4,38 +4,38 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
 	String subscriberId = subscriber.getSubscriberId();
 
-	PortletURL accumulatedUsageURL = renderResponse.createActionURL();
-	accumulatedUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL accumulatedUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	accumulatedUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	accumulatedUsageURL.setParameter("CMD", "getAccumulatedUsage");
 	accumulatedUsageURL.setParameter("callMethod", "getLimits");
 	
-	PortletURL sharedLimitUsageURL = renderResponse.createActionURL();
-	sharedLimitUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL sharedLimitUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	sharedLimitUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	sharedLimitUsageURL.setParameter("CMD", "getSharedUsage");
 	sharedLimitUsageURL.setParameter("callMethod", "getSharedLimits");
 	
-	PortletURL dataPassUsageURL = renderResponse.createActionURL();
-	dataPassUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL dataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	dataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	dataPassUsageURL.setParameter("CMD", "getDatapasses");
 	dataPassUsageURL.setParameter("callMethod", "getDatapass");
 	
-	PortletURL applicationDataPassUsageURL = renderResponse.createActionURL();
-	applicationDataPassUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL applicationDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	applicationDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	applicationDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	applicationDataPassUsageURL.setParameter("callMethod", "getApplicationDatapass");
 	
-	PortletURL roamingDataPassUsageURL = renderResponse.createActionURL();
-	roamingDataPassUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL roamingDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	roamingDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	roamingDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	roamingDataPassUsageURL.setParameter("callMethod", "getRoamingDatapass");
 	
-	PortletURL creditLineUsageURL = renderResponse.createActionURL();
-	creditLineUsageURL.setParameter("struts_action", "/ase/pcrfaccumulatedusage_action");
+	PortletURL creditLineUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	creditLineUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
 	creditLineUsageURL.setParameter("CMD", "getDatapasses");
 	creditLineUsageURL.setParameter("callMethod", "getCreditLineData");
 	
-	PortletURL dataAdjustmentURL = renderResponse.createRenderURL();
-    	dataAdjustmentURL.setParameter("struts_action", "/ase/bankcrdb_action");
+	PortletURL dataAdjustmentURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    	dataAdjustmentURL.setParameter("mvcPath", "/ase/bankcrdb_action");
     	dataAdjustmentURL.setParameter("CMD", "dataadjustform");
     	dataAdjustmentURL.setParameter("subscriberId", subscriberId);
     	dataAdjustmentURL.setParameter("accumulatorType", "accumulatorTypeValue");
@@ -46,12 +46,12 @@
    	String dataByteConversion = SystemConfigurationsLocalServiceUtil.get("dataByteConversion", "1024");
 %>	
 	
-<link href="<%=ctxPath%>/html/js/nvd3/build/nv.d3.css" rel="stylesheet" type="text/css">
-<script src="<%=ctxPath%>/html/js/nvd3/build/nv.d3.js"></script>
-<script src="<%=ctxPath%>/html/js/commonFunctions.js?date=<%=new Date() %>"></script>
-<script src="<%=ctxPath%>/html/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
-<script src="<%=ctxPath%>/html/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	
-<script src="<%=ctxPath%>/html/js/jsonDatapassDataParsing.js?date=<%=new Date() %>"></script>
+<link href="<%=ctxPath%>/js/nvd3/build/nv.d3.css" rel="stylesheet" type="text/css">
+<script src="<%=ctxPath%>/js/nvd3/build/nv.d3.js"></script>
+<script src="<%=ctxPath%>/js/commonFunctions.js?date=<%=new Date() %>"></script>
+<script src="<%=ctxPath%>/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
+<script src="<%=ctxPath%>/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	
+<script src="<%=ctxPath%>/js/jsonDatapassDataParsing.js?date=<%=new Date() %>"></script>
 <style type="text/css">
 .switch {
   position: relative;
@@ -155,7 +155,7 @@ input:checked + .slider:before {
 		url=url.replace('passIdValue',dataPassId);
 		url=url.replace('passNameValue',passName);
 		url=url.replace('remainderValue',remainder);
-		popup('<liferay-ui:message key="POST_BANK_CR_DB" />', url);
+		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url);
 		return url;
 	}
 	var monthChart;
@@ -265,7 +265,7 @@ input:checked + .slider:before {
 		$.ajax({
 			type: "POST",
 			dataType: "json",
-			//url: '/subscriber-management-5.2.3.1/html/js/Data.json',
+			//url: '/subscriber-management-5.2.3.1/js/Data.json',
 			url: '<%=sharedLimitUsageURL%>',
 			data: {"subscriberId":subscriberId},
 			success: function(json)
@@ -910,4 +910,3 @@ input:checked + .slider:before {
 		</div>
     </div>-->
 </fieldset>
-

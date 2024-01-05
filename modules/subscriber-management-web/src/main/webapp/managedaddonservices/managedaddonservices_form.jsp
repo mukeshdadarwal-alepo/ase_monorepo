@@ -1,28 +1,28 @@
 
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ServiceParametersLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServiceParameters"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="java.util.HashMap"%>
-<%@page import="java.util.HashSet"%>
-<%@page import="java.util.*"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
     Log logger = LogFactoryUtil.getLog("managedaddonservices_form_jsp");
-    PortletURL updateURL = renderResponse.createActionURL();
+    PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateURL.setParameter("CMD", "updateSubscriberService");
-    updateURL.setParameter("struts_action", "/ase/customerdetails_action");
+    updateURL.setParameter("mvcPath", "/ase/customerdetails_action");
     String serviceName = request.getParameter("Name");
     String serviceOptionName = request.getParameter("OptionName");
     String userIndex = (String) request.getParameter("userIndex");
@@ -66,7 +66,7 @@
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
 	
 	PortletURL url = new PortletURLImpl(request, inv, plidVal, PortletRequest.RENDER_PHASE);
-	url.setParameter("struts_action", "/ase/inventoryrepository_action");
+	url.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	url.setParameter("CMD", "popup");
 	url.setParameter("subscriberIndex", ""+userIndex);
 	url.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -78,7 +78,7 @@
 	boolean callingJSPFlag=false;
 %>
 
-<%@page import="com.alepo.product.customclass.Operations"%><script type="text/javascript">
+<script type="text/javascript">
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-manageservice-fm', false, true);
 });
@@ -91,8 +91,8 @@ function onSuccessExecute(data){
 	<%}%> 
 	$('#savebutton').hide();	
 	$('#reload-account-summary').click();
-	oTableManageAddonServices.fnDraw(true);
-	oTableAddonServices.fnDraw(true);	
+	oTableManageAddonServices.draw(true);
+	oTableAddonServices.draw(true);	
 	
 }
 

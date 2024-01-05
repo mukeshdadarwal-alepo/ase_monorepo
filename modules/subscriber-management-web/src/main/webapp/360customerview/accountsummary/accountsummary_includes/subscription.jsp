@@ -1,4 +1,4 @@
-<%@page import="java.util.Map"%>
+
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <%@include file="banktypes.js.jsp" %>
 
@@ -268,7 +268,7 @@
 								<c:if test="${not empty sd.parameters}" >
 									<alepo-core:span dependson="updateService">
 									<a href="javascript: void(0);" style="color:#0080C0" onclick='modalPopup("Update Service","<liferay-portlet:renderURL  windowState='exclusive' >
-										<liferay-portlet:param name='struts_action' value='/ase/managedaddonservices_action' />
+										<liferay-portlet:param name='mvcPath' value='/ase/managedaddonservices_action' />
 										<liferay-portlet:param name='userId' value="${cusPojo.subscriber.subscriberId}"/>
 										<liferay-portlet:param name='from360' value='from360'/>
 										<liferay-portlet:param name='OptionName' value='${sd.sOption.serviceOptionName }'/>
@@ -284,7 +284,7 @@
 								&nbsp;
 								<c:if test="${sd.sOption.purchaseOption ne 0}" >
 									<a href="javascript: void(0);" style="color:#0080C0" style="padding-left: 10px;" onclick='modalPopup("CancelService","<liferay-portlet:renderURL  windowState='exclusive'  >
-										<liferay-portlet:param name='struts_action' value='/ase/managedaddonservices_action' />
+										<liferay-portlet:param name='mvcPath' value='/ase/managedaddonservices_action' />
 										<liferay-portlet:param name='userId' value="${cusPojo.subscriber.subscriberId}"/>
 										<liferay-portlet:param name='from360' value='from360'/>
 										<liferay-portlet:param name='OptionName' value='${sd.sOption.serviceOptionName }'/>

@@ -1,13 +1,13 @@
-<%@page import="javax.portlet.PortletURL"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.model.Layout"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 <% 
@@ -17,35 +17,35 @@
 	String pNameADD = "addcustomerwizard_WAR_subscribermanagement5231";
 	PortletURL addURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addURLwizard.setWindowState(WindowState.NORMAL);
-	addURLwizard.setParameter("struts_action", "/ase/addcustomerwizard_action");
+	addURLwizard.setParameter("mvcPath", "/ase/addcustomerwizard_action");
 	addURLwizard.setParameter("CMD", "view");
 	
 	PortletURL addSubscriptionsURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard .setWindowState(WindowState.NORMAL);
-	addSubscriptionsURLwizard .setParameter("struts_action", "/ase/addcustomerwizard_action");
+	addSubscriptionsURLwizard .setParameter("mvcPath", "/ase/addcustomerwizard_action");
 	addSubscriptionsURLwizard .setParameter("CMD", "subscriptionview");
 		
 	String strutsPath = "/ase/subscriberdetails_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deleteSubscriber");	
 
-	PortletURL portletURL = renderResponse.createActionURL();
-	portletURL.setParameter("struts_action","/ase/subscriberdetails_action");
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	portletURL.setParameter("mvcPath","/ase/subscriberdetails_action");
 	portletURL.setParameter("CMD","search");
 	
-	PortletURL renderURLajx1 = renderResponse.createRenderURL();
+	PortletURL renderURLajx1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURLajx1.setWindowState(LiferayWindowState.EXCLUSIVE);
-	renderURLajx1.setParameter("struts_action", "/ase/subscriberdetails_action");
+	renderURLajx1.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	renderURLajx1.setParameter("CMD", "searchlist");
 	renderURLajx1.setParameter("AJAX_CMD", "setSession");
 	String checkBox1 = "<input type='checkbox' name='" + plns + "check' onClick='" + plns + "checkAll(this);'/>";
 	
-	renderURL.setParameter("struts_action", strutsPath);
+	renderURL.setParameter("mvcPath", strutsPath);
  	renderURL.setParameter("recId", "recId_value");  
  	renderURL.setParameter("CMD", "viewpage"); 
  	
-	PortletURL renderURL3 = renderResponse.createRenderURL();
-	renderURL3.setParameter("struts_action", "/ase/home_action");
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL3.setParameter("mvcPath", "/ase/home_action");
 	//renderURL3.setParameter("CMD","approve");
 	
 	int countColumn =0;
@@ -63,43 +63,43 @@
 		}
 	}
 	
-	PortletURL emailUrl = renderResponse.createRenderURL(); 
-	emailUrl.setParameter("struts_action", "/ase/processSmsEmail_action"); 
+	PortletURL emailUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+	emailUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
 	emailUrl.setParameter("CMD", "sendemail");
 	emailUrl.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL smsUrl = renderResponse.createRenderURL(); 
-	smsUrl.setParameter("struts_action", "/ase/processSmsEmail_action"); 
+	PortletURL smsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+	smsUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
 	smsUrl.setParameter("CMD", "sendpassword");
 	smsUrl.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL reindexUrl = renderResponse.createActionURL(); 
-	reindexUrl.setParameter("struts_action", "/ase/subscriberdetails_action"); 
+	PortletURL reindexUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
+	reindexUrl.setParameter("mvcPath", "/ase/subscriberdetails_action"); 
 	reindexUrl.setParameter("CMD", "reindexEntity");
 	reindexUrl.setParameter("ENTITY", Subscriber.class.getName());
 	
-	PortletURL openDeletePopup = renderResponse.createRenderURL();
-	openDeletePopup.setParameter("struts_action", "/ase/customerdetailsdelete_action");
+	PortletURL openDeletePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openDeletePopup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openDeletePopup.setParameter("CMD", "OpenDeletePopup"); 
 	openDeletePopup.setWindowState(LiferayWindowState.EXCLUSIVE);
 	//openDeletePopup.setParameter("recId", recId);
 	
-	PortletURL addURL = renderResponse.createRenderURL();
-	addURL.setParameter("struts_action", "/ase/subscriberdetails_action");
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	addURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	addURL.setParameter("CMD", "form");
 	
-	PortletURL whatsappUrl = renderResponse.createRenderURL(); 
-	whatsappUrl.setParameter("struts_action", "/ase/processWhatsapp_action"); 
+	PortletURL whatsappUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+	whatsappUrl.setParameter("mvcPath", "/ase/processWhatsapp_action"); 
 	whatsappUrl.setParameter("CMD", "sendwhatsapp");
 	whatsappUrl.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL subscribertagsURL = renderResponse.createRenderURL(); 
-	subscribertagsURL.setParameter("struts_action", "/ase/subscribertags_action"); 
+	PortletURL subscribertagsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+	subscribertagsURL.setParameter("mvcPath", "/ase/subscribertags_action"); 
 	subscribertagsURL.setParameter("CMD", "subscribertags");
 	subscribertagsURL.setWindowState(LiferayWindowState.POP_UP);
 	
   	StringBuilder getInputParam = new StringBuilder(); 
-  	getInputParam.append(renderResponse.createResourceURL()+"&");
+  	getInputParam.append(PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE)+"&");
   	getInputParam.append("iDisplayLength=1&");
   	getInputParam.append("modelClass="+SubscriberDetail.class.getName()+"&");    
   	getInputParam.append("sColumns=userIndex&");    
@@ -108,7 +108,7 @@
 	Map<String,String> userCategoryMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","UserCategory");
 %>
 
-<script type="text/javascript" src="<%=ctxPath %>/html/js/ckeditor/ckeditor.js?t=122"></script>
+<script type="text/javascript" src="<%=ctxPath %>/js/ckeditor/ckeditor.js?t=122"></script>
 <script type="text/javascript">
 	function getTable(userIndex){
 	  var str ="";
@@ -195,12 +195,12 @@
 								
 								{"sName" : "table.users.userId", "bVisible": true, "bSortable": true,  "aTargets": [0],
 									"fnRender": function ( oObj ) {
-										return renderURL(oObj.aData[0], oObj.aData[7]) ;
+										return renderURL(row[0], row[7]) ;
 									}
 								},
 								{"sName" : "table.UserDetails.firstName", "bVisible": true, "bSortable": true ,"aTargets": [ 1 ],
 									"fnRender": function ( oObj ) {
-										return (oObj.aData[1] + " " + oObj.aData[2]) ;
+										return (row[1] + " " + row[2]) ;
 									}
 								},
 								{"sName" : "table.UserDetails.lastName", "bVisible": false, "bSortable": true,  "aTargets": [2]},
@@ -213,12 +213,12 @@
 								},
 								{"sName" : "[d]table.Users.ExpiryDate" ,"bVisible": true, "bSortable": true,  "aTargets": [5],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[5]);
+		                				return toDateTimeFormat(row[5]);
 									}
 								},
 								{"sName" : "[d]table.users.lastModify" ,"bVisible": true, "bSortable": true,  "aTargets": [6],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[6]);
+		                				return toDateTimeFormat(row[6]);
 									}
 								},
 				                {"sName" : "table.users.userIndex", "bVisible": false, "bSortable": true,  "aTargets": [7]}
@@ -253,7 +253,7 @@
 		String pName = "customerview_WAR_subscribermanagement5231";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 	%>
@@ -348,8 +348,8 @@
 			"aoColumnDefs": [
 								{"sName" : "details",  "bSortable": false, 
 										"fnRender": function ( oObj ) {
-											var temp = oObj.aData[8];
-											if((oObj.aData[9]+"")!="1" ){
+											var temp = row[8];
+											if((row[9]+"")!="1" ){
 												// not a mbr user need not t show childMbr
 												return "";
 											}
@@ -358,26 +358,26 @@
 									},
 								{"sName" : "table.users.userId", "bVisible": true, "bSortable": true,  "aTargets": [1],
 									"fnRender": function ( oObj ) {
-										return renderURL(oObj.aData[1], oObj.aData[8]) ;
+										return renderURL(row[1], row[8]) ;
 									}
 								},
 								{"sName" : "table.UserDetails.firstName", "bVisible": true, "bSortable": true ,"aTargets": [ 2 ],
 									"fnRender": function ( oObj ) {
-										return (oObj.aData[2] + " " + oObj.aData[3]) ;
+										return (row[2] + " " + row[3]) ;
 									}
 								},
 								{"sName" : "table.UserDetails.lastName", "bVisible": false, "bSortable": true,  "aTargets": [3]},
 								{"sName" : "table.UserDetails.usercategory", "bVisible": false, "bSortable": true,  "aTargets": [4],
                                     "fnRender": function ( oObj ) {
-										if(oObj.aData[4] == "2"){
+										if(row[4] == "2"){
 											return "<%=userCategoryMap.get(String.valueOf("2"))%>";
-										} else if(oObj.aData[4] == "3"){
+										} else if(row[4] == "3"){
 											return "<%=userCategoryMap.get(String.valueOf("3"))%>";
-										} else if(oObj.aData[4] == "4"){
+										} else if(row[4] == "4"){
 											return "<%=userCategoryMap.get(String.valueOf("4"))%>";
-										} else if(oObj.aData[4] == "5"){
+										} else if(row[4] == "5"){
 											return "<%=userCategoryMap.get(String.valueOf("5"))%>";
-										} else if(oObj.aData[4] == "6"){
+										} else if(row[4] == "6"){
 											return "<%=userCategoryMap.get(String.valueOf("6"))%>";
 										} else{
 											return "<%=userCategoryMap.get(String.valueOf("1"))%>";
@@ -392,7 +392,7 @@
 								},
 								{"sName" : "[d]table.users.lastModify" ,"bVisible": true, "bSortable": true,  "aTargets": [7],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[6]);
+		                				return toDateTimeFormat(row[6]);
 									}
 								},
 								{"sName" : "table.users.userIndex", "bVisible": false, "bSortable": true,  "aTargets": [8]},
@@ -400,7 +400,7 @@
 								{"sName" : "table.userDetails.company", "bVisible": false, "bSortable": true,  "aTargets": [10]},
 				                {"sName" : "checkBox" , "bSortable": false, "aTargets": [11],
                                     "fnRender": function ( oObj ) {
-				                		return '<input type="checkbox" name="<portlet:namespace/>deleteItem"' +  ' value="'+ oObj.aData[8] + '"' + ' onClick="<portlet:namespace/>checkAllRev();" />';
+				                		return '<input type="checkbox" name="<portlet:namespace/>deleteItem"' +  ' value="'+ row[8] + '"' + ' onClick="<portlet:namespace/>checkAllRev();" />';
 									}
 								}
 				                
@@ -499,7 +499,7 @@
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= emailUrl %>' + '&' + '<%=plns%>' + 'userIndex=' + userIndex + '&' + 'isFromCustomerList=true'+ '&' + 'isMultipleSelected='+ isMultipleSelected;
 		    //var w = window.open(url, '','height=550,width=600,toolbar=0,resizable=0,scrollbars=1'); 
-			popup('Send Email', url, 550, 600); 
+			modalPopup('Send Email', url, 550, 600); 
 		    //w.focus();
 		}		
 	}
@@ -521,7 +521,7 @@
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= smsUrl %>' + '&' + '<%=plns%>' + 'userIndex=' + userIndex + '&' + 'isFromCustomerList=true'+ '&' + 'isMultipleSelected='+ isMultipleSelected;
 		    //var w = window.open(url, '','height=250,width=300,toolbar=0,resizable=0,scrollbars=1'); 
-		    popup('Send SMS', url, 320, 300);
+		    modalPopup('Send SMS', url, 320, 300);
 		    //w.focus();
 		}		
 	}

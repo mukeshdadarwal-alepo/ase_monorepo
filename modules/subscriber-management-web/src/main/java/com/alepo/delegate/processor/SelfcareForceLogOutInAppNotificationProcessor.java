@@ -1,15 +1,18 @@
 package com.alepo.delegate.processor;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class SelfcareForceLogOutInAppNotificationProcessor extends RequestProcessorAbstract
 {
 	/** The logger */

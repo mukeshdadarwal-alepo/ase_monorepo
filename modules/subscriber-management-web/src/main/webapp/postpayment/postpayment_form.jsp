@@ -1,29 +1,29 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false" />
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.plugin.PluginPackageUtil"%>
-<%@page import="com.liferay.portal.kernel.plugin.PluginPackage"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.security.auth.UserObjectThreadLocal"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.alepo.product.ase.model.Payments"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.service.PaymentsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_ase5231");
@@ -34,7 +34,7 @@
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
 	long productIndex = users.getProductIndex();
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	Map<Integer, Map<String, String[]>> valueMap = new HashMap<Integer, Map<String, String[]>>();
 	Map<String, String[]> operationMap = new HashMap<String, String[]>();
 	Map<String, String[]> parameterMap = new HashMap<String, String[]>();
@@ -66,8 +66,8 @@
 	Date todayDate = new Date();
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
-    ResourceURL downloadResource = renderResponse.createResourceURL();
-  	downloadResource.setParameter("struts_action", "/ase/postpayment_action");
+    ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -120,28 +120,28 @@
 	if(!isPrepaidUser)
 		isAgingFeatureEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", ""));
 	
-	actionURL.setParameter("struts_action", "/ase/postpayment_action");
+	actionURL.setParameter("mvcPath", "/ase/postpayment_action");
 	actionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL currencyExchangeRateURL = renderResponse.createActionURL();
-	currencyExchangeRateURL.setParameter("struts_action", "/ase/postpayment_action");
+	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	currencyExchangeRateURL.setParameter("mvcPath", "/ase/postpayment_action");
 	currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
 		
-	PortletURL newManualRenewURL = renderResponse.createActionURL();
-	newManualRenewURL.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL newManualRenewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	newManualRenewURL.setParameter("mvcPath", "/ase/customerview_action");
 	newManualRenewURL.setParameter("subscriberId", userId);
 	newManualRenewURL.setParameter("CMD", "manualRenew");
 	newManualRenewURL.setParameter("operationComment", "Auto renew after post payment.");
 	
-	PortletURL newChangePlanURL = renderResponse.createRenderURL();
-	newChangePlanURL.setParameter("struts_action", "/ase/changeproductnow_action");
+	PortletURL newChangePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	newChangePlanURL.setParameter("mvcPath", "/ase/changeproductnow_action");
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
 	newChangePlanURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 
-	PortletURL paymentPromotionURL = renderResponse.createActionURL();
-	paymentPromotionURL.setParameter("struts_action", "/ase/postpayment_action");
+	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	paymentPromotionURL.setParameter("mvcPath", "/ase/postpayment_action");
 	paymentPromotionURL.setParameter("CMD", "getPaymentPromotion");
 	paymentPromotionURL.setParameter("paymentMethod", "PAYMENTMETHOD");
 	paymentPromotionURL.setParameter("transactionType", "TRANSACTIONTYPE");
@@ -152,7 +152,7 @@
 	request.setAttribute("paymentMethodMap", paymentMethodMap);
 	request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
 %>
-<script src="<%=ctxPath%>/html/js/commonFunctions.js"></script>
+<script src="<%=ctxPath%>/js/commonFunctions.js"></script>
 <style type="text/css">
 	.paymentPromotionLabel {
 		color:#00bb00;
@@ -287,7 +287,7 @@
 						}
 				<%	} %>
 				<%	if (isAgingFeatureEnabled) {	%>
-						oTablePaymetAllocation.fnDraw(true);
+						oTablePaymetAllocation.draw(true);
 				<%	}	%>
 				}
 				else
@@ -506,7 +506,7 @@
 	 function send_Email(pKey, ele) {
 			$.ajax({
 				type: 'POST',
-				url: '<%=ctxPath%>/html/quickPayment/payments_popup.jsp',
+				url: '<%=ctxPath%>/quickPayment/payments_popup.jsp',
 			//	async:   false,
 				dataType: 'json',
 				data: {"paymentIndex":pKey,"sendEmail":1,"userIndex":"<%=userIndex%>"},

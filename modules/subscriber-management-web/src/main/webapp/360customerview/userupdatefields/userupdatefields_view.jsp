@@ -1,6 +1,6 @@
-<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
-<%@page import="com.alepo.action.LanguageResourcesAction"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+
+
+
 <%@ include file="../../init.jsp"%>
 
 <%
@@ -10,7 +10,7 @@
     List<String> currentValue = Arrays.asList(GetterUtil.getString(detailsObj.getUserFieldsUpdateFor()).split(",")) ;
     
     String struts_path = "/ase/userupdatefields_action";
-	actionURL.setParameter("struts_action", struts_path);
+	actionURL.setParameter("mvcPath", struts_path);
 	actionURL.setParameter("CMD","edit");
 	actionURL.setParameter("userIndex",""+userIndex);
 	actionURL.setParameter("ENTITY",UserDetails.class.getName());

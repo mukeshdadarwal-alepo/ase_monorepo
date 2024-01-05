@@ -7,9 +7,9 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 import com.alepo.action.utils.ServiceUtil;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 
 
 // TODO: Auto-generated Javadoc
@@ -17,13 +17,13 @@ import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
  * The class SubscriberAction will be used to retrieve the list of subscriber and render
  * it on JSPs. It also converts the request parameters to API compatible parameters.
  */
-public class SubscriberAction extends GenericAction
+public class SubscriberAction extends GenericPortlet
 {
 
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(ActionRequest, PortletURL,
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL,
      * Class)
      */
     @Override
@@ -65,7 +65,7 @@ public class SubscriberAction extends GenericAction
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#overrideDeleteContext(DelegateContext, String)
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#overrideDeleteContext(DelegateContext, String)
      */
     @Override
     public void overrideDeleteContext(DelegateContext ctx, String primaryKey)

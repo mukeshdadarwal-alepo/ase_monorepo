@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
+
+
 
 <%
 	String recId1 = (String) request.getParameter("recId");
@@ -23,7 +23,6 @@
 	entityClass="" 
 	 addVisible="false" >
 </alepo-datatable:datatable>
-
 
 
 

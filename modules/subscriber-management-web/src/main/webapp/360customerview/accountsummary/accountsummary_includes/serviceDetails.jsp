@@ -1,61 +1,61 @@
-<%@page import="com.alepo.constants.SubscriberType"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="java.util.Date"%>
-<%@page import="java.util.Calendar"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page	import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.ServicesTransactions"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page	import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="java.util.HashMap"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.alepo.product.ase.model.CUG"%>
-<%@page import="com.alepo.product.ase.service.CUGLocalServiceUtil"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="com.liferay.portal.kernel.util.StringUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.PlanLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
-	PortletURL showxpiredServices = renderResponse.createRenderURL();
-	showxpiredServices.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL showxpiredServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	showxpiredServices.setParameter("mvcPath", "/ase/customerview_action");
 	showxpiredServices.setParameter("CMD", "ShowExpiredServices"); 
 	showxpiredServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 	showxpiredServices.setParameter("recId", recId);
 	
 	// url for cancle service
 	
-	PortletURL cancelServices = renderResponse.createRenderURL();
-	cancelServices.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL cancelServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cancelServices.setParameter("mvcPath", "/ase/customerview_action");
 	cancelServices.setParameter("CMD", "ShowCancleServices"); 
 	cancelServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 	cancelServices.setParameter("recId", recId);
 	
 	
-	PortletURL radiusTestUrl = renderResponse.createRenderURL();
-	radiusTestUrl.setParameter("struts_action", "/ase/extendexpirydateaction");
+	PortletURL radiusTestUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	radiusTestUrl.setParameter("mvcPath", "/ase/extendexpirydateaction");
 	radiusTestUrl.setParameter("CMD", "radiustest");
 	radiusTestUrl.setParameter("recId", recId);
 	radiusTestUrl.setWindowState(LiferayWindowState.POP_UP);
@@ -92,16 +92,16 @@
     long serviceTransactionIndex = 0;
     String sTransIndex = "0";
     
-    PortletURL renderURL11 = renderResponse.createRenderURL();
-    renderURL11.setParameter("struts_action", "/ase/extendexpirydateaction");
+    PortletURL renderURL11 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURL11.setParameter("mvcPath", "/ase/extendexpirydateaction");
     renderURL11.setParameter("CMD", "extendsms");
     renderURL11.setWindowState(LiferayWindowState.POP_UP);
     renderURL11.setParameter("recId", recId);
     renderURL11.setParameter("smsQuota", smsQuota);
     renderURL11.setParameter("serviceTransactionIndex", sTransIndex);
     
-    PortletURL updateVolumeQuota = renderResponse.createRenderURL();
-    updateVolumeQuota.setParameter("struts_action", "/ase/extendexpirydateaction");
+    PortletURL updateVolumeQuota = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    updateVolumeQuota.setParameter("mvcPath", "/ase/extendexpirydateaction");
     updateVolumeQuota.setParameter("CMD", "updateVolumeQuota");
     updateVolumeQuota.setWindowState(LiferayWindowState.POP_UP);
     updateVolumeQuota.setParameter("recId", recId);
@@ -109,8 +109,8 @@
     //updateVolumeQuota.setParameter("serviceTransactionIndex", sTransIndex);
     
     String userId11 = subscriber.getSubscriberId();
-    PortletURL renderURL10 = renderResponse.createRenderURL();
-    renderURL10.setParameter("struts_action", "/ase/extendexpirydateaction");
+    PortletURL renderURL10 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURL10.setParameter("mvcPath", "/ase/extendexpirydateaction");
     renderURL10.setParameter("CMD", "changeplan");
     renderURL10.setWindowState(LiferayWindowState.POP_UP);
     if(userSpeed != null){
@@ -120,20 +120,20 @@
     renderURL10.setParameter("UserId", userId11);
     renderURL10.setParameter("SpeedChangeRestrictedTime", restrictedTimeForSpeedChange);
     
-    PortletURL renderURLPrepayCardRefillHistory = renderResponse.createRenderURL();
-    renderURLPrepayCardRefillHistory.setParameter("struts_action", "/ase/extendexpirydateaction");
+    PortletURL renderURLPrepayCardRefillHistory = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURLPrepayCardRefillHistory.setParameter("mvcPath", "/ase/extendexpirydateaction");
     renderURLPrepayCardRefillHistory.setParameter("CMD", "prepayCardRefillHistory");
     renderURLPrepayCardRefillHistory.setWindowState(LiferayWindowState.POP_UP);
     renderURLPrepayCardRefillHistory.setParameter("UserIndex", recId);
 	
-	PortletURL viewPromotionalOffersUrl = renderResponse.createRenderURL();
+	PortletURL viewPromotionalOffersUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewPromotionalOffersUrl.setParameter("userIndex",recId);
-	viewPromotionalOffersUrl.setParameter("struts_action","/ase/promotions_view");
+	viewPromotionalOffersUrl.setParameter("mvcPath","/ase/promotions_view");
 	viewPromotionalOffersUrl.setParameter("CMD","view");
 	viewPromotionalOffersUrl.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL contactInformationChange = renderResponse.createRenderURL();
-	contactInformationChange.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL contactInformationChange = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	contactInformationChange.setParameter("mvcPath", "/ase/customerview_action");
 	contactInformationChange.setParameter("CMD", "ContactInformationEdit"); 
 	contactInformationChange.setWindowState(LiferayWindowState.EXCLUSIVE);
 	contactInformationChange.setParameter("recId", recId);
@@ -149,7 +149,7 @@
 	        alert(errorMessage);   
 	        return false;
 		}
-		popup('<liferay-ui:message key="BASE_PROFILE" />', '<%=renderURL10.toString()%>', '600', '500');
+		modalPopup('<liferay-ui:message key="BASE_PROFILE" />', '<%=renderURL10.toString()%>', '600', '500');
 		return true;
 	}
 	
@@ -174,7 +174,7 @@
 		<tr>
 			<td width="30%"></td>
 			<td width="70%" class="link">
-			<%DynamicQuery queryTochecKAccountSatus=DynamicQueryFactoryUtil.forClass(Subscriber.class).add(PropertyFactoryUtil.forName("subscriberIndex").eq(Long.parseLong(recId)));
+			<%DynamicQuery queryTochecKAccountSatus=SubscriberLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("subscriberIndex").eq(Long.parseLong(recId)));
 			 List<Object> valueOfaccountStatus=SubscriberLocalServiceUtil.dynamicQuery(queryTochecKAccountSatus);
 			 int accountStatus=0;
 			 for(Object obj:valueOfaccountStatus){
@@ -197,7 +197,7 @@
 			    <liferay-ui:message key="CHANGE_PRODUCT" /> 
 				<a href="javascript: void(0);"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
 					portletName="customerview_WAR_subscribermanagement5231">
-     					<liferay-portlet:param name="struts_action" value="/ase/changeproductnow_action" />
+     					<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
 						<liferay-portlet:param name="subscriberIndex" value="<%=recId%>"/> 
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex) %>"/>
 						<liferay-portlet:param name="CMD" value="changeproductnow"/>
@@ -209,7 +209,7 @@
 				/
 				<a href="javascript: void(0);" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
 					portletName="customerview_WAR_subscribermanagement5231">
-	     				<liferay-portlet:param name="struts_action" value="/ase/changeproductendofperiod_action" />
+	     				<liferay-portlet:param name="mvcPath" value="/ase/changeproductendofperiod_action" />
 						<liferay-portlet:param name="userIndex" value="<%=recId%>"/>
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex)%>"/>
 						<liferay-portlet:param name="CMD" value="eopform"/>
@@ -223,7 +223,7 @@
 		<!-- 
 		<tr>
 			<td ><label><liferay-ui:message key="PROMOTIONAL_OFFER"/></label></td>
-			<td  ><a href="javascript: void(0);" class="promotionalOffer" onClick="popup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
+			<td  ><a href="javascript: void(0);" class="promotionalOffer" onClick="modalPopup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
 		</tr>
 		
 		 -->
@@ -236,13 +236,13 @@
 				boolean cugDisplayFlag = false;
 				long ratePlanPLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), ratePlanPortlet);
 				PortletURL cugURL = PortletURLFactoryUtil.create(httpRequestt ,ratePlanPortlet, ratePlanPLID ,PortletRequest.RENDER_PHASE);
-				cugURL.setParameter("struts_action","/ase/cug_action");
+				cugURL.setParameter("mvcPath","/ase/cug_action");
 				cugURL.setParameter("CMD", "edit");
 				cugURL.setParameter("from360", "from360");
 				cugURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     
-				PortletURL plpURL = renderResponse.createRenderURL();
-			    plpURL.setParameter("struts_action", "/ase/extendexpirydateaction");
+				PortletURL plpURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+			    plpURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
 			    plpURL.setParameter("CMD", "plplist");
 			    plpURL.setParameter("recId", recId);
 			    plpURL.setWindowState(LiferayWindowState.POP_UP);
@@ -255,7 +255,7 @@
 						
 					for(String str:ratingTokensArray){
 						if(str.contains("CUG=")){
-							DynamicQuery ratePlans = DynamicQueryFactoryUtil.forClass(CUG.class).add(
+							DynamicQuery ratePlans = CUGLocalServiceUtil.dynamicQuery().add(
 									            PropertyFactoryUtil.forName("cugId").eq(str.substring(4)));
 		    				List<Object> cugIndexList = CUGLocalServiceUtil.dynamicQuery(ratePlans);
 							if(cugIndexList.size() > 0) {
@@ -295,7 +295,7 @@
 		</tr>
 		<tr>
 			<td colspan="4">
-				<%@ include file="/html/360customerview/accountsummary/accountsummary_includes/usersServices.jsp"%>
+				<%@ include file="/360customerview/accountsummary/accountsummary_includes/usersServices.jsp"%>
 			</td>
 		</tr>		
 		<tr>

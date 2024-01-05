@@ -1,8 +1,8 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<jsp:directive.page import="com.liferay.portal.SystemException" />
-<jsp:directive.page isELIgnored="false" />
+
+
+
+
 
 <script type="text/javascript">
 
@@ -13,7 +13,7 @@
 	var billTestTargetMap = new Map();
 	<%
 	
-	actionURL.setParameter("struts_action", "/ase/billtesttarget_import");
+	actionURL.setParameter("mvcPath", "/ase/billtesttarget_import");
 	actionURL.setParameter("CMD", "importUserList");
 	List<BillTestTarget> billTestTargetList = null;
 	

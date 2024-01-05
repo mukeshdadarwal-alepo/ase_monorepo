@@ -1,9 +1,9 @@
-<%@page import="java.text.DateFormat"%>
-<%@page import="com.liferay.portal.model.Layout"%>
-<%@page import="java.io.File"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<jsp:directive.page isELIgnored="false"/>
+
+
+
+
+
+
 
 <%
 String dir="documents"+File.separator;
@@ -15,14 +15,14 @@ request.setAttribute("dir", dir);
 %>
 
 <liferay-portlet:renderURL windowState="exclusive" varImpl="uploadPhoto">
-				<portlet:param name="struts_action" value="/ase/openPageOn360Action" />
+				<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="uploadPhoto" value="uploadPhoto" />
 				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 			</liferay-portlet:renderURL>
 			
 <liferay-portlet:resourceURL  varImpl="downloadPhoto">
-				<portlet:param name="struts_action" value="/ase/openPageOn360Action" />
+				<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 				<portlet:param name="dir" value="${dir}${cusPojo.subscriber.subscriberId}" />
 				<portlet:param name="downloadRequest" value="downloadRequest" />
 				<portlet:param name="fileName" value="${cusPojo.profilePicDocument.filePathForBrowserDisplay}" />

@@ -1,14 +1,14 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <%@include file="../init.jsp"%>
-<jsp:directive.page import= "java.time.temporal.ChronoUnit"/>
-<jsp:directive.page import= "org.apache.commons.lang.time.DateUtils"/>
-<jsp:directive.page import= "com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import= "org.apache.commons.lang.StringUtils"/>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
+
+
+
+
+
 
 <%
 	String strutsPath = "/ase/subscriberdetails_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "WhatsappBroadcastMessage");
 	
 	String mobileNoString="";

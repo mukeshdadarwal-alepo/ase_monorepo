@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriber" %>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil" %>
+
+
+
 <%@ include file="../init.jsp"%>
 
 
 <%
-    actionURL.setParameter("struts_action", "/ase/processSms_action");
+    actionURL.setParameter("mvcPath", "/ase/processSms_action");
     actionURL.setParameter("CMD", "sendbulksms");
     actionURL.setParameter("ENTITY", Subscriber.class.getName());
     boolean isIndividualSMS = GetterUtil.getBoolean(request.getParameter("isFromCustomerList"));
@@ -21,7 +21,7 @@
             data[i] = Long.valueOf(users[i]);
         }
         StringBuilder sendUserNames = new StringBuilder();
-        DynamicQuery query1 = DynamicQueryFactoryUtil.forClass(Subscriber.class).add(
+        DynamicQuery query1 = SubscriberLocalServiceUtil.dynamicQuery().add(
                 PropertyFactoryUtil.forName("subscriberIndex").in(data));
         List selectedUsers = SubscriberLocalServiceUtil.dynamicQuery(query1);
         for (Object obj : selectedUsers)

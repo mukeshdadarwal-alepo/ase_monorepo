@@ -1,15 +1,15 @@
-<%@page import="com.fasterxml.jackson.databind.ObjectMapper"%>
+
 <%@ include file="../../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.product.ase.model.ChargePolicy"%>
-<%@page import="com.alepo.product.ase.service.ChargePolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.TaxTypes"%>
-<%@page import="com.alepo.product.ase.service.TaxTypesLocalServiceUtil"%>
+
+
+
+
+
 
 <%
 	String subscriberId=request.getParameter("subscriberId");
 	String strutsPath = "/ase/openPageOn360Action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "postCharge");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("subscriberId",subscriberId);

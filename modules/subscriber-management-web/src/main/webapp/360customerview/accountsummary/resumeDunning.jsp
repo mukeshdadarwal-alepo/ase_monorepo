@@ -2,7 +2,7 @@
 
 <%
 
-	actionURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	actionURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	actionURL.setParameter("CMD", "resumeDunning");
 	actionURL.setParameter("callMethod", "resumeDunning");
 	actionURL.setParameter("source", "CM");

@@ -1,15 +1,15 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.delegate.processor.voucher.ListOfferFacade"%>
-<%@page import="java.util.Map.Entry"%>
+
+
+
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
+
 
 <%
 	//Log logger_ = LogFactoryUtil.getLog(this.getClass());
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
 	String planIndex=ParamUtil.getString(request, "planIndex");
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	
@@ -18,8 +18,8 @@
 		actionURL.setParameter("affiliateId",affiliateName);
 	}
 	actionURL.setParameter("CMD", "refillAccountByOffer");
-	PortletURL fetchOnlinevoucher = renderResponse.createActionURL();
-	fetchOnlinevoucher.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL fetchOnlinevoucher = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	fetchOnlinevoucher.setParameter("mvcPath", "/ase/customerview_action");
 	fetchOnlinevoucher.setParameter("subscriberId", subscriberID);
 	fetchOnlinevoucher.setParameter("features", "money");
 	fetchOnlinevoucher.setParameter("CMD", "getPCOfferList");

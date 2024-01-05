@@ -1,22 +1,22 @@
 <html>
-	<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-	<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-	<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-	<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-	<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-	<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>	
-	<jsp:directive.page import="com.alepo.delegate.handler.DelegateContext"/>
-	<jsp:directive.page import="com.alepo.delegate.handler.DelegateHandler"/>
-	<jsp:directive.page import="com.alepo.delegate.handler.DelegateResponse"/>
-	<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.model.ServicesTransactions"/>
-    <jsp:directive.page import="com.alepo.product.ase.model.ServiceOptions"/>
-    <jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-    <jsp:directive.page import="com.alepo.constants.FeesTypeGLCodeConstant" />
-	<jsp:directive.page import="java.io.*"/>
+	
+	
+	
+	
+	
+		
+	
+	
+	
+	
+	
+	
+	
+	
+    
+    
+    
+	
 	<%@include file="../init.jsp"%>
 <%
     Log logger = LogFactoryUtil.getLog("com.alepo.contractServicelist_jsp");

@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
+
 <%@ include file="../../../init.jsp"%>
 <%
 	Log logger=LogFactoryUtil.getLog("cancelServicesListPopup.jsp");
@@ -51,12 +51,12 @@
 								{"sName" : "table.servicesTransactions.Item" , "bSortable": false,"aTargets": [7]},
 								{"sName" : "table.[d]servicestransactions.startdate" ,"bSortable": true,  "bVisible": true,"aTargets": [8],
 									"fnRender": function ( oObj ) {									
-		                				return toDateTimeFormat(oObj.aData[8]);
+		                				return toDateTimeFormat(row[8]);
 									}
 								},
 								{"sName" : "table.[d]servicestransactions.enddate" ,"bSortable": true,  "bVisible": true,"aTargets": [9],
 									"fnRender": function ( oObj ) {									
-		                				return toDateTimeFormat(oObj.aData[9]);
+		                				return toDateTimeFormat(row[9]);
 										}
 								}
 															

@@ -6,7 +6,7 @@ package com.alepo.product.ase.vo.helper;
 import java.io.Serializable;
 import java.util.Comparator;
 
-import com.alepo.delegate.vo.ServiceRequest;
+import com.alepo.se.crm.subscriber.delegate.vo.ServiceRequest;
 
 
 // TODO: Auto-generated Javadoc

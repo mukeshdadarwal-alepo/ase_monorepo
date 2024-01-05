@@ -1,12 +1,12 @@
-<%@page import="com.alepo.product.ase.utils.SubscriberIndexerHelper"%>
-<%@page import="com.liferay.portal.security.auth.UserObjectThreadLocal"%>
-<%@page import="com.liferay.portal.PortalException"%>
-<%@page import="com.liferay.portal.security.auth.CompanyThreadLocal"%>
-<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.dao.search.ResultRow"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
-<%@page import="com.alepo.product.ase.utils.SubscriberIndexer"%>
+
+
+
+
+
+
+
+
+
 
 <%
 /**
@@ -42,7 +42,7 @@
 %>
 
 <liferay-portlet:renderURL varImpl="searchURL">
-	<portlet:param name="struts_action" value="/ase/subscriberdetails_action" />
+	<portlet:param name="mvcPath" value="/ase/subscriberdetails_action" />
 	<portlet:param name="CMD" value="searchGlobal" />
 </liferay-portlet:renderURL>
 <form action="<%= searchURL %>" method="get" name="<portlet:namespace />fm" onSubmit="submitForm(this); return false;">
@@ -52,12 +52,12 @@
 <liferay-ui:tabs names="List" backURL="<%= redirect %>"/>
 
 <%
-	PortletURL portletURL = renderResponse.createRenderURL();
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
 	List<String> fileds = SubscriberIndexerHelper.getInstance().getConfiguredFields();
 	String[] searchColumns = SubscriberIndexerHelper.getSearchColumns();
 	
-	portletURL.setParameter("struts_action", "/ase/subscriberdetails_action");
+	portletURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	portletURL.setParameter("CMD", "searchGlobal");
 	portletURL.setParameter("redirect", redirect);
 	portletURL.setParameter("keywords", keywords);
@@ -142,7 +142,7 @@
 			String pName = "customerview_WAR_subscribermanagement5231";
 			PortletURL rowURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			rowURL.setWindowState(WindowState.NORMAL);
-			rowURL.setParameter("struts_action", "/ase/customerview_action");
+			rowURL.setParameter("mvcPath", "/ase/customerview_action");
 			rowURL.setParameter("redirect", currentURL);
 			rowURL.setParameter("CMD", "view");
 			rowURL.setParameter("userIndex", String.valueOf(entry.getSubscriberIndex()));

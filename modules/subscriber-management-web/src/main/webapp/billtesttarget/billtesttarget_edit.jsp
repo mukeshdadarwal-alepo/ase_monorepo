@@ -1,14 +1,14 @@
-<jsp:directive.page isELIgnored="false" />
+
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
-	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.BillTestUsers" />
+
 <jsp:directive.page
-	import="com.alepo.product.ase.service.BillTestTargetLocalServiceUtil" />
-<jsp:directive.page import="java.util.List" />
-<jsp:directive.page import="com.liferay.portal.SystemException" />
+	import="com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil" />
+
+
 
 <%
 long recId = Long.valueOf(request.getParameter("recId"));
@@ -19,7 +19,7 @@ BillTestTarget billTestTarget = BillTestTargetLocalServiceUtil.getBillTestTarget
 
 <liferay-portlet:renderURL windowState="exclusive"
 	varImpl="importTargetListURL">
-	<portlet:param name="struts_action" value="/ase/billtesttarget_view" />
+	<portlet:param name="mvcPath" value="/ase/billtesttarget_view" />
 	<portlet:param name="CMD" value="importtargetlist" />
 	<portlet:param name="command" value="replaceCommand" />
 	<portlet:param name="input" value="replacetargetListName" />
@@ -117,8 +117,10 @@ function checkAll(obj){
 				"
 	pushVariables="<%=pushVariables%>" queryId="testtargetcustomer.list"
 	languageKeyPrefix="TESTTARGETCUSTOMERS"
-	entityClass="<%=BillTestUsers.class.getName()%>" addVisible="false"
+	entityClass="<%=BillTestUsers.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" addVisible="false"
 	deleteVisible="true" deleteCMD="DeleteSubscribersFromTestBIllTarget"
 	hidddenColumnsIndex="0">
 </alepo-datatable:datatable>
-

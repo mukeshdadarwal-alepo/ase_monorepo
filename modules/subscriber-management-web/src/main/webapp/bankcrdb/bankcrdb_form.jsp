@@ -1,15 +1,15 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.alepo.product.ase.service.BankInstancesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.AffiliateAllowancesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.product.ase.model.BillsSections"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.model.AffiliateAllowances"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 
@@ -30,12 +30,12 @@
 	String identifierValue=ParamUtil.getString(request, "identifierValue");
 	boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
  
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	
 	
-	PortletURL actionURLajx = renderResponse.createActionURL();
+	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURLajx.setWindowState(LiferayWindowState.EXCLUSIVE);
-	actionURLajx.setParameter("struts_action", "/ase/bankcrdb_action");
+	actionURLajx.setParameter("mvcPath", "/ase/bankcrdb_action");
 	actionURLajx.setParameter("CMD", "ajaxcallaction");	
 
 	boolean isAffiliate = false;

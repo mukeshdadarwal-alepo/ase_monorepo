@@ -5,7 +5,7 @@
 	String serviceOptionName = ParamUtil.getString(request, "OptionName");
 	String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
 	String blockUnBlockMessage = "";
-	actionURL.setParameter("struts_action", "/ase/managedaddonservices_action");
+	actionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
 	if("block".equals(mode)){
 		
 		actionURL.setParameter("CMD","blockSubscriberService");
@@ -34,8 +34,8 @@
 	function onSuccessExecute(data){
 		$('.save-button').hide();
 		$('#reload-account-summary').click();
-		oTableManageAddonServices.fnDraw(true);
-		oTableAddonServices.fnDraw(true);
+		oTableManageAddonServices.draw(true);
+		oTableAddonServices.draw(true);
 	}	
 </script>
 

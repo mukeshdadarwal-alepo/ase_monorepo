@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <%@include file="../../init.jsp"%>
-<jsp:directive.page import= "java.time.temporal.ChronoUnit"/>
-<jsp:directive.page import= "org.apache.commons.lang.time.DateUtils"/>
-<jsp:directive.page import= "com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import= "org.apache.commons.lang.StringUtils"/>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
+
+
+
+
+
 
 <%
 	String recId = request.getParameter("recId");
@@ -17,24 +17,24 @@
 	}		
 	
 	
-	PortletURL proformaInvoice = renderResponse.createActionURL();
-	proformaInvoice.setParameter("struts_action", "/ase/proformainvoice_action");
+	PortletURL proformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	proformaInvoice.setParameter("mvcPath", "/ase/proformainvoice_action");
 	proformaInvoice.setParameter("CMD", "generateProformaInvoice");
 	proformaInvoice.setParameter("subscriberId", subscriberObj.getSubscriberId());
 	
-	PortletURL getGeneratedProformaInvoice = renderResponse.createActionURL();
-	getGeneratedProformaInvoice.setParameter("struts_action", "/ase/proformainvoice_action");
+	PortletURL getGeneratedProformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getGeneratedProformaInvoice.setParameter("mvcPath", "/ase/proformainvoice_action");
 	getGeneratedProformaInvoice.setParameter("CMD", "getProformaInvoice");
 	
-	ResourceURL downloadURL = renderResponse.createResourceURL();
-	downloadURL.setParameter("struts_action", "/ase/viewtestinvoices_view");
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");
 	downloadURL.setParameter("proformaInvoice","true");
 
 	
-	actionURL.setParameter("struts_action", "/ase/viewtestinvoices_view");
+	actionURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
 	actionURL.setParameter("CMD", "emailProformaInvoice");	
 	actionURL.setParameter("templateName","testinvoice.rptdesign");
 	actionURL.setParameter("testInvoice","true");

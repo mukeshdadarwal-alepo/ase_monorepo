@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <%@ include file="../init.jsp"%>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil"/>
+
 <%
     String strutsPath = "/ase/bankaccountdetails_action";
-            ResourceURL downloadURL = renderResponse.createResourceURL();
-            downloadURL.setParameter("struts_action", strutsPath);
+            ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+            downloadURL.setParameter("mvcPath", strutsPath);
             downloadURL.setParameter("CMD", "exportOperation");
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");

@@ -1,25 +1,25 @@
-<%@page import="com.alepo.product.ase.model.ServicesTransactions"%>
-<%@page import="com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Services"%>
-<%@page import="com.alepo.product.ase.service.ServicesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriptionIdentifier"%>
-<%@page import="java.util.List"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
 
-<%@page import="java.util.Map"%>
-<%@page import="java.util.HashMap"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%! Log logger=LogFactoryUtil.getLog("addonservicecontent.jsp"); %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 
 <%
 
@@ -263,14 +263,14 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			long plidServiceVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig5231");
 			PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
 			externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
-			externalSystemList.setParameter("struts_action","/ase/servicesparameters_action");
+			externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
 			externalSystemList.setParameter("CMD","externalSystemList");
 			
 			String pCUGName = "cug_WAR_ratingcharging5231";
 			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 			PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 			cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			cugListURL.setParameter("struts_action","/ase/cug_action");
+			cugListURL.setParameter("mvcPath","/ase/cug_action");
 			cugListURL.setParameter("showAddButton","false");
 			
 			
@@ -278,7 +278,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 			PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 			channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			channelListURL.setParameter("struts_action","/ase/servicesparameters_action");
+			channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 			channelListURL.setParameter("CMD","selectchannellist");
 		%>
 		<script type="text/javascript">

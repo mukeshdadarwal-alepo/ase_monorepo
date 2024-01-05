@@ -1,12 +1,12 @@
-<jsp:directive.page isELIgnored="false" />
+
 <jsp:directive.include file="../../../init.jsp" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log" />
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber" />
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberAccount" />
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil"/>
+
+
+
+
+
+
+
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
 </script>
 

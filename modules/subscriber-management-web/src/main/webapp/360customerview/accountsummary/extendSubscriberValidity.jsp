@@ -1,10 +1,10 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../init.jsp" />
 
 <%
 
-	PortletURL updateExpiryDateURL = renderResponse.createActionURL();
-	updateExpiryDateURL.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL updateExpiryDateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	updateExpiryDateURL.setParameter("mvcPath", "/ase/customerview_action");
 	updateExpiryDateURL.setParameter("CMD", "extendValidity");
 	updateExpiryDateURL.setParameter("ENTITY", Subscriber.class.getName());
 	String userId = "";

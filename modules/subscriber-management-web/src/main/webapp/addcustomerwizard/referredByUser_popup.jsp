@@ -1,7 +1,7 @@
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"/>
-<jsp:directive.page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
+
+
+
 <%
     int affIndex = 0;
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
@@ -39,15 +39,18 @@
     deleteVisible="false"
     languageKeyPrefix="users"
     entityClass="<%=Subscriber.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0,2,3"
 	addVisible="false"
 	beforecallbackfunction="pushAffiliateIndex"
 >
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="4">
-     return  oObj.aData[2] + " " + oObj.aData[3];
+     return  row[2] + " " + row[3];
     </fnrender>
 </alepo-datatable:datatable>	
 <input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">

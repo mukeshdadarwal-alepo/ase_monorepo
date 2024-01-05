@@ -1,17 +1,17 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 	<%
-	actionURL.setParameter("struts_action","/ase/quickPayment");
+	actionURL.setParameter("mvcPath","/ase/quickPayment");
 	actionURL.setParameter("CMD","postAmount");	
 	actionURL.setParameter("paymentMethod","0");
 	
-	PortletURL currencyExchangeRateURL = renderResponse.createActionURL();
-    currencyExchangeRateURL.setParameter("struts_action", "/ase/quickPayment");
+	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    currencyExchangeRateURL.setParameter("mvcPath", "/ase/quickPayment");
     currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
     String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
     String foreignCurrencyName = ConfUtil.getInstance().getKeyValue("Constants", "ForeignCurrencyName", "");
-    ResourceURL downloadResource = renderResponse.createResourceURL();
-  	downloadResource.setParameter("struts_action", "/ase/postpayment_action");
+    ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -195,5 +195,4 @@
 	</div>	
 	</div>			
 </form>			
-
 

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.wsrc.processor;
+package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import java.time.LocalDate;
 import java.time.Period;
@@ -13,32 +13,32 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.AffiliateHierarchy;
-import com.alepo.product.ase.model.Bills;
-import com.alepo.product.ase.model.Contract;
-import com.alepo.product.ase.model.FreezeRequests;
-import com.alepo.product.ase.model.Plan;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.SubscriberRewardPoint;
-import com.alepo.product.ase.service.AffiliateHierarchyLocalServiceUtil;
-import com.alepo.product.ase.service.BillsLocalServiceUtil;
-import com.alepo.product.ase.service.ContractLocalServiceUtil;
-import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentAllocationLocalServiceUtil;
-import com.alepo.product.ase.service.PlanLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.BasicErrorCodes;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.reseller.model.AffiliateHierarchy;
+import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.pc.model.Contract;
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
+import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
+import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.json.JSONArrayImpl;
 import com.liferay.portal.json.JSONObjectImpl;
 import com.liferay.portal.kernel.json.JSONArray;
@@ -52,6 +52,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
  * The class GetSubscriberInfoProcessor extends a request processor class which fetches
  * the subscriber information.
  */
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessor
 {
 
@@ -71,7 +74,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override

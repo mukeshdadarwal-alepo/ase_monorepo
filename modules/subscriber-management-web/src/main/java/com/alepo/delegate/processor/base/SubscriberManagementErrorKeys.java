@@ -1,13 +1,13 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.base;
+package com.alepo.se.workflow.processor.base;
 
 // TODO: Auto-generated Javadoc
 /**
  * The class SubscriberManagementErrorKeys provides information on subscriber management error codes along with the error messages.
  */
-public class SubscriberManagementErrorKeys extends BasicErrorCodes
+public interface SubscriberManagementErrorKeys extends BasicErrorCodes
 {
 
     /** The Constant KEY_INVALID_USER_TYPE. */

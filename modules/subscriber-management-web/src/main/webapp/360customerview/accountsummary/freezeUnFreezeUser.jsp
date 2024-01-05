@@ -1,7 +1,7 @@
 <%@ include file="../../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
+
+
+
 <%
 	String mode = (String) request.getParameter("mode");
     String subscriberId = request.getParameter("recId");
@@ -34,7 +34,7 @@
 		endFreezeDate =  AjaxHelper.formatDate(freezeRequests.getEndFreezeDate());
 	}
 	
-    actionURL.setParameter("struts_action", "/ase/customerview_action");
+    actionURL.setParameter("mvcPath", "/ase/customerview_action");
     actionURL.setParameter("subscriberId", subscriberId);
     actionURL.setParameter("subscriberIndex", subscriberIndex);
     actionURL.setParameter("ENTITY", FreezeRequests.class.getName());
@@ -108,7 +108,7 @@
     	$('#reload-account-summary').click();
     	$('#update-button').css('display','none');
     	$('#comment').hide();
-		oTableFreezeRequests.fnDraw(true);
+		oTableFreezeRequests.draw(true);
     }
     
     function checkConfirmation() 

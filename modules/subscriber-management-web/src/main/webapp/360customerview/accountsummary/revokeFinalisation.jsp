@@ -1,28 +1,28 @@
-	<%@page import="com.liferay.portlet.PortletURLImpl"%>
-	<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+	
+	
 	<%@include file="../../init.jsp"%>
-	<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-	<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-	<%@page import="com.liferay.portal.kernel.log.Log"%>
-	<%@page import="java.text.SimpleDateFormat"%>
-	<%@page import="org.apache.commons.lang.time.DateUtils"%>
-	<%@page import="org.apache.velocity.runtime.directive.Parse"%>
-	<jsp:directive.page import="javax.portlet.WindowState"/>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-	<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
+	
+	
+	
+	
+	
+	
+	
 
-	<jsp:directive.page isELIgnored="false"/>
-	<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-	<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-	<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-	<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-	<jsp:directive.page import="com.alepo.product.ase.model.SubscriberAccount" />
-	<jsp:directive.page import="com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil" />
-	<jsp:directive.page import="com.alepo.product.ase.service.OperationsHistoryLocalServiceUtil" />	
-	<jsp:directive.page import="com.alepo.product.ase.service.OperationsEventLocalServiceUtil" />	
-	<jsp:directive.page import="com.alepo.product.ase.model.OperationsHistoryModel" />
-	<jsp:directive.page import="com.alepo.action.RevokeEOPAction" />
+	
+
+	
+	
+	
+	
+	
+	
+	
+	
+		
+		
+	
+	
 	
 	<%
 		final Log logger = LogFactoryUtil.getLog("revokeFinalisation.jsp");
@@ -41,21 +41,21 @@
 		String pName = "viewinvoice_WAR_billing5231";
 		
 
-		PortletURL revokeFinalisation = renderResponse.createActionURL();
-		actionURL.setParameter("struts_action", "/ase/revokefinalize_action");
+		PortletURL revokeFinalisation = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+		actionURL.setParameter("mvcPath", "/ase/revokefinalize_action");
 		actionURL.setParameter("CMD", "revokeFinalizeEOP");
 		actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 
 		
-		PortletURL URLForEndFoPeriodFinalized = renderResponse.createActionURL();
-		URLForEndFoPeriodFinalized.setParameter("struts_action", "/ase/customerview_action");
+		PortletURL URLForEndFoPeriodFinalized = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+		URLForEndFoPeriodFinalized.setParameter("mvcPath", "/ase/customerview_action");
 		URLForEndFoPeriodFinalized.setParameter("CMD", "setForfinalizeSubscriberEOP"); 
 		URLForEndFoPeriodFinalized.setParameter("subscriberId", subscriber.getSubscriberId());
 		URLForEndFoPeriodFinalized.setParameter("ENTITY", SubscriberDetail.class.getName());
 
 		PortletURL viewInvoiceURL = new PortletURLImpl(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 		viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-		viewInvoiceURL.setParameter("struts_action", "/ase/viewinvoice_view");
+		viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
 		viewInvoiceURL.setParameter("userId", subscriber.getSubscriberId());
 		viewInvoiceURL.setParameter("userType", "1");
 		viewInvoiceURL.setParameter("from360", "from360");

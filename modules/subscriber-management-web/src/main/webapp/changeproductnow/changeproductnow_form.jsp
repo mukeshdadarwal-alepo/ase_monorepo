@@ -1,17 +1,17 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.product.ase.model.InstalmentCharge"%>
-<%@page import="com.alepo.product.ase.service.InstalmentChargeLocalServiceUtil"%>
-<%@page import="java.text.DecimalFormat"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	int SETUP_FEE_CHARGE_TYPE = 11;
@@ -20,14 +20,14 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(subscriberIndex));
 	SubscriberDetail objUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(subscriberIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
-	actionURL.setParameter("struts_action", "/ase/changeproductnow_action");
+	actionURL.setParameter("mvcPath", "/ase/changeproductnow_action");
 	actionURL.setParameter("CMD", "SwitchProduct");
 	actionURL.setParameter("switchType", "now");
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
 	
-	PortletURL renderServices=renderResponse.createRenderURL();
+	PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("struts_action","/ase/customerdetails_action");
+	renderServices.setParameter("mvcPath","/ase/customerdetails_action");
 	renderServices.setParameter("subscriberId",subscriber.getSubscriberId());
 	renderServices.setParameter("fromChangeProduct","true");
 	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -230,7 +230,7 @@
 	</form>
 	<div id="loadingdivcontent" style="display:none;">
 		<div class="loadingdiv" style="text-align:center">
-			<img src="<%=ctxPath%>/html/images/loading.gif" />
+			<img src="<%=ctxPath%>/images/loading.gif" />
 		</div>
 	</div>
 

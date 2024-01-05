@@ -1,13 +1,13 @@
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.utils.UIHelper"%>
-<%@page import="com.alepo.constants.ServiceState"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
     Log logger = LogFactoryUtil.getLog("canceladdonservices_form_jsp");
@@ -19,9 +19,9 @@
     SubscriptionIdentifier subscriptionIdentifier=SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifier(subscriptionIdentifierIndex);
     List<ServicesTransactions> serviceList=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex,0);
     
-    PortletURL updateSubscriptionURL = renderResponse.createActionURL();
+    PortletURL updateSubscriptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateSubscriptionURL.setParameter("CMD", "updateSubscription");
-    updateSubscriptionURL.setParameter("struts_action", "/ase/managedaddonservices_action");
+    updateSubscriptionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
     updateSubscriptionURL.setParameter("subscriptionIdentifierIndex",String.valueOf(subscriptionIdentifierIndex));
     updateSubscriptionURL.setParameter("subscriptionType",subscriptionType);
     updateSubscriptionURL.setParameter("subscriberId",subscriberId);
@@ -39,15 +39,15 @@ jQuery(document).ready(function() {
 function onSuccessExecute(data){
 	$('.save-button').hide();
 	$('#reload-account-summary').click();
-	oTableManageAddonServices.fnDraw(true);
-	oTableAddonServices.fnDraw(true);
+	oTableManageAddonServices.draw(true);
+	oTableAddonServices.draw(true);
 }
 
 </script>
 <style type="text/css">		
-@import "<%=ctxPath%>/html/css/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/wizard_custom.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/togglebutton.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
 .taglib-search-iterator td{
 	vertical-align: top;
 }

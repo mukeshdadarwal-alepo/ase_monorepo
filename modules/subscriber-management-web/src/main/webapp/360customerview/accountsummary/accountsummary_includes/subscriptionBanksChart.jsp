@@ -1,12 +1,12 @@
 
-<%@page import="javax.portlet.WindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
+
+
 <link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/jprogress.css">
 <script src="/wintersky-theme/javascript/ase/jprogress.js"></script>
 
 <%
 	
-	actionURL2.setParameter("struts_action","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath","/ase/customerview_action");
 	actionURL2.setParameter("CMD","getBanksBySubscriberIdentiferAndCategory");	
 	actionURL2.setParameter("subscriberIndex",String.valueOf(subscriberIndex));	
 	
@@ -74,7 +74,7 @@
 											html += '<td>Adjust ';
 											<%if(isShowable("bankadjust")) { %>
 												html += '<a href="javascript: void(0);"    class="bank_adjust" '
-												 + ' onclick=\'popup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> ';
+												 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> ';
 												<% } %>
 												//SER-8470 Validity adjustment link is not visible in CRM 360 view for any bank
 											<%if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
@@ -82,7 +82,7 @@
 											<% } %>
 											<%if(isShowable("validityadjust")) { %>
 												html += '<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_validity_adjust" '
-												 + ' onclick=\'popup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +data.bankName + '&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Validity</a> ';
+												 + ' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +data.bankName + '&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Validity</a> ';
 											<%}%>
 											html += '</td>';
 										<%}%>
@@ -91,7 +91,7 @@
 										<%if(isShowable("bankadjust")) { %>
 										html += '<td> Adjust '
 											 + '<a href="javascript: void(0);"    class="bank_adjust" '
-											 + ' onclick=\'popup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> '
+											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> '
 											 + '</td>';
 										<%}%>
 									}

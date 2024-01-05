@@ -1,17 +1,17 @@
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page isELIgnored="false"/>
+
+
 <link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/onclick_div.css">
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQuery" />
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil" />
-<jsp:directive.page import="java.util.List" />
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningLogs" />
-<jsp:directive.page import="com.alepo.product.ase.service.ProvisioningLogsLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil" />
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.OrderFactoryUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.ProvisioningLogs" />
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
+
+
+
+
+
+
+
+
+
+
+
 <%final Log log = LogFactoryUtil.getLog("offers_and_reports.jsp"); %>
 
 

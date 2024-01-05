@@ -1,5 +1,5 @@
-<jsp:directive.page  import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import= "org.apache.commons.collections.CollectionUtils"/>
+
+
 <%
 	Map<String, String> promotionalCodeMap = ConfUtil.getInstance().getKeyValues("[PromotionalCode]", "admin.conf");
 	String promotionalCodeRegistration= promotionalCodeMap.get("EnablePromotionalCodeRegistration");

@@ -1,16 +1,16 @@
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
+
+
+
 <%@include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.text.DecimalFormat"%>
+
+
+
+
+
+
+
+
+
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 <%
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
@@ -29,7 +29,7 @@
 	String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
 	PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	pUsersURL.setParameter("struts_action", "/ase/inventoryrepository_action");
+	pUsersURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	pUsersURL.setParameter("CMD", "popup");
 	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
 	
@@ -43,21 +43,21 @@
 	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	cugListURL.setParameter("struts_action","/ase/cug_action");
+	cugListURL.setParameter("mvcPath","/ase/cug_action");
 	cugListURL.setParameter("showAddButton","false");
 	
 	String pChannelName = "services_WAR_productcatalog5231";
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	channelListURL.setParameter("struts_action","/ase/servicesparameters_action");
+	channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	channelListURL.setParameter("CMD","selectchannellist");
 
 	String pChannelNames = "services_WAR_productcatalog5231";
 	long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL getChannelListURL = new PortletURLImpl(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
 	getChannelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	getChannelListURL.setParameter("struts_action","/ase/servicesparameters_action");
+	getChannelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getChannelListURL.setParameter("CMD","channellist");
 %>
 <script type="text/javascript">

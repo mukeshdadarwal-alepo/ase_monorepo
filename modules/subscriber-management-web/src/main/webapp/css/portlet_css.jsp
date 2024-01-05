@@ -1,1 +1,1 @@
-<link href="<%=ctxPath%>/html/css/custom.css" rel="stylesheet">
+<link href="<%=ctxPath%>/css/custom.css" rel="stylesheet">

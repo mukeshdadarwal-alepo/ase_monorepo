@@ -1,10 +1,10 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<jsp:directive.page import="com.liferay.portal.SystemException" />
-<jsp:directive.page isELIgnored="false" />
+
+
+
+
 <%
-	actionURL.setParameter("struts_action", "/ase/testbillrun_view");
+	actionURL.setParameter("mvcPath", "/ase/testbillrun_view");
 	actionURL.setParameter("CMD", "executeTestBill");
  %>
 <script type="text/javascript">

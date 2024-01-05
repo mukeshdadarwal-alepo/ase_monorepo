@@ -5,33 +5,33 @@
 <%
 	
 	String strutsPath = "/ase/customerdetails_action";
-	PortletURL viewUserURL = renderResponse.createRenderURL();
+	PortletURL viewUserURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewUserURL.setWindowState(LiferayWindowState.NORMAL);
-	viewUserURL.setParameter("struts_action", "/ase/customerview_action");
+	viewUserURL.setParameter("mvcPath", "/ase/customerview_action");
 	viewUserURL.setParameter("CMD", "view");
 
 	
-	PortletURL getUserHierarchy = renderResponse.createActionURL();
+	PortletURL getUserHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getUserHierarchy.setWindowState(LiferayWindowState.NORMAL);
-	getUserHierarchy.setParameter("struts_action", strutsPath);
+	getUserHierarchy.setParameter("mvcPath", strutsPath);
 	getUserHierarchy.setParameter("CMD", "getUserHierarchy");
 	String recId = (String) request.getParameter("recId");
 	
 	SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.findBySubscriberIndex(new Long(recId));
 	int level = subscriberHierarchy.getLevel();
 	
-	PortletURL loadChildren = renderResponse.createActionURL();
+	PortletURL loadChildren = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	loadChildren.setWindowState(LiferayWindowState.NORMAL);
-	loadChildren.setParameter("struts_action", strutsPath);
+	loadChildren.setParameter("mvcPath", strutsPath);
 	loadChildren.setParameter("CMD", "loadChildSubscribers");
 	
 %>
 <head>
-	<link rel="stylesheet" href="<%=ctxPath%>/html/css/tree/demo.css?t=<%=millis %>" type="text/css">
-	<link rel="stylesheet" href="<%=ctxPath%>/html/css/tree/zTreeStyle/zTreeStyle.css?t=<%=millis %>" type="text/css">
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.core.js?t=<%=millis %>"></script>
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.excheck.js?t=<%=millis %>"></script>
-	<script type="text/javascript" src="<%=ctxPath%>/html/js/tree/jquery.ztree.exedit.js?t=<%=millis %>"></script>
+	<link rel="stylesheet" href="<%=ctxPath%>/css/tree/demo.css?t=<%=millis %>" type="text/css">
+	<link rel="stylesheet" href="<%=ctxPath%>/css/tree/zTreeStyle/zTreeStyle.css?t=<%=millis %>" type="text/css">
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.core.js?t=<%=millis %>"></script>
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.excheck.js?t=<%=millis %>"></script>
+	<script type="text/javascript" src="<%=ctxPath%>/js/tree/jquery.ztree.exedit.js?t=<%=millis %>"></script>
 	<script type="text/javascript">
 	var currentLevel = <%=level%>
 	var treeObj;

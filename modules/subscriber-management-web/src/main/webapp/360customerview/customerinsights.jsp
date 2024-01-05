@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
+
+
 
 <%
 	String customerType;
@@ -39,7 +39,6 @@
 	<td width="5%"> </td>
 	<td width="95%"><iframe id="tablue-iframe" style="width:95%;height:1000px;border:none;" ></iframe> </td>
 </table>
-
 
 
 

@@ -1,14 +1,14 @@
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<%@page import="com.fasterxml.jackson.databind.ObjectMapper"%>
+
+
+
 <%@ include file="../../init.jsp"%>
-<%@page import="com.alepo.product.ase.model.ChargePolicy"%>
-<%@page import="com.alepo.product.ase.service.ChargePolicyLocalServiceUtil"%>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
 
 <%
 	String subscriberId=request.getParameter("subscriberId");
-	renderURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	renderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "cancelOTCCharges");
 	String pushVariables="appFilter=1:1,";
@@ -34,7 +34,10 @@
 				[d]table.mb.CREATEDATE"
 		queryId="VIEWONETIMECHARGE" 
 		pushVariables="<%=pushVariables%>"
-		entityClass="<%=ManualBilling.class.getName() %>" 
+		entityClass="<%=ManualBilling.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		hidddenColumnsIndex=""
 		deleteVisible="false" 
 		addVisible="false"
@@ -50,7 +53,7 @@
    	 </searchColumnValues>
 
 	<fnrender columnIndex="4">
-	     if(oObj.aData[4] ==1){ 
+	     if(row[4] ==1){ 
 	       return "Applied";   }
 		else{
                return "Cancelled"; }

@@ -1,15 +1,15 @@
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.service.AccountsSwitchFeesLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.AccountsSwitchFees"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.delegate.handler.Operations"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 <%
@@ -50,4 +50,3 @@ if (delegateResponse1.getStatusCode() == 0) {
 <% }else{%>
  <label><%=delegateResponse1.getStatusMessage()%> </label>
 <%}%>
-

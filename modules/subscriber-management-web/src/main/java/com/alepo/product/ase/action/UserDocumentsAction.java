@@ -10,24 +10,24 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.xml.bind.DatatypeConverter;
 
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionMapping;
 
-import com.alepo.action.GenericCRUDAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.CommonUtils;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.UserDocuments;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.UserDocumentsLocalServiceUtil;
-import com.alepo.util.StringPoolExt;
-import com.alepo.utils.UIHelper;
+
+
+import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.AdminErrorCodes;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.model.UserDocuments;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
@@ -36,7 +36,7 @@ import com.liferay.portal.kernel.util.StringPool;
 import com.liferay.portal.util.PortalUtil;
 
 
-public class UserDocumentsAction extends GenericCRUDAction
+public class UserDocumentsAction extends GenericCRUDPortlet
 {
 
     public ActionResponseClass processCreate(ActionRequest req, Class<?> entity) throws AlepoCustomException
@@ -153,7 +153,7 @@ public class UserDocumentsAction extends GenericCRUDAction
 
 
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+    public void serveResource( ResourceRequest actionRequest,
             ResourceResponse actionResponse) throws Exception
     {
         String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));

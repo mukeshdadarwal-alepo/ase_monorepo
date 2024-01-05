@@ -15,31 +15,31 @@ import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 import org.apache.commons.lang.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+
+
+
 
 import com.alepo.constants.FeesTypeGLCodeConstant;
 import com.alepo.constants.ServiceState;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.ServiceOptionContractFees;
-import com.alepo.product.ase.model.ServiceOptions;
-import com.alepo.product.ase.model.ServiceOptionsFees;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceOptionsFeesLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.util.StringPoolExt;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.ServicesTransactions;
+import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringPool;
@@ -50,7 +50,7 @@ import com.liferay.portal.kernel.util.StringPool;
  * The class SubscriberAction will be used to retrieve the list of subscriber and render
  * it on JSPs. It also converts the request parameters to API compatible parameters.
  */
-public class SubscriberRenderAction extends GenericAction
+public class SubscriberRenderAction extends GenericPortlet
 {
 
     Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf");
@@ -58,7 +58,7 @@ public class SubscriberRenderAction extends GenericAction
 
 
     @Override
-    public ActionForward renderSpecific(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    public ActionForward renderSpecific( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
@@ -77,7 +77,7 @@ public class SubscriberRenderAction extends GenericAction
     }
 
 
-    private ActionForward renderServiceParameterPage(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    private ActionForward renderServiceParameterPage( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         // TODO Auto-generated method stub
@@ -161,7 +161,7 @@ public class SubscriberRenderAction extends GenericAction
 
 
     @SuppressWarnings("unchecked")
-    private ActionForward renderServiceOptionsList(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    private ActionForward renderServiceOptionsList( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         DelegateResponse delegateResponse = null;

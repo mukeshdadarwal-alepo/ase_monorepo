@@ -1,25 +1,25 @@
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.theme.PortletDisplay"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="java.util.List"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ include file="../init.jsp"%>
 <% long timeStamp=new Date().getTime();%>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/360customerview/js/jquery.treeview.js?<%=timeStamp %>"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/360customerview/js/jquery.cookie.js?<%=timeStamp %>"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/360customerview/js/tree_custom.js?<%=timeStamp %>"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.treeview.js?<%=timeStamp %>"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.cookie.js?<%=timeStamp %>"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/tree_custom.js?<%=timeStamp %>"></script>
 <style type="text/css">		
-@import "<%=ctxPath%>/html/360customerview/css/jquery.treeview.css?<%=timeStamp %>";
-@import "<%=ctxPath%>/html/css/css_wizard/togglebutton.css?<%=timeStamp%>";
+@import "<%=ctxPath%>/360customerview/css/jquery.treeview.css?<%=timeStamp %>";
+@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=timeStamp%>";
 </style>
 <%
 	Log logger=LogFactoryUtil.getLog("customerservices.jsp");
@@ -44,28 +44,28 @@
 	
 	
 	String strutsPath = "/ase/managedaddonservices_action";
-	PortletURL treepaneURL=renderResponse.createRenderURL();
+	PortletURL treepaneURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	treepaneURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	treepaneURL.setParameter("struts_action", strutsPath);
+	treepaneURL.setParameter("mvcPath", strutsPath);
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
-	PortletURL serviceListURL=renderResponse.createRenderURL();
+	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	serviceListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	serviceListURL.setParameter("struts_action", strutsPath);
+	serviceListURL.setParameter("mvcPath", strutsPath);
 	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	serviceListURL.setParameter("CMD", "list");
 
-	PortletURL allowanceURL=renderResponse.createRenderURL();
+	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	allowanceURL.setParameter("struts_action", strutsPath);
+	allowanceURL.setParameter("mvcPath", strutsPath);
 	allowanceURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceURL.setParameter("subscriberId",subscriberId);
 	allowanceURL.setParameter("CMD", "subscriberallowances");
 	
-	PortletURL allowanceChartURL=renderResponse.createRenderURL();
+	PortletURL allowanceChartURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceChartURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	allowanceChartURL.setParameter("struts_action", strutsPath);
+	allowanceChartURL.setParameter("mvcPath", strutsPath);
 	allowanceChartURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceChartURL.setParameter("subscriberId",subscriberId);
 	allowanceChartURL.setParameter("CMD", "subscriberallowanceschart");
@@ -119,16 +119,16 @@
 			</table>	
 			<div id="accordion">
 			<h5 class="portlet-msg-accordian"  style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="AVAILABLE_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/html/addonservices/addonservices_list.jsp"></jsp:include></div>
+			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/addonservices/addonservices_list.jsp"></jsp:include></div>
 			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="EXPIRED_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/html/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include></div>
+			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include></div>
 			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES"/></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/html/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include></div>
+			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include></div>
 		</td>
 	</tr>
 </table>
 <div style="display:none" id="loadingDiv">
-	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/html/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
+	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
 </div>
 <script type="text/javascript">
 	function loadContentsBySubscriptionType(subscriptionType){

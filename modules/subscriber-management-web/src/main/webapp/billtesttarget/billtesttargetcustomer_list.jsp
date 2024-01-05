@@ -1,17 +1,17 @@
-<jsp:directive.page isELIgnored="false" />
+
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
-	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.BillTestTarget" />
+
 <jsp:directive.page
-	import="com.alepo.product.ase.service.BillTestTargetLocalServiceUtil" />
-<jsp:directive.page import="java.util.List" />
-<jsp:directive.page import="com.liferay.portal.SystemException" />
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
+	import="com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil" />
+
+
+
+
+
 
 <%String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";
 	List<Plan> allPlans=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
@@ -26,13 +26,13 @@
 %>
 <liferay-portlet:renderURL windowState="exclusive"
 	varImpl="importTargetListURL">
-	<portlet:param name="struts_action" value="/ase/billtesttarget_import" />
+	<portlet:param name="mvcPath" value="/ase/billtesttarget_import" />
 	<portlet:param name="CMD" value="importtargetlist" />
 </liferay-portlet:renderURL>
 
 <liferay-portlet:renderURL windowState="exclusive"
 	varImpl="addCustomersToTargetListURL">
-	<portlet:param name="struts_action" value="/ase/billtesttarget_view" />
+	<portlet:param name="mvcPath" value="/ase/billtesttarget_view" />
 	<portlet:param name="deleteItem" value="replaceDeleteItem" />
 	<portlet:param name="CMD" value="addcustomers" />
 
@@ -103,7 +103,10 @@ function addCustomers(){
 				[d]table.userdetails.createdate,
 				table.plans.planname"
 	queryId="billtestcustomer.list" languageKeyPrefix="BILLTESTCUSTOMERS"
-	entityClass="<%=BillTestTarget.class.getName()%>" addVisible="false"
+	entityClass="<%=BillTestTarget.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" addVisible="false"
 	deleteVisible="false" pushVariables="<%=pushVariables%>"
 	searchColumnCount="2">
 	
@@ -120,4 +123,3 @@ function addCustomers(){
 		onClick="javascript:importCustomersToTargetList();" /> </actionHTML>
 
 </alepo-datatable:datatable>
-

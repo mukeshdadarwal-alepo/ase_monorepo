@@ -1,6 +1,6 @@
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
+
+
+
 <%@ include file="../init.jsp"%>
   
 <% 
@@ -12,12 +12,12 @@
    String firstName = subscriberDetails.getFirstName();
    String lastName = subscriberDetails.getLastName();
  
-   PortletURL getHierarchyListUrl = renderResponse.createActionURL();
-   getHierarchyListUrl.setParameter("struts_action", "/ase/customerdetails_action");	
+   PortletURL getHierarchyListUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+   getHierarchyListUrl.setParameter("mvcPath", "/ase/customerdetails_action");	
    getHierarchyListUrl.setParameter("CMD", "searchUserInHierarchy");
    
-   PortletURL loadHierarchyUrl = renderResponse.createRenderURL();
-   loadHierarchyUrl.setParameter("struts_action", "/ase/openPageOn360Action");	
+   PortletURL loadHierarchyUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+   loadHierarchyUrl.setParameter("mvcPath", "/ase/openPageOn360Action");	
    loadHierarchyUrl.setParameter("CMD", "userHierarchy");
    
 %>

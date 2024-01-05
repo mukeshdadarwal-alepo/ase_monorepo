@@ -1,11 +1,11 @@
 <jsp:directive.include file="../../init.jsp"/>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
+
+
+
+
+
 
 <%
 	String recId = (String) request.getParameter("recId");
@@ -93,7 +93,7 @@
 %>
 
 
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js">		
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js">		
 </script>
 
 <script type="text/javascript">
@@ -182,7 +182,7 @@
 			beforeSubmit: function(){
 				$('.response').remove();
 				if($('#alepo-acountSummary-fm').valid()){
-					$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/html/images/wait30trans.gif" /> Processing...</h3>' });
+					$.blockUI({ message: '<h3><img src="/wintersky-theme/javascript/ase/images/wait30trans.gif" /> Processing...</h3>' });
 					return true;
 				}
 				return false;
@@ -207,19 +207,19 @@
 		$("#collapse_block1").click(function(){
 			$("#table1").toggle("slow");
 			var $image = $("#collapse_block1");
-			if ($image.attr("src") == "/ase-5.2.3.1/html/images/arrow_up.png")
-   				$image.attr("src", "/ase-5.2.3.1/html/images/arrow_down.png");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   				$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
 			else
-   				$image.attr("src", "/ase-5.2.3.1/html/images/arrow_up.png");
+   				$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");
 		});	
 		
 		$("#collapse_block2").click(function(){
 			$("#table2").toggle("slow");	
 			var $image = $("#collapse_block2");
-			if ($image.attr("src") == "/ase-5.2.3.1/html/images/arrow_up.png")
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_down.png");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
 			else
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_up.png");	
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");	
 		});	
 	});
 
@@ -232,7 +232,7 @@
 		url.setPlid('<%=plidVal11%>');
 		url.setPortletId('customerview_WAR_subscribermanagement5231');
 		url.setPortletMode("view");
-		url.setParameter("struts_action", "/ase/customerview_action");
+		url.setParameter("mvcPath", "/ase/customerview_action");
 		url.setParameter("CMD", "view");
 		url.setParameter("refreshTime", new Date().getTime());
 		url.setParameter("recId", "${cusPojo.subscriber.subscriberIndex}");		
@@ -247,7 +247,7 @@
 		String emailName = "subscriberdetails_WAR_subscribermanagement5231";
 		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
 		PortletURL emailUrl = new PortletURLImpl(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
-		emailUrl.setParameter("struts_action", "/ase/processSmsEmail_action"); 
+		emailUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
 		emailUrl.setParameter("CMD", "sendemail");
 		emailUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
@@ -260,7 +260,7 @@
 		String smsName = "subscriberdetails_WAR_subscribermanagement5231";
 		long smsPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
 		PortletURL smsUrl = new PortletURLImpl(request, smsName, smsPlidVal, PortletRequest.RENDER_PHASE);
-		smsUrl.setParameter("struts_action", "/ase/processSmsEmail_action"); 
+		smsUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
 		smsUrl.setParameter("CMD", "sendpassword");
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>

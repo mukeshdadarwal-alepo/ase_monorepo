@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import= "org.apache.commons.collections.CollectionUtils"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.CustomerPasswordPolicy"/>
-<jsp:directive.page import= "com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page import= "com.alepo.product.ase.model.DiscountPolicies"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page  import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <%
 	String passwordPattern = null;
@@ -160,7 +160,7 @@ $("input[name=searchCouponCodes]").show();
 								<alepo-core:td>
 								<alepo-core:input type="text" readonly="readonly" id="promotionalCode"  value="" name="promotionalCode" class="" />
 									<portlet:renderURL var="couponCodeByUrl" windowState="pop_up">
-											<portlet:param name="struts_action" value="/ase/addcustomerwizard_action" />
+											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
 									<input type="button" name="searchCouponCodes" id="search-button" onclick="var acWindow = modalPopup('Apply Coupon Code','${couponCodeByUrl}'); acWindow.focus();" class="hight22px">
@@ -190,7 +190,7 @@ $("input[name=searchCouponCodes]").show();
 								<input type="hidden" name="mbrUserIndex" id="index" value="">
 								<input type="text"  name="mbrUserName" readonly="readonly" class="" id="name" value="">
 								<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-									<portlet:param name="struts_action" value="/ase/addcustomerwizard_action" />
+									<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 									<portlet:param name="CMD" value="parent_popup" />
 								</portlet:renderURL>
 								<input type="button" name="search" id="search-button" onclick="var acWindow = modalPopup('Parent User','<%=mbrSearchUrl%>'); acWindow.focus();"/>

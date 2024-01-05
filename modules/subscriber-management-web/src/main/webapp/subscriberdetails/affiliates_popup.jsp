@@ -1,6 +1,6 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../init.jsp"%>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
 <%
     String eleSelector=ParamUtil.getString(request, "affiliateELE");
     String eleDisplaySelector=ParamUtil.getString(request, "affiliateELEdisplay");
@@ -36,10 +36,13 @@ jQuery(document).ready(function() {
 		table.affiliates.PARTNERTYPE"
 	queryId="<%=affiliateQuery%>" 	
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
 	</fnrender>
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
@@ -47,9 +50,9 @@ jQuery(document).ready(function() {
 			  <%=SearchCriteriasHelper.getCriteriaByMap(PartnerTypeMap, true) %>			
 	</searchColumnValues>
 	<fnrender columnIndex="2">
-		if(oObj.aData[2]==1){
+		if(row[2]==1){
 			return "Internal Affiliate";
-		}else if(oObj.aData[2]==3){
+		}else if(row[2]==3){
 			return "External Affiliate";
 		}
 	</fnrender>

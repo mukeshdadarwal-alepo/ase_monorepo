@@ -1,17 +1,17 @@
 
-<%@page import="javax.portlet.PortletURL"%>
+
 <%@ include file="../../init.jsp" %>
 
 <%
 
-actionURL.setParameter("struts_action", "/ase/customerview_action");
+actionURL.setParameter("mvcPath", "/ase/customerview_action");
 actionURL.setParameter("CMD", "changePersonnelDetails");
 actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 String formId=request.getParameter("formId");
 String operationComment=request.getParameter("operationComment");
 %>
 
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%><script>
+<script>
 	
 		$("#u1").click(function(){
 				if($('#updateusers-fm').valid()){

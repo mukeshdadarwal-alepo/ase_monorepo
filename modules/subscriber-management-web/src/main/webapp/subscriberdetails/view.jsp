@@ -1,15 +1,15 @@
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
+
 <%@include file="../init.jsp" %>
 
-<%@page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
 
 <%
 	String redirect = currentURL;
 	
-	PortletURL portletURL = renderResponse.createRenderURL();
-	portletURL.setParameter("struts_action", "/ase/subscriberdetails_action");
+	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	portletURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	portletURL.setParameter("CMD", "view");
 	boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false);
 %>
@@ -34,12 +34,12 @@
          {
                  $('#stateValue').val("");
          }
-		oTableCustomerDetails.fnDraw(true);
+		oTableCustomerDetails.draw(true);
 	}
 </script>
 <div>
 	<liferay-portlet:renderURL varImpl="searchURL">
-		<portlet:param name="struts_action" value="/ase/subscriberdetails_action" />
+		<portlet:param name="mvcPath" value="/ase/subscriberdetails_action" />
 		<portlet:param name="CMD" value="searchGlobal"/>
 	</liferay-portlet:renderURL>
 </div>
@@ -49,7 +49,7 @@
 	if(isShowable("sendSms"))nameString += ",CUSTOMER_DETAILS_SEND_SMS";
 	if(isShowable("sendEmail"))nameString += ",CUSTOMER_DETAILS_SEND_EMAIL";
 %>
-<alepo-core:help name="manageCustomers-guide"/>
+
 
 <form action="<%=searchURL%>" method="get" name="<portlet:namespace />fm1" onSubmit="submitForm(this); return false;">
 

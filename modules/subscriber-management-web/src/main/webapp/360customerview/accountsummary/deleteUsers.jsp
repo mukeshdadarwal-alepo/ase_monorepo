@@ -1,9 +1,9 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%@ include file="../../init.jsp" %>
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "deleteSubscriber");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	String recId = (String) request.getParameter("recId");

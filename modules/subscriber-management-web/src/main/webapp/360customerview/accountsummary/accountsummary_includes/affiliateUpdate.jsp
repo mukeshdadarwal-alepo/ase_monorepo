@@ -1,18 +1,18 @@
 <%@ include file="../../../init.jsp"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
 
 <%
     String affiliateName = (String) request.getParameter("affiliateName");
 	String recId = (String) request.getParameter("recId");
 	Log logger = LogFactoryUtil.getLog("affiliate Edit.jsp");
     Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
-    PortletURL affiliateUpdateURL = renderResponse.createActionURL();
+    PortletURL affiliateUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     affiliateUpdateURL.setParameter("subscriberIndex", recId);
-    affiliateUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+    affiliateUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     affiliateUpdateURL.setParameter("CMD", "updateSubscriberAdditionalInformation");
     affiliateUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 %>
@@ -41,7 +41,7 @@ function onSuccessExecute(data){
 							<b><liferay-ui:message key="AFFILIATE_ID" /></b><font color="red">*</font>
 							<alepo-core:input type="text" readonly="readonly" id="affiliateName"  name="affiliateName" class="required" value="<%=affiliateName%>" />
 							<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
-											<portlet:param name="struts_action" value="/ase/openPageOn360Action" />
+											<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 											<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 							</portlet:renderURL>
 							<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('Affiliate Active Users','${affiliateByUrl}'); acWindow.focus();" class="hight22px">

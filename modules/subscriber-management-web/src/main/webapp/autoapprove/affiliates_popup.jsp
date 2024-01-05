@@ -1,4 +1,4 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../init.jsp"%>
 <%
     String requestFrom=ParamUtil.getString(request, "openfrom"); 
@@ -62,11 +62,14 @@ jQuery(document).ready(function() {
 	queryId="TROUBLETICKET_AFFILIATES.LIST" 
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" deleteVisible="false">
 	
 	<fnrender columnIndex="2"> 
-		var checkBox = '<input type="checkbox" name="addItems" value="'+ oObj.aData[0] +'='+ oObj.aData[1] + '" onClick="checkAllRev(this);" />';
+		var checkBox = '<input type="checkbox" name="addItems" value="'+ row[0] +'='+ row[1] + '" onClick="checkAllRev(this);" />';
 		return checkBox;
 	</fnrender>
 </alepo-datatable:datatable>

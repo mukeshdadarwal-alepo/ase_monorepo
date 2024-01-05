@@ -1,17 +1,17 @@
 
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
 
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
+
+
+
+
 <%
-	PortletURL contactDetailsActionURL = renderResponse.createActionURL();
-	contactDetailsActionURL.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL contactDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	contactDetailsActionURL.setParameter("mvcPath", "/ase/customerview_action");
 	contactDetailsActionURL.setParameter("CMD", "updateContactDetails");
 	contactDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
-	PortletURL openPup = renderResponse.createRenderURL();
-	openPup.setParameter("struts_action", "/ase/customerdetailsdelete_action");
+	PortletURL openPup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openPup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openPup.setParameter("CMD", "OpenUpdatePopup"); 
 	openPup.setParameter("formId", "contactdetails-fm");
 	openPup.setParameter("operationComment", "operationComment2");

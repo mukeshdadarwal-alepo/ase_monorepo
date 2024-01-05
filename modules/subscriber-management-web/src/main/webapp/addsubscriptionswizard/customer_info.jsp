@@ -1,8 +1,8 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.alepo.utils.UIHelper"%>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <% 

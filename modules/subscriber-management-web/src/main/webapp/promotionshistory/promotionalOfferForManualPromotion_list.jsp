@@ -1,7 +1,7 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
 
-<%@page import="com.alepo.product.ase.model.PromotionalOffer"%>
+
+
+
 
 <%
 	String userIndex2 = "0";
@@ -12,8 +12,8 @@
 	
 	String strutsPath = "/ase/manualpromotion_action";
    	
-	PortletURL offerURL = renderResponse.createActionURL();    
-    offerURL.setParameter("struts_action", strutsPath); 
+	PortletURL offerURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);    
+    offerURL.setParameter("mvcPath", strutsPath); 
     offerURL.setParameter("CMD", "offer"); 
     offerURL.setParameter("recId", "recId_value"); 
     offerURL.setParameter("userIndex", userIndex2);
@@ -90,12 +90,12 @@
 				{"sName" : "promotionType" , "bVisible": false, "bSortable": false, "aTargets":[4]},
 				{"sName" : "offerStartDate" , "aTargets":[5],
 					"fnRender": function ( oObj ) {
-						return toDateTimeFormat(oObj.aData[5]);
+						return toDateTimeFormat(row[5]);
 					}
 				},
 				{"sName" : "offerEndDate" , "aTargets":[6],
 					"fnRender": function ( oObj ) {
-						return toDateTimeFormat(oObj.aData[6]);
+						return toDateTimeFormat(row[6]);
 					}
 				},
 				{"sName" : "days", "bVisible": false, "bSortable": false, "aTargets":[7]},
@@ -108,8 +108,8 @@
 				{"sName" : "Offer" , "bSortable": false, "aTargets": [14],
 					"fnRender": function ( oObj ) 
 					{
-						//return "<font size='2' color='blue'><b><u>" + oObj.aData[14] + "</u></b></font>";
-						var tempUrl = "<%=offerURL%>".replace("recId_value",oObj.aData[0]);
+						//return "<font size='2' color='blue'><b><u>" + row[14] + "</u></b></font>";
+						var tempUrl = "<%=offerURL%>".replace("recId_value",row[0]);
 						return "<a href='javascript:return false;' onclick=renderAjax('"+tempUrl+"')>Offer</a>"
 					}
 				}			

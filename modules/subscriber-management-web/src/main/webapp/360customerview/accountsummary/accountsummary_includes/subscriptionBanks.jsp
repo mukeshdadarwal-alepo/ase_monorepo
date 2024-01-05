@@ -1,7 +1,7 @@
 
 <%
 	String subscriberIndex = request.getParameter("recId");
-	actionURL2.setParameter("struts_action","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath","/ase/customerview_action");
 	actionURL2.setParameter("CMD","getBanksBySubscriberIdentiferAndCategory");	
 	actionURL2.setParameter("subscriberIndex",subscriberIndex);	
 	
@@ -66,14 +66,14 @@
 									html += '<td>Adjust ';
 									<%if(isShowable("bankadjust")) { %>
 									html += '<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust" '
-											 + ' onclick=\'popup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> ';
+											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> ';
 									<% } %>
 									<%if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
 										html += ' | ';
 									<% } %>
 									<%if(isShowable("validityadjust")) { %>
 									html +=  '<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_validity_adjust" '
-											 + ' onclick=\'popup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&bankName=' +data.bankName + '&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Validity</a> ';
+											 + ' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&bankName=' +data.bankName + '&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Validity</a> ';
 									<% } %>
 									html += '</td>';
 								<% } %>

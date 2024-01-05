@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../../init.jsp"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
+
+
+
+
+
+
 
 <script type="text/javascript">
 	var userId = $("#invoicePreference-fm #subscriberId").val();
@@ -31,9 +31,9 @@
     
     Map<String, String> invoicePreferenceMap = ConfUtil.getInstance().getKeyValues("[invoicePreference]", "admin.conf");
     
-    PortletURL invoicePreferenceUpdateURL = renderResponse.createActionURL();
+    PortletURL invoicePreferenceUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     invoicePreferenceUpdateURL.setParameter("subscriberIndex", recId);
-    invoicePreferenceUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+    invoicePreferenceUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     invoicePreferenceUpdateURL.setParameter("CMD", "updateAccountInformation");
     invoicePreferenceUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
     

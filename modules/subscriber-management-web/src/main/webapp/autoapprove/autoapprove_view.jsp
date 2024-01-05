@@ -1,15 +1,15 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+
+
+
+
+
+
 <%@include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 
 <%
 	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "CMDVAL");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
@@ -18,8 +18,8 @@
 	String checkBox = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	int countColumn = 0;
 	
-	PortletURL renderURL3 = renderResponse.createRenderURL();		
-	renderURL3.setParameter("struts_action", "/ase/customerview_action");			
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);		
+	renderURL3.setParameter("mvcPath", "/ase/customerview_action");			
 	renderURL3.setParameter("CMD","view");
 	String pName = "customerview_WAR_subscribermanagement5231";
     long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true ,"customerview_WAR_subscribermanagement5231");
@@ -62,7 +62,7 @@ function renderURL(userId, userIndex){
 		<%
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -77,8 +77,8 @@ function renderURL(userId, userIndex){
 	
 	function OpenCustomerDetails(id){
 		<%
-			PortletURL customerDetailsUrl = renderResponse.createRenderURL(); 
-			customerDetailsUrl.setParameter("struts_action", "/ase/customerdetails_action"); 
+			PortletURL customerDetailsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+			customerDetailsUrl.setParameter("mvcPath", "/ase/customerdetails_action"); 
 		 	customerDetailsUrl.setParameter("CMD", "viewpage"); 
 			customerDetailsUrl.setWindowState(LiferayWindowState.NORMAL);
 		%>
@@ -136,7 +136,7 @@ function renderURL(userId, userIndex){
 		
 	}
 </script>
-<alepo-core:help name="activateAccounts-guide"/>
+
 <alepo-datatable:datatable tableIdentifier="oTableAutoApprove"
     datatableColumns="
 	          table.users.userIndex,
@@ -162,6 +162,9 @@ function renderURL(userId, userIndex){
 	deleteVisible="false"
     languageKeyPrefix="ApproveAccounts"
     entityClass="<%=Subscriber.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="0,3"
 	addVisible="false" >
 
@@ -195,7 +198,7 @@ function renderURL(userId, userIndex){
 		</select>			
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
 				 onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-				 <portlet:param name="struts_action" value="/ase/user_autoapprove_action" />
+				 <portlet:param name="mvcPath" value="/ase/user_autoapprove_action" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">	
@@ -206,15 +209,15 @@ function renderURL(userId, userIndex){
 	</searchColumnCriterias>	
 		
 	<fnrender columnIndex="1"> 
-        return renderURL(oObj.aData[1], oObj.aData[0]);
+        return renderURL(row[1], row[0]);
     </fnrender>
 	
 	<fnrender columnIndex="2"> 
-        return (oObj.aData[2]  + " " +  oObj.aData[3]);
+        return (row[2]  + " " +  row[3]);
     </fnrender>
     
     <fnrender columnIndex="8"> 
-        return oObj.aData[8]==7?"Payment Pending":"Un-Approved";
+        return row[8]==7?"Payment Pending":"Un-Approved";
     </fnrender>
     
 		<dataTableAdditionalJs>
@@ -239,4 +242,3 @@ function renderURL(userId, userIndex){
 		background:#BF0000 url("/wintersky-theme/images/ase/Good mark.png") no-repeat scroll 5px 50% !important
 	}
 </style>
-

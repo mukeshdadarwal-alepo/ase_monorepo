@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <style>
 div .panel-primary a{
 	color:white;

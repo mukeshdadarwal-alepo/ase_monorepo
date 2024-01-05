@@ -1,22 +1,22 @@
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
+
+
+
+
+
+
+
+
+
 <%	
 	//subscribers = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong((String) request.getParameter("recId")));
-	PortletURL accountInforUpdateURL = renderResponse.createActionURL();
+	PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	accountInforUpdateURL.setParameter("userIndex",(String) request.getParameter("recId"));
-	accountInforUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+	accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
 	accountInforUpdateURL.setParameter("CMD", "updateSubscriberAdditionalInformation");
 	accountInforUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
 	
-	PortletURL openUpdatePp = renderResponse.createRenderURL();
-	openUpdatePp.setParameter("struts_action", "/ase/customerdetailsdelete_action");
+	PortletURL openUpdatePp = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openUpdatePp.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openUpdatePp.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePp.setParameter("formId", "customFieldsUsers-fm");
 	openUpdatePp.setParameter("operationComment", "contactCustomUsersComments");

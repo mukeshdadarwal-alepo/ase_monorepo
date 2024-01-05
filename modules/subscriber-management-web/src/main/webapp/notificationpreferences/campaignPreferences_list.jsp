@@ -1,14 +1,14 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
 <%@ include file="../init.jsp"%>
 <%
     String subscriberIndex = ParamUtil.getString(request, "subscriberIndex");
 	
-	PortletURL updatePreferencesURL =  renderResponse.createActionURL(); 
-    updatePreferencesURL.setParameter("struts_action","/ase/openPageOn360Action");
+	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
+    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");
 	
-	PortletURL fetchPreferencesURL =  renderResponse.createActionURL(); 
-    fetchPreferencesURL.setParameter("struts_action","/ase/openPageOn360Action");
+	PortletURL fetchPreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
+    fetchPreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
     fetchPreferencesURL.setParameter("CMD","fetchPromotionalNotPreferences");
     fetchPreferencesURL.setParameter("subscriberIndex",subscriberIndex);	
 	
@@ -59,12 +59,12 @@ function loadTable()
 										{"sName" : "channel.name" , "bVisible": true, "bSortable": false, "aTargets": [0]},
 										{"sName" : "channel.preferences" , "bVisible": true, "bSortable": false, "aTargets": [1], 
 											"fnRender": function ( oObj ) {
-												if(oObj.aData[1] === true) 
+												if(row[1] === true) 
 												{													
-													return '<label class="switch"><input type="checkbox" name="Campaign_deleteItem"  onclick="checkAllRev(this,\'Campaign\');" isNotificationEnabled="true" checked value='+oObj.aData[0]+' category="'+category+'" ><div class="slider round"></div></label>';
+													return '<label class="switch"><input type="checkbox" name="Campaign_deleteItem"  onclick="checkAllRev(this,\'Campaign\');" isNotificationEnabled="true" checked value='+row[0]+' category="'+category+'" ><div class="slider round"></div></label>';
 									
 												}else{
-													return '<label class="switch"><input type="checkbox" name="Campaign_deleteItem" onclick="checkAllRev(this,\'Campaign\');" isNotificationEnabled="false" value='+oObj.aData[0]+' category="'+category+'" ><div class="slider round"></div></label>';
+													return '<label class="switch"><input type="checkbox" name="Campaign_deleteItem" onclick="checkAllRev(this,\'Campaign\');" isNotificationEnabled="false" value='+row[0]+' category="'+category+'" ><div class="slider round"></div></label>';
 												}			
 												
 											}
@@ -211,4 +211,3 @@ function UpdateMauticNotificationPreferences()
 <input class="update-button" type="submit" style="float:right;" value="Update" onClick="UpdateMauticNotificationPreferences();" />
 <input type="button" id="Campaign_Cancel" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close"/>
 </div>
-

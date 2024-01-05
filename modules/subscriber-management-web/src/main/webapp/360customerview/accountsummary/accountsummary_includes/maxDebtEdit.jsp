@@ -1,11 +1,11 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../../init.jsp"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
+
+
+
+
+
+
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {
@@ -23,9 +23,9 @@
     String recId = (String) request.getParameter("recId");
     Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
     
-    PortletURL maxDebtUpdateURL = renderResponse.createActionURL();
+    PortletURL maxDebtUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     maxDebtUpdateURL.setParameter("subscriberIndex", recId);
-    maxDebtUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+    maxDebtUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     maxDebtUpdateURL.setParameter("CMD", "updateSubscriberMaxDebt");
     maxDebtUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
     String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");

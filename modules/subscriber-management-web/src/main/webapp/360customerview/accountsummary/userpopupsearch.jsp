@@ -1,5 +1,5 @@
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../../init.jsp"%>
 <form id="tt-searchCustomerDetails">
 	<table class="taglib-search-iterator">
@@ -73,7 +73,7 @@
 	<br/>
 	<hr>
 	<br/>
-	<input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH"/>" onclick="oTableCustomerDetails.fnDraw(true);"/>
-	<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('tt-searchCustomerDetails');oTableCustomerDetails.fnDraw(true);"/>
+	<input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH"/>" onclick="oTableCustomerDetails.draw(true);"/>
+	<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('tt-searchCustomerDetails');oTableCustomerDetails.draw(true);"/>
 	<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 </form>

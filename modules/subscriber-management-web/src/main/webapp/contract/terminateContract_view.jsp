@@ -1,8 +1,8 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import= "java.time.temporal.ChronoUnit"/>
-<jsp:directive.page import= "org.apache.commons.lang.time.DateUtils"/>
-<jsp:directive.page import= "com.alepo.utils.AjaxHelper"/>
+
+
+
 
 <%
 	String subscriberIndexdTC = (String) request.getParameter("subscriberIndex");
@@ -21,20 +21,20 @@
 	Map<String, String> currencySymbolMapTC = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
 	String currencySymbolTC = currencySymbolMapTC.get("CurrencySymbol");
 	
-	PortletURL terminateContractURL = renderResponse.createActionURL();
-	terminateContractURL.setParameter("struts_action", "/ase/postpayment_action");
+	PortletURL terminateContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	terminateContractURL.setParameter("mvcPath", "/ase/postpayment_action");
 	terminateContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractURL.setParameter("CMD", "terminateContract");
 	
 	
-	PortletURL terminateContractFeesListURL = renderResponse.createActionURL();
-	terminateContractFeesListURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL terminateContractFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	terminateContractFeesListURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	terminateContractFeesListURL.setParameter("CMD", "getTerminateContractFeesList");
 	terminateContractFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractFeesListURL.setParameter("contractIndex", String.valueOf(subscriberTC.getContractIndex()));
 	
-	PortletURL revisedServicesFeesListURL = renderResponse.createActionURL();
-	revisedServicesFeesListURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL revisedServicesFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	revisedServicesFeesListURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	revisedServicesFeesListURL.setParameter("CMD", "getRevisedServicesFeesList");
 	revisedServicesFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	

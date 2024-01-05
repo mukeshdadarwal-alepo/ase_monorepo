@@ -1,11 +1,11 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
+
+
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("struts_action", strutsPath);
+	actionURL.setParameter("mvcPath", strutsPath);
 	actionURL.setParameter("CMD", "updateSubscriberTags");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
@@ -24,8 +24,8 @@
 	  
 %>
 
-<link href="<%=ctxPath %>/html/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
-<script type="text/javascript" src="<%=ctxPath %>/html/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>
+<link href="<%=ctxPath %>/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
+<script type="text/javascript" src="<%=ctxPath %>/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>
 <script>
 	var availableGlobalTagsArray = [];
 	<%
@@ -87,13 +87,13 @@
 			            }
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
 						$('.cancel-button').click();
-						oTableCustomerDetails.fnDraw(true);
+						oTableCustomerDetails.draw(true);
 					}
 					else
 					{
 						$('#deleteusers-customer-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
-						oTableCustomerDetails.fnDraw(true);
+						oTableCustomerDetails.draw(true);
 					}
 					
 				},

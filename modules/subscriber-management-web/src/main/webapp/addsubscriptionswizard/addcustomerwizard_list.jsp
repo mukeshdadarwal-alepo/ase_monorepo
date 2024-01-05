@@ -1,19 +1,19 @@
-<%@page import="java.util.Map.Entry"%>
-<%@page import="com.alepo.utils.UIHelper"%>
-<%@page import="javax.portlet.PortletURL"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.model.Layout"%>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
+
+
+
+
+
+
+
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <%
-    PortletURL postRequest = renderResponse.createActionURL();
-    postRequest.setParameter("struts_action","/ase/addcustomerwizard_action");
+    PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    postRequest.setParameter("mvcPath","/ase/addcustomerwizard_action");
     postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
     Long subscriberIndex=ParamUtil.getLong(request,"subscriberIndex");
     //
@@ -31,7 +31,7 @@
     Date currentTime=new Date();
 %>
 <portlet:actionURL var="actionURLajx">
-    <portlet:param name="struts_action" value="/ase/customerdetails_action"/>
+    <portlet:param name="mvcPath" value="/ase/customerdetails_action"/>
     <portlet:param name="CMD" value="addSubscriptionService"/>
     <portlet:param name="subscriberId" value="<%=subscriber.getSubscriberId() %>"/>
     <portlet:param name="productName" value="<%=subscriber.getProductName() %>"/>
@@ -41,14 +41,14 @@
 
 
 <script type="text/javascript" src="/wintersky-theme/third-party/smartwizard/js/jquery.smartWizard.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/html/js/js_wizard/smartWizard_custom.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/html/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/html/js/js_wizard/custom.js?<%=currentTime%>"></script>
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/smartWizard_custom.js?<%=currentTime%>"></script>
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/custom.js?<%=currentTime%>"></script>
 
 <style type="text/css">		
-@import "<%=ctxPath%>/html/css/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/wizard_custom.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/togglebutton.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
 </style>
 <style>
 .swMain ul.anchor li a{
@@ -65,7 +65,7 @@
 		long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		pUsersURL.setParameter("CMD", "view");
 	%>
 		var url = '<%=pUsersURL%>' + 
@@ -143,7 +143,7 @@
                                 <alepo-core:message key="CUSTOMER_INFORMATION" />
                             </h2>
                             <fieldset>
-                                <jsp:include page="/html/addsubscriptionswizard/customer_info.jsp" />
+                                <jsp:include page="/addsubscriptionswizard/customer_info.jsp" />
                             </fieldset>
                         </alepo-core:div>
                         <alepo-core:div id="step-2" style="width: 99%;">
@@ -151,7 +151,7 @@
                                 <alepo-core:message key="ACCOUNT_INFORMATION" />
                             </h2>
                             <fieldset>
-                                <jsp:include page="/html/addsubscriptionswizard/product_details.jsp" />
+                                <jsp:include page="/addsubscriptionswizard/product_details.jsp" />
                             </fieldset>
                         </alepo-core:div>
                         <alepo-core:div id="step-3" style="width: 99%;">
@@ -159,7 +159,7 @@
                                 <alepo-core:message key="CONFIRM_SUBSCRIPTION_INFORMATION" />
                             </h2>
                             <fieldset>
-                                <jsp:include page="/html/addsubscriptionswizard/confirm_subscription_details.jsp" />
+                                <jsp:include page="/addsubscriptionswizard/confirm_subscription_details.jsp" />
                             </fieldset>
                         </alepo-core:div>
                     </alepo-core:div>

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,9 +12,9 @@ import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.notification.processors.exception.TriggerProcessException;
 import com.alepo.notification.processors.vo.Notification;
 import com.alepo.notification.processors.vo.TriggerResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;

@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../init.jsp" %>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
+
+
+<%@ include file="../init.jsp" %>
+
+
+
+
+
 <%@include file="banktypes.js.jsp" %>
 
 <%
@@ -48,7 +48,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		String pName = "customerview_WAR_subscribermanagement5231";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -112,7 +112,10 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	languageKeyPrefix="<%=listName%>"
     addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"	
+	entityClass="<%=UserBankLog.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""	
     hidddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
@@ -207,10 +210,10 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	  
 	<fnrender columnIndex="0"> 
-		return renderURL(oObj.aData[0],oObj.aData[7]) ;
+		return renderURL(row[0],row[7]) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
-      if(parseFloat(oObj.aData[4]) == "1")
+      if(parseFloat(row[4]) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -220,18 +223,18 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	    }
    </fnrender>
  	<fnrender columnIndex="5"> 
-	if((oObj.aData[5] != null) || (oObj.aData[5] != "")) 
+	if((row[5] != null) || (row[5] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[5]) < 0) 
+			if(parseFloat(row[5]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[5]) * (-1);
+				transactionValue = parseFloat(row[5]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[5]);
+				transactionValue = parseFloat(row[5]);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(oObj.aData[2], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(oObj.aData[2])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row[2], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row[2])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 
@@ -241,6 +244,5 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 									
   </fnrender>   
  </alepo-datatable:datatable>
-
 
 

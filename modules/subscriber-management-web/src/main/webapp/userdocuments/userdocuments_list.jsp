@@ -1,30 +1,30 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
+
+
+
+
+
+
 <%@ include	file="../init.jsp"%>
-<alepo-core:help name="userDocuments-guide"/>
+
 <%
     
 	String strutsPath = "/ase/userdocuments_action";
-    actionURL2.setParameter("struts_action", strutsPath);
+    actionURL2.setParameter("mvcPath", strutsPath);
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
 	
-    actionURL.setParameter("struts_action", strutsPath);
+    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "delete");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	
 	String userIndex = request.getParameter("recId");
 	
-	ResourceURL downloadURL = renderResponse.createResourceURL();
-	downloadURL.setParameter("struts_action", strutsPath);
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-	renderURL.setParameter("struts_action", strutsPath);
+	renderURL.setParameter("mvcPath", strutsPath);
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -87,29 +87,29 @@
 								 {"sName" : "table.t1.documentIndex","bVisible": false, "bSortable": false, "aTargets": [0]},
 								 {"sName" : "table.t1.userId","aTargets": [1],
 										"fnRender": function ( oObj ) {
-	          						 		return '<liferay-ui:message key="USERDOCUMENTS_USERID" /> : '+oObj.aData[1];
+	          						 		return '<liferay-ui:message key="USERDOCUMENTS_USERID" /> : '+row[1];
 	         							}
 									  },
 								 {"sName" : "details",  "bSortable": false, 
 										"fnRender": function ( oObj ) {											
-											return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+oObj.aData[0]+')">';
+											return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')">';
 										}, "sClass": "table_colapse","bSortable": false, "aTargets": [2]
 								},
 								{"sName" : "table.t1.documentType","aTargets": [3],
 										"fnRender": function ( oObj ) {
-	          						 		return  '<a href="#" onclick="return createRenderUrl(\''+oObj.aData[0]+'\')">'+oObj.aData[3]+'</a>';
+	          						 		return  '<a href="#" onclick="return createRenderUrl(\''+row[0]+'\')">'+row[3]+'</a>';
 	         						}
 								},
 								{"sName" : "table.t1.document","aTargets": [4],
 										"fnRender": function ( oObj ) {
-	          						 		return  '<a href="#" onclick="return createRenderUrl(\''+oObj.aData[0]+'\')">'+oObj.aData[4]+'</a>';
+	          						 		return  '<a href="#" onclick="return createRenderUrl(\''+row[0]+'\')">'+row[4]+'</a>';
 	         							}
 								},								 
 								{"sName" : "table.t1.verificationStatus","bVisible": true,"aTargets": [5]},
 								{"sName" : "table.t1.verifiedBy","bVisible": true,"aTargets": [6],
 								  "fnRender": function ( oObj ) {
-          						 		if(oObj.aData[5]=="Verified"){
-          						 			return oObj.aData[6];
+          						 		if(row[5]=="Verified"){
+          						 			return row[6];
           						 		}else{
           						 		  	return '';
           						 		}
@@ -117,26 +117,26 @@
 								},
 								{"sName" : "table.t1.verifiedBy link","bVisible": true,"aTargets": [7],
 									  "fnRender": function ( oObj ) {
-	          						 		return  '<a href="#" onclick="return downloadFile(\''+oObj.aData[0]+'\')">View Doc</a>';
+	          						 		return  '<a href="#" onclick="return downloadFile(\''+row[0]+'\')">View Doc</a>';
 	         							}  
 								},
 								{"sName" : "table.t1.subscriberindex","bVisible": false,"aTargets": [8]},
 								{"sName" : "table.t1.description","bVisible": false,"aTargets": [9]},	
 								{"sName" : "[d]table.t1.createdDate","bVisible": false,"aTargets": [10],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[10]);
+		                				return toDateTimeFormat(row[10]);
 									}
 								},
 								{"sName" : "[d]table.t1.lastModifiedDate","bVisible": false,"aTargets": [11],
 									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(oObj.aData[11]);
+		                				return toDateTimeFormat(row[11]);
 									}
 								},
 								{"sName" : "table.t1.createdBy","bVisible": false,"aTargets": [12]},
 								{"sName" : "table.t1.lastUpdatedBy","bVisible": false,"aTargets": [13]},	
 								{"sName" : "checkBox" , "bSortable": false, "aTargets": [14],
 									 "fnRender": function ( oObj ) {
-          						 		return '<center>&nbsp;&nbsp;<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[0] + '"' + ' onClick="checkAllRev();" /></center>';
+          						 		return '<center>&nbsp;&nbsp;<input type="checkbox" name="deleteItem"' +  ' value="'+ row[0] + '"' + ' onClick="checkAllRev();" /></center>';
          							}
 				                }	
 				     		]
@@ -150,7 +150,7 @@
 
 	});
 	function onSuccessExecute(data){		
-		oTableInventoryType.fnDraw(true);	
+		oTableInventoryType.draw(true);	
 		$('#reload-account-summary').click();		
 	}
 	

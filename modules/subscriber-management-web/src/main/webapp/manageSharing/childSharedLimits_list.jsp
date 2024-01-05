@@ -1,5 +1,5 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="java.util.Map.Entry"%>
+
+
 <%@ include file="../init.jsp"%>
 
 <%
@@ -10,17 +10,17 @@
 	
 	List<Subscriber> childList = subscriber.fetchChlidSubscribers();
 	
-	actionURL.setParameter("struts_action", "/ase/manageSharing_action");
+	actionURL.setParameter("mvcPath", "/ase/manageSharing_action");
 	actionURL.setParameter("subscriberId", subscriberID);
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
 	actionURL.setParameter("CMD", "childSharedLimitsList");
 	
-	actionURL2.setParameter("struts_action", "/ase/manageSharing_action");
+	actionURL2.setParameter("mvcPath", "/ase/manageSharing_action");
 	actionURL2.setParameter("subscriberId", subscriberID);
 	actionURL2.setParameter("subscriberIndex", subscriberIndex);
 	actionURL2.setParameter("CMD", "setSharedDataLimit");
 	
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 	resourceURL.setParameter("appFilter", "table.userDetails.mbruserindex:" + subscriberIndex);
 	

@@ -1,9 +1,9 @@
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
 <%@include file="../../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
 <%
 	final Log logger = LogFactoryUtil.getLog("finalizeUser.jsp");
 	
@@ -20,13 +20,13 @@
 	String pName = "viewinvoice_WAR_billing5231";
 	
 
-	PortletURL finalizeUser = renderResponse.createActionURL();
-	actionURL.setParameter("struts_action", "/ase/customerdetails_action");
+	PortletURL finalizeUser = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
 	actionURL.setParameter("CMD", "finalizeSubscriber");
 	actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 	
-	PortletURL URLForEndFoPeriodFinalized = renderResponse.createActionURL();
-	URLForEndFoPeriodFinalized.setParameter("struts_action", "/ase/customerview_action");
+	PortletURL URLForEndFoPeriodFinalized = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	URLForEndFoPeriodFinalized.setParameter("mvcPath", "/ase/customerview_action");
 	URLForEndFoPeriodFinalized.setParameter("CMD", "setForfinalizeSubscriberEOP"); 
 	URLForEndFoPeriodFinalized.setParameter("subscriberId", subscriber.getSubscriberId());
 	URLForEndFoPeriodFinalized.setParameter("onExpireAction", "2");
@@ -34,7 +34,7 @@
 
 	PortletURL viewInvoiceURL = new PortletURLImpl(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-	viewInvoiceURL.setParameter("struts_action", "/ase/viewinvoice_view");
+	viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
 	viewInvoiceURL.setParameter("userId", subscriber.getSubscriberId());
 	viewInvoiceURL.setParameter("userType", "1");
 	viewInvoiceURL.setParameter("from360", "from360");
@@ -49,7 +49,7 @@
    		if(userIsMBR)
    		{
    		<%	int count = 0;
-			DynamicQuery queryTogetTheChildUSers = DynamicQueryFactoryUtil.forClass(SubscriberDetail.class).add(PropertyFactoryUtil.forName("mbrUserIndex").eq(Integer.parseInt(recId)));
+			DynamicQuery queryTogetTheChildUSers = SubscriberDetailLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("mbrUserIndex").eq(Integer.parseInt(recId)));
 			List<Object> listOfchildUser = SubscriberDetailLocalServiceUtil.dynamicQuery(queryTogetTheChildUSers);
 			if(listOfchildUser.size() > 0)
 			{

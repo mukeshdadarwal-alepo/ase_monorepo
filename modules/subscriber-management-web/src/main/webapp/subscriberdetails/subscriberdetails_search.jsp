@@ -1,22 +1,22 @@
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="java.util.ArrayList"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.product.ase.model.Plan"%>
-<%@page import="com.alepo.product.ase.service.PlanLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil" %>
-<%@page import="java.util.Iterator"%>
-<%@page import="java.util.Map"%>
-<%@page import="java.util.HashMap"%>
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 <%
@@ -72,7 +72,7 @@ select {
 				<hr>
 				<br/>
 				<input id="search-button" class="search-button" TYPE="submit" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch();  return false;"/>
-				<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchCustomerDetails');oTableCustomerDetails.fnDraw(true);"/>
+				<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchCustomerDetails');oTableCustomerDetails.draw(true);"/>
 	            <input class="hide-search" type="button" onclick="hideSearch();" value="<liferay-ui:message key="HIDE_SEARCH"/>">
 			</form>
 			<div id="show_filter" class="actions">

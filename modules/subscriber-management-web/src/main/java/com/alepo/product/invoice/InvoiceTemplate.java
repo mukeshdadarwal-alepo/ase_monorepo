@@ -4,12 +4,12 @@ import java.io.File;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.Bills;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class InvoiceTemplate implements InvoiceTemplateInf

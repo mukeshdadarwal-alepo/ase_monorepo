@@ -1,25 +1,25 @@
-<%@page import="java.util.HashSet"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.Services"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="java.util.Set"%>
-<%@page import="java.util.List"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="java.util.HashMap"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%
 	Log logger=LogFactoryUtil.getLog("managedaddonservices_list_jsp");
 	String subscriberIndex = (String) request.getParameter("recId");
@@ -33,24 +33,24 @@
 			logger.info("UserId : "+ subscriberId);
 	}
 	String strutsPath = "/ase/managedaddonservices_action";
-    actionURL.setParameter("struts_action",strutsPath);
+    actionURL.setParameter("mvcPath",strutsPath);
     actionURL.setParameter("ENTITY",Services.class.getName());
     actionURL.setParameter("CMD","delete");
     
-    PortletURL updateURL=renderResponse.createRenderURL();
+    PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateURL.setParameter("userIndex",subscriberIndex);
 	updateURL.setParameter("subscriberId",subscriberId);
-	updateURL.setParameter("struts_action",strutsPath);
+	updateURL.setParameter("mvcPath",strutsPath);
 	updateURL.setParameter("CMD","form");
 	updateURL.setParameter("Name","serviceName");
 	updateURL.setParameter("OptionName","serviceOptionName");
 	updateURL.setParameter("serviceTransactionIndex","SERVICETRANSACTION_INDEX");
 	updateURL.setParameter("Operation","Update");
 	
-	PortletURL cancelURL=renderResponse.createRenderURL();
+	PortletURL cancelURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelURL.setParameter("userIndex",subscriberIndex);
 	cancelURL.setParameter("subscriberId",subscriberId);
-	cancelURL.setParameter("struts_action","/ase/managedaddonservices_action");
+	cancelURL.setParameter("mvcPath","/ase/managedaddonservices_action");
 	cancelURL.setParameter("CMD","cancelservice");
 	cancelURL.setParameter("Name","serviceName");
 	cancelURL.setParameter("OptionName","serviceOptionName");
@@ -120,7 +120,7 @@ for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		popup('Update Services',url,"500","400");
+		modalPopup('Update Services',url,"500","400");
 		return url;
 	}
 	
@@ -130,9 +130,8 @@ for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
 		url=url.replace("serviceName",serviceName);
 		url=url.replace("serviceOptionName",serviceOptionName);
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		popup('Cancel Services',url,"500","400");
+		modalPopup('Cancel Services',url,"500","400");
 		return url;
 	}
 
 </script>
-

@@ -1,21 +1,21 @@
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
+
 <%@ include file="../../../init.jsp"%>
 
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
 </script>
 <%
     String recId = (String) request.getParameter("recId");
 	Log logger = LogFactoryUtil.getLog("account type edit.jsp");
     Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
-    PortletURL accountInforUpdateURL = renderResponse.createActionURL();
+    PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("struts_action", "/ase/customerview_action");
+    accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
     accountInforUpdateURL.setParameter("CMD", "updateAccountType");
     accountInforUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 %>
@@ -60,7 +60,7 @@
 	}
 %>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 <script type="text/javascript">
 jQuery(document).ready(function() {
 	if ($('#paymentResponsible').val() == "true") {
@@ -212,7 +212,7 @@ function activateSubmitButton(){
 										%>
 										<portlet:renderURL var="mbrSearchUrl"
 											windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-											<portlet:param name="struts_action"
+											<portlet:param name="mvcPath"
 												value="/ase/openPageOn360Action" />
 											<portlet:param name="CMD" value="user_popup" />
 										</portlet:renderURL>

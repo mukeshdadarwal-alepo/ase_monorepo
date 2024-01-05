@@ -1,31 +1,31 @@
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="org.apache.commons.lang.time.DateUtils"%>
-<%@page import="org.apache.velocity.runtime.directive.Parse"%>
-<jsp:directive.page import="javax.portlet.WindowState"/>
 
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
 
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberAccount" />
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.product.ase.NoSuchSubscriberException" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.alepo.product.ase.model.FreezeRequests"%>
-<%@page import="com.alepo.product.ase.model.FreezeAccountPolicy"%>
-<%@page import="com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.FreezeAccountPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+
+
+
+
+
+
+
+
+
 
 
 <link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/onclick_div.css">
@@ -131,7 +131,7 @@
     {
         autoTopUpValue = "Yes";
     }
-    PortletURL editSubscriberAccount = renderResponse.createActionURL();
+    PortletURL editSubscriberAccount = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     subscriberAccount = SubscriberAccountLocalServiceUtil.getSubscriberAccountBySubscriberIndex(subscriberObj.getSubscriberIndex());
     if (subscriberAccount == null)
     {
@@ -143,12 +143,12 @@
         accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
         editSubscriberAccount.setParameter("accountIndex", accountIndex);
     }
-    editSubscriberAccount.setParameter("struts_action", "/ase/customerview_action");
+    editSubscriberAccount.setParameter("mvcPath", "/ase/customerview_action");
     editSubscriberAccount.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editSubscriberAccount.setParameter("ENTITY", SubscriberAccount.class.getName());
-    PortletURL editItemizedBill = renderResponse.createActionURL();
+    PortletURL editItemizedBill = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     editItemizedBill.setParameter("CMD", "UpdateAccountInformation");
-    editItemizedBill.setParameter("struts_action", "/ase/customerview_action");
+    editItemizedBill.setParameter("mvcPath", "/ase/customerview_action");
     editItemizedBill.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editItemizedBill.setParameter("ENTITY", Subscriber.class.getName());
     SubscriberDetail subdetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
@@ -183,7 +183,7 @@
     
     PortletURL viewTransferredInvoicesURL = new PortletURLImpl(request, "transferredinvoices_WAR_billing5231", LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"transferredinvoices_WAR_billing5231"), PortletRequest.RENDER_PHASE);
     viewTransferredInvoicesURL.setWindowState(LiferayWindowState.POP_UP);
-    viewTransferredInvoicesURL.setParameter("struts_action", "/ase/transferredinvoices_action");
+    viewTransferredInvoicesURL.setParameter("mvcPath", "/ase/transferredinvoices_action");
     viewTransferredInvoicesURL.setParameter("userId",subscriberObj.getSubscriberId());
     viewTransferredInvoicesURL.setParameter("from360", "true");
     viewTransferredInvoicesURL.setParameter("CMD", "view");

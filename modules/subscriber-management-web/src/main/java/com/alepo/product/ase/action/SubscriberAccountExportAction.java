@@ -14,14 +14,14 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
 import org.apache.axis.utils.StringUtils;
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
 
-import com.alepo.action.GenericAction;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.util.StringPoolExt;
+
+
+
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -29,11 +29,11 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringPool;
 
 
-public class SubscriberAccountExportAction extends GenericAction
+public class SubscriberAccountExportAction extends GenericPortlet
 {
 
     @Override
-    public void serveResource(ActionMapping mapping, ActionForm form, PortletConfig portletConfig, ResourceRequest actionRequest,
+    public void serveResource( ResourceRequest actionRequest,
             ResourceResponse actionResponse) throws Exception
     {
         String CMD = ParamUtil.getString(actionRequest, StringPoolExt.CMD, StringPool.BLANK);
@@ -57,7 +57,7 @@ public class SubscriberAccountExportAction extends GenericAction
 
 
     @Override
-    public ActionForward renderSpecific(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    public ActionForward renderSpecific( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);

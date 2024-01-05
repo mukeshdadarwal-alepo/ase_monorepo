@@ -1,37 +1,37 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.alepo.product.ase.service.ServiceParametersLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.ServiceParameters"%>
-<%@page import="java.util.*"%>
-<%@page import="java.util.ArrayList"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="java.util.Date"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%try{%>
 <%
 	Log logger=LogFactoryUtil.getLog("addonservices_form_jsp");
-    PortletURL purchaseServiceURL = renderResponse.createActionURL();
+    PortletURL purchaseServiceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     purchaseServiceURL.setParameter("CMD", "purchaseService");
-    purchaseServiceURL.setParameter("struts_action", "/ase/addonservices_action");
+    purchaseServiceURL.setParameter("mvcPath", "/ase/addonservices_action");
     String serviceName = ParamUtil.getString(request, "serviceName");
     String serviceOptionName = ParamUtil.getString(request, "serviceOptionName");
     Services service=ServicesLocalServiceUtil.getServices(serviceName);
@@ -49,7 +49,7 @@
     String inv="inventoryrepository_WAR_inventorymanagement5231";
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
 	PortletURL url = new PortletURLImpl(request, inv, plidVal, PortletRequest.RENDER_PHASE);
-	url.setParameter("struts_action", "/ase/inventoryrepository_action");
+	url.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	url.setParameter("CMD", "popup");
 	url.setParameter("subscriberIndex", ""+subscriberIndex);
 	url.setWindowState(LiferayWindowState.EXCLUSIVE);
@@ -64,22 +64,22 @@
 %>
 
 <style type="text/css">		
-@import "<%=ctxPath%>/html/css/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/wizard_custom.css?<%=currentTime%>";
-@import "<%=ctxPath%>/html/css/css_wizard/togglebutton.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css?<%=currentTime%>";
+@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
 .ui-dialog{
 	top:0px !important;
 	}
 </style>
 
-<%@page import="com.alepo.product.customclass.Operations"%><script type="text/javascript">	
+<script type="text/javascript">	
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-addonservices-fm', false, true);
 });
 function onSuccessExecute(data){
 	$('#reload-account-summary').click();
-	oTableAddonServices.fnDraw(true);
-	oTableManageAddonServices.fnDraw(true);
+	oTableAddonServices.draw(true);
+	oTableManageAddonServices.draw(true);
 }
 </script>
 <fieldset>

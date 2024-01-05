@@ -1,15 +1,15 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 	String eventType=ParamUtil.getString(request, "eventType");
@@ -21,8 +21,8 @@
     map.remove("");
 	map.remove("All");
 	
-	PortletURL updatePreferencesURL =  renderResponse.createActionURL(); 
-    updatePreferencesURL.setParameter("struts_action","/ase/openPageOn360Action");
+	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
+    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");   	
 %>
 
@@ -127,7 +127,10 @@ var subscriberIndex = '';
 	checkbox"
 	searchColumns="table.event.displayName,
 	table.event.eventCategory"
-	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>" 
+	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	queryId="<%=queryToProcess%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="UserNotificationPreferences"
@@ -141,16 +144,16 @@ var subscriberIndex = '';
 			   <%=SearchCriteriasHelper.getCriteriaByMap(map, true) %>			
 	</searchColumnValues>
 	<fnrender columnIndex="4">        
-		if(oObj.aData[3] === '') 
+		if(row[3] === '') 
 		{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+oObj.aData[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+row[0]+' >
 			  <div class="slider round"></div></label>';
 						
 			
 		}else{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+oObj.aData[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+row[0]+' >
 			  <div class="slider round"></div></label>';
 		}			
 	</fnrender>	

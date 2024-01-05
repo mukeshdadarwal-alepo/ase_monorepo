@@ -1,26 +1,26 @@
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
+
+
+
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.util.DateUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.PlanLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Plan"%>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.InstalmentCharge"/>
-<jsp:directive.page import="com.alepo.product.ase.service.InstalmentChargeLocalServiceUtil"/>
-<%@page import="java.text.DecimalFormat"%>
+
+
+
+
+
+
+
+
+
+
+
+
 <%
 	String userIndex=String.valueOf(request.getParameter("userIndex"));
 	final Log logger = LogFactoryUtil.getLog("revokeproductchangeeop_view.jsp");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
-	actionURL.setParameter("struts_action", "/ase/revokeendofperiod_action");
+	actionURL.setParameter("mvcPath", "/ase/revokeendofperiod_action");
 	actionURL.setParameter("CMD", "revokeSwitchProductEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);	
 	

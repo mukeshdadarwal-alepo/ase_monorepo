@@ -1,30 +1,30 @@
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="com.liferay.portal.util.PropsValues"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.LocaleUtil"/>
-<jsp:directive.page import="java.text.DateFormat"/>
-<jsp:directive.page import="java.text.SimpleDateFormat"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="java.util.Map.Entry"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="com.alepo.product.ase.model.SubscriberDetail"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.constants.SubscriberState"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
-    PortletURL personnelDetailsActionURL = renderResponse.createActionURL();
-	personnelDetailsActionURL.setParameter("struts_action", "/ase/customerview_action");
+    PortletURL personnelDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	personnelDetailsActionURL.setParameter("mvcPath", "/ase/customerview_action");
 	personnelDetailsActionURL.setParameter("CMD", "updatePersonalDetails");
 	personnelDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
-	PortletURL openUpdatePopup = renderResponse.createRenderURL();
-	openUpdatePopup.setParameter("struts_action", "/ase/customerdetailsdelete_action");
+	PortletURL openUpdatePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openUpdatePopup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openUpdatePopup.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePopup.setParameter("formId", "personneldetails-fm");
 	openUpdatePopup.setParameter("operationComment", "operationComment1"); 
@@ -41,7 +41,7 @@
 	try
     	{
 	    	double unpaidAmount=0f;
-	        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
+	        DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
 	        dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", subscriberOj.getSubscriberIndex()));
 	        dynamicQuery.add(RestrictionsFactoryUtil.ne("unpaidAmount", unpaidAmount));
 	        List<Bills> billsList = (List) BillsLocalServiceUtil.dynamicQuery(dynamicQuery);
@@ -68,8 +68,8 @@
 }
 </style>
 
-<link href="<%=ctxPath %>/html/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
-<script type="text/javascript" src="<%=ctxPath %>/html/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>
+<link href="<%=ctxPath %>/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
+<script type="text/javascript" src="<%=ctxPath %>/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>
 <script>
 var availableGlobalTagsArray = [];
 var subscriberTags = '${subscriberDetailOj.tags}';

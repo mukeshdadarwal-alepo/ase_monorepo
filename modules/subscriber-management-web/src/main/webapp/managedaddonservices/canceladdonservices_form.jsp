@@ -1,16 +1,16 @@
 
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
+
+
+
+
+
+
 <%@ include file="../init.jsp" %>
 <%
     Log logger = LogFactoryUtil.getLog("canceladdonservices_form_jsp");
-    PortletURL cancelURL = renderResponse.createActionURL();
+    PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     cancelURL.setParameter("CMD", "cancelService");
-    cancelURL.setParameter("struts_action", "/ase/cancelService_action");
+    cancelURL.setParameter("mvcPath", "/ase/cancelService_action");
     String serviceName = ParamUtil.getString(request, "Name");
     String serviceOptionName = ParamUtil.getString(request, "OptionName");
     String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
@@ -27,8 +27,8 @@ jQuery(document).ready(function() {
 function onSuccessExecute(data){
 	$('.save-button').hide();
 	$('#reload-account-summary').click();
-	oTableManageAddonServices.fnDraw(true);
-	oTableAddonServices.fnDraw(true);
+	oTableManageAddonServices.draw(true);
+	oTableAddonServices.draw(true);
 	loadLeftTreePane();
 }
 

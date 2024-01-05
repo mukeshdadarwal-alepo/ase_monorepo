@@ -15,22 +15,22 @@ import javax.servlet.http.HttpSession;
 import org.apache.axis.utils.StringUtils;
 
 import com.alepo.action.utils.BulkSMSProcessorHelper;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.ase.utils.FileUtils;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.constant.RoleBasedAccessConstants;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.helpers.FileUtils;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.model.Role;
-import com.liferay.portal.model.User;
-import com.liferay.portal.model.UserGroupRole;
-import com.liferay.portal.service.RoleLocalServiceUtil;
-import com.liferay.portal.service.UserGroupRoleLocalServiceUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
 import com.liferay.portal.util.PortalUtil;
 
 
-public class ProcessSmsAction extends GenericAction
+public class ProcessSmsAction extends GenericPortlet
 {
 
     private static Log _log = LogFactoryUtil.getLog(ProcessSmsAction.class);

@@ -1,31 +1,31 @@
 
-<%@page import="org.apache.axis.utils.StringUtils"%>
 
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
 
-<%@page import="com.alepo.product.ase.delegate.constants.IxfBusinessDelegateConstants"%>
-<%@page import="com.alepo.product.ase.service.AutoRegAccountsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.CreditCardTypesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.PaymentMethodsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.UserDetailsLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.UsersLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.AseInfoLogger"%>
-<%@page import="com.alepo.product.ase.common.utils.CommonUtils"%>
-<%@page import="com.alepo.product.ase.model.AutoRegAccounts"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.CreditCardTypes"%>
-<%@page import="com.alepo.product.ase.model.PaymentMethods"%>
-<%@page import="com.alepo.product.ase.model.UserDetails"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<%@page import="com.alepo.product.ase.model.Users"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@include file="../resultMessage.jsp" %>
 <%@include file="../init.jsp" %>
@@ -33,16 +33,16 @@
 <%
 	final Log logger = AseInfoLogger.getLogger();
 		
-	PortletURL renderURL2 = renderResponse.createRenderURL();
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	
 	Affiliates record2=null;
-	PortletURL actionURLajx = renderResponse.createActionURL();
+	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURLajx.setWindowState(LiferayWindowState.EXCLUSIVE);
-	actionURLajx.setParameter("struts_action", "/ase/customerdetails_action");
+	actionURLajx.setParameter("mvcPath", "/ase/customerdetails_action");
 	actionURLajx.setParameter("CMD", "ajaxAction");
 	actionURLajx.setParameter("CMDActual", "form");
 	
-	actionURL.setParameter("struts_action", "/ase/customerdetails_action");
+	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
 	actionURL.setParameter("CMD", "process");
 		
 	String message = "";
@@ -60,8 +60,8 @@
 		visible = false;
 	}		
 	
-	PortletURL cancelURL = renderResponse.createRenderURL();
-	cancelURL.setParameter("struts_action", "/ase/customerdetails_view");
+	PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cancelURL.setParameter("mvcPath", "/ase/customerdetails_view");
 	
 	
 	String pName = "customerview_WAR_ase5231";
@@ -69,7 +69,7 @@
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase5231");
 	PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(WindowState.NORMAL);
-	pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+	pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 	pUsersURL.setParameter("CMD", "view");
 	
 	String currentTime=String.valueOf(System.currentTimeMillis());
@@ -93,7 +93,7 @@
 		session.setAttribute("message",null);
 	} %>
 
-<script type="text/javascript" src="<%=ctxPath %>/html/customerdetails/customerdetails_form_includes/form.js"></script>
+<script type="text/javascript" src="<%=ctxPath %>/customerdetails/customerdetails_form_includes/form.js"></script>
 
 
 <script type="text/javascript">
@@ -276,15 +276,15 @@
 	
 	<% 	if(isShowable("customerDetails")) { %>
 			<h5 class="portlet-msg-accordian"><a href="#"><liferay-ui:message key="CUSTOMER_DETAILS"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/html/customerdetails/registrationDetails_form.jsp"/></div>    	
+			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/customerdetails/registrationDetails_form.jsp"/></div>    	
 	<%	} %>
 	<%	if(isShowable("additionalDetails")) { %>
 			<h5 class="portlet-msg-accordian"><a href="#"><liferay-ui:message key="ADDITIONAL_DETAILS"/></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/html/customerdetails/customerdetails_form_includes/additional_details.jsp"/></div>       	
+			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/customerdetails/customerdetails_form_includes/additional_details.jsp"/></div>       	
 	<%	} %>
 	<%	if(isShowable("VIEWPAYMENTDETAILS")) { %>
 			<h5 class="portlet-msg-accordian"><a href="#"><liferay-ui:message key="PAYMENT_DETAILS"/></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/html/customerdetails/paymentDetails_form.jsp"/></div>    	
+			<div class="ui-accordion ui-accordion-content ui-widget-content"><jsp:include page="/customerdetails/paymentDetails_form.jsp"/></div>    	
 	<%	} %>
 			<br/><br/>
 	<!--[if IE]>

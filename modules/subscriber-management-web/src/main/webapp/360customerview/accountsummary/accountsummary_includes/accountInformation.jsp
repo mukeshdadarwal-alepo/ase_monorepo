@@ -1,30 +1,30 @@
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<jsp:directive.page import="java.util.List"/>
-<jsp:directive.page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.DiscountPoliciesLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState"/>
-<jsp:directive.page import="javax.portlet.PortletURL"/>
-<jsp:directive.page import="java.util.Map"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil"/>
-<jsp:directive.page import="com.liferay.portal.service.LayoutLocalServiceUtil"/>
-<jsp:directive.page import="com.liferay.portlet.PortletURLImpl"/>
-<jsp:directive.page import="javax.portlet.WindowState"/>
-<jsp:directive.page import="javax.portlet.PortletRequest"/>
-<jsp:directive.page import="java.util.Date"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.Log"/>
-<jsp:directive.page import="com.liferay.portal.kernel.log.LogFactoryUtil"/>
-<jsp:directive.page import="java.util.Iterator"/>
-<jsp:directive.page import="com.alepo.delegate.handler.DelegateContext"/>
-<jsp:directive.page import="com.alepo.delegate.handler.DelegateResponse"/>
-<jsp:directive.page import="com.alepo.delegate.handler.DelegateHandler"/>
-<jsp:directive.page import="com.liferay.portal.kernel.util.GetterUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.product.ase.model.Subscriber"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.utils.AjaxHelper"/>
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.security.EncoderAlgoIntf"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
 	final Log logger = LogFactoryUtil.getLog("accountinformation.jsp");
@@ -32,29 +32,29 @@
 	String strUserId = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getSubscriberId();
 	String planIndex = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getProductIndex();
 	
-	PortletURL openPageURL = renderResponse.createRenderURL();
-	openPageURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL openPageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openPageURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	openPageURL.setParameter("recId", recId);	
 	openPageURL.setParameter("userId", strUserId);
 	openPageURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL refillByPhysicalVoucherURL = renderResponse.createRenderURL();
-	refillByPhysicalVoucherURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL refillByPhysicalVoucherURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	refillByPhysicalVoucherURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	refillByPhysicalVoucherURL.setParameter("subscriberIndex", recId);	
 	refillByPhysicalVoucherURL.setParameter("subscriberId", strUserId);
 	refillByPhysicalVoucherURL.setParameter("CMD", "physicalVoucherRefill");
 	refillByPhysicalVoucherURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL vocuherRefillByOfferURL = renderResponse.createRenderURL();
-	vocuherRefillByOfferURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL vocuherRefillByOfferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	vocuherRefillByOfferURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	vocuherRefillByOfferURL.setParameter("subscriberIndex", recId);
 	vocuherRefillByOfferURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	vocuherRefillByOfferURL.setParameter("subscriberId", strUserId);
 	vocuherRefillByOfferURL.setParameter("CMD", "voucherRefillByOffer");
 	vocuherRefillByOfferURL.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL refillByDynamicBalanceURL = renderResponse.createRenderURL();
-	refillByDynamicBalanceURL.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL refillByDynamicBalanceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	refillByDynamicBalanceURL.setParameter("mvcPath", "/ase/openPageOn360Action");
 	refillByDynamicBalanceURL.setParameter("subscriberIndex", recId);
 	refillByDynamicBalanceURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	refillByDynamicBalanceURL.setParameter("subscriberId", strUserId);
@@ -70,16 +70,16 @@
 	Subscriber quickSubscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(recId));
 	isActive = quickSubscriberObj.hasFreezePolicy();	
 
-	PortletURL blockUnBlockSubscriber = renderResponse.createRenderURL();
-	blockUnBlockSubscriber.setParameter("struts_action","/ase/openPageOn360Action");
+	PortletURL blockUnBlockSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	blockUnBlockSubscriber.setParameter("mvcPath","/ase/openPageOn360Action");
 	blockUnBlockSubscriber.setParameter("CMD","blockUnBlockUserForm"); 
 	blockUnBlockSubscriber.setParameter("recId",strUserId);
 	blockUnBlockSubscriber.setParameter("userIndex",recId);
 	blockUnBlockSubscriber.setParameter("mode","replace");
 	blockUnBlockSubscriber.setWindowState(LiferayWindowState.EXCLUSIVE);
 	
-	PortletURL freezeUnFreezeSubscriber = renderResponse.createRenderURL();
-	freezeUnFreezeSubscriber.setParameter("struts_action", "/ase/openPageOn360Action");
+	PortletURL freezeUnFreezeSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	freezeUnFreezeSubscriber.setParameter("mvcPath", "/ase/openPageOn360Action");
 	freezeUnFreezeSubscriber.setParameter("CMD", "freezeUnFreezeURLForm"); 
 	freezeUnFreezeSubscriber.setParameter("recId", strUserId);
 	freezeUnFreezeSubscriber.setParameter("userIndex", recId);
@@ -147,9 +147,9 @@
 	function getURL(userId, userIndex){
 		<%
 			String pName = "customerview_WAR_subscribermanagement5231";
-			PortletURL pURL = renderResponse.createRenderURL();
+			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("struts_action", "/ase/customerview_action");
+			pURL.setParameter("mvcPath", "/ase/customerview_action");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;

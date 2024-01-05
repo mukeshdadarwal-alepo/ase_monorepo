@@ -1,9 +1,9 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.model.CreditTransferHistory"/>
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <%@include file="banktypes.js.jsp" %>
-<alepo-core:help name="giftCreditHistory-guide"/>
+
 <%String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");%>
 <alepo-datatable:datatable tableIdentifier="oTableCreditTransferHistory"	
 	datatableColumns="
@@ -23,6 +23,9 @@
 	queryId="giftinghistory.list" 	
 	languageKeyPrefix="CREDITTRANSFERHISTORY"
 	entityClass="<%=CreditTransferHistory.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 7, \"desc\" ]]"
@@ -31,10 +34,10 @@
 	deleteVisible="false" showUpdateLink="false">
     
     <fnrender columnIndex="4">
-	   if(oObj.aData[4] == '') {
+	   if(row[4] == '') {
 			return 'User Payment Balance';
 		}
-		var bankname=getBankTypeName(oObj.aData[4]);
+		var bankname=getBankTypeName(row[4]);
 		if(bankname == null) {
 			return '<%=pcrfDataBank%>';
 		}
@@ -43,12 +46,12 @@
 	   <fnrender columnIndex="5">
 		var transactionValue = 0;
 			var getCategory = "3";
-			if(parseFloat(oObj.aData[5]) < 0) 
+			if(parseFloat(row[5]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[5]) * (-1);
+				transactionValue = parseFloat(row[5]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[5]);
+				transactionValue = parseFloat(row[5]);
 			}
 			var convertedValue = convertSmallUnitToBigUnit(getCategoryValue(getCategory), transactionValue);
 			var unitValue = getBankTypeUnitAndValue(getCategoryValue(getCategory))[0];
@@ -57,16 +60,16 @@
 		
 	</fnrender>
 	<fnrender columnIndex="3"> 
-	if((oObj.aData[3] != null) || (oObj.aData[3] != "")) 
+	if((row[3] != null) || (row[3] != "")) 
 		{
 			var transactionValue = 0;
-			var getCategory = getCategoryKey(oObj.aData[4])!= null ?getCategoryKey(oObj.aData[4]):"3";
-			if(parseFloat(oObj.aData[6]) < 0) 
+			var getCategory = getCategoryKey(row[4])!= null ?getCategoryKey(row[4]):"3";
+			if(parseFloat(row[6]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[3]) * (-1);
+				transactionValue = parseFloat(row[3]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[3]);
+				transactionValue = parseFloat(row[3]);
 			}
 			var convertedValue = convertSmallUnitToBigUnit(getCategoryValue(getCategory), transactionValue);
 			var unitValue = getBankTypeUnitAndValue(getCategoryValue(getCategory))[0];

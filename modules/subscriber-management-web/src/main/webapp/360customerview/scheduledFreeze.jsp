@@ -1,18 +1,18 @@
 <jsp:directive.page
-	import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
-<jsp:directive.page isELIgnored="false" />
-<jsp:directive.page import="com.alepo.product.ase.model.FreezeRequests" />
+	import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" />
+
+
 <jsp:directive.include file="../init.jsp" />
 
 <%
     PortletURL cancelFreezeRequest = actionURL;
-			cancelFreezeRequest.setParameter("struts_action", "/ase/customerview_action");
+			cancelFreezeRequest.setParameter("mvcPath", "/ase/customerview_action");
 			cancelFreezeRequest.setParameter("CMD", "cancelFreezeRequest");
 			cancelFreezeRequest.setParameter("ENTITY", FreezeRequests.class.getName());
 %>
 <!-- Url for cancel freeze request -->
 <liferay-portlet:renderURL windowState="exclusive" varImpl="cancelFreezeURL">
-	<portlet:param name="struts_action" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
@@ -46,13 +46,16 @@
 		table.USERS.USERID=userId"
 	queryId="FREEZEREQUESTS.LIST" languageKeyPrefix="FREEZEREQUESTS"
 	entityClass="<%=FreezeRequests.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,5" addVisible="false" deleteVisible="false"
 	showUpdateLink="false" addUpdateWithPopup="false">
 	<fnrender columnIndex="1"> 
 		return 'FreezeSubscriber'; 
 	</fnrender>
 	<fnrender columnIndex="6"> 
-	var freezeRequestIndex = oObj.aData[0]; 
-	var subscriberIndex = oObj.aData[5]; 
+	var freezeRequestIndex = row[0]; 
+	var subscriberIndex = row[5]; 
 	return '<a href="javascript: void(0);" onClick="javascript:cancelFreezePopUp('+freezeRequestIndex+');"><liferay-ui:message key='CANCEL_REQUEST' /></a>'; </fnrender>
 </alepo-datatable:datatable>

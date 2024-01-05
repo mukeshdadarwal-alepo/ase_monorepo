@@ -1,10 +1,10 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
-<jsp:directive.page import="com.alepo.product.ase.model.CreditTransferHistory"/>
+
+
+
+
 <jsp:directive.include file="../init.jsp" />
 <%@include file="banktypes.js.jsp" %>
-<alepo-core:help name="giftCreditHistory-guide"/>
+
 
 <%
 	String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
@@ -26,6 +26,9 @@
 	queryId="pcrfgiftinghistory.list" 	
 	languageKeyPrefix="CREDITTRANSFERHISTORY"
 	entityClass="<%=CreditTransferHistory.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 6, \"desc\" ]]"
@@ -37,15 +40,15 @@
 			return '<%=pcrfDataBank %>';		
 	</fnrender>
 	<fnrender columnIndex="4"> 
-	if((oObj.aData[4] != null) || (oObj.aData[4] != "")) 
+	if((row[4] != null) || (row[4] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[4]) < 0) 
+			if(parseFloat(row[4]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[4]) * (-1);
+				transactionValue = parseFloat(row[4]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[4]);
+				transactionValue = parseFloat(row[4]);
 			}
 			var convertedValue = convertSmallUnitToBigUnit('DataVolume', transactionValue);
 			var unitValue = getBankTypeUnitAndValue('DataVolume')[0];

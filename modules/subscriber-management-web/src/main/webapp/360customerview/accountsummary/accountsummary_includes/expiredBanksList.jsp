@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+
+
+
+
+
+
+
 <%@ include file="../../../init.jsp"%>
 <%@include file="banktypes.js.jsp" %>
 <%
@@ -45,8 +45,8 @@
 								{"sName" : "table.bt.bankName" ,"bVisible": true, "bSortable": true,"aTargets": [0]},			
 								{"sName" : "table.bt.isSharedBank", "bVisible": true, "bSortable": true , "aTargets": [1],
 								"fnRender": function ( oObj ) {
-										if(oObj.aData[1] == 1) {
-											return '<img src="<%=ctxPath%>/html/images/group.png" />';
+										if(row[1] == 1) {
+											return '<img src="<%=ctxPath%>/images/group.png" />';
 										} else {
 											return '';
 										}
@@ -55,21 +55,21 @@
 								{"sName" : "table.bt.bankCategory" ,"bVisible": false, "bSortable": true,"aTargets": [2]},
 								{"sName" : "table.bi.balance" ,"bVisible": true, "bSortable": true,"aTargets": [3],
 								"fnRender": function ( oObj ) {
-										if((oObj.aData[6] != null) || (oObj.aData[6] != "")) {
-											if(oObj.aData[6] == "0") {
+										if((row[6] != null) || (row[6] != "")) {
+											if(row[6] == "0") {
 												var isNegative = false;
-												if((oObj.aData[3] != null) || (oObj.aData[3] != "") || (oObj.aData[3] != 0)) {
+												if((row[3] != null) || (row[3] != "") || (row[3] != 0)) {
 													var convertedValue = "";
 													var objValue = 0;
-													var categoryValue = getCategoryValue(oObj.aData[2]);
-													objValue = parseFloat(oObj.aData[3]);
+													var categoryValue = getCategoryValue(row[2]);
+													objValue = parseFloat(row[3]);
 													if(parseFloat(objValue) < 0) {
 														isNegative = true;
 														objValue = parseFloat(objValue) * (-1);
 													}
 													convertedValue = convertSmallUnitToBigUnit(categoryValue, parseFloat(objValue));
 													var unitValue = getBankTypeUnitAndValue(categoryValue)[0];
-													if(oObj.aData[2] == "1") {
+													if(row[2] == "1") {
 														return objValue;
 														//setValueBank(objValue, count);
 														//count++;
@@ -82,7 +82,7 @@
 												} else {
 													return "0";
 												}
-											} else if (oObj.aData[6] == "1"){
+											} else if (row[6] == "1"){
 												return "Unlimited";
 											}
 										} else {
@@ -92,21 +92,21 @@
 								},
 								{"sName" : "table.bi.accumulatedusage" ,"bVisible": true, "bSortable": true,"aTargets": [4],
 								"fnRender": function ( oObj ) {
-										if((oObj.aData[6] != null) || (oObj.aData[6] != "")) {
-											if(oObj.aData[6] == "0") {
+										if((row[6] != null) || (row[6] != "")) {
+											if(row[6] == "0") {
 												var isNegative = false;
-												if((oObj.aData[4] != null) || (oObj.aData[4] != "") || (oObj.aData[4] != 0)) {
+												if((row[4] != null) || (row[4] != "") || (row[4] != 0)) {
 													var convertedValue = "";
 													var objValue = 0;
-													var categoryValue = getCategoryValue(oObj.aData[2]);
-													objValue = parseFloat(oObj.aData[4]);
+													var categoryValue = getCategoryValue(row[2]);
+													objValue = parseFloat(row[4]);
 													if(parseFloat(objValue) < 0) {
 														isNegative = true;
 														objValue = parseFloat(objValue) * (-1);
 													}
 													convertedValue = convertSmallUnitToBigUnit(categoryValue, parseFloat(objValue));
 													var unitValue = getBankTypeUnitAndValue(categoryValue)[0];
-													if(oObj.aData[2] == "1") {
+													if(row[2] == "1") {
 														return objValue;
 														
 														//setValueBank(objValue, count);
@@ -120,7 +120,7 @@
 												} else {
 													return "0";
 												}
-											} else if (oObj.aData[6] == "1"){
+											} else if (row[6] == "1"){
 												return "Unlimited";
 											}
 										} else {
@@ -130,7 +130,7 @@
 								},
 								{"sName" : "[d]table.bi.validityDate", "bVisible": true, "bSortable": true , "aTargets": [5],
 									"fnRender": function ( oObj ) {									
-		                				return toDateTimeFormat(oObj.aData[5]);
+		                				return toDateTimeFormat(row[5]);
 									}
 								},
 								{"sName" : "table.bi.isUnlimitedBank" ,"bVisible": false, "bSortable": true,"aTargets": [6]}

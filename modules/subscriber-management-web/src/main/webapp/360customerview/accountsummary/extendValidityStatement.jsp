@@ -1,6 +1,6 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../../init.jsp" />
-<jsp:directive.page import= "com.alepo.product.ase.model.UserAccumulateDays"/>
+
 
 
 
@@ -59,7 +59,10 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
  		queryId="USERACCUMULATEWITHOUTBANK.LIST"
 
 	languageKeyPrefix="USERACCUMULATEDAYS" 
-	entityClass="<%= UserAccumulateDays.class.getName()  %>" 
+	entityClass="<%= UserAccumulateDays.class.getName()  %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0,6,7,9,10" 
 	addVisible="false" 
 	defaultDate="1"
@@ -75,18 +78,17 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 
 
     <fnrender columnIndex="2">
-        return toDateTimeFormat(oObj.aData[2]);
+        return toDateTimeFormat(row[2]);
     </fnrender>
 
     <fnrender columnIndex="3">
-        return renderType(oObj.aData[3]) ;
+        return renderType(row[3]) ;
     </fnrender>
 
     <fnrender columnIndex="7">
-        return renderMinute(oObj.aData[6]) ;
+        return renderMinute(row[6]) ;
     </fnrender>
 
 </alepo-datatable:datatable>
-
 
 

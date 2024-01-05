@@ -1,7 +1,7 @@
 
-<jsp:directive.page import="org.apache.commons.lang.StringUtils"/>
-<jsp:directive.page import="com.alepo.product.ase.model.BillingPolicy"/>
-<jsp:directive.page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"/>
+
+
+
 <jsp:directive.include file="../../init.jsp"/>
 
 <script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=<%=request.getSession().getCreationTime()%>"></script>

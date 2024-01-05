@@ -1,17 +1,17 @@
 <%@ include file="../../../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.alepo.security.EncoderAlgoIntf"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.model.Subscriber"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
+
+
+
+
+
+
+
 <%
 	String recId = (String) request.getParameter("recId");
 		if(recId==null){
 			recId = (String) request.getAttribute("recId");
 		}
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("CMD", "sendPassword");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));

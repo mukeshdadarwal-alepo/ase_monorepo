@@ -11,15 +11,15 @@ import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
-import org.apache.struts.action.ActionForm;
-import org.apache.struts.action.ActionForward;
-import org.apache.struts.action.ActionMapping;
+
+
+
 
 import com.alepo.action.utils.AvailableServiceUtil;
 import com.alepo.action.utils.ServiceUtil;
-import com.alepo.ase.action.ActionResponseClass;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.util.StringPoolExt;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.StringPool;
 
@@ -28,11 +28,11 @@ import com.liferay.portal.kernel.util.StringPool;
 /**
  * The class ServiceListAction extends an action to get the list of service options and render it on JSPs.
  */
-public class ServiceListAction extends GenericAction
+public class ServiceListAction extends GenericPortlet
 {
 
     /* (non-Javadoc)
-     * @see com.alepo.action.GenericAction#processSpecific(ActionRequest, PortletURL, Class)
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL, Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -54,10 +54,10 @@ public class ServiceListAction extends GenericAction
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.action.GenericAction#renderSpecific(ActionMapping, ActionForm, PortletConfig, RenderRequest, RenderResponse)
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#renderSpecific(ActionMapping, ActionForm, PortletConfig, RenderRequest, RenderResponse)
      */
     @Override
-    public ActionForward renderSpecific(ActionMapping mapping, ActionForm form, PortletConfig config, RenderRequest renderRequest,
+    public ActionForward renderSpecific( RenderRequest renderRequest,
             RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);

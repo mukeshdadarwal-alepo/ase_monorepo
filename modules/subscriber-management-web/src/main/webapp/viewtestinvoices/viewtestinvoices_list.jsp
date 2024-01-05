@@ -1,12 +1,12 @@
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
-<jsp:directive.page isELIgnored="false" />
+
+
 <jsp:directive.page
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
-	import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
+	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
 <jsp:directive.include file="../init.jsp" />
-<jsp:directive.page import="com.alepo.product.ase.model.Bills" />
-<jsp:directive.page import="com.liferay.portal.SystemException" />
+
+
 
 
 <%
@@ -20,8 +20,8 @@
     searchColumns += "table.billtesttarget.billtesttargetName,[d]table.bills.CreateDate";
 	String strutsPath="/ase/viewtestinvoices_view";
 	
-	ResourceURL downloadURL = renderResponse.createResourceURL();
-	downloadURL.setParameter("struts_action", "/ase/viewtestinvoices_view");
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");
@@ -160,7 +160,7 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
                 "bSortable": true,
                 "aTargets": [3],
                 "fnRender": function(oObj) {
-                    return parseFloat(oObj.aData[3]).toFixed(2);
+                    return parseFloat(row[3]).toFixed(2);
                 }
             }, {
                 "sName": "table.billssections.type",
@@ -188,7 +188,7 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
                 "bSortable": false,
                 "aTargets": [8],
                 "fnRender": function(oObj) {
-                    return parseFloat(oObj.aData[8]).toFixed(2);
+                    return parseFloat(row[8]).toFixed(2);
                 }
             }]
         });
@@ -222,20 +222,23 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
 	searchColumns="<%=searchColumns %>"
 	hidddenColumnsIndex="0,6,7,10,11,12,13,15"
 	queryId="viewtestinvoices.list" languageKeyPrefix="InvoiceList"
-	entityClass="<%= Bills.class.getName()%>" aaSorting="[[ 9, 'desc' ]]"
+	entityClass="<%= Bills.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" aaSorting="[[ 9, 'desc' ]]"
 	defaultDate="1" addVisible="false"
 	dataColumnToAddDefaultDateSerach="table.bills.CreateDate">
 	
 	<searchColumnCriterias columnName="table.billtesttarget.billtesttargetName">            
 	</searchColumnCriterias>
 	
-	<fnrender columnIndex="1"> var temp = oObj.aData[1]; return
+	<fnrender columnIndex="1"> var temp = row[1]; return
 	'<img class="expand" src="/wintersky-theme/images/ase/plus.png"
-		onclick="details(this,'+oObj.aData[0]+')">' </fnrender>
+		onclick="details(this,'+row[0]+')">' </fnrender>
 
 
 	<fnrender columnIndex="8"> return '<%=currencySymbol%>' + '
-	' + parseFloat(oObj.aData[8]).toFixed(2); </fnrender>
+	' + parseFloat(row[8]).toFixed(2); </fnrender>
 	<searchColumnValues columnName="table.billtesttarget.billtesttargetName">
         <%= SearchCriteriasHelper.getCriteriaByList(billTestTargetList, "billtesttargetName", "billtesttargetName")%>
 	 </searchColumnValues>
@@ -245,9 +248,9 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
 		languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();" />
 	</actionHTML>
 	<fnrender columnIndex="14">
-		var createdate="'" + oObj.aData[15] + "'";
-		var userindex=oObj.aData[12]; 
-		var invoicePath="'" + oObj.aData[13] + "'";
-    	return returnMenu(oObj.aData[0],createdate,userindex,invoicePath);
+		var createdate="'" + row[15] + "'";
+		var userindex=row[12]; 
+		var invoicePath="'" + row[13] + "'";
+    	return returnMenu(row[0],createdate,userindex,invoicePath);
   	</fnrender>
 </alepo-datatable:datatable>

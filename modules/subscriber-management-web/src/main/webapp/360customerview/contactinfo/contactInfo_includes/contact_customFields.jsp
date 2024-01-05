@@ -1,25 +1,25 @@
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.util.Map"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetail"%>
-<%@page import="com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
+
+
+
+
+
+
 <%	
 	String recId1 = (String) request.getParameter("recId");
 	SubscriberDetail subscriberDetailObject =SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId1));
 	
 	
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("userIndex",(String) request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateSubscriberDetailAdditionalInformation");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
-	PortletURL openUpdatePopup1 = renderResponse.createRenderURL();
-	openUpdatePopup1.setParameter("struts_action", "/ase/customerdetailsdelete_action");
+	PortletURL openUpdatePopup1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	openUpdatePopup1.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openUpdatePopup1.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePopup1.setParameter("formId", "customFields-fm");
 	openUpdatePopup1.setParameter("operationComment", "operationComment4");
@@ -47,8 +47,8 @@
 	width: 210px;
 }
 </style>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js"></script>
-<link href="<%=ctxPath%>/html/css/custom.css?14" rel="stylesheet" type="text/css" />	
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js"></script>
+<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 <fieldset>
 	<legend><liferay-ui:message key="ADDITIONAL_INFORMATION" /></legend>
 	<form id="customFields-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">

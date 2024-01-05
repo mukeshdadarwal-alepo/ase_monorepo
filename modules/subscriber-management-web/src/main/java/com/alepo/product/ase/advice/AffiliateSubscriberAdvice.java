@@ -10,23 +10,23 @@ import org.aspectj.lang.JoinPoint;
 
 import com.alepo.aop.vo.AffiliateSubscriber;
 import com.alepo.aop.vo.AffiliateSubscriberDetail;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.product.ase.model.Affiliates;
-import com.alepo.product.ase.model.BillingPolicy;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
 import com.alepo.product.ase.model.impl.SubscriberImpl;
-import com.alepo.product.ase.service.BillingPolicyLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -56,8 +56,8 @@ public class AffiliateSubscriberAdvice
     public void addSubscriberAffiliate(JoinPoint jp, Affiliates affiliate, AffiliateSubscriber affiliateSubscriber,
             AffiliateSubscriberDetail affiliateSubscriberDetail) throws AlepoRollBackException
     {
-        Subscriber subscriber = new SubscriberImpl();
-        SubscriberDetail subscriberDetail = new SubscriberDetailImpl();
+        Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(/* TODO: FIX PRIMARY KEY*/);
+        SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.createSubscriberDetail(/* TODO: FIX PRIMARY KEY*/);
         try
         {
         	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
@@ -203,7 +203,7 @@ public class AffiliateSubscriberAdvice
      * @param affiliate the affiliate
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public void deleteAffiliateSubscriber(JoinPoint jp, Affiliates affiliate) throws AlepoRollBackException
+    public AffiliateSubscriber deleteAffiliateSubscriber(JoinPoint jp, Affiliates affiliate) throws AlepoRollBackException
     {
     	LOGGER.info("Deleting Affiliate Subscriber of Subscriber Index" + affiliate.getUserIndex());
         try

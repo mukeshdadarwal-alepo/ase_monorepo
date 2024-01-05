@@ -1,22 +1,22 @@
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
+
 <%@ include file="../../init.jsp"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
-<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil" />
 
 
-<%@page import="org.apache.commons.lang.StringUtils"%><script type="text/javascript">
+
+
+
+
+
+
+
+
+
+
+<script type="text/javascript">
 <%
 
 	String customerHierarchyControlValue = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc","CustomerHierarchyControl");
@@ -99,7 +99,7 @@
                                 {"sName" : "table.users.userIndex", "bVisible": false, "bSortable": false,  "aTargets": [0]},
                                 {"sName" : "table.users.userId", "bVisible": true, "bSortable": true,  "aTargets": [1],
                                     "fnRender": function ( oObj ) {
-                                        return "<a href=\"#\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] + "\',\'" + oObj.aData[6] +"\');\">" + oObj.aData[1] + "</a>";
+                                        return "<a href=\"#\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] + "\',\'" + row[6] +"\');\">" + row[1] + "</a>";
                                     }
                                 },
                                 {"sName" : "table.userDetails.firstName", "bVisible": false, "bSortable": false ,"aTargets": [2]},
@@ -109,7 +109,7 @@
                                 
                                 {"sName" : "completeName", "bVisible": true, "bSortable": false,  "aTargets": [5],
                                     "fnRender": function ( oObj ) {
-                                    return  oObj.aData[2] + " " + oObj.aData[3];
+                                    return  row[2] + " " + row[3];
                                     }
                                 },
 								{"sName" : "table.userDetails.paymentresponsible", "bVisible": false, "bSortable": false,  "aTargets": [6]}
@@ -119,7 +119,7 @@
 </script>
 <fieldset>
     <legend>Search</legend>
-    <jsp:include page="/html/360customerview/accountsummary/userpopupsearch.jsp" />
+    <jsp:include page="/360customerview/accountsummary/userpopupsearch.jsp" />
 </fieldset>
 <form id="alepo-customerdetails-list"  name="<portlet:namespace/>fm" action="<%=actionURL%>"
     method="post">
