@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link AirtimeTransferHistoryService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see AirtimeTransferHistoryService
  * @generated
  */
-public class AirtimeTransferHistoryServiceWrapper
-	implements AirtimeTransferHistoryService,
-			   ServiceWrapper<AirtimeTransferHistoryService> {
+public class AirtimeTransferHistoryServiceWrapper implements AirtimeTransferHistoryService, ServiceWrapper<AirtimeTransferHistoryService>
+{
 
-	public AirtimeTransferHistoryServiceWrapper(
-		AirtimeTransferHistoryService airtimeTransferHistoryService) {
+    public AirtimeTransferHistoryServiceWrapper(AirtimeTransferHistoryService airtimeTransferHistoryService)
+    {
+        _airtimeTransferHistoryService = airtimeTransferHistoryService;
+    }
 
-		_airtimeTransferHistoryService = airtimeTransferHistoryService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _airtimeTransferHistoryService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _airtimeTransferHistoryService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public AirtimeTransferHistoryService getWrappedService() {
-		return _airtimeTransferHistoryService;
-	}
 
-	@Override
-	public void setWrappedService(
-		AirtimeTransferHistoryService airtimeTransferHistoryService) {
+    @Override
+    public AirtimeTransferHistoryService getWrappedService()
+    {
+        return _airtimeTransferHistoryService;
+    }
 
-		_airtimeTransferHistoryService = airtimeTransferHistoryService;
-	}
 
-	private AirtimeTransferHistoryService _airtimeTransferHistoryService;
+    @Override
+    public void setWrappedService(AirtimeTransferHistoryService airtimeTransferHistoryService)
+    {
+        _airtimeTransferHistoryService = airtimeTransferHistoryService;
+    }
 
+    private AirtimeTransferHistoryService _airtimeTransferHistoryService;
 }

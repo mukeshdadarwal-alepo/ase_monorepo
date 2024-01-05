@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link UserDocumentsLocalService}.
@@ -23,314 +21,355 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see UserDocumentsLocalService
  * @generated
  */
-public class UserDocumentsLocalServiceWrapper
-	implements ServiceWrapper<UserDocumentsLocalService>,
-			   UserDocumentsLocalService {
+public class UserDocumentsLocalServiceWrapper implements ServiceWrapper<UserDocumentsLocalService>, UserDocumentsLocalService
+{
 
-	public UserDocumentsLocalServiceWrapper(
-		UserDocumentsLocalService userDocumentsLocalService) {
+    public UserDocumentsLocalServiceWrapper(UserDocumentsLocalService userDocumentsLocalService)
+    {
+        _userDocumentsLocalService = userDocumentsLocalService;
+    }
 
-		_userDocumentsLocalService = userDocumentsLocalService;
-	}
 
-	/**
-	 * Adds the user documents to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userDocuments the user documents
-	 * @return the user documents that was added
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments addUserDocuments(
-		com.alepo.se.crm.subscriber.model.UserDocuments userDocuments) {
+    /**
+     * Adds the user documents to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userDocuments the user documents
+     * @return the user documents that was added
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments addUserDocuments(com.alepo.se.crm.subscriber.model.UserDocuments userDocuments)
+    {
+        return _userDocumentsLocalService.addUserDocuments(userDocuments);
+    }
 
-		return _userDocumentsLocalService.addUserDocuments(userDocuments);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _userDocumentsLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _userDocumentsLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new user documents with the primary key. Does not add the user documents to the database.
-	 *
-	 * @param documentIndex the primary key for the new user documents
-	 * @return the new user documents
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments createUserDocuments(
-		long documentIndex) {
+    /**
+     * Creates a new user documents with the primary key. Does not add the user documents
+     * to the database.
+     *
+     * @param documentIndex the primary key for the new user documents
+     * @return the new user documents
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments createUserDocuments(long documentIndex)
+    {
+        return _userDocumentsLocalService.createUserDocuments(documentIndex);
+    }
 
-		return _userDocumentsLocalService.createUserDocuments(documentIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _userDocumentsLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _userDocumentsLocalService.deletePersistedModel(persistedModel);
-	}
 
-	/**
-	 * Deletes the user documents with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param documentIndex the primary key of the user documents
-	 * @return the user documents that was removed
-	 * @throws PortalException if a user documents with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments deleteUserDocuments(
-			long documentIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the user documents with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param documentIndex the primary key of the user documents
+     * @return the user documents that was removed
+     * @throws PortalException if a user documents with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments deleteUserDocuments(long documentIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _userDocumentsLocalService.deleteUserDocuments(documentIndex);
+    }
 
-		return _userDocumentsLocalService.deleteUserDocuments(documentIndex);
-	}
 
-	/**
-	 * Deletes the user documents from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userDocuments the user documents
-	 * @return the user documents that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments deleteUserDocuments(
-		com.alepo.se.crm.subscriber.model.UserDocuments userDocuments) {
+    /**
+     * Deletes the user documents from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userDocuments the user documents
+     * @return the user documents that was removed
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments deleteUserDocuments(com.alepo.se.crm.subscriber.model.UserDocuments userDocuments)
+    {
+        return _userDocumentsLocalService.deleteUserDocuments(userDocuments);
+    }
 
-		return _userDocumentsLocalService.deleteUserDocuments(userDocuments);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _userDocumentsLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _userDocumentsLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _userDocumentsLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _userDocumentsLocalService.dynamicQuery();
+    }
 
-		return _userDocumentsLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _userDocumentsLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _userDocumentsLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _userDocumentsLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _userDocumentsLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _userDocumentsLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _userDocumentsLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _userDocumentsLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _userDocumentsLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments fetchUserDocuments(
-		long documentIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _userDocumentsLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _userDocumentsLocalService.fetchUserDocuments(documentIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments fetchUserDocuments(long documentIndex)
+    {
+        return _userDocumentsLocalService.fetchUserDocuments(documentIndex);
+    }
 
-		return _userDocumentsLocalService.getActionableDynamicQuery();
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _userDocumentsLocalService.getActionableDynamicQuery();
+    }
 
-		return _userDocumentsLocalService.getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _userDocumentsLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _userDocumentsLocalService.getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _userDocumentsLocalService.getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _userDocumentsLocalService.getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns the user documents with the primary key.
-	 *
-	 * @param documentIndex the primary key of the user documents
-	 * @return the user documents
-	 * @throws PortalException if a user documents with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments getUserDocuments(
-			long documentIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _userDocumentsLocalService.getUserDocuments(documentIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _userDocumentsLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Returns a range of all the user documentses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of user documentses
-	 * @param end the upper bound of the range of user documentses (not inclusive)
-	 * @return the range of user documentses
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.subscriber.model.UserDocuments>
-		getUserDocumentses(int start, int end) {
 
-		return _userDocumentsLocalService.getUserDocumentses(start, end);
-	}
+    /**
+     * Returns the user documents with the primary key.
+     *
+     * @param documentIndex the primary key of the user documents
+     * @return the user documents
+     * @throws PortalException if a user documents with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments getUserDocuments(long documentIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _userDocumentsLocalService.getUserDocuments(documentIndex);
+    }
 
-	/**
-	 * Returns the number of user documentses.
-	 *
-	 * @return the number of user documentses
-	 */
-	@Override
-	public int getUserDocumentsesCount() {
-		return _userDocumentsLocalService.getUserDocumentsesCount();
-	}
 
-	/**
-	 * Updates the user documents in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param userDocuments the user documents
-	 * @return the user documents that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.subscriber.model.UserDocuments updateUserDocuments(
-		com.alepo.se.crm.subscriber.model.UserDocuments userDocuments) {
+    /**
+     * Returns a range of all the user documentses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of user documentses
+     * @param end the upper bound of the range of user documentses (not inclusive)
+     * @return the range of user documentses
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.subscriber.model.UserDocuments> getUserDocumentses(int start, int end)
+    {
+        return _userDocumentsLocalService.getUserDocumentses(start, end);
+    }
 
-		return _userDocumentsLocalService.updateUserDocuments(userDocuments);
-	}
 
-	@Override
-	public UserDocumentsLocalService getWrappedService() {
-		return _userDocumentsLocalService;
-	}
+    /**
+     * Returns the number of user documentses.
+     *
+     * @return the number of user documentses
+     */
+    @Override
+    public int getUserDocumentsesCount()
+    {
+        return _userDocumentsLocalService.getUserDocumentsesCount();
+    }
 
-	@Override
-	public void setWrappedService(
-		UserDocumentsLocalService userDocumentsLocalService) {
 
-		_userDocumentsLocalService = userDocumentsLocalService;
-	}
+    /**
+     * Updates the user documents in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect UserDocumentsLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param userDocuments the user documents
+     * @return the user documents that was updated
+     */
+    @Override
+    public com.alepo.se.crm.subscriber.model.UserDocuments updateUserDocuments(com.alepo.se.crm.subscriber.model.UserDocuments userDocuments)
+    {
+        return _userDocumentsLocalService.updateUserDocuments(userDocuments);
+    }
 
-	private UserDocumentsLocalService _userDocumentsLocalService;
 
+    @Override
+    public UserDocumentsLocalService getWrappedService()
+    {
+        return _userDocumentsLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(UserDocumentsLocalService userDocumentsLocalService)
+    {
+        _userDocumentsLocalService = userDocumentsLocalService;
+    }
+
+    private UserDocumentsLocalService _userDocumentsLocalService;
 }

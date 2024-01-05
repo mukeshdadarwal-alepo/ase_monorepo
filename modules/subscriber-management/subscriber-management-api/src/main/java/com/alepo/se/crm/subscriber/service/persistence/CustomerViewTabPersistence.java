@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchCustomerViewTabException;
@@ -20,6 +17,7 @@ import com.alepo.se.crm.subscriber.model.CustomerViewTab;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the customer view tab service.
@@ -33,133 +31,168 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CustomerViewTabPersistence
-	extends BasePersistence<CustomerViewTab> {
+public interface CustomerViewTabPersistence extends BasePersistence<CustomerViewTab>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link CustomerViewTabUtil} to access the customer view tab persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * CustomerViewTabUtil} to access the customer view tab persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+     */
+    /**
+     * Caches the customer view tab in the entity cache if it is enabled.
+     *
+     * @param customerViewTab the customer view tab
+     */
+    public void cacheResult(CustomerViewTab customerViewTab);
 
-	/**
-	 * Caches the customer view tab in the entity cache if it is enabled.
-	 *
-	 * @param customerViewTab the customer view tab
-	 */
-	public void cacheResult(CustomerViewTab customerViewTab);
 
-	/**
-	 * Caches the customer view tabs in the entity cache if it is enabled.
-	 *
-	 * @param customerViewTabs the customer view tabs
-	 */
-	public void cacheResult(java.util.List<CustomerViewTab> customerViewTabs);
+    /**
+     * Caches the customer view tabs in the entity cache if it is enabled.
+     *
+     * @param customerViewTabs the customer view tabs
+     */
+    public void cacheResult(java.util.List<CustomerViewTab> customerViewTabs);
 
-	/**
-	 * Creates a new customer view tab with the primary key. Does not add the customer view tab to the database.
-	 *
-	 * @param tabIndex the primary key for the new customer view tab
-	 * @return the new customer view tab
-	 */
-	public CustomerViewTab create(long tabIndex);
 
-	/**
-	 * Removes the customer view tab with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param tabIndex the primary key of the customer view tab
-	 * @return the customer view tab that was removed
-	 * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key could not be found
-	 */
-	public CustomerViewTab remove(long tabIndex)
-		throws NoSuchCustomerViewTabException;
+    /**
+     * Creates a new customer view tab with the primary key. Does not add the customer
+     * view tab to the database.
+     *
+     * @param tabIndex the primary key for the new customer view tab
+     * @return the new customer view tab
+     */
+    public CustomerViewTab create(long tabIndex);
 
-	public CustomerViewTab updateImpl(CustomerViewTab customerViewTab);
 
-	/**
-	 * Returns the customer view tab with the primary key or throws a <code>NoSuchCustomerViewTabException</code> if it could not be found.
-	 *
-	 * @param tabIndex the primary key of the customer view tab
-	 * @return the customer view tab
-	 * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key could not be found
-	 */
-	public CustomerViewTab findByPrimaryKey(long tabIndex)
-		throws NoSuchCustomerViewTabException;
+    /**
+     * Removes the customer view tab with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param tabIndex the primary key of the customer view tab
+     * @return the customer view tab that was removed
+     * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
+     *             could not be found
+     */
+    public CustomerViewTab remove(long tabIndex) throws NoSuchCustomerViewTabException;
 
-	/**
-	 * Returns the customer view tab with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param tabIndex the primary key of the customer view tab
-	 * @return the customer view tab, or <code>null</code> if a customer view tab with the primary key could not be found
-	 */
-	public CustomerViewTab fetchByPrimaryKey(long tabIndex);
 
-	/**
-	 * Returns all the customer view tabs.
-	 *
-	 * @return the customer view tabs
-	 */
-	public java.util.List<CustomerViewTab> findAll();
+    public CustomerViewTab updateImpl(CustomerViewTab customerViewTab);
 
-	/**
-	 * Returns a range of all the customer view tabs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of customer view tabs
-	 * @param end the upper bound of the range of customer view tabs (not inclusive)
-	 * @return the range of customer view tabs
-	 */
-	public java.util.List<CustomerViewTab> findAll(int start, int end);
 
-	/**
-	 * Returns an ordered range of all the customer view tabs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of customer view tabs
-	 * @param end the upper bound of the range of customer view tabs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of customer view tabs
-	 */
-	public java.util.List<CustomerViewTab> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab>
-			orderByComparator);
+    /**
+     * Returns the customer view tab with the primary key or throws a
+     * <code>NoSuchCustomerViewTabException</code> if it could not be found.
+     *
+     * @param tabIndex the primary key of the customer view tab
+     * @return the customer view tab
+     * @throws NoSuchCustomerViewTabException if a customer view tab with the primary key
+     *             could not be found
+     */
+    public CustomerViewTab findByPrimaryKey(long tabIndex) throws NoSuchCustomerViewTabException;
 
-	/**
-	 * Returns an ordered range of all the customer view tabs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of customer view tabs
-	 * @param end the upper bound of the range of customer view tabs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of customer view tabs
-	 */
-	public java.util.List<CustomerViewTab> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab>
-			orderByComparator,
-		boolean useFinderCache);
 
-	/**
-	 * Removes all the customer view tabs from the database.
-	 */
-	public void removeAll();
+    /**
+     * Returns the customer view tab with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param tabIndex the primary key of the customer view tab
+     * @return the customer view tab, or <code>null</code> if a customer view tab with the
+     *         primary key could not be found
+     */
+    public CustomerViewTab fetchByPrimaryKey(long tabIndex);
 
-	/**
-	 * Returns the number of customer view tabs.
-	 *
-	 * @return the number of customer view tabs
-	 */
-	public int countAll();
 
+    /**
+     * Returns all the customer view tabs.
+     *
+     * @return the customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findAll();
+
+
+    /**
+     * Returns a range of all the customer view tabs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @return the range of customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the customer view tabs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CustomerViewTabModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of customer view tabs
+     * @param end the upper bound of the range of customer view tabs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of customer view tabs
+     */
+    public java.util.List<CustomerViewTab> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<CustomerViewTab> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Removes all the customer view tabs from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of customer view tabs.
+     *
+     * @return the number of customer view tabs
+     */
+    public int countAll();
 }

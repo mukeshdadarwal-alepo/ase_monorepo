@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.model.UserDocuments;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the user documents service. This utility wraps <code>com.alepo.se.crm.subscriber.service.persistence.impl.UserDocumentsPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the user documents service. This utility wraps
+ * <code>com.alepo.se.crm.subscriber.service.persistence.impl.UserDocumentsPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,335 +43,383 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see UserDocumentsPersistence
  * @generated
  */
-public class UserDocumentsUtil {
+public class UserDocumentsUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(UserDocuments userDocuments) {
-		getPersistence().clearCache(userDocuments);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(UserDocuments userDocuments)
+    {
+        getPersistence().clearCache(userDocuments);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, UserDocuments> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<UserDocuments> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, UserDocuments> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<UserDocuments> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<UserDocuments> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<UserDocuments> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<UserDocuments> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<UserDocuments> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static UserDocuments update(UserDocuments userDocuments) {
-		return getPersistence().update(userDocuments);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<UserDocuments> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<UserDocuments> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static UserDocuments update(
-		UserDocuments userDocuments, ServiceContext serviceContext) {
 
-		return getPersistence().update(userDocuments, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static UserDocuments update(UserDocuments userDocuments)
+    {
+        return getPersistence().update(userDocuments);
+    }
 
-	/**
-	 * Returns the user documents where subscriberIndex = &#63; and document = &#63; or throws a <code>NoSuchUserDocumentsException</code> if it could not be found.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param document the document
-	 * @return the matching user documents
-	 * @throws NoSuchUserDocumentsException if a matching user documents could not be found
-	 */
-	public static UserDocuments findBySubscriberDocument(
-			long subscriberIndex, String document)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchUserDocumentsException {
 
-		return getPersistence().findBySubscriberDocument(
-			subscriberIndex, document);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static UserDocuments update(UserDocuments userDocuments, ServiceContext serviceContext)
+    {
+        return getPersistence().update(userDocuments, serviceContext);
+    }
 
-	/**
-	 * Returns the user documents where subscriberIndex = &#63; and document = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param document the document
-	 * @return the matching user documents, or <code>null</code> if a matching user documents could not be found
-	 */
-	public static UserDocuments fetchBySubscriberDocument(
-		long subscriberIndex, String document) {
 
-		return getPersistence().fetchBySubscriberDocument(
-			subscriberIndex, document);
-	}
+    /**
+     * Returns the user documents where subscriberIndex = &#63; and document = &#63; or
+     * throws a <code>NoSuchUserDocumentsException</code> if it could not be found.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param document the document
+     * @return the matching user documents
+     * @throws NoSuchUserDocumentsException if a matching user documents could not be
+     *             found
+     */
+    public static UserDocuments findBySubscriberDocument(long subscriberIndex, String document)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchUserDocumentsException
+    {
+        return getPersistence().findBySubscriberDocument(subscriberIndex, document);
+    }
 
-	/**
-	 * Returns the user documents where subscriberIndex = &#63; and document = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param document the document
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching user documents, or <code>null</code> if a matching user documents could not be found
-	 */
-	public static UserDocuments fetchBySubscriberDocument(
-		long subscriberIndex, String document, boolean useFinderCache) {
 
-		return getPersistence().fetchBySubscriberDocument(
-			subscriberIndex, document, useFinderCache);
-	}
+    /**
+     * Returns the user documents where subscriberIndex = &#63; and document = &#63; or
+     * returns <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param document the document
+     * @return the matching user documents, or <code>null</code> if a matching user
+     *         documents could not be found
+     */
+    public static UserDocuments fetchBySubscriberDocument(long subscriberIndex, String document)
+    {
+        return getPersistence().fetchBySubscriberDocument(subscriberIndex, document);
+    }
 
-	/**
-	 * Removes the user documents where subscriberIndex = &#63; and document = &#63; from the database.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param document the document
-	 * @return the user documents that was removed
-	 */
-	public static UserDocuments removeBySubscriberDocument(
-			long subscriberIndex, String document)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchUserDocumentsException {
 
-		return getPersistence().removeBySubscriberDocument(
-			subscriberIndex, document);
-	}
+    /**
+     * Returns the user documents where subscriberIndex = &#63; and document = &#63; or
+     * returns <code>null</code> if it could not be found, optionally using the finder
+     * cache.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param document the document
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching user documents, or <code>null</code> if a matching user
+     *         documents could not be found
+     */
+    public static UserDocuments fetchBySubscriberDocument(long subscriberIndex, String document, boolean useFinderCache)
+    {
+        return getPersistence().fetchBySubscriberDocument(subscriberIndex, document, useFinderCache);
+    }
 
-	/**
-	 * Returns the number of user documentses where subscriberIndex = &#63; and document = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param document the document
-	 * @return the number of matching user documentses
-	 */
-	public static int countBySubscriberDocument(
-		long subscriberIndex, String document) {
 
-		return getPersistence().countBySubscriberDocument(
-			subscriberIndex, document);
-	}
+    /**
+     * Removes the user documents where subscriberIndex = &#63; and document = &#63; from
+     * the database.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param document the document
+     * @return the user documents that was removed
+     */
+    public static UserDocuments removeBySubscriberDocument(long subscriberIndex, String document)
+            throws com.alepo.se.crm.subscriber.exception.NoSuchUserDocumentsException
+    {
+        return getPersistence().removeBySubscriberDocument(subscriberIndex, document);
+    }
 
-	/**
-	 * Caches the user documents in the entity cache if it is enabled.
-	 *
-	 * @param userDocuments the user documents
-	 */
-	public static void cacheResult(UserDocuments userDocuments) {
-		getPersistence().cacheResult(userDocuments);
-	}
 
-	/**
-	 * Caches the user documentses in the entity cache if it is enabled.
-	 *
-	 * @param userDocumentses the user documentses
-	 */
-	public static void cacheResult(List<UserDocuments> userDocumentses) {
-		getPersistence().cacheResult(userDocumentses);
-	}
+    /**
+     * Returns the number of user documentses where subscriberIndex = &#63; and document =
+     * &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param document the document
+     * @return the number of matching user documentses
+     */
+    public static int countBySubscriberDocument(long subscriberIndex, String document)
+    {
+        return getPersistence().countBySubscriberDocument(subscriberIndex, document);
+    }
 
-	/**
-	 * Creates a new user documents with the primary key. Does not add the user documents to the database.
-	 *
-	 * @param documentIndex the primary key for the new user documents
-	 * @return the new user documents
-	 */
-	public static UserDocuments create(long documentIndex) {
-		return getPersistence().create(documentIndex);
-	}
 
-	/**
-	 * Removes the user documents with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param documentIndex the primary key of the user documents
-	 * @return the user documents that was removed
-	 * @throws NoSuchUserDocumentsException if a user documents with the primary key could not be found
-	 */
-	public static UserDocuments remove(long documentIndex)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchUserDocumentsException {
+    /**
+     * Caches the user documents in the entity cache if it is enabled.
+     *
+     * @param userDocuments the user documents
+     */
+    public static void cacheResult(UserDocuments userDocuments)
+    {
+        getPersistence().cacheResult(userDocuments);
+    }
 
-		return getPersistence().remove(documentIndex);
-	}
 
-	public static UserDocuments updateImpl(UserDocuments userDocuments) {
-		return getPersistence().updateImpl(userDocuments);
-	}
+    /**
+     * Caches the user documentses in the entity cache if it is enabled.
+     *
+     * @param userDocumentses the user documentses
+     */
+    public static void cacheResult(List<UserDocuments> userDocumentses)
+    {
+        getPersistence().cacheResult(userDocumentses);
+    }
 
-	/**
-	 * Returns the user documents with the primary key or throws a <code>NoSuchUserDocumentsException</code> if it could not be found.
-	 *
-	 * @param documentIndex the primary key of the user documents
-	 * @return the user documents
-	 * @throws NoSuchUserDocumentsException if a user documents with the primary key could not be found
-	 */
-	public static UserDocuments findByPrimaryKey(long documentIndex)
-		throws com.alepo.se.crm.subscriber.exception.
-			NoSuchUserDocumentsException {
 
-		return getPersistence().findByPrimaryKey(documentIndex);
-	}
+    /**
+     * Creates a new user documents with the primary key. Does not add the user documents
+     * to the database.
+     *
+     * @param documentIndex the primary key for the new user documents
+     * @return the new user documents
+     */
+    public static UserDocuments create(long documentIndex)
+    {
+        return getPersistence().create(documentIndex);
+    }
 
-	/**
-	 * Returns the user documents with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param documentIndex the primary key of the user documents
-	 * @return the user documents, or <code>null</code> if a user documents with the primary key could not be found
-	 */
-	public static UserDocuments fetchByPrimaryKey(long documentIndex) {
-		return getPersistence().fetchByPrimaryKey(documentIndex);
-	}
 
-	/**
-	 * Returns all the user documentses.
-	 *
-	 * @return the user documentses
-	 */
-	public static List<UserDocuments> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Removes the user documents with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param documentIndex the primary key of the user documents
+     * @return the user documents that was removed
+     * @throws NoSuchUserDocumentsException if a user documents with the primary key could
+     *             not be found
+     */
+    public static UserDocuments remove(long documentIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchUserDocumentsException
+    {
+        return getPersistence().remove(documentIndex);
+    }
 
-	/**
-	 * Returns a range of all the user documentses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of user documentses
-	 * @param end the upper bound of the range of user documentses (not inclusive)
-	 * @return the range of user documentses
-	 */
-	public static List<UserDocuments> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the user documentses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of user documentses
-	 * @param end the upper bound of the range of user documentses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of user documentses
-	 */
-	public static List<UserDocuments> findAll(
-		int start, int end,
-		OrderByComparator<UserDocuments> orderByComparator) {
+    public static UserDocuments updateImpl(UserDocuments userDocuments)
+    {
+        return getPersistence().updateImpl(userDocuments);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the user documentses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of user documentses
-	 * @param end the upper bound of the range of user documentses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of user documentses
-	 */
-	public static List<UserDocuments> findAll(
-		int start, int end, OrderByComparator<UserDocuments> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the user documents with the primary key or throws a
+     * <code>NoSuchUserDocumentsException</code> if it could not be found.
+     *
+     * @param documentIndex the primary key of the user documents
+     * @return the user documents
+     * @throws NoSuchUserDocumentsException if a user documents with the primary key could
+     *             not be found
+     */
+    public static UserDocuments findByPrimaryKey(long documentIndex) throws com.alepo.se.crm.subscriber.exception.NoSuchUserDocumentsException
+    {
+        return getPersistence().findByPrimaryKey(documentIndex);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the user documentses from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the user documents with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param documentIndex the primary key of the user documents
+     * @return the user documents, or <code>null</code> if a user documents with the
+     *         primary key could not be found
+     */
+    public static UserDocuments fetchByPrimaryKey(long documentIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(documentIndex);
+    }
 
-	/**
-	 * Returns the number of user documentses.
-	 *
-	 * @return the number of user documentses
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static UserDocumentsPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns all the user documentses.
+     *
+     * @return the user documentses
+     */
+    public static List<UserDocuments> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	private static ServiceTracker
-		<UserDocumentsPersistence, UserDocumentsPersistence> _serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(UserDocumentsPersistence.class);
+    /**
+     * Returns a range of all the user documentses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of user documentses
+     * @param end the upper bound of the range of user documentses (not inclusive)
+     * @return the range of user documentses
+     */
+    public static List<UserDocuments> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		ServiceTracker<UserDocumentsPersistence, UserDocumentsPersistence>
-			serviceTracker =
-				new ServiceTracker
-					<UserDocumentsPersistence, UserDocumentsPersistence>(
-						bundle.getBundleContext(),
-						UserDocumentsPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the user documentses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of user documentses
+     * @param end the upper bound of the range of user documentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of user documentses
+     */
+    public static List<UserDocuments> findAll(int start, int end, OrderByComparator<UserDocuments> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the user documentses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>UserDocumentsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of user documentses
+     * @param end the upper bound of the range of user documentses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of user documentses
+     */
+    public static List<UserDocuments> findAll(int start, int end, OrderByComparator<UserDocuments> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the user documentses from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of user documentses.
+     *
+     * @return the number of user documentses
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static UserDocumentsPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<UserDocumentsPersistence, UserDocumentsPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(UserDocumentsPersistence.class);
+        ServiceTracker<UserDocumentsPersistence, UserDocumentsPersistence> serviceTracker = new ServiceTracker<UserDocumentsPersistence, UserDocumentsPersistence>(
+                bundle.getBundleContext(), UserDocumentsPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

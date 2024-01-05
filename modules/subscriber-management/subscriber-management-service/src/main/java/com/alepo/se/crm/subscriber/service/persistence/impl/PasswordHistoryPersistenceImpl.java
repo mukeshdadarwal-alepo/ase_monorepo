@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchPasswordHistoryException;
@@ -60,6 +57,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the password history service.
  *
@@ -71,1225 +69,1178 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {PasswordHistoryPersistence.class, BasePersistence.class})
-public class PasswordHistoryPersistenceImpl
-	extends BasePersistenceImpl<PasswordHistory>
-	implements PasswordHistoryPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>PasswordHistoryUtil</code> to access the password history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		PasswordHistoryImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathWithPaginationFindBySubscriberIndex;
-	private FinderPath _finderPathWithoutPaginationFindBySubscriberIndex;
-	private FinderPath _finderPathCountBySubscriberIndex;
-
-	/**
-	 * Returns all the password histories where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @return the matching password histories
-	 */
-	@Override
-	public List<PasswordHistory> findBySubscriberIndex(long subscriberIndex) {
-		return findBySubscriberIndex(
-			subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the password histories where subscriberIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @return the range of matching password histories
-	 */
-	@Override
-	public List<PasswordHistory> findBySubscriberIndex(
-		long subscriberIndex, int start, int end) {
-
-		return findBySubscriberIndex(subscriberIndex, start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the password histories where subscriberIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching password histories
-	 */
-	@Override
-	public List<PasswordHistory> findBySubscriberIndex(
-		long subscriberIndex, int start, int end,
-		OrderByComparator<PasswordHistory> orderByComparator) {
-
-		return findBySubscriberIndex(
-			subscriberIndex, start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the password histories where subscriberIndex = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching password histories
-	 */
-	@Override
-	public List<PasswordHistory> findBySubscriberIndex(
-		long subscriberIndex, int start, int end,
-		OrderByComparator<PasswordHistory> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindBySubscriberIndex;
-				finderArgs = new Object[] {subscriberIndex};
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindBySubscriberIndex;
-			finderArgs = new Object[] {
-				subscriberIndex, start, end, orderByComparator
-			};
-		}
-
-		List<PasswordHistory> list = null;
-
-		if (useFinderCache) {
-			list = (List<PasswordHistory>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-
-			if ((list != null) && !list.isEmpty()) {
-				for (PasswordHistory passwordHistory : list) {
-					if (subscriberIndex !=
-							passwordHistory.getSubscriberIndex()) {
-
-						list = null;
-
-						break;
-					}
-				}
-			}
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					3 + (orderByComparator.getOrderByFields().length * 2));
-			}
-			else {
-				sb = new StringBundler(3);
-			}
-
-			sb.append(_SQL_SELECT_PASSWORDHISTORY_WHERE);
-
-			sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
-
-			if (orderByComparator != null) {
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-			}
-			else {
-				sb.append(PasswordHistoryModelImpl.ORDER_BY_JPQL);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(subscriberIndex);
-
-				list = (List<PasswordHistory>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Returns the first password history in the ordered set where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching password history
-	 * @throws NoSuchPasswordHistoryException if a matching password history could not be found
-	 */
-	@Override
-	public PasswordHistory findBySubscriberIndex_First(
-			long subscriberIndex,
-			OrderByComparator<PasswordHistory> orderByComparator)
-		throws NoSuchPasswordHistoryException {
-
-		PasswordHistory passwordHistory = fetchBySubscriberIndex_First(
-			subscriberIndex, orderByComparator);
-
-		if (passwordHistory != null) {
-			return passwordHistory;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("subscriberIndex=");
-		sb.append(subscriberIndex);
-
-		sb.append("}");
-
-		throw new NoSuchPasswordHistoryException(sb.toString());
-	}
-
-	/**
-	 * Returns the first password history in the ordered set where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching password history, or <code>null</code> if a matching password history could not be found
-	 */
-	@Override
-	public PasswordHistory fetchBySubscriberIndex_First(
-		long subscriberIndex,
-		OrderByComparator<PasswordHistory> orderByComparator) {
-
-		List<PasswordHistory> list = findBySubscriberIndex(
-			subscriberIndex, 0, 1, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the last password history in the ordered set where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching password history
-	 * @throws NoSuchPasswordHistoryException if a matching password history could not be found
-	 */
-	@Override
-	public PasswordHistory findBySubscriberIndex_Last(
-			long subscriberIndex,
-			OrderByComparator<PasswordHistory> orderByComparator)
-		throws NoSuchPasswordHistoryException {
-
-		PasswordHistory passwordHistory = fetchBySubscriberIndex_Last(
-			subscriberIndex, orderByComparator);
-
-		if (passwordHistory != null) {
-			return passwordHistory;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("subscriberIndex=");
-		sb.append(subscriberIndex);
-
-		sb.append("}");
-
-		throw new NoSuchPasswordHistoryException(sb.toString());
-	}
-
-	/**
-	 * Returns the last password history in the ordered set where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching password history, or <code>null</code> if a matching password history could not be found
-	 */
-	@Override
-	public PasswordHistory fetchBySubscriberIndex_Last(
-		long subscriberIndex,
-		OrderByComparator<PasswordHistory> orderByComparator) {
-
-		int count = countBySubscriberIndex(subscriberIndex);
-
-		if (count == 0) {
-			return null;
-		}
-
-		List<PasswordHistory> list = findBySubscriberIndex(
-			subscriberIndex, count - 1, count, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the password histories before and after the current password history in the ordered set where subscriberIndex = &#63;.
-	 *
-	 * @param passwordHistoryIndex the primary key of the current password history
-	 * @param subscriberIndex the subscriber index
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next password history
-	 * @throws NoSuchPasswordHistoryException if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory[] findBySubscriberIndex_PrevAndNext(
-			long passwordHistoryIndex, long subscriberIndex,
-			OrderByComparator<PasswordHistory> orderByComparator)
-		throws NoSuchPasswordHistoryException {
-
-		PasswordHistory passwordHistory = findByPrimaryKey(
-			passwordHistoryIndex);
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			PasswordHistory[] array = new PasswordHistoryImpl[3];
-
-			array[0] = getBySubscriberIndex_PrevAndNext(
-				session, passwordHistory, subscriberIndex, orderByComparator,
-				true);
-
-			array[1] = passwordHistory;
-
-			array[2] = getBySubscriberIndex_PrevAndNext(
-				session, passwordHistory, subscriberIndex, orderByComparator,
-				false);
-
-			return array;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	protected PasswordHistory getBySubscriberIndex_PrevAndNext(
-		Session session, PasswordHistory passwordHistory, long subscriberIndex,
-		OrderByComparator<PasswordHistory> orderByComparator,
-		boolean previous) {
-
-		StringBundler sb = null;
-
-		if (orderByComparator != null) {
-			sb = new StringBundler(
-				4 + (orderByComparator.getOrderByConditionFields().length * 3) +
-					(orderByComparator.getOrderByFields().length * 3));
-		}
-		else {
-			sb = new StringBundler(3);
-		}
-
-		sb.append(_SQL_SELECT_PASSWORDHISTORY_WHERE);
-
-		sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
-
-		if (orderByComparator != null) {
-			String[] orderByConditionFields =
-				orderByComparator.getOrderByConditionFields();
-
-			if (orderByConditionFields.length > 0) {
-				sb.append(WHERE_AND);
-			}
-
-			for (int i = 0; i < orderByConditionFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByConditionFields[i]);
-
-				if ((i + 1) < orderByConditionFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN);
-					}
-				}
-			}
-
-			sb.append(ORDER_BY_CLAUSE);
-
-			String[] orderByFields = orderByComparator.getOrderByFields();
-
-			for (int i = 0; i < orderByFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByFields[i]);
-
-				if ((i + 1) < orderByFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC_HAS_NEXT);
-					}
-					else {
-						sb.append(ORDER_BY_DESC_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC);
-					}
-					else {
-						sb.append(ORDER_BY_DESC);
-					}
-				}
-			}
-		}
-		else {
-			sb.append(PasswordHistoryModelImpl.ORDER_BY_JPQL);
-		}
-
-		String sql = sb.toString();
-
-		Query query = session.createQuery(sql);
-
-		query.setFirstResult(0);
-		query.setMaxResults(2);
-
-		QueryPos queryPos = QueryPos.getInstance(query);
-
-		queryPos.add(subscriberIndex);
-
-		if (orderByComparator != null) {
-			for (Object orderByConditionValue :
-					orderByComparator.getOrderByConditionValues(
-						passwordHistory)) {
-
-				queryPos.add(orderByConditionValue);
-			}
-		}
-
-		List<PasswordHistory> list = query.list();
-
-		if (list.size() == 2) {
-			return list.get(1);
-		}
-		else {
-			return null;
-		}
-	}
-
-	/**
-	 * Removes all the password histories where subscriberIndex = &#63; from the database.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 */
-	@Override
-	public void removeBySubscriberIndex(long subscriberIndex) {
-		for (PasswordHistory passwordHistory :
-				findBySubscriberIndex(
-					subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
-					null)) {
-
-			remove(passwordHistory);
-		}
-	}
-
-	/**
-	 * Returns the number of password histories where subscriberIndex = &#63;.
-	 *
-	 * @param subscriberIndex the subscriber index
-	 * @return the number of matching password histories
-	 */
-	@Override
-	public int countBySubscriberIndex(long subscriberIndex) {
-		FinderPath finderPath = _finderPathCountBySubscriberIndex;
-
-		Object[] finderArgs = new Object[] {subscriberIndex};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_PASSWORDHISTORY_WHERE);
-
-			sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				queryPos.add(subscriberIndex);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 =
-			"passwordHistory.subscriberIndex = ?";
-
-	public PasswordHistoryPersistenceImpl() {
-		setModelClass(PasswordHistory.class);
-
-		setModelImplClass(PasswordHistoryImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(PasswordHistoryTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the password history in the entity cache if it is enabled.
-	 *
-	 * @param passwordHistory the password history
-	 */
-	@Override
-	public void cacheResult(PasswordHistory passwordHistory) {
-		dummyEntityCache.putResult(
-			PasswordHistoryImpl.class, passwordHistory.getPrimaryKey(),
-			passwordHistory);
-	}
-
-	/**
-	 * Caches the password histories in the entity cache if it is enabled.
-	 *
-	 * @param passwordHistories the password histories
-	 */
-	@Override
-	public void cacheResult(List<PasswordHistory> passwordHistories) {
-		for (PasswordHistory passwordHistory : passwordHistories) {
-			if (dummyEntityCache.getResult(
-					PasswordHistoryImpl.class,
-					passwordHistory.getPrimaryKey()) == null) {
-
-				cacheResult(passwordHistory);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all password histories.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(PasswordHistoryImpl.class);
-
-		dummyFinderCache.clearCache(PasswordHistoryImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the password history.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(PasswordHistory passwordHistory) {
-		dummyEntityCache.removeResult(
-			PasswordHistoryImpl.class, passwordHistory);
-	}
-
-	@Override
-	public void clearCache(List<PasswordHistory> passwordHistories) {
-		for (PasswordHistory passwordHistory : passwordHistories) {
-			dummyEntityCache.removeResult(
-				PasswordHistoryImpl.class, passwordHistory);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(PasswordHistoryImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				PasswordHistoryImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new password history with the primary key. Does not add the password history to the database.
-	 *
-	 * @param passwordHistoryIndex the primary key for the new password history
-	 * @return the new password history
-	 */
-	@Override
-	public PasswordHistory create(long passwordHistoryIndex) {
-		PasswordHistory passwordHistory = new PasswordHistoryImpl();
-
-		passwordHistory.setNew(true);
-		passwordHistory.setPrimaryKey(passwordHistoryIndex);
-
-		return passwordHistory;
-	}
-
-	/**
-	 * Removes the password history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param passwordHistoryIndex the primary key of the password history
-	 * @return the password history that was removed
-	 * @throws NoSuchPasswordHistoryException if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory remove(long passwordHistoryIndex)
-		throws NoSuchPasswordHistoryException {
-
-		return remove((Serializable)passwordHistoryIndex);
-	}
-
-	/**
-	 * Removes the password history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the password history
-	 * @return the password history that was removed
-	 * @throws NoSuchPasswordHistoryException if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory remove(Serializable primaryKey)
-		throws NoSuchPasswordHistoryException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			PasswordHistory passwordHistory = (PasswordHistory)session.get(
-				PasswordHistoryImpl.class, primaryKey);
-
-			if (passwordHistory == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchPasswordHistoryException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(passwordHistory);
-		}
-		catch (NoSuchPasswordHistoryException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected PasswordHistory removeImpl(PasswordHistory passwordHistory) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(passwordHistory)) {
-				passwordHistory = (PasswordHistory)session.get(
-					PasswordHistoryImpl.class,
-					passwordHistory.getPrimaryKeyObj());
-			}
-
-			if (passwordHistory != null) {
-				session.delete(passwordHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (passwordHistory != null) {
-			clearCache(passwordHistory);
-		}
-
-		return passwordHistory;
-	}
-
-	@Override
-	public PasswordHistory updateImpl(PasswordHistory passwordHistory) {
-		boolean isNew = passwordHistory.isNew();
-
-		if (!(passwordHistory instanceof PasswordHistoryModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(passwordHistory.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					passwordHistory);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in passwordHistory proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom PasswordHistory implementation " +
-					passwordHistory.getClass());
-		}
-
-		PasswordHistoryModelImpl passwordHistoryModelImpl =
-			(PasswordHistoryModelImpl)passwordHistory;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(passwordHistory);
-			}
-			else {
-				passwordHistory = (PasswordHistory)session.merge(
-					passwordHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			PasswordHistoryImpl.class, passwordHistoryModelImpl, false, true);
-
-		if (isNew) {
-			passwordHistory.setNew(false);
-		}
-
-		passwordHistory.resetOriginalValues();
-
-		return passwordHistory;
-	}
-
-	/**
-	 * Returns the password history with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the password history
-	 * @return the password history
-	 * @throws NoSuchPasswordHistoryException if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchPasswordHistoryException {
-
-		PasswordHistory passwordHistory = fetchByPrimaryKey(primaryKey);
-
-		if (passwordHistory == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchPasswordHistoryException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return passwordHistory;
-	}
-
-	/**
-	 * Returns the password history with the primary key or throws a <code>NoSuchPasswordHistoryException</code> if it could not be found.
-	 *
-	 * @param passwordHistoryIndex the primary key of the password history
-	 * @return the password history
-	 * @throws NoSuchPasswordHistoryException if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory findByPrimaryKey(long passwordHistoryIndex)
-		throws NoSuchPasswordHistoryException {
-
-		return findByPrimaryKey((Serializable)passwordHistoryIndex);
-	}
-
-	/**
-	 * Returns the password history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param passwordHistoryIndex the primary key of the password history
-	 * @return the password history, or <code>null</code> if a password history with the primary key could not be found
-	 */
-	@Override
-	public PasswordHistory fetchByPrimaryKey(long passwordHistoryIndex) {
-		return fetchByPrimaryKey((Serializable)passwordHistoryIndex);
-	}
-
-	/**
-	 * Returns all the password histories.
-	 *
-	 * @return the password histories
-	 */
-	@Override
-	public List<PasswordHistory> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the password histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @return the range of password histories
-	 */
-	@Override
-	public List<PasswordHistory> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the password histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of password histories
-	 */
-	@Override
-	public List<PasswordHistory> findAll(
-		int start, int end,
-		OrderByComparator<PasswordHistory> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the password histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of password histories
-	 * @param end the upper bound of the range of password histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of password histories
-	 */
-	@Override
-	public List<PasswordHistory> findAll(
-		int start, int end,
-		OrderByComparator<PasswordHistory> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<PasswordHistory> list = null;
-
-		if (useFinderCache) {
-			list = (List<PasswordHistory>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_PASSWORDHISTORY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_PASSWORDHISTORY;
-
-				sql = sql.concat(PasswordHistoryModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<PasswordHistory>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the password histories from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (PasswordHistory passwordHistory : findAll()) {
-			remove(passwordHistory);
-		}
-	}
-
-	/**
-	 * Returns the number of password histories.
-	 *
-	 * @return the number of password histories
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_PASSWORDHISTORY);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "passwordHistoryIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_PASSWORDHISTORY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return PasswordHistoryModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the password history persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new PasswordHistoryModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathWithPaginationFindBySubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex",
-			new String[] {
-				Long.class.getName(), Integer.class.getName(),
-				Integer.class.getName(), OrderByComparator.class.getName()
-			},
-			new String[] {"subscriberIndex"}, true);
-
-		_finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
-			new String[] {Long.class.getName()},
-			new String[] {"subscriberIndex"}, true);
-
-		_finderPathCountBySubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
-			new String[] {Long.class.getName()},
-			new String[] {"subscriberIndex"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(PasswordHistoryImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_PASSWORDHISTORY =
-		"SELECT passwordHistory FROM PasswordHistory passwordHistory";
-
-	private static final String _SQL_SELECT_PASSWORDHISTORY_WHERE =
-		"SELECT passwordHistory FROM PasswordHistory passwordHistory WHERE ";
-
-	private static final String _SQL_COUNT_PASSWORDHISTORY =
-		"SELECT COUNT(passwordHistory) FROM PasswordHistory passwordHistory";
-
-	private static final String _SQL_COUNT_PASSWORDHISTORY_WHERE =
-		"SELECT COUNT(passwordHistory) FROM PasswordHistory passwordHistory WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "passwordHistory.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No PasswordHistory exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No PasswordHistory exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		PasswordHistoryPersistenceImpl.class);
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class PasswordHistoryModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			PasswordHistoryModelImpl passwordHistoryModelImpl =
-				(PasswordHistoryModelImpl)baseModel;
-
-			long columnBitmask = passwordHistoryModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					passwordHistoryModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						passwordHistoryModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					passwordHistoryModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return PasswordHistoryImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return PasswordHistoryTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			PasswordHistoryModelImpl passwordHistoryModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						passwordHistoryModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = passwordHistoryModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class PasswordHistoryPersistenceImpl extends BasePersistenceImpl<PasswordHistory> implements PasswordHistoryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>PasswordHistoryUtil</code> to access the password history persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = PasswordHistoryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathWithPaginationFindBySubscriberIndex;
+    private FinderPath _finderPathWithoutPaginationFindBySubscriberIndex;
+    private FinderPath _finderPathCountBySubscriberIndex;
+
+
+    /**
+     * Returns all the password histories where subscriberIndex = &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @return the matching password histories
+     */
+    @Override
+    public List<PasswordHistory> findBySubscriberIndex(long subscriberIndex)
+    {
+        return findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the password histories where subscriberIndex = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param subscriberIndex the subscriber index
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @return the range of matching password histories
+     */
+    @Override
+    public List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end)
+    {
+        return findBySubscriberIndex(subscriberIndex, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories where subscriberIndex =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param subscriberIndex the subscriber index
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching password histories
+     */
+    @Override
+    public List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        return findBySubscriberIndex(subscriberIndex, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories where subscriberIndex =
+     * &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param subscriberIndex the subscriber index
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching password histories
+     */
+    @Override
+    public List<PasswordHistory> findBySubscriberIndex(long subscriberIndex, int start, int end, OrderByComparator<PasswordHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindBySubscriberIndex;
+                finderArgs = new Object[]{subscriberIndex};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindBySubscriberIndex;
+            finderArgs = new Object[]{subscriberIndex, start, end, orderByComparator};
+        }
+        List<PasswordHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<PasswordHistory>) dummyFinderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (PasswordHistory passwordHistory : list)
+                {
+                    if (subscriberIndex != passwordHistory.getSubscriberIndex())
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_PASSWORDHISTORY_WHERE);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(PasswordHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(subscriberIndex);
+                list = (List<PasswordHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first password history in the ordered set where subscriberIndex =
+     * &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching password history
+     * @throws NoSuchPasswordHistoryException if a matching password history could not be
+     *             found
+     */
+    @Override
+    public PasswordHistory findBySubscriberIndex_First(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+            throws NoSuchPasswordHistoryException
+    {
+        PasswordHistory passwordHistory = fetchBySubscriberIndex_First(subscriberIndex, orderByComparator);
+        if (passwordHistory != null)
+        {
+            return passwordHistory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("subscriberIndex=");
+        sb.append(subscriberIndex);
+        sb.append("}");
+        throw new NoSuchPasswordHistoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first password history in the ordered set where subscriberIndex =
+     * &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching password history, or <code>null</code> if a matching
+     *         password history could not be found
+     */
+    @Override
+    public PasswordHistory fetchBySubscriberIndex_First(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        List<PasswordHistory> list = findBySubscriberIndex(subscriberIndex, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last password history in the ordered set where subscriberIndex = &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching password history
+     * @throws NoSuchPasswordHistoryException if a matching password history could not be
+     *             found
+     */
+    @Override
+    public PasswordHistory findBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+            throws NoSuchPasswordHistoryException
+    {
+        PasswordHistory passwordHistory = fetchBySubscriberIndex_Last(subscriberIndex, orderByComparator);
+        if (passwordHistory != null)
+        {
+            return passwordHistory;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("subscriberIndex=");
+        sb.append(subscriberIndex);
+        sb.append("}");
+        throw new NoSuchPasswordHistoryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last password history in the ordered set where subscriberIndex = &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching password history, or <code>null</code> if a matching
+     *         password history could not be found
+     */
+    @Override
+    public PasswordHistory fetchBySubscriberIndex_Last(long subscriberIndex, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        int count = countBySubscriberIndex(subscriberIndex);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<PasswordHistory> list = findBySubscriberIndex(subscriberIndex, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the password histories before and after the current password history in the
+     * ordered set where subscriberIndex = &#63;.
+     *
+     * @param passwordHistoryIndex the primary key of the current password history
+     * @param subscriberIndex the subscriber index
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next password history
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    @Override
+    public PasswordHistory[] findBySubscriberIndex_PrevAndNext(long passwordHistoryIndex, long subscriberIndex,
+            OrderByComparator<PasswordHistory> orderByComparator) throws NoSuchPasswordHistoryException
+    {
+        PasswordHistory passwordHistory = findByPrimaryKey(passwordHistoryIndex);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            PasswordHistory[] array = new PasswordHistoryImpl[3];
+            array[0] = getBySubscriberIndex_PrevAndNext(session, passwordHistory, subscriberIndex, orderByComparator, true);
+            array[1] = passwordHistory;
+            array[2] = getBySubscriberIndex_PrevAndNext(session, passwordHistory, subscriberIndex, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected PasswordHistory getBySubscriberIndex_PrevAndNext(Session session, PasswordHistory passwordHistory, long subscriberIndex,
+            OrderByComparator<PasswordHistory> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_PASSWORDHISTORY_WHERE);
+        sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(PasswordHistoryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        queryPos.add(subscriberIndex);
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(passwordHistory))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<PasswordHistory> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the password histories where subscriberIndex = &#63; from the database.
+     *
+     * @param subscriberIndex the subscriber index
+     */
+    @Override
+    public void removeBySubscriberIndex(long subscriberIndex)
+    {
+        for (PasswordHistory passwordHistory : findBySubscriberIndex(subscriberIndex, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(passwordHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of password histories where subscriberIndex = &#63;.
+     *
+     * @param subscriberIndex the subscriber index
+     * @return the number of matching password histories
+     */
+    @Override
+    public int countBySubscriberIndex(long subscriberIndex)
+    {
+        FinderPath finderPath = _finderPathCountBySubscriberIndex;
+        Object[] finderArgs = new Object[]{subscriberIndex};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_PASSWORDHISTORY_WHERE);
+            sb.append(_FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2);
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                queryPos.add(subscriberIndex);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_SUBSCRIBERINDEX_SUBSCRIBERINDEX_2 = "passwordHistory.subscriberIndex = ?";
+
+
+    public PasswordHistoryPersistenceImpl()
+    {
+        setModelClass(PasswordHistory.class);
+        setModelImplClass(PasswordHistoryImpl.class);
+        setModelPKClass(long.class);
+        setTable(PasswordHistoryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the password history in the entity cache if it is enabled.
+     *
+     * @param passwordHistory the password history
+     */
+    @Override
+    public void cacheResult(PasswordHistory passwordHistory)
+    {
+        dummyEntityCache.putResult(PasswordHistoryImpl.class, passwordHistory.getPrimaryKey(), passwordHistory);
+    }
+
+
+    /**
+     * Caches the password histories in the entity cache if it is enabled.
+     *
+     * @param passwordHistories the password histories
+     */
+    @Override
+    public void cacheResult(List<PasswordHistory> passwordHistories)
+    {
+        for (PasswordHistory passwordHistory : passwordHistories)
+        {
+            if (dummyEntityCache.getResult(PasswordHistoryImpl.class, passwordHistory.getPrimaryKey()) == null)
+            {
+                cacheResult(passwordHistory);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all password histories.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(PasswordHistoryImpl.class);
+        dummyFinderCache.clearCache(PasswordHistoryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the password history.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(PasswordHistory passwordHistory)
+    {
+        dummyEntityCache.removeResult(PasswordHistoryImpl.class, passwordHistory);
+    }
+
+
+    @Override
+    public void clearCache(List<PasswordHistory> passwordHistories)
+    {
+        for (PasswordHistory passwordHistory : passwordHistories)
+        {
+            dummyEntityCache.removeResult(PasswordHistoryImpl.class, passwordHistory);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(PasswordHistoryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(PasswordHistoryImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new password history with the primary key. Does not add the password
+     * history to the database.
+     *
+     * @param passwordHistoryIndex the primary key for the new password history
+     * @return the new password history
+     */
+    @Override
+    public PasswordHistory create(long passwordHistoryIndex)
+    {
+        PasswordHistory passwordHistory = new PasswordHistoryImpl();
+        passwordHistory.setNew(true);
+        passwordHistory.setPrimaryKey(passwordHistoryIndex);
+        return passwordHistory;
+    }
+
+
+    /**
+     * Removes the password history with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param passwordHistoryIndex the primary key of the password history
+     * @return the password history that was removed
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    @Override
+    public PasswordHistory remove(long passwordHistoryIndex) throws NoSuchPasswordHistoryException
+    {
+        return remove((Serializable) passwordHistoryIndex);
+    }
+
+
+    /**
+     * Removes the password history with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the password history
+     * @return the password history that was removed
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    @Override
+    public PasswordHistory remove(Serializable primaryKey) throws NoSuchPasswordHistoryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            PasswordHistory passwordHistory = (PasswordHistory) session.get(PasswordHistoryImpl.class, primaryKey);
+            if (passwordHistory == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchPasswordHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(passwordHistory);
+        }
+        catch (NoSuchPasswordHistoryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected PasswordHistory removeImpl(PasswordHistory passwordHistory)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(passwordHistory))
+            {
+                passwordHistory = (PasswordHistory) session.get(PasswordHistoryImpl.class, passwordHistory.getPrimaryKeyObj());
+            }
+            if (passwordHistory != null)
+            {
+                session.delete(passwordHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (passwordHistory != null)
+        {
+            clearCache(passwordHistory);
+        }
+        return passwordHistory;
+    }
+
+
+    @Override
+    public PasswordHistory updateImpl(PasswordHistory passwordHistory)
+    {
+        boolean isNew = passwordHistory.isNew();
+        if (!(passwordHistory instanceof PasswordHistoryModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(passwordHistory.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(passwordHistory);
+                throw new IllegalArgumentException("Implement ModelWrapper in passwordHistory proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom PasswordHistory implementation " + passwordHistory.getClass());
+        }
+        PasswordHistoryModelImpl passwordHistoryModelImpl = (PasswordHistoryModelImpl) passwordHistory;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(passwordHistory);
+            }
+            else
+            {
+                passwordHistory = (PasswordHistory) session.merge(passwordHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(PasswordHistoryImpl.class, passwordHistoryModelImpl, false, true);
+        if (isNew)
+        {
+            passwordHistory.setNew(false);
+        }
+        passwordHistory.resetOriginalValues();
+        return passwordHistory;
+    }
+
+
+    /**
+     * Returns the password history with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the password history
+     * @return the password history
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    @Override
+    public PasswordHistory findByPrimaryKey(Serializable primaryKey) throws NoSuchPasswordHistoryException
+    {
+        PasswordHistory passwordHistory = fetchByPrimaryKey(primaryKey);
+        if (passwordHistory == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchPasswordHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return passwordHistory;
+    }
+
+
+    /**
+     * Returns the password history with the primary key or throws a
+     * <code>NoSuchPasswordHistoryException</code> if it could not be found.
+     *
+     * @param passwordHistoryIndex the primary key of the password history
+     * @return the password history
+     * @throws NoSuchPasswordHistoryException if a password history with the primary key
+     *             could not be found
+     */
+    @Override
+    public PasswordHistory findByPrimaryKey(long passwordHistoryIndex) throws NoSuchPasswordHistoryException
+    {
+        return findByPrimaryKey((Serializable) passwordHistoryIndex);
+    }
+
+
+    /**
+     * Returns the password history with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param passwordHistoryIndex the primary key of the password history
+     * @return the password history, or <code>null</code> if a password history with the
+     *         primary key could not be found
+     */
+    @Override
+    public PasswordHistory fetchByPrimaryKey(long passwordHistoryIndex)
+    {
+        return fetchByPrimaryKey((Serializable) passwordHistoryIndex);
+    }
+
+
+    /**
+     * Returns all the password histories.
+     *
+     * @return the password histories
+     */
+    @Override
+    public List<PasswordHistory> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the password histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @return the range of password histories
+     */
+    @Override
+    public List<PasswordHistory> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of password histories
+     */
+    @Override
+    public List<PasswordHistory> findAll(int start, int end, OrderByComparator<PasswordHistory> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the password histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PasswordHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of password histories
+     * @param end the upper bound of the range of password histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of password histories
+     */
+    @Override
+    public List<PasswordHistory> findAll(int start, int end, OrderByComparator<PasswordHistory> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<PasswordHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<PasswordHistory>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_PASSWORDHISTORY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_PASSWORDHISTORY;
+                sql = sql.concat(PasswordHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<PasswordHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the password histories from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (PasswordHistory passwordHistory : findAll())
+        {
+            remove(passwordHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of password histories.
+     *
+     * @return the number of password histories
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_PASSWORDHISTORY);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "passwordHistoryIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_PASSWORDHISTORY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return PasswordHistoryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the password history persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new PasswordHistoryModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathWithPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriberIndex",
+                new String[]{Long.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"subscriberIndex"}, true);
+        _finderPathWithoutPaginationFindBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriberIndex",
+                new String[]{Long.class.getName()}, new String[]{"subscriberIndex"}, true);
+        _finderPathCountBySubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriberIndex",
+                new String[]{Long.class.getName()}, new String[]{"subscriberIndex"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(PasswordHistoryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_PASSWORDHISTORY = "SELECT passwordHistory FROM PasswordHistory passwordHistory";
+    private static final String _SQL_SELECT_PASSWORDHISTORY_WHERE = "SELECT passwordHistory FROM PasswordHistory passwordHistory WHERE ";
+    private static final String _SQL_COUNT_PASSWORDHISTORY = "SELECT COUNT(passwordHistory) FROM PasswordHistory passwordHistory";
+    private static final String _SQL_COUNT_PASSWORDHISTORY_WHERE = "SELECT COUNT(passwordHistory) FROM PasswordHistory passwordHistory WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "passwordHistory.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No PasswordHistory exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No PasswordHistory exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(PasswordHistoryPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class PasswordHistoryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            PasswordHistoryModelImpl passwordHistoryModelImpl = (PasswordHistoryModelImpl) baseModel;
+            long columnBitmask = passwordHistoryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(passwordHistoryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= passwordHistoryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(passwordHistoryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return PasswordHistoryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return PasswordHistoryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(PasswordHistoryModelImpl passwordHistoryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = passwordHistoryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = passwordHistoryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

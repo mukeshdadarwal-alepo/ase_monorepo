@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchAirtimeTransferHistoryException;
@@ -65,6 +62,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the airtime transfer history service.
  *
@@ -75,1049 +73,964 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {AirtimeTransferHistoryPersistence.class, BasePersistence.class}
-)
-public class AirtimeTransferHistoryPersistenceImpl
-	extends BasePersistenceImpl<AirtimeTransferHistory>
-	implements AirtimeTransferHistoryPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>AirtimeTransferHistoryUtil</code> to access the airtime transfer history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		AirtimeTransferHistoryImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchBysourceSubscriberIndex;
-	private FinderPath _finderPathCountBysourceSubscriberIndex;
-
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the matching airtime transfer history
-	 * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer history could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory findBysourceSubscriberIndex(
-			String transferFrom)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		AirtimeTransferHistory airtimeTransferHistory =
-			fetchBysourceSubscriberIndex(transferFrom);
-
-		if (airtimeTransferHistory == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("transferFrom=");
-			sb.append(transferFrom);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchAirtimeTransferHistoryException(sb.toString());
-		}
-
-		return airtimeTransferHistory;
-	}
-
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the matching airtime transfer history, or <code>null</code> if a matching airtime transfer history could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory fetchBysourceSubscriberIndex(
-		String transferFrom) {
-
-		return fetchBysourceSubscriberIndex(transferFrom, true);
-	}
-
-	/**
-	 * Returns the airtime transfer history where transferFrom = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param transferFrom the transfer from
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching airtime transfer history, or <code>null</code> if a matching airtime transfer history could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory fetchBysourceSubscriberIndex(
-		String transferFrom, boolean useFinderCache) {
-
-		transferFrom = Objects.toString(transferFrom, "");
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {transferFrom};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = finderCache.getResult(
-				_finderPathFetchBysourceSubscriberIndex, finderArgs);
-		}
-
-		if (result instanceof AirtimeTransferHistory) {
-			AirtimeTransferHistory airtimeTransferHistory =
-				(AirtimeTransferHistory)result;
-
-			if (!Objects.equals(
-					transferFrom, airtimeTransferHistory.getTransferFrom())) {
-
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_SELECT_AIRTIMETRANSFERHISTORY_WHERE);
-
-			boolean bindTransferFrom = false;
-
-			if (transferFrom.isEmpty()) {
-				sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3);
-			}
-			else {
-				bindTransferFrom = true;
-
-				sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindTransferFrom) {
-					queryPos.add(transferFrom);
-				}
-
-				List<AirtimeTransferHistory> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						finderCache.putResult(
-							_finderPathFetchBysourceSubscriberIndex, finderArgs,
-							list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {transferFrom};
-							}
-
-							_log.warn(
-								"AirtimeTransferHistoryPersistenceImpl.fetchBysourceSubscriberIndex(String, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					AirtimeTransferHistory airtimeTransferHistory = list.get(0);
-
-					result = airtimeTransferHistory;
-
-					cacheResult(airtimeTransferHistory);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (AirtimeTransferHistory)result;
-		}
-	}
-
-	/**
-	 * Removes the airtime transfer history where transferFrom = &#63; from the database.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the airtime transfer history that was removed
-	 */
-	@Override
-	public AirtimeTransferHistory removeBysourceSubscriberIndex(
-			String transferFrom)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		AirtimeTransferHistory airtimeTransferHistory =
-			findBysourceSubscriberIndex(transferFrom);
-
-		return remove(airtimeTransferHistory);
-	}
-
-	/**
-	 * Returns the number of airtime transfer histories where transferFrom = &#63;.
-	 *
-	 * @param transferFrom the transfer from
-	 * @return the number of matching airtime transfer histories
-	 */
-	@Override
-	public int countBysourceSubscriberIndex(String transferFrom) {
-		transferFrom = Objects.toString(transferFrom, "");
-
-		FinderPath finderPath = _finderPathCountBysourceSubscriberIndex;
-
-		Object[] finderArgs = new Object[] {transferFrom};
-
-		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_AIRTIMETRANSFERHISTORY_WHERE);
-
-			boolean bindTransferFrom = false;
-
-			if (transferFrom.isEmpty()) {
-				sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3);
-			}
-			else {
-				bindTransferFrom = true;
-
-				sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindTransferFrom) {
-					queryPos.add(transferFrom);
-				}
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2 =
-			"airtimeTransferHistory.transferFrom = ?";
-
-	private static final String
-		_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3 =
-			"(airtimeTransferHistory.transferFrom IS NULL OR airtimeTransferHistory.transferFrom = '')";
-
-	public AirtimeTransferHistoryPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("customField1", "CustomField1");
-		dbColumnNames.put("customField2", "CustomField2");
-		dbColumnNames.put("customField3", "CustomField3");
-		dbColumnNames.put("customField4", "CustomField4");
-		dbColumnNames.put("customField5", "CustomField5");
-		dbColumnNames.put("customDateField1", "CustomDateField1");
-		dbColumnNames.put("customDateField2", "CustomDateField2");
-		dbColumnNames.put("customDateField3", "CustomDateField3");
-		dbColumnNames.put("customDateField4", "CustomDateField4");
-		dbColumnNames.put("customDateField5", "CustomDateField5");
-		dbColumnNames.put("customNumField1", "CustomNumField1");
-		dbColumnNames.put("customNumField2", "CustomNumField2");
-		dbColumnNames.put("customNumField3", "CustomNumField3");
-		dbColumnNames.put("customNumField4", "CustomNumField4");
-		dbColumnNames.put("customNumField5", "CustomNumField5");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(AirtimeTransferHistory.class);
-
-		setModelImplClass(AirtimeTransferHistoryImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(AirtimeTransferHistoryTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the airtime transfer history in the entity cache if it is enabled.
-	 *
-	 * @param airtimeTransferHistory the airtime transfer history
-	 */
-	@Override
-	public void cacheResult(AirtimeTransferHistory airtimeTransferHistory) {
-		entityCache.putResult(
-			AirtimeTransferHistoryImpl.class,
-			airtimeTransferHistory.getPrimaryKey(), airtimeTransferHistory);
-
-		finderCache.putResult(
-			_finderPathFetchBysourceSubscriberIndex,
-			new Object[] {airtimeTransferHistory.getTransferFrom()},
-			airtimeTransferHistory);
-	}
-
-	/**
-	 * Caches the airtime transfer histories in the entity cache if it is enabled.
-	 *
-	 * @param airtimeTransferHistories the airtime transfer histories
-	 */
-	@Override
-	public void cacheResult(
-		List<AirtimeTransferHistory> airtimeTransferHistories) {
-
-		for (AirtimeTransferHistory airtimeTransferHistory :
-				airtimeTransferHistories) {
-
-			if (entityCache.getResult(
-					AirtimeTransferHistoryImpl.class,
-					airtimeTransferHistory.getPrimaryKey()) == null) {
-
-				cacheResult(airtimeTransferHistory);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all airtime transfer histories.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		entityCache.clearCache(AirtimeTransferHistoryImpl.class);
-
-		finderCache.clearCache(AirtimeTransferHistoryImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the airtime transfer history.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(AirtimeTransferHistory airtimeTransferHistory) {
-		entityCache.removeResult(
-			AirtimeTransferHistoryImpl.class, airtimeTransferHistory);
-	}
-
-	@Override
-	public void clearCache(
-		List<AirtimeTransferHistory> airtimeTransferHistories) {
-
-		for (AirtimeTransferHistory airtimeTransferHistory :
-				airtimeTransferHistories) {
-
-			entityCache.removeResult(
-				AirtimeTransferHistoryImpl.class, airtimeTransferHistory);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		finderCache.clearCache(AirtimeTransferHistoryImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			entityCache.removeResult(
-				AirtimeTransferHistoryImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(
-		AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl) {
-
-		Object[] args = new Object[] {
-			airtimeTransferHistoryModelImpl.getTransferFrom()
-		};
-
-		finderCache.putResult(
-			_finderPathCountBysourceSubscriberIndex, args, Long.valueOf(1));
-		finderCache.putResult(
-			_finderPathFetchBysourceSubscriberIndex, args,
-			airtimeTransferHistoryModelImpl);
-	}
-
-	/**
-	 * Creates a new airtime transfer history with the primary key. Does not add the airtime transfer history to the database.
-	 *
-	 * @param historyIndex the primary key for the new airtime transfer history
-	 * @return the new airtime transfer history
-	 */
-	@Override
-	public AirtimeTransferHistory create(long historyIndex) {
-		AirtimeTransferHistory airtimeTransferHistory =
-			new AirtimeTransferHistoryImpl();
-
-		airtimeTransferHistory.setNew(true);
-		airtimeTransferHistory.setPrimaryKey(historyIndex);
-
-		return airtimeTransferHistory;
-	}
-
-	/**
-	 * Removes the airtime transfer history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history that was removed
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory remove(long historyIndex)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		return remove((Serializable)historyIndex);
-	}
-
-	/**
-	 * Removes the airtime transfer history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the airtime transfer history
-	 * @return the airtime transfer history that was removed
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory remove(Serializable primaryKey)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			AirtimeTransferHistory airtimeTransferHistory =
-				(AirtimeTransferHistory)session.get(
-					AirtimeTransferHistoryImpl.class, primaryKey);
-
-			if (airtimeTransferHistory == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchAirtimeTransferHistoryException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(airtimeTransferHistory);
-		}
-		catch (NoSuchAirtimeTransferHistoryException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected AirtimeTransferHistory removeImpl(
-		AirtimeTransferHistory airtimeTransferHistory) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(airtimeTransferHistory)) {
-				airtimeTransferHistory = (AirtimeTransferHistory)session.get(
-					AirtimeTransferHistoryImpl.class,
-					airtimeTransferHistory.getPrimaryKeyObj());
-			}
-
-			if (airtimeTransferHistory != null) {
-				session.delete(airtimeTransferHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (airtimeTransferHistory != null) {
-			clearCache(airtimeTransferHistory);
-		}
-
-		return airtimeTransferHistory;
-	}
-
-	@Override
-	public AirtimeTransferHistory updateImpl(
-		AirtimeTransferHistory airtimeTransferHistory) {
-
-		boolean isNew = airtimeTransferHistory.isNew();
-
-		if (!(airtimeTransferHistory instanceof
-				AirtimeTransferHistoryModelImpl)) {
-
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(airtimeTransferHistory.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					airtimeTransferHistory);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in airtimeTransferHistory proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom AirtimeTransferHistory implementation " +
-					airtimeTransferHistory.getClass());
-		}
-
-		AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl =
-			(AirtimeTransferHistoryModelImpl)airtimeTransferHistory;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(airtimeTransferHistory);
-			}
-			else {
-				airtimeTransferHistory = (AirtimeTransferHistory)session.merge(
-					airtimeTransferHistory);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		entityCache.putResult(
-			AirtimeTransferHistoryImpl.class, airtimeTransferHistoryModelImpl,
-			false, true);
-
-		cacheUniqueFindersCache(airtimeTransferHistoryModelImpl);
-
-		if (isNew) {
-			airtimeTransferHistory.setNew(false);
-		}
-
-		airtimeTransferHistory.resetOriginalValues();
-
-		return airtimeTransferHistory;
-	}
-
-	/**
-	 * Returns the airtime transfer history with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the airtime transfer history
-	 * @return the airtime transfer history
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		AirtimeTransferHistory airtimeTransferHistory = fetchByPrimaryKey(
-			primaryKey);
-
-		if (airtimeTransferHistory == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchAirtimeTransferHistoryException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return airtimeTransferHistory;
-	}
-
-	/**
-	 * Returns the airtime transfer history with the primary key or throws a <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history
-	 * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with the primary key could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory findByPrimaryKey(long historyIndex)
-		throws NoSuchAirtimeTransferHistoryException {
-
-		return findByPrimaryKey((Serializable)historyIndex);
-	}
-
-	/**
-	 * Returns the airtime transfer history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param historyIndex the primary key of the airtime transfer history
-	 * @return the airtime transfer history, or <code>null</code> if a airtime transfer history with the primary key could not be found
-	 */
-	@Override
-	public AirtimeTransferHistory fetchByPrimaryKey(long historyIndex) {
-		return fetchByPrimaryKey((Serializable)historyIndex);
-	}
-
-	/**
-	 * Returns all the airtime transfer histories.
-	 *
-	 * @return the airtime transfer histories
-	 */
-	@Override
-	public List<AirtimeTransferHistory> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @return the range of airtime transfer histories
-	 */
-	@Override
-	public List<AirtimeTransferHistory> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of airtime transfer histories
-	 */
-	@Override
-	public List<AirtimeTransferHistory> findAll(
-		int start, int end,
-		OrderByComparator<AirtimeTransferHistory> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the airtime transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AirtimeTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of airtime transfer histories
-	 * @param end the upper bound of the range of airtime transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of airtime transfer histories
-	 */
-	@Override
-	public List<AirtimeTransferHistory> findAll(
-		int start, int end,
-		OrderByComparator<AirtimeTransferHistory> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<AirtimeTransferHistory> list = null;
-
-		if (useFinderCache) {
-			list = (List<AirtimeTransferHistory>)finderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_AIRTIMETRANSFERHISTORY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_AIRTIMETRANSFERHISTORY;
-
-				sql = sql.concat(AirtimeTransferHistoryModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<AirtimeTransferHistory>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					finderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the airtime transfer histories from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (AirtimeTransferHistory airtimeTransferHistory : findAll()) {
-			remove(airtimeTransferHistory);
-		}
-	}
-
-	/**
-	 * Returns the number of airtime transfer histories.
-	 *
-	 * @return the number of airtime transfer histories
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)finderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_AIRTIMETRANSFERHISTORY);
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return entityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "historyIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_AIRTIMETRANSFERHISTORY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return AirtimeTransferHistoryModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the airtime transfer history persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new AirtimeTransferHistoryModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchBysourceSubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchBysourceSubscriberIndex",
-			new String[] {String.class.getName()},
-			new String[] {"transferFrom"}, true);
-
-		_finderPathCountBysourceSubscriberIndex = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-			"countBysourceSubscriberIndex",
-			new String[] {String.class.getName()},
-			new String[] {"transferFrom"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		entityCache.removeCache(AirtimeTransferHistoryImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	@Reference
-	protected EntityCache entityCache;
-
-	@Reference
-	protected FinderCache finderCache;
-
-	private static final String _SQL_SELECT_AIRTIMETRANSFERHISTORY =
-		"SELECT airtimeTransferHistory FROM AirtimeTransferHistory airtimeTransferHistory";
-
-	private static final String _SQL_SELECT_AIRTIMETRANSFERHISTORY_WHERE =
-		"SELECT airtimeTransferHistory FROM AirtimeTransferHistory airtimeTransferHistory WHERE ";
-
-	private static final String _SQL_COUNT_AIRTIMETRANSFERHISTORY =
-		"SELECT COUNT(airtimeTransferHistory) FROM AirtimeTransferHistory airtimeTransferHistory";
-
-	private static final String _SQL_COUNT_AIRTIMETRANSFERHISTORY_WHERE =
-		"SELECT COUNT(airtimeTransferHistory) FROM AirtimeTransferHistory airtimeTransferHistory WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"airtimeTransferHistory.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No AirtimeTransferHistory exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No AirtimeTransferHistory exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		AirtimeTransferHistoryPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"customField1", "customField2", "customField3", "customField4",
-			"customField5", "customDateField1", "customDateField2",
-			"customDateField3", "customDateField4", "customDateField5",
-			"customNumField1", "customNumField2", "customNumField3",
-			"customNumField4", "customNumField5"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return finderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class AirtimeTransferHistoryModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl =
-				(AirtimeTransferHistoryModelImpl)baseModel;
-
-			long columnBitmask =
-				airtimeTransferHistoryModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					airtimeTransferHistoryModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						airtimeTransferHistoryModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					airtimeTransferHistoryModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return AirtimeTransferHistoryImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return AirtimeTransferHistoryTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						airtimeTransferHistoryModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] =
-						airtimeTransferHistoryModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {AirtimeTransferHistoryPersistence.class, BasePersistence.class})
+public class AirtimeTransferHistoryPersistenceImpl extends BasePersistenceImpl<AirtimeTransferHistory> implements AirtimeTransferHistoryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>AirtimeTransferHistoryUtil</code> to access the airtime transfer history
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = AirtimeTransferHistoryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchBysourceSubscriberIndex;
+    private FinderPath _finderPathCountBysourceSubscriberIndex;
+
+
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or throws a
+     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     *
+     * @param transferFrom the transfer from
+     * @return the matching airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a matching airtime transfer
+     *             history could not be found
+     */
+    @Override
+    public AirtimeTransferHistory findBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException
+    {
+        AirtimeTransferHistory airtimeTransferHistory = fetchBysourceSubscriberIndex(transferFrom);
+        if (airtimeTransferHistory == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("transferFrom=");
+            sb.append(transferFrom);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchAirtimeTransferHistoryException(sb.toString());
+        }
+        return airtimeTransferHistory;
+    }
+
+
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param transferFrom the transfer from
+     * @return the matching airtime transfer history, or <code>null</code> if a matching
+     *         airtime transfer history could not be found
+     */
+    @Override
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom)
+    {
+        return fetchBysourceSubscriberIndex(transferFrom, true);
+    }
+
+
+    /**
+     * Returns the airtime transfer history where transferFrom = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param transferFrom the transfer from
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching airtime transfer history, or <code>null</code> if a matching
+     *         airtime transfer history could not be found
+     */
+    @Override
+    public AirtimeTransferHistory fetchBysourceSubscriberIndex(String transferFrom, boolean useFinderCache)
+    {
+        transferFrom = Objects.toString(transferFrom, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{transferFrom};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = finderCache.getResult(_finderPathFetchBysourceSubscriberIndex, finderArgs);
+        }
+        if (result instanceof AirtimeTransferHistory)
+        {
+            AirtimeTransferHistory airtimeTransferHistory = (AirtimeTransferHistory) result;
+            if (!Objects.equals(transferFrom, airtimeTransferHistory.getTransferFrom()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_SELECT_AIRTIMETRANSFERHISTORY_WHERE);
+            boolean bindTransferFrom = false;
+            if (transferFrom.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3);
+            }
+            else
+            {
+                bindTransferFrom = true;
+                sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindTransferFrom)
+                {
+                    queryPos.add(transferFrom);
+                }
+                List<AirtimeTransferHistory> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        finderCache.putResult(_finderPathFetchBysourceSubscriberIndex, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{transferFrom};
+                            }
+                            _log.warn("AirtimeTransferHistoryPersistenceImpl.fetchBysourceSubscriberIndex(String, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    AirtimeTransferHistory airtimeTransferHistory = list.get(0);
+                    result = airtimeTransferHistory;
+                    cacheResult(airtimeTransferHistory);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (AirtimeTransferHistory) result;
+        }
+    }
+
+
+    /**
+     * Removes the airtime transfer history where transferFrom = &#63; from the database.
+     *
+     * @param transferFrom the transfer from
+     * @return the airtime transfer history that was removed
+     */
+    @Override
+    public AirtimeTransferHistory removeBysourceSubscriberIndex(String transferFrom) throws NoSuchAirtimeTransferHistoryException
+    {
+        AirtimeTransferHistory airtimeTransferHistory = findBysourceSubscriberIndex(transferFrom);
+        return remove(airtimeTransferHistory);
+    }
+
+
+    /**
+     * Returns the number of airtime transfer histories where transferFrom = &#63;.
+     *
+     * @param transferFrom the transfer from
+     * @return the number of matching airtime transfer histories
+     */
+    @Override
+    public int countBysourceSubscriberIndex(String transferFrom)
+    {
+        transferFrom = Objects.toString(transferFrom, "");
+        FinderPath finderPath = _finderPathCountBysourceSubscriberIndex;
+        Object[] finderArgs = new Object[]{transferFrom};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_AIRTIMETRANSFERHISTORY_WHERE);
+            boolean bindTransferFrom = false;
+            if (transferFrom.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3);
+            }
+            else
+            {
+                bindTransferFrom = true;
+                sb.append(_FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindTransferFrom)
+                {
+                    queryPos.add(transferFrom);
+                }
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_2 = "airtimeTransferHistory.transferFrom = ?";
+    private static final String _FINDER_COLUMN_SOURCESUBSCRIBERINDEX_TRANSFERFROM_3 = "(airtimeTransferHistory.transferFrom IS NULL OR airtimeTransferHistory.transferFrom = '')";
+
+
+    public AirtimeTransferHistoryPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("customField1", "CustomField1");
+        dbColumnNames.put("customField2", "CustomField2");
+        dbColumnNames.put("customField3", "CustomField3");
+        dbColumnNames.put("customField4", "CustomField4");
+        dbColumnNames.put("customField5", "CustomField5");
+        dbColumnNames.put("customDateField1", "CustomDateField1");
+        dbColumnNames.put("customDateField2", "CustomDateField2");
+        dbColumnNames.put("customDateField3", "CustomDateField3");
+        dbColumnNames.put("customDateField4", "CustomDateField4");
+        dbColumnNames.put("customDateField5", "CustomDateField5");
+        dbColumnNames.put("customNumField1", "CustomNumField1");
+        dbColumnNames.put("customNumField2", "CustomNumField2");
+        dbColumnNames.put("customNumField3", "CustomNumField3");
+        dbColumnNames.put("customNumField4", "CustomNumField4");
+        dbColumnNames.put("customNumField5", "CustomNumField5");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(AirtimeTransferHistory.class);
+        setModelImplClass(AirtimeTransferHistoryImpl.class);
+        setModelPKClass(long.class);
+        setTable(AirtimeTransferHistoryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the airtime transfer history in the entity cache if it is enabled.
+     *
+     * @param airtimeTransferHistory the airtime transfer history
+     */
+    @Override
+    public void cacheResult(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        entityCache.putResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistory.getPrimaryKey(), airtimeTransferHistory);
+        finderCache.putResult(_finderPathFetchBysourceSubscriberIndex, new Object[]{airtimeTransferHistory.getTransferFrom()},
+                airtimeTransferHistory);
+    }
+
+
+    /**
+     * Caches the airtime transfer histories in the entity cache if it is enabled.
+     *
+     * @param airtimeTransferHistories the airtime transfer histories
+     */
+    @Override
+    public void cacheResult(List<AirtimeTransferHistory> airtimeTransferHistories)
+    {
+        for (AirtimeTransferHistory airtimeTransferHistory : airtimeTransferHistories)
+        {
+            if (entityCache.getResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistory.getPrimaryKey()) == null)
+            {
+                cacheResult(airtimeTransferHistory);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all airtime transfer histories.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        entityCache.clearCache(AirtimeTransferHistoryImpl.class);
+        finderCache.clearCache(AirtimeTransferHistoryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the airtime transfer history.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        entityCache.removeResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistory);
+    }
+
+
+    @Override
+    public void clearCache(List<AirtimeTransferHistory> airtimeTransferHistories)
+    {
+        for (AirtimeTransferHistory airtimeTransferHistory : airtimeTransferHistories)
+        {
+            entityCache.removeResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistory);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        finderCache.clearCache(AirtimeTransferHistoryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            entityCache.removeResult(AirtimeTransferHistoryImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl)
+    {
+        Object[] args = new Object[]{airtimeTransferHistoryModelImpl.getTransferFrom()};
+        finderCache.putResult(_finderPathCountBysourceSubscriberIndex, args, Long.valueOf(1));
+        finderCache.putResult(_finderPathFetchBysourceSubscriberIndex, args, airtimeTransferHistoryModelImpl);
+    }
+
+
+    /**
+     * Creates a new airtime transfer history with the primary key. Does not add the
+     * airtime transfer history to the database.
+     *
+     * @param historyIndex the primary key for the new airtime transfer history
+     * @return the new airtime transfer history
+     */
+    @Override
+    public AirtimeTransferHistory create(long historyIndex)
+    {
+        AirtimeTransferHistory airtimeTransferHistory = new AirtimeTransferHistoryImpl();
+        airtimeTransferHistory.setNew(true);
+        airtimeTransferHistory.setPrimaryKey(historyIndex);
+        return airtimeTransferHistory;
+    }
+
+
+    /**
+     * Removes the airtime transfer history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history that was removed
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    @Override
+    public AirtimeTransferHistory remove(long historyIndex) throws NoSuchAirtimeTransferHistoryException
+    {
+        return remove((Serializable) historyIndex);
+    }
+
+
+    /**
+     * Removes the airtime transfer history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the airtime transfer history
+     * @return the airtime transfer history that was removed
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    @Override
+    public AirtimeTransferHistory remove(Serializable primaryKey) throws NoSuchAirtimeTransferHistoryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            AirtimeTransferHistory airtimeTransferHistory = (AirtimeTransferHistory) session.get(AirtimeTransferHistoryImpl.class, primaryKey);
+            if (airtimeTransferHistory == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchAirtimeTransferHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(airtimeTransferHistory);
+        }
+        catch (NoSuchAirtimeTransferHistoryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected AirtimeTransferHistory removeImpl(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(airtimeTransferHistory))
+            {
+                airtimeTransferHistory = (AirtimeTransferHistory) session.get(AirtimeTransferHistoryImpl.class,
+                        airtimeTransferHistory.getPrimaryKeyObj());
+            }
+            if (airtimeTransferHistory != null)
+            {
+                session.delete(airtimeTransferHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (airtimeTransferHistory != null)
+        {
+            clearCache(airtimeTransferHistory);
+        }
+        return airtimeTransferHistory;
+    }
+
+
+    @Override
+    public AirtimeTransferHistory updateImpl(AirtimeTransferHistory airtimeTransferHistory)
+    {
+        boolean isNew = airtimeTransferHistory.isNew();
+        if (!(airtimeTransferHistory instanceof AirtimeTransferHistoryModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(airtimeTransferHistory.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(airtimeTransferHistory);
+                throw new IllegalArgumentException("Implement ModelWrapper in airtimeTransferHistory proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException(
+                    "Implement ModelWrapper in custom AirtimeTransferHistory implementation " + airtimeTransferHistory.getClass());
+        }
+        AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl = (AirtimeTransferHistoryModelImpl) airtimeTransferHistory;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(airtimeTransferHistory);
+            }
+            else
+            {
+                airtimeTransferHistory = (AirtimeTransferHistory) session.merge(airtimeTransferHistory);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        entityCache.putResult(AirtimeTransferHistoryImpl.class, airtimeTransferHistoryModelImpl, false, true);
+        cacheUniqueFindersCache(airtimeTransferHistoryModelImpl);
+        if (isNew)
+        {
+            airtimeTransferHistory.setNew(false);
+        }
+        airtimeTransferHistory.resetOriginalValues();
+        return airtimeTransferHistory;
+    }
+
+
+    /**
+     * Returns the airtime transfer history with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the airtime transfer history
+     * @return the airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    @Override
+    public AirtimeTransferHistory findByPrimaryKey(Serializable primaryKey) throws NoSuchAirtimeTransferHistoryException
+    {
+        AirtimeTransferHistory airtimeTransferHistory = fetchByPrimaryKey(primaryKey);
+        if (airtimeTransferHistory == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchAirtimeTransferHistoryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return airtimeTransferHistory;
+    }
+
+
+    /**
+     * Returns the airtime transfer history with the primary key or throws a
+     * <code>NoSuchAirtimeTransferHistoryException</code> if it could not be found.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history
+     * @throws NoSuchAirtimeTransferHistoryException if a airtime transfer history with
+     *             the primary key could not be found
+     */
+    @Override
+    public AirtimeTransferHistory findByPrimaryKey(long historyIndex) throws NoSuchAirtimeTransferHistoryException
+    {
+        return findByPrimaryKey((Serializable) historyIndex);
+    }
+
+
+    /**
+     * Returns the airtime transfer history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param historyIndex the primary key of the airtime transfer history
+     * @return the airtime transfer history, or <code>null</code> if a airtime transfer
+     *         history with the primary key could not be found
+     */
+    @Override
+    public AirtimeTransferHistory fetchByPrimaryKey(long historyIndex)
+    {
+        return fetchByPrimaryKey((Serializable) historyIndex);
+    }
+
+
+    /**
+     * Returns all the airtime transfer histories.
+     *
+     * @return the airtime transfer histories
+     */
+    @Override
+    public List<AirtimeTransferHistory> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @return the range of airtime transfer histories
+     */
+    @Override
+    public List<AirtimeTransferHistory> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of airtime transfer histories
+     */
+    @Override
+    public List<AirtimeTransferHistory> findAll(int start, int end, OrderByComparator<AirtimeTransferHistory> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the airtime transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>AirtimeTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of airtime transfer histories
+     * @param end the upper bound of the range of airtime transfer histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of airtime transfer histories
+     */
+    @Override
+    public List<AirtimeTransferHistory> findAll(int start, int end, OrderByComparator<AirtimeTransferHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<AirtimeTransferHistory> list = null;
+        if (useFinderCache)
+        {
+            list = (List<AirtimeTransferHistory>) finderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_AIRTIMETRANSFERHISTORY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_AIRTIMETRANSFERHISTORY;
+                sql = sql.concat(AirtimeTransferHistoryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<AirtimeTransferHistory>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the airtime transfer histories from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (AirtimeTransferHistory airtimeTransferHistory : findAll())
+        {
+            remove(airtimeTransferHistory);
+        }
+    }
+
+
+    /**
+     * Returns the number of airtime transfer histories.
+     *
+     * @return the number of airtime transfer histories
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_AIRTIMETRANSFERHISTORY);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return entityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "historyIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_AIRTIMETRANSFERHISTORY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return AirtimeTransferHistoryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the airtime transfer history persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new AirtimeTransferHistoryModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchBysourceSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBysourceSubscriberIndex",
+                new String[]{String.class.getName()}, new String[]{"transferFrom"}, true);
+        _finderPathCountBysourceSubscriberIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBysourceSubscriberIndex",
+                new String[]{String.class.getName()}, new String[]{"transferFrom"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        entityCache.removeCache(AirtimeTransferHistoryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    @Reference
+    protected EntityCache entityCache;
+    @Reference
+    protected FinderCache finderCache;
+    private static final String _SQL_SELECT_AIRTIMETRANSFERHISTORY = "SELECT airtimeTransferHistory FROM AirtimeTransferHistory airtimeTransferHistory";
+    private static final String _SQL_SELECT_AIRTIMETRANSFERHISTORY_WHERE = "SELECT airtimeTransferHistory FROM AirtimeTransferHistory airtimeTransferHistory WHERE ";
+    private static final String _SQL_COUNT_AIRTIMETRANSFERHISTORY = "SELECT COUNT(airtimeTransferHistory) FROM AirtimeTransferHistory airtimeTransferHistory";
+    private static final String _SQL_COUNT_AIRTIMETRANSFERHISTORY_WHERE = "SELECT COUNT(airtimeTransferHistory) FROM AirtimeTransferHistory airtimeTransferHistory WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "airtimeTransferHistory.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No AirtimeTransferHistory exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No AirtimeTransferHistory exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(AirtimeTransferHistoryPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"customField1", "customField2", "customField3", "customField4",
+            "customField5", "customDateField1", "customDateField2", "customDateField3", "customDateField4", "customDateField5", "customNumField1",
+            "customNumField2", "customNumField3", "customNumField4", "customNumField5"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return finderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class AirtimeTransferHistoryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl = (AirtimeTransferHistoryModelImpl) baseModel;
+            long columnBitmask = airtimeTransferHistoryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(airtimeTransferHistoryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= airtimeTransferHistoryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(airtimeTransferHistoryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return AirtimeTransferHistoryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return AirtimeTransferHistoryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(AirtimeTransferHistoryModelImpl airtimeTransferHistoryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = airtimeTransferHistoryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = airtimeTransferHistoryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException;
@@ -63,6 +60,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the bill test target service.
  *
@@ -74,983 +72,922 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {BillTestTargetPersistence.class, BasePersistence.class})
-public class BillTestTargetPersistenceImpl
-	extends BasePersistenceImpl<BillTestTarget>
-	implements BillTestTargetPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>BillTestTargetUtil</code> to access the bill test target persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		BillTestTargetImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathFetchByBillTestTargetByTargetName;
-	private FinderPath _finderPathCountByBillTestTargetByTargetName;
-
-	/**
-	 * Returns the bill test target where billTestTargetName = &#63; or throws a <code>NoSuchBillTestTargetException</code> if it could not be found.
-	 *
-	 * @param billTestTargetName the bill test target name
-	 * @return the matching bill test target
-	 * @throws NoSuchBillTestTargetException if a matching bill test target could not be found
-	 */
-	@Override
-	public BillTestTarget findByBillTestTargetByTargetName(
-			String billTestTargetName)
-		throws NoSuchBillTestTargetException {
-
-		BillTestTarget billTestTarget = fetchByBillTestTargetByTargetName(
-			billTestTargetName);
-
-		if (billTestTarget == null) {
-			StringBundler sb = new StringBundler(4);
-
-			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-			sb.append("billTestTargetName=");
-			sb.append(billTestTargetName);
-
-			sb.append("}");
-
-			if (_log.isDebugEnabled()) {
-				_log.debug(sb.toString());
-			}
-
-			throw new NoSuchBillTestTargetException(sb.toString());
-		}
-
-		return billTestTarget;
-	}
-
-	/**
-	 * Returns the bill test target where billTestTargetName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param billTestTargetName the bill test target name
-	 * @return the matching bill test target, or <code>null</code> if a matching bill test target could not be found
-	 */
-	@Override
-	public BillTestTarget fetchByBillTestTargetByTargetName(
-		String billTestTargetName) {
-
-		return fetchByBillTestTargetByTargetName(billTestTargetName, true);
-	}
-
-	/**
-	 * Returns the bill test target where billTestTargetName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param billTestTargetName the bill test target name
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching bill test target, or <code>null</code> if a matching bill test target could not be found
-	 */
-	@Override
-	public BillTestTarget fetchByBillTestTargetByTargetName(
-		String billTestTargetName, boolean useFinderCache) {
-
-		billTestTargetName = Objects.toString(billTestTargetName, "");
-
-		Object[] finderArgs = null;
-
-		if (useFinderCache) {
-			finderArgs = new Object[] {billTestTargetName};
-		}
-
-		Object result = null;
-
-		if (useFinderCache) {
-			result = dummyFinderCache.getResult(
-				_finderPathFetchByBillTestTargetByTargetName, finderArgs);
-		}
-
-		if (result instanceof BillTestTarget) {
-			BillTestTarget billTestTarget = (BillTestTarget)result;
-
-			if (!Objects.equals(
-					billTestTargetName,
-					billTestTarget.getBillTestTargetName())) {
-
-				result = null;
-			}
-		}
-
-		if (result == null) {
-			StringBundler sb = new StringBundler(3);
-
-			sb.append(_SQL_SELECT_BILLTESTTARGET_WHERE);
-
-			boolean bindBillTestTargetName = false;
-
-			if (billTestTargetName.isEmpty()) {
-				sb.append(
-					_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3);
-			}
-			else {
-				bindBillTestTargetName = true;
-
-				sb.append(
-					_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindBillTestTargetName) {
-					queryPos.add(billTestTargetName);
-				}
-
-				List<BillTestTarget> list = query.list();
-
-				if (list.isEmpty()) {
-					if (useFinderCache) {
-						dummyFinderCache.putResult(
-							_finderPathFetchByBillTestTargetByTargetName,
-							finderArgs, list);
-					}
-				}
-				else {
-					if (list.size() > 1) {
-						Collections.sort(list, Collections.reverseOrder());
-
-						if (_log.isWarnEnabled()) {
-							if (!useFinderCache) {
-								finderArgs = new Object[] {billTestTargetName};
-							}
-
-							_log.warn(
-								"BillTestTargetPersistenceImpl.fetchByBillTestTargetByTargetName(String, boolean) with parameters (" +
-									StringUtil.merge(finderArgs) +
-										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-						}
-					}
-
-					BillTestTarget billTestTarget = list.get(0);
-
-					result = billTestTarget;
-
-					cacheResult(billTestTarget);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		if (result instanceof List<?>) {
-			return null;
-		}
-		else {
-			return (BillTestTarget)result;
-		}
-	}
-
-	/**
-	 * Removes the bill test target where billTestTargetName = &#63; from the database.
-	 *
-	 * @param billTestTargetName the bill test target name
-	 * @return the bill test target that was removed
-	 */
-	@Override
-	public BillTestTarget removeByBillTestTargetByTargetName(
-			String billTestTargetName)
-		throws NoSuchBillTestTargetException {
-
-		BillTestTarget billTestTarget = findByBillTestTargetByTargetName(
-			billTestTargetName);
-
-		return remove(billTestTarget);
-	}
-
-	/**
-	 * Returns the number of bill test targets where billTestTargetName = &#63;.
-	 *
-	 * @param billTestTargetName the bill test target name
-	 * @return the number of matching bill test targets
-	 */
-	@Override
-	public int countByBillTestTargetByTargetName(String billTestTargetName) {
-		billTestTargetName = Objects.toString(billTestTargetName, "");
-
-		FinderPath finderPath = _finderPathCountByBillTestTargetByTargetName;
-
-		Object[] finderArgs = new Object[] {billTestTargetName};
-
-		Long count = (Long)dummyFinderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_BILLTESTTARGET_WHERE);
-
-			boolean bindBillTestTargetName = false;
-
-			if (billTestTargetName.isEmpty()) {
-				sb.append(
-					_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3);
-			}
-			else {
-				bindBillTestTargetName = true;
-
-				sb.append(
-					_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindBillTestTargetName) {
-					queryPos.add(billTestTargetName);
-				}
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String
-		_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2 =
-			"billTestTarget.billTestTargetName = ?";
-
-	private static final String
-		_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3 =
-			"(billTestTarget.billTestTargetName IS NULL OR billTestTarget.billTestTargetName = '')";
-
-	public BillTestTargetPersistenceImpl() {
-		setModelClass(BillTestTarget.class);
-
-		setModelImplClass(BillTestTargetImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(BillTestTargetTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the bill test target in the entity cache if it is enabled.
-	 *
-	 * @param billTestTarget the bill test target
-	 */
-	@Override
-	public void cacheResult(BillTestTarget billTestTarget) {
-		dummyEntityCache.putResult(
-			BillTestTargetImpl.class, billTestTarget.getPrimaryKey(),
-			billTestTarget);
-
-		dummyFinderCache.putResult(
-			_finderPathFetchByBillTestTargetByTargetName,
-			new Object[] {billTestTarget.getBillTestTargetName()},
-			billTestTarget);
-	}
-
-	/**
-	 * Caches the bill test targets in the entity cache if it is enabled.
-	 *
-	 * @param billTestTargets the bill test targets
-	 */
-	@Override
-	public void cacheResult(List<BillTestTarget> billTestTargets) {
-		for (BillTestTarget billTestTarget : billTestTargets) {
-			if (dummyEntityCache.getResult(
-					BillTestTargetImpl.class, billTestTarget.getPrimaryKey()) ==
-						null) {
-
-				cacheResult(billTestTarget);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all bill test targets.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(BillTestTargetImpl.class);
-
-		dummyFinderCache.clearCache(BillTestTargetImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the bill test target.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(BillTestTarget billTestTarget) {
-		dummyEntityCache.removeResult(BillTestTargetImpl.class, billTestTarget);
-	}
-
-	@Override
-	public void clearCache(List<BillTestTarget> billTestTargets) {
-		for (BillTestTarget billTestTarget : billTestTargets) {
-			dummyEntityCache.removeResult(
-				BillTestTargetImpl.class, billTestTarget);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(BillTestTargetImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(BillTestTargetImpl.class, primaryKey);
-		}
-	}
-
-	protected void cacheUniqueFindersCache(
-		BillTestTargetModelImpl billTestTargetModelImpl) {
-
-		Object[] args = new Object[] {
-			billTestTargetModelImpl.getBillTestTargetName()
-		};
-
-		dummyFinderCache.putResult(
-			_finderPathCountByBillTestTargetByTargetName, args,
-			Long.valueOf(1));
-		dummyFinderCache.putResult(
-			_finderPathFetchByBillTestTargetByTargetName, args,
-			billTestTargetModelImpl);
-	}
-
-	/**
-	 * Creates a new bill test target with the primary key. Does not add the bill test target to the database.
-	 *
-	 * @param billTestTargetIndex the primary key for the new bill test target
-	 * @return the new bill test target
-	 */
-	@Override
-	public BillTestTarget create(long billTestTargetIndex) {
-		BillTestTarget billTestTarget = new BillTestTargetImpl();
-
-		billTestTarget.setNew(true);
-		billTestTarget.setPrimaryKey(billTestTargetIndex);
-
-		return billTestTarget;
-	}
-
-	/**
-	 * Removes the bill test target with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param billTestTargetIndex the primary key of the bill test target
-	 * @return the bill test target that was removed
-	 * @throws NoSuchBillTestTargetException if a bill test target with the primary key could not be found
-	 */
-	@Override
-	public BillTestTarget remove(long billTestTargetIndex)
-		throws NoSuchBillTestTargetException {
-
-		return remove((Serializable)billTestTargetIndex);
-	}
-
-	/**
-	 * Removes the bill test target with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the bill test target
-	 * @return the bill test target that was removed
-	 * @throws NoSuchBillTestTargetException if a bill test target with the primary key could not be found
-	 */
-	@Override
-	public BillTestTarget remove(Serializable primaryKey)
-		throws NoSuchBillTestTargetException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			BillTestTarget billTestTarget = (BillTestTarget)session.get(
-				BillTestTargetImpl.class, primaryKey);
-
-			if (billTestTarget == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchBillTestTargetException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(billTestTarget);
-		}
-		catch (NoSuchBillTestTargetException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected BillTestTarget removeImpl(BillTestTarget billTestTarget) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(billTestTarget)) {
-				billTestTarget = (BillTestTarget)session.get(
-					BillTestTargetImpl.class,
-					billTestTarget.getPrimaryKeyObj());
-			}
-
-			if (billTestTarget != null) {
-				session.delete(billTestTarget);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (billTestTarget != null) {
-			clearCache(billTestTarget);
-		}
-
-		return billTestTarget;
-	}
-
-	@Override
-	public BillTestTarget updateImpl(BillTestTarget billTestTarget) {
-		boolean isNew = billTestTarget.isNew();
-
-		if (!(billTestTarget instanceof BillTestTargetModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(billTestTarget.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(
-					billTestTarget);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in billTestTarget proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom BillTestTarget implementation " +
-					billTestTarget.getClass());
-		}
-
-		BillTestTargetModelImpl billTestTargetModelImpl =
-			(BillTestTargetModelImpl)billTestTarget;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(billTestTarget);
-			}
-			else {
-				billTestTarget = (BillTestTarget)session.merge(billTestTarget);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			BillTestTargetImpl.class, billTestTargetModelImpl, false, true);
-
-		cacheUniqueFindersCache(billTestTargetModelImpl);
-
-		if (isNew) {
-			billTestTarget.setNew(false);
-		}
-
-		billTestTarget.resetOriginalValues();
-
-		return billTestTarget;
-	}
-
-	/**
-	 * Returns the bill test target with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the bill test target
-	 * @return the bill test target
-	 * @throws NoSuchBillTestTargetException if a bill test target with the primary key could not be found
-	 */
-	@Override
-	public BillTestTarget findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchBillTestTargetException {
-
-		BillTestTarget billTestTarget = fetchByPrimaryKey(primaryKey);
-
-		if (billTestTarget == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchBillTestTargetException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return billTestTarget;
-	}
-
-	/**
-	 * Returns the bill test target with the primary key or throws a <code>NoSuchBillTestTargetException</code> if it could not be found.
-	 *
-	 * @param billTestTargetIndex the primary key of the bill test target
-	 * @return the bill test target
-	 * @throws NoSuchBillTestTargetException if a bill test target with the primary key could not be found
-	 */
-	@Override
-	public BillTestTarget findByPrimaryKey(long billTestTargetIndex)
-		throws NoSuchBillTestTargetException {
-
-		return findByPrimaryKey((Serializable)billTestTargetIndex);
-	}
-
-	/**
-	 * Returns the bill test target with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param billTestTargetIndex the primary key of the bill test target
-	 * @return the bill test target, or <code>null</code> if a bill test target with the primary key could not be found
-	 */
-	@Override
-	public BillTestTarget fetchByPrimaryKey(long billTestTargetIndex) {
-		return fetchByPrimaryKey((Serializable)billTestTargetIndex);
-	}
-
-	/**
-	 * Returns all the bill test targets.
-	 *
-	 * @return the bill test targets
-	 */
-	@Override
-	public List<BillTestTarget> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the bill test targets.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of bill test targets
-	 * @param end the upper bound of the range of bill test targets (not inclusive)
-	 * @return the range of bill test targets
-	 */
-	@Override
-	public List<BillTestTarget> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the bill test targets.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of bill test targets
-	 * @param end the upper bound of the range of bill test targets (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of bill test targets
-	 */
-	@Override
-	public List<BillTestTarget> findAll(
-		int start, int end,
-		OrderByComparator<BillTestTarget> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the bill test targets.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of bill test targets
-	 * @param end the upper bound of the range of bill test targets (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of bill test targets
-	 */
-	@Override
-	public List<BillTestTarget> findAll(
-		int start, int end, OrderByComparator<BillTestTarget> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<BillTestTarget> list = null;
-
-		if (useFinderCache) {
-			list = (List<BillTestTarget>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_BILLTESTTARGET);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_BILLTESTTARGET;
-
-				sql = sql.concat(BillTestTargetModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<BillTestTarget>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the bill test targets from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (BillTestTarget billTestTarget : findAll()) {
-			remove(billTestTarget);
-		}
-	}
-
-	/**
-	 * Returns the number of bill test targets.
-	 *
-	 * @return the number of bill test targets
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_BILLTESTTARGET);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "billTestTargetIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_BILLTESTTARGET;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return BillTestTargetModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the bill test target persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new BillTestTargetModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathFetchByBillTestTargetByTargetName = new FinderPath(
-			FINDER_CLASS_NAME_ENTITY, "fetchByBillTestTargetByTargetName",
-			new String[] {String.class.getName()},
-			new String[] {"billTestTargetName"}, true);
-
-		_finderPathCountByBillTestTargetByTargetName = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-			"countByBillTestTargetByTargetName",
-			new String[] {String.class.getName()},
-			new String[] {"billTestTargetName"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(BillTestTargetImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_BILLTESTTARGET =
-		"SELECT billTestTarget FROM BillTestTarget billTestTarget";
-
-	private static final String _SQL_SELECT_BILLTESTTARGET_WHERE =
-		"SELECT billTestTarget FROM BillTestTarget billTestTarget WHERE ";
-
-	private static final String _SQL_COUNT_BILLTESTTARGET =
-		"SELECT COUNT(billTestTarget) FROM BillTestTarget billTestTarget";
-
-	private static final String _SQL_COUNT_BILLTESTTARGET_WHERE =
-		"SELECT COUNT(billTestTarget) FROM BillTestTarget billTestTarget WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "billTestTarget.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No BillTestTarget exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No BillTestTarget exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		BillTestTargetPersistenceImpl.class);
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class BillTestTargetModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			BillTestTargetModelImpl billTestTargetModelImpl =
-				(BillTestTargetModelImpl)baseModel;
-
-			long columnBitmask = billTestTargetModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					billTestTargetModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						billTestTargetModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					billTestTargetModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return BillTestTargetImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return BillTestTargetTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			BillTestTargetModelImpl billTestTargetModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						billTestTargetModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = billTestTargetModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class BillTestTargetPersistenceImpl extends BasePersistenceImpl<BillTestTarget> implements BillTestTargetPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>BillTestTargetUtil</code> to access the bill test target persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = BillTestTargetImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathFetchByBillTestTargetByTargetName;
+    private FinderPath _finderPathCountByBillTestTargetByTargetName;
+
+
+    /**
+     * Returns the bill test target where billTestTargetName = &#63; or throws a
+     * <code>NoSuchBillTestTargetException</code> if it could not be found.
+     *
+     * @param billTestTargetName the bill test target name
+     * @return the matching bill test target
+     * @throws NoSuchBillTestTargetException if a matching bill test target could not be
+     *             found
+     */
+    @Override
+    public BillTestTarget findByBillTestTargetByTargetName(String billTestTargetName) throws NoSuchBillTestTargetException
+    {
+        BillTestTarget billTestTarget = fetchByBillTestTargetByTargetName(billTestTargetName);
+        if (billTestTarget == null)
+        {
+            StringBundler sb = new StringBundler(4);
+            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+            sb.append("billTestTargetName=");
+            sb.append(billTestTargetName);
+            sb.append("}");
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(sb.toString());
+            }
+            throw new NoSuchBillTestTargetException(sb.toString());
+        }
+        return billTestTarget;
+    }
+
+
+    /**
+     * Returns the bill test target where billTestTargetName = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param billTestTargetName the bill test target name
+     * @return the matching bill test target, or <code>null</code> if a matching bill test
+     *         target could not be found
+     */
+    @Override
+    public BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName)
+    {
+        return fetchByBillTestTargetByTargetName(billTestTargetName, true);
+    }
+
+
+    /**
+     * Returns the bill test target where billTestTargetName = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param billTestTargetName the bill test target name
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching bill test target, or <code>null</code> if a matching bill test
+     *         target could not be found
+     */
+    @Override
+    public BillTestTarget fetchByBillTestTargetByTargetName(String billTestTargetName, boolean useFinderCache)
+    {
+        billTestTargetName = Objects.toString(billTestTargetName, "");
+        Object[] finderArgs = null;
+        if (useFinderCache)
+        {
+            finderArgs = new Object[]{billTestTargetName};
+        }
+        Object result = null;
+        if (useFinderCache)
+        {
+            result = dummyFinderCache.getResult(_finderPathFetchByBillTestTargetByTargetName, finderArgs);
+        }
+        if (result instanceof BillTestTarget)
+        {
+            BillTestTarget billTestTarget = (BillTestTarget) result;
+            if (!Objects.equals(billTestTargetName, billTestTarget.getBillTestTargetName()))
+            {
+                result = null;
+            }
+        }
+        if (result == null)
+        {
+            StringBundler sb = new StringBundler(3);
+            sb.append(_SQL_SELECT_BILLTESTTARGET_WHERE);
+            boolean bindBillTestTargetName = false;
+            if (billTestTargetName.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3);
+            }
+            else
+            {
+                bindBillTestTargetName = true;
+                sb.append(_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindBillTestTargetName)
+                {
+                    queryPos.add(billTestTargetName);
+                }
+                List<BillTestTarget> list = query.list();
+                if (list.isEmpty())
+                {
+                    if (useFinderCache)
+                    {
+                        dummyFinderCache.putResult(_finderPathFetchByBillTestTargetByTargetName, finderArgs, list);
+                    }
+                }
+                else
+                {
+                    if (list.size() > 1)
+                    {
+                        Collections.sort(list, Collections.reverseOrder());
+                        if (_log.isWarnEnabled())
+                        {
+                            if (!useFinderCache)
+                            {
+                                finderArgs = new Object[]{billTestTargetName};
+                            }
+                            _log.warn("BillTestTargetPersistenceImpl.fetchByBillTestTargetByTargetName(String, boolean) with parameters ("
+                                    + StringUtil.merge(finderArgs)
+                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+                        }
+                    }
+                    BillTestTarget billTestTarget = list.get(0);
+                    result = billTestTarget;
+                    cacheResult(billTestTarget);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        if (result instanceof List<?>)
+        {
+            return null;
+        }
+        else
+        {
+            return (BillTestTarget) result;
+        }
+    }
+
+
+    /**
+     * Removes the bill test target where billTestTargetName = &#63; from the database.
+     *
+     * @param billTestTargetName the bill test target name
+     * @return the bill test target that was removed
+     */
+    @Override
+    public BillTestTarget removeByBillTestTargetByTargetName(String billTestTargetName) throws NoSuchBillTestTargetException
+    {
+        BillTestTarget billTestTarget = findByBillTestTargetByTargetName(billTestTargetName);
+        return remove(billTestTarget);
+    }
+
+
+    /**
+     * Returns the number of bill test targets where billTestTargetName = &#63;.
+     *
+     * @param billTestTargetName the bill test target name
+     * @return the number of matching bill test targets
+     */
+    @Override
+    public int countByBillTestTargetByTargetName(String billTestTargetName)
+    {
+        billTestTargetName = Objects.toString(billTestTargetName, "");
+        FinderPath finderPath = _finderPathCountByBillTestTargetByTargetName;
+        Object[] finderArgs = new Object[]{billTestTargetName};
+        Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_BILLTESTTARGET_WHERE);
+            boolean bindBillTestTargetName = false;
+            if (billTestTargetName.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3);
+            }
+            else
+            {
+                bindBillTestTargetName = true;
+                sb.append(_FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindBillTestTargetName)
+                {
+                    queryPos.add(billTestTargetName);
+                }
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_2 = "billTestTarget.billTestTargetName = ?";
+    private static final String _FINDER_COLUMN_BILLTESTTARGETBYTARGETNAME_BILLTESTTARGETNAME_3 = "(billTestTarget.billTestTargetName IS NULL OR billTestTarget.billTestTargetName = '')";
+
+
+    public BillTestTargetPersistenceImpl()
+    {
+        setModelClass(BillTestTarget.class);
+        setModelImplClass(BillTestTargetImpl.class);
+        setModelPKClass(long.class);
+        setTable(BillTestTargetTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the bill test target in the entity cache if it is enabled.
+     *
+     * @param billTestTarget the bill test target
+     */
+    @Override
+    public void cacheResult(BillTestTarget billTestTarget)
+    {
+        dummyEntityCache.putResult(BillTestTargetImpl.class, billTestTarget.getPrimaryKey(), billTestTarget);
+        dummyFinderCache.putResult(_finderPathFetchByBillTestTargetByTargetName, new Object[]{billTestTarget.getBillTestTargetName()},
+                billTestTarget);
+    }
+
+
+    /**
+     * Caches the bill test targets in the entity cache if it is enabled.
+     *
+     * @param billTestTargets the bill test targets
+     */
+    @Override
+    public void cacheResult(List<BillTestTarget> billTestTargets)
+    {
+        for (BillTestTarget billTestTarget : billTestTargets)
+        {
+            if (dummyEntityCache.getResult(BillTestTargetImpl.class, billTestTarget.getPrimaryKey()) == null)
+            {
+                cacheResult(billTestTarget);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all bill test targets.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(BillTestTargetImpl.class);
+        dummyFinderCache.clearCache(BillTestTargetImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the bill test target.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(BillTestTarget billTestTarget)
+    {
+        dummyEntityCache.removeResult(BillTestTargetImpl.class, billTestTarget);
+    }
+
+
+    @Override
+    public void clearCache(List<BillTestTarget> billTestTargets)
+    {
+        for (BillTestTarget billTestTarget : billTestTargets)
+        {
+            dummyEntityCache.removeResult(BillTestTargetImpl.class, billTestTarget);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(BillTestTargetImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(BillTestTargetImpl.class, primaryKey);
+        }
+    }
+
+
+    protected void cacheUniqueFindersCache(BillTestTargetModelImpl billTestTargetModelImpl)
+    {
+        Object[] args = new Object[]{billTestTargetModelImpl.getBillTestTargetName()};
+        dummyFinderCache.putResult(_finderPathCountByBillTestTargetByTargetName, args, Long.valueOf(1));
+        dummyFinderCache.putResult(_finderPathFetchByBillTestTargetByTargetName, args, billTestTargetModelImpl);
+    }
+
+
+    /**
+     * Creates a new bill test target with the primary key. Does not add the bill test
+     * target to the database.
+     *
+     * @param billTestTargetIndex the primary key for the new bill test target
+     * @return the new bill test target
+     */
+    @Override
+    public BillTestTarget create(long billTestTargetIndex)
+    {
+        BillTestTarget billTestTarget = new BillTestTargetImpl();
+        billTestTarget.setNew(true);
+        billTestTarget.setPrimaryKey(billTestTargetIndex);
+        return billTestTarget;
+    }
+
+
+    /**
+     * Removes the bill test target with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param billTestTargetIndex the primary key of the bill test target
+     * @return the bill test target that was removed
+     * @throws NoSuchBillTestTargetException if a bill test target with the primary key
+     *             could not be found
+     */
+    @Override
+    public BillTestTarget remove(long billTestTargetIndex) throws NoSuchBillTestTargetException
+    {
+        return remove((Serializable) billTestTargetIndex);
+    }
+
+
+    /**
+     * Removes the bill test target with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the bill test target
+     * @return the bill test target that was removed
+     * @throws NoSuchBillTestTargetException if a bill test target with the primary key
+     *             could not be found
+     */
+    @Override
+    public BillTestTarget remove(Serializable primaryKey) throws NoSuchBillTestTargetException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            BillTestTarget billTestTarget = (BillTestTarget) session.get(BillTestTargetImpl.class, primaryKey);
+            if (billTestTarget == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchBillTestTargetException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(billTestTarget);
+        }
+        catch (NoSuchBillTestTargetException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected BillTestTarget removeImpl(BillTestTarget billTestTarget)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(billTestTarget))
+            {
+                billTestTarget = (BillTestTarget) session.get(BillTestTargetImpl.class, billTestTarget.getPrimaryKeyObj());
+            }
+            if (billTestTarget != null)
+            {
+                session.delete(billTestTarget);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (billTestTarget != null)
+        {
+            clearCache(billTestTarget);
+        }
+        return billTestTarget;
+    }
+
+
+    @Override
+    public BillTestTarget updateImpl(BillTestTarget billTestTarget)
+    {
+        boolean isNew = billTestTarget.isNew();
+        if (!(billTestTarget instanceof BillTestTargetModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(billTestTarget.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(billTestTarget);
+                throw new IllegalArgumentException("Implement ModelWrapper in billTestTarget proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom BillTestTarget implementation " + billTestTarget.getClass());
+        }
+        BillTestTargetModelImpl billTestTargetModelImpl = (BillTestTargetModelImpl) billTestTarget;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(billTestTarget);
+            }
+            else
+            {
+                billTestTarget = (BillTestTarget) session.merge(billTestTarget);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(BillTestTargetImpl.class, billTestTargetModelImpl, false, true);
+        cacheUniqueFindersCache(billTestTargetModelImpl);
+        if (isNew)
+        {
+            billTestTarget.setNew(false);
+        }
+        billTestTarget.resetOriginalValues();
+        return billTestTarget;
+    }
+
+
+    /**
+     * Returns the bill test target with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the bill test target
+     * @return the bill test target
+     * @throws NoSuchBillTestTargetException if a bill test target with the primary key
+     *             could not be found
+     */
+    @Override
+    public BillTestTarget findByPrimaryKey(Serializable primaryKey) throws NoSuchBillTestTargetException
+    {
+        BillTestTarget billTestTarget = fetchByPrimaryKey(primaryKey);
+        if (billTestTarget == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchBillTestTargetException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return billTestTarget;
+    }
+
+
+    /**
+     * Returns the bill test target with the primary key or throws a
+     * <code>NoSuchBillTestTargetException</code> if it could not be found.
+     *
+     * @param billTestTargetIndex the primary key of the bill test target
+     * @return the bill test target
+     * @throws NoSuchBillTestTargetException if a bill test target with the primary key
+     *             could not be found
+     */
+    @Override
+    public BillTestTarget findByPrimaryKey(long billTestTargetIndex) throws NoSuchBillTestTargetException
+    {
+        return findByPrimaryKey((Serializable) billTestTargetIndex);
+    }
+
+
+    /**
+     * Returns the bill test target with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param billTestTargetIndex the primary key of the bill test target
+     * @return the bill test target, or <code>null</code> if a bill test target with the
+     *         primary key could not be found
+     */
+    @Override
+    public BillTestTarget fetchByPrimaryKey(long billTestTargetIndex)
+    {
+        return fetchByPrimaryKey((Serializable) billTestTargetIndex);
+    }
+
+
+    /**
+     * Returns all the bill test targets.
+     *
+     * @return the bill test targets
+     */
+    @Override
+    public List<BillTestTarget> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the bill test targets.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @return the range of bill test targets
+     */
+    @Override
+    public List<BillTestTarget> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bill test targets.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of bill test targets
+     */
+    @Override
+    public List<BillTestTarget> findAll(int start, int end, OrderByComparator<BillTestTarget> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the bill test targets.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BillTestTargetModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of bill test targets
+     * @param end the upper bound of the range of bill test targets (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of bill test targets
+     */
+    @Override
+    public List<BillTestTarget> findAll(int start, int end, OrderByComparator<BillTestTarget> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<BillTestTarget> list = null;
+        if (useFinderCache)
+        {
+            list = (List<BillTestTarget>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_BILLTESTTARGET);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_BILLTESTTARGET;
+                sql = sql.concat(BillTestTargetModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<BillTestTarget>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the bill test targets from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (BillTestTarget billTestTarget : findAll())
+        {
+            remove(billTestTarget);
+        }
+    }
+
+
+    /**
+     * Returns the number of bill test targets.
+     *
+     * @return the number of bill test targets
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_BILLTESTTARGET);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "billTestTargetIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_BILLTESTTARGET;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return BillTestTargetModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the bill test target persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new BillTestTargetModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathFetchByBillTestTargetByTargetName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByBillTestTargetByTargetName",
+                new String[]{String.class.getName()}, new String[]{"billTestTargetName"}, true);
+        _finderPathCountByBillTestTargetByTargetName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByBillTestTargetByTargetName",
+                new String[]{String.class.getName()}, new String[]{"billTestTargetName"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(BillTestTargetImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_BILLTESTTARGET = "SELECT billTestTarget FROM BillTestTarget billTestTarget";
+    private static final String _SQL_SELECT_BILLTESTTARGET_WHERE = "SELECT billTestTarget FROM BillTestTarget billTestTarget WHERE ";
+    private static final String _SQL_COUNT_BILLTESTTARGET = "SELECT COUNT(billTestTarget) FROM BillTestTarget billTestTarget";
+    private static final String _SQL_COUNT_BILLTESTTARGET_WHERE = "SELECT COUNT(billTestTarget) FROM BillTestTarget billTestTarget WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "billTestTarget.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No BillTestTarget exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No BillTestTarget exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(BillTestTargetPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class BillTestTargetModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            BillTestTargetModelImpl billTestTargetModelImpl = (BillTestTargetModelImpl) baseModel;
+            long columnBitmask = billTestTargetModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(billTestTargetModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= billTestTargetModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(billTestTargetModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return BillTestTargetImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return BillTestTargetTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(BillTestTargetModelImpl billTestTargetModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = billTestTargetModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = billTestTargetModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,165 +27,186 @@ import java.util.Map;
  * @see CustomerViewHistoryTab
  * @generated
  */
-public class CustomerViewHistoryTabWrapper
-	extends BaseModelWrapper<CustomerViewHistoryTab>
-	implements CustomerViewHistoryTab, ModelWrapper<CustomerViewHistoryTab> {
+public class CustomerViewHistoryTabWrapper extends BaseModelWrapper<CustomerViewHistoryTab>
+        implements
+            CustomerViewHistoryTab,
+            ModelWrapper<CustomerViewHistoryTab>
+{
 
-	public CustomerViewHistoryTabWrapper(
-		CustomerViewHistoryTab customerViewHistoryTab) {
+    public CustomerViewHistoryTabWrapper(CustomerViewHistoryTab customerViewHistoryTab)
+    {
+        super(customerViewHistoryTab);
+    }
 
-		super(customerViewHistoryTab);
-	}
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("tabIndex", getTabIndex());
+        attributes.put("tabName", getTabName());
+        attributes.put("portletId", getPortletId());
+        attributes.put("cmd", getCmd());
+        return attributes;
+    }
 
-		attributes.put("tabIndex", getTabIndex());
-		attributes.put("tabName", getTabName());
-		attributes.put("portletId", getPortletId());
-		attributes.put("cmd", getCmd());
 
-		return attributes;
-	}
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long tabIndex = (Long) attributes.get("tabIndex");
+        if (tabIndex != null)
+        {
+            setTabIndex(tabIndex);
+        }
+        String tabName = (String) attributes.get("tabName");
+        if (tabName != null)
+        {
+            setTabName(tabName);
+        }
+        String portletId = (String) attributes.get("portletId");
+        if (portletId != null)
+        {
+            setPortletId(portletId);
+        }
+        String cmd = (String) attributes.get("cmd");
+        if (cmd != null)
+        {
+            setCmd(cmd);
+        }
+    }
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long tabIndex = (Long)attributes.get("tabIndex");
 
-		if (tabIndex != null) {
-			setTabIndex(tabIndex);
-		}
+    /**
+     * Returns the cmd of this customer view history tab.
+     *
+     * @return the cmd of this customer view history tab
+     */
+    @Override
+    public String getCmd()
+    {
+        return model.getCmd();
+    }
 
-		String tabName = (String)attributes.get("tabName");
 
-		if (tabName != null) {
-			setTabName(tabName);
-		}
+    /**
+     * Returns the portlet ID of this customer view history tab.
+     *
+     * @return the portlet ID of this customer view history tab
+     */
+    @Override
+    public String getPortletId()
+    {
+        return model.getPortletId();
+    }
 
-		String portletId = (String)attributes.get("portletId");
 
-		if (portletId != null) {
-			setPortletId(portletId);
-		}
+    /**
+     * Returns the primary key of this customer view history tab.
+     *
+     * @return the primary key of this customer view history tab
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		String cmd = (String)attributes.get("cmd");
 
-		if (cmd != null) {
-			setCmd(cmd);
-		}
-	}
+    /**
+     * Returns the tab index of this customer view history tab.
+     *
+     * @return the tab index of this customer view history tab
+     */
+    @Override
+    public long getTabIndex()
+    {
+        return model.getTabIndex();
+    }
 
-	/**
-	 * Returns the cmd of this customer view history tab.
-	 *
-	 * @return the cmd of this customer view history tab
-	 */
-	@Override
-	public String getCmd() {
-		return model.getCmd();
-	}
 
-	/**
-	 * Returns the portlet ID of this customer view history tab.
-	 *
-	 * @return the portlet ID of this customer view history tab
-	 */
-	@Override
-	public String getPortletId() {
-		return model.getPortletId();
-	}
+    /**
+     * Returns the tab name of this customer view history tab.
+     *
+     * @return the tab name of this customer view history tab
+     */
+    @Override
+    public String getTabName()
+    {
+        return model.getTabName();
+    }
 
-	/**
-	 * Returns the primary key of this customer view history tab.
-	 *
-	 * @return the primary key of this customer view history tab
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
 
-	/**
-	 * Returns the tab index of this customer view history tab.
-	 *
-	 * @return the tab index of this customer view history tab
-	 */
-	@Override
-	public long getTabIndex() {
-		return model.getTabIndex();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the tab name of this customer view history tab.
-	 *
-	 * @return the tab name of this customer view history tab
-	 */
-	@Override
-	public String getTabName() {
-		return model.getTabName();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    /**
+     * Sets the cmd of this customer view history tab.
+     *
+     * @param cmd the cmd of this customer view history tab
+     */
+    @Override
+    public void setCmd(String cmd)
+    {
+        model.setCmd(cmd);
+    }
 
-	/**
-	 * Sets the cmd of this customer view history tab.
-	 *
-	 * @param cmd the cmd of this customer view history tab
-	 */
-	@Override
-	public void setCmd(String cmd) {
-		model.setCmd(cmd);
-	}
 
-	/**
-	 * Sets the portlet ID of this customer view history tab.
-	 *
-	 * @param portletId the portlet ID of this customer view history tab
-	 */
-	@Override
-	public void setPortletId(String portletId) {
-		model.setPortletId(portletId);
-	}
+    /**
+     * Sets the portlet ID of this customer view history tab.
+     *
+     * @param portletId the portlet ID of this customer view history tab
+     */
+    @Override
+    public void setPortletId(String portletId)
+    {
+        model.setPortletId(portletId);
+    }
 
-	/**
-	 * Sets the primary key of this customer view history tab.
-	 *
-	 * @param primaryKey the primary key of this customer view history tab
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the tab index of this customer view history tab.
-	 *
-	 * @param tabIndex the tab index of this customer view history tab
-	 */
-	@Override
-	public void setTabIndex(long tabIndex) {
-		model.setTabIndex(tabIndex);
-	}
+    /**
+     * Sets the primary key of this customer view history tab.
+     *
+     * @param primaryKey the primary key of this customer view history tab
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the tab name of this customer view history tab.
-	 *
-	 * @param tabName the tab name of this customer view history tab
-	 */
-	@Override
-	public void setTabName(String tabName) {
-		model.setTabName(tabName);
-	}
 
-	@Override
-	protected CustomerViewHistoryTabWrapper wrap(
-		CustomerViewHistoryTab customerViewHistoryTab) {
+    /**
+     * Sets the tab index of this customer view history tab.
+     *
+     * @param tabIndex the tab index of this customer view history tab
+     */
+    @Override
+    public void setTabIndex(long tabIndex)
+    {
+        model.setTabIndex(tabIndex);
+    }
 
-		return new CustomerViewHistoryTabWrapper(customerViewHistoryTab);
-	}
 
+    /**
+     * Sets the tab name of this customer view history tab.
+     *
+     * @param tabName the tab name of this customer view history tab
+     */
+    @Override
+    public void setTabName(String tabName)
+    {
+        model.setTabName(tabName);
+    }
+
+
+    @Override
+    protected CustomerViewHistoryTabWrapper wrap(CustomerViewHistoryTab customerViewHistoryTab)
+    {
+        return new CustomerViewHistoryTabWrapper(customerViewHistoryTab);
+    }
 }

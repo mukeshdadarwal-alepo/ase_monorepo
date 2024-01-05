@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchRefillHistoryLogException;
@@ -56,6 +53,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the refill history log service.
  *
@@ -67,669 +65,670 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {RefillHistoryLogPersistence.class, BasePersistence.class})
-public class RefillHistoryLogPersistenceImpl
-	extends BasePersistenceImpl<RefillHistoryLog>
-	implements RefillHistoryLogPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>RefillHistoryLogUtil</code> to access the refill history log persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		RefillHistoryLogImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public RefillHistoryLogPersistenceImpl() {
-		setModelClass(RefillHistoryLog.class);
-
-		setModelImplClass(RefillHistoryLogImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(RefillHistoryLogTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the refill history log in the entity cache if it is enabled.
-	 *
-	 * @param refillHistoryLog the refill history log
-	 */
-	@Override
-	public void cacheResult(RefillHistoryLog refillHistoryLog) {
-		dummyEntityCache.putResult(
-			RefillHistoryLogImpl.class, refillHistoryLog.getPrimaryKey(),
-			refillHistoryLog);
-	}
-
-	/**
-	 * Caches the refill history logs in the entity cache if it is enabled.
-	 *
-	 * @param refillHistoryLogs the refill history logs
-	 */
-	@Override
-	public void cacheResult(List<RefillHistoryLog> refillHistoryLogs) {
-		for (RefillHistoryLog refillHistoryLog : refillHistoryLogs) {
-			if (dummyEntityCache.getResult(
-					RefillHistoryLogImpl.class,
-					refillHistoryLog.getPrimaryKey()) == null) {
-
-				cacheResult(refillHistoryLog);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all refill history logs.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(RefillHistoryLogImpl.class);
-
-		dummyFinderCache.clearCache(RefillHistoryLogImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the refill history log.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(RefillHistoryLog refillHistoryLog) {
-		dummyEntityCache.removeResult(
-			RefillHistoryLogImpl.class, refillHistoryLog);
-	}
-
-	@Override
-	public void clearCache(List<RefillHistoryLog> refillHistoryLogs) {
-		for (RefillHistoryLog refillHistoryLog : refillHistoryLogs) {
-			dummyEntityCache.removeResult(
-				RefillHistoryLogImpl.class, refillHistoryLog);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(RefillHistoryLogImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				RefillHistoryLogImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new refill history log with the primary key. Does not add the refill history log to the database.
-	 *
-	 * @param refillhistoryindex the primary key for the new refill history log
-	 * @return the new refill history log
-	 */
-	@Override
-	public RefillHistoryLog create(long refillhistoryindex) {
-		RefillHistoryLog refillHistoryLog = new RefillHistoryLogImpl();
-
-		refillHistoryLog.setNew(true);
-		refillHistoryLog.setPrimaryKey(refillhistoryindex);
-
-		return refillHistoryLog;
-	}
-
-	/**
-	 * Removes the refill history log with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param refillhistoryindex the primary key of the refill history log
-	 * @return the refill history log that was removed
-	 * @throws NoSuchRefillHistoryLogException if a refill history log with the primary key could not be found
-	 */
-	@Override
-	public RefillHistoryLog remove(long refillhistoryindex)
-		throws NoSuchRefillHistoryLogException {
-
-		return remove((Serializable)refillhistoryindex);
-	}
-
-	/**
-	 * Removes the refill history log with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the refill history log
-	 * @return the refill history log that was removed
-	 * @throws NoSuchRefillHistoryLogException if a refill history log with the primary key could not be found
-	 */
-	@Override
-	public RefillHistoryLog remove(Serializable primaryKey)
-		throws NoSuchRefillHistoryLogException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			RefillHistoryLog refillHistoryLog = (RefillHistoryLog)session.get(
-				RefillHistoryLogImpl.class, primaryKey);
-
-			if (refillHistoryLog == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchRefillHistoryLogException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(refillHistoryLog);
-		}
-		catch (NoSuchRefillHistoryLogException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected RefillHistoryLog removeImpl(RefillHistoryLog refillHistoryLog) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(refillHistoryLog)) {
-				refillHistoryLog = (RefillHistoryLog)session.get(
-					RefillHistoryLogImpl.class,
-					refillHistoryLog.getPrimaryKeyObj());
-			}
-
-			if (refillHistoryLog != null) {
-				session.delete(refillHistoryLog);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (refillHistoryLog != null) {
-			clearCache(refillHistoryLog);
-		}
-
-		return refillHistoryLog;
-	}
-
-	@Override
-	public RefillHistoryLog updateImpl(RefillHistoryLog refillHistoryLog) {
-		boolean isNew = refillHistoryLog.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(refillHistoryLog);
-			}
-			else {
-				refillHistoryLog = (RefillHistoryLog)session.merge(
-					refillHistoryLog);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			RefillHistoryLogImpl.class, refillHistoryLog, false, true);
-
-		if (isNew) {
-			refillHistoryLog.setNew(false);
-		}
-
-		refillHistoryLog.resetOriginalValues();
-
-		return refillHistoryLog;
-	}
-
-	/**
-	 * Returns the refill history log with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the refill history log
-	 * @return the refill history log
-	 * @throws NoSuchRefillHistoryLogException if a refill history log with the primary key could not be found
-	 */
-	@Override
-	public RefillHistoryLog findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchRefillHistoryLogException {
-
-		RefillHistoryLog refillHistoryLog = fetchByPrimaryKey(primaryKey);
-
-		if (refillHistoryLog == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchRefillHistoryLogException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return refillHistoryLog;
-	}
-
-	/**
-	 * Returns the refill history log with the primary key or throws a <code>NoSuchRefillHistoryLogException</code> if it could not be found.
-	 *
-	 * @param refillhistoryindex the primary key of the refill history log
-	 * @return the refill history log
-	 * @throws NoSuchRefillHistoryLogException if a refill history log with the primary key could not be found
-	 */
-	@Override
-	public RefillHistoryLog findByPrimaryKey(long refillhistoryindex)
-		throws NoSuchRefillHistoryLogException {
-
-		return findByPrimaryKey((Serializable)refillhistoryindex);
-	}
-
-	/**
-	 * Returns the refill history log with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param refillhistoryindex the primary key of the refill history log
-	 * @return the refill history log, or <code>null</code> if a refill history log with the primary key could not be found
-	 */
-	@Override
-	public RefillHistoryLog fetchByPrimaryKey(long refillhistoryindex) {
-		return fetchByPrimaryKey((Serializable)refillhistoryindex);
-	}
-
-	/**
-	 * Returns all the refill history logs.
-	 *
-	 * @return the refill history logs
-	 */
-	@Override
-	public List<RefillHistoryLog> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the refill history logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of refill history logs
-	 * @param end the upper bound of the range of refill history logs (not inclusive)
-	 * @return the range of refill history logs
-	 */
-	@Override
-	public List<RefillHistoryLog> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the refill history logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of refill history logs
-	 * @param end the upper bound of the range of refill history logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of refill history logs
-	 */
-	@Override
-	public List<RefillHistoryLog> findAll(
-		int start, int end,
-		OrderByComparator<RefillHistoryLog> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the refill history logs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of refill history logs
-	 * @param end the upper bound of the range of refill history logs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of refill history logs
-	 */
-	@Override
-	public List<RefillHistoryLog> findAll(
-		int start, int end,
-		OrderByComparator<RefillHistoryLog> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<RefillHistoryLog> list = null;
-
-		if (useFinderCache) {
-			list = (List<RefillHistoryLog>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_REFILLHISTORYLOG);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_REFILLHISTORYLOG;
-
-				sql = sql.concat(RefillHistoryLogModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<RefillHistoryLog>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the refill history logs from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (RefillHistoryLog refillHistoryLog : findAll()) {
-			remove(refillHistoryLog);
-		}
-	}
-
-	/**
-	 * Returns the number of refill history logs.
-	 *
-	 * @return the number of refill history logs
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_REFILLHISTORYLOG);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "refillhistoryindex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_REFILLHISTORYLOG;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return RefillHistoryLogModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the refill history log persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new RefillHistoryLogModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(RefillHistoryLogImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_REFILLHISTORYLOG =
-		"SELECT refillHistoryLog FROM RefillHistoryLog refillHistoryLog";
-
-	private static final String _SQL_COUNT_REFILLHISTORYLOG =
-		"SELECT COUNT(refillHistoryLog) FROM RefillHistoryLog refillHistoryLog";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "refillHistoryLog.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No RefillHistoryLog exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		RefillHistoryLogPersistenceImpl.class);
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class RefillHistoryLogModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			RefillHistoryLogModelImpl refillHistoryLogModelImpl =
-				(RefillHistoryLogModelImpl)baseModel;
-
-			long columnBitmask = refillHistoryLogModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					refillHistoryLogModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						refillHistoryLogModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					refillHistoryLogModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return RefillHistoryLogImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return RefillHistoryLogTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			RefillHistoryLogModelImpl refillHistoryLogModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						refillHistoryLogModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = refillHistoryLogModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class RefillHistoryLogPersistenceImpl extends BasePersistenceImpl<RefillHistoryLog> implements RefillHistoryLogPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>RefillHistoryLogUtil</code> to access the refill history log persistence.
+     * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = RefillHistoryLogImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public RefillHistoryLogPersistenceImpl()
+    {
+        setModelClass(RefillHistoryLog.class);
+        setModelImplClass(RefillHistoryLogImpl.class);
+        setModelPKClass(long.class);
+        setTable(RefillHistoryLogTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the refill history log in the entity cache if it is enabled.
+     *
+     * @param refillHistoryLog the refill history log
+     */
+    @Override
+    public void cacheResult(RefillHistoryLog refillHistoryLog)
+    {
+        dummyEntityCache.putResult(RefillHistoryLogImpl.class, refillHistoryLog.getPrimaryKey(), refillHistoryLog);
+    }
+
+
+    /**
+     * Caches the refill history logs in the entity cache if it is enabled.
+     *
+     * @param refillHistoryLogs the refill history logs
+     */
+    @Override
+    public void cacheResult(List<RefillHistoryLog> refillHistoryLogs)
+    {
+        for (RefillHistoryLog refillHistoryLog : refillHistoryLogs)
+        {
+            if (dummyEntityCache.getResult(RefillHistoryLogImpl.class, refillHistoryLog.getPrimaryKey()) == null)
+            {
+                cacheResult(refillHistoryLog);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all refill history logs.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(RefillHistoryLogImpl.class);
+        dummyFinderCache.clearCache(RefillHistoryLogImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the refill history log.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(RefillHistoryLog refillHistoryLog)
+    {
+        dummyEntityCache.removeResult(RefillHistoryLogImpl.class, refillHistoryLog);
+    }
+
+
+    @Override
+    public void clearCache(List<RefillHistoryLog> refillHistoryLogs)
+    {
+        for (RefillHistoryLog refillHistoryLog : refillHistoryLogs)
+        {
+            dummyEntityCache.removeResult(RefillHistoryLogImpl.class, refillHistoryLog);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(RefillHistoryLogImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(RefillHistoryLogImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new refill history log with the primary key. Does not add the refill
+     * history log to the database.
+     *
+     * @param refillhistoryindex the primary key for the new refill history log
+     * @return the new refill history log
+     */
+    @Override
+    public RefillHistoryLog create(long refillhistoryindex)
+    {
+        RefillHistoryLog refillHistoryLog = new RefillHistoryLogImpl();
+        refillHistoryLog.setNew(true);
+        refillHistoryLog.setPrimaryKey(refillhistoryindex);
+        return refillHistoryLog;
+    }
+
+
+    /**
+     * Removes the refill history log with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param refillhistoryindex the primary key of the refill history log
+     * @return the refill history log that was removed
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    @Override
+    public RefillHistoryLog remove(long refillhistoryindex) throws NoSuchRefillHistoryLogException
+    {
+        return remove((Serializable) refillhistoryindex);
+    }
+
+
+    /**
+     * Removes the refill history log with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the refill history log
+     * @return the refill history log that was removed
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    @Override
+    public RefillHistoryLog remove(Serializable primaryKey) throws NoSuchRefillHistoryLogException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            RefillHistoryLog refillHistoryLog = (RefillHistoryLog) session.get(RefillHistoryLogImpl.class, primaryKey);
+            if (refillHistoryLog == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchRefillHistoryLogException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(refillHistoryLog);
+        }
+        catch (NoSuchRefillHistoryLogException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected RefillHistoryLog removeImpl(RefillHistoryLog refillHistoryLog)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(refillHistoryLog))
+            {
+                refillHistoryLog = (RefillHistoryLog) session.get(RefillHistoryLogImpl.class, refillHistoryLog.getPrimaryKeyObj());
+            }
+            if (refillHistoryLog != null)
+            {
+                session.delete(refillHistoryLog);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (refillHistoryLog != null)
+        {
+            clearCache(refillHistoryLog);
+        }
+        return refillHistoryLog;
+    }
+
+
+    @Override
+    public RefillHistoryLog updateImpl(RefillHistoryLog refillHistoryLog)
+    {
+        boolean isNew = refillHistoryLog.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(refillHistoryLog);
+            }
+            else
+            {
+                refillHistoryLog = (RefillHistoryLog) session.merge(refillHistoryLog);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(RefillHistoryLogImpl.class, refillHistoryLog, false, true);
+        if (isNew)
+        {
+            refillHistoryLog.setNew(false);
+        }
+        refillHistoryLog.resetOriginalValues();
+        return refillHistoryLog;
+    }
+
+
+    /**
+     * Returns the refill history log with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the refill history log
+     * @return the refill history log
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    @Override
+    public RefillHistoryLog findByPrimaryKey(Serializable primaryKey) throws NoSuchRefillHistoryLogException
+    {
+        RefillHistoryLog refillHistoryLog = fetchByPrimaryKey(primaryKey);
+        if (refillHistoryLog == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchRefillHistoryLogException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return refillHistoryLog;
+    }
+
+
+    /**
+     * Returns the refill history log with the primary key or throws a
+     * <code>NoSuchRefillHistoryLogException</code> if it could not be found.
+     *
+     * @param refillhistoryindex the primary key of the refill history log
+     * @return the refill history log
+     * @throws NoSuchRefillHistoryLogException if a refill history log with the primary
+     *             key could not be found
+     */
+    @Override
+    public RefillHistoryLog findByPrimaryKey(long refillhistoryindex) throws NoSuchRefillHistoryLogException
+    {
+        return findByPrimaryKey((Serializable) refillhistoryindex);
+    }
+
+
+    /**
+     * Returns the refill history log with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param refillhistoryindex the primary key of the refill history log
+     * @return the refill history log, or <code>null</code> if a refill history log with
+     *         the primary key could not be found
+     */
+    @Override
+    public RefillHistoryLog fetchByPrimaryKey(long refillhistoryindex)
+    {
+        return fetchByPrimaryKey((Serializable) refillhistoryindex);
+    }
+
+
+    /**
+     * Returns all the refill history logs.
+     *
+     * @return the refill history logs
+     */
+    @Override
+    public List<RefillHistoryLog> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the refill history logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @return the range of refill history logs
+     */
+    @Override
+    public List<RefillHistoryLog> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the refill history logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of refill history logs
+     */
+    @Override
+    public List<RefillHistoryLog> findAll(int start, int end, OrderByComparator<RefillHistoryLog> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the refill history logs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>RefillHistoryLogModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of refill history logs
+     * @param end the upper bound of the range of refill history logs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of refill history logs
+     */
+    @Override
+    public List<RefillHistoryLog> findAll(int start, int end, OrderByComparator<RefillHistoryLog> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<RefillHistoryLog> list = null;
+        if (useFinderCache)
+        {
+            list = (List<RefillHistoryLog>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_REFILLHISTORYLOG);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_REFILLHISTORYLOG;
+                sql = sql.concat(RefillHistoryLogModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<RefillHistoryLog>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the refill history logs from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (RefillHistoryLog refillHistoryLog : findAll())
+        {
+            remove(refillHistoryLog);
+        }
+    }
+
+
+    /**
+     * Returns the number of refill history logs.
+     *
+     * @return the number of refill history logs
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_REFILLHISTORYLOG);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "refillhistoryindex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_REFILLHISTORYLOG;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return RefillHistoryLogModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the refill history log persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new RefillHistoryLogModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(RefillHistoryLogImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_REFILLHISTORYLOG = "SELECT refillHistoryLog FROM RefillHistoryLog refillHistoryLog";
+    private static final String _SQL_COUNT_REFILLHISTORYLOG = "SELECT COUNT(refillHistoryLog) FROM RefillHistoryLog refillHistoryLog";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "refillHistoryLog.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No RefillHistoryLog exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(RefillHistoryLogPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class RefillHistoryLogModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            RefillHistoryLogModelImpl refillHistoryLogModelImpl = (RefillHistoryLogModelImpl) baseModel;
+            long columnBitmask = refillHistoryLogModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(refillHistoryLogModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= refillHistoryLogModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(refillHistoryLogModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return RefillHistoryLogImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return RefillHistoryLogTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(RefillHistoryLogModelImpl refillHistoryLogModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = refillHistoryLogModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = refillHistoryLogModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }
