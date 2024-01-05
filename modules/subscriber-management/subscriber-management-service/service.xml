@@ -45,7 +45,7 @@
 
 	<entity name="SubscriberDetail" table="userdetails"
 		local-service="true" cache-enabled="false">
-		<column name="userIndex" type="Long" primary="true" db-name="UserIndex" />
+		<column name="userIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="firstName" type="String" db-name="Firstname" />
 		<column name="middleName" type="String" db-name="MiddleName" />
 		<column name="lastName" type="String" db-name="LastName" />
@@ -161,7 +161,7 @@
 	</entity>
 	<entity name="Subscriber" table="users" local-service="true"
 		cache-enabled="false">
-		<column name="subscriberIndex" type="Long" primary="true" db-name="UserIndex" />
+		<column name="subscriberIndex" type="long" primary="true" db-name="UserIndex" />
 		<column name="subscriberId" type="String" db-name="UserId" />
 		<column name="location" type="String" db-name="Location" />
 		<column name="encryptedPassword" type="String" db-name="Password" convert-null="false" />
@@ -249,7 +249,7 @@
 	</entity>
 	<entity name="ServicesTransactions" table="servicestransactions"
 		local-service="true" cache-enabled="false">
-		<column name="serviceTransactionIndex" type="Long" primary="true" db-name="ServiceTransactionIndex" />
+		<column name="serviceTransactionIndex" type="long" primary="true" db-name="ServiceTransactionIndex" />
 		<column name="serviceIndex" type="int" db-name="ServiceIndex" />
 		<column name="userIndex" type="long" db-name="userIndex" />
 		<column name="servicePurchaseDate" type="Date" db-name="ServicePurchaseDate" />
@@ -445,7 +445,7 @@
 	<!-- Dunning -->
 	<entity name="DunningNotificationLogs" table="dunningnotificationlogs"
 		local-service="true" cache-enabled="false">
-		<column name="notificationLogIndex" type="Long" primary="true"
+		<column name="notificationLogIndex" type="long" primary="true"
 			db-name="notificationLogIndex" />
 		<column name="userIndex" type="int" db-name="userIndex" />
 		<column name="hotLineStatus" type="int" db-name="hotLineStatus" />
@@ -456,7 +456,7 @@
 	<!-- Bank audit-trails -->
 	<entity name="UserBankLog" table="userbanklog" local-service="true"
 		cache-enabled="false" remote-service="true">
-		<column name="userBanklogIndex" type="Long" primary="true"
+		<column name="userBanklogIndex" type="long" primary="true"
 			db-name="UserBanklogIndex" />
 		<column name="createDate" type="Date" db-name="CreateDate" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
@@ -469,7 +469,7 @@
 	</entity>
 	<entity name="UserPromotion" table="userPromotion"
 		local-service="true" cache-enabled="false">
-		<column name="userPromotionIndex" type="Long" primary="true"
+		<column name="userPromotionIndex" type="long" primary="true"
 			db-name="UserPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
 		<column name="promotionOfferedDate" type="Date" db-name="PromotionOfferedDate" />
@@ -481,7 +481,7 @@
 	<!-- Campaign-Management -->
 	<entity name="ManualPromotion" table="manualPromotion"
 		local-service="true" cache-enabled="false">
-		<column name="manualPromotionIndex" type="Long" primary="true"
+		<column name="manualPromotionIndex" type="long" primary="true"
 			db-name="ManualPromotionIndex" />
 		<column name="userIndex" type="int" db-name="UserIndex" />
 		<column name="promotionalOfferIndex" type="int"
@@ -495,7 +495,7 @@
 	<!--subscriber banks -->
 	<entity name="BankInstances" table="bankinstances" cache-enabled="false"
 		local-service="true">
-		<column name="bankInstanceIndex" type="Long" primary="true" />
+		<column name="bankInstanceIndex" type="long" primary="true" />
 		<column name="subscriptionIndex" type="long" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
 		<column name="crmSystemId" type="String" />
@@ -569,7 +569,7 @@
 	
 	<entity name="ServiceTransactionsBankMapping" table="serviceTransactionBankMapping"
 		local-service="true" cache-enabled="false">
-		<column name="serviceTransactionBankIndex" type="Long" primary="true" />
+		<column name="serviceTransactionBankIndex" type="long" primary="true" />
 		<column name="serviceTransactionIndex" type="Long" />
 		<column name="bankInstanceIndex" type="Long" />
 		
@@ -590,7 +590,7 @@
 	
 	<entity name="CreditTransferHistory" table="creditTransferHistory"
 		local-service="true" cache-enabled="false">
-		<column name="historyIndex" type="Long" primary="true" />
+		<column name="historyIndex" type="long" primary="true" />
 		<column name="sourceSubscriberIndex" type="Long" />
 		<column name="destSubscriberIndex" type="Long" />
 		<column name="transferFee" type="Double" />
@@ -605,7 +605,7 @@
 	</entity>
 	
 	<entity name="RewardPointsStatement" table="rewardPointsStatement" local-service="true" cache-enabled="false">
-		<column name="historyIndex" type="Long" primary="true" />
+		<column name="historyIndex" type="long" primary="true" />
 		<column name="subscriberIndex" type="Long" />
 		<column name="transactionValue" type="Long" />
 		<column name="transactionType" type="String" />
@@ -619,7 +619,7 @@
 	</entity>
 	
 	<entity name="CreditLineStatement" table="creditLineStatements" local-service="true" cache-enabled="false">
-	  <column name="statementIndex" type="Long" db-name="StatementIndex" primary="true"/>
+	  <column name="statementIndex" type="long" db-name="StatementIndex" primary="true"/>
 	  <column name="bankInstanceIndex" type="Long" db-name="BankInstanceIndex"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
 	  <column name="creditLine" type="double" db-name="creditLine"/>
@@ -636,7 +636,7 @@
 	
 	<entity name="BillingAllowancePromotion" table="BillingAllowancePromotion" 
 	 local-service="true" cache-enabled="false">
-	  <column name="promotionIndex" type="Long" db-name="PromotionIndex" primary="true"/>
+	  <column name="promotionIndex" type="long" db-name="PromotionIndex" primary="true"/>
 	  <column name="subscriberIndex" type="Long" db-name="SubscriberIndex"/>
 	  <column name="offerId" type="String" db-name="OfferId"/>
 	  <column name="promotionDate"  type="Date" db-name="PromotionDate"/>
