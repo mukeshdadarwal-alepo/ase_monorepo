@@ -1,7 +1,6 @@
 <jsp:directive. include file="../init.jsp" />
 
 
-
 <alepo-datatable:datatable tableIdentifier="oTableBillingLogs"	
 	datatableColumns="
 		table.billingAllowancePromotion.promotionIndex,
@@ -18,9 +17,6 @@
 	queryId="billingAllowancePromotion.list" 	
 	languageKeyPrefix="BILLINGALLOWANCEPROMOTION"
 	entityClass="<%=BillingAllowancePromotion.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0"  
 	addVisible="false" 

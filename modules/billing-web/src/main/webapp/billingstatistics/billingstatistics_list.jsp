@@ -2,9 +2,7 @@
 
 <jsp:directive.include file="../init.jsp" />
 
-
 <%
-	actionURL.setParameter("mvcPath", "/ase/billingstatistics_action");
 	actionURL.setParameter("ENTITY",BillingStatistics.class.getName());
 	renderURL.setParameter("mvcPath", "/ase/billingstatistics_action");
 	renderURL.setParameter("recId", "replaceRecId");
@@ -24,9 +22,9 @@
 		datatableColumns="
         table.billingstatistics.billingstatisticsindex,
         table.billingstatistics.actiondate,
-				table.billingstatistics.starttime,
-				table.billingstatistics.endtime,
-				table.billingstatistics.status,
+		table.billingstatistics.starttime,
+		table.billingstatistics.endtime,
+		table.billingstatistics.status,
         table.billingstatistics.totalnoofuserspicked,
         table.billingstatistics.totalnoofusersprocessed,
         table.billingstatistics.noofusersfailed,
@@ -34,15 +32,13 @@
         table.billingstatistics.noofinvoices,
         table.billingstatistics.duration" 
 		searchColumns="
-				[d]table.billingstatistics.actiondate,
-        table.billingstatistics.status"
+			[d]table.billingstatistics.actiondate,
+        	table.billingstatistics.status"
      
 		queryId="BillingStatistics.list" 
 		entityClass="<%=BillingStatistics.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
-    hidddenColumnsIndex="0"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+    	hidddenColumnsIndex="0"
 		deleteVisible="false" 
 		addVisible="false"	
 		languageKeyPrefix="BILLINGSTATISTICS"
