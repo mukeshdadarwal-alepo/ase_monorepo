@@ -1,0 +1,8 @@
+Bundle-Name: Alepo Subscriber Activity
+Bundle-SymbolicName: com.alepo.se.crm.subscriber.activity
+Bundle-Version: 12.2.1
+Revision: HEAD
+Branch: main
+Export-Package: com.alepo.se.crm.subscriber.activity*
+-liferay-aggregate-resource-bundles:\
+	com.alepo.se.language
