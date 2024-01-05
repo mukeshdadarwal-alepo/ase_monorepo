@@ -1,0 +1,95 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.service.cancel;
+
+import java.util.List;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.constants.ServiceState;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.service.facade.ServiceFacade;
+import com.alepo.product.ase.model.ServicesTransactions;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class CancelSubscriptionProcessor is used to cancel the services associated with a
+ * subscription of the subscriber. If the Subscription Type is not configured in the
+ * ConfigKey SubscriptionTagsForActivationWorkFlow then it will cancel the service real
+ * time on SE , otherwise the request will be forwarded to external system like OMS
+ * through provisioning.
+ */
+public class CancelSubscriptionProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new cancel service processor.
+     * 
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public CancelSubscriptionProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        ServiceFacade servicefacade = ServiceFacade.getInstance(ctx.getOperationCode());
+        try
+        {
+            String subscriptionType = ctx.getStringValue("subscriptionType");
+            long subscriptionIdentifierIndex = GetterUtil.getLong(ctx.getStringValue("subscriptionIdentifierIndex"));
+            if (servicefacade.isExternalActivationRequired(subscriptionType) && ctx.isInternal())
+            {
+                List<ServicesTransactions> servicesTransactionList = ServicesTransactionsLocalServiceUtil
+                        .getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, ServiceState.ACTIVE.getIntValue());
+                for (ServicesTransactions servicesTransaction : servicesTransactionList)
+                {
+                    servicefacade.initiateExternalProvisioning(servicesTransaction, null, ctx);
+                }
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_REQUEST_INITIATED_TO_OMS);
+            }
+            else
+            {
+                servicefacade.cancelSubscriberService(ctx);
+                response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+            }
+        }
+        catch (AlepoRollBackException e)
+        {
+            logger_.trace(e);
+            response.setStatus(operation, e);
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());
+        }
+        return response;
+    }
+}

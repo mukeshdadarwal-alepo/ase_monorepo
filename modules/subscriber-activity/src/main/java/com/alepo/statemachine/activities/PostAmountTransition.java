@@ -3,29 +3,48 @@
  */
 package com.alepo.statemachine.activities;
 
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.billing.constants.BillingErrorKeys;
-import com.alepo.se.crm.billing.model.Payments;
-import com.alepo.se.crm.billing.service.BillingTransactionsLocalServiceUtil;
-import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
-import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.constants.SubscriberEvents;
-import com.alepo.se.crm.subscriber.constants.SubscriberState;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.utils.constants.BasicErrorCodes;
-import com.alepo.se.workflow.utils.UIHelper;
+import java.text.DecimalFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
+
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.collections.MapUtils;
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.constants.SubscriberEvents;
+import com.alepo.constants.SubscriberState;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.processor.utils.PostAmountHelper;
+import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.product.ase.model.BankInstances;
+import com.alepo.product.ase.model.Bills;
+import com.alepo.product.ase.model.CreditLineStatement;
+import com.alepo.product.ase.model.Payments;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.impl.PaymentsImpl;
+import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
+import com.alepo.product.ase.service.BillsLocalServiceUtil;
+import com.alepo.product.ase.service.CreditLineStatementLocalServiceUtil;
+import com.alepo.product.ase.service.CurrencyExchangeRatesLocalServiceUtil;
+import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.stateful.Guard;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
+import com.alepo.utils.UIHelper;
+import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-
-import org.apache.commons.lang.StringUtils;
+import com.liferay.portal.kernel.util.StringPool;
 
 
 // TODO: Auto-generated Javadoc
@@ -35,6 +54,11 @@ import org.apache.commons.lang.StringUtils;
  */
 public class PostAmountTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
+
+    private static Log logger = LogFactoryUtil.getLog(PostAmountTransition.class);
+    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+    protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
+
 
     /*
      * (non-Javadoc)
@@ -47,65 +71,207 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
     public void process(Subscriber subscriber, SubscriberState sourceState, SubscriberState finalState, SubscriberEvents e, StateFullContext ctx)
             throws Exception
     {
-        if ((ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getValue("invoiceNumber").toString()))
-                && (ctx.containsKey("amount") && GetterUtil.getDouble((String) ctx.getValue("amount")) > 0))
+        boolean isPrepaidUser = false;
+        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+        payment.setUserIndex(subscriber.getSubscriberIndex().intValue());
+        if (subscriber.isIsAffiliate())
         {
-            throw new AlepoRollBackException(BillingErrorKeys.KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER);
+            isPrepaidUser = true;
         }
-        validateMandatoryParameters(ctx);
-        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
-        payment.setUserIndex((int) subscriber.getSubscriberIndex());
+        else
+        {
+            isPrepaidUser = subscriber.isPrepaid();
+        }
+        long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
+        payment.setPrimaryKey(pKey);
+        String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", StringPool.BLANK);
+        String paymentCurrency = (String) ctx.getValue("paymentCurrency", defaultCurrency);
+        JSONObject convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrency(payment.getAmount(), paymentCurrency);
+        double amount = 0d;
+        String transactionType = ctx.getValue("transactionType").toString();
         if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getValue("invoiceNumber").toString()))
         {
             Long invoiceNumber = Long.parseLong(ctx.getValue("invoiceNumber").toString());
+            boolean partialInvoicePayment = false;
+            double partialInvoiceAmount = 0d;
+            if (ctx.containsKey("partialInvoiceAmount") && StringUtils.isNotBlank(ctx.getValue("partialInvoiceAmount").toString()))
+            {
+                partialInvoicePayment = true;
+                partialInvoiceAmount = Double.parseDouble(ctx.getStringValue("partialInvoiceAmount"));
+            }
             payment = PaymentsLocalServiceUtil.postPaymentByInvoice(payment, invoiceNumber, ctx.getUser().getScreenName(),
-                    GetterUtil.getString((String) ctx.getValue("description")), ctx.getValue("transactionType").toString());
+                    GetterUtil.getString((String) ctx.getValue("description")), transactionType, paymentCurrency, partialInvoicePayment,
+                    partialInvoiceAmount);
+            Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, payment.getUserIndex());
+            amount = partialInvoicePayment ? partialInvoiceAmount : bill.getTotal();
         }
         else
         {
-            String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
-            String paymentCurrency = (String) ctx.getValue("paymentCurrency", defaultCurrency);
             // convert currency value...
-            JSONObject convertCurrency = CurrencyExchangeRatesLocalServiceUtil.convertCurrency(payment.getAmount(), paymentCurrency);
             JSONObject convertTransactionFee = CurrencyExchangeRatesLocalServiceUtil
                     .convertCurrency(GetterUtil.getFloat(String.valueOf(ctx.getValue("transactionFee"))), paymentCurrency);
-            float amountToPost = Float.valueOf(convertCurrency.getString("totalAmountToPost"));
-            float transactionFee = Float.valueOf(convertTransactionFee.getString("totalAmountToPost"));
-            if (ctx.getUser().getScreenName().equalsIgnoreCase("wsrc") && transactionFee != 0)
+            double amountToPost = Double.valueOf(convertCurrency.getString("totalForeignCurrencyCharge"));
+            double transactionFee = Double.valueOf(convertTransactionFee.getString("totalAmountToPost"));
+            float exchangeRate = Float.valueOf(convertCurrency.getString("exchangeRate"));
+            logger.debug("Exchange Rate : " + exchangeRate);
+            boolean isAgingFeatureEnabled = false;
+            Map<String, Double> allocateedInvoiceAmountMap = null;
+            amount = Double.valueOf(convertCurrency.getString("totalAmountToPost"));
+            if (transactionFee != 0)
             {
-                amountToPost = amountToPost - transactionFee;
+                amountToPost -= transactionFee;
                 payment.setTransactionFee(transactionFee);
+                amount -= transactionFee;
             }
+            amountToPost = GetterUtil.getDouble(decimalFormat.format(amountToPost));
+            amount = GetterUtil.getDouble(decimalFormat.format(amount));
             payment.setAmount(amountToPost);
-            payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(),
-                    GetterUtil.getString((String) ctx.getValue("description")), null, ctx.getValue("transactionType").toString());
+            payment.setPaymentCurrency(paymentCurrency);
+            payment.setPaymentCurrencyRate(exchangeRate);
+            if (transactionType.equalsIgnoreCase("Credit"))
+            {
+                logger.info("Cyclic user found. Get all unpaied invoices.");
+                isAgingFeatureEnabled = GetterUtil
+                        .getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", StringPool.BLANK), false);
+                allocateedInvoiceAmountMap = PostAmountHelper.getInstance().getAllocatedInvoiceAmountList(amount, subscriber);
+            }
+            if (!isPrepaidUser && isAgingFeatureEnabled && MapUtils.isNotEmpty(allocateedInvoiceAmountMap))
+            {
+                logger.info("Cyclic user found. Aging is TRUE and Start automatic payment allocation against unpaid invoice");
+                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, ctx.getUser().getScreenName(),
+                        GetterUtil.getString((String) ctx.getValue("description")), transactionType);
+                // amount = payment.getAmount();
+            }
+            else
+            {
+                logger.debug("Regular Payment.");
+                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(),
+                        GetterUtil.getString((String) ctx.getValue("description")), null, transactionType);
+                if (transactionType.equalsIgnoreCase("Debit"))
+                {
+                    double modifiedAmount = PaymentsLocalServiceUtil.settlePostiveUnallocatedPayment(subscriber.getSubscriberIndex(),
+                            payment.getPaymentNumber(), amount);
+                    amount = -amount;
+                    logger.debug("Current Debit Payment amount : " + amount);
+                    logger.debug("modified Amount : " + modifiedAmount);
+                    payment.setUnAllocatedAmount(modifiedAmount * -1);
+                }
+                else if (transactionType.equalsIgnoreCase("credit") && isAgingFeatureEnabled && !isPrepaidUser && amount > 0)
+                {
+                    logger.debug("setting unAllocatedAmount " + amount);
+                    logger.debug("payment : " + payment);
+                    // considers Debit payments...
+                    double modifiedAmount = PaymentsLocalServiceUtil.settleNegativeUnallocatedPayment(subscriber.getSubscriberIndex(),
+                            payment.getPaymentNumber(), amount);
+                    if (modifiedAmount >= 0)
+                    {
+                        payment.setUnAllocatedAmount(modifiedAmount);
+                    }
+                    logger.debug("Current credit Payment amount : " + amount);
+                    logger.debug("modified Amount : " + modifiedAmount);
+                }
+            }
         }
+        logger.debug("Final Amount to Post : " + amount);
         ctx.setValue("paymentNumber", payment.getPaymentNumber());
         // insert in billing transactions
-        BillingTransactionsLocalServiceUtil.addBillingTransaction(payment);
+        // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment);
         // update user payment balance
-        SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, payment.getAmount());
+        if (isPrepaidUser && transactionType.equalsIgnoreCase("Credit"))
+        {
+            CreditLineStatement creditLineStatement = fetchCreditLine(subscriber);
+            if (creditLineStatement != null)
+            {
+                if (!creditLineStatement.getFeeRecovered() && creditLineStatement.getChargeToRecover() >= 0)
+                {
+                    double amountToRecover = creditLineStatement.getChargeToRecover();
+                    logger.info(amountToRecover + " : amountToRecover");
+                    logger.info(amount + " : amount post for recovery");
+                    if (amount < amountToRecover)
+                    {
+                        throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MINIMUM_RECHARGE_FOR_CREDITLINE,
+                                String.valueOf(amountToRecover));
+                    }
+                    else
+                    {
+                        BankInstancesLocalServiceUtil.resetCreditLine(creditLineStatement.getBankInstanceIndex(),
+                                creditLineStatement.getCreditLine());
+                        creditLineStatement.setChargeToRecover(0);
+                        creditLineStatement.setCreditLine(0);
+                        creditLineStatement.setFeeRecovered(true);
+                        creditLineStatement.setReset(true);
+                        CreditLineStatementLocalServiceUtil.updateCreditLineStatement(creditLineStatement);
+                        ctx.setValue("recoveryAmount", amountToRecover);
+                        amount = amount - amountToRecover;
+                    }
+                }
+            }
+        }
+        if (isPrepaidUser)
+        {
+            double balance = 0;
+            List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
+            if (!CollectionUtils.isEmpty(walletBanks))
+            {
+                BankInstances bankInstances = walletBanks.get(0);
+                balance = bankInstances.getBalance();
+            }
+            SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+            originalAttributes.put("Main Wallet Balance", balance);
+            logger.info("old main balance " + balance);
+            ctx.setValue("originalAttributes", originalAttributes);
+        }
+        if (amount != 0)
+        {
+            SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, amount);
+        }
+        double oldUserPaymentBalance = subscriber.getUserPaymentBalance();
+        if (isPrepaidUser)
+        {
+            double balance = 0;
+            double newUserPaymentBalance = subscriber.getUserPaymentBalance();
+            PostAmountHelper.getInstance().addBankAdjustmentToContext(ctx, amount, oldUserPaymentBalance, newUserPaymentBalance);
+            List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
+            if (!CollectionUtils.isEmpty(walletBanks))
+            {
+                BankInstances bankInstances = walletBanks.get(0);
+                balance = bankInstances.getBalance();
+            }
+            SortedMap<String, Object> changedAttributes = new TreeMap<String, Object>();
+            changedAttributes.put("Main Wallet Balance", balance);
+            logger.info("new main balance " + balance);
+            ctx.setValue("changedAttributes", changedAttributes);
+        }
     }
 
 
-    private void validateMandatoryParameters(StateFullContext ctx) throws AlepoRollBackException
+    private CreditLineStatement fetchCreditLine(Subscriber subscriber)
     {
-        if (!ctx.containsKey("amount") && !ctx.containsKey("invoiceNumber"))
+        CreditLineStatement creditLineStatement = null;
+        try
         {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "amount/invoiceNumber");
-        }
-        if (ctx.containsKey("transactionType"))
-        {
-            if (!ctx.getValue("transactionType").toString().equalsIgnoreCase("Debit")
-                    && !ctx.getValue("transactionType").toString().equalsIgnoreCase("Credit"))
+            String allowUpfrontRecoveryFlag = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine",
+                    "AllowUpfrontRecovery");
+            boolean IsAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(allowUpfrontRecoveryFlag, false);
+            if (IsAllowUpfrontRecoveryFlag == true)
             {
-                throw new AlepoRollBackException(BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue("transactionType").toString(), "transactionType");
+                List<Object> listOfActiveCreditLine = CreditLineStatementLocalServiceUtil.getActiveCreditLines(subscriber.getSubscriberIndex());
+                if (!listOfActiveCreditLine.isEmpty())
+                {
+                    Long creditStatementIndex = Long.parseLong(listOfActiveCreditLine.get(0).toString());
+                    creditLineStatement = CreditLineStatementLocalServiceUtil.getCreditLineStatement(creditStatementIndex);
+                }
+            }
+            else
+            {
+                creditLineStatement = CreditLineStatementLocalServiceUtil.getUnrecoveredCreditLine(subscriber.getSubscriberIndex(), false);
             }
         }
-        else
+        catch (SystemException | AlepoRollBackException | PortalException e)
         {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "transactionType");
+            e.printStackTrace();
         }
+        return creditLineStatement;
     }
 
 
@@ -203,7 +369,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             LogFactoryUtil.getLog(this.getClass()).debug("Transition " + allowedFromState + " : " + allowedToState);
             try
             {
-                double subscriberBalance = subscriber.fetchBalance();
+                float subscriberBalance = (float) subscriber.fetchBalance();
                 float amount = GetterUtil.getFloat((String) context.getValue("amount"));
                 if (context.getValue("transactionType").toString().equalsIgnoreCase("Debit"))
                 {

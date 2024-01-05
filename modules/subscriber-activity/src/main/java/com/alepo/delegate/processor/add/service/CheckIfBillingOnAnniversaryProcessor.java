@@ -1,0 +1,78 @@
+/**
+ * 
+ */
+package com.alepo.delegate.processor.add.service;
+
+import static com.alepo.delegate.processor.base.SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.constants.SubscriberState;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.product.ase.model.Subscriber;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+
+
+/**
+ * This processor is used to check allowable state to perform operation.
+ * 
+ * @author alepo
+ * 
+ */
+public class CheckIfBillingOnAnniversaryProcessor extends RequestProcessor
+{
+
+    public CheckIfBillingOnAnniversaryProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        Subscriber subscriber = null;
+        try
+        {
+            if (null != ctx.getValue(Subscriber.class.getName()))
+            {
+                subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+                if((!subscriber.isPrepaid()) && (subscriber.getState().equals(SubscriberState.EXPIRED) || subscriber.getState().equals(SubscriberState.INACTIVE))){
+                    logger_.info("Subscriber is postpaid or expired or inactive, so allowed to perform Manual Renew");
+                }else{
+                    logger_.info("Subscriber prepaid or active, so not allowed to perform Manual Renew");
+                    throw new AlepoRollBackException(OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, "Active - Fixed Date Billing");
+                }
+            }
+        }
+        catch (AlepoRollBackException arException)
+        {
+            logger_.error(arException);
+            response.setStatus(new AlepoCustomException(ctx.getOperationCode(), arException));
+        }
+        catch (PortalException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        catch (SystemException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
+        return response;
+    }
+}

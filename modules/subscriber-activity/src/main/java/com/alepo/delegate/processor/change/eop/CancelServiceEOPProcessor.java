@@ -1,0 +1,63 @@
+package com.alepo.delegate.processor.change.eop;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.service.facade.ServiceFacade;
+import com.alepo.product.ase.model.ServicesTransactions;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.threadlocal.CanceledBankInstancesThreadLocal;
+import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+public class CancelServiceEOPProcessor extends RequestProcessor
+{
+
+    public static final String operationName = "switchProductEOP";
+
+
+    public CancelServiceEOPProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+        try
+        {
+            long serviceTransactionIndex = GetterUtil.getLong(ctx.getValue("serviceTransactionIndex") + "");
+            ServiceFacade serviceface = ServiceFacade.getInstance(ctx.getOperationCode());
+            ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            CanceledInventoriesThreadLocal.setOperationName(operationName);
+            CanceledBankInstancesThreadLocal.setOperationName(operationName);
+            CanceledBankInstancesThreadLocal.createBankInstancesList(GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex"))));
+            serviceface.cancelServiceEOP(ctx, serviceTransaction, ctx.getDateStamp());
+        }
+        catch (SystemException se)
+        {
+            logger_.error(se);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILD_TO_CANCEL_SERVICE_IN_EOP_SWITCH);
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILD_TO_CANCEL_SERVICE_IN_EOP_SWITCH);
+        }
+        catch (AlepoRollBackException e)
+        {
+            logger_.error(e);
+            response.setStatus(operation, e);
+        }
+        return response;
+    }
+}

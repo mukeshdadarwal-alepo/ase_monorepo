@@ -1,0 +1,293 @@
+package com.alepo.delegate.processor.voucher;
+
+import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Set;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.log4j.MDC;
+import org.json.JSONException;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.delegate.context.ContextHelperUtil;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.NoSuchProvisioningTargetsException;
+import com.alepo.product.ase.model.ProvisioningTargets;
+import com.alepo.product.ase.provisioning.helper.ProvisioningHelper;
+import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.utils.UIHelper;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.HttpUtil;
+import com.liferay.portal.kernel.util.StringPool;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class RefillAccountFacade allows to perform refill operations using physical
+ * voucher and offer id on a subscriber's account.
+ */
+public class RefillAccountFacade
+{
+
+    /** The operation. */
+    final private String operation;
+    /** The rest client. */
+    final private AlepoRESTClient restClient;
+    /** The provisioning targets. */
+    final private ProvisioningTargets provisioningTargets;
+    /** The logger_. */
+    protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    /** The recharge with offer url. */
+    final private String rechargeWithOfferURL;
+    /** The recharge with voucher url. */
+    final private String rechargeWithVoucherURL;
+
+
+    /**
+     * Instantiates a new refill account facade.
+     * 
+     * @param operationCode the operation code
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public RefillAccountFacade(String operationCode) throws AlepoCustomException
+    {
+        this.operation = operationCode;
+        try
+        {
+            provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
+            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            rechargeWithVoucherURL = provisioningTargets.getWebServiceEndPoint() + "/subscriber/";
+            rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/";
+            // logger_.debug("Detected the configured rest server." +
+            // provisioningTargets.getWebServiceEndPoint());
+        }
+        catch (SystemException e)
+        {
+            logger_.error("Error occurred while instantiating restclient " + e);
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+        }
+        catch (NoSuchProvisioningTargetsException e)
+        {
+            logger_.error("End point URL is not configured in the provisioning target for restclient is " + e);
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
+        }
+    }
+
+
+    /**
+     * Refills the account using physical voucher.
+     * 
+     * @param ctx the ctx
+     * @return the delegate response
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public DelegateResponse refillWithPhysicalVoucher(DelegateContext ctx) throws AlepoCustomException
+    {
+        addParametersToRestClient(ctx);
+        logger_.info("Data recieved for refill with physical voucher : ");
+        return executeRefillByPhysicalVocuher();
+    }
+
+
+    private void addEmptyVoucherId()
+    {
+        try
+        {
+            Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "cardRecharge");
+            boolean isScratchCardEnabled = Boolean.parseBoolean(configuration.get("scratchCardEnabled"));
+            if (isScratchCardEnabled && "refillAccountByVoucher".equalsIgnoreCase(operation))
+            {
+                restClient.addParameter("voucherId", StringPool.BLANK);
+            }
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+        }
+    }
+
+
+    /**
+     * Executes the refill using physical voucher.
+     * 
+     * @return the delegate response
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private DelegateResponse executeRefillByPhysicalVocuher() throws AlepoCustomException
+    {
+        DelegateResponse response = new DelegateResponse();
+        RestResponse restResponse = restClient.post(rechargeWithVoucherURL + restClient.getParameter("subscriberId") + StringPool.FORWARD_SLASH
+                + "recharge" + StringPool.FORWARD_SLASH + "voucher");
+        int statusCode = restResponse.getStatusCode();
+        String statusMessage = StringPool.BLANK;
+        try
+        {
+            if (!(statusCode == 200 || statusCode == 0))
+            {
+                statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
+                        StringPool.BLANK);
+            }
+        }
+        catch (JSONException e)
+        {
+            logger_.trace(e);
+            statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
+        }
+        logger_.debug(" statusCode after executeRefillByPhysicalVocuher  : " + statusCode);
+        if (statusCode == 200 || statusCode == 0)
+        {
+            statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
+            logger_.debug("Refill successful : " + statusMessage);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+        }
+        else if (statusCode == 400)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+        }
+        else if (statusCode == 401)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+        }
+        else if (statusCode == 404)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE, statusMessage);
+        }
+        else if (statusCode == 500)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+        }
+        else
+        {
+            logger_.error("Failed to Refill StatusCode : " + statusCode);
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_RECHARGE_WITH_VOUCHER, statusMessage);
+        }
+        return response;
+    }
+
+
+    /**
+     * Refills the account using offer id.
+     * 
+     * @param ctx the ctx
+     * @return the delegate response
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public DelegateResponse refillByOfferID(DelegateContext ctx) throws AlepoCustomException
+    {
+        addParametersToRestClient(ctx);
+        logger_.info("Data recieved for refill with offer : ");
+        return executeRefillByOfferID();
+    }
+
+
+    /**
+     * Executes the refill using offer id.
+     * 
+     * @return the delegate response
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private DelegateResponse executeRefillByOfferID() throws AlepoCustomException
+    {
+        DelegateResponse response = new DelegateResponse();
+        logger_.info("rechargeWithOfferURL URLString: " + rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
+                + HttpUtil.encodeURL(restClient.getParameter("subscriberId"), true));
+        RestResponse restResponse = restClient.post(rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
+                + HttpUtil.encodeURL(restClient.getParameter("subscriberId"), true));
+        int statusCode = restResponse.getStatusCode();
+        logger_.info("statusCode in  executeRefillByOfferID: " + statusCode);
+        String statusMessage = StringPool.BLANK;
+        try
+        {
+            if (statusCode != 200 && statusCode != 0)
+            {
+                statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
+                        StringPool.BLANK);
+            }
+        }
+        catch (JSONException e)
+        {
+            logger_.trace(e);
+            statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
+        }
+        if (statusCode == 200 || statusCode == 0)
+        {
+            statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
+            logger_.debug("Refill successful : " + statusMessage);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+        }
+        else if (statusCode == 400)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_FOR_TARGET_MISSING, statusMessage);
+        }
+        else if (statusCode == 401)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE, statusMessage);
+        }
+        else if (statusCode == 404)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_NOT_AVAILABLE, statusMessage);
+        }
+        else if (statusCode == 500)
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+        }
+        else
+        {
+            logger_.error("Failed to Refill StatusCode : " + statusCode);
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_RECHARGE_WITH_OFFER, statusMessage);
+        }
+        return response;
+    }
+
+
+    /**
+     * Adds the parameters to rest client.
+     * 
+     * @param ctx the ctx
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private void addParametersToRestClient(DelegateContext ctx) throws AlepoCustomException
+    {
+        if (ctx.getKeyparamMap().isEmpty())
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_INVALID_DATA_RECEIVED);
+        }
+        else
+        {
+            Map<String, Object> keyparamMap = ctx.getKeyparamMap();
+            Set<Entry<String, Object>> entrySet = keyparamMap.entrySet();
+            for (Entry<String, Object> entry : entrySet)
+            {
+                if (skipAddingKey(entry))
+                {
+                    restClient.addParameter((String) entry.getKey(), (String) entry.getValue());
+                }
+            }
+        }
+        addEmptyVoucherId();
+        restClient.addParameter("actor", ContextHelperUtil.getActor());
+        restClient.addParameter("customerIp", ContextHelperUtil.getActorIP());
+        restClient.addParameter("subsystem", ContextHelperUtil.getSubsystem());
+        restClient.addParameter("rechargeContextId ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        restClient.addParameter("transactionId  ", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        logger_.info("######################*****************##########" + ctx.getKeyparamMap());
+    }
+
+
+    private boolean skipAddingKey(Entry<String, Object> entry)
+    {
+        return entry.getValue().getClass().getName().equalsIgnoreCase(String.class.getName()) && StringUtils.isNotEmpty((String) entry.getValue())
+                && !"loggedInUserId".equalsIgnoreCase(entry.getKey()) && !"pcOfferTable_length".equalsIgnoreCase(entry.getKey())
+                && !"process_dateStamp".equalsIgnoreCase(entry.getKey()) && !"struts_action".equalsIgnoreCase(entry.getKey())
+                && !"subscriberIndex".equalsIgnoreCase(entry.getKey()) && !"subscriptionIdentifier".equalsIgnoreCase(entry.getKey())
+                && !"CMD".equalsIgnoreCase(entry.getKey());
+    }
+}

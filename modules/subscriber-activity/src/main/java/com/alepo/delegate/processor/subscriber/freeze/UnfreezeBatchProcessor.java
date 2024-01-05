@@ -1,0 +1,140 @@
+/**
+ * 
+ */
+package com.alepo.delegate.processor.subscriber.freeze;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.FreezeRequests;
+import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.utils.SqlQueriesUtil;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+
+/**
+ * UNFREEZE_BATCH event scheduler call this processor.
+ * 
+ * <pre>
+ * Working  1. Get all current date freeze requests for processing.
+ *          2. If list is not empty then pick one by one freeze request and process this.
+ *          3. If list is empty then skipping unfreeze batch operation.
+ * </pre>
+ * 
+ * @author KailasChougule
+ *
+ */
+public class UnfreezeBatchProcessor
+{
+
+    private static Log logger = LogFactoryUtil.getLog(UnfreezeBatchProcessor.class);
+
+
+    /**
+     * 
+     */
+    public UnfreezeBatchProcessor()
+    {
+    }
+
+
+    public static UnfreezeBatchProcessor getInstance()
+    {
+        return new UnfreezeBatchProcessor();
+    }
+
+
+    /**
+     * This method will be invoked from UNFREEZE_BATCH event scheduler.
+     */
+    public void startUnfreezeBatch()
+    {
+        List<Object> listOfFreezeRequest;
+        try
+        {
+            listOfFreezeRequest = getFreezeRequestsList();
+            if (listOfFreezeRequest.isEmpty())
+            {
+                logger.error("Current date active freeze request list is empty, skipping unfreezeing batch operation.");
+            }
+            else
+            {
+                for (Object obj : listOfFreezeRequest)
+                {
+                    logger.info("Current date freeze requests found, start unfreezeing batch operation.");
+                    Long freezeRequestIndex = Long.parseLong(obj.toString());
+                    logger.debug("Freeze Request Index : " + freezeRequestIndex);
+                    FreezeRequests freezeRequests = FreezeRequestsLocalServiceUtil.getFreezeRequests(freezeRequestIndex);
+                    DelegateResponse responseBatch = new DelegateResponse();
+                    DelegateContext unfreezeBatch = new DelegateContext();
+                    logger.debug("Subscriber index to unfreeze : " + freezeRequests.getSubscriberIndex());
+                    unfreezeBatch.setValue("subscriberIndex", String.valueOf(freezeRequests.getSubscriberIndex()));
+                    unfreezeBatch.setValue("freezeRequestIndex", freezeRequests.getFreezeRequestIndex());
+                    unfreezeBatch.setValue("unFreezeComments", "Unfreeze operation performed by Scheduler");
+                    unfreezeBatch.setValue("oldObject", SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex()));
+                    unfreezeBatch.setOperationCode("ScheduledUnfreezeJob");
+                    try
+                    {
+                        responseBatch = DelegateHandler.getInstance().process(unfreezeBatch);
+                        logger.info("Unfreeze Response code " + responseBatch.getStatusCode());
+                        if (responseBatch.getStatusCode() == 0)
+                        {
+                            FreezeRequestsLocalServiceUtil.updateFreezeRequestStatus(freezeRequests.getFreezeRequestIndex(),
+                                    responseBatch.getStatusCode(), responseBatch.getStatusMessage());
+                            responseBatch.setStatusKey(unfreezeBatch.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUBSCRIBER_FREEZE_SUCCESS);
+                        }
+                        else
+                        {
+                            FreezeRequestsLocalServiceUtil.updateFreezeRequestStatus(freezeRequests.getFreezeRequestIndex(),
+                                    responseBatch.getStatusCode(), responseBatch.getStatusMessage());
+                            logger.info("Fail to process scheduled unfreeze request. Response message : " + responseBatch.getStatusMessage());
+                        }
+                    }
+                    catch (Exception e)
+                    {
+                        logger.debug(e);
+                        logger.error(e.getCause());
+                    }
+                }
+            }
+        }
+        catch (PortalException | SystemException e)
+        {
+            logger.error(e.getMessage());
+            logger.debug(e);
+        }
+    }
+
+
+    /**
+     * Return the list if active freeze request which needs to be served on current date.
+     * 
+     * @return
+     */
+    private List<Object> getFreezeRequestsList()
+    {
+        List<Object> freezeRequestsList = new ArrayList<Object>();
+        try
+        {
+            String queryId = "ACTIVEFREEZEREQUEST.LIST";
+            String query = SqlQueriesUtil.getInstance().getQuery(queryId);
+            logger.debug("Executing Query : " + queryId + " : " + query);
+            freezeRequestsList = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
+        }
+        catch (Exception ex)
+        {
+            logger.error(ex.getMessage());
+            logger.debug(ex);
+        }
+        return freezeRequestsList;
+    }
+}

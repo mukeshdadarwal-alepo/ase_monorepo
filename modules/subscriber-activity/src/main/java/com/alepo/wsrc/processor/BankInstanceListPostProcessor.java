@@ -1,0 +1,43 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.wsrc.processor;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class BankInstanceListPostProcessor extends a request processor class to list the bank instances.
+ */
+public class BankInstanceListPostProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new bank instance list post processor.
+     * 
+     * @throws Exception the exception
+     */
+    public BankInstanceListPostProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        BankInstanceListFacade facade = new BankInstanceListFacade();
+        return facade.getBankInstanceList(ctx);
+    }
+}

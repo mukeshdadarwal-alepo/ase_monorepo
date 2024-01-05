@@ -1,0 +1,181 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.wsrc.processor;
+
+import java.time.LocalDateTime;
+import java.util.Comparator;
+import java.util.List;
+import java.util.StringTokenizer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.processor.subscriber.password.PasswordHistoryValidateUtil;
+import com.alepo.product.ase.model.CustomerPasswordPolicy;
+import com.alepo.product.ase.model.PasswordHistory;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
+import com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil;
+import com.alepo.product.ase.service.PasswordHistoryLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.security.EncoderAlgo;
+import com.alepo.security.EncoderFactory;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class ResetPasswordProcessor extends a request processor class to perform the Reset
+ * password operation.
+ */
+public class ResetPasswordProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new WSC login processor.
+     * 
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public ResetPasswordProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = DelegateResponse.createResponse();
+        String token = ctx.getValue("reset_password_token").toString();
+        String password = ctx.getValue("password").toString();
+        try
+        {
+            if (StringUtils.isEmpty(token))
+            {
+                throw new SystemException("Invalid url Id");
+            }
+            if (StringUtils.isEmpty(password))
+            {
+                throw new SystemException("Invalid passowrd");
+            }
+            long subscriberIndex = validateToken(token);
+            if (subscriberIndex == 0)
+            {
+                logger_.info("Invalid subscriber !");
+                throw new SystemException("Invalid reset url!");
+            }
+            Subscriber subscribers = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+            if (null != subscribers)
+            {
+				List<PasswordHistory> userPasswordHistoryList = PasswordHistoryLocalServiceUtil.findBySubscriberIndex(subscriberIndex).stream().sorted(Comparator.comparing(PasswordHistory::getUpdatedTimeStamp).reversed()).collect(Collectors.toList());
+				int allowedPasswordSize = 0;
+				String regex = null;
+				List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil
+						.getCustomerPasswordPolicies(0, 1);
+				if (!CollectionUtils.isEmpty(customerPasswordPolicyList)) {
+					CustomerPasswordPolicy customerPasswordPolicy = customerPasswordPolicyList.get(0);
+					allowedPasswordSize = customerPasswordPolicy.getUniquePasswordCount();
+					regex = customerPasswordPolicy.getPattern();
+				}
+				ctx.setValue("subscriberIndex", subscriberIndex);
+				Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+				boolean presentInPasswordHistory = false;
+				for (int i = 0; i < allowedPasswordSize && i<userPasswordHistoryList.size(); i++) {
+					PasswordHistory passwordHistory = (PasswordHistory) userPasswordHistoryList.get(i);
+					PasswordHistory passwordHistoryiml = new PasswordHistoryImpl();
+					String decryptedPassword = passwordHistoryiml.decryptPassword(passwordHistory.getPassword());
+					if (decryptedPassword.equals(password)) {
+						presentInPasswordHistory = true;	
+						break;
+					}
+				}
+				if(validatePasswordRegex(password,regex)) {
+					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_PASSWORD, password);
+					}
+				else if (subscriber.getPassword().equals(password)) {
+					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PASSWORD_SAME_AS_CURRENT_ERROR);
+				} else if (presentInPasswordHistory) {
+					response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_UPDATE_PASSWORD,
+							Integer.toString(allowedPasswordSize));
+				} else {
+					PasswordHistoryValidateUtil.validateUpdatePassword(ctx, response);
+					subscribers.setPassword(password);
+					SubscriberLocalServiceUtil.updateSubscriber(subscribers);
+					response.setStatusKey("requestPassword", SubscriberActivityErrorKeys.KEY_SUCCESS);
+				}
+			}
+        }
+        catch (SystemException | PortalException | NumberFormatException | AlepoRollBackException e)
+        {
+            response.setStatusKey("requestPassword", SubscriberActivityErrorKeys.KEY_RESET_LINK_EXPIRED);
+        }
+        return response;
+    }
+
+
+    private long validateToken(String token)
+    {
+        EncoderAlgo decoder = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        try
+        {
+            String decryptedOTP = decoder.decrypt(token);
+            LocalDateTime localDateTime = LocalDateTime.now();
+            StringTokenizer tokenArray = new StringTokenizer(decryptedOTP);
+            if (tokenArray.countTokens() == 2)
+            {
+                String timeStamp = tokenArray.nextToken();
+                boolean isExpired = localDateTime.isBefore(LocalDateTime.parse(timeStamp));
+                if (!isExpired)
+                {
+                    logger_.info("password reset link is already expired!");
+                    throw new SystemException("password reset link is already expired!");
+                }
+                return GetterUtil.getLong(tokenArray.nextToken());
+            }
+            else
+            {
+                logger_.info("unbale to validate token for rest the password");
+            }
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return 0L;
+    }
+
+	private boolean validatePasswordRegex(String password, String regex) {
+		try {
+			logger_.info("Password : " + password);
+			logger_.info("Regex : " + regex);
+			Pattern pattern = Pattern.compile(regex);
+			Matcher matcher = pattern.matcher(password);
+			logger_.info("Is Password Valid ::" + matcher.matches());
+			if (!matcher.matches())
+				return true;
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return false;
+
+	}
+}

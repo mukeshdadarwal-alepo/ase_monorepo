@@ -1,0 +1,263 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.add.service;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.InventoryType;
+import com.alepo.product.ase.model.ServiceOptions;
+import com.alepo.product.ase.model.ServiceParameters;
+import com.alepo.product.ase.model.ServicesTransactions;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
+import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.utils.AjaxHelper;
+import com.alepo.utils.UIHelper;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class FetchUserServicesProcessor extends a request processor class to fetch the services associated with a subscriber.
+ */
+public class FetchUserServicesProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates and fetches a new user service processor.
+     *
+     * @throws Exception the exception
+     */
+    public FetchUserServicesProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     */
+    @Override
+    @SuppressWarnings("unchecked")
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        Set<String> serviceTransactionIndexSet = new HashSet<String>();
+        List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
+        StringBuilder bundledInventory = new StringBuilder();
+        SimpleDateFormat simpleDateFormatdb = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(AjaxHelper.getAlepoDateTimeFormat());
+        String userId = "";
+        Subscriber users = null;
+        String endDate = "";
+        try
+        {
+            if (ctx.containsKey("userId") && ctx.getValue("userId") != null)
+            {
+                userId = (String) ctx.getValue("userId");
+                users = SubscriberLocalServiceUtil.getSubscriber(userId);
+            }
+            if (ctx.containsKey("rowMap"))
+            {
+                Map<String, String>[] maps = (Map<String, String>[]) ctx.getValue("rowMap");
+                for (int i = 0; i < maps.length; i++)
+                {
+                    Map<String, String> tempMap = maps[i];
+                    StringBuilder template = new StringBuilder();
+                    if (!serviceTransactionIndexSet.contains(tempMap.get("ServiceTransactionIndex")))
+                    {
+                        boolean isFirst = true;
+                        bundledInventory.delete(0, bundledInventory.length());
+                        Map<String, String> parameterMap = new ConcurrentHashMap<String, String>();
+                        String optionName = GetterUtil.getString(tempMap.get("serviceOptionName"), "");
+                        String optionDisplayName = GetterUtil.getString(tempMap.get("serviceOptionDisplayName"), "");
+                        String serviceOptionIndex = GetterUtil.getString(tempMap.get("serviceOptionIndex"), "0");
+                        String serviceName = GetterUtil.getString(tempMap.get("serviceName"), "");
+                        String serviceDisplayName = GetterUtil.getString(tempMap.get("serviceDisplayName"), "");
+                        String serviceIndex = GetterUtil.getString(tempMap.get("serviceIndex"), "0");
+                        String serviceTransactionIndex = GetterUtil.getString(tempMap.get("ServiceTransactionIndex"), "0");
+                        String purchaseOption = GetterUtil.getString(tempMap.get("purchaseOption"),"");
+                        serviceTransactionIndexSet.add(serviceTransactionIndex);
+                        ServiceOptions serviceOptionObj;
+                        serviceOptionObj = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(serviceOptionIndex));
+                        Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(serviceOptionObj);
+                        for (Object paramKey : serviceParamMap.keySet().toArray())
+                        {
+                            ServiceParameters objServiceParameters = serviceParamMap.get(paramKey);
+                            // code added to remove the service parameter of type DO not
+                            // Dispaly.
+                            if (objServiceParameters.getValueInputControl() != 7)
+                            {
+                                if (objServiceParameters.getStoreValueIn().contains("ServicesTransactions"))
+                                {
+                                    if (isFirst)
+                                    {
+                                        template = addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory,
+                                                parameterMap);
+                                        isFirst = false;
+                                    }
+                                    else
+                                    {
+                                        template.append("@@");
+                                        template.append(addParam(objServiceParameters, users, serviceTransactionIndex,
+                                                bundledInventory, parameterMap));
+                                    }
+                                    logger_.trace(" Service Parameters : " + template);
+                                }
+                            }
+                        }
+                        logger_.trace(" Service Parameters : " + template);
+                        parameterMap.put("serviceName", serviceName);
+                        parameterMap.put("serviceDisplayName", serviceDisplayName);
+                        parameterMap.put("serviceIndex", serviceIndex);
+                        parameterMap.put("serviceOptionName", optionName);
+                        parameterMap.put("serviceOptionDisplayName", optionDisplayName);
+                        parameterMap.put("serviceOptionIndex", serviceOptionIndex);
+                        parameterMap.put("purchaseOption", purchaseOption);
+                        parameterMap.put("ServiceTransactionIndex", serviceTransactionIndex);
+                        if (template.length() != 0)
+                        {
+                            parameterMap.put("serviceParameters", template.toString());
+                        }
+                        else
+                        {
+                            parameterMap.put("serviceParameters", "");
+                        }
+                        if (bundledInventory != null)
+                        {
+                            parameterMap.put("bundledInventory", bundledInventory.toString());
+                        }
+                        if(tempMap.containsKey("endDate") && !tempMap.get("endDate").isEmpty()) 
+                        {
+                            endDate = String.valueOf(tempMap.get("endDate"));
+                            endDate = simpleDateFormat.format(simpleDateFormatdb.parse(endDate));   
+                        }
+                        parameterMap.put("endDate", endDate);
+                        mapObj.add(parameterMap);
+                    }
+                }
+            }
+        }
+        catch (SystemException e)
+        {
+            logger_.trace(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_FETCH_SUBSCRIBER_SERVICE);
+        }
+        catch (PortalException e)
+        {
+            logger_.trace(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_FETCH_SUBSCRIBER_SERVICE);
+        }
+        catch (ParseException e)
+        {
+            logger_.trace(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_FETCH_SUBSCRIBER_SERVICE_END_DATE);
+        }
+        response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
+        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        return response;
+    }
+
+
+    /**
+     * Adds the parameters.
+     *
+     * @param serviceParameters the service parameters
+     * @param users the users
+     * @param transactionsIndex the transactions index
+     * @param bundledInventory the bundled inventory
+     * @param parameterMap the parameter map
+     * @return the string builder
+     * @throws PortalException the portal exception
+     * @throws SystemException the system exception
+     */
+    StringBuilder addParam(ServiceParameters serviceParameters, Subscriber users, String transactionsIndex, StringBuilder bundledInventory,
+            Map<String, String> parameterMap) throws PortalException, SystemException
+    {
+        String inventoryItem = "";
+        StringBuilder template = new StringBuilder();
+        String defaultValue = serviceParameters.getDefaultValue();
+        template.append("parameterName=" + serviceParameters.getParameterName());
+        template.append(";inventoryType=" + serviceParameters.getInventoryTypeIndex());
+        template.append(";accessmode=" + serviceParameters.getAccessMode());
+        template.append(";serviceParameterIndex=" + serviceParameters.getServiceParameterIndex());
+        template.append(";actionLink=" + serviceParameters.getActionLink());
+        template.append(";displayType=" + serviceParameters.getDisplayType());
+        template.append(";validation=" + serviceParameters.getValidation());
+        template.append(";externalProcessor=" + serviceParameters.getExternalProcessor());
+        template.append(";storeValueIn=" + serviceParameters.getStoreValueIn());
+        template.append(";isIdentifierForAddon=" + serviceParameters.isIdentifierForAddon());
+        template.append(";packageName=" + serviceParameters.getPackageName());
+
+        if (transactionsIndex != null)
+        {
+            Long serviceTransactionIndex = Long.parseLong(transactionsIndex);
+            ServicesTransactions serviceTransactions = null;
+            serviceTransactions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            String serviceTransactionColumn = "";
+            if (serviceParameters.getServiceTransactionColumn() != null)
+            {
+                String serviceTransactionColumnName = serviceParameters.getServiceTransactionColumn();
+                if (!StringUtils.isEmpty(serviceTransactionColumnName))
+                {
+                    serviceTransactionColumn = (String) UIHelper.getValue(serviceTransactions, serviceTransactionColumnName);
+                }
+                template.append(";serviceTransactionColumnName=" + serviceTransactionColumnName);
+                template.append(";serviceTransactionColumn=" + serviceTransactionColumn);
+                template.append(";valueInputControl=" + serviceParameters.getValueInputControl());
+            }
+            template.append(";serviceTransactionIndex=" + serviceTransactionIndex);
+        }
+        if (defaultValue != null && defaultValue.startsWith("<INV"))
+        {
+            defaultValue = defaultValue.replace("<", "");
+            defaultValue = defaultValue.replace(">", "");
+            String[] array = defaultValue.split(":");
+            String bundledInventoryName = array[1];
+            String columnName = array[2];
+            if (StringUtils.isEmpty(bundledInventory.toString()))
+            {
+                bundledInventory.append(bundledInventoryName + "=" + serviceParameters.getParameterName() + ":" + columnName);
+            }
+            else
+            {
+                bundledInventory.append("," + serviceParameters.getParameterName() + ":" + columnName);
+            }
+            defaultValue = "";
+        }
+        if (serviceParameters.getInventoryTypeIndex() != 0)
+        {
+            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(Long.valueOf(serviceParameters.getInventoryTypeIndex()));
+            inventoryItem = inventoryType.getInventoryTypeName();
+            parameterMap.put("inventoryCategory", String.valueOf(inventoryType.getCategory()));
+        }
+        template.append(";inventoryItem=");
+        template.append(inventoryItem);
+        template.append(";regex=");
+        template.append(serviceParameters.getRegex());
+        return template;
+    }
+}

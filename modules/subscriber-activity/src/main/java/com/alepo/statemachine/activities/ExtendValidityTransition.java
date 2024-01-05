@@ -3,30 +3,32 @@
  */
 package com.alepo.statemachine.activities;
 
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.billing.service.UserAccumulateDaysLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.constants.SubscriberEvents;
-import com.alepo.se.crm.subscriber.constants.SubscriberState;
-import com.alepo.se.crm.subscriber.constants.SubscriberType;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.stateful.Guard;
-import com.alepo.stateful.TransitionAction;
-import com.alepo.stateful.context.StateFullContext;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.constants.SubscriberEvents;
+import com.alepo.constants.SubscriberState;
+import com.alepo.constants.SubscriberType;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.ServiceParameters;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
+import com.alepo.product.ase.service.UserAccumulateDaysLocalServiceUtil;
+import com.alepo.stateful.Guard;
+import com.alepo.stateful.TransitionAction;
+import com.alepo.stateful.context.StateFullContext;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 
 // TODO: Auto-generated Javadoc
@@ -59,25 +61,36 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
     }
 
 
-    private void validateServiceIdentifer(StateFullContext ctx) throws AlepoRollBackException
+    private void validateServiceIdentifer(StateFullContext ctx) throws AlepoRollBackException, SystemException
     {
         String serviceIdentifierName = "";
         String serviceIdentifierValue = "";
-        Set<String> serviceIdentifiers = ServicesTransactionsLocalServiceUtil.getAllowedServiceIdentifiers();
-        for (String serviceIdentifier : serviceIdentifiers)
+        List<ServiceParameters> serviceParamIdentifiers = ServiceParametersLocalServiceUtil.getSubscriptionIdentifierParameters();
+        for (ServiceParameters serviceIdentifier : serviceParamIdentifiers)
         {
-            if (ctx.containsKey(serviceIdentifier))
+            if (ctx.containsKey(serviceIdentifier.getParameterName()))
             {
-                serviceIdentifierName = serviceIdentifier;
-                serviceIdentifierValue = ctx.getStringValue(serviceIdentifier);
+                if (serviceIdentifier.getStoreValueIn().contains("ServicesTransactions"))
+                {
+                    serviceIdentifierName = serviceIdentifier.getParameterName();
+                    serviceIdentifierValue = ctx.getStringValue(serviceIdentifier.getParameterName());
+                    ctx.setValue("serviceIdentifierName", serviceIdentifierName);
+                    ctx.setValue("serviceIdentifierValue", serviceIdentifierValue);
+                    return;
+                }
+                else
+                {
+                    serviceIdentifierName = serviceIdentifier.getParameterName();
+                    serviceIdentifierValue = ctx.getStringValue(serviceIdentifier.getParameterName());
+                    ctx.setValue("serviceIdentifierName", serviceIdentifierName);
+                    ctx.setValue("serviceIdentifierValue", serviceIdentifierValue);
+                }
             }
         }
         if (StringUtils.isBlank(serviceIdentifierName) || StringUtils.isBlank(serviceIdentifierValue))
         {
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_EMPTY_SERVICE_SERVICEIDENTIFIER);
         }
-        ctx.setValue("serviceIdentifierName", serviceIdentifierName);
-        ctx.setValue("serviceIdentifierValue", serviceIdentifierValue);
     }
 
 
@@ -100,6 +113,17 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
     public static Guard<Subscriber, SubscriberState, SubscriberEvents> getExpireToActiveTransition()
     {
         return new ExpireSubscriberExtendValidity(SubscriberState.EXPIRED, SubscriberState.ACTIVE);
+    }
+
+
+    /**
+     * Gets the dunning to dunning subscriber guard.
+     * 
+     * @return the dunning to dunning subscriber guard
+     */
+    public static Guard<Subscriber, SubscriberState, SubscriberEvents> getDunningToDunningTransition()
+    {
+        return new ExpireSubscriberExtendValidity(SubscriberState.DUNNING, SubscriberState.DUNNING);
     }
 
 
@@ -146,7 +170,7 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
             List<Long> adjustService = ServicesTransactionsLocalServiceUtil.adjustServiceValidity(
                     String.valueOf(ctx.getValue("serviceIdentifierName")), String.valueOf(ctx.getValue("serviceIdentifierValue")),
                     String.valueOf(ctx.getValue("transactionType")), String.valueOf(ctx.getValue("durationOption")),
-                    String.valueOf(ctx.getValue("duration")),String.valueOf(ctx.getValue("maxValidity")));
+                    String.valueOf(ctx.getValue("duration")), String.valueOf(ctx.getValue("maxValidity")));
             logger_.info("list of service index which get adjust " + adjustService.toString());
             Date maxDate = ServicesTransactionsLocalServiceUtil.getMaxServiceDate(subscriber.getSubscriberIndex(), subscriber.getProductIndex(),
                     adjustService);
@@ -241,6 +265,10 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
                     return true;
                 }
                 else if (!subscriber.isPrepaid() && fromState == SubscriberState.EXPIRED && toState == SubscriberState.EXPIRED)
+                {
+                    return true;
+                }
+                else if (!subscriber.isPrepaid() && fromState == SubscriberState.DUNNING && toState == SubscriberState.DUNNING)
                 {
                     return true;
                 }

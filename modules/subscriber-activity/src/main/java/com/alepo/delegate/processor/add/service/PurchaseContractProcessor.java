@@ -1,0 +1,101 @@
+package com.alepo.delegate.processor.add.service;
+
+import java.util.Date;
+import java.util.List;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.billing.BillingExecuteProcessor;
+import com.alepo.delegate.processor.billing.BillingExecutionFactory;
+import com.alepo.product.ase.model.Contract;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.ContractLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+public class PurchaseContractProcessor extends RequestProcessor
+{
+
+    protected final static Log logger = LogFactoryUtil.getLog(PurchaseContractProcessor.class.getName());
+
+    public PurchaseContractProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        logger.info("Purchasing contract for subscriber");
+        String remark = "Contract termination";
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
+            if (!ctx.containsKey("contractIndex") && !ctx.containsKey("contractName"))
+            {
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "contractIndex / contractName");
+                return response;
+            }
+            if (ctx.containsKey("contractName") && StringUtils.isNotBlank(ctx.getStringValue("contractName")))
+            {
+                List<Contract> listContract = ContractLocalServiceUtil.getContractsByName(ctx.getStringValue("contractName"));
+                if (listContract.size() > 0)
+                {
+                    for (Contract contract : listContract)
+                    {
+                        ctx.setValue("contractIndex", contract.getContractIndex());
+                    }
+                }
+                else
+                {
+                    response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_ADD_CONTRACT);
+                }
+            }
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId"));
+            
+            if (ctx.containsKey("remark") && ctx.getValue("remark") != null)
+                remark = ctx.getValue("remark").toString(); 
+              int tfFeeGLCode = (ctx.getValue("tfFeeGLCode-1-1") != null) ? GetterUtil.getInteger(ctx.getValue("tfFeeGLCode-1-1").toString()) : 0;
+              logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
+              ctx.setValue("billingFunctionCode", "32");
+              ctx.setValue("GLCode", Integer.valueOf(tfFeeGLCode));
+              ctx.setValue("ChargeAmount", "0");
+              ctx.setValue("Remark", remark);
+              ctx.setValue("eventId", "CONTRACT_PURCHASE");
+              ctx.setValue("ADHOCBILL", "true");
+              ctx.setValue("contractIndex", ctx.getValue("contractIndex"));
+              response = BillingExecuteProcessor.executeBilling(BillingExecutionFactory.ADHOCBILL, ctx);
+            
+            
+            if (subscriber.getContractIndex() == 0)
+            {
+                subscriber.setContractIndex(GetterUtil.getLong(ctx.getStringValue("contractIndex")));
+                subscriber.setPurchaseContractDate(new Date());
+                subscriber.setLastModify(new Date());
+                SubscriberLocalServiceUtil.updateSubscriber(subscriber);
+            }
+            else
+            {
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUBSCRIBER_ALREADY_HAS_CONTRACT);
+            }
+        }
+        catch (SystemException | NumberFormatException | PortalException | AlepoRollBackException e)
+        {
+            e.printStackTrace();
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_ADD_CONTRACT);
+        }
+        return response;
+    }
+}

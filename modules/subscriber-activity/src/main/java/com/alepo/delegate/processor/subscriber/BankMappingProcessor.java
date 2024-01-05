@@ -1,0 +1,92 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.subscriber;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RatingErrorKeys;
+import com.alepo.delegate.processor.base.RequestProcessorAbstract;
+import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class BankMappingProcessor is used to manage and map the subscriber's bank details.
+ */
+public class BankMappingProcessor extends RequestProcessorAbstract
+{
+
+    /**
+     * Instantiates a new bank mapping processor.
+     *
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public BankMappingProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        if (!ctx.containsKey("subscriptionIndex") || !ctx.containsKey("serviceTransactionIndex"))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+                    "subscriptionIndex/serviceTransactionIndex");
+            return response;
+        }
+        try
+        {
+            long subscriptionIndex = GetterUtil.getLong((String) ctx.getValue("subscriptionIndex"));
+            long serviceTransactionIndex = GetterUtil.getLong((String) ctx.getValue("serviceTransactionIndex"));
+            mapBankInstanceIndexes(subscriptionIndex, serviceTransactionIndex);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        }
+        catch (AlepoCustomException alepoException)
+        {
+            response.setStatus(alepoException);
+        }
+        return response;
+    }
+
+
+    /**
+     * Maps the bank instance indexes.
+     *
+     * @param serviceTransactionIndex the service transaction index
+     * @param subscriptionIndex the subscription index
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    private void mapBankInstanceIndexes(long subscriptionIndex, long serviceTransactionIndex) throws AlepoCustomException
+    {
+        try
+        {
+            BankInstancesLocalServiceUtil.mapBankInstanceIndexes(subscriptionIndex, serviceTransactionIndex);
+        }
+        catch (PortalException exception)
+        {
+            logger_.error(exception);
+            throw new AlepoCustomException(RatingErrorKeys.KEY_FAIL_TO_UPDATE_BANKMAPPING, exception.getMessage());
+        }
+        catch (SystemException exception)
+        {
+            logger_.error(exception);
+            throw new AlepoCustomException(RatingErrorKeys.KEY_FAIL_TO_UPDATE_BANKMAPPING, exception.getMessage());
+        }
+    }
+}

@@ -1,0 +1,191 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.service;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+
+import java.text.DecimalFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
+
+import org.apache.commons.beanutils.BeanUtils;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.NoSuchSubscriberException;
+import com.alepo.product.ase.model.Affiliates;
+import com.alepo.product.ase.model.Bills;
+import com.alepo.product.ase.model.ServicesTransactions;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.model.SubscriptionIdentifier;
+import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.product.ase.service.BillsLocalServiceUtil;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.alepo.util.DecimalFormatSerializer;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the subscriber's invoice details.
+ */
+public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new invoice detail processor for subscriber. 
+     * 
+     * @throws Exception the exception
+     */
+    public GetSubscriberInvoiceDetailsProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        return getSubscriberDetails(ctx);
+    }
+
+
+    /**
+     * Returns the subscriber details.
+     * 
+     * @param ctx the ctx
+     * @return the delegate response
+     */
+    private DelegateResponse getSubscriberDetails(DelegateContext ctx)
+    {
+        final DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, KEY_SUCCESS);
+        if ((!ctx.containsKey("subscriberId")) && (!ctx.containsKey("mobile")))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "subscriberIndex/mobile");
+            return response;
+        }
+        Subscriber subscriber = null;
+        SubscriberDetail subscriberDetail = null;
+        try
+        {
+            if (ctx.containsKey("subscriberId") && !ctx.getValue("subscriberId").toString().isEmpty())
+            {
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getValue("subscriberId").toString());
+                subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+                if (subscriberDetail.getMbrUserIndex() != 0)
+                {
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MBR_CHILD_USER_POST_PAYMENT_FAILED);
+                    return response;
+                }
+            }
+            else if (ctx.containsKey("identifier") && !ctx.getValue("identifier").toString().isEmpty())
+            {
+                long subscriberIndex = 0l;
+                String identifierValue = ctx.getValue("identifier").toString();
+                String identifierKey= "msisdn";
+                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifierByIdentifierKeyAndValue(identifierKey, identifierValue);
+                if (subscriptionIdentifier != null)
+                {
+                    subscriberIndex = subscriptionIdentifier.getSubscriberIndex();
+                    subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+                    subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+                    if (subscriberDetail.getMbrUserIndex() != 0)
+                    {
+                        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MBR_CHILD_USER_POST_PAYMENT_FAILED);
+                        return response;
+                    }
+                }else{
+                    response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+                    return response;
+                }
+            }
+            else if (ctx.containsKey("mobile") && !ctx.getValue("mobile").toString().isEmpty())
+            {
+                subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetailsByMobile((ctx.getValue("mobile") + ""));
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());
+                ctx.setValue("subscriberId", subscriber.getSubscriberId());
+            }else{
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+                return response;
+            }
+            
+            //  code to chekc if user is affilaite
+            Affiliates affUser =  AffiliatesLocalServiceUtil.getAffiliates(subscriber.getSubscriberId());
+            if(affUser != null){
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+                return response;
+            }
+            // code to get subscription identifiers of users
+            Map<String, String> serviceIdentifiers = ServicesTransactionsLocalServiceUtil.getServiceIdentifiers(subscriber);
+            String result = "";
+            for (Entry<String, String> entrySet : serviceIdentifiers.entrySet())
+            {
+                if (entrySet.getKey().equalsIgnoreCase("msisdn"))
+                {
+                    logger_.debug("key  value is msisdn " + entrySet.getValue());
+                    result = entrySet.getValue();
+                }
+            }
+            // code to get invocie list
+            List<Bills> billsList = BillsLocalServiceUtil.getUnPaidBills(subscriber.getSubscriberIndex());
+            GsonBuilder gsonBuilder = new GsonBuilder();
+            gsonBuilder.registerTypeAdapter(DecimalFormat.class, new DecimalFormatSerializer());    
+            Gson gson = gsonBuilder.create();
+            String jsonBillstList = gson.toJson(billsList);
+            
+            ctx.setValue(Subscriber.class.getName(), subscriber);
+            ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
+            if (!ctx.containsKey("oldObject"))
+            {
+                Subscriber oldSubscriber = (Subscriber) BeanUtils.cloneBean(subscriber);
+                ctx.setValue("oldObject", oldSubscriber);
+            }
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+            jsonObject.put("name", subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName());
+            jsonObject.put("userId", subscriber.getSubscriberId());
+            jsonObject.put("userIndex", subscriber.getSubscriberIndex());
+            jsonObject.put("mobile", subscriberDetail.getMobile());
+            jsonObject.put("language", subscriberDetail.getLanguage());
+            jsonObject.put("balance", String.format("%.2f", subscriber.getUserPaymentBalance()));
+            jsonObject.put("subscriptionIdentifiers", result);
+            jsonObject.put("jsonBillstList", jsonBillstList);
+            response.setValue("additionalAttributes", jsonObject);
+        }
+        catch (NoSuchSubscriberException e)
+        {
+            logger_.debug("error in fetch::" + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL);
+        }
+        catch (Throwable e)
+        {
+            logger_.debug("error in fetch::" + e.getMessage());
+            logger_.error(e);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED);
+        }
+        if ((subscriber == null) || (subscriberDetail == null))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+        }
+        return response;
+    }
+}

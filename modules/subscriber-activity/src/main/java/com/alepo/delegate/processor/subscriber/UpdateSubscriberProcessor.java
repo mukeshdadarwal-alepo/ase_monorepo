@@ -1,0 +1,383 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.subscriber;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.delegate.processor.base.SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE;
+
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.ase.utils.DateUtil;
+import com.alepo.ase.utils.PipelineOperationsConstants;
+import com.alepo.constants.AffiliateState;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.product.ase.model.Affiliates;
+import com.alepo.product.ase.model.Bills;
+import com.alepo.product.ase.model.OperationsEvent;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
+import com.alepo.product.ase.service.BillsLocalServiceUtil;
+import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.security.EncoderAlgo;
+import com.alepo.security.EncoderFactory;
+import com.alepo.utils.UIHelper;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.StringPool;
+import com.liferay.portal.model.Role;
+import com.liferay.portal.model.User;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class UpdateSubscriberProcessor is used to update the subscriber information.
+ */
+public class UpdateSubscriberProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new updated subscriber processor.
+     *
+     * @throws Exception the exception
+     */
+    public UpdateSubscriberProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        if (ctx.containsKey("newUserId"))
+        {
+            if (!StringUtils.isEmpty("" + ctx.getValue("newUserId")))
+            {
+                ctx.setValue("subscriberId", ctx.getValue("newUserId"));
+            }
+        }
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, KEY_SUCCESS);
+        try
+        {
+        	
+            if (ctx.containsKey("affiliateName"))
+            {
+                validateAffiliateState(ctx, response);
+            }
+          //Validate if same tag is set multiple times
+            if(ctx.containsKey("tags")) {
+            	validateTags(ctx.getStringValue("tags"), response);
+            }
+            if (ctx.containsKey("preferredCurrency") && StringUtils.isNotBlank(ctx.getStringValue("preferredCurrency")))
+            {
+                validatePreferredCurrency(ctx, response);
+                
+            }
+            if (ctx.containsKey("pin") && StringUtils.isNotBlank(ctx.getStringValue("pin")))
+            {
+                ctx.setValue("pin", encryptPIN(ctx.getStringValue("pin")));
+            }
+            if (!ctx.containsKey("ENTITY"))
+            {
+                logger_.info("ENTITY key missing in request.. getting from Operation History");
+                DynamicQuery query = DynamicQueryFactoryUtil.forClass(OperationsEvent.class)
+                        .add(RestrictionsFactoryUtil.ilike("commandName", ctx.getOperationCode()));
+                List<Object> resultList = OperationsEventLocalServiceUtil.dynamicQuery(query);
+                if (resultList.size() > 0)
+                {
+                    OperationsEvent oh = (OperationsEvent) resultList.get(0);
+                    String eventClass = oh.getEntityClass();
+                    if (StringUtils.isEmpty(eventClass))
+                    {
+                        throw new Exception("OperationEvent class not configured for [command=" + ctx.getOperationCode() + "]");
+                    }
+                    ctx.setValue("ENTITY", eventClass);
+                }
+                else
+                {
+                    throw new Exception("OperationEvent not configured for [command=" + ctx.getOperationCode() + "]");
+                }
+            }
+            String entiryClasses = String.valueOf(ctx.getValue("ENTITY"));
+            String entiryClassesArray[] = GetterUtil.getString(entiryClasses).split(",");
+            for (String entiryClass : entiryClassesArray)
+            {
+                if (!ctx.containsKey(entiryClass))
+                {
+                    throw new Exception(SubscriberActivityErrorKeys.KEY_RECORD_NOT_FOUND);
+                }
+                Object oldObject = ctx.getValue(entiryClass);
+                Class<?> entity = Class.forName(entiryClass);
+                Object entityImplObj = UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
+                logger_.debug("Entity Object : " + entityImplObj);
+                Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
+                Object actualImplObj = BeanUtils.cloneBean(ctx.getValue(entiryClass));
+                UIHelper.copyBean(actualImplObj, entityImplObj, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
+                Method updateMethod = entityUtilClass.getMethod("update" + entity.getSimpleName(), entity);
+                if (oldObject == actualImplObj)
+                {
+                    logger_.debug("old and new objects references are same ..");
+                }
+                else
+                {
+                    logger_.debug("old and new objects references are different ..");
+                }
+                // SER-8457 Skipping update Tags when updated from UpdatePersonalDetails
+                // API
+                try
+                {
+                	if (ctx.containsKey("tags") && !DelegateContext.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+                    {                	
+                    	Object oldTags = BeanUtils.getProperty(oldObject, "tags");
+                    	BeanUtils.setProperty(actualImplObj, "tags", oldTags);
+                    	ctx.getKeyparamMap().put("tags", oldTags);
+                    }
+                }
+                catch (Exception exception)
+                {
+                	logger_.error("Error while updating tags ", exception);
+                }
+                if (ctx.containsKey("email") && operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATECONTACTDETAILS))
+                {
+                    Method method = oldObject.getClass().getMethod("getEmail");
+                    Object oldValue = method.invoke(oldObject);
+                    if (!oldValue.toString().equalsIgnoreCase(ctx.getStringValue("email")))
+                    {
+                        ctx.setValue("oldEmail", oldValue.toString());
+                        ctx.setValue("newEmail", ctx.getValue("email"));
+                    }
+                    else
+                        ctx.setValue("skipEmail", true);
+                }
+                ctx.setValue("newObject", actualImplObj);
+                Object oObj = BeanUtils.cloneBean(oldObject);
+                ctx.overRideOldObjectValue("oldObject", oObj);
+                if (actualImplObj instanceof Subscriber)
+                {
+                    checkRoleValidation(ctx, (Subscriber) oObj, (Subscriber) actualImplObj);
+                    ctx.setValue("subscriberIndex", String.valueOf(((Subscriber) actualImplObj).getSubscriberIndex()));
+                    ctx.setValue(Subscriber.class.getName(), actualImplObj);
+					// if password is set to update then skip it
+					if (ctx.containsKey("password") && StringUtils.isNotBlank("password")) {
+						logger_.info("password can not be updated with any other API rather then changepassword");
+						((Subscriber) actualImplObj).setPassword(String.valueOf(((Subscriber) oObj).getPassword()));
+					}
+                }
+                else if (actualImplObj instanceof SubscriberDetail)
+                {
+                    ctx.setValue(SubscriberDetail.class.getName(), actualImplObj);
+                }
+                logger_.debug("updateMethod=" + updateMethod.getName());
+                updateMethod.invoke(null, actualImplObj);
+            }
+        }
+        catch (AlepoRollBackException ae)
+        {
+            logger_.error(ae);
+            response.setStatusKey(operation, ae.getErrorMessage(), "Failed to update subscriber");
+        }
+        catch (AlepoCustomException ae)
+        {
+            logger_.error(ae);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_UPDATE_FAILED, "Failed to update subscriber");
+        }
+        catch (InvocationTargetException invoTarget)
+        {
+            if (invoTarget.getCause() instanceof AlepoRollBackException)
+            {
+                logger_.error(invoTarget.getMessage());
+                logger_.trace(invoTarget);
+                response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SUBSCRIBER_ID_NOT_ALLOWED_FOR_UPDATE,
+                        "Failed to update subscriber");
+            }
+        }
+        catch (Throwable e)
+        {
+            logger_.error(e.getMessage(), e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_UPDATE_FAILED, "Failed to update subscriber");
+        }
+        return response;
+    }
+
+
+    private void validatePreferredCurrency(DelegateContext ctx, DelegateResponse response)
+    {
+        if (ctx.containsKey("subscriberIndex"))
+        {
+            Long userIndex = GetterUtil.getLong(ctx.getStringValue("subscriberIndex"));
+            try
+            {
+                SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(userIndex);
+                logger_.info("User to update the preferred Currency" + subscriberDetail);
+                if (!subscriberDetail.getPreferredCurrency().equalsIgnoreCase(ctx.getStringValue("preferredCurrency")))
+                {
+                    logger_.info("New updateble preferredCurrency : " + ctx.getStringValue("preferredCurrency"));
+                    double unpaidAmount = 0f;
+                    DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
+                    dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(ctx.getStringValue("subscriberIndex"))));
+                    dynamicQuery.add(RestrictionsFactoryUtil.ne("unpaidAmount", unpaidAmount));
+                    try
+                    {
+                        List<Bills> billsList = (List) BillsLocalServiceUtil.dynamicQuery(dynamicQuery);
+                        if (billsList.size() != 0)
+                        {
+                            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_BILL_IS_PENDING_CURRENCY_CAN_NOT_BE_CHANGED);
+                        }
+                    }
+                    catch (SystemException e)
+                    {
+                        logger_.error("Error occured " + e.getMessage());
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                logger_.error("Error occured " + ex.getMessage());
+            }
+        }
+    }
+
+
+    private void validateTags(String tags, DelegateResponse response) {
+		logger_.info("Validating tags:" + tags);
+		Stream<String> stream = Stream.of(tags.split(","));
+		Set<String> items = new HashSet<>();
+		if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0) {
+			logger_.error("Same tag is set multiple times to the subscriber.");
+			response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+		}
+	}
+
+
+	/**
+     * This Method will validate current affiliate state is Active or Not and will set
+     * affiliateIndex (key,param) in Delegate Contex
+     * 
+     * @param ctx
+     * @param response
+     * @throws SystemException
+     */
+    private void validateAffiliateState(DelegateContext ctx, DelegateResponse response) throws SystemException
+    {
+        if (StringUtils.isNotEmpty(ctx.getStringValue("affiliateName")))
+        {
+            String affiliateName = ctx.getStringValue("affiliateName");
+            Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(affiliateName);
+            if (affiliates != null)
+            {
+                ctx.setValue("affiliateIndex", affiliates.getAffiliateIndex());
+                int currentStatus = affiliates.getAccountStatus();
+                if (currentStatus != AffiliateState.Active.getIntValue())
+                {
+                    response.setStatusKey(operation, KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE, affiliateName);
+                }
+            }
+        }
+    }
+
+
+    private void checkRoleValidation(DelegateContext ctx, Subscriber oldObject, Subscriber actualImplObj)
+            throws AlepoCustomException, AlepoRollBackException
+    {
+        int daysInterval = 0;
+        if (actualImplObj.getExpiryDate() != null && oldObject.getExpiryDate() != null)
+        {
+            daysInterval = DateUtil.daysBetween(oldObject.getExpiryDate(), actualImplObj.getExpiryDate());
+        }
+        Map<String, String> stcSysConf = ConfUtil.getInstance().getKeyValues("[OperationParameterLimit]", "admin.conf");
+        if (stcSysConf != null && stcSysConf.containsKey("UpdateAccountInformation"))
+        {
+            String updateAccountInformationConf = stcSysConf.get("UpdateAccountInformation");
+            if (StringUtils.isNotBlank(updateAccountInformationConf))
+            {
+                logger_.info("SystemConfiguration found for Update Account Information operations");
+                User user = ctx.getUser();
+                List<Role> userRoles = user.getRoles();
+                for (Role userRole : userRoles)
+                {
+                    String roleName = userRole.getName();
+                    logger_.debug("Role Name : " + roleName);
+                    int expIntervalConfDays = getRoleConfiguration(updateAccountInformationConf, roleName);
+                    if (expIntervalConfDays != 0 && daysInterval > expIntervalConfDays)
+                    {
+                        throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_MAX_VALIDITY_EXTENSION_FOR_THIS_USER_DAYS);
+                    }
+                }
+            }
+        }
+    }
+
+
+    private int getRoleConfiguration(String updateAccountInformationConf, String roleName) throws AlepoRollBackException
+    {
+        int configValue = 0;
+        try
+        {
+            String[] rows = updateAccountInformationConf.split(StringPool.SEMICOLON);
+            for (String row : rows)
+            {
+                String[] roleConf = row.split(Pattern.quote(StringPool.PERIOD));
+                String configRole = roleConf[0];
+                String conf = roleConf[1];
+                if (configRole.equals(roleName))
+                {
+                    logger_.info("Role Name found.");
+                    configValue = Integer.parseInt(conf.split(StringPool.EQUAL)[1]);
+                    break;
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_CONFIG_PARAM_MISSING);
+        }
+        return configValue;
+    }
+
+
+    private String encryptPIN(String pin)
+    {
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        try
+        {
+            return algo.encrypt(pin);
+        }
+        catch (Exception e)
+        {
+            e.printStackTrace();
+        }
+        return null;
+    }
+}

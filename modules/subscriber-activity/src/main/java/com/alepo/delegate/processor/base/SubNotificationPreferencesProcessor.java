@@ -1,0 +1,347 @@
+package com.alepo.delegate.processor.base;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
+import java.util.UUID;
+
+import org.apache.commons.lang.StringUtils;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.Exception.NoRecordFoundException;
+import com.alepo.product.ase.NoSuchProvisioningTargetsException;
+import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.product.ase.common.utils.RoleBasedAccessUtility;
+import com.alepo.product.ase.model.Event;
+import com.alepo.product.ase.model.EventType;
+import com.alepo.product.ase.model.ProvisioningTargets;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.impl.ProvisioningTargetsImpl;
+import com.alepo.product.ase.provisioning.helper.ProvisioningHelper;
+import com.alepo.product.ase.service.EventLocalServiceUtil;
+import com.alepo.product.ase.service.EventTypeLocalServiceUtil;
+import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberNotificationPreferencesLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.StringPool;
+
+
+/**
+ * @author hussain.rana
+ * 
+ *         Add / Deletes /Fetches subscriber notification preferences from
+ *         subscriberNotificationPreferences Table
+ * 
+ *
+ */
+public class SubNotificationPreferencesProcessor extends RequestProcessorAbstract
+{
+
+    /** The logger_. */
+    private static final Log logger_ = LogFactoryUtil.getLog(SubNotificationPreferencesProcessor.class);
+    private static Map<String, String> eventCategories;
+    private static AlepoRESTClient alepoRest = null;
+    private static AlepoRESTClient ffmClient = null;
+    private static ProvisioningTargets provisioningTargets = new ProvisioningTargetsImpl();
+    private static ProvisioningTargets ffmProvisioningTarget = new ProvisioningTargetsImpl();
+    private static String promotionalNotificationCategory;
+    private static String mauticUrl;
+    private static String promotionalNotChannels;
+    private static boolean isInitialized = false;
+
+
+    public SubNotificationPreferencesProcessor(String configurationParam) throws AlepoCustomException
+    {
+        super(configurationParam, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        initialize();
+        if (getConfigurationParamName().equals("Fetch"))
+        {
+            return fetchNotPreferencesFromMautic(ctx);
+        }
+        return updatePreferences(ctx);
+    }
+
+
+    private void initialize()
+    {
+        if (!isInitialized)
+            try
+            {
+                promotionalNotificationCategory = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "PromotionalNotificationCategory",
+                        null);
+                promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
+                eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
+                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
+                alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+                mauticUrl = provisioningTargets.getWebServiceEndPoint() + "contacts/";
+                ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
+                ffmClient = ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
+                isInitialized = true;
+            }
+            catch (SystemException | NoSuchProvisioningTargetsException e)
+            {
+                logger_.debug("failed to initialize SubNotificationPreferencesProcessor: " + e.getMessage());
+            }
+    }
+
+
+    /**
+     * fetches list of channel preferences from mautic
+     * 
+     * @param ctx
+     * @return
+     */
+    private DelegateResponse fetchNotPreferencesFromMautic(DelegateContext ctx)
+    {
+        DelegateResponse response = DelegateResponse.createResponse();
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+        Subscriber sub = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        String mauticId = String.valueOf(sub.getMauticId());
+        try
+        {
+            RestResponse res = fetchMauticPreferences(mauticId);
+            logger_.info("rest response code from mautic:" + res.getStatusCode());
+            String[] allChs = promotionalNotChannels.split(StringPool.COMMA);
+            Map<String, JSONObject> map = new HashMap<String, JSONObject>();
+            for (String channel : allChs)
+            {
+                JSONObject newObj = new JSONObject();
+                newObj.put("isNotificationEnabled", true);
+                newObj.put("channel", channel);
+                newObj.put("category", promotionalNotificationCategory);
+                map.put(channel, newObj);
+            }
+            JSONArray arr = new JSONArray();
+            if (null != res)
+                arr = res.getResponseObject().getJSONObject("contact").getJSONArray("doNotContact");
+            for (int i = 0; i < arr.length(); i++)
+            {
+                String ch = arr.getJSONObject(i).getString("channel");
+                JSONObject Obj = map.get(ch);
+                Obj.remove("isNotificationEnabled");
+                Obj.put("isNotificationEnabled", false);
+            }
+            boolean isAPIUser = RoleBasedAccessUtility.getInstance().hasRole("API", ctx.getUser().getUserId());
+            if (isAPIUser)
+            {
+                response.setValue("mauticPreferences", map.values());
+            }
+            else
+            {
+                response.setValue("mauticPreferences", map);
+            }
+        }
+        catch (NoRecordFoundException e)
+        {
+            response.setStatusKey(operation, BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+        }
+        catch (JSONException e)
+        {
+            response.setStatusKey(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
+        }
+        catch (Exception e)
+        {
+            response.setStatusKey(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
+        }
+        return response;
+    }
+
+
+    private RestResponse fetchMauticPreferences(String mauticId) throws NoRecordFoundException
+    {
+        RestResponse res = null;
+        if (null != mauticId && StringUtils.isNotBlank(mauticId) && !"null".equalsIgnoreCase(mauticId))
+        {
+            res = alepoRest.get(mauticUrl + mauticId);
+        }
+        if (res == null || (res != null && res.getStatusCode() != 200))
+        {
+            throw new NoRecordFoundException();
+        }
+        return res;
+    }
+
+
+    /**
+     * @param ctx
+     * @return
+     */
+    private DelegateResponse updatePreferences(DelegateContext ctx)
+    {
+        logger_.debug("Update Subscriber Notification Preferences process started..");
+        DelegateResponse response = DelegateResponse.createResponse();
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+        SortedMap<String, Object> changedAttributes = new TreeMap<String, Object>();
+        SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+        ctx.setValue("changedAttributes", changedAttributes);
+        ctx.setValue("originalAttributes", originalAttributes);
+        ctx.setValue("isCustomHistoryLogging", true);
+        try
+        {
+            if (ctx.containsKey("notificationPreferences"))
+            {
+                parseAndprocessPreferences(ctx);
+            }
+            else
+            {
+                processPreferences(ctx);
+            }
+        }
+        catch (SystemException | PortalException | JSONException e)
+        {
+            response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES);
+        }
+        return response;
+    }
+
+
+    /**
+     * @param ctx
+     * @throws SystemException
+     * @throws PortalException
+     * @throws JSONException
+     */
+    private void processPreferences(DelegateContext ctx) throws SystemException, PortalException, JSONException
+    {
+        long subscriberIndex = GetterUtil.getLong(ctx.getStringValue("subscriberIndex"));
+        String eventsTodelete = ctx.getStringValue("eventsTodelete");
+        String eventsToAdd = ctx.getStringValue("eventsToAdd");
+        String mauticPreferences = ctx.getStringValue("mauticPreferences");
+        Subscriber sub = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        if (StringUtils.isNotBlank(eventsTodelete))
+        {
+            logger_.debug("Processing Notification Preferences to delete which subscriber have selected  to send :" + eventsTodelete);
+            for (String eventName : eventsTodelete.split(StringPool.COMMA))
+            {
+                processSubNotificationDelete(eventName, subscriberIndex, ctx);
+            }
+        }
+        if (StringUtils.isNotBlank(eventsToAdd))
+        {
+            logger_.debug("Processing Notification Preferences to add which subscriber have selected not to send :" + eventsToAdd);
+            for (String eventName : eventsToAdd.split(StringPool.COMMA))
+            {
+                processSubNotificationAdd(eventName, subscriberIndex, ctx);
+            }
+        }
+        if (StringUtils.isNotBlank(mauticPreferences))
+        {
+            JSONArray arr = new JSONArray(mauticPreferences);
+            processMauticPreferences(arr, sub);
+        }
+    }
+
+
+    /**
+     * @param ctx
+     * @throws JSONException
+     * @throws SystemException
+     * @throws PortalException
+     */
+    private void parseAndprocessPreferences(DelegateContext ctx) throws JSONException, SystemException, PortalException
+    {
+        long subscriberIndex = GetterUtil.getLong(ctx.getStringValue("subscriberIndex"));
+        JSONArray jarr = new JSONArray(ctx.getStringValue("notificationPreferences"));
+        Subscriber sub = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        JSONArray arr = new JSONArray();
+        for (int i = 0; i < jarr.length(); i++)
+        {
+            JSONObject obj = jarr.getJSONObject(i);
+            if (obj.has("category") && obj.getString("category").equals(promotionalNotificationCategory))
+            {
+                arr.put(obj);
+            }
+            else if (obj.getBoolean("isNotificationEnabled"))
+            {
+                processSubNotificationDelete(obj.getString("eventName"), subscriberIndex, ctx);
+            }
+            else
+            {
+                processSubNotificationAdd(obj.getString("eventName"), subscriberIndex, ctx);
+            }
+        }
+        if (arr.length() > 0)
+            processMauticPreferences(arr, sub);
+    }
+
+
+    /**
+     * invoke update subscriber mautic preferences call to FFM
+     * 
+     * @param jArr
+     * @param sub
+     * @throws JSONException
+     * @throws NoSuchProvisioningTargetsException
+     * @throws SystemException
+     */
+    private void processMauticPreferences(JSONArray jArr, Subscriber sub) throws JSONException, NoSuchProvisioningTargetsException, SystemException
+    {
+        JSONObject obj = new JSONObject();
+        obj.put("definition", "MauticUpdateUserId");
+        obj.put("userId", sub.getSubscriberId());
+        obj.put("mauticid", sub.getMauticId());
+        obj.put("mauticPreferences", jArr.toString());
+        obj.put("transactionId", UUID.randomUUID());
+        ffmClient.postFFM(ffmProvisioningTarget.getWebServiceEndPoint(), obj);
+    }
+
+
+    private void processSubNotificationAdd(String eventName, long subscriberIndex, DelegateContext ctx) throws SystemException, PortalException
+    {
+        SubscriberNotificationPreferencesLocalServiceUtil.addSubNotificationPreferences(eventName, subscriberIndex);
+        updateOperationsHistoryData(ctx, true, eventName);
+    }
+
+
+    private void processSubNotificationDelete(String eventName, long subscriberIndex, DelegateContext ctx) throws SystemException, PortalException
+    {
+        SubscriberNotificationPreferencesLocalServiceUtil.deleteSubNotificationPreferences(eventName, subscriberIndex);
+        updateOperationsHistoryData(ctx, false, eventName);
+    }
+
+
+    /**
+     * custom operation history logging
+     * 
+     * @param ctx
+     * @param isAdd
+     * @param eventName
+     * @throws PortalException
+     * @throws SystemException
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void updateOperationsHistoryData(DelegateContext ctx, boolean isAdd, String eventName) throws PortalException, SystemException
+    {
+        SortedMap<String, Object> changedAttributes = (SortedMap<String, Object>) ctx.getValue("changedAttributes");
+        SortedMap<String, Object> originalAttributes = (SortedMap<String, Object>) ctx.getValue("originalAttributes");
+        Map valueMap = new HashMap<String, String>();
+        Event event = EventLocalServiceUtil.getEvent(eventName);
+        EventType type = EventTypeLocalServiceUtil.getEventType(event.getEventtype());
+        valueMap.put("Channel", type.getTypename());
+        valueMap.put("Event Preference value", isAdd);
+        valueMap.put("Event Category", eventCategories.get(event.getEventCategory() + ""));
+        originalAttributes.put(event.getDisplayName(), valueMap.toString().replaceAll(StringPool.COMMA, StringPool.PIPE));
+        valueMap.remove("Event Preference value");
+        valueMap.put("Event Preference value", !isAdd);
+        changedAttributes.put(event.getDisplayName(), valueMap.toString().replaceAll(StringPool.COMMA, StringPool.PIPE));
+    }
+}

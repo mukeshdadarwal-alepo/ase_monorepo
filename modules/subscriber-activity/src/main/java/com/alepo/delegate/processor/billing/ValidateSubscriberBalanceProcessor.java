@@ -1,0 +1,78 @@
+package com.alepo.delegate.processor.billing;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
+import com.alepo.product.ase.NoSuchSubscriberException;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+public class ValidateSubscriberBalanceProcessor extends RequestProcessor
+{
+
+    protected final static Log logger = LogFactoryUtil.getLog(ValidateSubscriberBalanceProcessor.class.getName());
+
+
+    public ValidateSubscriberBalanceProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        return ValidateSubscriberBalanceProcessor.checkSubscriberBalance(ctx);
+    }
+
+
+    protected static DelegateResponse checkSubscriberBalance(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        double chargeAmount = GetterUtil.getDouble(ctx.getStringValue("chargeAmount"));
+        Subscriber subscriber = null;
+        double totalBalance = 0d;
+        double calculatedBalance = 0d;
+        try
+        {
+            if (chargeAmount > 0)
+            {
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(String.valueOf(ctx.getValue("subscriberId")));
+                totalBalance = subscriber.fetchTotalBalanceWithMaxDebt();
+                calculatedBalance = totalBalance - chargeAmount;
+                logger.info("Balance with max before charge detection" + totalBalance + " after charge +" + chargeAmount + " detection "
+                        + calculatedBalance);
+                if (calculatedBalance <= 0)
+                {
+                    // insufficient balance
+                    response.setStatusKey(ctx.getOperationCode(), SubscriberManagementErrorKeys.KEY_DO_NOT_HAVE_SUFFICIENT_BALANCE,
+                            String.valueOf(chargeAmount));
+                }
+            }
+        }
+        catch (NoSuchSubscriberException e)
+        {
+            logger.trace(e);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL);
+        }
+        catch (SystemException e)
+        {
+            logger.error(e);
+        }
+        catch (PortalException e)
+        {
+            logger.error(e);
+        }
+        return response;
+    }
+}

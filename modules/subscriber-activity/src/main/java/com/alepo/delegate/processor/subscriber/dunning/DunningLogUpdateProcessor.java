@@ -1,0 +1,116 @@
+package com.alepo.delegate.processor.subscriber.dunning;
+
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.DunningNotificationLogs;
+import com.alepo.product.ase.model.impl.DunningNotificationLogsImpl;
+import com.alepo.product.ase.service.DunningNotificationLogsLocalServiceUtil;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+
+public class DunningLogUpdateProcessor extends RequestProcessor
+{
+
+    private static Log _log = LogFactoryUtil.getLog(DunningLogUpdateProcessor.class);
+
+
+    public DunningLogUpdateProcessor() throws Exception
+    {
+        super("", true);
+        _log.info("calling DunningLogUpdateProcessor constructor");
+    }
+
+
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        _log.info("calling DunningLogUpdateProcessor");
+        DelegateResponse response = getNewResponseObject();
+        String userIndex = String.valueOf(ctx.getValue("UserIndex"));
+        String hotLineStatus = String.valueOf(ctx.getValue("HotLineStatus"));
+        String timeStamp = String.valueOf(ctx.getValue("TimeStamp"));
+        String reloadUserSession = String.valueOf(ctx.getValue("ReloadUserSession"));
+        String userId = String.valueOf(ctx.getValue("userId"));
+        int isAcknowledged = 1;
+        _log.info("value of UserIndex is " + userIndex + "\n HotLineStatus is " + hotLineStatus + "\n TimeStamp is " + timeStamp);
+        if (userIndex == null || userIndex.isEmpty())
+        {
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "UserIndex");
+            return response;
+        }
+        if (reloadUserSession == null || reloadUserSession.isEmpty())
+        {
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "ReloadUserSession");
+            return response;
+        }
+        try
+        {
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(DunningNotificationLogs.class).add(
+                    PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
+            query.addOrder(PropertyFactoryUtil.forName("timeStamp").desc());
+            List<Object> recordToUpdate = DunningNotificationLogsLocalServiceUtil.dynamicQuery(query);
+            DunningNotificationLogs dunningLogObj = null;
+            if (recordToUpdate != null && recordToUpdate.size() > 0)
+            {
+                dunningLogObj = (DunningNotificationLogs) recordToUpdate.get(0);
+                _log.debug("value of getTimeStamp is " + dunningLogObj.getTimeStamp());
+                _log.debug("value of getHotLineStatus is " + dunningLogObj.getHotLineStatus());
+                _log.debug("value of getUserIndex is " + dunningLogObj.getUserIndex());
+                _log.debug("value of getNotificationLogIndex is " + dunningLogObj.getNotificationLogIndex());
+                _log.debug("Updating the record with NotificationLogIndex = " + dunningLogObj.getNotificationLogIndex() + " \n for the userIndex: "
+                        + dunningLogObj.getUserIndex());
+                SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss");
+                Date timeDate;
+                if (timeStamp != null && !timeStamp.isEmpty())
+                {
+                    timeDate = sdf.parse(timeStamp);
+                    _log.debug("Parsed Date is : " + timeDate);
+                }
+                else
+                {
+                    _log.debug("Input date is null or empty so setting it to current date");
+                    timeDate = new Date();
+                }
+                _log.info("Calling Dunning log Updation");
+                if (dunningLogObj.getIsAcknowledged() != 1)
+                {
+                    dunningLogObj.setIsAcknowledged(isAcknowledged);
+                    dunningLogObj.setTimeStamp(timeDate);
+                    DunningNotificationLogsLocalServiceUtil.updateDunningNotificationLogs(dunningLogObj);
+                    _log.info("Dunning log Updation Success");
+                }
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+            }
+            else
+            {
+                _log.error("No record found for the requested UserIndex: " + userIndex);
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_RECORD_NOT_FOUND_FOR_DUNNINGLOG);
+            }
+        }
+        catch (SystemException e)
+        {
+            _log.error("Exception while updating DunningLog " + e.getCause());
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUNNINGLOG_UPDATE_FAILED, e.getMessage());
+        }
+        catch (ParseException e)
+        {
+            _log.error("Exception while updating DunningLog " + e.getCause());
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUNNINGLOG_UPDATE_FAILED, e.getMessage());
+        }
+        ctx.setValue("userId", userId);
+        ctx.setValue("ReloadUserSession", reloadUserSession);
+        return response;
+    }
+}

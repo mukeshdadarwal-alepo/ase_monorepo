@@ -1,0 +1,86 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.service.delete;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.vo.ServiceRequest;
+import com.alepo.product.ase.model.ServiceOptions;
+import com.alepo.product.ase.model.ServicesTransactions;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class CancelEachServiceInDelete is used to cancel the existing services of a subscriber one by one. 
+ */
+public class CancelEachServiceInDelete extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new cancel service.
+     * 
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public CancelEachServiceInDelete() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            ServiceRequest serviceRequestObject = (ServiceRequest) ctx.getValue("serviceRequestObject");
+            logger_.debug("serviceRequestObject :" + serviceRequestObject);
+            Long serviceTransactionIndex = GetterUtil.getLong(serviceRequestObject.getServiceTransactionIndex());
+            // Get ServicesTransactions by serviceTransactionIndex
+            ServicesTransactions servicesTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+            // Get ServiceOptions by ServiceOptionName
+            ServiceOptions serviceOptions = servicesTransaction.fetchServiceOption();
+            // Setting required values in context for billing and next processors
+            ctx.setValue(ServicesTransactions.class.getName(), servicesTransaction);
+            ctx.setValue(ServiceOptions.class.getName(), serviceOptions);
+            ctx.setValue("serviceIndex", String.valueOf(servicesTransaction.getServiceIndex()));
+            ctx.setValue("servicesTransactionIndex", String.valueOf(servicesTransaction.getServiceTransactionIndex()));
+            ServicesTransactionsLocalServiceUtil.cancelServiceTransaction(servicesTransaction, (Subscriber) ctx.getValue(Subscriber.class.getName()),
+                    serviceOptions, ctx.getDateStamp());
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+        }
+        catch (AlepoRollBackException se)
+        {
+            logger_.error("Error Occurred while cancelling service" + se);
+            response.setStatus(new AlepoCustomException(operation, se));
+        }
+        catch (PortalException pe)
+        {
+            logger_.error(pe);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_VALIDATE_SERVICE, pe.getMessage());
+        }
+        catch (SystemException se)
+        {
+            logger_.error(se);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_VALIDATE_SERVICE, se.getMessage());
+        }
+        return response;
+    }
+}

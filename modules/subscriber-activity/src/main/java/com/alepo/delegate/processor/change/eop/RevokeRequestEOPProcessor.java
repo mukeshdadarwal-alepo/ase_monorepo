@@ -1,0 +1,82 @@
+package com.alepo.delegate.processor.change.eop;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_INVALID_OPERATION;
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+public class RevokeRequestEOPProcessor extends RequestProcessor
+{
+
+    public static final String operationProductEOPName = "revokeSwitchProductEOP";
+    public static final String operationFinalizeEOPName = "revokeFinalizeEOP";
+
+
+    public RevokeRequestEOPProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        try
+        {
+            performAction(ctx);
+            response.setStatusKey(operation, KEY_SUCCESS);
+        }
+        catch (AlepoRollBackException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            logger_.error(e.getErrorMessage());
+            response.setStatus(e);
+        }
+        return response;
+    }
+
+
+    private void performAction(DelegateContext ctx) throws AlepoRollBackException
+    {
+        Long UserIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+        String operation = ctx.getOperationCode();
+        try
+        {
+        	int onExpiredAction =GetterUtil.getInteger(String.valueOf(ctx.getValue("onExpireAction")));
+            int newPlanIndex = 0;
+            if (operation.equals(operationProductEOPName))
+            {
+                logger_.error("User Requested to revoke change Plan EOP with userIndex: " + UserIndex);
+                subscriberDetail.setOnExpireAction(onExpiredAction);
+                subscriberDetail.setNewPlanIndex(newPlanIndex);
+            }
+            else if (operation.equals(operationFinalizeEOPName))
+            {
+                logger_.error("User Requested to revoke Finalize EOP with userIndex: " + UserIndex);
+                subscriberDetail.setOnExpireAction(onExpiredAction);
+            }
+            else
+            {
+                throw new AlepoCustomException(KEY_INVALID_OPERATION);
+            }
+        }
+        catch (AlepoCustomException e)
+        {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+            logger_.error(e.getErrorMessage());
+        }
+    }
+}

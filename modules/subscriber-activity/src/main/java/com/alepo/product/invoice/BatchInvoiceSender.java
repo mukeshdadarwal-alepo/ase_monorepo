@@ -1,0 +1,286 @@
+package com.alepo.product.invoice;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.notification.processors.vo.DataItem;
+import com.alepo.notification.processors.vo.TriggerRequest;
+import com.alepo.notification.processors.vo.TriggerResponse;
+import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.product.ase.model.Bills;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.model.impl.BillsImpl;
+import com.alepo.product.ase.service.BillsLocalServiceUtil;
+import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.product.ase.service.NotificationServiceUtil;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.StringPool;
+
+
+public final class BatchInvoiceSender
+{
+
+    /** The _log. */
+    private static Log logger = LogFactoryUtil.getLog(BatchInvoiceSender.class);
+    public static final long PAPER = 2;
+
+    private BatchInvoiceSender()
+    {
+    }
+
+
+    public static BatchInvoiceSender getInstance()
+    {
+        return new BatchInvoiceSender();
+    }
+
+
+    public void sendInvoice(String eventName, String type)
+    {
+        // String eventName = "SEND_INVOICE";
+        List<Object> billList = new ArrayList<Object>();
+        try
+        {
+            String key = "invoice.getinvoicelist.query";
+            //billList = CustomQueryLocalServiceUtil.queryResultSet(ConfUtil.getInstance().getKeyValue("PipelineConfig", key, StringPool.BLANK), 1);
+            //logger.info("Number of count: " + billList);
+            key = "invoice.thread.query";
+            String queryStr = ConfUtil.getInstance().getKeyValue("PipelineConfig", key, StringPool.BLANK);
+            Map classMap = new HashMap();
+            classMap.put("Bills", BillsImpl.class);
+            String[] billsFilter = {};
+            billList = CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);
+            long count = 0;
+            String invoicePath = StringPool.BLANK;
+            for (Iterator iterator = billList.iterator(); iterator.hasNext();)
+            {
+                Bills bills = (Bills) iterator.next();
+                invoicePath = bills.getInvoicePath();
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(bills.getUserIndex() + StringPool.BLANK));
+                SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+                if (!StringUtils.isEmpty(type) && type.equalsIgnoreCase("email"))
+                {
+                    if (!StringUtils.isEmpty(subscriberDetail.getEmail()) && subscriberDetail.getInvoicePreference() != PAPER)
+                    {
+                        if (!bills.isEmailed())
+                        {
+                            sendMail(subscriber, subscriberDetail.getEmail(), bills, invoicePath, eventName);
+                        }
+                        else
+                        {
+                            logger.info("Invoice Already Sent to emailId:" + subscriberDetail.getEmail() + ", subscriberId:"
+                                    + subscriber.getSubscriberId());
+                        }
+                    }
+                    else
+                    {
+                        logger.info("Email Id is empty , SubscriberID:" + subscriber.getSubscriberId());
+                    }
+                }
+                else if (!StringUtils.isEmpty(type) && type.equalsIgnoreCase("sms"))
+                {
+                    if (!StringUtils.isEmpty(subscriberDetail.getMobile()))
+                    {
+                        if (bills.getExported3() != 1)
+                        {
+                            sendSMS(subscriber, subscriberDetail.getMobile(), bills, eventName);
+                        }
+                        else
+                        {
+                            logger.info("Invoice Already Sent to mobile: " + subscriberDetail.getMobile() + "+,subscriberID:"
+                                    + subscriber.getSubscriberId());
+                        }
+                    }
+                    else
+                    {
+                        logger.info("Mobile number is empty, SubscriberID:" + subscriber.getSubscriberId());
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.error(ex.getMessage());
+            logger.debug(ex);
+        }
+    }
+
+
+    public static boolean sendSMS(Subscriber subscriber, String smsTO, Bills bills, String emailEvent_)
+    {
+        long count = bills.getBillIndex();
+        boolean smsSent = false;
+        Object eventName = emailEvent_;
+        try
+        {         	
+        	final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        	
+            TriggerResponse[] respArray = new TriggerResponse[1];
+            TriggerRequest[] request = new TriggerRequest[1];
+            TriggerRequest notif = new TriggerRequest();
+            notif.setEventName(String.valueOf(eventName));
+            notif.setPriority(4);
+            notif.setTimeToLive(0L);
+            notif.setSync(false);
+            DataItem dataItem = new DataItem("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
+            DataItem dataItem3 = new DataItem("subscriberId", String.valueOf(subscriber.getSubscriberId()));
+            DataItem dataItem1 = new DataItem("BILLINDEX", String.valueOf(count));
+            DataItem dataItem2 = new DataItem("smsTO", smsTO);
+            DataItem dataItem5 = new DataItem("BILLSAMOUNT", String.valueOf(bills.getTotal()));
+            DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(formatter.format(bills.getDueDate())) : ""); 
+            DataItem dataItem7 = new DataItem("BILLSCREATEDATE", String.valueOf(formatter.format(bills.getCreateDate())));
+            DataItem[] dataItems = new DataItem[]{dataItem, dataItem2, dataItem1, dataItem5, dataItem6, dataItem7, dataItem3};
+            notif.setDataItems(dataItems);
+            request[0] = notif;
+            respArray = NotificationServiceUtil.trigger(request);
+            if (respArray != null)
+            {
+                logger.debug("Response array lenght is: " + respArray.length);
+                if (respArray.length > 0)
+                {
+                    logger.debug("Response code from notification is: " + respArray[0].getStatusCode());
+                    // obj.put("statusCode", respArray[0].getStatusCode());
+                    if (respArray[0].getStatusCode() == 102)
+                    {
+                        bills.setExported3(1);
+                        smsSent = true;
+                        BillsLocalServiceUtil.updateBills(bills);
+                        logger.info("send sms method called successfully, subscriberId:" + subscriber.getSubscriberId());
+                    }
+                    else
+                    {
+                        smsSent = false;
+                    }
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error("Initiating Event [" + eventName + "] Failed", e);
+            smsSent = false;
+        }
+        return smsSent;
+    }
+
+
+    public boolean sendMail(Subscriber subscriber, String emailTo_, Bills bills, String attachment_, String emailEvent_) throws Exception
+    {
+        boolean mailSent = false;
+        // DelegateResponse response = getNewResponseObject();
+        Object emailTo = emailTo_;
+        Object eventName = emailEvent_;
+        Object attachment = attachment_;
+        logger.debug("input value for emailTo " + emailTo);
+        logger.debug("input value for eventName " + eventName);
+        try
+        {
+            if (emailTo == null)
+            {
+                logger.info("value of emailTo is Null");
+            }
+            else if (eventName == null)
+            {
+                logger.info("value of eventName is Null");
+            }
+            else
+            {
+                String[] emailToArray;
+                if (emailTo instanceof String)
+                {
+                    emailToArray = new String[]{(String) emailTo};
+                    logger.info("emailToArray is an String");
+                }
+                else
+                {
+                    emailToArray = (String[]) emailTo;
+                    logger.info("emailToArray is an Array");
+                }
+                logger.debug("Initiating Event [" + eventName + "] with Parameter [to=" + Arrays.toString(emailToArray) + "]");
+                try
+                {
+                    TriggerRequest[] request = new TriggerRequest[1];
+                    TriggerRequest notif = new TriggerRequest();
+                    notif.setEventName(String.valueOf(eventName));
+                    notif.setPriority(4);
+                    notif.setTimeToLive(0L);
+                    notif.setSync(false);
+                    TriggerResponse[] respArray = new TriggerResponse[1];
+                    String emailToString = StringPool.BLANK;
+                    StringBuffer emailToStringBuffer = new StringBuffer();
+                    logger.debug("lenght of emailToArray.length is: " + emailToArray.length);
+                    if (emailToArray.length > 0)
+                    {
+                        for (int i = 0; i < emailToArray.length; i++)
+                        {
+                            emailToStringBuffer.append(StringPool.COMMA);
+                            emailToStringBuffer.append(emailToArray[i]);
+                        }
+                    }
+                    emailToString = emailToStringBuffer.deleteCharAt(0).toString();
+                    logger.debug("final value of smsToString is: " + emailToString);
+                    DataItem dataItem = new DataItem("EMAIL_TO", emailToString);
+                    DataItem dataItem1 = new DataItem("ATTACHMENT", String.valueOf(attachment));
+                    DataItem dataItem2 = new DataItem("subscriberId", subscriber.getSubscriberId());
+                    DataItem dataItem3 = new DataItem("BILLINDEX", String.valueOf(bills.getBillIndex()));
+                    DataItem dataItem4 = new DataItem("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
+                    DataItem dataItem5 = new DataItem("BILLSAMOUNT", String.valueOf(bills.getTotal()));
+                    DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(bills.getDueDate()):"");
+                    DataItem dataItem7 = new DataItem("BILLSCREATEDATE", String.valueOf(bills.getCreateDate()));
+                    DataItem[] dataItems = new DataItem[]{dataItem, dataItem1, dataItem2, dataItem3, dataItem4, dataItem5, dataItem6, dataItem7};
+                    notif.setDataItems(dataItems);
+                    request[0] = notif;
+                    respArray = NotificationServiceUtil.trigger(request);
+                    if (respArray != null)
+                    {
+                        logger.debug("Response array lenght is: " + respArray.length);
+                        if (respArray.length > 0)
+                        {
+                            logger.debug("Response code from notification is: " + respArray[0].getStatusCode());
+                            // obj.put("statusCode", respArray[0].getStatusCode());
+                            if (respArray[0].getStatusCode() == 102)
+                            {
+                                mailSent = true;
+                                bills.setEmailed(true);
+                                logger.info("sendMail method called successfully, subscriberId:" + subscriber.getSubscriberId());
+                            }
+                            else
+                            {
+                                mailSent = false;
+                                bills.setEmailed(false);
+                            }
+                        }
+                    }
+                    // return response;
+                    BillsLocalServiceUtil.updateBills(bills);
+                }
+                catch (Exception e)
+                {
+                    logger.error("Initiating Event [" + eventName + "] Failed", e);
+                    mailSent = false;
+                    bills.setEmailed(false);
+                    BillsLocalServiceUtil.updateBills(bills);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error(e.getCause(), e);
+            mailSent = false;
+            bills.setEmailed(false);
+            BillsLocalServiceUtil.updateBills(bills);
+        }
+        return mailSent;
+    }
+}

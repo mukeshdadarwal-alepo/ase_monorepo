@@ -3,16 +3,18 @@
  */
 package com.alepo.statemachine.configurations;
 
-import com.alepo.se.crm.subscriber.constants.SubscriberEvents;
-import com.alepo.se.crm.subscriber.constants.SubscriberState;
-import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.constants.SubscriberEvents;
+import com.alepo.constants.SubscriberState;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.stateful.Transition;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.config.factory.FsmBuilder;
 import com.alepo.stateful.impl.DefaultTransition;
 import com.alepo.statemachine.StateMachineConfig;
-import com.alepo.statemachine.activities.BankAdjustmentTransition;
 import com.alepo.statemachine.activities.ExtendValidityTransition;
+import com.alepo.statemachine.activities.BankAdjustmentTransition;
+import com.alepo.statemachine.activities.CreditLinePurchaseTransition;
 import com.alepo.statemachine.activities.GiftCreditSubscriberTransition;
 import com.alepo.statemachine.activities.PostAmountTransition;
 import com.alepo.statemachine.activities.SuspendSubscriberTransition;
@@ -20,15 +22,12 @@ import com.alepo.statemachine.activities.SwitchProductEOPTransition;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import org.osgi.service.component.annotations.Activate;
-import org.osgi.service.component.annotations.Component;
-
 
 // TODO: Auto-generated Javadoc
 /**
- * The class SubscriberStateMachineConfigurations is used to create the varied state machine configurations for a subscriber.
+ * The class SubscriberStateMachineConfigurations is used to create the varied state
+ * machine configurations for a subscriber.
  */
-@Component(immediate = true, service = StateMachineConfig.class)
 public class SubscriberStateMachineConfigurations implements StateMachineConfig
 {
 
@@ -45,7 +44,7 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
      */
     private FsmBuilder<Subscriber, SubscriberState, SubscriberEvents> getSubscriberFSM()
     {
-        return new FsmBuilder<Subscriber, SubscriberState, SubscriberEvents>(Subscriber.class);
+        return new FsmBuilder<Subscriber, SubscriberState, SubscriberEvents>(SubscriberImpl.class);
     }
 
 
@@ -54,7 +53,6 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
      * 
      * @see com.alepo.statemachine.StateMachineConfig#loadConfigurations()
      */
-    @Activate
     @Override
     public void loadConfigurations() throws Exception
     {
@@ -65,6 +63,7 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
         createExtendValidityConfiguration();
         createSuspendSubscriberConfigurations();
         createGiftingConfigurations();
+        createCreditLineConfigurations();
         createSwtichProductEOPConfigurations();
         subscriberFSM.done();
         log_.info("User state machine initialized");
@@ -94,6 +93,24 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
         // Active Subscriber
         subscriberFSM.addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.ACTIVE,
                 SubscriberState.ACTIVE, SubscriberEvents.GIFTCREDIT).addTransitionAction(giftCreditTransition));
+    }
+
+
+    /**
+     * Creates the gifting configuration.
+     */
+    private void createCreditLineConfigurations()
+    {
+        TransitionAction<Subscriber, SubscriberState, SubscriberEvents> CreditLineTransition = CreditLinePurchaseTransition.getInstance();
+        // build transitions
+        // Active Subscriber
+        subscriberFSM
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.EXPIRED, SubscriberState.EXPIRED,
+                        SubscriberEvents.CREDITLINEPURCHASE).addTransitionAction(CreditLineTransition))
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.INACTIVE,
+                        SubscriberState.INACTIVE, SubscriberEvents.CREDITLINEPURCHASE).addTransitionAction(CreditLineTransition))
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.ACTIVE, SubscriberState.ACTIVE,
+                        SubscriberEvents.CREDITLINEPURCHASE).addTransitionAction(CreditLineTransition));
     }
 
 
@@ -132,12 +149,16 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
         Transition<Subscriber, SubscriberState, SubscriberEvents> expireToActiveTransition = new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(
                 SubscriberState.EXPIRED, SubscriberState.ACTIVE, SubscriberEvents.EXTENDVALIDITY).addTransitionAction(adjustValidityAction)
                         .addGuard(ExtendValidityTransition.getExpireToActiveTransition());
+        Transition<Subscriber, SubscriberState, SubscriberEvents> dunningToDunningTransition = new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(
+                SubscriberState.DUNNING, SubscriberState.DUNNING, SubscriberEvents.EXTENDVALIDITY).addTransitionAction(adjustValidityAction)
+                        .addGuard(ExtendValidityTransition.getDunningToDunningTransition());
         subscriberFSM
                 .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.ACTIVE, SubscriberState.ACTIVE,
                         SubscriberEvents.EXTENDVALIDITY).addTransitionAction(adjustValidityAction))
                 .addTransition(expireToActiveTransition).addTransition(expireToExpireTransition)
                 .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.INACTIVE, SubscriberState.ACTIVE,
-                        SubscriberEvents.EXTENDVALIDITY).addTransitionAction(adjustValidityAction));
+                        SubscriberEvents.EXTENDVALIDITY).addTransitionAction(adjustValidityAction))
+                .addTransition(dunningToDunningTransition);
     }
 
 
@@ -189,10 +210,19 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
                 .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.INACTIVE,
                         SubscriberState.INACTIVE, SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction))
                 // PAYMENTPENDING Subscriber
-                        .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.PAYMENTPENDING,
-                SubscriberState.PAYMENTPENDING, SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction));
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.PAYMENTPENDING,
+                        SubscriberState.PAYMENTPENDING, SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction))
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.DUNNING, SubscriberState.DUNNING,
+                        SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction))
+                // blocked subscriber
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.BLOCKED, SubscriberState.BLOCKED,
+                        SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction))
+                // Freeze subscriber
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.FREEZE, SubscriberState.FREEZE,
+                        SubscriberEvents.POSTAMOUNT).addTransitionAction(postAmountAction));
     }
-    
+
+
     /**
      * Creates the post amount configuration.
      */
@@ -230,8 +260,16 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
                 .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.INACTIVE,
                         SubscriberState.INACTIVE, SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction))
                 // PAYMENTPENDING Subscriber
-                        .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.PAYMENTPENDING,
-                SubscriberState.PAYMENTPENDING, SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction));
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.PAYMENTPENDING,
+                        SubscriberState.PAYMENTPENDING, SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction))
+                // DUNNING Subscriber
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.DUNNING, SubscriberState.DUNNING,
+                        SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction))
+                // blocked subscriber
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.BLOCKED, SubscriberState.BLOCKED,
+                        SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction))
+                // Freeze subscriber
+                .addTransition(new DefaultTransition<Subscriber, SubscriberState, SubscriberEvents>(SubscriberState.FREEZE, SubscriberState.FREEZE,
+                        SubscriberEvents.POSTAMOUNTWSRC).addTransitionAction(postAmountAction));
     }
-    
 }

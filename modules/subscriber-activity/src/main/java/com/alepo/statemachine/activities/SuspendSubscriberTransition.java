@@ -3,10 +3,10 @@
  */
 package com.alepo.statemachine.activities;
 
-import com.alepo.se.crm.subscriber.constants.SubscriberEvents;
-import com.alepo.se.crm.subscriber.constants.SubscriberState;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.constants.SubscriberEvents;
+import com.alepo.constants.SubscriberState;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
 

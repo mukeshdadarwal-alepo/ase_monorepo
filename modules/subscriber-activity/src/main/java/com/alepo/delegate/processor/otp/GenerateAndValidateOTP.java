@@ -1,0 +1,241 @@
+package com.alepo.delegate.processor.otp;
+
+import java.time.LocalDateTime;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.math.NumberUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.ase.utils.CommonUtils;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateHandler;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.security.EncoderAlgo;
+import com.alepo.security.EncoderFactory;
+import com.alepo.utils.OTPAuthenticationHelper;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+@Deprecated
+public class GenerateAndValidateOTP extends RequestProcessor
+{
+
+    private static Log logger_ = LogFactoryUtil.getLog(GenerateAndValidateOTP.class);
+
+    /**
+     * Instantiates a GenerateAndValidateOTP processor.
+     * 
+     * @throws Exception the exception
+     */
+    public GenerateAndValidateOTP() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    /**
+     * Instantiates a new default value processor.
+     *
+     * @param configurationParam the configuration param
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public GenerateAndValidateOTP(String configurationParam) throws AlepoCustomException
+    {
+        super(configurationParam, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        String cmd = getConfigurationParamName();
+        if (cmd.equals("GenerateOTP"))
+        {
+            return validateRequestAndGenerateOTP(ctx);
+        }
+        else if (cmd.equals("ValidateOTP"))
+        {
+            return validateOTP(ctx);
+        }
+        return response;
+    }
+
+
+    private DelegateResponse validateRequestAndGenerateOTP(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        if (!ctx.containsKey("deviceToken") && !ctx.containsKey("subscriberId") && !ctx.containsKey("email") && !ctx.containsKey("mobile"))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+                    "deviceToken / subscriberId / email / mobile");
+            return response;
+        }
+        if ((ctx.containsKey("deviceToken") && StringUtils.isBlank(ctx.getStringValue("deviceToken")))
+                || (ctx.containsKey("subscriberId") && StringUtils.isBlank(ctx.getStringValue("subscriberId")))
+                || (ctx.containsKey("email") && StringUtils.isBlank(ctx.getStringValue("email")))
+                || (ctx.containsKey("mobile") && !NumberUtils.isDigits(ctx.getStringValue("mobile"))))
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_DATA_RECEIVED,
+                    "deviceToken / subscriberId / email / mobile");
+            return response;
+        }
+        response = getSubscriber(ctx);
+        if (response.getStatusCode() != 0)
+        {
+            return response;
+        }
+        String token = generateOTP(ctx);
+        response.setValue("token", token);
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        return response;
+    }
+
+
+    public String generateOTP(DelegateContext ctx)
+    {
+        String MaxNumber = "999999999";
+        int otpLength;
+        logger_.info("inside generate OTP");
+        String token = "";
+        try
+        {
+            LocalDateTime localDateTime = LocalDateTime.now();
+            if (!ctx.containsKey("OTPLength") && !NumberUtils.isDigits(ctx.getStringValue("OTPLength")))
+            {
+                otpLength = NumberUtils.toInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OTPLength"));
+            }
+            else
+            {
+                otpLength = NumberUtils.toInt(ctx.getStringValue("OTPLength"));
+            }
+            int otpExpiry = NumberUtils.toInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OTPExpiry"));
+            int min = Integer.parseInt(MaxNumber.substring(0, otpLength - 1));
+            int max = Integer.parseInt(MaxNumber.substring(0, otpLength));
+            int otp = CommonUtils.getRandomNumberInRange(min, max);
+            EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+            ctx.setValue("otp", otp);
+            ctx.setValue("otpExpiryTime", CommonUtils.convertTimeFormate(otpExpiry));
+            localDateTime = localDateTime.plusSeconds(otpExpiry);
+            logger_.info("adding OTP expiry time" + ctx.getStringValue("otpExpiryTime"));
+            token = algo.encrypt(String.valueOf(otp) + " " + localDateTime);
+        }
+        catch (Exception e)
+        {
+            logger_.info("unable to encrypt OTP token");
+        }
+        return token;
+    }
+
+
+    private DelegateResponse getSubscriber(DelegateContext ctx)
+    {
+        Subscriber subscriber = null;
+        DelegateResponse response = new DelegateResponse();
+        try
+        {
+            if (ctx.containsKey("subscriberId"))
+            {
+                String subscriberId = ctx.getStringValue("subscriberId");
+                subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
+            }
+            else if (ctx.containsKey("email"))
+            {
+                long subscriberIndex = SubscriberDetailLocalServiceUtil.getSubscriberDetailsByEmail(ctx.getStringValue("email")).getUserIndex();
+                ctx.setValue("subscriberIndex", subscriberIndex);
+            }
+            else if (ctx.containsKey("mobile"))
+            {
+                long subscriberIndex = SubscriberDetailLocalServiceUtil.getSubscriberDetailsByMobile(ctx.getStringValue("mobile")).getUserIndex();
+                ctx.setValue("subscriberIndex", subscriberIndex);
+            }
+            else
+            {
+                String deviceToken = GetterUtil.getString(String.valueOf(ctx.getValue("deviceToken")));
+                subscriber = SubscriberLocalServiceUtil.getSubscriberAssociatedWithToken(deviceToken);
+                ctx.setValue("subscriberId", subscriber.getSubscriberId());
+            }
+            if (null == subscriber && !ctx.containsKey("subscriberIndex"))
+            {
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND, "Subscriber Not Found");
+                return response;
+            }
+            if (ctx.containsKey("pushNotificationToken"))
+            {
+                subscriber.setPushNotificationToken(ctx.getStringValue("pushNotificationToken"));
+                try
+                {
+                    SubscriberLocalServiceUtil.updateSubscriber(subscriber);
+                }
+                catch (NumberFormatException | AlepoRollBackException e)
+                {
+                    logger_.error("unable to update push notification on subscriber table");
+                    e.printStackTrace();
+                }
+            }
+            ctx.setOperationCode("fetchSubscriber");
+            response = DelegateHandler.getInstance().process(ctx);
+        }
+        catch (SystemException | PortalException e)
+        {
+            logger_.info("Unable fetch Subscriber Details for given subscriberId");
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND, "Subscriber Not Found");
+            e.printStackTrace();
+        }
+        return response;
+    }
+
+
+    private DelegateResponse validateOTP(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+        String decryptedOTP;
+        try
+        {
+            decryptedOTP = algo.decrypt(ctx.getStringValue("token"));
+            response = OTPAuthenticationHelper.authenticateOTP(ctx, decryptedOTP);
+            if (response.getStatusCode() == 0 && ctx.containsKey("subscriberDetails")
+                    && (ctx.getStringValue("subscriberDetails")).equalsIgnoreCase("true"))
+            {
+                if (!ctx.containsKey("deviceToken") && !ctx.containsKey("subscriberId") && !ctx.containsKey("email") && !ctx.containsKey("mobile"))
+                {
+                    response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
+                            "deviceToken / subscriberId / email / mobile");
+                    return response;
+                }
+                if ((ctx.containsKey("deviceToken") && StringUtils.isBlank(ctx.getStringValue("deviceToken")))
+                        || (ctx.containsKey("subscriberId") && StringUtils.isBlank(ctx.getStringValue("subscriberId")))
+                        || (ctx.containsKey("email") && StringUtils.isBlank(ctx.getStringValue("email")))
+                        || (ctx.containsKey("mobile") && NumberUtils.isDigits(ctx.getStringValue("subscriberId"))))
+                {
+                    response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_DATA_RECEIVED,
+                            "deviceToken / subscriberId / email / mobile");
+                    return response;
+                }
+                response = getSubscriber(ctx);
+                if (response.getStatusCode() != 0)
+                {
+                    return response;
+                }
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+            }
+        }
+        catch (Exception e)
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
+            e.printStackTrace();
+        }
+        return response;
+    }
+}

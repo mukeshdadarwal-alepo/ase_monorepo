@@ -1,0 +1,267 @@
+package com.alepo.delegate.service.facade;
+
+import java.text.DateFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
+import java.util.List;
+import java.util.concurrent.Callable;
+
+import org.apache.commons.collections.CollectionUtils;
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.utils.DateUtil;
+import com.alepo.delegate.processor.utils.RolloverPolicyUtility;
+import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
+import com.alepo.product.ase.model.RewardPointsStatement;
+import com.alepo.product.ase.model.RolloverPolicies;
+import com.alepo.product.ase.model.ServiceOptions;
+import com.alepo.product.ase.model.SubscriberRewardPoint;
+import com.alepo.product.ase.model.SubscriberRewardPointHistory;
+import com.alepo.product.ase.service.BillingPolicyLocalServiceUtil;
+import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.product.ase.service.RewardPointsStatementLocalServiceUtil;
+import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
+import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+
+public class RenewSubscriberExecutor implements Callable<List<String>>
+{
+
+    String billingDate;
+    String renewQuery;
+    Long userIndex;
+    boolean isBillInAdvance;
+    Long billingIndex;
+    int cycleDuration;
+    int cyclesBeforeInvoicing;
+    boolean billOnAnniversary;
+    int cycleDate;
+    DateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+    private Log logger = LogFactoryUtil.getLog(this.getClass());
+
+
+    public RenewSubscriberExecutor(String renewQuery, long userIndex, long billingIndex, boolean isBillInAdvance, int cycleDuration,
+            int cyclesBeforeInvoicing, boolean billOnAnniversary, int cycleDate, String billingDate)
+    {
+        this.renewQuery = renewQuery;
+        this.userIndex = userIndex;
+        this.isBillInAdvance = isBillInAdvance;
+        this.billingDate = billingDate;
+        this.billingIndex = billingIndex;
+        this.cycleDuration = cycleDuration;
+        this.cyclesBeforeInvoicing = cyclesBeforeInvoicing;
+        this.billOnAnniversary = billOnAnniversary;
+        this.cycleDate = cycleDate;
+    }
+
+
+    @Override
+    public List<String> call() throws Exception
+    {
+        long startTime = System.currentTimeMillis();
+        List<String> statments = new ArrayList<String>();
+        List<Object[]> transactionList = getTransactions();
+        logger.debug("Fetched user bank " + transactionList.size());
+        List<Long> serviceOptionsList=new ArrayList<>();
+        List<Object> carryRewardPoint=new ArrayList<>();
+        String queryForCarryRewardPoint = "select sum(TRANSACTIONVALUE) from rewardpointsstatement where EXPIRYDATE>=STR_TO_DATE('"
+				+ billingDate + "','%Y-%m-%d %H:%i:%s') and SUBSCRIBERINDEX="+userIndex;
+		logger.info("query to excecute :" + queryForCarryRewardPoint);
+		carryRewardPoint = CustomQueryLocalServiceUtil.queryResultSet(queryForCarryRewardPoint, 0, 1);
+		Long rewardPointsCarry = CollectionUtils.isNotEmpty(carryRewardPoint)
+				? Long.parseLong((String.valueOf(carryRewardPoint.get(0) != null ? carryRewardPoint.get(0) : "0")))
+				: 0l;
+		logger.info("Carry reward points on renewal : "+rewardPointsCarry);
+        for (Object[] transaction : transactionList)
+        {
+            logger.debug("Details fetch for renew banks " + Arrays.toString(transaction));
+            Integer expiresAfterCycles = Integer.parseInt(transaction[5].toString());
+            Integer serviceCycleCount = Integer.parseInt(transaction[4].toString());
+            Integer renewalOptions = Integer.parseInt(transaction[6].toString());
+            boolean autoRenew = "1".equals(String.valueOf(transaction[7])) ? true : false;
+            logger.debug("Is auto renew options " + autoRenew);
+            boolean isUpdatingBank = isRenewSubscriberBank(expiresAfterCycles, serviceCycleCount, renewalOptions, String.valueOf(transaction[0]));
+            logger.debug("Is updating banks " + isUpdatingBank);
+            if (isUpdatingBank)
+            {
+                double rollOveredBalance = 0;
+                Date endDate = BillingPolicyLocalServiceUtil.getEndDateOfRenewOption(cycleDuration, cyclesBeforeInvoicing, isUpdatingBank, cycleDate,
+                        autoRenew, Integer.parseInt(String.valueOf(transaction[8])), null, dateFormat.parse(billingDate));
+                logger.debug("Calculated bank end date " + endDate);
+                if (autoRenew)
+                {
+                    rollOveredBalance = getRollOveredBanks(Long.parseLong(String.valueOf(transaction[0])),
+                            Double.valueOf(String.valueOf(transaction[10])), Long.parseLong(String.valueOf(transaction[1])),
+                            Long.parseLong(String.valueOf(transaction[12])), String.valueOf(transaction[13]),endDate);
+                    logger.debug("RollOvered balance " + rollOveredBalance);
+                   
+                    logger.info("Reward Points On auto Renew");
+                    ServiceOptions serviceOptions= ServiceOptionsLocalServiceUtil.getServiceOptions(Long.parseLong(String.valueOf(transaction[1])));
+                    
+					if (serviceOptions.getRewardPointsOnRenewal() > 0 && !serviceOptionsList.contains(Long.parseLong(String.valueOf(transaction[1])))) {
+						try {
+							SubscriberRewardPointHistory subscriberRewardPointHistory = SubscriberRewardPointHistoryLocalServiceUtil.createSubscriberRewardPointHistory(CounterLocalServiceUtil.increment(SubscriberRewardPointHistory.class.getName()));
+							subscriberRewardPointHistory.setUserIndex(Long.parseLong(String.valueOf(transaction[3])));
+							subscriberRewardPointHistory.setServiceOptionIndex(Long.parseLong(String.valueOf(transaction[1])));
+							subscriberRewardPointHistory.setRewardPoints(serviceOptions.getRewardPointsOnRenewal());
+							subscriberRewardPointHistory.setOperationCode("RenewServiceBank");
+							SubscriberRewardPointHistoryLocalServiceUtil.addSubscriberRewardPointHistory(subscriberRewardPointHistory);
+							List<Object> rewardPointIndexList=new  ArrayList<>();
+							String queryForRewardPointIndex = "select REWARDPOINTINDEX from subscriberrewardpoints where USERINDEX="+ Long.parseLong(String.valueOf(transaction[3]));
+							rewardPointIndexList= CustomQueryLocalServiceUtil.queryResultSet(queryForRewardPointIndex, 0, 1);
+							Long rewardPointIndex = CollectionUtils.isNotEmpty(rewardPointIndexList)
+									? Long.parseLong((String.valueOf(rewardPointIndexList.get(0) != null ? rewardPointIndexList.get(0) : "0")))
+											: 0l;
+							if (rewardPointIndex > 0l) {
+								SubscriberRewardPoint subscriberRewardPoint = SubscriberRewardPointLocalServiceUtil.getSubscriberRewardPoint(rewardPointIndex);
+								subscriberRewardPoint.setRewardPoint(rewardPointsCarry + serviceOptions.getRewardPointsOnRenewal());
+								rewardPointsCarry+=serviceOptions.getRewardPointsOnRenewal();
+								subscriberRewardPoint.setEarnedDate(new Date());
+								subscriberRewardPoint.setExpiryDate(DateUtil.calculateRewordPointExpireDate(new Date()));
+								SubscriberRewardPointLocalServiceUtil.updateSubscriberRewardPoint(subscriberRewardPoint);
+							}else {
+								SubscriberRewardPoint subscriberRewardPoint=SubscriberRewardPointLocalServiceUtil.createSubscriberRewardPoint(CounterLocalServiceUtil.increment(SubscriberRewardPoint.class.getName()));
+								subscriberRewardPoint.setSubscriberIndex(Long.parseLong(String.valueOf(transaction[3])));
+								subscriberRewardPoint.setRewardPoint(serviceOptions.getRewardPointsOnRenewal());
+								rewardPointsCarry+=serviceOptions.getRewardPointsOnRenewal();
+								subscriberRewardPoint.setEarnedDate(new Date());
+								subscriberRewardPoint.setExpiryDate(DateUtil.calculateRewordPointExpireDate(new Date()));
+								SubscriberRewardPointLocalServiceUtil.addSubscriberRewardPoint(subscriberRewardPoint);
+							}
+							RewardPointsStatement rewardPointsStatement = RewardPointsStatementLocalServiceUtil.createRewardPointsStatement(CounterLocalServiceUtil.increment(RewardPointsStatement.class.getName()));
+							rewardPointsStatement.setSubscriberIndex(Long.parseLong(String.valueOf(transaction[3])));
+							rewardPointsStatement.setTransactionValue(serviceOptions.getRewardPointsOnRenewal());
+							rewardPointsStatement.setTransactionType("Earned");
+							rewardPointsStatement.setOperationsEventIndex(215l);
+							rewardPointsStatement.setTransactionDate(new Date());
+							rewardPointsStatement.setExpiryDate(DateUtil.calculateRewordPointExpireDate(new Date()));
+							rewardPointsStatement.setPerformedBy(LiferayExtensionHelper.getLoggedInUserScreenName());
+							rewardPointsStatement.setComments("Reward points accural");
+							rewardPointsStatement.setPaymentNumber(0l);
+							RewardPointsStatementLocalServiceUtil.addRewardPointsStatement(rewardPointsStatement);
+						} catch (Exception e) {
+							logger.error("Error in reward point accural " + e.getMessage());
+							e.printStackTrace();
+						}
+					}
+					if (!serviceOptionsList.contains(Long.parseLong(String.valueOf(transaction[1])))) {
+						serviceOptionsList.add(Long.parseLong(String.valueOf(transaction[1])));
+					}
+                }
+                double balance = Double.valueOf(String.valueOf(transaction[11]));
+                String bankStatement = "UPDATE BANKINSTANCES SET VALIDITYDATE='" + dateFormat.format(endDate) + "',PREVIOUSBALANCE="
+                        + String.valueOf(transaction[10]) + ",BALANCE=" + (balance + rollOveredBalance)
+                        + ",ACCUMULATEDUSAGE=0.00 WHERE BANKINSTANCEINDEX=" + String.valueOf(transaction[9]) + ";";
+                statments.add(bankStatement);
+            }
+        }
+        long endTime = System.currentTimeMillis();
+        logger.debug("Prcessing time for each user " + (endTime - startTime) + " milliseconds");
+        return statments;
+    }
+
+
+    public double getRollOveredBanks(long serviceTransactionIndex, double balance, long serviceOptionIndex, long bankTypeIndex,
+            String creditLimitTokenLabel,Date calculatedEndDate) throws Exception
+    {
+        double rollOveredBalance = 0;
+        if (StringUtils.isNotBlank(creditLimitTokenLabel) && creditLimitTokenLabel.equalsIgnoreCase("UBP"))
+        {
+            if (balance < 0.0D)
+            {
+                logger.info("hence the balance is negative so re-setting it to 0");
+                return rollOveredBalance;
+            }
+            rollOveredBalance = balance;
+        }
+        else
+        {
+            RolloverPolicies policy = RolloverPolicyUtility.getInstance().fetchRolloverPolicy(serviceOptionIndex, bankTypeIndex);
+            if (policy != null)
+            {
+                policy.setValidFor(calculateRolloverValidity(policy));
+                logger.debug("policy:" + policy);
+                logger.debug("old balance:" + balance);
+                if (policy.getCarryForwardRolloverAmountInto() == 0)
+                {
+                    return RolloverPolicyUtility.getInstance().calculateRolloverBalance(policy, balance);
+                }
+                RolloverPolicyUtility.getInstance().rolloverToAnotherBank(policy, serviceTransactionIndex, this.userIndex, balance,
+                        serviceOptionIndex,calculatedEndDate);
+            }
+        }
+        return rollOveredBalance;
+    }
+
+
+    private long calculateRolloverValidity(RolloverPolicies policy)
+    {
+        long currentTimeTotalSeconds = new Date().getTime() / 1000;
+        try
+        {
+            long billingDateInSeconds = dateFormat.parse(billingDate).getTime() / 1000;
+            return Math.abs(billingDateInSeconds - currentTimeTotalSeconds) + policy.getValidFor();
+        }
+        catch (ParseException e)
+        {
+        }
+        return policy.getValidFor();
+    }
+
+
+    public boolean isRenewSubscriberBank(Integer expiresAfterCycles, Integer serviceCycleCount, Integer renewalOptions, String transactionIndex)
+    {
+        Integer serviceCycle = serviceCycleCount;
+        if (renewalOptions == 3)
+        {
+            if (isBillInAdvance)
+                serviceCycle = serviceCycle - 1;
+            if (expiresAfterCycles == 0)
+            {
+                return true;
+            }
+            else if (expiresAfterCycles != (serviceCycle + 1))
+            {
+                return true;
+            }
+            else
+            {
+                logger.info("Service Expire After cycles :" + expiresAfterCycles + " Service already renew ::" + (serviceCycle + 1)
+                        + " so skiping renew ::" + (expiresAfterCycles == (serviceCycle + 1)) + " Service Transactions needed to be expire: "
+                        + transactionIndex);
+                return false;
+            }
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<Object[]> getTransactions()
+    {
+        try
+        {
+            renewQuery = renewQuery + " AND SERVICESTRANSACTIONS.USERINDEX=" + userIndex + " AND SERVICESTRANSACTIONS.EndDate = STR_TO_DATE('"
+                    + billingDate + "','%Y-%m-%d %H:%i:%s')" + " GROUP BY BANKINSTANCES.BANKINSTANCEINDEX";
+            logger.debug("query to excecute " + renewQuery);
+            return (List) CustomQueryLocalServiceUtil.queryResultSet(renewQuery, null, null, null, 9999999);
+        }
+        catch (SystemException e)
+        {
+            logger.error("Error in fetching Transactions " + e.getMessage());
+            return Collections.emptyList();
+        }
+    }
+}

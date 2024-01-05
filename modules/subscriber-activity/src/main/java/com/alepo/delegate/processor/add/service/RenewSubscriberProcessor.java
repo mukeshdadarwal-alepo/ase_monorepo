@@ -1,0 +1,87 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.add.service;
+
+import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_TO_FAILED_RENEW_SERVICE;
+import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_NO_SERVICE_TO_RENEW;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.service.facade.ServiceFacade;
+import com.alepo.product.ase.model.Subscriber;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class RenewSubscriberProcessor extends a request processor class to renew the services associated with the subscriber. 
+ * 
+ */
+public class RenewSubscriberProcessor extends RequestProcessor
+{
+
+    // Class name AutoRenewSubscriberService
+    /**
+     * Instantiates a new renew subscriber processor.
+     * 
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public RenewSubscriberProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+        // TODO Auto-generated constructor stub
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        if (ctx.containsKey("serviceTransactionIndex"))
+        {
+            try
+            {
+                ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
+                serviceFacade.processRenewSubscriberService(ctx);
+                if (ctx.containsKey(Subscriber.class.getName()))
+                {
+                    ctx.setValue("newObject", ctx.getValue(Subscriber.class.getName()));
+                }
+                response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            }
+            catch (AlepoRollBackException e)
+            {
+                logger_.error(e);
+                response.setStatus(new AlepoCustomException(ctx.getOperationCode(), e));
+            }
+            catch (SystemException e)
+            {
+                logger_.error(e);
+                response.setStatusKey(ctx.getOperationCode(), KEY_TO_FAILED_RENEW_SERVICE);
+            }
+            catch (PortalException e)
+            {
+                logger_.error(e);
+                response.setStatusKey(ctx.getOperationCode(), KEY_TO_FAILED_RENEW_SERVICE);
+            }
+        }
+        else
+        {
+            response.setStatusKey(operation, KEY_NO_SERVICE_TO_RENEW);
+        }
+        return response;
+    }
+}

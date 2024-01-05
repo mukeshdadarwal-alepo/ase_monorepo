@@ -1,0 +1,226 @@
+/**
+ * 
+ */
+package com.alepo.delegate.processor.subscriber.freeze;
+
+import java.util.concurrent.TimeUnit;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.ProvisioningErrorKeys;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.service.facade.ExternalAPIMethodCallFacade;
+import com.alepo.product.ase.NoSuchProvisioningTargetsException;
+import com.alepo.product.ase.model.FreezeRequests;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
+import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+/**
+ * CRM will freeze the subscriber. For freeze request we set status as FREEZE which is 1.
+ * 
+ * <pre>
+ *  Freeze subscriber : Barring Status = 1
+ *                      AccountStatus = 8
+ * </pre>
+ * 
+ * @author KailasChougule
+ *
+ */
+public class FreezeSubscriberProcessor extends RequestProcessor
+{
+
+    private static final int FREEZE = 1;
+    private static Log logger = LogFactoryUtil.getLog(FreezeSubscriberProcessor.class);
+
+
+    /**
+     * @throws AlepoCustomException
+     */
+    public FreezeSubscriberProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        return freezeSubscriber(ctx);
+    }
+
+
+    /**
+     * @param ctx
+     * @return
+     */
+    private DelegateResponse freezeSubscriber(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        String freezeRequestString = String.valueOf(ctx.getValue("freezeRequestIndex"));
+        long freezePeriod = 0;
+        try
+        {
+            if (subscriber.isPrepaid())
+            {
+                String subscriberId = subscriber.getSubscriberId();
+                freezePeriod = GetterUtil.getLong(String.valueOf(ctx.getValue("freezePeriod")));
+                logger.info("Subscriber is prepaid and freeze account interval period is : " + freezePeriod);
+                SubscriberLocalServiceUtil.freezeSubscriber(subscriber, freezePeriod, true);
+                try
+                {
+                    ctx.setValue("subscriberId", subscriberId);
+                    adjustDataPassValidity(ctx, "add-validity", freezePeriod);
+                }
+                catch (AlepoCustomException e)
+                {
+                    logger_.error(e);
+                    throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
+                }
+            }
+            else
+            {
+                logger.info("Subscriber is postpaid, So freeze account");
+                SubscriberLocalServiceUtil.freezeSubscriber(subscriber, freezePeriod, false);
+            }
+            FreezeRequests freezeRequests = updateFreezeStatus(freezeRequestString);
+            logger.info("Freeze request updated with status freeze = 1");
+            ctx.setValue("newObject", SubscriberLocalServiceUtil.getSubscriber(freezeRequests.getSubscriberIndex()));
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        }
+        catch (PortalException | SystemException e)
+        {
+            logger.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
+        }
+        catch (AlepoRollBackException e)
+        {
+            logger.error(e);
+            response.setStatus(operation, e);
+        }
+        return response;
+    }
+
+
+    /**
+     * @param freezeRequestString
+     * @return
+     * @throws PortalException
+     * @throws SystemException
+     */
+    private FreezeRequests updateFreezeStatus(String freezeRequestString) throws PortalException, SystemException
+    {
+        FreezeRequests freezeRequests = FreezeRequestsLocalServiceUtil.getFreezeRequests(GetterUtil.getLong(freezeRequestString));
+        freezeRequests.setStatus(FREEZE);
+        FreezeRequestsLocalServiceUtil.updateFreezeRequests(freezeRequests);
+        return freezeRequests;
+    }
+
+
+    /**
+     * @param ctx
+     * @param freezeRequests
+     * @throws NoSuchProvisioningTargetsException
+     * @throws SystemException
+     * @throws JSONException
+     * @throws AlepoRollBackException
+     * @throws AlepoCustomException
+     */
+    private void adjustDataPassValidity(DelegateContext ctx, String validityType, long intervalPeriodDays)
+            throws SystemException, JSONException, AlepoRollBackException, AlepoCustomException
+    {
+        ExternalAPIMethodCallFacade methodCall;
+        try
+        {
+            methodCall = new ExternalAPIMethodCallFacade("PCRF");
+        }
+        catch (NoSuchProvisioningTargetsException e)
+        {
+            return;
+        }
+        if (intervalPeriodDays != 0 && methodCall.getProvisioningTargets().isActive())
+        {
+            JSONObject datapassJSON = methodCall.getAllDatapass(ctx);
+            JSONArray passesArray = getDataPassArray(datapassJSON);
+            if (passesArray != null && passesArray.length() > 0)
+            {
+                for (int i = 0; i < passesArray.length(); i++)
+                {
+                    String status = passesArray.getJSONObject(i).getString("status");
+                    logger_.debug("Status of Datapass : " + status);
+                    if (("1").equals(status))
+                    {
+                        String id = passesArray.getJSONObject(i).getString("id");
+                        logger_.debug("Datapass id to adjust validity : " + id + " and its status : " + status);
+                        ctx.setValue("datapassid", id);
+                        ctx.setValue(validityType, TimeUnit.SECONDS.convert(intervalPeriodDays, TimeUnit.DAYS));
+                        try
+                        {
+                            JSONObject validityJSON = methodCall.adjustValidityDataPass(ctx);
+                            String statusCode = validityJSON.getString("statusCode");
+                            if (statusCode.equals("0"))
+                            {
+                                logger_.info("Datapass adjusted : " + id);
+                            }
+                            else
+                            {
+                                throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
+                            }
+                        }
+                        catch (AlepoCustomException e)
+                        {
+                            logger_.error(e);
+                            throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
+                        }
+                    }
+                }
+            }
+        }
+        else
+        {
+            logger_.info("No need to adjust datapass because adjust period is ZERO./ Provisioning target is not active");
+        }
+    }
+
+
+    /**
+     * @param datapassJSON
+     * @return
+     * @throws JSONException
+     */
+    private JSONArray getDataPassArray(JSONObject datapassJSON) throws JSONException
+    {
+        logger_.info(datapassJSON.getString("datapass"));
+        JSONArray passesArray = null;
+        String json = datapassJSON.getString("datapass");
+        if (StringUtils.isNotBlank(json))
+        {
+            JSONObject obj = JSONFactoryUtil.createJSONObject(json);
+            if (!obj.isNull("data"))
+                passesArray = obj.getJSONObject("data").getJSONArray("passes");
+        }
+        return passesArray;
+    }
+}

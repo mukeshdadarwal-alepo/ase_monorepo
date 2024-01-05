@@ -1,0 +1,52 @@
+package com.alepo.delegate.service.facade;
+
+import java.util.UUID;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.product.ase.model.ProvisioningTargets;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+
+public class FinalizedSubscriberEOPExecutor implements Runnable
+{
+
+    Object[] string;
+    AlepoRESTClient alepoRest;
+    ProvisioningTargets provisioningTarget;
+    String ffmJobDefiniation;
+    private Log logger = LogFactoryUtil.getLog(this.getClass());
+
+
+    public FinalizedSubscriberEOPExecutor(Object[] string, AlepoRESTClient alepoRest, ProvisioningTargets provisioningTarget,
+            String ffmJobDefiniation)
+    {
+        this.string = string;
+        this.alepoRest = alepoRest;
+        this.provisioningTarget = provisioningTarget;
+        this.ffmJobDefiniation = ffmJobDefiniation;
+    }
+
+
+    public void run()
+    {
+        try
+        {
+            JSONObject jsonObject = new JSONObject();
+            jsonObject.put("SUBSCRIBERINDEX", string[0]);
+            jsonObject.put("transactionId", UUID.randomUUID().toString());
+            jsonObject.put("definition", ffmJobDefiniation);
+            logger.debug("json object send:::" + jsonObject.toString() + "::Target:" + provisioningTarget.getWebServiceEndPoint());
+            RestResponse restResponse = alepoRest.postFFM(provisioningTarget.getWebServiceEndPoint(), jsonObject);
+            logger.debug("restResponse::" + restResponse.toString());
+        }
+        catch (JSONException e)
+        {
+            logger.error(e.getMessage());
+        }
+    }
+}

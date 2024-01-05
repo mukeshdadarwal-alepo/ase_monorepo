@@ -1,0 +1,135 @@
+package com.alepo.delegate.processor.otp;
+
+import java.time.LocalDateTime;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.math.NumberUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.ase.utils.CommonUtils;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.BasicErrorCodes;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.security.EncoderAlgo;
+import com.alepo.security.EncoderFactory;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.StringPool;
+
+
+public class GenerateOTPProcessor extends RequestProcessor
+{
+
+    private static Log logger_ = LogFactoryUtil.getLog(GenerateOTPProcessor.class);
+
+    /**
+     * Instantiates a GenerateAndValidateOTP processor.
+     * 
+     * @throws Exception the exception
+     */
+    public GenerateOTPProcessor() throws Exception
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        return validateRequestAndGenerateOTP(ctx);
+    }
+
+
+    private DelegateResponse validateRequestAndGenerateOTP(DelegateContext ctx)
+    {
+        DelegateResponse response = new DelegateResponse();
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        try
+        {
+            extractEmailOrMobile(ctx);
+            response.setValue("token", generateOTP(ctx));
+        }
+        catch (AlepoCustomException e)
+        {
+            response.setStatus(e);
+        }
+        return response;
+    }
+
+
+    public String generateOTP(DelegateContext ctx)
+    {
+        String MaxNumber = "999999999";
+        int otpLength;
+        logger_.info("inside generate OTP");
+        String token = "";
+        try
+        {
+            LocalDateTime localDateTime = LocalDateTime.now();
+            if (!ctx.containsKey("OTPLength") && !NumberUtils.isDigits(ctx.getStringValue("OTPLength")))
+            {
+                otpLength = NumberUtils.toInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OTPLength"));
+            }
+            else
+            {
+                otpLength = NumberUtils.toInt(ctx.getStringValue("OTPLength"));
+            }
+            int otpExpiry = NumberUtils.toInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OTPExpiry"));
+            int min = Integer.parseInt(MaxNumber.substring(0, otpLength - 1));
+            int max = Integer.parseInt(MaxNumber.substring(0, otpLength));
+            int otp = CommonUtils.getRandomNumberInRange(min, max);
+            EncoderAlgo algo = EncoderFactory.createAlgoFactory(this.getClass().getName());
+            ctx.setValue("otp", otp);
+            ctx.setValue("otpExpiryTime", CommonUtils.convertTimeFormate(otpExpiry));
+            ctx.setValue("eventDate", localDateTime);
+            localDateTime = localDateTime.plusSeconds(otpExpiry);
+            logger_.info("adding OTP expiry time" + ctx.getStringValue("otpExpiryTime"));
+            token = algo.encrypt(String.valueOf(otp) + " " + localDateTime + " " + ctx.getStringValue("emailOrMobile"));
+        }
+        catch (Exception e)
+        {
+            logger_.info("unable to encrypt OTP token");
+        }
+        return token;
+    }
+
+
+    private void extractEmailOrMobile(DelegateContext ctx) throws AlepoCustomException
+    {
+        String emailOrMobile = StringPool.BLANK;
+        if (ctx.containsKey(SubscriberDetail.class.getName()))
+        {
+            SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+            ctx.setValue("email", subscriberDetail.getEmail());
+            ctx.setValue("mobile", subscriberDetail.getMobile());
+            if (StringUtils.isNotEmpty(subscriberDetail.getEmail()))
+            {
+                emailOrMobile = subscriberDetail.getEmail();
+            }
+            else if (StringUtils.isNotEmpty(subscriberDetail.getMobile()))
+            {
+                emailOrMobile = subscriberDetail.getMobile();
+            }
+        }
+        else
+        {
+            if (ctx.containsKey("email"))
+            {
+                emailOrMobile = ctx.getStringValue("email");
+            }
+            else if (ctx.containsKey("mobile"))
+            {
+                emailOrMobile = ctx.getStringValue("mobile");
+            }
+        }
+        if (StringUtils.isEmpty(emailOrMobile))
+        {
+            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_CONTACT_INFO_MISSING);
+        }
+        ctx.setValue("emailOrMobile", emailOrMobile);
+    }
+}

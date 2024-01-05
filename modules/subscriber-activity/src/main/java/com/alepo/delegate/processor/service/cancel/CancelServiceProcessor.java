@@ -1,0 +1,79 @@
+/*
+ * Alepo Copyright
+ */
+package com.alepo.delegate.processor.service.cancel;
+
+import java.util.Arrays;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.service.facade.ServiceFacade;
+import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.liferay.portal.SystemException;
+
+
+// TODO: Auto-generated Javadoc
+/**
+ * The class CancelServiceProcessor is used to cancel the services associated with a
+ * subscriber.
+ */
+public class CancelServiceProcessor extends RequestProcessor
+{
+
+    /**
+     * Instantiates a new cancel service processor.
+     * 
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public CancelServiceProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
+     */
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
+        if (ctx.containsKey("serviceTransactionIndex") && !StringUtils.isEmpty(ctx.getStringValue("serviceTransactionIndex")))
+        {
+            try
+            {
+                // Get the serviceTransactionIndex from the context
+                String serviceTransactionIndexes = ctx.getStringValue("serviceTransactionIndex");
+                long[] serviceTransactionIndexArray = Arrays.stream(serviceTransactionIndexes.split(",")).mapToLong(Long::parseLong).toArray();
+                int maxCancelServiceAllowed = Integer
+                        .parseInt(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "maxModifyServiceAllowed"));
+                if (serviceTransactionIndexArray.length > maxCancelServiceAllowed)
+                {
+                    // Set error in response maxCancelServiceAllowed is exceeded
+                    logger_.info("Maximum limit of service cancellation allowed exceeded.");
+                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_MAX_MODIFY_SERVICE_ALLOWED,
+                            String.valueOf(maxCancelServiceAllowed));
+                    return response;
+                }
+            }
+            catch (NumberFormatException | SystemException e)
+            {
+                logger_.error("Error during processing service cancellation: " + e.getMessage());
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_UPDATE_SERVICE, e.getMessage());
+                return response;
+            }
+        }
+        // Canceling the services
+        return serviceFacade.cancelSubscriberService(ctx);
+    }
+}

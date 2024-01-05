@@ -1,0 +1,83 @@
+package com.alepo.delegate.processor.subscriber.bank;
+
+import java.text.ParseException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
+
+import com.alepo.ase.exception.AlepoCustomException;
+import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.delegate.handler.DelegateResponse;
+import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.delegate.service.facade.RefillFacade;
+import com.alepo.delegate.service.facade.ServiceBankFacade;
+import com.alepo.delegate.vo.RefillBank;
+import com.alepo.product.ase.model.Subscriber;
+import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.liferay.portal.AlepoRollBackException;
+import com.liferay.portal.PortalException;
+import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
+
+/**
+ * The class AdjustSubscriberBankValidity is used to adjust the bank validity of a
+ * subscriber.
+ */
+public class AdjustSubscriberBankValidity extends RequestProcessor
+{
+
+    public AdjustSubscriberBankValidity() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = getNewResponseObject();
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
+        Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+        try
+        {
+            String bankName = String.valueOf(ctx.getValue("bankName"));
+            String transactionType = GetterUtil.getString(String.valueOf(ctx.getValue("transactionType")));
+            String durationOption = GetterUtil.getString(String.valueOf(ctx.getValue("DurationOption")));
+            String duration = GetterUtil.getString(String.valueOf(ctx.getValue("Duration")));
+            RefillBank refillBank = new RefillBank();
+            RefillFacade refillFacade = new RefillFacade();
+            refillFacade.setAndValidateServiceIdentifier(ctx.getKeyparamMap(), refillBank);
+            Map<String, String> serviceIdentifiers = ServicesTransactionsLocalServiceUtil.getServiceIdentifiers(subscriber);
+            List<String> identifierList = Arrays.asList(serviceIdentifiers.get(refillBank.getServiceIdentifierName()).split(","));
+            if (!(identifierList.contains(refillBank.getServiceIdentifierValue())))
+            {
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_SERVICEIDENTIFIER);
+            }
+            ServiceBankFacade.getInstance().adjustBankValidity(subscriber.getSubscriberIndex(), bankName, transactionType, durationOption, duration,
+                    refillBank.getServiceIdentifierName(), refillBank.getServiceIdentifierValue());
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_ADJUST_BANK_VALIDITY, e.getMessage());
+        }
+        catch (AlepoRollBackException e)
+        {
+            logger_.error(e);
+            response.setStatus(operation, e);
+        }
+        catch (PortalException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_ADJUST_BANK_VALIDITY, e.getMessage());
+        }
+        catch (ParseException e)
+        {
+            logger_.error(e);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_ADJUST_BANK_VALIDITY, e.getMessage());
+        }
+        return response;
+    }
+}
