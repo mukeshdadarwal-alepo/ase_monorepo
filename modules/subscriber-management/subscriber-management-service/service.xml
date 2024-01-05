@@ -552,18 +552,19 @@
 		<finder return-type="Collection" name="SubscriptionIdentifierIndexAndValidity">
 			<finder-column name="crmSystemId" />
 			<finder-column name="subscriptionIdentifierIndex" />
-			<finder-column name="validityDate" />
+			<finder-column name="validityDate" comparator=">=" />
 		</finder>
 		<finder return-type="BankInstances" name="BankTypeIndexAndSubscriptionIdentifierIndex">
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="subscriptionIdentifierIndex"/>
 		</finder>
-		<finder return-type="BankInstances" name="BankTypeIndexAndSubscriptionIdentifierIndexAndValidity">
+		<!-- // TODO: The implementation of this method should return a unique instance!-->
+		<finder return-type="Collection" name="BankTypeIndexAndSubscriptionIdentifierIndexAndValidity">
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="subscriptionIdentifierIndex"/>
-			<finder-column name="validityDate" />
+			<finder-column name="validityDate" comparator=">=" />
 		</finder>
 	</entity>
 	
