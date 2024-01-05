@@ -15,11 +15,7 @@
 	languageKeyPrefix="BILLING LOGS LIST"
 	entityClass="<%=SystemActionHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false" 
-	deleteVisible="false"
 	sortedColumnIndex="0,1,2,3,4"
 	aaSorting="[[1,'asc']]"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
