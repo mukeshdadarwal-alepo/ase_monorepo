@@ -1,37 +1,29 @@
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.subscriber.model.FinancialTransactions" %>
 
 
 <alepo-datatable:datatable tableIdentifier="oTableFinancialTransactions"	
 	datatableColumns="
-	table.financialtransactions.reference,
-		table.financialtransactions.CREATEDATE,
-		table.users.userid,
-		table.operationsevent.COMMANDNAME,
+		table.financialtransactions.reference,
+		[d]table.financialtransactions.CREATEDATE,
+		table.users.userId,
+		table.OPERATIONSEVENT.commandname,
 		table.financialtransactions.REMARK,
 		table.financialtransactions.TransType,
 		table.financialtransactions.userIndex,
 		[cf]table.financialtransactions.Total,
 		[cf]table.financialtransactions.Balance"
 	searchColumns="
-		table.users.userid,
+		table.users.userId,
 	    table.financialtransactions.TransType,
-		[d]table.financialtransactions.CreateDate"
+		[d]table.financialtransactions.CREATEDATE"
 	queryId="ASE.FINANCIALTRANSACTIONS.LIST"
 	languageKeyPrefix="FINANCIALTRANSACTIONS"
 	entityClass="<%=FinancialTransactions.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	hidddenColumnsIndex="0,6"
 	addVisible="false"
+	aaSorting="[[ 1, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
 
 	<searchColumnCriterias columnName="table.financialtransactions.TransType">
@@ -42,7 +34,7 @@
     </searchColumnValues>
     
     <fnrender columnIndex="5">
-     	if(row[5] == 1){
+     	if(row['TransType'] == 1){
      		return "Debit";
      	}else{
      		return "Credit";
@@ -54,22 +46,9 @@
 <script>
 	jQuery(document).ready(function(){
 		<% if(request.getParameter("userId")!=null){ %>
-			jQuery("[name='table.users.userid']").val("<%=request.getParameter("userId")%>");
-			jQuery("#oTableFinancialTransactions-search .search-button").click();
-			jQuery("[name='table.users.userid']").attr("readonly","readonly");
+			jQuery("[name='table.users.userId']").val("<%=request.getParameter("userId")%>");
+			oTableFinancialTransactions.draw();
+			jQuery("[name='table.users.userId']").prop("readonly", true);
 		<% }%>
-		
 	});
 </script>
-
-<style type="text/css">
-	select[name="table.financialtransactions.TransType"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	select {
-		width:60px;
-	}
-</style>
