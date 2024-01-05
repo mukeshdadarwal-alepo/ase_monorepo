@@ -38,13 +38,38 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.RewardPointsStatement", service = AopService.class)
 public class RewardPointsStatementLocalServiceImpl extends RewardPointsStatementLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.RewardPointsStatementLocalService</code>
-     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.RewardPointsStatementLocalServiceUtil</
-     * code>.
+
+    /**
+     * Create subscriber reward point statement
      */
+    public void createRewardPointHistory(long rewardPoint, long subscriberIndex, String comments, String transactionType, String offerName)
+            throws SystemException
+    {
+        createRewardPointHistory(rewardPoint, subscriberIndex, comments, transactionType, offerName, 0);
+    }
+
+
+    public void createRewardPointHistory(long rewardPoint, long subscriberIndex, String comments, String transactionType, String offerName,
+            long paymentNumber) throws SystemException
+    {
+        RewardPointsStatement rewardPointStatment = createRewardPointsStatement(
+                CounterLocalServiceUtil.increment(RewardPointsStatement.class.getName()));
+        rewardPointStatment.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
+        rewardPointStatment.setTransactionValue(rewardPoint);
+        rewardPointStatment.setPerformedBy(ContextHelperUtil.getActor());
+        rewardPointStatment.setTransactionType(transactionType);
+        rewardPointStatment.setComments(comments);
+        rewardPointStatment.setTransactionDate(ContextHelperUtil.getContextDate());
+        rewardPointStatment.setSubscriberIndex(subscriberIndex);
+        if (offerName != null)
+        {
+            rewardPointStatment.setOfferName(offerName);
+        }
+        if (transactionType.equalsIgnoreCase("Earned"))
+        {
+            rewardPointStatment.setExpiryDate(DateUtil.calculateRewordPointExpireDate(ContextHelperUtil.getContextDate()));
+        }
+        rewardPointStatment.setPaymentNumber(paymentNumber);
+        RewardPointsStatementLocalServiceUtil.addRewardPointsStatement(rewardPointStatment);
+    }
 }

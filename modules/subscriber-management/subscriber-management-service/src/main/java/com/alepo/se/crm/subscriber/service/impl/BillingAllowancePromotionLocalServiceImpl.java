@@ -38,13 +38,21 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.BillingAllowancePromotion", service = AopService.class)
 public class BillingAllowancePromotionLocalServiceImpl extends BillingAllowancePromotionLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.BillingAllowancePromotionLocalService</
-     * code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.BillingAllowancePromotionLocalServiceUtil
-     * </code>.
-     */
+
+    public BillingAllowancePromotion updateBillingAllowancePromotion(long statusCode, BillingAllowancePromotion billingAllowancePromotion)
+            throws SystemException
+    {
+        if (statusCode == 0)
+        {
+            billingAllowancePromotion.setPromotionApplied(true);
+            billingAllowancePromotion.setPromotionappliedDate(new Date());
+            billingAllowancePromotion.setRetryCount(billingAllowancePromotion.getRetryCount() + 1);
+        }
+        else
+        {
+            billingAllowancePromotion.setPromotionApplied(false);
+            billingAllowancePromotion.setRetryCount(billingAllowancePromotion.getRetryCount() + 1);
+        }
+        return BillingAllowancePromotionLocalServiceUtil.updateBillingAllowancePromotion(billingAllowancePromotion);
+    }
 }

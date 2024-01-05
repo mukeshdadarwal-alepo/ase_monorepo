@@ -27,14 +27,10 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class UserDocumentsImpl extends UserDocumentsBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a user documents model
-     * instance should use the {@link com.alepo.se.crm.subscriber.model.UserDocuments}
-     * interface instead.
-     */
-    public UserDocumentsImpl()
-    {
-    }
-}
+	public String getFilePathForBrowserDisplay() {
+		if (!StringUtils.isEmpty(getFilePath())) {
+			return new File(getFilePath().replace("\\", "//")).getName();
+		}
+		return "";
+	}
+}

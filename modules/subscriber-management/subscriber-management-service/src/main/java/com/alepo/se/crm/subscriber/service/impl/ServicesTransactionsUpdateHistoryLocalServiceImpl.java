@@ -38,13 +38,53 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory", service = AopService.class)
 public class ServicesTransactionsUpdateHistoryLocalServiceImpl extends ServicesTransactionsUpdateHistoryLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use <code>com.alepo.se.crm.subscriber.service.
-     * ServicesTransactionsUpdateHistoryLocalService</code> via injection or a
-     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.
-     * ServicesTransactionsUpdateHistoryLocalServiceUtil</code>.
-     */
+
+    private static final Log logger = LogFactoryUtil.getLog(ServicesTransactionsUpdateHistoryLocalServiceImpl.class);
+
+
+    @Override
+    public ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory(ServicesTransactionsUpdateHistory servicesTransactionsUpdateHistory)
+            throws SystemException
+    {
+        ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory = super
+                .addServicesTransactionsUpdateHistory(servicesTransactionsUpdateHistory);
+        return getTransactionHistoryFromDB(addServicesTransactionsUpdateHistory);
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public ServicesTransactionsUpdateHistory getTransactionHistoryFromDB(ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory)
+            throws SystemException
+    {
+        DynamicQuery query = ServicesTransactionsUpdateHistoryLocalServiceUtil.dynamicQuery();
+        query.add(RestrictionsFactoryUtil.eq("serviceTransactionIndex", addServicesTransactionsUpdateHistory.getServiceTransactionIndex()));
+        query.addOrder(OrderFactoryUtil.desc("historyIndex"));
+        List results = dynamicQuery(query, 0, 1);
+        return ((List<ServicesTransactionsUpdateHistory>) results).get(0);
+    }
+
+
+    public ServicesTransactions createServicesTransactionsUpdateHistory(ServicesTransactions transaction)
+    {
+        try
+        {
+            logger.info("Creating history for servicesTransaction index before updating " + transaction.getServiceTransactionIndex());
+            long historyIndex = CounterLocalServiceUtil.increment(ServicesTransactionsUpdateHistory.class.getName());
+            ServicesTransactionsUpdateHistory historyObj = ServicesTransactionsUpdateHistoryLocalServiceUtil
+                    .createServicesTransactionsUpdateHistory(historyIndex);
+            historyObj.setServiceOptionIndex(transaction.getServiceOptionIndex());
+            historyObj.setServiceIndex(transaction.getServiceIndex());
+            UIHelper.copyBean(historyObj, transaction, new String[]{});
+            historyObj.setPrimaryKey(historyIndex);
+            ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory = ServicesTransactionsUpdateHistoryLocalServiceUtil
+                    .addServicesTransactionsUpdateHistory(historyObj);
+            transaction.setLastHistoryIndex(addServicesTransactionsUpdateHistory.getHistoryIndex());
+            return transaction;
+        }
+        catch (SystemException sception)
+        {
+            LogFactoryUtil.getLog(ServicesTransactionsUpdateHistory.class).debug(sception);
+        }
+        return transaction;
+    }
 }

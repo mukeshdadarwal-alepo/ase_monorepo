@@ -27,14 +27,30 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class SubscriptionIdentifierImpl extends SubscriptionIdentifierBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a subscription
-     * identifier model instance should use the {@link
-     * com.alepo.se.crm.subscriber.model.SubscriptionIdentifier} interface instead.
+    /**
+     * 
      */
+    private static final long serialVersionUID = 1L;
+
+
     public SubscriptionIdentifierImpl()
     {
     }
-}
+
+
+    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    {
+        boolean isExtenalActivationRequired = false;
+        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
+                "SubscriptionTagsForActivationWorkFlow");
+        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        {
+            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            if (configuredTokenList.contains(this.getSubscriptionType()))
+            {
+                isExtenalActivationRequired = true;
+            }
+        }
+        return isExtenalActivationRequired;
+    }
+}

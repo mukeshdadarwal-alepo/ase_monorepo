@@ -38,13 +38,107 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.CreditTransferHistory", service = AopService.class)
 public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistoryLocalServiceBaseImpl
 {
+
+    protected final static Log logger = LogFactoryUtil.getLog(CreditTransferHistoryLocalServiceImpl.class.getName());
+
+
     /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalService</code>
-     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.CreditTransferHistoryLocalServiceUtil</
-     * code>.
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.CreditTransferHistoryLocalService#
+     * createTransferHistory(long, long, long, double, java.lang.String)
      */
+    public void createTransferHistory(long sourceSubIndex, long destSubIndex, long bankTypeIndex, double valueTransfered, String remark,
+            String comments) throws SystemException
+    {
+        CreditTransferHistory creditTransferHistory = CreditTransferHistoryLocalServiceUtil
+                .createCreditTransferHistory(CounterLocalServiceUtil.increment(CreditTransferHistory.class.getName()));
+        creditTransferHistory.setTransactionDate(new Date());
+        creditTransferHistory.setSourceSubscriberIndex(sourceSubIndex);
+        creditTransferHistory.setDestSubscriberIndex(destSubIndex);
+        creditTransferHistory.setBankTypeIndex(bankTypeIndex);
+        creditTransferHistory.setBalanceTransferred(valueTransfered);
+        creditTransferHistory.setRemark(remark);
+        creditTransferHistory.setComments(comments);
+        CreditTransferHistoryLocalServiceUtil.addCreditTransferHistory(creditTransferHistory);
+    }
+
+
+    public void createTransferHistory(long sourceSubIndex, long destSubIndex, long bankTypeIndex, double valueTransfered, String remark,
+            String comments, double transferFee, double dataAllowance) throws SystemException
+    {
+        CreditTransferHistory creditTransferHistory = CreditTransferHistoryLocalServiceUtil
+                .createCreditTransferHistory(CounterLocalServiceUtil.increment(CreditTransferHistory.class.getName()));
+        creditTransferHistory.setTransactionDate(new Date());
+        creditTransferHistory.setSourceSubscriberIndex(sourceSubIndex);
+        creditTransferHistory.setDestSubscriberIndex(destSubIndex);
+        creditTransferHistory.setBankTypeIndex(bankTypeIndex);
+        creditTransferHistory.setBalanceTransferred(valueTransfered);
+        creditTransferHistory.setRemark(remark);
+        creditTransferHistory.setComments(comments);
+        creditTransferHistory.setTransferFee(transferFee);
+        creditTransferHistory.setDataAllowance(dataAllowance);
+        CreditTransferHistoryLocalServiceUtil.addCreditTransferHistory(creditTransferHistory);
+    }
+
+
+    public void createTransferHistory(long sourceSubIndex, long destSubIndex, long bankTypeIndex, double valueTransfered, String remark,
+            String comments, double transferFee, double dataAllowance, String gifterSubscriptionIdentifier, String gifteeSubscriptionIdentifier)
+            throws SystemException
+    {
+        CreditTransferHistory creditTransferHistory = CreditTransferHistoryLocalServiceUtil
+                .createCreditTransferHistory(CounterLocalServiceUtil.increment(CreditTransferHistory.class.getName()));
+        creditTransferHistory.setTransactionDate(new Date());
+        creditTransferHistory.setSourceSubscriberIndex(sourceSubIndex);
+        creditTransferHistory.setDestSubscriberIndex(destSubIndex);
+        creditTransferHistory.setBankTypeIndex(bankTypeIndex);
+        creditTransferHistory.setBalanceTransferred(valueTransfered);
+        creditTransferHistory.setRemark(remark);
+        creditTransferHistory.setComments(comments);
+        creditTransferHistory.setTransferFee(transferFee);
+        creditTransferHistory.setDataAllowance(dataAllowance);
+        creditTransferHistory.setGifterSubscriptionIdentifier(gifterSubscriptionIdentifier);
+        creditTransferHistory.setGifteeSubscriptionIdentifier(gifteeSubscriptionIdentifier);
+        CreditTransferHistoryLocalServiceUtil.addCreditTransferHistory(creditTransferHistory);
+    }
+
+
+    public double getTotalBalanceTransferredToday(long sourceSubIndex, long bankTypeIndex) throws SystemException
+    {
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+                + " and BANKTYPEINDEX=" + bankTypeIndex + " and cast(TRANSACTIONDATE as date)  = cast(now() as date)";
+        logger.info("query to execute: " + query);
+        List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
+        {
+            return (double) balanceObj.get(0);
+        }
+        return 0.0;
+    }
+    
+	public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate,
+			String endDate) throws SystemException {
+		String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
+				+ sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
+				+ " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+		logger.info("query to execute: " + query);
+		List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+		if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+			return (double) balanceObj.get(0);
+		}
+		return 0.0;
+	}
+    
+	public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate,
+			String endDate) throws SystemException {
+		String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
+				+ sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
+				+ " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+		logger.info("query to execute: " + query);
+		List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
+		if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+			return (double) balanceObj.get(0);
+		}
+		return 0.0;
+	}
 }

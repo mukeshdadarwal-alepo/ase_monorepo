@@ -37,12 +37,20 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.BillTestTarget", service = AopService.class)
 public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.BillTestTargetLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil</code>.
+
+    public BillTestTarget getByBillTestTargetName(String billTestTargetName) throws SystemException, NoSuchBillTestTargetException
+    {
+        return billTestTargetPersistence.findByBillTestTargetByTargetName(billTestTargetName);
+    }
+    
+    /**
+     * Purpose of this function is to check wither given bill target is associated with Bill Test Users.
+     * @throws AlepoRollBackException 
+     * 
      */
+    public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException, AlepoRollBackException
+    {
+        DependentCheckUtil.getInstance().validateDependencies("billTestTarget", billTestTarget.getBillTestTargetName(), billTestTarget);
+        return super.deleteBillTestTarget(billTestTarget);
+    }
 }

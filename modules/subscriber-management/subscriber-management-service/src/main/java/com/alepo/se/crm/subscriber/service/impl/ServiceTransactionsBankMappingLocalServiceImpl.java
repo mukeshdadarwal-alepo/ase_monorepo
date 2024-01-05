@@ -38,13 +38,160 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping", service = AopService.class)
 public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTransactionsBankMappingLocalServiceBaseImpl
 {
+
+    private static final Log logger = LogFactoryUtil.getLog(ServiceTransactionsBankMappingLocalServiceImpl.class);
+
+
     /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use <code>com.alepo.se.crm.subscriber.service.
-     * ServiceTransactionsBankMappingLocalService</code> via injection or a
-     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.
-     * ServiceTransactionsBankMappingLocalServiceUtil</code>.
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalService#
+     * createServiceBankMapping(long, long, long)
      */
+    public ServiceTransactionsBankMapping createServiceBankMapping(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
+            throws SystemException, PortalException, AlepoRollBackException
+    {
+        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(CounterLocalServiceUtil
+                .increment(ServiceTransactionsBankMapping.class.getName()));
+        serviceTransactionsBankMapping.setBankInstanceIndex(bankInstancesIndex);
+        serviceTransactionsBankMapping.setServiceTransactionIndex(serviceTransactionIndex);
+        try
+        {
+            return refresh(serviceTransactionsBankMapping);
+        }
+        catch (Exception ex)
+        {
+            super.addServiceTransactionsBankMapping(serviceTransactionsBankMapping);
+            return refresh(serviceTransactionsBankMapping);
+        }
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalService#
+     * createServiceBankMapping(long, long, long)
+     */
+    public ServiceTransactionsBankMapping getServiceBankMapping(long bankInstancesIndex) throws SystemException, PortalException
+    {
+        return serviceTransactionsBankMappingPersistence.findByBankInstanceIndex(bankInstancesIndex);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalService#
+     * getBankInstanceIndices(long)
+     */
+    public List<Long> getBankInstanceIndices(long serviceTransactionIndex) throws SystemException
+    {
+        List<Long> bankInstanceIndices = new ArrayList<Long>();
+        List<ServiceTransactionsBankMapping> serviceBankMappingList = this.serviceTransactionsBankMappingPersistence
+                .findByServiceTransactionIndex(serviceTransactionIndex);
+        for (ServiceTransactionsBankMapping serviceBankMapping : serviceBankMappingList)
+        {
+            bankInstanceIndices.add(serviceBankMapping.getBankInstanceIndex());
+        }
+        return bankInstanceIndices;
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalService#refresh
+     * (com.alepo.product.ase.model.ServiceTransactionsBankMapping)
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public ServiceTransactionsBankMapping refresh(ServiceTransactionsBankMapping serviceTransactionsBankMapping) throws SystemException,
+            AlepoRollBackException
+    {
+        List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = (List) dynamicQuery(DynamicQueryFactoryUtil
+                .forClass(ServiceTransactionsBankMapping.class)
+                .add(PropertyFactoryUtil.forName("serviceTransactionIndex").eq(serviceTransactionsBankMapping.getServiceTransactionIndex()))
+                .add(PropertyFactoryUtil.forName("bankInstanceIndex").eq(serviceTransactionsBankMapping.getBankInstanceIndex())));
+        if (listOfServiceTransactionsBankMapping.size() == 1)
+        {
+            return listOfServiceTransactionsBankMapping.get(0);
+        }
+        else
+        {
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_ERROR_IN_REFRESHING_SERVICETRANSACTION_BANKINSTANCE_MAPPING);
+        }
+    }
+
+
+    public List<ServiceTransactionsBankMapping> getAssoiceteServiceTransactions(long bankInstanceIndex) throws SystemException, PortalException,
+            AlepoRollBackException
+    {
+        List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = getAssociatedServiceTransactions(bankInstanceIndex);
+        if (listOfServiceTransactionsBankMapping.size() > 0)
+        {
+            return listOfServiceTransactionsBankMapping;
+        }
+        else
+        {
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_BANK_DOSE_NOT_BELONG_TO_ANY_SERVICE, String.valueOf(bankInstanceIndex));
+        }
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<ServiceTransactionsBankMapping> getAssociatedServiceTransactions(long bankInstanceIndex) throws SystemException
+    {
+        return (List) dynamicQuery(ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery().add(
+                PropertyFactoryUtil.forName("bankInstanceIndex").eq(bankInstanceIndex)));
+    }
+
+
+    public boolean isBankAssociateWithOneService(long bankInstanceIndex) throws SystemException, PortalException
+    {
+        List<Long> activeServiceIndex = new ArrayList<Long>();
+        List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = getAssociatedServiceTransactions(bankInstanceIndex);
+        for (ServiceTransactionsBankMapping serviceTransactionsBankMapping : listOfServiceTransactionsBankMapping)
+        {
+            ServicesTransactions serviceTransctions = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionsBankMapping
+                    .getServiceTransactionIndex());
+            logger.trace("serviceTransctions :" + serviceTransctions);
+            if (serviceTransctions.isActive())
+            {
+                activeServiceIndex.add(serviceTransactionsBankMapping.getServiceTransactionIndex());
+            }
+        }
+        logger.debug("Active Services size : " + activeServiceIndex.size());
+        if (activeServiceIndex.size() == 0)
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+
+    public List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(long serviceTransactionIndex) throws SystemException, PortalException
+    {
+        return serviceTransactionsBankMappingPersistence.findByServiceTransactionIndex(serviceTransactionIndex);
+    }
+
+	 
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalService#
+     * createServiceBankMapping(long, long, long)
+     */
+    public void createServiceBankMappingForMigration(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
+            throws SystemException, PortalException, AlepoRollBackException
+    {
+        ServiceTransactionsBankMapping serviceTransactionsBankMapping = createServiceTransactionsBankMapping(CounterLocalServiceUtil
+                .increment(ServiceTransactionsBankMapping.class.getName()));
+        serviceTransactionsBankMapping.setBankInstanceIndex(bankInstancesIndex);
+        serviceTransactionsBankMapping.setServiceTransactionIndex(serviceTransactionIndex);
+        super.addServiceTransactionsBankMapping(serviceTransactionsBankMapping);
+    }
 }

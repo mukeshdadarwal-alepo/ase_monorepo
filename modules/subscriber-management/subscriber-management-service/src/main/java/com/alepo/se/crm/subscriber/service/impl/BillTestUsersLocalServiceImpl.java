@@ -37,12 +37,15 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.BillTestUsers", service = AopService.class)
 public class BillTestUsersLocalServiceImpl extends BillTestUsersLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.BillTestUsersLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.BillTestUsersLocalServiceUtil</code>.
-     */
+
+    public List<BillTestUsers> getRelationsByTargetIndex(long targetIndex) throws SystemException
+    {
+        return billTestUsersPersistence.findByTargetIndex(targetIndex);
+    }
+
+
+    public BillTestUsers getRelationsByTargetIndexAndUserId(long targetIndex, long userIIndex) throws NoSuchBillTestUsersException, SystemException
+    {
+        return billTestUsersPersistence.findByTargetByTargetIndexAndUserIndex(targetIndex, userIIndex);
+    }
 }

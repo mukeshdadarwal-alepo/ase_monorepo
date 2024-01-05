@@ -38,13 +38,85 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences", service = AopService.class)
 public class SubscriberNotificationPreferencesLocalServiceImpl extends SubscriberNotificationPreferencesLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use <code>com.alepo.se.crm.subscriber.service.
-     * SubscriberNotificationPreferencesLocalService</code> via injection or a
-     * <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.
-     * SubscriberNotificationPreferencesLocalServiceUtil</code>.
+
+    /**
+     * @param eventName
+     * @param subscriberIndex
+     * @return
      */
+    public SubscriberNotificationPreferences findByEventNameAndSubscriberIndex(String eventName, long subscriberIndex)
+    {
+        try
+        {
+            return this.subscriberNotificationPreferencesPersistence.findByEventNameAndSubscriberIndex(eventName, subscriberIndex);
+        }
+        catch (NoSuchSubscriberNotificationPreferencesException | SystemException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * @param eventName
+     * @return
+     */
+    public List<SubscriberNotificationPreferences> findByEventName(String eventName)
+    {
+        try
+        {
+            return this.subscriberNotificationPreferencesPersistence.findByEventName(eventName);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * @param SubscriberIndex
+     * @return
+     */
+    public List<SubscriberNotificationPreferences> findBySubscriberIndex(long SubscriberIndex)
+    {
+        try
+        {
+            return this.subscriberNotificationPreferencesPersistence.findBySubscriberIndex(SubscriberIndex);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * @param eventName
+     * @param subscriberIndex
+     * @throws SystemException
+     * @throws PortalException
+     */
+    public SubNotificationPreferences deleteSubNotificationPreferences(String eventName, long subscriberIndex) throws SystemException, PortalException
+    {
+        SubscriberNotificationPreferencesPK primaryKey = new SubscriberNotificationPreferencesPK(eventName, subscriberIndex);
+        this.subscriberNotificationPreferencesLocalService.deleteSubscriberNotificationPreferences(primaryKey);
+    }
+
+
+    /**
+     * @param eventName
+     * @param subscriberIndex
+     * @throws SystemException
+     * @throws PortalException
+     */
+    public void addSubNotificationPreferences(String eventName, long subscriberIndex) throws SystemException, PortalException
+    {
+        SubscriberNotificationPreferencesPK primaryKey = new SubscriberNotificationPreferencesPK(eventName, subscriberIndex);
+        SubscriberNotificationPreferences subPrefes = subscriberNotificationPreferencesLocalService
+                .createSubscriberNotificationPreferences(primaryKey);
+        subPrefes.setSubscriberIndex(subscriberIndex);
+        subPrefes.setEventName(eventName);
+        this.subscriberNotificationPreferencesLocalService.addSubscriberNotificationPreferences(subPrefes);
+    }
 }

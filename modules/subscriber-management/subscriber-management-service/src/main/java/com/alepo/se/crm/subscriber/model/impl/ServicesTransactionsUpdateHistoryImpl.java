@@ -28,15 +28,7 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class ServicesTransactionsUpdateHistoryImpl extends ServicesTransactionsUpdateHistoryBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a services
-     * transactions update history model instance should use the {@link
-     * com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory} interface
-     * instead.
-     */
     public ServicesTransactionsUpdateHistoryImpl()
     {
     }
-}
+}

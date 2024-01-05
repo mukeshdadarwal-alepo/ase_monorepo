@@ -37,12 +37,24 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.ChatbotLogs", service = AopService.class)
 public class ChatbotLogsLocalServiceImpl extends ChatbotLogsLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.ChatbotLogsLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.ChatbotLogsLocalServiceUtil</code>.
-     */
+
+	/**
+	 * @param SubscriberIndex
+	 * @return
+	 */
+	public List<ChatbotLogs> findBySubscriberIndex(long SubscriberIndex) {
+		try {
+			return this.chatbotLogsPersistence.findBySubscriberIndex(SubscriberIndex);
+		} catch (SystemException e) {
+			return null;
+		}
+	}
+
+	public List<ChatbotLogs> findBySubscriberId(String subscriberId) {
+		try {
+			return this.chatbotLogsPersistence.findBySubscriberId(subscriberId);
+		} catch (SystemException e) {
+			return null;
+		}
+	}
 }

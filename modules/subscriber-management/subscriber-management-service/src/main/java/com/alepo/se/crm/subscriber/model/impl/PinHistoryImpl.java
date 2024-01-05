@@ -27,14 +27,45 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class PinHistoryImpl extends PinHistoryBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a pin history model
-     * instance should use the {@link com.alepo.se.crm.subscriber.model.PinHistory}
-     * interface instead.
-     */
-    public PinHistoryImpl()
-    {
-    }
-}
+	private static final Log log_ = LogFactoryUtil.getLog(PinHistoryImpl.class);
+	private static final String dateTimeFormat = "yyyy-MM-dd HH:mm:ss.S";
+	private static final int DAYS = 4;
+	private static final int MONTHS = 5;
+
+	public PinHistoryImpl() {
+
+	}
+
+	public static String getPinExpiry(Long subscriberIndex) {
+		int validity = 0;
+		String expiryDate = null;
+		try {
+			List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil
+					.getCustomerPasswordPolicies(0, 1);
+			if (!CollectionUtils.isEmpty(customerPasswordPolicyList)) {
+				CustomerPasswordPolicy customerPasswordPolicy = customerPasswordPolicyList.get(0);
+				if (customerPasswordPolicy.getValidityUnit() == MONTHS) {
+					validity = customerPasswordPolicy.getValidity() * 30;
+				} else if (customerPasswordPolicy.getValidityUnit() == DAYS) {
+					validity = customerPasswordPolicy.getValidity();
+				}
+			}
+
+			List<PinHistory> userPinHistoryList = PinHistoryLocalServiceUtil
+					.findBySubscriberIndex(subscriberIndex).stream()
+					.sorted(Comparator.comparing(PinHistory::getUpdatedTimeStamp).reversed())
+					.collect(Collectors.toList());
+			if (!CollectionUtils.isEmpty(userPinHistoryList)) {
+				LocalDateTime updatedDate = userPinHistoryList.get(0).getUpdatedTimeStamp().toInstant()
+						.atZone(ZoneId.systemDefault()).toLocalDateTime();
+				LocalDateTime expiryDateTime = updatedDate.plusDays(validity);
+				DateTimeFormatter dtf = DateTimeFormatter.ofPattern(dateTimeFormat);
+				expiryDate = expiryDateTime.format(dtf);
+			}
+		} catch (SystemException e) {
+			log_.error("Error while fetching customer password history data :");
+			log_.error(e);
+		}
+		return expiryDate;
+	}
+}

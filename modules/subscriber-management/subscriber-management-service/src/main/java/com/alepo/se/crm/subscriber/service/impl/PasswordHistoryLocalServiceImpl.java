@@ -37,12 +37,11 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.PasswordHistory", service = AopService.class)
 public class PasswordHistoryLocalServiceImpl extends PasswordHistoryLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.PasswordHistoryLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil</code>.
-     */
+	public List<PasswordHistory> findBySubscriberIndex(Long subscriberIndex) {
+		try {
+			return passwordHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+		} catch (Exception e) {
+			return null;
+		}
+	}
 }

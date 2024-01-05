@@ -27,14 +27,11 @@ package com.alepo.se.crm.subscriber.model.impl;
 public class SubscriberRewardPointImpl extends SubscriberRewardPointBaseImpl
 {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. All methods that expect a subscriber reward
-     * point model instance should use the {@link
-     * com.alepo.se.crm.subscriber.model.SubscriberRewardPoint} interface instead.
+    /**
+     * Return reward point expire date in alepo format
      */
-    public SubscriberRewardPointImpl()
+    public String getExpiryDateString()
     {
+        return AjaxHelper.formatDate(getExpiryDate()).split(" ")[0];
     }
-}
+}

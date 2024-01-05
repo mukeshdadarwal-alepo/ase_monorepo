@@ -37,12 +37,87 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.UserDocuments", service = AopService.class)
 public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.UserDocumentsLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil</code>.
+
+    protected static final Log logger = LogFactoryUtil.getLog(UserDocumentsLocalServiceImpl.class);
+
+
+    /**
+     * This method is used to upload the user document for verification.
      */
+    public UserDocuments uploadDocument(Map<String, Object> keyparamMap) throws SystemException
+    {
+        UserDocuments userdoucment = UserDocumentsLocalServiceUtil.createUserDocuments(/* TODO: FIX PRIMARY KEY*/);
+        userdoucment.setDocumentIndex(CounterLocalServiceUtil.increment(UserDocuments.class.getName()));;
+        userdoucment.setCreatedDate(new Date());
+        userdoucment.setCreatedBy(GetterUtil.getLong(keyparamMap.getOrDefault("createdBy", "0").toString()));
+        userdoucment.setLastModifiedDate(new Date());
+        userdoucment.setDescription(GetterUtil.getString(keyparamMap.getOrDefault("description", "").toString()));
+        userdoucment.setFilePath(GetterUtil.getString(keyparamMap.get("filePath").toString()));
+        userdoucment.setFilename(GetterUtil.getString(keyparamMap.get("Filename").toString()));
+        userdoucment.setContentType(GetterUtil.getString(keyparamMap.getOrDefault("ContentType", "").toString()));
+        userdoucment.setContentLength(GetterUtil.getLong(keyparamMap.getOrDefault("ContentLength", "0").toString()));
+        userdoucment.setSubscriberIndex(GetterUtil.getLong(keyparamMap.get("subscriberIndex").toString(), 0));
+        userdoucment.setDocumentType(GetterUtil.getString(keyparamMap.getOrDefault("documentType", "").toString()));
+        userdoucment.setDocument(GetterUtil.getString(keyparamMap.getOrDefault("document", "").toString()));
+        userdoucment.setVerificationStatus(GetterUtil.getString(keyparamMap.getOrDefault("verificationStatus", "").toString()));   
+        userdoucment.setIsAffiliateDocument(GetterUtil.getBoolean(keyparamMap.getOrDefault("isAffiliateDocument", "false").toString()));
+        userdoucment = UserDocumentsLocalServiceUtil.addUserDocuments(userdoucment);
+        return userdoucment;
+    }
+
+
+    public PhotoOfSubscriber deletePhotoOfSubscriber(long subscriberIndex)
+    {
+        String deleteQuery = "delete from userdocuments where document='Subscriber Photograph' and subscriberindex= " + subscriberIndex;
+        try
+        {
+            CustomQueryLocalServiceUtil.queryExecute(deleteQuery, null);
+        }
+        catch (SystemException e)
+        {
+            logger.error("Failed To Execute Query [" + deleteQuery + "] - " + e.getMessage());
+            logger.trace(e);
+        }
+    }
+
+
+    public UserDocuments updateUserDocuments(UserDocuments userDocuments) throws SystemException
+    {
+        userDocuments.setNew(false);
+        userDocuments.setLastModifiedDate(new Date());
+        return userDocumentsPersistence.update(userDocuments, true);
+    }
+
+
+    public boolean isPhotoPresent(long subscriberIndex) throws SystemException
+    {
+        DynamicQuery dynamicQuery = UserDocumentsLocalServiceUtil.dynamicQuery();
+        dynamicQuery.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
+        dynamicQuery.add(PropertyFactoryUtil.forName("document").eq("Subscriber photograph"));
+        dynamicQuery.setProjection(ProjectionFactoryUtil.count("documentIndex"));
+        List<Object> list = UserDocumentsLocalServiceUtil.dynamicQuery(dynamicQuery);
+        if (list != null && list.size() != 0)
+        {
+            Integer count = (Integer) list.get(0);
+            if (count != null && count >= 1)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+    public UserDocuments getSubscriberPic(long subscriberIndex)
+    {
+        try
+        {
+            return userDocumentsPersistence.findBySubscriberDocument(subscriberIndex, "Subscriber photograph");
+        }
+        catch (Exception e)
+        {
+            logger.warn("The profile picture is not set!");
+        }
+        return null;
+    }
 }

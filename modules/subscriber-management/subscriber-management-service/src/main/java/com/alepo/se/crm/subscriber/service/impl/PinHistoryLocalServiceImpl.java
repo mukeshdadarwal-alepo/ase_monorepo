@@ -37,12 +37,12 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.PinHistory", service = AopService.class)
 public class PinHistoryLocalServiceImpl extends PinHistoryLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.PinHistoryLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.PinHistoryLocalServiceUtil</code>.
-     */
+
+	public List<PinHistory> findBySubscriberIndex(Long subscriberIndex) {
+		try {
+			return pinHistoryPersistence.findBySubscriberIndex(subscriberIndex);
+		} catch (Exception e) {
+			return null;
+		}
+	}
 }

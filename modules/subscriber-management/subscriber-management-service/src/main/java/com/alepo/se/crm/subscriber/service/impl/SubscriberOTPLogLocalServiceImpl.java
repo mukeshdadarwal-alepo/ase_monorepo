@@ -38,12 +38,32 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberOTPLog", service = AopService.class)
 public class SubscriberOTPLogLocalServiceImpl extends SubscriberOTPLogLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.SubscriberOTPLogLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.SubscriberOTPLogLocalServiceUtil</code>.
-     */
+
+    static Log logger = LogFactoryUtil.getLog(SubscriberOTPLogLocalServiceImpl.class);
+
+    public SubscriberOTPLog getSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
+    {
+        try
+        {
+            return subscriberOTPLogPersistence.fetchByEmailOrMobile(emailOrMobile);
+        }
+        catch (SystemException e)
+        {
+            logger.warn(" No records found with given combination!");
+            return null;
+        }
+    }
+
+
+    public SubscriberOTPLogByEmailOrMobile deleteSubscriberOTPLogByEmailOrMobile(String emailOrMobile)
+    {
+        try
+        {
+            deleteSubscriberOTPLog(subscriberOTPLogPersistence.findByEmailOrMobile(emailOrMobile));
+        }
+        catch (SystemException | NoSuchSubscriberOTPLogException e)
+        {
+            logger.warn(" No records found with given combination!");
+        }
+    }
 }

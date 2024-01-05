@@ -38,12 +38,22 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberAccount", service = AopService.class)
 public class SubscriberAccountLocalServiceImpl extends SubscriberAccountLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.SubscriberAccountLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.SubscriberAccountLocalServiceUtil</code>.
-     */
+    
+    public SubscriberAccount getSubscriberAccountBySubscriberIndex(long subscriberIndex)
+    {
+        SubscriberAccount subscriberAccount = null;
+        try
+        {
+            subscriberAccount = this.subscriberAccountPersistence.findBySubscriberAccountBySubscriberIndex(subscriberIndex);
+        }
+        catch (NoSuchSubscriberAccountException e)
+        {
+            e.printStackTrace();
+        }
+        catch (SystemException e)
+        {
+            e.printStackTrace();
+        }
+        return subscriberAccount;
+    }
 }

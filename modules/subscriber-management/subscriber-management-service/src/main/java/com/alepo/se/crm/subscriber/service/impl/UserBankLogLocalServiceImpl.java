@@ -37,12 +37,100 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.UserBankLog", service = AopService.class)
 public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.UserBankLogLocalService</code> via
-     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceUtil</code>.
+
+    /**
+     * Adds the bank log to the user account.
+     * 
+     * @param userIndex the user index
+     * @param balance the balance
+     * @param bankTypeIndex the bank type index
+     * @throws SystemException the system exception
+     * @throws NoSuchOperationsEventException the no such operations event exception
      */
+    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType) throws SystemException,
+            NoSuchOperationsEventException
+    {
+        UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
+        userBankLog.setCreateDate(new Date());
+        userBankLog.setUserIndex(Integer.parseInt(userIndex));
+        userBankLog.setBankTypeIndex(bankTypeIndex.intValue());
+        userBankLog.setType(calcualteType(transactionType));
+        userBankLog.setTransactionValue(balance);
+        userBankLog.setCreator(ContextHelperUtil.getOperationPerformedBy(Long.parseLong(userIndex)));
+        userBankLog.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
+        UserBankLogLocalServiceUtil.addUserBankLog(userBankLog);
+    }
+    
+    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType, String remark) throws SystemException,
+    NoSuchOperationsEventException
+    {
+        UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
+        userBankLog.setCreateDate(new Date());
+        userBankLog.setUserIndex(Integer.parseInt(userIndex));
+        userBankLog.setBankTypeIndex(bankTypeIndex.intValue());
+        userBankLog.setType(calcualteType(transactionType));
+        userBankLog.setTransactionValue(balance);
+        userBankLog.setRemark(remark);
+        userBankLog.setCreator(ContextHelperUtil.getOperationPerformedBy(Long.parseLong(userIndex)));
+        userBankLog.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
+        UserBankLogLocalServiceUtil.addUserBankLog(userBankLog);
+    }
+    
+    public void addBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType) throws SystemException,
+    NoSuchOperationsEventException
+    {
+        UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
+        userBankLog.setCreateDate(new Date());
+        userBankLog.setUserIndex(Integer.parseInt(userIndex));
+        userBankLog.setBankTypeIndex(bankTypeIndex.intValue());
+        userBankLog.setType(calcualteType(transactionType));
+        userBankLog.setTransactionValue(balance);
+        userBankLog.setCreator(ContextHelperUtil.getOperationPerformedBy(Long.parseLong(userIndex)));
+        userBankLog.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
+        UserBankLogLocalServiceUtil.addUserBankLog(userBankLog);
+    }
+
+
+    /**
+     * Calculates transaction type i.e 1(credit) and 2(debit).
+     * 
+     * @param transactionType
+     * @return
+     */
+    private int calcualteType(String transactionType)
+    {
+        if (transactionType.equalsIgnoreCase("credit"))
+        {
+            return 1;
+        }
+        else
+        {
+            return 2;
+        }
+    }
+
+
+    /**
+     * Returns the list of audit bank log for a subscriber.
+     * 
+     * @param subcriber the subcriber
+     * @return the audit bank list of subscriber
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public List<UserBankLog> getAuditBankListOfSubscriber(Subscriber subcriber)
+    {
+        String queryFetchBankLog = "SELECT USERBANKLOG.* FROM USERBANKLOG WHERE USERINDEX= " + subcriber.getSubscriberIndex();
+        List userBankLogList = new ArrayList(0);
+        Map<String, Class<?>> UserBankMap = new HashMap<String, Class<?>>();
+        UserBankMap.put("USERBANKLOG", UserBankLogImpl.class);
+        try
+        {
+            userBankLogList = CustomQueryLocalServiceUtil.queryResultSet(queryFetchBankLog, null, UserBankMap, null);
+        }
+        catch (SystemException e)
+        {
+        }
+        List<UserBankLog> userBankList = (List) userBankLogList;
+        return userBankList;
+    }
 }

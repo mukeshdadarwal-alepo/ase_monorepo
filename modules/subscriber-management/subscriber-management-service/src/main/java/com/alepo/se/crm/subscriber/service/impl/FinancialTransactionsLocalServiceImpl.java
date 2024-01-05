@@ -38,13 +38,31 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.FinancialTransactions", service = AopService.class)
 public class FinancialTransactionsLocalServiceImpl extends FinancialTransactionsLocalServiceBaseImpl
 {
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never reference this class directly. Use
-     * <code>com.alepo.se.crm.subscriber.service.FinancialTransactionsLocalService</code>
-     * via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
-     * <code>com.alepo.se.crm.subscriber.service.FinancialTransactionsLocalServiceUtil</
-     * code>.
-     */
+
+    public FinancialTransactions createFinancialTransactions(long financialTransactionIndex)
+    {
+        return financialTransactionsPersistence.create(financialTransactionIndex);
+    }
+
+
+    public void addFinancialTransactions(Date createDate, long operationEventIndex, double total, long transactionType, long subscriberIndex,
+            String performBy, double balance, double totalInPreferredCurrency, String remark, long referenceNumber)
+            throws SystemException, NoSuchOperationsEventException
+    {
+        FinancialTransactions FinancialTransactions = createFinancialTransactions(
+                CounterLocalServiceUtil.increment(FinancialTransactions.class.getName()));
+        FinancialTransactions.setCreateDate(createDate);
+        FinancialTransactions.setOperationEventIndex(operationEventIndex);
+        FinancialTransactions.setTotal(total);
+        FinancialTransactions.setTransType(transactionType);
+        FinancialTransactions.setSubscriberIndex(subscriberIndex);
+        FinancialTransactions.setPerformedBy(performBy);
+        FinancialTransactions.setBalance(balance);
+        FinancialTransactions.setTotalInPreferredCurrency(totalInPreferredCurrency);
+        FinancialTransactions.setRemark(remark);
+        FinancialTransactions.setReference(referenceNumber);
+        FinancialTransactions.setIsActive(true);
+        FinancialTransactions.setLastUpdateDate(new Date());
+        super.addFinancialTransactions(FinancialTransactions);
+    }
 }
