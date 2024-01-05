@@ -1,10 +1,24 @@
-Bundle-Name: subscriber-management-api
+Bundle-Name: Alepo Subscriber Management API
 Bundle-SymbolicName: com.alepo.se.crm.subscriber.api
-Bundle-Version: 1.0.0
-Export-Package:\
+Bundle-Version: 12.2.2
+Revision: HEAD
+Branch: main
+Export-Package: \
 	com.alepo.se.crm.subscriber.exception,\
 	com.alepo.se.crm.subscriber.model,\
 	com.alepo.se.crm.subscriber.service,\
-	com.alepo.se.crm.subscriber.service.persistence
+	com.alepo.se.crm.subscriber.service.persistence,\
+	com.alepo.se.crm.subscriber.constants,\
+	com.alepo.se.crm.subscriber.custom,\
+	com.alepo.se.crm.subscriber.custom.impl,\
+	com.alepo.se.crm.subscriber.pojo,\
+	com.alepo.se.crm.subscriber.stateful.definer,\
+	com.alepo.se.crm.subscriber.threadlocal,\
+	com.alepo.se.crm.subscriber.helper,\
+	com.alepo.se.crm.subscriber.advice.helper,\
+	com.alepo.se.crm.subscriber.action.utils,\
+	com.alepo.se.crm.subscriber.processor.add,\
+	com.alepo.se.crm.subscriber.processor.users
+DynamicImport-Package: com.alepo.se.crm.provisioning.advice
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../subscriber-management-service/service.xml

@@ -386,7 +386,7 @@
 
 	<entity name="ServicesTransactionsUpdateHistory" table="servicestransupdatehistory"
 		local-service="true" cache-enabled="false">
-		<column name="historyIndex" type="Long" db-name="historyIndex"
+		<column name="historyIndex" type="long" db-name="historyIndex"
 			primary="true" />
 		<column name="serviceTransactionIndex" type="Long"
 			db-name="ServiceTransactionIndex" />
@@ -552,7 +552,7 @@
 		<finder return-type="Collection" name="SubscriptionIdentifierIndexAndValidity">
 			<finder-column name="crmSystemId" />
 			<finder-column name="subscriptionIdentifierIndex" />
-			<finder-column name="validityDate" comparator=">=" />
+			<finder-column name="validityDate" />
 		</finder>
 		<finder return-type="BankInstances" name="BankTypeIndexAndSubscriptionIdentifierIndex">
 			<finder-column name="crmSystemId" />
@@ -563,7 +563,7 @@
 			<finder-column name="crmSystemId" />
 			<finder-column name="bankTypeIndex" />
 			<finder-column name="subscriptionIdentifierIndex"/>
-			<finder-column name="validityDate" comparator=">=" />
+			<finder-column name="validityDate" />
 		</finder>
 	</entity>
 	
