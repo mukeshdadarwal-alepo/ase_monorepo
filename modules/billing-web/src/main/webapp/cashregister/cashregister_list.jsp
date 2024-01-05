@@ -23,6 +23,13 @@
 			String addVisible="false";
 			RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 			String affiliateIndex= String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+			String pushVariables = "";
+			if (GetterUtil.getLong(affiliateIndex) > 0) {
+				pushVariables += "appFilter=table.CD.affiliateIndex:" + affiliateIndex;
+			}
+			if(rbaUtility.hasRole("POS Agent", user.getUserId())){
+			    pushVariables +=",table.CD.assignedTo:"+user.getScreenName();
+			}
 			if(rbaUtility.hasRole("POS Admin", user.getUserId())){
 			    addVisible="true";
 			}
@@ -60,14 +67,7 @@
 	});
 	
 	function getAffiliateIndex(formId, data){
-		var affiliateIndex=<%=affiliateIndex %>;
-		<%if (GetterUtil.getLong(affiliateIndex) > 0) {%>
-			data['appFilter']="table.CD.affiliateIndex:" + affiliateIndex;
-		<% } %>
-		<%if (rbaUtility.hasRole("POS Agent", user.getUserId())) {%>
-			data['appFilter']="table.CD.affiliateIndex:" + affiliateIndex + ",table.CD.assignedTo:" + <%=user.getScreenName()%>;
-
-		<% } %>
+		data['appFilter']="<%=pushVariables%>";
 	}
 </script>
 
