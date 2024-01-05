@@ -1,25 +1,25 @@
 package com.alepo.se.crm.inventory.web;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.inventory.model.DispatchOrder;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.model.SalesOrder;
 import com.alepo.se.crm.inventory.model.SalesOrderDetail;
 import com.alepo.se.crm.inventory.model.SalesReturn;
-import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.DispatchOrderLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.struts.model.ActionMapping;
 
 import java.io.File;
 import java.text.DateFormat;
@@ -29,12 +29,9 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
 import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
-
-
 
 
 public class DispatchInvoiceAction extends GenericPortlet
@@ -43,8 +40,9 @@ public class DispatchInvoiceAction extends GenericPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL,
-     * Class)
+     * @see
+     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
+     * PortletURL, Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -97,7 +95,7 @@ public class DispatchInvoiceAction extends GenericPortlet
                     ctxRecharge.setValue("pcOfferJSON", json);
                 }
                 String subscriptionIdentifier = mobileNo + "-msisdn";
-                ctxRecharge.setValue("subscriptionIdentifier", subscriptionIdentifier);                
+                ctxRecharge.setValue("subscriptionIdentifier", subscriptionIdentifier);
                 ActionResponseClass dispatchOrderResponseClass = processOperation(ctx);
                 if (dispatchOrderResponseClass.getStatusCode() != 0)
                 {
@@ -109,7 +107,7 @@ public class DispatchInvoiceAction extends GenericPortlet
                 ctxRecharge.setValue("msisdn", mobileNo);
                 ctxRecharge.setValue("affiliateId", affiliateId);
                 ctxRecharge.setValue("isDebitAffiliateWallet", "true");
-                ctxRecharge.setValue("itemCostTotal", balance);                
+                ctxRecharge.setValue("itemCostTotal", balance);
                 ctxRecharge.setValue("dispatchOrderDetailIndex", ctx.getStringValue("dispatchOrderDetailIndex"));
                 logger.info("Calling Operation refillAccountByOffer");
                 ctxRecharge.setOperationCode("refillAccountByOffer");
@@ -131,8 +129,7 @@ public class DispatchInvoiceAction extends GenericPortlet
 
 
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws Exception
     {
         Map<String, Object> overriderRequest = new HashMap<String, Object>();
         overriderRequest.put("isPathAvailable", "true");

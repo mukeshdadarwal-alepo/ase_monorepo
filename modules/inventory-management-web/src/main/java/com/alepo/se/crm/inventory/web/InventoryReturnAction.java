@@ -14,16 +14,12 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.struts.model.ActionForward;
-import com.liferay.portal.struts.model.ActionMapping;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.portlet.PortletConfig;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
-
-
 
 
 public class InventoryReturnAction extends GenericPortlet
@@ -32,8 +28,7 @@ public class InventoryReturnAction extends GenericPortlet
     private static Log log = LogFactoryUtil.getLog(InventoryReturnAction.class);
 
 
-    public ActionForward renderSpecific( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    public ActionForward renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         log.trace("Opration name :" + renderRequest.getParameter(StringPoolExt.CMD));
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
