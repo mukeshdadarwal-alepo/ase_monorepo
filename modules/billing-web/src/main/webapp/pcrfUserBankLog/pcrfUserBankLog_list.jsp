@@ -1,16 +1,10 @@
-
-
 <%@ include file="../init.jsp" %>
-
-
-
-
-
+<%@page import="com.alepo.se.crm.subscriber.model.UserBankLog"%>
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBL"	
 	datatableColumns="
-	        table.USERS.USERID,			
+	        table.users.userId,			
 	        [d]table.USERBANKLOG.CREATEDATE,
 			table.USERBANKLOG.type,
 	        table.USERBANKLOG.TRANSACTIONVALUE,		  
@@ -18,7 +12,7 @@
 			table.USERBANKLOG.remark"		
 			
 	searchColumns="
-	        table.USERS.USERID=subscriberId,           
+			table.users.userId,           
 			[d]table.USERBANKLOG.CREATEDATE"
 		    
 	queryId="PCRFUSERBANKLOG"	
@@ -26,9 +20,7 @@
 	languageKeyPrefix="BANK_TRANS"
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"	
     hidddenColumnsIndex="4"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
 	
@@ -44,7 +36,7 @@
 	  
 	
     <fnrender columnIndex="2"> 
-      if(parseFloat(row[2]) == "1")
+      if(parseFloat(row['type']) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -54,15 +46,15 @@
 	    }
    </fnrender>
  	<fnrender columnIndex="3"> 
-	if((row[3] != null) || (row[3] != "")) 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(row[3]) < 0) 
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
 			{
-				transactionValue = parseFloat(row[5]) * (-1);
+				transactionValue = parseFloat(row['remark']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(row[3]);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
 			var convertedValue = convertByteToGbMbKb(transactionValue);
 			return convertedValue;
@@ -94,18 +86,3 @@
 	}
 
 </script>
-
-<style type="text/css">
-	select[name="table.BANKCATEGORY.CONFIGVALUE"], select[name="table.BANKTYPES.BANKNAME"], select[name="table.OPERATIONSEVENT.operationsEventIndex"] {
-		max-width:245px;
-		min-width:223px;
-		width:222px;
-	}
-	
-	
-	select {	
-		width:60px;
-	}
-	
-
-</style>

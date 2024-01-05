@@ -49,6 +49,7 @@
 <%@page import="com.alepo.se.extension.constants.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
 <%@page import="com.liferay.portal.kernel.json.*"%>
+<%@page import="com.alepo.se.crm.subscriber.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
