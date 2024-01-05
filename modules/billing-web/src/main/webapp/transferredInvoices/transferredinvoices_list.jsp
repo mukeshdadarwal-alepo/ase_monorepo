@@ -1,11 +1,6 @@
-
-
-
 <jsp:directive.include file="../init.jsp" />
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/transferredinvoices_action");
-
 	boolean isFrom360 = GetterUtil.getBoolean(request.getParameter("from360"), false);
 	String userId = "";
 	if(isFrom360)
@@ -34,18 +29,18 @@ $('.reset-button').click(function()
    
 function setDefaultDataFor360()
 {
-	$('[name=table.Users.USERID]').val('<%=userId%>'); 
-	$('[name=table.Users.USERID]').attr('readonly', 'readonly');
+	$("[name='table.users.userId']").val('<%=userId%>'); 
+	$("[name='table.users.userId']").prop('readonly', 'true');
 		
-	$('#USERS_USERID').attr('disabled', 'disabled');
+	$('#USERS_USERID').prop('disabled', 'true');
 }
 		
-function pushfunction(searchFormId,aoData)
+function pushfunction(formId, data)
 {
 	var userId="<%=userId%>";
 	if(userId != '')
 	{
-		aoData.push({ 'name':'appFilter','value':'table.users.userid:'+userId});
+		data['appFilter']="table.users.userid:" + userId;
 	}
 }
 
@@ -55,25 +50,22 @@ function pushfunction(searchFormId,aoData)
 		datatableColumns="
          table.ManualBilling.Info2,
          table.ManualBilling.Info1,
-         table.Users.USERID,
+         table.users.userId,
          [d]table.ManualBilling.CreateDate,
-         table.ManualBilling.Charge
-        " 
+         table.ManualBilling.Charge" 
 		searchColumns="
-				table.ManualBilling.Info1,
-				table.Users.USERID,
-        [d]table.ManualBilling.CreateDate
-        "
+		table.ManualBilling.Info1,
+		table.users.userId,
+        [d]table.ManualBilling.CreateDate"
         beforecallbackfunction="pushfunction"
         queryId="transferredinvoices.list" 
-    entityClass="" 
-    hidddenColumnsIndex=""
+		entityClass=""
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 		deleteVisible="false" 
 		addVisible="false"
 		languageKeyPrefix="TRANSFERREDINVOICES"
 		showUpdateLink="false" 
-		addUpdateWithPopup="false"
-		aaSorting="[[ 3, \'desc\' ]]"
-    dataColumnToAddDefaultDateSerach="table.ManualBilling.CreateDate">  
+		aaSorting="[[ 3, 'desc' ]]"
+    	dataColumnToAddDefaultDateSerach="table.ManualBilling.CreateDate">  
   
 </alepo-datatable:datatable> 

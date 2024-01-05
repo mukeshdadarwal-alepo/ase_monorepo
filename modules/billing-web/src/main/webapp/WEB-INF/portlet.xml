@@ -516,7 +516,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/transferredInvoices/transferredinvoices_view.jsp</value>
+            <value>/transferredInvoices/transferredinvoices_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
