@@ -1,15 +1,47 @@
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.pojo.BillingInfo;
+import com.alepo.se.crm.subscriber.pojo.ContractInfo;
+import com.alepo.se.crm.subscriber.pojo.CustomerViewPojo;
+import com.alepo.se.crm.subscriber.pojo.SubscriptionDetails;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.google.gson.Gson;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.struts.model.ActionForward;
+
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
+import javax.portlet.PortletException;
 import javax.portlet.PortletSession;
 import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
@@ -18,36 +50,6 @@ import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.alepo.se.crm.reseller.model.Affiliates;
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.pojo.BillingInfo;
-import com.alepo.se.crm.subscriber.pojo.ContractInfo;
-import com.alepo.se.crm.subscriber.pojo.CustomerViewPojo;
-import com.alepo.se.crm.subscriber.pojo.SubscriptionDetails;
-import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
-import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.google.gson.Gson;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
-
 
 public class CustomerViewAction extends GenericPortlet
 {
@@ -55,6 +57,7 @@ public class CustomerViewAction extends GenericPortlet
     private static final SimpleDateFormat df = new SimpleDateFormat(ConfUtil.get("admin.date.format") + " " + ConfUtil.get("admin.time.format"));
     private static boolean isViewEnabled = GetterUtil
             .getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
+
 
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {
@@ -167,8 +170,7 @@ public class CustomerViewAction extends GenericPortlet
     }
 
 
-    public ActionForward renderSpecific( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter("CMD");
         if (cmd == null)
@@ -184,7 +186,7 @@ public class CustomerViewAction extends GenericPortlet
             {
                 String subscriberID = (String) renderRequest.getParameter("userId");
                 Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberID);
-                recId = subscriber.getSubscriberIndex().toString();
+                recId = String.valueOf(subscriber.getSubscriberIndex());
             }
             catch (NoSuchSubscriberException | SystemException e)
             {
@@ -250,12 +252,13 @@ public class CustomerViewAction extends GenericPortlet
             renderRequest.setAttribute("sInfo", sDetails);
             renderRequest.setAttribute("billingInfo", billingInfo);
         }
+        //TODO: resolve mapping.findformward
         if (customerPojo != null && customerPojo.getSubscriberDetail() != null
                 && checkIfValidAffiliate(renderRequest, customerPojo.getSubscriberDetail().getAffiliateIndex()))
         {
-            return mapping.findForward("ase.subscriberdetails.view");
+            // return mapping.findForward("ase.subscriberdetails.view");
         }
-        return super.renderSpecific(mapping, form, config, renderRequest, renderResponse);
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 

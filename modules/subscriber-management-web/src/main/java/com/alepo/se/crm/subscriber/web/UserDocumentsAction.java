@@ -1,39 +1,38 @@
 package com.alepo.se.crm.subscriber.web;
 
-import java.io.File;
-import java.util.HashMap;
-import java.util.Map;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
-import javax.xml.bind.DatatypeConverter;
-
-
-
-
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.AdminErrorCodes;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.model.UserDocuments;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.UserDocumentsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletException;
+import javax.portlet.ResourceRequest;
+import javax.portlet.ResourceResponse;
+import javax.xml.bind.DatatypeConverter;
 
 
 public class UserDocumentsAction extends GenericCRUDPortlet
@@ -63,7 +62,7 @@ public class UserDocumentsAction extends GenericCRUDPortlet
                     DelegateResponse fileResponse = new DelegateResponse();
                     fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_SIZE_BIGGER_THAN_ALLOWED,
                             String.valueOf(allowedFileContentLength), String.valueOf(contentLength));
-	                return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
+                    return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
                 }
                 String subscriberId = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex).getSubscriberId();
                 String filePath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
@@ -153,8 +152,7 @@ public class UserDocumentsAction extends GenericCRUDPortlet
 
 
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
         String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
         if (cmd.equals("downloadFile"))
@@ -163,13 +161,20 @@ public class UserDocumentsAction extends GenericCRUDPortlet
             Long fileIndex = Long.parseLong(actionRequest.getParameter("documentIndex"));
             if (fileIndex != 0)
             {
-                fileDetails = UserDocumentsLocalServiceUtil.getUserDocuments(fileIndex);
-                super.downloadFile(actionResponse, fileDetails.getFilePath().replace("\\", "//"));
+                try
+                {
+                    fileDetails = UserDocumentsLocalServiceUtil.getUserDocuments(fileIndex);
+                    super.downloadFile(actionResponse, fileDetails.getFilePath().replace("\\", "//"));
+                }
+                catch (AlepoCustomException | PortalException e)
+                {
+                    // TODO: handle exception
+                }
             }
         }
         else
         {
-            super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
+            super.serveResource(actionRequest, actionResponse);
         }
     }
 

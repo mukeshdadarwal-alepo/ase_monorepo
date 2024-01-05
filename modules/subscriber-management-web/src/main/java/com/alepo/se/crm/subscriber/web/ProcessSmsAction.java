@@ -1,5 +1,21 @@
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.subscriber.action.utils.BulkSMSProcessorHelper;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.io.File;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -12,22 +28,7 @@ import javax.portlet.PortletURL;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
-import org.apache.axis.utils.StringUtils;
-
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.subscriber.action.utils.BulkSMSProcessorHelper;
-import com.alepo.se.workflow.helpers.FileUtils;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.model.Role;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.model.UserGroupRole;
-import com.liferay.portal.kernel.service.RoleLocalServiceUtil;
-import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
-import com.liferay.portal.util.PortalUtil;
+import org.apache.commons.lang.StringUtils;
 
 
 public class ProcessSmsAction extends GenericPortlet
@@ -134,7 +135,8 @@ public class ProcessSmsAction extends GenericPortlet
         }
         if (roleLimit < dataSize)
         {
-            return new ActionResponseClass(9999, "You are only authorized to send :" + roleLimit + " SMS, Un-authorized to send " + dataSize + " SMS");
+            return new ActionResponseClass(9999,
+                    "You are only authorized to send :" + roleLimit + " SMS, Un-authorized to send " + dataSize + " SMS");
         }
         boolean confirmed = GetterUtil.getBoolean(req.getParameter("confirmed"));
         if (!confirmed)
@@ -202,7 +204,7 @@ public class ProcessSmsAction extends GenericPortlet
             /*
              * GETIING NAME FOR LOGIN USER
              */
-            String propName = id.getName(); 
+            String propName = id.getName();
             logger.debug("Checking Role [ " + propName + "] in configuration");
             String value = ConfUtil.getInstance().getKeyValue("BulkSMS", propName, "admin.conf");
             int propTimeOut = GetterUtil.getInteger(value);
@@ -236,8 +238,8 @@ public class ProcessSmsAction extends GenericPortlet
         }
         if (roleLimit < dataSize)
         {
-            return new ActionResponseClass(9999, "You are only authorized to send :" + roleLimit + " SMS (Un-authorized to send " + dataSize
-                    + " SMS)");
+            return new ActionResponseClass(9999,
+                    "You are only authorized to send :" + roleLimit + " SMS (Un-authorized to send " + dataSize + " SMS)");
         }
         boolean confirmed = GetterUtil.getBoolean(req.getParameter("confirmed"));
         if (!confirmed)

@@ -1,5 +1,25 @@
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.specs.QueryContext;
+import com.alepo.se.batchjob.importutil.TemplateContentGenerator;
+import com.alepo.se.batchjob.importutil.TemplateHelper;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.io.FileUtils;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.context.QueryContextImpl;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -13,26 +33,6 @@ import javax.portlet.ResourceRequest;
 import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.helpers.FileUtils;
-import com.alepo.se.workflow.processor.base.BasicErrorCodes;
-import com.alepo.se.workflow.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.product.importutil.TemplateContentGenerator;
-import com.alepo.product.importutil.TemplateHelper;
-import com.alepo.security.EncoderAlgo;
-import com.alepo.security.EncoderFactory;
-import com.alepo.util.context.QueryContextImpl;
-import com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor;
-import com.alepo.se.workflow.utils.AjaxHelper;
-import com.alepo.se.workflow.utils.context.intf.QueryContext;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.util.PortalUtil;
 
 import net.lingala.zip4j.core.ZipFile;
 import net.lingala.zip4j.exception.ZipException;
@@ -49,13 +49,13 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
 
     protected SubscriberAccountExportHelper(String propertyFile) throws Exception
     {
-        super(propertyFile);
+        super();
     }
 
 
     protected SubscriberAccountExportHelper(String propertyFile, boolean blockMode) throws Exception
     {
-        super(propertyFile, blockMode);
+        super();
     }
 
 
@@ -211,7 +211,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     }
 
 
-    protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria)
+    protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
         String resultCriteria = criteria;
         String columnFilter = null;

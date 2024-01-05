@@ -3,13 +3,14 @@
  */
 package com.alepo.se.crm.subscriber.web;
 
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
-
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.subscriber.action.utils.ServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletURL;
 
 
 // TODO: Auto-generated Javadoc
@@ -23,8 +24,9 @@ public class SubscriberAction extends GenericPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest, PortletURL,
-     * Class)
+     * @see
+     * com.alepo.se.administrator.portlet.GenericPortlet#processSpecific(ActionRequest,
+     * PortletURL, Class)
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
@@ -65,7 +67,8 @@ public class SubscriberAction extends GenericPortlet
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.administrator.portlet.GenericPortlet#overrideDeleteContext(DelegateContext, String)
+     * @see com.alepo.se.administrator.portlet.GenericPortlet#overrideDeleteContext(
+     * DelegateContext, String)
      */
     @Override
     public void overrideDeleteContext(DelegateContext ctx, String primaryKey)

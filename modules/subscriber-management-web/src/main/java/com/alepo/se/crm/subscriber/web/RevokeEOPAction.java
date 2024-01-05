@@ -1,54 +1,35 @@
 package com.alepo.se.crm.subscriber.web;
 
-import static com.alepo.se.workflow.processor.base.BasicErrorCodes.KEY_INVALID_OPERATION;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.model.OperationsHistory;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.struts.model.ActionForward;
+
+import java.io.IOException;
 
 import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
+import javax.portlet.PortletException;
 import javax.portlet.PortletSession;
 import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
-import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.alepo.se.administrator.model.OperationsEvent;
-import com.alepo.se.administrator.model.OperationsHistory;
-import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
-import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
-import com.alepo.product.ase.NoSuchOperationsEventException;
-
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.PortletSession;
-import javax.portlet.PortletURL;
-
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
-
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.subscriber.pojo.CustomerViewPojo;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.workflow.handler.DelegateContext;
-
-import com.alepo.se.utils.constants.StringPoolExt;
-import com.google.gson.Gson;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-// import comm.alepo.action.utils.ServiceUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.util.PortalUtil;
 
 
 public class RevokeEOPAction extends GenericPortlet
@@ -90,8 +71,7 @@ public class RevokeEOPAction extends GenericPortlet
 
 
     @Override
-    public ActionForward renderSpecific( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
         String operation = operationProductEOPName;
@@ -103,7 +83,8 @@ public class RevokeEOPAction extends GenericPortlet
         {
             operation = operationFinalizeEOPName;
         }
-        String portletName = config.getPortletName();
+        ThemeDisplay themeDisplay = (ThemeDisplay) renderRequest.getAttribute(WebKeys.THEME_DISPLAY);
+        String portletName = themeDisplay.getPortletDisplay().getPortletName();
         PortletSession session = renderRequest.getPortletSession();
         String recId = (String) renderRequest.getParameter("recId");
         if (recId == null)
@@ -124,18 +105,18 @@ public class RevokeEOPAction extends GenericPortlet
             try
             {
                 OperationsEvent operationEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operation);
-                log.error("Fetching for operation:"+operation);
+                log.error("Fetching for operation:" + operation);
                 if (operationEvent == null)
                 {
-                	renderRequest.setAttribute("operationDate", "");
-                    throw new AlepoCustomException(KEY_INVALID_OPERATION);
+                    renderRequest.setAttribute("operationDate", "");
+                    throw new AlepoCustomException(BasicErrorCodes.KEY_INVALID_OPERATION);
                 }
                 else
                 {
-                	
-	                String switchEOPIndex = String.valueOf(operationEvent.getOperationsEventIndex());
-	                OperationsHistory operationhistory = OperationsHistoryLocalServiceUtil.getByUserAndEventIndex(UserIndex,Long.parseLong(switchEOPIndex));
-	                renderRequest.setAttribute("operationDate", operationhistory.getEventDate());
+                    String switchEOPIndex = String.valueOf(operationEvent.getOperationsEventIndex());
+                    OperationsHistory operationhistory = OperationsHistoryLocalServiceUtil.getByUserAndEventIndex(UserIndex,
+                            Long.parseLong(switchEOPIndex));
+                    renderRequest.setAttribute("operationDate", operationhistory.getEventDate());
                 }
             }
             catch (NoSuchOperationsEventException e)
@@ -146,11 +127,11 @@ public class RevokeEOPAction extends GenericPortlet
             {
                 e.printStackTrace();
             }
-            return mapping.findForward("ase." + portletName + StringPool.PERIOD + cmd);
+            // return mapping.findForward("ase." + portletName + StringPool.PERIOD + cmd);
         }
         else
         {
-            return super.renderSpecific(mapping, form, config, renderRequest, renderResponse);
+            super.renderSpecific(renderRequest, renderResponse);
         }
     }
 }

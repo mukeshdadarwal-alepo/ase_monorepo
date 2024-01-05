@@ -3,6 +3,33 @@
  */
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
+import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.struts.model.ActionForward;
+
+import java.io.IOException;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -10,39 +37,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import javax.portlet.PortletConfig;
+import javax.portlet.PortletException;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 import org.apache.commons.lang.StringUtils;
-
-
-
-
-import com.alepo.constants.FeesTypeGLCodeConstant;
-import com.alepo.constants.ServiceState;
-import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.handler.DelegateHandler;
-import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
-import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
-import com.alepo.se.crm.pc.model.ServiceParameters;
-import com.alepo.se.crm.pc.model.ServicesTransactions;
-import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 // TODO: Auto-generated Javadoc
@@ -58,27 +57,25 @@ public class SubscriberRenderAction extends GenericPortlet
 
 
     @Override
-    public ActionForward renderSpecific( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws IOException, PortletException
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
         if (StringUtils.isNotEmpty(cmd) && "serviceoptionslist".equalsIgnoreCase(cmd))
         {
-            return renderServiceOptionsList(mapping, form, config, renderRequest, renderResponse);
+            renderServiceOptionsList(renderRequest, renderResponse);
         }
         else if (StringUtils.isNotEmpty(cmd) && "serviceparameterpage".equalsIgnoreCase(cmd))
         {
-            return renderServiceParameterPage(mapping, form, config, renderRequest, renderResponse);
+            renderServiceParameterPage(renderRequest, renderResponse);
         }
         else
         {
-            return super.renderSpecific(mapping, form, config, renderRequest, renderResponse);
+            super.renderSpecific(renderRequest, renderResponse);
         }
     }
 
 
-    private ActionForward renderServiceParameterPage( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    private void renderServiceParameterPage(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         // TODO Auto-generated method stub
         int serviceIndex = ParamUtil.getInteger(renderRequest, "serviceIndex");
@@ -156,13 +153,12 @@ public class SubscriberRenderAction extends GenericPortlet
         {
             logger.error("Exception e" + e.getMessage());
         }
-        return mapping.findForward("ase.addcustomerwizard.serviceparameterpage");
+        // return mapping.findForward("ase.addcustomerwizard.serviceparameterpage");
     }
 
 
     @SuppressWarnings("unchecked")
-    private ActionForward renderServiceOptionsList( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    private void renderServiceOptionsList(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         DelegateResponse delegateResponse = null;
         try
@@ -218,15 +214,15 @@ public class SubscriberRenderAction extends GenericPortlet
             else
             {
                 logger.error("Exception : " + delegateResponse.getStatusMessage());
-                return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
+                // return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
             }
         }
         catch (RuntimeException e)
         {
             logger.error("Exception :" + delegateResponse.getStatusMessage());
-            return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
+            // return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
         }
-        return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
+        // return mapping.findForward("ase.addcustomerwizard.serviceoptionslist");
     }
 
 
@@ -237,10 +233,10 @@ public class SubscriberRenderAction extends GenericPortlet
         //
         ServiceOptionConf serviceOptionConf = new ServiceOptionConf();
         serviceOptionConf.setServiceName(GetterUtil.get(tempMap.get("serviceName"), ""));
-        serviceOptionConf.setServiceDisplayName(GetterUtil.get(tempMap.get("serviceDisplayName"),""));
+        serviceOptionConf.setServiceDisplayName(GetterUtil.get(tempMap.get("serviceDisplayName"), ""));
         serviceOptionConf.setServiceIndex(GetterUtil.getLong(tempMap.get("serviceIndex"), 0));
         serviceOptionConf.setServiceOptionName(GetterUtil.get(tempMap.get("serviceOptionName"), ""));
-        serviceOptionConf.setServiceOptionDisplayName(GetterUtil.get(tempMap.get("serviceOptionDisplayName"),""));
+        serviceOptionConf.setServiceOptionDisplayName(GetterUtil.get(tempMap.get("serviceOptionDisplayName"), ""));
         serviceOptionConf.setServiceOptionIndex(serviceOptionIndex);
         serviceOptionConf.setDescription(GetterUtil.get(tempMap.get("description"), ""));
         serviceOptionConf.setSetupFeeInstalmentPeriod(GetterUtil.get(tempMap.get("setupFeeInstalmentPeriod"), ""));

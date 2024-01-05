@@ -1,5 +1,22 @@
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.crm.subscriber.action.utils.BulkEmailProcessorHelper;
+import com.alepo.se.crm.subscriber.action.utils.BulkSMSProcessorHelper;
+import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.utils.io.FileUtils;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.model.UserGroupRole;
+import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
+
 import java.io.File;
 import java.util.Arrays;
 import java.util.Iterator;
@@ -12,23 +29,7 @@ import javax.portlet.PortletURL;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
-import org.apache.axis.utils.StringUtils;
-
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.subscriber.action.utils.BulkEmailProcessorHelper;
-import com.alepo.se.crm.subscriber.action.utils.BulkSMSProcessorHelper;
-import com.alepo.se.workflow.helpers.FileUtils;
-import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.extension.constants.RoleBasedAccessConstants;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.kernel.model.Role;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.model.UserGroupRole;
-import com.liferay.portal.kernel.service.UserGroupRoleLocalServiceUtil;
-import com.liferay.portal.util.PortalUtil;
+import org.apache.commons.lang.StringUtils;
 
 
 public class ProcessEmailAction extends GenericPortlet
@@ -159,7 +160,8 @@ public class ProcessEmailAction extends GenericPortlet
             request.getSession().setAttribute("to", emailTo);
             return processBulkEmail(req, url, entity);
         }
-        // return new ActionResponseClass(0, "Email Send Request is Queued for Processing");
+        // return new ActionResponseClass(0, "Email Send Request is Queued for
+        // Processing");
     }
 
 
@@ -169,10 +171,9 @@ public class ProcessEmailAction extends GenericPortlet
                 + File.separator + "WEB-INF" + File.separator + "sql" + File.separator + "vanilla-module.properties";
         String type = GetterUtil.getString(req.getParameter("type"));
         String eventType = req.getParameter("eventType");
-        /*if ("csv-email-userindices".equals(type))
-        {
-        }
-        else*/ 
+        /*
+         * if ("csv-email-userindices".equals(type)) { } else
+         */
         if (!"email".equals(type))
         {
             User user = PortalUtil.getUser(req);
@@ -207,7 +208,7 @@ public class ProcessEmailAction extends GenericPortlet
             {
                 if ("file".equals(type))
                 {
-                    String emailTo = GetterUtil.getString((String)request.getSession().getAttribute("to"));
+                    String emailTo = GetterUtil.getString((String) request.getSession().getAttribute("to"));
                     dataSize = emailTo.split(",").length;
                 }
                 else

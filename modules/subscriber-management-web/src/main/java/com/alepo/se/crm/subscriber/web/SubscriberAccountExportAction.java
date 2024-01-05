@@ -1,30 +1,25 @@
 package com.alepo.se.crm.subscriber.web;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.util.ParamUtil;
+import com.liferay.portal.struts.model.ActionForward;
+
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletConfig;
-import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
-import org.apache.axis.utils.StringUtils;
-
-import com.alepo.se.administrator.portlet.GenericPortlet;
-import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.utils.constants.StringPoolExt;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.kernel.util.StringPool;
+import org.apache.commons.lang.StringUtils;
 
 
 public class SubscriberAccountExportAction extends GenericPortlet
@@ -51,19 +46,22 @@ public class SubscriberAccountExportAction extends GenericPortlet
     }
 
 
+    //TODO: remove following method if not required 
+    /*
     @Override
-    public ActionForward renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
         String portletName = config.getPortletName();
         if (StringUtils.isEmpty(cmd))
         {
             Map<String, List<String>> entityFields = getEntityFields();
-            return mapping.findForward("ase.bankaccountdetails.view");
+            // return mapping.findForward("ase.bankaccountdetails.view");
         }
         else
         {
-            return super.renderSpecific(mapping, form, config, renderRequest, renderResponse);
+            // return super.renderSpecific(mapping, form, config, renderRequest,
+            // renderResponse);
         }
     }
 
@@ -74,5 +72,5 @@ public class SubscriberAccountExportAction extends GenericPortlet
         // Map<String, Method> getterMethods = AjaxHelper.getGetterMethods(Users.class);
         // entityFields.put("Users", "");
         return entityFields;
-    }
+    }*/
 }
