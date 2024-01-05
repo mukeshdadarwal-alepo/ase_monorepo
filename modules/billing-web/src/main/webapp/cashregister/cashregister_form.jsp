@@ -172,6 +172,10 @@
 			}
 		});
 	}
+	function closeForm()
+	{
+		location.href='<%=renderURL.toString()%>';
+	}
 </script>
 <alepo-core:div class="card">
 <form id="cashRegister-general-fm" name="fm" action="${actionURL}" method="POST" class="crudform">
@@ -275,7 +279,7 @@
 			<%}else{ %>
 				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
 			<%} %>				
-			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="oTableCashRegister_cancelPage()"/> 
+			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="closeForm()"/> 
 			</alepo-core:div>
 </form>
 </alepo-core:div>
