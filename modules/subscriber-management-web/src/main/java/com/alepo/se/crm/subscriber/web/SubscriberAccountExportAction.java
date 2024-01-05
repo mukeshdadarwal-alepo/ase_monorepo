@@ -1,6 +1,7 @@
 package com.alepo.se.crm.subscriber.web;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,9 +15,6 @@ import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 
 import org.apache.axis.utils.StringUtils;
-
-
-
 
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
@@ -33,8 +31,7 @@ public class SubscriberAccountExportAction extends GenericPortlet
 {
 
     @Override
-    public void serveResource( ResourceRequest actionRequest,
-            ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException
     {
         String CMD = ParamUtil.getString(actionRequest, StringPoolExt.CMD, StringPool.BLANK);
         try
@@ -50,15 +47,12 @@ public class SubscriberAccountExportAction extends GenericPortlet
         }
         catch (AlepoCustomException e)
         {
-            
         }
-
     }
 
 
     @Override
-    public ActionForward renderSpecific( RenderRequest renderRequest,
-            RenderResponse renderResponse)
+    public ActionForward renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
         String portletName = config.getPortletName();
