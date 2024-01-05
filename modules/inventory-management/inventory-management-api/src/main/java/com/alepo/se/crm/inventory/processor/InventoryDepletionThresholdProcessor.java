@@ -19,6 +19,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
  * InventoryDepletionThresholdProcessor.
  *
  */
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class InventoryDepletionThresholdProcessor extends GenericEntityProcessor
 {
 

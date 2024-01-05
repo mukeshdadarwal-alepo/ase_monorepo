@@ -43,6 +43,9 @@ import java.util.Set;
  * location to another.
  */
 @SuppressWarnings("serial")
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class BulkInventoryTransferProcessor extends RequestProcessor
 {
     private Map<String,String>  StockTransferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");    
@@ -71,7 +74,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override

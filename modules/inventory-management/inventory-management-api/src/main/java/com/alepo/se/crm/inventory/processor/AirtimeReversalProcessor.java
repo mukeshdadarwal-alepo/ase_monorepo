@@ -41,6 +41,9 @@ import java.util.Map;
 
 import org.json.simple.JSONArray;
 
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class AirtimeReversalProcessor extends RequestProcessor {
 
 	private static Log logger = LogFactoryUtil.getLog(AirtimeReversalProcessor.class);
@@ -100,7 +103,7 @@ public class AirtimeReversalProcessor extends RequestProcessor {
 			if (!validatePolicySet(ctx, delegateResponse, affiliate)) {
 				return;
 			}
-			DynamicQuery query = DynamicQueryFactoryUtil.forClass(AirTimeReversalPolicy.class)
+			DynamicQuery query = AirTimeReversalPolicyLocalServiceUtil.dynamicQuery()
 	                .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
 			List<AirTimeReversalPolicy> airtimeReversalPolicyList = (List) AirTimeReversalPolicyLocalServiceUtil.dynamicQuery(query);
 			AirTimeReversalPolicy airtimeReversalPolicy = null;

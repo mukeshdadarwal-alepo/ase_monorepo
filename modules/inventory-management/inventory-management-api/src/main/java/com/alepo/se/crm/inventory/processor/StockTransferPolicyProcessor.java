@@ -23,6 +23,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.StringTokenizer;
 
 
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class StockTransferPolicyProcessor extends RequestProcessorAbstract
 {
 

@@ -26,6 +26,9 @@ import java.util.Map.Entry;
  * The class FetchPolicyForTransferProcessor manages inventory transfer operation from one
  * location to another.
  */
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class FetchPolicyForTransferProcessor extends RequestProcessor
 {
 
@@ -44,7 +47,7 @@ public class FetchPolicyForTransferProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override

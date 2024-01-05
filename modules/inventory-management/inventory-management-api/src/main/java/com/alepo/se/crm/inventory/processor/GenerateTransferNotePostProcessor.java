@@ -18,6 +18,9 @@ import java.io.File;
  * The class GenerateTransferNotePostProcessor is used to generate the transfer note when
  * an inventory is transferred from one place to another.
  */
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class GenerateTransferNotePostProcessor extends RequestProcessor
 {
 
@@ -36,7 +39,7 @@ public class GenerateTransferNotePostProcessor extends RequestProcessor
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
      */
     @Override

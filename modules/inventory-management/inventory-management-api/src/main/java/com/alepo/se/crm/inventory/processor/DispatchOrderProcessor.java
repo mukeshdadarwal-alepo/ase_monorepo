@@ -53,6 +53,9 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
+import org.osgi.service.component.annotations.Component;
+
+@Component(service = RequestProcessorAbstract.class)
 public class DispatchOrderProcessor extends RequestProcessorAbstract
 {
 
