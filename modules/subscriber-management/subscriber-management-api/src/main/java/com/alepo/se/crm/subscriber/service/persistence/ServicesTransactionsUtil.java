@@ -11,14 +11,13 @@
  */
 package com.alepo.se.crm.subscriber.service.persistence;
 
+import com.alepo.se.crm.subscriber.exception.NoSuchServicesTransactionsException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.Date;
 import java.util.List;
 import java.util.Map;

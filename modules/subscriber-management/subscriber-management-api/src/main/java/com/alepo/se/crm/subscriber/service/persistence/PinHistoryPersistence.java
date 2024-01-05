@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchPinHistoryException;
 import com.alepo.se.crm.subscriber.model.PinHistory;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

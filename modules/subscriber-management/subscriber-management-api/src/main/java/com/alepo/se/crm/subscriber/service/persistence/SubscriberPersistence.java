@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

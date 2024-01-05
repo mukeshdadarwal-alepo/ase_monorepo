@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchUserPromotionException;
 import com.alepo.se.crm.subscriber.model.UserPromotion;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

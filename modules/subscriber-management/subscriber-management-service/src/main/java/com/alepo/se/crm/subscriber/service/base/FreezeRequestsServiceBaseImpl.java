@@ -50,7 +50,6 @@ import com.alepo.se.crm.subscriber.service.persistence.SubscriptionIdentifierPer
 import com.alepo.se.crm.subscriber.service.persistence.UserBankLogPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserDocumentsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserPromotionPersistence;
-
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;

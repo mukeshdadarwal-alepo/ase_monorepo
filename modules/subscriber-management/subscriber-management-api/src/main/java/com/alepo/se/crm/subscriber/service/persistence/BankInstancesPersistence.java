@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchBankInstancesException;
 import com.alepo.se.crm.subscriber.model.BankInstances;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Date;

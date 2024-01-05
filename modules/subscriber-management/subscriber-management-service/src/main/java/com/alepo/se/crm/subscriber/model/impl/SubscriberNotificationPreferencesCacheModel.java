@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
-
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.model.CacheModel;

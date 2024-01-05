@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchRefillHistoryAllowanceException;
 import com.alepo.se.crm.subscriber.model.RefillHistoryAllowance;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;

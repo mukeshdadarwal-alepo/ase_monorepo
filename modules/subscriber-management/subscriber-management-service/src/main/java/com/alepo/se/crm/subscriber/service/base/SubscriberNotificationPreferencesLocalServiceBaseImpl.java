@@ -51,7 +51,6 @@ import com.alepo.se.crm.subscriber.service.persistence.SubscriptionIdentifierPer
 import com.alepo.se.crm.subscriber.service.persistence.UserBankLogPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserDocumentsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserPromotionPersistence;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -75,9 +74,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Field;
-
 import java.util.List;
 
 import javax.sql.DataSource;

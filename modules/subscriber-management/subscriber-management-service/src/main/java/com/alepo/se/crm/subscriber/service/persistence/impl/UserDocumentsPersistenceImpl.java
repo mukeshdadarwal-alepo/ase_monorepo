@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.UserDocumentsImpl;
 import com.alepo.se.crm.subscriber.model.impl.UserDocumentsModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.UserDocumentsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -42,9 +41,7 @@ import com.liferay.portal.kernel.util.SetUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;

@@ -12,7 +12,6 @@
 package com.alepo.se.crm.subscriber.model;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 

@@ -12,7 +12,6 @@
 package com.alepo.se.crm.subscriber.model;
 
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
-
 import com.liferay.portal.kernel.bean.AutoEscape;
 import com.liferay.portal.kernel.model.BaseModel;
 

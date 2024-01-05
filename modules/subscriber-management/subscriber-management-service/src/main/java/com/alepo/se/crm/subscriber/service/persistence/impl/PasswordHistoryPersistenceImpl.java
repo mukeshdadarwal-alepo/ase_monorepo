@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.PasswordHistoryImpl;
 import com.alepo.se.crm.subscriber.model.impl.PasswordHistoryModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.PasswordHistoryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -40,9 +39,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

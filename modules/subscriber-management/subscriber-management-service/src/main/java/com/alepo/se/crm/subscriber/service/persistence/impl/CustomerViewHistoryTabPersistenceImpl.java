@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.CustomerViewHistoryTabImpl;
 import com.alepo.se.crm.subscriber.model.impl.CustomerViewHistoryTabModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerViewHistoryTabPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -38,7 +37,6 @@ import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

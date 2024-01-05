@@ -13,7 +13,6 @@ package com.alepo.se.crm.subscriber.service.persistence;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchServicesTransactionsException;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import java.util.Date;

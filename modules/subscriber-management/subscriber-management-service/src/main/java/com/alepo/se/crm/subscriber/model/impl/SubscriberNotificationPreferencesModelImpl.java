@@ -15,7 +15,6 @@ import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferences;
 import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferencesModel;
 import com.alepo.se.crm.subscriber.model.SubscriberNotificationPreferencesSoap;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.bean.AutoEscapeBeanHandler;
 import com.liferay.portal.kernel.json.JSON;
@@ -26,12 +25,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ProxyUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Constructor;
 import java.lang.reflect.InvocationHandler;
-
 import java.sql.Types;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;

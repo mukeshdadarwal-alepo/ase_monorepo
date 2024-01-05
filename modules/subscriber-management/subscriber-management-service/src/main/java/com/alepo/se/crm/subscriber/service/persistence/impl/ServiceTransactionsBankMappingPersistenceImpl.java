@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingImpl
 import com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.ServiceTransactionsBankMappingPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -41,9 +40,7 @@ import com.liferay.portal.kernel.util.ProxyUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.InvocationHandler;
-
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;

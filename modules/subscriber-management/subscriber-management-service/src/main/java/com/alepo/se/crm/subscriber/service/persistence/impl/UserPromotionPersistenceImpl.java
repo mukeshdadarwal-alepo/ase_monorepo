@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.UserPromotionImpl;
 import com.alepo.se.crm.subscriber.model.impl.UserPromotionModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.UserPromotionPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -39,7 +38,6 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

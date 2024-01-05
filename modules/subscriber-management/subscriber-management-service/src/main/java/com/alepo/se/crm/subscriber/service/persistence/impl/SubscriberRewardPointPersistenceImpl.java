@@ -18,7 +18,6 @@ import com.alepo.se.crm.subscriber.model.impl.SubscriberRewardPointImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberRewardPointModelImpl;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberRewardPointPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.impl.constants.subscriberPersistenceConstants;
-
 import com.liferay.petra.string.StringBundler;
 import com.liferay.portal.kernel.configuration.Configuration;
 import com.liferay.portal.kernel.dao.orm.ArgumentsResolver;
@@ -40,9 +39,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
-
 import java.sql.Timestamp;
-
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;

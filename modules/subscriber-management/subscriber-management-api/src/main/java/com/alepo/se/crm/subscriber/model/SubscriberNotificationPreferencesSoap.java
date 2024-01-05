@@ -14,7 +14,6 @@ package com.alepo.se.crm.subscriber.model;
 import com.alepo.se.crm.subscriber.service.persistence.SubscriberNotificationPreferencesPK;
 
 import java.io.Serializable;
-
 import java.util.ArrayList;
 import java.util.List;
 
