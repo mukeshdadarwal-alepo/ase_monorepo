@@ -1,0 +1,391 @@
+<jsp:directive.page isELIgnored="false"/>
+<%@page import="java.util.Map.Entry"%>
+<%@ include file="../init.jsp"%>
+
+<%
+	String subscriberID = ParamUtil.getString(request, "subscriberId");
+	String subscriberIndex = ParamUtil.getString(request, "subscriberIndex");
+	
+	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(new Long(subscriberIndex));
+	
+	List<Subscriber> childList = subscriber.fetchChlidSubscribers();
+	
+	actionURL.setParameter("struts_action", "/ase/manageSharing_action");
+	actionURL.setParameter("subscriberId", subscriberID);
+	actionURL.setParameter("subscriberIndex", subscriberIndex);
+	actionURL.setParameter("CMD", "childSharedLimitsList");
+	
+	actionURL2.setParameter("struts_action", "/ase/manageSharing_action");
+	actionURL2.setParameter("subscriberId", subscriberID);
+	actionURL2.setParameter("subscriberIndex", subscriberIndex);
+	actionURL2.setParameter("CMD", "setSharedDataLimit");
+	
+	ResourceURL resourceURL = renderResponse.createResourceURL();
+	resourceURL.setParameter("BLOCK_MODE", "true");
+	resourceURL.setParameter("appFilter", "table.userDetails.mbruserindex:" + subscriberIndex);
+	
+	request.setAttribute("childList", childList);
+%>
+<script type="text/javascript">
+
+	var selectedObject = [];
+	var storedJSONObj = {};
+	var sharedLimitJSONObj = {};
+
+	$(document).ready(function(){
+		storedJSONObj = {};
+		sharedLimitJSONObj = {};
+		makeAjaxSubmit('alepo-managesharing-fm', true, true);
+		$("#sharingLimit").val(convertByteToGbMbKb('0'));
+		$("#comments").val("");
+		setDefaultValues();
+	});
+	
+	function loadChildSharedAllocatedData()
+	{
+		$.ajax({
+			type: "POST",
+			dataType: "json",
+			url: '<%=actionURL%>',
+			data: {},
+			success: function(json)
+			{
+				if(json.statusCode == "0")
+				{
+					if(typeof json.additional.childListJSON !== 'undefined')
+					{
+						loadChildSharedAllocation(json.additional.childListJSON);
+					}
+				}
+				else
+				{
+					console.log("No data found");
+				}
+			},
+			error: function(data)
+			{
+				//$.unblockUI();
+			}
+		});
+	}
+	
+	function loadChildSharedAllocation(json)
+	{
+		var dataJSON = $.parseJSON(json);
+		var checkData = false;
+		$.each(dataJSON.data, function(key, jsonObj)
+		{
+			var convertAllocation = 0;
+			var allocation = jsonObj.allocation;
+			
+			if(allocation.match(/^\d+$/))
+			{
+				checkData = true;
+				convertAllocation = convertByteToGbMbKb(allocation);
+				var checkBox = '<input type="checkbox" name="deleteItem" onClick="checkAllRev(this);" />';
+				var dataROW = "<tr><td>"+jsonObj.subscriberid+"</td><td>"+jsonObj.planname+"</td>" +
+				"<td>"+jsonObj.msisdn+"</td><td>"+jsonObj.imsi+"</td>"+
+				"<td>"+jsonObj.expirydate+"</td><td>"+convertAllocation+"</td>"+
+				"<td>"+checkBox+"</td></tr>"
+			}
+			else
+			{
+				convertAllocation = allocation;
+				var checkBox = '';
+				var dataROW = "<tr><td>"+jsonObj.subscriberid+"</td><td>"+jsonObj.planname+"</td>" +
+				"<td>"+jsonObj.msisdn+"</td><td>"+jsonObj.imsi+"</td>"+
+				"<td>"+jsonObj.expirydate+"</td><td style='color:RED'>"+convertAllocation+"</td>"+
+				"<td>"+checkBox+"</td></tr>"
+			}
+			
+			$("#oTableChildUserTBody").append(dataROW);
+		});
+		if(checkData == false)
+		{
+			$("#save-button").remove();
+		}
+	}
+	
+	function checkAllRev(obj) {
+		var parentObj = $(obj).parents("form:first");
+		var items = $("[name=deleteItem]",$(parentObj));
+		size = items.length;
+		if(size == getCheckedCount(obj)) {
+			$("[name=check]",$(parentObj)).attr("checked","checked");
+		} else {
+			$("[name=check]",$(parentObj)).removeAttr("checked");
+		}
+		checkDeleteAll(obj);
+	}
+	
+	function getCheckedCount(obj) {
+		var parentObj = $(obj).parents("form:first");
+		var items = $("[name=deleteItem]",$(parentObj)) ;
+		checkedCount=0;
+		for (i=0; i<items.length; i++)
+		{
+			if(items[i].checked)
+			{
+				checkedCount += 1;
+			}
+		}
+		return checkedCount;
+	}
+	
+	function checkAll(obj) {
+		var parentObj = $(obj).parents("form:first");
+		var items = $("[name=deleteItem]",$(parentObj)) ;
+		for (var i=0; i<items.length && !items[i].disabled; i++) {
+			items[i].checked = obj.checked;
+		}
+		checkDeleteAll(obj);
+	}	
+
+	function checkDeleteAll(obj) {
+		selectedObject = [];
+		var parentObj = $(obj).parents("form:first");
+		var items = $("[name=deleteItem]", $(parentObj));
+		checkedCount=0;
+		for (i=0; i< items.length; i++)
+		{
+			if(items[i].checked)
+			{
+				checkedCount += 1;
+				selectedObject.push(items[i]);
+			}
+		}
+		return false;
+	}
+	
+	function setDefaultValues()
+	{
+		var defaultLimitValue = "0";
+		$("#sharingLimit").val(convertByteToGbMbKb('0'));
+		$("#comments").val("");
+		//$('#alepo-managesharing-fm').find('[name=deleteItem]').each(function(){
+		//	setLimitValueOfObject($(this), defaultLimitValue);
+		//});
+		$("#oTableChildUserTBody").empty();
+		loadChildSharedAllocatedData();
+		sharedLimitJSONObj = {};
+		$('#alepo-managesharing-fm').find('[name=check]').each(function(){
+			$(this).attr('checked', false);
+		});
+		$('#alepo-managesharing-fm').find('[name=deleteItem]').each(function(){
+			$(this).attr('checked', false);
+		});
+	}
+	
+	function setLimitValueOfObject(element, value)
+	{
+		var obj = element;
+		var currentChildren = $($(obj).parents()[1]).children();
+		var limitObj = currentChildren[5];
+		var subscriberId = $(currentChildren[0]).html();
+		var convertValue = parseInt(convertGbMbKbToByte(value));
+		var limitComments = $("#comments").val();
+		var dataJSON = {"limit": convertValue, "comments": limitComments};
+		sharedLimitJSONObj[subscriberId]=dataJSON;
+		value = convertByteToGbMbKb(convertValue);
+		$(limitObj).html(value);
+	}
+	
+	function checkJSONEmpty(sharedLimitJSONObj)
+	{
+		if(Object.keys(sharedLimitJSONObj).length > 0)
+		{
+			return false;
+		}
+		return true;
+	}
+	
+	function applySharingLimit()
+	{
+		var limitValue = $("#sharingLimit").val();
+		var limitComments = $("#comments").val();
+		
+		if(checkLimitValue(limitValue))
+		{
+			
+			if(selectedObject.length>0)
+			{
+				$.each(selectedObject, function(i, val) {
+					setLimitValueOfObject(val, $("#sharingLimit").val());
+				});
+			}
+			else
+			{
+				alert("Please select customer.");
+				return false;
+			}
+			if(checkJSONEmpty(sharedLimitJSONObj))
+			{
+				alert("Blank Shared limit is not allowed.");
+				return false;
+			}
+		}
+		else
+		{
+			return false;
+		}
+		return true;
+	}
+	
+	function checkLimitValue(limitValue)
+	{
+		if(limitValue.length > 0)
+		{
+			if (limitValue.indexOf(':') == -1) 
+			{
+				alert("Add Shared limit value in GB:MB:KB format only.");
+				return false;
+			}
+			else
+			{
+				var limitArray = limitValue.split(':');
+				
+				if(limitArray.length != 3)
+				{
+					alert("Add Shared limit value in GB:MB:KB format only.");
+					return false;
+				}
+				else
+				{
+					var zeroFlag = true;
+					for(var i=0; i<limitArray.length; i++)
+					{
+						var value = limitArray[i];
+						if(!value)
+						{
+							value='0';
+							limitArray[i] = value;
+						}
+						if(!value.match(/^\d+$/))
+						{
+							alert("Provide numeric value for GB:MB:KB");
+							return false;
+						}
+						/* else
+						{
+							if((zeroFlag) && limitArray[i] > 0)
+							{
+								zeroFlag = false;
+							}
+						} */
+					}
+					/* if(zeroFlag)
+					{
+						alert("ZERO Shared limit value is not allowed.");
+						return false;
+					} */
+				}
+			}
+		}
+		else
+		{
+			alert("Blank Shared limit is not allowed.");
+			return false;
+		}
+		return true;
+	}
+	
+	function submitChildSharedLimit()
+	{
+		if(applySharingLimit())
+		{
+			if(!checkJSONEmpty(sharedLimitJSONObj))
+			{
+				$("#childSubscribers").val(JSON.stringify(sharedLimitJSONObj));
+				return true;
+			}
+			return false;
+		}
+		return false;
+	}
+	
+	function onSuccessExecute(data)
+	{
+		setDefaultValues();
+	}
+	
+	function onfailureExecute(data)
+	{
+		$('.response').remove();
+		$("#alepo-managesharing-fm").before('<span class="response portlet-msg-error"> ' + data.statusText + ' [Error code '+ data.statusCode +' ]</span>');
+		setDefaultValues();
+	}
+</script>
+
+<fieldset>
+	<form id="alepo-managesharing-fm" name="<portlet:namespace/>fm" action="<%=actionURL2%>" method="POST">
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+		<input type="hidden" id="childSubscribers" name="childSubscribers" />
+		<table class="taglib-search-iterator">
+			<alepo-core:tr valign="top">
+				<alepo-core:td>
+					<table class="taglib-search-iterator">
+						<%-- <alepo-core:tr style="display:none;">
+							<alepo-core:td>
+								<label><alepo-core:message key="SHARING_BANKS"/></label>
+							</alepo-core:td>
+							<alepo-core:td>
+								<alepo-core:select id="sharedBanks" name="sharedBanks">
+									<option value=""><alepo-core:message key="SELECT_BANKS" /></option>
+									<option value=""> PCRF Shared Bank </option>
+								</alepo-core:select>
+							</alepo-core:td>
+						</alepo-core:tr> --%>
+						<alepo-core:tr dependson="sharingLimit">
+							<alepo-core:td>
+								<label><alepo-core:message key="SHARING_LIMIT" dependson="sharingLimit"/></label>
+							</alepo-core:td>
+							<alepo-core:td>
+								<div style="float:left;">
+									<alepo-core:input name="sharingLimit" id="sharingLimit" maxchars="32" size="18" dependson="sharingLimit" />
+									<label style="float:right;" for="bankUnit">(GB:MB:KB)</label>
+								</div>
+							</alepo-core:td>
+						</alepo-core:tr>
+						<alepo-core:tr dependson="manageSharingComments">
+							<alepo-core:td>
+								<label><alepo-core:message key="MANAGESHARING_COMMENTS" dependson="manageSharingComments"/></label>
+							</alepo-core:td>
+							<alepo-core:td>
+								<alepo-core:textarea name="comments" id="comments" class="comments required" maxchars="50" cols="5" rows="1" dependson="manageSharingComments"></alepo-core:textarea>
+							</alepo-core:td>
+						</alepo-core:tr>
+						<alepo-core:tr>
+							<alepo-core:td>
+								&nbsp;
+							</alepo-core:td>
+							<alepo-core:td>
+								<div class="actions">
+									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button" languageKey='APPLY' dependson="apply"/>
+								</div>
+							</alepo-core:td>
+						</alepo-core:tr>
+					</table>
+				</alepo-core:td>
+			</alepo-core:tr>
+		</table>
+		<table class="display">
+			<thead>
+				<tr class="portlet-section-header results-header">
+					<th class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th>
+					<th class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
+					<th class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th>
+					<th class="sorting_disabled"><liferay-ui:message key="IMSI" /></th>
+					<th class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
+					<th class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th>
+					<th class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>
+				</tr>
+			</thead>
+			<tbody id="oTableChildUserTBody">
+			</tbody>
+		</table>
+		<br/>
+		<%-- <div class="actions">
+			<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+		</div> --%>
+	</form>
+</fieldset>

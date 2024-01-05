@@ -1,0 +1,214 @@
+<jsp:directive.page isELIgnored="false"/>
+<%@ include file="../init.jsp"%>
+<jsp:directive.page import="com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil"/>
+<%
+    String strutsPath = "/ase/bankaccountdetails_action";
+            ResourceURL downloadURL = renderResponse.createResourceURL();
+            downloadURL.setParameter("struts_action", strutsPath);
+            downloadURL.setParameter("CMD", "exportOperation");
+            downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
+            downloadURL.setParameter("queryId", "SubscriberAccountExport");
+			
+			
+		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
+		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");
+		    String[] bankNameList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "BankName").split(",");
+		    
+		    Map<String,String> statusMap = new TreeMap<String,String>();
+		    Map<String,String> accountTypeMap = new TreeMap<String,String>();
+		    Map<String,String> bankMap = new TreeMap<String,String>();
+		    
+		    for(int i=0 ; i< statusList.length; i++)
+			{
+			    String[] statusVal = statusList[i].split("=");
+			    statusMap.put(statusVal[0], statusVal[1]);
+			}
+		    
+		    for(int i=0 ; i< accountTypeList.length; i++)
+			{
+			    String[] accountTypeVal = accountTypeList[i].split("=");
+			    accountTypeMap.put(accountTypeVal[0],accountTypeVal[1]);
+			}
+		    
+		    for(int i=0 ; i< bankNameList.length; i++)
+			{
+			    String[] bankNameVal = bankNameList[i].split("=");
+			    bankMap.put(bankNameVal[0],bankNameVal[1]);
+			}
+		    
+			request.setAttribute("directDebitStatusMap",statusMap);
+			request.setAttribute("accountTypeForDirectDebitMap",accountTypeMap);
+			request.setAttribute("bankListForDirectDebitMap",bankMap);
+			
+
+			
+%>
+<script type="text/javascript">
+	var search;
+	
+	function downloadFile(fileName){
+		window.location='<%=downloadRequest%>'+fileName;
+		return false;
+	}
+	
+	function onSuccessExecute(data){
+		console.log('onSuccessExecute',data);
+		$('.portlet-msg-success').remove();
+		$('#exportCustomerAccount').before('<span class="response portlet-msg-success">Request Processed Successfully.<a href="#" onclick="return downloadFile(\''+data.additional.fileName+'\')">Download</a></span>');
+	}
+	
+	jQuery(document).ready(function() {
+		makeAjaxSubmit("exportCustomerAccount", true, true);
+		$("select[multiple]").each(function(){
+			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
+		});
+		// Options displayed in comma-separated list	
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		
+		$('#exportCustomerAccount').removeClass('crudform');
+	});
+
+	function callSearch() {
+		search = getSearchCriteria('exportCustomerAccount');
+		$('[name=searchColumns]').val(search['SEARCH_COLUMNS']);
+		$('[name=searchValues]').val(search['SEARCH_VALUES']);
+		$('[name=searchConditions]').val(search['SEARCH_CONDITIONS']);
+		return true; 
+	}
+	
+</script>
+
+<form id="exportCustomerAccount" action="<%=downloadURL%>" method="POST">
+	<table class="taglib-search-iterator">
+		<alepo-core:tr>
+			<alepo-core:td dependson="sColumns">
+				<label><liferay-ui:message key="RESULTSET_COLUMNS" /><font color="red">*</font></label>  
+				<alepo-core:select name="sColumns"  id="sColumns" multiple="multiple"  class="required" >
+                    <option value="table.blogs.CF1" >Account Holder Name</option>
+					<option value="table.blogs.CF6" >Account Type</option>
+					<option value="table.blogs.CF3" >Bank Name</option>
+					<option value="table.blogs.CF4" >Branch Code</option>
+					<option value="table.blogs.DF1" >Create Date</option>
+					<option value="table.blogs.CNF2" >Direct Debit Status</option>
+					<option value="table.u.userId">User Id</option>
+                    <option value="table.u.userIndex" >User Index</option>
+                 </alepo-core:select>
+			</alepo-core:td>
+			<alepo-core:td  dependson="password">
+				<label><liferay-ui:message key="FILE_PASSWORD" /><font color="red">*</font></label>
+				<input type="password" name="password" value="" class="required"/>
+			</alepo-core:td>
+		</alepo-core:tr>
+	</table>	
+	<hr>
+	<input type="hidden" name="searchColumns" value="" /> 
+	<input type="hidden" name="searchValues" value="" /> 
+	<input type="hidden" name="searchConditions" value="" />
+	<table class="taglib-search-iterator" width="100%">
+		<alepo-core:tr>
+			<alepo-core:td valign="top">
+				<table>
+					<alepo-core:tr>
+						<alepo-core:td dependson="exportCustomerAccount_directDebitStatus">
+							<label><liferay-ui:message key="DIRECT_DEBIT_STATUS" /></label>
+							<br/>
+							<select id="CNF2" name="CNF2" style="display: none">
+										<option selected value="eq">Is</option>
+								</select> 
+							<select style="width: 200px;" class="search CNF2" name="table.blogs.CNF2" searchCondition="CNF2">
+								<option value="">--Select--</option>
+								<c:forEach items="${directDebitStatusMap}" var="directDebitStatusEntry">
+										<option value="${directDebitStatusEntry.key}" <c:out value="${directDebitStatusEntry.key==0 ? 'selected' : ' '}" /> >${directDebitStatusEntry.value}</option>
+					   			</c:forEach>
+							</select>
+						</alepo-core:td>
+					</alepo-core:tr>
+					<alepo-core:tr>
+						<alepo-core:td dependson="exportCustomerAccount_bankName">
+							<label><liferay-ui:message key="EXPORT_BANK_NAME" /></label>
+							<br/>
+							<select id="CF3" name="CF3" style="display: none">
+										<option selected value="eq">Is</option>
+								</select> 
+							<select style="width: 200px;" class="search CF3" name="table.blogs.CF3" searchCondition="CF3" >
+								<option value="">--Select--</option>
+								<c:forEach items="${bankListForDirectDebitMap}" var="bankListForDirectDebitEntry">
+										<option value="${bankListForDirectDebitEntry.key}" >${bankListForDirectDebitEntry.value}</option>
+					   			</c:forEach>
+							</select>
+						</alepo-core:td>
+					</alepo-core:tr>
+				</table>
+			</alepo-core:td>
+			<alepo-core:td valign="top">
+				<table class="taglib-search-iterator">
+					<alepo-core:tr>
+						<alepo-core:td dependson="exportCustomerAccount_accountType">
+							<label><liferay-ui:message key="EXPORT_ACCOUNT_TYPE" /></label>
+							<br />
+								<select id="CF6" name="CF6" style="display: none">
+										<option selected value="eq">Is</option>
+								</select> 
+							<select style="width: 200px;" class="search CF6" name="table.blogs.CF6" searchCondition="CF6">
+								<option value="">--Select--</option>
+								<c:forEach items="${accountTypeForDirectDebitMap}" var="accountTypeForDirectDebitEntry">
+										<option value="${accountTypeForDirectDebitEntry.key}" >${accountTypeForDirectDebitEntry.value}</option>
+					   			</c:forEach>
+							</select>
+						</alepo-core:td>
+					</alepo-core:tr>
+					<alepo-core:tr>
+						<alepo-core:td dependson="exportCustomerAccount_branchCode">
+							<label><liferay-ui:message key="BRANCH_CODE" /></label>
+							<br />
+							<alepo-core:select id="CF4" name="CF4">
+									<option value="eq">Is</option>
+									<option value="sw">StartsWith</option>
+									<option value="ew">EndsWith</option>
+									<option value="like">Contains</option>
+							</alepo-core:select> 
+							<input class="search CF4" type="text" size="16" name="table.blogs.CF4" searchCondition="CF4">
+						</alepo-core:td>
+					</alepo-core:tr>
+				</table>
+			</alepo-core:td>
+			<alepo-core:td valign="top">
+				<table class="taglib-search-iterator">
+					<alepo-core:tr align="left">
+						<alepo-core:td dependson="createDate">
+							<label><liferay-ui:message key="CREATE_DATE" /></label>
+							<br />
+							<alepo-core:select id="fromDateCheck" name="createDate" style="display: none;">
+								<option value="ge" selected="selected">Greater Than Equals</option>
+							</alepo-core:select>
+							<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="fromDateCheck" size="16">
+							<alepo-core:select id="toDateCheck" name="createDate" style="display: none;">
+								<option value="le" selected="selected">Less Than Equals</option>
+							</alepo-core:select>
+							<label><liferay-ui:message key="To" /> </label>
+							<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="toDateCheck" size="16">
+						</alepo-core:td>
+					</alepo-core:tr>
+					<alepo-core:tr>
+						<alepo-core:td dependson="modifyDate">
+							<label><liferay-ui:message key="LAST_MODIFY_DATE" /></label>
+							<br />
+							<alepo-core:select id="fromDateCheck" name="modifyDate" style="display: none;">
+								<option value="ge" selected="selected">Greater Than Equals</option>
+							</alepo-core:select>
+							<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="fromDateCheck" size="16">
+							<alepo-core:select id="toDateCheck" name="modifyDate" style="display: none;">
+								<option value="le" selected="selected">Less Than Equals</option>
+							</alepo-core:select>
+							<label><liferay-ui:message key="To" /></label>
+							<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="toDateCheck" size="16">
+						</alepo-core:td>
+					</alepo-core:tr>
+				</table>
+			</alepo-core:td>
+		</alepo-core:tr>
+	</table>
+
+	<input id="export-button" class="export-button" TYPE="submit" value="<liferay-ui:message key="EXPORT_BUTTON"/>"	onclick="callSearch();" />
+	<input class="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('exportCustomerAccount');" />
+</form>

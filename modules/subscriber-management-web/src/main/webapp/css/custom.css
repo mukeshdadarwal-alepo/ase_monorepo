@@ -1,0 +1,21 @@
+   /* subscriber details */
+   .globalSearchInput{
+	height: 22px!important;
+    font-size: 12pt!important;
+    font-family: sans-serif!important;
+   }  
+   
+   	.alepoGlobalSearch {
+		background-attachment: scroll!important ;
+		background-clip: border-box!important ;
+		background-color: rgba(0, 0, 0, 0)!important;
+		background-image: url("/subscriber-management-5.2.3.1/html/images/searchButton.png")!important;
+		background-origin: padding-box !important;
+		background-position: 0 0 !important;
+		background-repeat: no-repeat !important ;
+		background-size: 28px 28px !important;
+		border: medium none !important;
+		height: 30px !important;
+		width: 30px !important;
+	}
+   
