@@ -17,11 +17,13 @@ import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -29,6 +31,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import javax.portlet.ActionRequest;
+import javax.portlet.PortletException;
 import javax.portlet.PortletURL;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
@@ -129,7 +132,7 @@ public class DispatchInvoiceAction extends GenericPortlet
 
 
     @Override
-    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws Exception
+    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
         Map<String, Object> overriderRequest = new HashMap<String, Object>();
         overriderRequest.put("isPathAvailable", "true");
@@ -137,36 +140,50 @@ public class DispatchInvoiceAction extends GenericPortlet
         String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
         if (cmd.equals("downloadFile"))
         {
-            String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
-            String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
-            String templateFileName = globalFilePath + File.separator + "dispatchorder.rptdesign";
-            long dispatchOrderIndex = ParamUtil.getLong(actionRequest, "dispatchOrderIndex");
-            DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(dispatchOrderIndex);
-            String fileName = getDispatchOrderPath(dispatchOrder.getDispatchDate(), dispatchOrder.getDispatchOrderIndex());
-            File file = new File(outputFilePath + File.separator + fileName);
-            overriderRequest.put("operationString", "generateReport");
-            overriderRequest.put("index", dispatchOrderIndex);
-            overriderRequest.put("design-file", templateFileName);
-            overriderRequest.put("fileName", file.getAbsolutePath());
-            super.generateAndDownloadFile(actionRequest, actionResponse, overriderRequest);
+            try
+            {
+                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String outputFilePath = globalFilePath + File.separator + "dispatch" + File.separator;
+                String templateFileName = globalFilePath + File.separator + "dispatchorder.rptdesign";
+                long dispatchOrderIndex = ParamUtil.getLong(actionRequest, "dispatchOrderIndex");
+                DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(dispatchOrderIndex);
+                String fileName = getDispatchOrderPath(dispatchOrder.getDispatchDate(), dispatchOrder.getDispatchOrderIndex());
+                File file = new File(outputFilePath + File.separator + fileName);
+                overriderRequest.put("operationString", "generateReport");
+                overriderRequest.put("index", dispatchOrderIndex);
+                overriderRequest.put("design-file", templateFileName);
+                overriderRequest.put("fileName", file.getAbsolutePath());
+                super.generateAndDownloadFile(actionRequest, actionResponse, overriderRequest);
+            }
+            catch (PortalException e)
+            {
+                throw new PortletException(e.getMessage());
+            }
         }
         else if (cmd.equals("downloadRefundFile"))
         {
-            String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
-            String outputFilePath = globalFilePath + File.separator + "salereturn" + File.separator;
-            String templateFileName = globalFilePath + File.separator + "salereturn.rptdesign";
-            long returnIndex = ParamUtil.getLong(actionRequest, "returnIndex");
-            SalesReturn salesReturn = SalesReturnLocalServiceUtil.getSalesReturn(returnIndex);
-            String fileName = getSaleReturnOrderPath(salesReturn.getDateOfReturn(), salesReturn.getReturnIndex());
-            File file = new File(outputFilePath + File.separator + fileName);
-            overriderRequest.put("index", returnIndex);
-            overriderRequest.put("design-file", templateFileName);
-            overriderRequest.put("fileName", file.getAbsolutePath());
-            super.generateAndDownloadFile(actionRequest, actionResponse, overriderRequest);
+            try
+            {
+                String globalFilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                String outputFilePath = globalFilePath + File.separator + "salereturn" + File.separator;
+                String templateFileName = globalFilePath + File.separator + "salereturn.rptdesign";
+                long returnIndex = ParamUtil.getLong(actionRequest, "returnIndex");
+                SalesReturn salesReturn = SalesReturnLocalServiceUtil.getSalesReturn(returnIndex);
+                String fileName = getSaleReturnOrderPath(salesReturn.getDateOfReturn(), salesReturn.getReturnIndex());
+                File file = new File(outputFilePath + File.separator + fileName);
+                overriderRequest.put("index", returnIndex);
+                overriderRequest.put("design-file", templateFileName);
+                overriderRequest.put("fileName", file.getAbsolutePath());
+                super.generateAndDownloadFile(actionRequest, actionResponse, overriderRequest);
+            }
+            catch (PortalException e)
+            {
+                throw new PortletException(e.getMessage());
+            }
         }
         else
         {
-            super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
+            super.serveResource(actionRequest, actionResponse);
         }
     }
 

@@ -10,7 +10,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,16 +24,16 @@ public class ReturnInventoryAction extends GenericPortlet
     private static Log log = LogFactoryUtil.getLog(InventoryReturnAction.class);
 
 
-    public ActionForward renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
     {
         log.trace("Opration name :" + renderRequest.getParameter(StringPoolExt.CMD));
         String cmd = renderRequest.getParameter(StringPoolExt.CMD);
         if ("return".equals(cmd))
         {
             getReturnOrderDetails(renderRequest);
-            return mapping.findForward("ase.returninventory.return");
+            //return mapping.findForward("ase.returninventory.return");
         }
-        return mapping.findForward("ase.returninventory.view");
+        //return mapping.findForward("ase.returninventory.view");
     }
 
 

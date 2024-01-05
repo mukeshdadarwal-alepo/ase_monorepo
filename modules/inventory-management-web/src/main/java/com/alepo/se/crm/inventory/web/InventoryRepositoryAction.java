@@ -10,15 +10,11 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
-import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
@@ -39,8 +35,6 @@ import java.util.Map.Entry;
 
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -50,7 +44,6 @@ import org.apache.commons.lang.StringUtils;
  * The class InventoryRepositoryAction allows to perform action on the inventory type and
  * list the inventory details.
  */
-@SuppressWarnings("serial")
 public class InventoryRepositoryAction extends GenericPortlet
 {
 
@@ -130,95 +123,6 @@ public class InventoryRepositoryAction extends GenericPortlet
 
 
     /**
-     * Serves the resource.
-     *
-     * @param mapping the mapping
-     * @param form the form
-     * @param portletConfig the portlet config
-     * @param actionRequest the action request
-     * @param actionResponse the action response
-     * @throws Exception the exception
-     */
-    /*
-     * Serves the resource.
-     * 
-     * @see
-     * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#serveResource(org.apache.
-     * struts. action. ActionMapping, org.apache.struts.action.ActionForm,
-     * javax.portlet.PortletConfig, javax.portlet.ResourceRequest,
-     * javax.portlet.ResourceResponse)
-     */
-    @Override
-    public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws Exception
-    {
-        super.serveResource(mapping, form, portletConfig, actionRequest, actionResponse);
-    }
-
-
-    private org.json.JSONObject getJSONResultSet(List<Affiliates> _affList, long affiliateIndex, long transferFromAffiliateIndex,
-            ResourceRequest actionRequest) throws JSONException
-    {
-        List<Affiliates> affList = _affList;
-        int extraElement = 0;
-        int startIndex = AjaxHelper.getStart(ParamUtil.getString(actionRequest, "iDisplayStart"));
-        int amount = AjaxHelper.getCount(ParamUtil.getString(actionRequest, "iDisplayLength"));
-        logger.info(affList.size());
-        logger.info(startIndex);
-        logger.info(amount);
-        if (startIndex < affList.size() && startIndex + amount <= affList.size())
-        {
-            affList = affList.subList(startIndex, startIndex + amount);
-        }
-        else if (startIndex < affList.size())
-        {
-            affList = affList.subList(startIndex, affList.size());
-        }
-        org.json.JSONObject result = new org.json.JSONObject();
-        JSONArray arr = new JSONArray();
-        for (Affiliates aff : affList)
-        {
-            JSONArray ja = new JSONArray();
-            try
-            {
-                long affIndex = aff.getAffiliateIndex();
-                if (affIndex != affiliateIndex && transferFromAffiliateIndex != affIndex)
-                {
-                    ja.put(0, aff.getAffiliateName());
-                    ja.put(1, String.valueOf(aff.getPartnerType()));
-                    arr.put(ja);
-                }
-                else
-                {
-                    extraElement++;
-                }
-            }
-            catch (JSONException e)
-            {
-            }
-        }
-        result.put("aaData", arr);
-        if (arr.length() + extraElement == amount)
-        {
-            result.put("iTotalRecords", startIndex + arr.length() + extraElement + 1);
-            result.put("iTotalDisplayRecords", startIndex + arr.length() + extraElement + 1);
-        }
-        else if (arr.length() < amount)
-        {
-            result.put("iTotalRecords", startIndex + arr.length() + extraElement);
-            result.put("iTotalDisplayRecords", startIndex + arr.length() + extraElement);
-        }
-        else
-        {
-            result.put("iTotalRecords", startIndex + arr.length() + 1 + extraElement);
-            result.put("iTotalDisplayRecords", startIndex + arr.length() + 1 + extraElement);
-        }
-        result.put("actual_records", startIndex + arr.length() + extraElement);
-        result.put("sEcho", ParamUtil.getInteger(actionRequest, "sEcho"));
-        return result;
-    }
-
-
-    /**
      * * Returns a JSON Object for the inventory type.
      *
      * @param req the req
@@ -239,7 +143,8 @@ public class InventoryRepositoryAction extends GenericPortlet
     private ActionResponseClass processBulkInventoryTransferFile(ActionRequest req) throws Exception
     {
         logger.info("Started processing uploaded file");
-        List<String>[] dataItemArray = new List[5];
+        @SuppressWarnings("unchecked")
+        List<String>[] dataItemArray = (List<String>[]) new List<?>[5];
         for (int i = 0; i < 5; i++)
         {
             dataItemArray[i] = new ArrayList<>();
