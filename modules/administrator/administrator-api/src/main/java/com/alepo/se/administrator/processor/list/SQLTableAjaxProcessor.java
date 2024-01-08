@@ -12,7 +12,6 @@ import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.DateUtil;
@@ -29,7 +28,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -37,6 +35,8 @@ import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class SQLTableAjaxProcessor
@@ -401,6 +401,12 @@ public class SQLTableAjaxProcessor
                     {
                         searchCondition = searchConditions.get(i);
                     }
+                    if (searchValue.trim().startsWith("[dib]"))
+                    {
+                        String dateInBetweenCond = getDateInBetween(columnName, searchValue);
+                        columnFilter = StringUtils.isBlank(columnFilter) ? dateInBetweenCond : (columnFilter + " AND " + dateInBetweenCond);
+                        continue;
+                    }
                     String value;
                     try
                     {
@@ -454,6 +460,16 @@ public class SQLTableAjaxProcessor
         }
         logger.debug("Criteria ::" + resultCriteria);
         return resultCriteria;
+    }
+
+
+    private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
+    {
+        String[] values = valueToSearch.split("&&");
+        columnName = columnName.replace("table.", StringPool.BLANK);
+        String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
+                + "'";
+        return whereCondition;
     }
 
 
@@ -585,6 +601,11 @@ public class SQLTableAjaxProcessor
         {
             resultValue = resultValue.replace("[d]", "").trim();
             return AjaxHelper.getDbDateFormat(resultValue);
+        }
+        if (resultValue.trim().startsWith("[dib]"))
+        {
+            resultValue = resultValue.replace("[dib]", "").trim();
+            return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
         }
         if (resultValue.trim().startsWith("[ms]"))
         {

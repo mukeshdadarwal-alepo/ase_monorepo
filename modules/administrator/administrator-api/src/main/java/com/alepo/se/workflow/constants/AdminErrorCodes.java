@@ -36,4 +36,6 @@ public interface AdminErrorCodes extends BasicErrorCodes
     String KEY_INVALID_DATE_FORMAT = "INVALID_DATE_FORMAT";
     String KEY_FAILED_TO_DOWNLOAD = "FAILED_TO_DOWNLOAD";
     public static final String KEY_GET_OPERATIONS_HISTORY_FAILED = "GET_OPERATIONS_HISTORY_FAILED";
+    public static final String KEY_DATA_TOO_LONG_ERROR = "DATA_TOO_LONG_ERROR";
+    public static final String KEY_DATA_LENGTH_ERROR = "DATA_LENGTH_ERROR";
 }

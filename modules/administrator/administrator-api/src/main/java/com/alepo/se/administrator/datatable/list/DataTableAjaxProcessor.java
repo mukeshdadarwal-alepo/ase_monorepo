@@ -455,6 +455,12 @@ public class DataTableAjaxProcessor
                     {
                         searchCondition = searchConditions.get(i);
                     }
+                    if (searchValue.trim().startsWith("[dib]"))
+                    {
+                        String dateInBetweenCond = getDateInBetween(columnName, searchValue);
+                        columnFilter = StringUtils.isBlank(columnFilter) ? dateInBetweenCond : (columnFilter + " AND " + dateInBetweenCond);
+                        continue;
+                    }
                     String value;
                     try
                     {
@@ -508,6 +514,16 @@ public class DataTableAjaxProcessor
         }
         logger.debug("Criteria ::" + resultCriteria);
         return resultCriteria;
+    }
+
+
+    private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
+    {
+        String[] values = valueToSearch.split("&&");
+        columnName = columnName.replace("table.", StringPool.BLANK);
+        String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
+                + "'";
+        return whereCondition;
     }
 
 
@@ -641,6 +657,11 @@ public class DataTableAjaxProcessor
         {
             resultValue = resultValue.replace("[d]", "").trim();
             return AjaxHelper.getDbDateFormat(resultValue);
+        }
+        if (resultValue.trim().startsWith("[dib]"))
+        {
+            resultValue = resultValue.replace("[dib]", "").trim();
+            return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
         }
         if (resultValue.trim().startsWith("[ms]"))
         {
