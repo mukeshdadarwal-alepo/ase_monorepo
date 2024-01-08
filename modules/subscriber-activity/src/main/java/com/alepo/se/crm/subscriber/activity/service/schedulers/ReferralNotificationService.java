@@ -2,6 +2,7 @@ package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
