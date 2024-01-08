@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryValidateUtil;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -19,6 +20,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.time.LocalDateTime;
