@@ -10,6 +10,7 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.CustomerPasswordPolicyDurationUnitEnum;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
@@ -19,6 +20,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -243,7 +245,7 @@ public class SubscriberLoginFacade
             {
                 Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("parentSubscriberId"));
                 parentSelfCareEnabled = parentSubscriber.getEnableSelfCare();
-                if (subscriberDetail.getMbrUserIndex() != parentSubscriber.getSubscriberIndex().intValue())
+                if ((long)subscriberDetail.getMbrUserIndex() != parentSubscriber.getSubscriberIndex())
                 {
                     throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE);
                 }
@@ -253,7 +255,7 @@ public class SubscriberLoginFacade
             	parentSelfCareEnabled = subscriber.getEnableSelfCare();
                 SubscriberDetail childSubscriberDetail = SubscriberDetailLocalServiceUtil
                         .getSubscriberDetails(ctx.getStringValue("childSubscriberId"));
-                if (childSubscriberDetail.getMbrUserIndex() != subscriber.getSubscriberIndex().intValue())
+                if ((long)childSubscriberDetail.getMbrUserIndex() != subscriber.getSubscriberIndex())
                 {
                     throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE);
                 }
