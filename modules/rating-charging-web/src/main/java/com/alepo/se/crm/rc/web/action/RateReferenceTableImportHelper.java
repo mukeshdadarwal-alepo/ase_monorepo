@@ -59,8 +59,11 @@ public class RateReferenceTableImportHelper
         FileUtils.remoteFileUpload(req, f, "existingDataFile");
         List<String> dataFileContent;
         dataFileContent = FileUtils.readContents(f);
+        dataFileContent.removeIf(String::isEmpty);
         String templateArray[] = dataFileContent.get(0).split("\\|");
         String templateStr = StringUtils.join(templateArray, ",").replace("@", "");
+        logger.info("Values for the following coulmn field " + templateStr
+                + " are passed in the imported file. Value for rest of the columns will be set as per their default values.");
         boolean first = true;
         int importPass = 0;
         int importFail = 0;
@@ -130,8 +133,8 @@ public class RateReferenceTableImportHelper
         else
         {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
-                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ," + "RATE2 DOUBLE NOT NULL ,"
-                    + "RATE3 DOUBLE NOT NULL ," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
+                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ,"
+                    + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
         }
@@ -148,8 +151,9 @@ public class RateReferenceTableImportHelper
     {
         try
         {
-            String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL," + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
-                    + "CATEGORY VARCHAR2(100) NOT NULL," + "DESCRIPTION VARCHAR2(400)," + "RATE NUMBER ( 38, 6) NOT NULL,"
+            String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL, " + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
+                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE NUMBER (38, 6) NOT NULL, "
+                    + "RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, " + "RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, "
                     + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " )";
             logger.debug("create table query : " + _createQuery);
