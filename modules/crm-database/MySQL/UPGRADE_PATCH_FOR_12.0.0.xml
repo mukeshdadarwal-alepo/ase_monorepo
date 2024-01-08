@@ -42,4 +42,20 @@
         <changeSet author='Adarsh.Kotian' id='5January2024_16:31:59_tag'>
         <tagDatabase tag='v12.0_5January2024_16:31:59' />
     </changeSet>
+    <changeSet author='Ruhi Sharma' id='08January2024_16:30:00'>
+        <comment>CRMUP-709 : No audit trail logged for for any operation</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET DATABASETYPE = 'ALL' WHERE QUERYID = 'GIFTINGPOLICY.LIST';
+                     UPDATE sqlquery SET DATABASETYPE = 'ALL' WHERE QUERYID = 'REWARDPOINTPOLICIES.LIST';]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[UPDATE sqlquery SET DATABASETYPE = 'MYSQL' WHERE QUERYID = 'GIFTINGPOLICY.LIST';
+                    UPDATE sqlquery SET DATABASETYPE = 'MYSQL' WHERE QUERYID = 'REWARDPOINTPOLICIES.LIST';]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='08January2024_16:30:00_tag'>
+        <tagDatabase tag='12.0.0_08January2024_16:30:00' />
+    </changeSet>   
 </databaseChangeLog>
