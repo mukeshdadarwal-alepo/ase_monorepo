@@ -15,8 +15,7 @@ PortletURL pUsersURL = PortletURLFactoryUtil.create(request, "customerview_WAR_s
 pUsersURL.setWindowState(WindowState.NORMAL);
 pUsersURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_view.jsp");
 pUsersURL.setParameter("CMD", "view");
-String currentTime = String.valueOf(System.currentTimeMillis());
-    
+String currentTime = String.valueOf(System.currentTimeMillis());    
 %>
 
 <script type="text/javascript">
@@ -46,19 +45,18 @@ String currentTime = String.valueOf(System.currentTimeMillis());
 		}
 	}
 	jQuery(document).ready(function() {
-		//<!--TODO:REPLACE-START-->
 		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.USERS.USERID]').val('<%=userId%>');
-			$('[name=table.USERS.USERID]').attr('readonly', 'readonly');				
+			$("[name='table.users.userId']").val('<%=userId%>'); 
+			$("[name='table.users.userId']").prop('readonly', 'true');
+			$('#USERS_USERID').prop('disabled', 'true');
 		<%}%>		
-		//<!--TODO:REPLACE-END-->
 	});
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableUserAccumulate" 
 datatableColumns="
 		table.USERACCUMULATEDAYS.ACCUMULATEDAYSINDEX,
-		table.Users.USERID,
+		table.users.userId,
 		[d]table.USERACCUMULATEDAYS.ADJUSTEDONDATE,
 		table.USERACCUMULATEDAYS.TRANSACTIONTYPE,
 		table.USERACCUMULATEDAYS.BANKNAME,
@@ -69,18 +67,15 @@ datatableColumns="
 		table.USERACCUMULATEDAYS.ADMINUSER,
 		table.USERDETAILS.FIRSTNAME,
 		table.USERDETAILS.LASTNAME,
-		table.Users.USERINDEX" 
+		table.USERS.USERINDEX" 
 	searchColumns="
-		table.USERS.USERID=userId,
+		table.users.userId,
 		table.USERACCUMULATEDAYS.TRANSACTIONTYPE,
 		[d]table.USERACCUMULATEDAYS.ADJUSTEDONDATE,
 		table.USERACCUMULATEDAYS.BANKNAME=bankName" 
 	queryId="USERACCUMULATE.LIST" 
 	languageKeyPrefix="USERACCUMULATEDAYS" 
 	entityClass="<%= UserAccumulateDays.class.getName()  %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0,5,6,7,9,10,11,12" 
 	addVisible="false" 
@@ -98,7 +93,7 @@ datatableColumns="
     </searchColumnValues>
 
     <fnrender columnIndex="1">
-        return renderURL(row['USERID'],row['MINUTES']) ;
+        return renderURL(row['userId'],row['USERINDEX']) ;
     </fnrender>
 
     <fnrender columnIndex="2">
