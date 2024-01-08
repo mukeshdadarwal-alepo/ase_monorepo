@@ -18,6 +18,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -69,7 +70,7 @@ public class ListOfferFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
@@ -145,7 +146,7 @@ public class ListOfferFacade
                 + "active" + StringPool.AMPERSAND + "transactionId" + StringPool.EQUAL + UIHelper.getNonNullStringValue(MDC.get("RequestId"));
         logger_.debug("Rest URL for call :" + getOfferURL);
         RestResponse restResponse = restClient.get(getOfferURL);
-        JSONObject responseObject = restResponse.getResponseObject();
+        com.liferay.portal.kernel.json.JSONObject responseObject = restResponse.getResponseObject();
         logger_.info("Rest URL after call  responseObject :" + responseObject);
         if (restResponse.getStatusCode() == 200 || restResponse.getStatusCode() == 0)
         {
@@ -202,7 +203,7 @@ public class ListOfferFacade
         url = addParametersToRestClient(url);
         logger_.debug("Rest URL for call :" + url);
         RestResponse restResponse = restClient.get(url);
-        JSONObject responseObject = restResponse.getResponseObject();
+        com.liferay.portal.kernel.json.JSONObject responseObject = restResponse.getResponseObject();
         if (restResponse.getStatusCode() == 200 || restResponse.getStatusCode() == 0)
         {
             logger_.debug("List successful : " + restResponse.getStatusMessage());

@@ -12,6 +12,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -141,7 +142,7 @@ public class ManageSubscriptionProcessor extends RequestProcessorAbstract
 
     private Subscriptions updateSubscriptionWithSubscriptionIndex(Subscriptions subscriptionFromRequest, DelegateContext ctx)
     {
-        if (subscriptionFromRequest.getSubscriptionIndex() != null && subscriptionFromRequest.getSubscriptionIndex() > 0)
+        if ((Long)subscriptionFromRequest.getSubscriptionIndex() != null && subscriptionFromRequest.getSubscriptionIndex() > 0)
         {
             try
             {

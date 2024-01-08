@@ -3,6 +3,7 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
