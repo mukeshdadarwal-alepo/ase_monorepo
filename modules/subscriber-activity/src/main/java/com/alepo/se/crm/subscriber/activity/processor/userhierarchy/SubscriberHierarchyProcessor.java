@@ -297,7 +297,7 @@ public class SubscriberHierarchyProcessor extends RequestProcessor {
 
 	private boolean validateForChangeOfParent(long subscriberIndex, long newParentIndex)
 			throws PortalException, SystemException {
-		Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+		Subscribergit subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
 		for (Subscriber child : subscriber.getAllChildrenInHierarchy()) {
 			if (child.getSubscriberIndex() == newParentIndex) {
 				logger.error("The selected parent is a child of the current subscriber.");

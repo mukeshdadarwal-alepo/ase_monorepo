@@ -214,7 +214,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessor
         try
         {
             long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
-            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
             payment.setUserIndex(subscriberIndex);
             payment.setAmount(amountToPost);
             payment.setPaymentInfo2(ctx.getStringValue("invoiceNumber"));

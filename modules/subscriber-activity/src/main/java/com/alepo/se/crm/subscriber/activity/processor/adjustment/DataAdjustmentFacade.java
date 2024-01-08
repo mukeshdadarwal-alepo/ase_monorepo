@@ -10,6 +10,7 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -40,7 +41,7 @@ public class DataAdjustmentFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCRF");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         }
         catch (SystemException e)
         {
