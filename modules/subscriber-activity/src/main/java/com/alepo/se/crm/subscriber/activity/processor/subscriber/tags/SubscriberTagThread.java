@@ -1,5 +1,21 @@
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
+import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.provisioning.executor.ProvisioningCommandExecutor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -9,23 +25,6 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
 import org.apache.log4j.MDC;
-
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
-import com.alepo.product.ase.provisioning.executor.ProvisioningCommandExecutor;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 public class SubscriberTagThread extends Thread

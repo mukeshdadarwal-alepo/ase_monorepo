@@ -1,8 +1,24 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
@@ -10,26 +26,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
-import com.alepo.constants.SubscriberState;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.impl.SubscriberLocalServiceImpl;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 /**

@@ -1,14 +1,13 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.chatbotlog;
 
-import java.util.List;
-
-import com.alepo.product.ase.service.ChatbotLogsLocalServiceUtil;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.ChatbotLogsLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.List;
 
 public class ChatbotLogPurgeExecutor implements Runnable {
 

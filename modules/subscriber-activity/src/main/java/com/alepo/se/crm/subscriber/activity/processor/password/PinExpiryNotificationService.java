@@ -1,5 +1,12 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
+import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -7,14 +14,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import org.springframework.util.CollectionUtils;
-
-import com.alepo.product.ase.model.CustomerPasswordPolicy;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class PinExpiryNotificationService {
 

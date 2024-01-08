@@ -3,23 +3,21 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.BillingPolicy;
-import com.alepo.product.ase.model.Plan;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.BillingPolicyLocalServiceUtil;
-import com.alepo.product.ase.service.PlanLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.ProductCatalogErrorKeys;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
+import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.pc.model.BillingPolicy;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.threadlocal.CanceledBankInstancesThreadLocal;
-import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
-import com.alepo.threadlocal.CanceledServiceOptionThreadLocal;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.threadlocal.CanceledBankInstancesThreadLocal;
+import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 

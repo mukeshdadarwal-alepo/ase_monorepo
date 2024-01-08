@@ -1,26 +1,24 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.pin;
 
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang.math.NumberUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.LiferayExtensionErrorKeys;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.security.EncoderAlgo;
+import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.PINHistoryValidateUtil;
-import com.alepo.security.EncoderAlgo;
-import com.alepo.security.EncoderFactory;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang.math.NumberUtils;
 
 
 public class GeneratePinProcessor extends RequestProcessor

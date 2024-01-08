@@ -1,22 +1,19 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 public class SubscriptionIdentifierFacade

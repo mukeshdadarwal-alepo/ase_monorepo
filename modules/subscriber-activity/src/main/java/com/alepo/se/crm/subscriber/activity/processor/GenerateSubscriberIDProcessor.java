@@ -3,17 +3,17 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import org.apache.commons.lang.StringUtils;
-
 import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_GENERATE_SUBSCRIBERID;
 
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.apache.commons.lang.StringUtils;
 
 
 // TODO: Auto-generated Javadoc

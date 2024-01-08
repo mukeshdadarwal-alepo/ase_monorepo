@@ -3,26 +3,24 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
+import com.alepo.se.crm.billing.model.InstalmentCharge;
+import com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.PortalException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.alepo.product.ase.model.InstalmentCharge;
-import com.alepo.product.ase.service.InstalmentChargeLocalServiceUtil;
-import com.alepo.product.ase.model.ServiceOptions;
-import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 // TODO: Auto-generated Javadoc
 /**
  * The class ServiceConfigurationPostProcessor extends an request processor to process the service configurations for a subscriber.

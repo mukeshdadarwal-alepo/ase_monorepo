@@ -1,22 +1,21 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import java.util.List;
-import java.util.Map;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.CorrelationIds;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.impl.SubscriberImpl;
-import com.alepo.product.ase.service.CorrelationIdsLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.provisioning.model.CorrelationIds;
+import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
+
+import java.util.List;
+import java.util.Map;
 
 
 public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessor

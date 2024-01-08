@@ -3,29 +3,27 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
-import java.util.Date;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchCashRegisterException;
-import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
-import com.alepo.product.ase.model.CashRegister;
-import com.alepo.product.ase.model.CashRegisterAudit;
-import com.alepo.product.ase.service.CashRegisterAuditLocalServiceUtil;
-import com.alepo.product.ase.service.CashRegisterLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.billing.exception.NoSuchCashRegisterException;
+import com.alepo.se.crm.billing.model.CashRegister;
+import com.alepo.se.crm.billing.model.CashRegisterAudit;
+import com.alepo.se.crm.billing.service.CashRegisterAuditLocalServiceUtil;
+import com.alepo.se.crm.billing.service.CashRegisterLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.counter.service.persistence.CounterUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.model.User;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
+
+import java.util.Date;
 
 
 /**

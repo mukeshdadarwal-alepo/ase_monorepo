@@ -1,21 +1,19 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.chatbotlog;
 
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.handler.listener.DelegatePostOperationListener;
-import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import edu.emory.mathcs.backport.java.util.Arrays;
 
 public class ChatbotLogListener implements DelegatePostOperationListener {
 

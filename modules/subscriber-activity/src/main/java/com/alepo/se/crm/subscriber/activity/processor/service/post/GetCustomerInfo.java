@@ -3,16 +3,14 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+
 import java.util.Arrays;
 import java.util.Map;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.product.ase.NoSuchSubscriberException;
 
 
 // TODO: Auto-generated Javadoc

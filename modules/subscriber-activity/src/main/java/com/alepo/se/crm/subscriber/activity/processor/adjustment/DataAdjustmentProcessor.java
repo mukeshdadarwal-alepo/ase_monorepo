@@ -1,9 +1,9 @@
 package com.alepo.se.crm.subscriber.activity.processor.adjustment;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
 
 public class DataAdjustmentProcessor extends RequestProcessorAbstract

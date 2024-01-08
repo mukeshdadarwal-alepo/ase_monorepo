@@ -1,15 +1,13 @@
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.AccountsSwitchFees;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.AccountsSwitchFeesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.pc.model.AccountsSwitchFees;
+import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 

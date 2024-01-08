@@ -1,15 +1,15 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.UUID;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.product.ase.model.ProvisioningTargets;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 public class FinalizedSubscriberEOPExecutor implements Runnable

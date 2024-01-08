@@ -1,11 +1,11 @@
 package com.alepo.se.crm.subscriber.activity.listener.subscriberlock;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandler;
-import com.alepo.delegate.handler.listener.DelegatePreOperationListener;
-import com.alepo.product.ase.model.OperationsEvent;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

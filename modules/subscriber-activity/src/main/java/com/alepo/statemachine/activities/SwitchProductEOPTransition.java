@@ -1,23 +1,21 @@
 package com.alepo.statemachine.activities;
 
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.stateful.TransitionAction;
+import com.alepo.stateful.context.StateFullContext;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.SortedMap;
 import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.constants.SubscriberEvents;
-import com.alepo.constants.SubscriberState;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.service.PlanLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.stateful.TransitionAction;
-import com.alepo.stateful.context.StateFullContext;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
 
 
 public class SwitchProductEOPTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>

@@ -1,5 +1,14 @@
 package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -10,16 +19,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.product.ase.model.OperationsEvent;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
 
 
 public class PromotionalAllowancesExecutor implements Runnable

@@ -1,5 +1,24 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
+import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
+import com.alepo.crm.provisioning.rest.client.RestResponse;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.pc.model.Plan;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
+import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -9,26 +28,6 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.Plan;
-import com.alepo.product.ase.model.ProvisioningTargets;
-import com.alepo.product.ase.provisioning.helper.ProvisioningHelper;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.PlanLocalServiceUtil;
-import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
-import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 public class GetPromotionalCodeDetailsProcessor extends RequestProcessor

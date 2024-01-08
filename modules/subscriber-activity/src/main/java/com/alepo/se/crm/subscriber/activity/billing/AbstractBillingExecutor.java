@@ -3,6 +3,11 @@
  */
 package com.alepo.se.crm.subscriber.activity.billing;
 
+import com.alepo.se.crm.subscriber.activity.billing.utils.BillUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.DateUtil;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -13,11 +18,6 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import com.alepo.se.crm.subscriber.activity.billing.utils.BillUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.DateUtil;
 
 
 // TODO: Auto-generated Javadoc

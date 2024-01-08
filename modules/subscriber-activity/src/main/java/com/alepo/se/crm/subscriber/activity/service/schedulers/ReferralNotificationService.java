@@ -1,14 +1,13 @@
 package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 /**
  * Service class to send out notification for referral bonus. Call

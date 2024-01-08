@@ -1,21 +1,19 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
+import com.alepo.product.ase.model.impl.SubscriberRewardPointHistoryImpl;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.SubscriberRewardPointHistory;
+import com.alepo.se.crm.subscriber.service.SubscriberRewardPointHistoryLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.context.ContextHelperUtil;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.SubscriberRewardPointHistory;
-import com.alepo.product.ase.model.impl.SubscriberRewardPointHistoryImpl;
-import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class SubscriberRewardPointHistoryProcessor extends RequestProcessor {
 	

@@ -3,28 +3,26 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import java.util.List;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.BankInstances;
-import com.alepo.product.ase.model.Bills;
-import com.alepo.product.ase.model.Payments;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
-import com.alepo.product.ase.service.BillsLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentAllocationLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.billing.model.Bills;
+import com.alepo.se.crm.billing.model.Payments;
+import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
+import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
-import com.liferay.portal.kernel.util.StringPool;
+
+import java.util.List;
 
 
 /**

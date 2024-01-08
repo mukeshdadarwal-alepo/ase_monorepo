@@ -3,22 +3,15 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import java.util.List;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.model.SubscriptionIdentifier;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
-import com.alepo.product.ase.service.impl.ServicesTransactionsLocalServiceImpl;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.SystemException;
 
 
 // TODO: Auto-generated Javadoc

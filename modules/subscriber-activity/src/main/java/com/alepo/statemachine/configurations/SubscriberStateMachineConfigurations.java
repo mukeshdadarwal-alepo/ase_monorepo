@@ -3,18 +3,17 @@
  */
 package com.alepo.statemachine.configurations;
 
-import com.alepo.constants.SubscriberEvents;
-import com.alepo.constants.SubscriberState;
-import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.impl.SubscriberImpl;
+import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.stateful.Transition;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.config.factory.FsmBuilder;
 import com.alepo.stateful.impl.DefaultTransition;
 import com.alepo.statemachine.StateMachineConfig;
-import com.alepo.statemachine.activities.ExtendValidityTransition;
 import com.alepo.statemachine.activities.BankAdjustmentTransition;
 import com.alepo.statemachine.activities.CreditLinePurchaseTransition;
+import com.alepo.statemachine.activities.ExtendValidityTransition;
 import com.alepo.statemachine.activities.GiftCreditSubscriberTransition;
 import com.alepo.statemachine.activities.PostAmountTransition;
 import com.alepo.statemachine.activities.SuspendSubscriberTransition;

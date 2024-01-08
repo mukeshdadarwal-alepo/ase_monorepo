@@ -1,40 +1,37 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.inventory.model.InventoryRepository;
+import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.InventoryRepository;
-import com.alepo.product.ase.model.ServiceOptions;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.model.Services;
-import com.alepo.product.ase.model.ServicesTransactions;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
-import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
-import com.alepo.utils.UIHelper;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 public class PurchaseServiceEOPProcessor extends RequestProcessor

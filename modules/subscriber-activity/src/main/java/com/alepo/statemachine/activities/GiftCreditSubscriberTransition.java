@@ -3,6 +3,21 @@
  */
 package com.alepo.statemachine.activities;
 
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.stateful.TransitionAction;
+import com.alepo.stateful.context.StateFullContext;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -10,23 +25,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.constants.SubscriberEvents;
-import com.alepo.constants.SubscriberState;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.BankInstances;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.stateful.TransitionAction;
-import com.alepo.stateful.context.StateFullContext;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.StringPool;
 
 
 // TODO: Auto-generated Javadoc

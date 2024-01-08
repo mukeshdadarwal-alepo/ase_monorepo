@@ -1,16 +1,15 @@
-package com.alepo.se.crm.subscriber.activity.porcessor;
+package com.alepo.se.crm.subscriber.activity.processor;
+
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.LicenseValidationException;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 
 import java.text.SimpleDateFormat;
 import java.util.concurrent.TimeUnit;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.ase.exception.LicenseValidationException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.license.LicenseValidator;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 import net.padlocksoftware.padlock.license.License;
 

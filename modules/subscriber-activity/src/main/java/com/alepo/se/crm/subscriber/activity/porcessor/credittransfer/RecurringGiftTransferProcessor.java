@@ -1,25 +1,26 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
-import java.util.Date;
-import org.apache.commons.lang.StringUtils;
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.BankTypes;
-import com.alepo.product.ase.model.RecurringGiftTransfer;
-import com.alepo.product.ase.model.SubscriptionIdentifier;
-import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
-import com.alepo.product.ase.service.RecurringGiftTransferLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.model.BankTypes;
+import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.crm.subscriber.model.RecurringGiftTransfer;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+import com.alepo.se.crm.subscriber.service.RecurringGiftTransferLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Date;
+
+import org.apache.commons.lang.StringUtils;
 
 public class RecurringGiftTransferProcessor extends RequestProcessor {
 

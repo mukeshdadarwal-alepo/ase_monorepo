@@ -3,10 +3,10 @@
  */
 package com.alepo.statemachine;
 
-import java.util.Set;
-
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.util.Set;
 
 
 // TODO: Auto-generated Javadoc

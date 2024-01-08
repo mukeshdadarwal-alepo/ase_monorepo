@@ -3,6 +3,36 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
+import com.alepo.filter.hooks.UserThreadUtil;
+import com.alepo.product.ase.model.impl.OperationsHistoryImpl;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.model.OperationsHistory;
+import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.pojo.Subsystem;
+import com.alepo.se.workflow.utils.AjaxHelper;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.theme.ThemeDisplay;
+import com.liferay.portal.kernel.util.GetterUtil;
+
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Date;
@@ -17,38 +47,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
-
-import com.alepo.ase.utils.CommonUtils;
-import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.handler.Subsystem;
-import com.alepo.filter.hooks.UserThreadUtil;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.common.utils.RoleBasedAccessUtility;
-import com.alepo.product.ase.model.OperationsEvent;
-import com.alepo.product.ase.model.OperationsHistory;
-import com.alepo.product.ase.model.Services;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.impl.OperationsHistoryImpl;
-import com.alepo.product.ase.service.ContractLocalServiceUtil;
-import com.alepo.product.ase.service.OperationsHistoryLocalServiceUtil;
-import com.alepo.product.ase.service.PlanLocalServiceUtil;
-import com.alepo.product.ase.service.ServicesLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.utils.AjaxHelper;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
-import com.liferay.portal.theme.ThemeDisplay;
 
 
 // TODO: Auto-generated Javadoc

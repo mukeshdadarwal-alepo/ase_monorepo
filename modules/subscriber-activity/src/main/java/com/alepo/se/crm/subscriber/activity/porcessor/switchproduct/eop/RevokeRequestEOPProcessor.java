@@ -3,13 +3,12 @@ package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_INVALID_OPERATION;
 import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.liferay.portal.AlepoRollBackException;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 

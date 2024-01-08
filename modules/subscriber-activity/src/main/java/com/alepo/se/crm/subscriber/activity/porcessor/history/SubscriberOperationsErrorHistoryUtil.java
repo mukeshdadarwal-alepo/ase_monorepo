@@ -3,23 +3,23 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
+import com.alepo.se.administrator.model.OperationsErrorHistory;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.OperationsErrorHistoryLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.pojo.Subsystem;
+import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Date;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.handler.Subsystem;
-import com.alepo.product.ase.model.OperationsErrorHistory;
-import com.alepo.product.ase.model.OperationsEvent;
-import com.alepo.product.ase.service.OperationsErrorHistoryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.utils.UIHelper;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.security.auth.UserObjectThreadLocal;
 
 
 // TODO: Auto-generated Javadoc

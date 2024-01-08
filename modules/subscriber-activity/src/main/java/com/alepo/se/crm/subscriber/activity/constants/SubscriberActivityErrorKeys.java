@@ -3,12 +3,14 @@
  */
 package com.alepo.se.crm.subscriber.activity.constants;
 
+import com.alepo.se.utils.constants.BasicErrorCodes;
+
 // TODO: Auto-generated Javadoc
 /**
  * The class SubscriberActivityErrorKeys provides information on error codes along with
  * the error messages key.
  */
-public class SubscriberActivityErrorKeys extends BasicErrorCodes
+public interface SubscriberActivityErrorKeys extends BasicErrorCodes
 {
 
     public static final String KEY_CREDITLINE_RECOVEFRY_PEIDING = "CREDITLINE_RECOVEFRY_PEIDING";

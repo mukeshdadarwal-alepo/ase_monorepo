@@ -3,10 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.billing.impl;
 
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.Map;
-
 import com.alepo.billing.client.BillingWebService;
 import com.alepo.billing.client.BillingWebServiceResponse;
 import com.alepo.billing.client.DataItem;
@@ -14,6 +10,10 @@ import com.alepo.se.crm.subscriber.activity.billing.AbstractBillingExecutor;
 import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.alepo.se.crm.subscriber.activity.billing.client.BillingServiceClient;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Map;
 
 
 // TODO: Auto-generated Javadoc

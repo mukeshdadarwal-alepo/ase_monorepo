@@ -1,5 +1,17 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
+import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
+import com.alepo.se.crm.subscriber.model.PasswordHistory;
+import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -8,20 +20,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections.CollectionUtils;
-
-import com.alepo.delegate.context.ContextHelperUtil;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.CustomerPasswordPolicy;
-import com.alepo.product.ase.model.PasswordHistory;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
-import com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil;
-import com.alepo.product.ase.service.PasswordHistoryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class PasswordHistoryValidateUtil {
 	protected final static Log log_ = LogFactoryUtil.getLog(PasswordHistoryValidateUtil.class);

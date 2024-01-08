@@ -3,32 +3,32 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Map;
-
-import com.alepo.constants.FeesTypeGLCodeConstant;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.FeesType;
-import com.alepo.product.ase.model.InventoryType;
-import com.alepo.product.ase.model.ServiceOptionContractFees;
-import com.alepo.product.ase.model.ServiceOptionsFees;
-import com.alepo.product.ase.model.ServiceParameters;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.FeesTypeLocalServiceUtil;
-import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceOptionsFeesLocalServiceUtil;
-import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.utils.SqlQueriesUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.inventory.model.InventoryType;
+import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
+import com.alepo.se.crm.pc.model.FeesType;
+import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.crm.pc.model.ServiceOptionsFees;
+import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Map;
 
 public class ServiceOptionsConfigurationPostProcessor extends RequestProcessor {
 

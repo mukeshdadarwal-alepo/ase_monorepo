@@ -1,19 +1,18 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
-import java.text.SimpleDateFormat;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.utils.billing.BillingHelper;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.billing.utils.BillingHelper;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class RecurringGiftTransferScheduler {
 

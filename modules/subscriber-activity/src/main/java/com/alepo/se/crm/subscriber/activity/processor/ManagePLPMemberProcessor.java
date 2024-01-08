@@ -3,18 +3,18 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.PLPMembers;
 import com.alepo.product.ase.model.impl.PLPMembersImpl;
-import com.alepo.product.ase.service.PLPMembersLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
-import com.alepo.utils.UIHelper;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.rc.model.PLPMembers;
+import com.alepo.se.crm.rc.service.PLPMembersLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import org.apache.commons.lang.StringUtils;
 
 
 /**

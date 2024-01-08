@@ -1,19 +1,19 @@
 package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.DunningNotificationLogs;
-import com.alepo.product.ase.service.DunningNotificationLogsLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.counter.service.CounterLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.DunningNotificationLogs;
+import com.alepo.se.crm.subscriber.service.DunningNotificationLogsLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 
 public class DunningLogInsertProcessor extends RequestProcessor

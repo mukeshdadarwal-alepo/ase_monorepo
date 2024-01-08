@@ -1,24 +1,22 @@
 package com.alepo.se.crm.subscriber.activity.processor.userhierarchy;
 
-import java.math.BigInteger;
-import java.util.List;
-
-import org.springframework.util.CollectionUtils;
-
-import com.alepo.product.ase.model.SubscriberDetail;
-import com.alepo.product.ase.model.SubscriberHierarchy;
-import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberHierarchyLocalServiceUtil;
-import com.alepo.utils.SqlQueriesUtil;
-import com.liferay.portal.SystemException;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import edu.emory.mathcs.backport.java.util.Arrays;
+import java.math.BigInteger;
+import java.util.Arrays;
+import java.util.List;
+
+import org.springframework.util.CollectionUtils;
 
 public class InitializeSubscriberHierarchyExecutor implements Runnable {
 

@@ -1,21 +1,19 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.chatbotlog;
 
+import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.ChatbotLogs;
+import com.alepo.se.crm.subscriber.service.ChatbotLogsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Date;
 import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchSubscriberException;
-import com.alepo.product.ase.model.ChatbotLogs;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.service.ChatbotLogsLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.liferay.counter.service.CounterLocalServiceUtil;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class ChatbotLogProcessor implements Runnable {
 

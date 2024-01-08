@@ -3,28 +3,27 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
-import org.apache.commons.lang.StringUtils;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.NoSuchPaymentPromotionPolicyException;
-import com.alepo.product.ase.common.utils.ConfUtil;
-import com.alepo.product.ase.model.PaymentPromotionPolicy;
-import com.alepo.product.ase.service.CurrencyExchangeRatesLocalServiceUtil;
-import com.alepo.product.ase.service.PaymentPromotionPolicyLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil;
+import com.alepo.se.crm.pc.exception.NoSuchPaymentPromotionPolicyException;
+import com.alepo.se.crm.pc.model.PaymentPromotionPolicy;
+import com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.AlepoRollBackException;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
+import com.alepo.se.workflow.constants.AdminErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.StringPool;
+
+import org.apache.commons.lang.StringUtils;
 
 
 /**

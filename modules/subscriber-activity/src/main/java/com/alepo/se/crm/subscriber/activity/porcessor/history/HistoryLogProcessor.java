@@ -3,29 +3,21 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
-import java.util.Iterator;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
+import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.PortalException;
+
 import java.util.List;
-import java.util.Map;
 import java.util.SortedMap;
 import java.util.TreeMap;
-
-import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.context.ContextHelperUtil;
-import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.product.ase.model.BankInstances;
-import com.alepo.product.ase.model.Subscriber;
-import com.alepo.product.ase.model.SubscriberRewardPointHistory;
-import com.alepo.product.ase.model.impl.SubscriberRewardPointHistoryImpl;
-import com.alepo.product.ase.NoSuchOperationsEventException;
-import com.alepo.product.ase.model.OperationsEvent;
-import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
-import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
-import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
-import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
 
 
 /**

@@ -1,17 +1,16 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
+import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
+import com.alepo.se.crm.subscriber.model.PasswordHistory;
+import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
-
-import com.alepo.product.ase.model.PasswordHistory;
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
-import com.alepo.product.ase.service.PasswordHistoryLocalServiceUtil;
-import com.liferay.portal.PortalException;
-import com.liferay.portal.SystemException;
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 public class PasswordHistoryManagementUtil {
 	private final static Log logger = LogFactoryUtil.getLog(PasswordHistoryManagementUtil.class);
