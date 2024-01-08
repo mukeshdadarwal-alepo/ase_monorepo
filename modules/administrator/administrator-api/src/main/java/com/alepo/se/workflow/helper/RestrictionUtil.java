@@ -66,35 +66,42 @@ public class RestrictionUtil
     {
         try
         {
-            logger.info("RestrictionUtil.isAllowed()");
             String operationName = ctx.getOperationCode();
-            String SYSTEM_USERS_NAME = ConfUtil.get("restrictedUsers");
-            OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationName);
-            User user = ctx.getUser();
-            List<Long> definedRole = getLimitConfigExistForRole(operationsEvent, user);
-            boolean isConfigurationDefined = false;
-            if (!definedRole.isEmpty())
+            if (ctx.containsKey("skipOperationLimitCheck"))
             {
-                isConfigurationDefined = true;
-                logger.info("System User Role operaiton limit is configured for " + operationName + " operation");
-                for (Long roleIndex : definedRole)
-                {
-                    RoleLevelRestrictionUtil.getInstances().isAllowed(ctx, operationsEvent, roleIndex);
-                }
+                logger.info("Performing this operation through Bulk Import so not considering operation limit");
+                return;
             }
-            if (StringUtils.isNotBlank(SYSTEM_USERS_NAME))
+            else
             {
-                boolean forCustomer = isLimitConfigExistForCustomer(operationsEvent);
-                boolean isUserConfigured = checkUserIsConfigured(user);
-                if (forCustomer && isUserConfigured)
+                String SYSTEM_USERS_NAME = ConfUtil.get("restrictedUsers");
+                OperationsEvent operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationName);
+                User user = ctx.getUser();
+                List<Long> definedRole = getLimitConfigExistForRole(operationsEvent, user);
+                boolean isConfigurationDefined = false;
+                if (!definedRole.isEmpty())
                 {
                     isConfigurationDefined = true;
-                    logger.info("For customer level limit is configured for " + operationName + " operation");
-                    CustomerOperationRestrictionUtil.getInstances().isAllowed(ctx, operationsEvent);
+                    logger.info("System User Role operaiton limit is configured for " + operationName + " operation");
+                    for (Long roleIndex : definedRole)
+                    {
+                        RoleLevelRestrictionUtil.getInstances().isAllowed(ctx, operationsEvent, roleIndex);
+                    }
                 }
+                if (StringUtils.isNotBlank(SYSTEM_USERS_NAME))
+                {
+                    boolean forCustomer = isLimitConfigExistForCustomer(operationsEvent);
+                    boolean isUserConfigured = checkUserIsConfigured(user);
+                    if (forCustomer && isUserConfigured)
+                    {
+                        isConfigurationDefined = true;
+                        logger.info("For customer level limit is configured for " + operationName + " operation");
+                        CustomerOperationRestrictionUtil.getInstances().isAllowed(ctx, operationsEvent);
+                    }
+                }
+                if (!isConfigurationDefined)
+                    logger.info("No operaiton limit is configured for " + operationName + " operation");
             }
-            if (!isConfigurationDefined)
-                logger.info("No operaiton limit is configured for " + operationName + " operation");
         }
         catch (NoSuchOperationsEventException nex)
         {

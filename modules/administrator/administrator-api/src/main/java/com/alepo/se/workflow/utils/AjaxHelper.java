@@ -63,6 +63,8 @@ public class AjaxHelper
     //
     private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
+    // TODO: this needs to be fixed by checking the commits in 11.3.6.10
+    private static final DateFormat SQL_DABABASE_DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
 
 
     /**
@@ -784,5 +786,23 @@ public class AjaxHelper
             throw new AlepoCustomException("invalidDateFormat", AdminErrorCodes.KEY_INVALID_DATE_FORMAT);
         }
         return date;
+    }
+
+
+    /**
+     * @param date
+     * @return
+     */
+    public static String getSQLdbDateFormate(Date date)
+    {
+        try
+        {
+            return SQL_DABABASE_DATE_FORMAT.format(date);
+        }
+        catch (Exception e)
+        {
+            LOGGER.trace(e);
+        }
+        return null;
     }
 }

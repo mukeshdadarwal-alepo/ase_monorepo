@@ -473,6 +473,7 @@ public final class OperationsHistoryHelper
             dynamicQuery.add(PropertyFactoryUtil.forName("eventDate").ge(startRange));
             dynamicQuery.add(PropertyFactoryUtil.forName("eventDate").le(endRange));
             dynamicQuery.add(PropertyFactoryUtil.forName("operationsEventIndex").eq(operationsEvent.getOperationsEventIndex()));
+            dynamicQuery.add(PropertyFactoryUtil.forName("source").ne("Bulk Import"));
             if (APPLY_FOR == 0)
             {
                 User user = ctx.getUser();

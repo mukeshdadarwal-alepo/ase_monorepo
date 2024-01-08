@@ -158,9 +158,10 @@ public class GroovyConverter implements GroovyTokenTypes
     }
 
 
-    private static String removeAndCreateAppendImports(ArrayList<String> extractImports, String contents, StringBuilder importAppend,
+    private static String removeAndCreateAppendImports(ArrayList<String> extractImports, String _contents, StringBuilder importAppend,
             String methodDefinition, String returnStatement)
     {
+        String contents = _contents;
         for (String importLine : extractImports)
         {
             String pattern = "import[ ]+" + importLine + ";";
