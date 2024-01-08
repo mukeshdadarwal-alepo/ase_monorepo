@@ -12,12 +12,7 @@
 	
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
 	String hidddenColumnsIndex="0";
-	String pushVariables="appFilter=1:1";
 	String searchColumns="";
-	
-	if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
-		pushVariables+=",table.CR.AFFILIATEINDEX:" + LiferayExtensionHelper.getLoggedInAffiliateIndex();
-	}	
 	
 	    if(!rbaUtility.hasRole("POS Agent", user.getUserId()) &&  !rbaUtility.hasRole("POS Admin", user.getUserId())){
 	    	searchColumns=searchColumns+"table.CR.AFFILIATEINDEX,";
@@ -27,7 +22,13 @@
 	    searchColumns+="table.CD.CASHREGISTERID,";
 	}
 %>
-	
+<script type="text/javascript">
+function pushfunction(form, data){
+	<%if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){%>
+       data['appFilter'] = "table.CR.AFFILIATEINDEX:"+ <%=LiferayExtensionHelper.getLoggedInAffiliateIndex()%>; 
+    <%}%>
+}
+</script>
 <alepo-datatable:datatable tableIdentifier="oTableCashRegisterVerification"
 	datatableColumns="
 		table.CD.AUDITINDEX,
@@ -42,20 +43,21 @@
 		table.CD.REMARKS"
 	searchColumns="<%=searchColumns %>"		
 	queryId="CASHREGISTERAUDIT.LIST" 
-	pushVariables="<%=pushVariables%>"
+	beforecallbackfunction="pushfunction"
 	hidddenColumnsIndex="0,6,7,9" 
 	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]"
+	usePostMethod="true"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	languageKeyPrefix="CASHREGISTERVERIFICATION"
 	entityClass="<%=CashRegisterLedger.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false">
 	<fnrender columnIndex="6"> 
-		var isVerified=row[6];
+		var isVerified=row['ISVERIFIED'];
 		if(isVerified=='1')
 		{
 			return "Yes";

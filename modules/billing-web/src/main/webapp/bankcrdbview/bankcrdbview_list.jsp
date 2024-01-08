@@ -13,7 +13,7 @@
 %>
 
 <script type="text/javascript">
-	function pushfunction(searchFormId,aoData)
+	function pushfunction(searchFormId,data)
 	{
 		var userId="<%=userId%>";
 		if(userId != ''){
@@ -29,7 +29,7 @@
 	}
 	jQuery(document).ready(function() {
 		<%if(StringUtils.isNotEmpty(userId)){%>
-			<!--TODO:REPLACE-START-->
+			<!--TODO:Can only be tested once Customer View is implemented-->
 			$('[name="table.USERS.USERID"]').val('<%=userId%>'); 
 			$('[name="table.USERS.USERID"]').attr('readonly', 'readonly');				
 			<!--TODO:REPLACE-END-->
