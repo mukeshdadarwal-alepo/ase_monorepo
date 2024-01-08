@@ -418,4 +418,10 @@ public class PipelineOperationsConstants
     public static final String DEBITAFFILIATEWALLET = "debitAffiliateWallet";
     public static final String UPDATESUBSCRIBERTAGS = "updateSubscriberTags";
     public static final String DELETESUBSCRIBERTAGS = "deleteSubscriberTags";
+    public static final String CREDITAFFILIATEWALLET = "creditAffiliateWallet";
+    public static final String UPDATETROUBLETICKET = "updateTroubleTicket";
+    public static final String BULKMODIFYTICKETS = "bulkModifyTickets";
+    public static final String GENERATEINVOICE = "generateInvoice";
+    public static final String CANCELINVOICE = "cancelInvoice";
+    public static final String REGENERATEINVOICE = "regenerateInvoice";
 }
