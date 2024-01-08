@@ -6,6 +6,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -102,7 +103,7 @@ public class ExpireServiceExecutor implements Runnable
     {
         try
         {
-            JSONObject jsonObject = new JSONObject();
+            com.liferay.portal.kernel.json.JSONObject jsonObject = (com.liferay.portal.kernel.json.JSONObject) new JSONObject();
             jsonObject.put("SERVICETRANSACTIONINDEX", stringArray[0]);
             jsonObject.put("SERVICEOPTIONINDEX", stringArray[1]);
             jsonObject.put("SERVICEINDEX", stringArray[2]);

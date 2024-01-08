@@ -54,7 +54,7 @@ public final class PostSwitchPlanRequests
         try
         {
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(provisioningTargetName);
-            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            alepoRest = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             switchPlanEOPExecutor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
         }
         catch (Exception e)
@@ -179,7 +179,7 @@ public final class PostSwitchPlanRequests
                     jsonObject.put("subscriberId", customObject[3]);
                     jsonObject.put("transactionId", UUID.randomUUID().toString());
                     jsonObject.put("definition", ffmJobName);
-                    RestResponse restResponse = alepoRest.postFFM(provisioningTarget.getWebServiceEndPoint(), jsonObject);
+                    RestResponse restResponse = alepoRest.postFFM(provisioningTarget.getWebServiceEndPoint(), (com.liferay.portal.kernel.json.JSONObject) jsonObject);
                     logger.debug("restResponse::" + restResponse.toString() + customObject[3]);
                 }
                 catch (JSONException e)
