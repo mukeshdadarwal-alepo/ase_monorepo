@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
@@ -13,14 +12,17 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -175,7 +177,7 @@ public class FetchUserServicesProcessor extends RequestProcessor
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_FETCH_SUBSCRIBER_SERVICE_END_DATE);
         }
         response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         return response;
     }
 
