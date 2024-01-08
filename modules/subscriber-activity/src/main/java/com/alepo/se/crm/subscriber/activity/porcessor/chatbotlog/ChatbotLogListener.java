@@ -15,49 +15,62 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
-public class ChatbotLogListener implements DelegatePostOperationListener {
+import com.liferay.portal.kernel.exception.SystemException;
 
-	private static Log logger = LogFactoryUtil.getLog(ChatbotLogListener.class);
-	private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
 
-	@Override
-	public void processResponse(DelegateContext ctx, DelegateResponse response) {
-		try {
-			String chatbotUser = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Chatbot",
-					"chatbotUser");
-			if (ctx.getUser() != null && chatbotUser.equals(ctx.getUser().getScreenName())) {
-				String operation = ctx.getOperationCode();
-				String chatbotOperations = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
-						"Chatbot", "chatbotLoggedOperations");
-				List<String> chatbotOperationsList = Arrays.asList(chatbotOperations.split(","));
-				if (chatbotOperationsList.contains(operation)) {
-					logger.info("Called ChatbotLogListener");
-					ChatbotLogProcessor chatbotLogProcessor = new ChatbotLogProcessor(ctx, response);
-					executor.execute(chatbotLogProcessor);
-				}
-			}
-		} catch (SystemException e) {
-			logger.error("Error while getting system config for  chatbotLoggedOperations", e);
-		}
-	}
+public class ChatbotLogListener implements DelegatePostOperationListener
+{
 
-	/**
-	 * Registers the listeners.
-	 */
-	public void registerListeners() {
-		logger.debug("registerListeners Rollback called");
-		DelegateHandler.getInstance().registerPostListener(this);
-	}
+    private static Log logger = LogFactoryUtil.getLog(ChatbotLogListener.class);
+    private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
 
-	private static class AsyncThreadFactory implements ThreadFactory {
 
-		private final AtomicInteger integer = new AtomicInteger(1);
+    @Override
+    public void processResponse(DelegateContext ctx, DelegateResponse response)
+    {
+        try
+        {
+            String chatbotUser = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Chatbot", "chatbotUser");
+            if (ctx.getUser() != null && chatbotUser.equals(ctx.getUser().getScreenName()))
+            {
+                String operation = ctx.getOperationCode();
+                String chatbotOperations = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Chatbot",
+                        "chatbotLoggedOperations");
+                List<String> chatbotOperationsList = Arrays.asList(chatbotOperations.split(","));
+                if (chatbotOperationsList.contains(operation))
+                {
+                    logger.info("Called ChatbotLogListener");
+                    ChatbotLogProcessor chatbotLogProcessor = new ChatbotLogProcessor(ctx, response);
+                    executor.execute(chatbotLogProcessor);
+                }
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error("Error while getting system config for  chatbotLoggedOperations", e);
+        }
+    }
 
-		@Override
-		public Thread newThread(Runnable runnable) {
-			return new Thread(runnable,
-					Thread.currentThread().getName() + "-ChatbotLogListener-Thread-" + integer.getAndIncrement());
-		}
-	}
 
+    /**
+     * Registers the listeners.
+     */
+    public void registerListeners()
+    {
+        logger.debug("registerListeners Rollback called");
+        DelegateHandler.getInstance().registerPostListener(this);
+    }
+
+    private static class AsyncThreadFactory implements ThreadFactory
+    {
+
+        private final AtomicInteger integer = new AtomicInteger(1);
+
+
+        @Override
+        public Thread newThread(Runnable runnable)
+        {
+            return new Thread(runnable, Thread.currentThread().getName() + "-ChatbotLogListener-Thread-" + integer.getAndIncrement());
+        }
+    }
 }

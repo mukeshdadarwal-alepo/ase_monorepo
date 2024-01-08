@@ -10,7 +10,6 @@ import com.alepo.se.crm.pc.model.PaymentPromotionPolicyDetail;
 import com.alepo.se.crm.pc.service.PaymentPromotionPolicyDetailLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -20,6 +19,9 @@ import java.text.DecimalFormat;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**

@@ -40,7 +40,6 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -57,6 +56,11 @@ import java.util.Map.Entry;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 public class InventoryTransferFacade
@@ -78,7 +82,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method transferInventory manages inventory transfer movement from one location to another. one location to another.
+     * The method transferInventory manages inventory transfer movement from one location
+     * to another. one location to another.
      * 
      * @param context the context
      * @param the response DelegateResponse
@@ -114,7 +119,8 @@ public class InventoryTransferFacade
             logger_.debug(e.getMessage());
         }
         /**
-         * First Insert the stock transfer Items , If all inserted successfully then insert stock note.
+         * First Insert the stock transfer Items , If all inserted successfully then
+         * insert stock note.
          */
         long successCount = 0;
         if (inventoryIndexArray.length > 50)
@@ -357,7 +363,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method fetchPolicyForTransfer manages inventory transfer operation from one location to another.
+     * The method fetchPolicyForTransfer manages inventory transfer operation from one
+     * location to another.
      * 
      * @param context the context
      * @throws AlepoCustomException
@@ -519,7 +526,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method validateTransferAllowed manages Affiliate transfer operation from one location to another.
+     * The method validateTransferAllowed manages Affiliate transfer operation from one
+     * location to another.
      * 
      * @param context the context
      * @throws AlepoCustomException the alepo custom exception
@@ -538,27 +546,29 @@ public class InventoryTransferFacade
         }
         if (transferFrom != null && transferTo != null)
         {
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
             {
-            	Integer fromPartnerType = transferFrom.getPartnerType();
-            	Integer toPartnerType = transferTo.getPartnerType();
-            	fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
-            	toPartnerType = toPartnerType != null ? toPartnerType : 0;
-            	if(fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1) {
+                Integer fromPartnerType = transferFrom.getPartnerType();
+                Integer toPartnerType = transferTo.getPartnerType();
+                fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
+                toPartnerType = toPartnerType != null ? toPartnerType : 0;
+                if (fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1)
+                {
                     throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
-            	}
+                }
             }
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
             {
-            	List<Affiliates> upwardAffiliateList = new ArrayList<>();
-           	 	upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
-           	 	for(Affiliates aff : upwardAffiliateList)
-           	 	{
-           	 		logger_.info(aff.getAffiliateIndex() + " aff upward list");
-                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName())) {
-                    	throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
-           	 		}
-           	 	}
+                List<Affiliates> upwardAffiliateList = new ArrayList<>();
+                upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
+                for (Affiliates aff : upwardAffiliateList)
+                {
+                    logger_.info(aff.getAffiliateIndex() + " aff upward list");
+                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName()))
+                    {
+                        throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
+                    }
+                }
             }
             if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName()))
             {
@@ -568,7 +578,11 @@ public class InventoryTransferFacade
             {
                 try
                 {
-                    if (!AffiliatesLocalServiceUtil.getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+                    if (!AffiliatesLocalServiceUtil
+                            .getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),
+                                    transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
                             .containsKey((transferTo.getAffiliateName())))
                     {
                         throw new AlepoCustomException(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);
@@ -589,7 +603,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method calculateChargesForTransfer manages inventory transfer operation from one location to another.
+     * The method calculateChargesForTransfer manages inventory transfer operation from
+     * one location to another.
      * 
      * @param context the context
      * @throws AlepoCustomException the alepo custom exception
@@ -673,7 +688,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * The method validateAffiliateBalance manages to validate affiliate balance of affliate from where transfer operation happening.
+     * The method validateAffiliateBalance manages to validate affiliate balance of
+     * affliate from where transfer operation happening.
      * 
      * @param context the context
      * @throws AlepoCustomException the alepo custom exception
@@ -703,18 +719,19 @@ public class InventoryTransferFacade
                     transferToAffiliate.getPartnerType());
             if (!transferTo.equalsIgnoreCase(ispName) && debitBalanceForPartnerType && chargeAmount > 0)
             {
-            	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
-            	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            	if (isAssociateAffiliateWithPlan)
-            	{
-            		subscriber = SubscriberLocalServiceUtil.getSubscriber(String.valueOf(ctx.getValue("subscriberId")));
-            		currentBalance = subscriber.balanceWithMaxDebt();
-            	}
-            	else
-            	{
-            		Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(String.valueOf(ctx.getValue("subscriberId")));
-            		currentBalance = affiliate.balanceWithMaxDebt();
-            	}
+                String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                        "associateAffiliateWithPlan");
+                boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+                if (isAssociateAffiliateWithPlan)
+                {
+                    subscriber = SubscriberLocalServiceUtil.getSubscriber(String.valueOf(ctx.getValue("subscriberId")));
+                    currentBalance = subscriber.balanceWithMaxDebt();
+                }
+                else
+                {
+                    Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(String.valueOf(ctx.getValue("subscriberId")));
+                    currentBalance = affiliate.balanceWithMaxDebt();
+                }
                 logger_.info("Affiliate current balance : " + currentBalance + " charge amount :+" + chargeAmount
                         + ", effective balance after deduction " + (currentBalance - chargeAmount));
                 if (currentBalance < chargeAmount)
@@ -762,7 +779,8 @@ public class InventoryTransferFacade
 
 
     /**
-     * the method validateAffiliateAccountStatus checks affiliate account status if they are allowed to transfer in that state
+     * the method validateAffiliateAccountStatus checks affiliate account status if they
+     * are allowed to transfer in that state
      * 
      * @param ctx
      * @throws AlepoCustomException
@@ -830,7 +848,8 @@ public class InventoryTransferFacade
                     args);
         }
     }
-    
+
+
     public void lockInventories(DelegateContext ctx) throws AlepoCustomException
     {
         StringBuilder query = new StringBuilder(inventoryLockInsert);

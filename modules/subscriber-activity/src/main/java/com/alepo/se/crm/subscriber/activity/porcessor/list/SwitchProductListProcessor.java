@@ -21,6 +21,8 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
 
 public class SwitchProductListProcessor extends RequestProcessor
 {

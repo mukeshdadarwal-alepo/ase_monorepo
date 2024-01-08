@@ -4,10 +4,13 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -16,9 +19,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.Iterator;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class ListPCPackageItemFacade
@@ -36,7 +37,9 @@ public class ListPCPackageItemFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: resolve compilaiton issues
+            restClient = null;
+            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
@@ -105,7 +108,7 @@ public class ListPCPackageItemFacade
     public JSONObject convertJSONOfferInChannelData(JSONArray jsonArray)
     {
         logger_.debug("JSONArray size : " + jsonArray.length());
-        JSONObject itemsObjectRes = new JSONObject();
+        JSONObject itemsObjectRes = JSONFactoryUtil.createJSONObject();
         try
         {
             for (int index = 0; index < jsonArray.length(); index++)
@@ -118,13 +121,13 @@ public class ListPCPackageItemFacade
                     if (key != null)
                     {
                         JSONArray itemValue = (JSONArray) itemsObject.get(key);
-                        JSONArray itemValueRes = new JSONArray();
+                        JSONArray itemValueRes = JSONFactoryUtil.createJSONArray();
                         for (int itemListIndex = 0; itemListIndex < itemValue.length(); itemListIndex++)
                         {
                             JSONObject itemListObj = itemValue.getJSONObject(itemListIndex);
-                            JSONObject itemListObjRes = new JSONObject();
+                            JSONObject itemListObjRes = JSONFactoryUtil.createJSONObject();
                             JSONArray itemListArray = (JSONArray) itemListObj.get("itemList");
-                            JSONArray itemListArrayRes = new JSONArray();
+                            JSONArray itemListArrayRes = JSONFactoryUtil.createJSONArray();
                             for (int channelIndex = 0; channelIndex < itemListArray.length(); channelIndex++)
                             {
                                 JSONObject channelObj = itemListArray.getJSONObject(channelIndex);
@@ -150,7 +153,7 @@ public class ListPCPackageItemFacade
 
     private JSONObject addKeyValues(JSONObject channelObj)
     {
-        JSONObject channelObjRes = new JSONObject();
+        JSONObject channelObjRes = JSONFactoryUtil.createJSONObject();
         try
         {
             if (channelObj.has("name"))
