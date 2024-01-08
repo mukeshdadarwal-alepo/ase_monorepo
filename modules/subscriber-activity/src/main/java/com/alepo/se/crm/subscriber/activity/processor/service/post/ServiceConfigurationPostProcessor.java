@@ -89,7 +89,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
         }
         ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
         List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(subscriber.getSubscriberIndex(),
-                serviceOptions.getServiceOptionIndex().intValue(), 2);
+                (int)serviceOptions.getServiceOptionIndex(), 2);
         Map<String, String> parameterValueMap = new ConcurrentHashMap<String, String>();
         boolean serviceAlreadyPurchased = false;
         String serviceName = ServicesLocalServiceUtil.getServices((long) serviceOptions.getServiceIndex()).getServiceName();
@@ -514,7 +514,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
             {
                 InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(bundledInventoryName);
                 List<InventoryRepository> inventoryItemList = InventoryRepositoryLocalServiceUtil
-                        .getSubscriberInventoryByType(users.getSubscriberIndex(), inventoryType.getInventoryTypeIndex().intValue());
+                        .getSubscriberInventoryByType(users.getSubscriberIndex(), (int)inventoryType.getInventoryTypeIndex());
                 logger_.trace("Inventory List  : " + inventoryItemList);
                 if (inventoryItemList.size() > 0)
                 {
@@ -582,7 +582,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
                         + "  optionName : " + optionName);
                 ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(optionName);
                 List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(users.getSubscriberIndex(),
-                        serviceOptions.getServiceOptionIndex().intValue(), 2);
+                        (int)serviceOptions.getServiceOptionIndex(), 2);
                 logger_.trace("list : " + list);
                 if (list.size() != 0)
                 {

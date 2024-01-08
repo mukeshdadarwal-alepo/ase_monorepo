@@ -124,10 +124,11 @@ public class BillingExecuteProcessor extends RequestProcessor
             }
             else
             {
-                if ((ctx.getOperationCode().equals(PipelineOperationsConstants.GENERATEINVOICE)
+            	//TODO : Add Constants at PipelineOperationsConstants 
+                if (/*(ctx.getOperationCode().equals(PipelineOperationsConstants.GENERATEINVOICE)
                         || ctx.getOperationCode().equals(PipelineOperationsConstants.CANCELINVOICE)
                         || ctx.getOperationCode().equals(PipelineOperationsConstants.REGENERATEINVOICE))
-                        && StringUtils.isNotBlank(billingReturnCode.getStatusMessage()))
+                        && */StringUtils.isNotBlank(billingReturnCode.getStatusMessage()))
                 {
                     response.setStatusKey(ctx.getOperationCode(), billingReturnCode.getStatusMessage());
                 }

@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -184,7 +182,7 @@ public class AddSubscriberProcessor extends RequestProcessor
             try
             {
                 Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
-                subscriber.setReferredByUserIndex(referredSubscriber.getSubscriberIndex().intValue());
+                subscriber.setReferredByUserIndex((int)referredSubscriber.getSubscriberIndex());
                 ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
             }
             catch (PortalException | SystemException e)

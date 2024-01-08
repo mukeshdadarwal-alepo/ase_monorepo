@@ -388,7 +388,7 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessor
                     ctxNew.setValue("affiliateName", affiliate.getAffiliateName());
                     ctxNew.setValue("changedAttributes", changedAttributes);
                     ctxNew.setUser(UserObjectThreadLocal.getObject().getUser());
-                    event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.CREDITAFFILIATEWALLET);
+                    event = null;// TODO : Add operation constants in PipelineOperationsConstants OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.CREDITAFFILIATEWALLET);
                     if (event != null && event.isOperationHistorySupported())
                     {
                         SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctxNew);

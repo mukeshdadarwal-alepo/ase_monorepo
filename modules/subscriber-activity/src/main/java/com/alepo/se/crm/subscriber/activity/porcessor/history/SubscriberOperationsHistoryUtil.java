@@ -14,10 +14,10 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
-import com.alepo.se.extension.utils.UserThreadUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.Subsystem;
@@ -118,8 +118,8 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      */
     public static DelegateResponse writeOperationsHistory(String operation, OperationsEvent operationsEvent, DelegateContext ctx)
     {
-        invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
-                PipelineOperationsConstants.REGENERATEINVOICE));
+        //TODO :  Add operations in PipelineOperationsConstants invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
+        //        PipelineOperationsConstants.REGENERATEINVOICE));
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         String subscriberId = StringPool.BLANK;
@@ -157,7 +157,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 logger_.info("Skipping Operation History as Event is not configured for Command [" + ctx.getOperationCode() + "]");
                 return response;
             }
-            logger_.info("Ip-Address Of client : " + UserThreadUtil.getInstance().getRemoteIp());
+            logger_.info("Ip-Address Of client : " + UserObjectThreadLocal.getObject().getRemoteIp());
             if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent))
             {
                 return response;
@@ -342,10 +342,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     buff.append("[Old Values: " + oldAttributes + "]");
                 }
                 operationsHistory.setUpdateSummary(buff.toString());
-                if (!StringUtils.isEmpty(UserThreadUtil.getInstance().getRemoteIp()))
+                if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
                 {
-                    logger_.debug("Operation initiated from source Ip source Ip :" + UserThreadUtil.getInstance().getRemoteIp());
-                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserThreadUtil.getInstance().getRemoteIp()));
+                    logger_.debug("Operation initiated from source Ip source Ip :" + UserObjectThreadLocal.getObject().getRemoteIp());
+                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
                 }
                 String remark1 = "";
                 if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -470,10 +470,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
         operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
-        if (!StringUtils.isEmpty(UserThreadUtil.getInstance().getRemoteIp()))
+        if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
         {
-            logger_.debug("Operation initiated from source IP :" + UserThreadUtil.getInstance().getRemoteIp());
-            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserThreadUtil.getInstance().getRemoteIp()));
+            logger_.debug("Operation initiated from source IP :" + UserObjectThreadLocal.getObject().getRemoteIp());
+            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
         }
         String remark1 = "";
         if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))

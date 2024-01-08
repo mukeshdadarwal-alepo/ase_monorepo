@@ -9,7 +9,7 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.model.Affiliates;
-import com.alepo.se.crm.reseller.processor.AffiliateAllowanceTransferProcessor;
+import com.alepo.se.crm.reseller.affiliate.AffiliateAllowanceTransferProcessor;
 import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;

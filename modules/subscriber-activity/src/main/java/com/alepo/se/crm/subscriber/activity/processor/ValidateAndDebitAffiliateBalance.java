@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -147,7 +146,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessor
                     aff.setUserPaymentBalance(GetterUtil.getDouble(df.format(updatedUBP), 0));
                     AffiliatesLocalServiceUtil.updateAffiliates(aff);
                 }
-                logPayments(ctx, affSubscriber.getSubscriberIndex().intValue(), postedAmount);
+                logPayments(ctx, (int)affSubscriber.getSubscriberIndex(), postedAmount);
             }
         }
         catch (AlepoRollBackException e)
