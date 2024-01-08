@@ -4,13 +4,15 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -26,9 +28,8 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
@@ -60,7 +61,9 @@ public class ListChannelFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: resolve compialtion issues
+            restClient = null;
+            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
@@ -87,11 +90,6 @@ public class ListChannelFacade
         try
         {
             return getJSONArray();
-        }
-        catch (JSONException e)
-        {
-            logger_.error("Error occurred while parsing response " + e);
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_GET_CHANNEL_LIST, e.getMessage());
         }
         catch (SystemException e)
         {
@@ -134,7 +132,7 @@ public class ListChannelFacade
      * @throws SystemException the system exception
      * @throws AlepoCustomException the alepo custom exception
      */
-    public JSONArray getJSONArray() throws JSONException, SystemException, AlepoCustomException
+    public JSONArray getJSONArray() throws SystemException, AlepoCustomException
     {
         String url = provisioningTargets.getWebServiceEndPoint() + "/item";
         url = addParametersToRestClient(url);

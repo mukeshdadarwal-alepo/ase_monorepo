@@ -16,8 +16,6 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.helper.PostCreditLineUtil;
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
@@ -27,7 +25,6 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
@@ -40,6 +37,13 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 
 
 /**
@@ -66,7 +70,9 @@ public class DebitAffiliateBankProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -83,82 +89,82 @@ public class DebitAffiliateBankProcessor extends RequestProcessor
             if (affiliate != null)
             {
                 ctx.setValue("affiliateName", affiliate.getAffiliateName());
-                
-                String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
-				boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-
-				double currentBalance = 0;
-				String bankName = null;
-				
-				BankInstances affiliateWalletBank = null;
-				AffiliateAllowances sourceWalletAllowance = null;
-				
-				if (isAssociateAffiliateWithPlan) 
-				{
-					List<BankInstances> affiliateBankList = BankInstancesLocalServiceUtil.getAllBanksOfSubscriber(affiliate.getUserIndex());
-					affiliateWalletBank = affiliateBankList != null && !affiliateBankList.isEmpty() ? affiliateBankList.get(0) : null;
-					if (affiliateWalletBank == null || !validateBanks(affiliateWalletBank))
-					{
-						response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_AIRTIME_BANK_NOT_FOUND, affiliate.getAffiliateName());
-						return response;
-					}
-					currentBalance = affiliateWalletBank.getBalance();
-					bankName = affiliateWalletBank.getBankName();
-				}
-				else
-				{
-					String allowanceToUse = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "allowanceToUseForAirtimeTransfer");
-					logger_.info(allowanceToUse);
-					List<AffiliateAllowances> sourceAffiliateAllowanceList = AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(affiliate.getAffiliateIndex());
-					logger_.info(sourceAffiliateAllowanceList);
-					if (sourceAffiliateAllowanceList != null && !sourceAffiliateAllowanceList.isEmpty())
-		            {
-		                List<AffiliateAllowances> sourceFilteredAllowanceList = sourceAffiliateAllowanceList.stream().filter(allowance -> {
-		                    try
-		                    {
-		                        if (allowance.getBankName().equals(allowanceToUse) && allowance.isWalletBank())
-		                        {
-		                            return true;
-		                        }
-		                        return false;
-		                    }
-		                    catch (Exception e)
-		                    {
-		                        return false;
-		                    }
-		                }).collect(Collectors.toList());
-		                sourceWalletAllowance = sourceFilteredAllowanceList != null && !sourceFilteredAllowanceList.isEmpty() ? sourceFilteredAllowanceList.get(0) : null;
-		            }
-					if (sourceWalletAllowance == null || !sourceWalletAllowance.isWalletBank())
-					{
-						response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_AIRTIME_BANK_NOT_FOUND, affiliate.getAffiliateName());
-						return response;
-					}
-					logger_.info(sourceWalletAllowance);
-					currentBalance = sourceWalletAllowance.getBalance();
-					bankName = sourceWalletAllowance.getBankName();
-				}
-				
-				double totalbalanceToDebit = fetchBalanceToDebit(ctx);
-				if (totalbalanceToDebit != 0)
-				{
+                String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                        "associateAffiliateWithPlan");
+                boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
+                double currentBalance = 0;
+                String bankName = null;
+                BankInstances affiliateWalletBank = null;
+                AffiliateAllowances sourceWalletAllowance = null;
+                if (isAssociateAffiliateWithPlan)
+                {
+                    List<BankInstances> affiliateBankList = BankInstancesLocalServiceUtil.getAllBanksOfSubscriber(affiliate.getUserIndex());
+                    affiliateWalletBank = affiliateBankList != null && !affiliateBankList.isEmpty() ? affiliateBankList.get(0) : null;
+                    if (affiliateWalletBank == null || !validateBanks(affiliateWalletBank))
+                    {
+                        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_AIRTIME_BANK_NOT_FOUND, affiliate.getAffiliateName());
+                        return response;
+                    }
+                    currentBalance = affiliateWalletBank.getBalance();
+                    bankName = affiliateWalletBank.getBankName();
+                }
+                else
+                {
+                    String allowanceToUse = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                            "allowanceToUseForAirtimeTransfer");
+                    logger_.info(allowanceToUse);
+                    List<AffiliateAllowances> sourceAffiliateAllowanceList = AffiliateAllowancesLocalServiceUtil
+                            .findByAffiliateIndex(affiliate.getAffiliateIndex());
+                    logger_.info(sourceAffiliateAllowanceList);
+                    if (sourceAffiliateAllowanceList != null && !sourceAffiliateAllowanceList.isEmpty())
+                    {
+                        List<AffiliateAllowances> sourceFilteredAllowanceList = sourceAffiliateAllowanceList.stream().filter(allowance -> {
+                            try
+                            {
+                                if (allowance.getBankName().equals(allowanceToUse) && allowance.isWalletBank())
+                                {
+                                    return true;
+                                }
+                                return false;
+                            }
+                            catch (Exception e)
+                            {
+                                return false;
+                            }
+                        }).collect(Collectors.toList());
+                        sourceWalletAllowance = sourceFilteredAllowanceList != null && !sourceFilteredAllowanceList.isEmpty()
+                                ? sourceFilteredAllowanceList.get(0)
+                                : null;
+                    }
+                    if (sourceWalletAllowance == null || !sourceWalletAllowance.isWalletBank())
+                    {
+                        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_AIRTIME_BANK_NOT_FOUND, affiliate.getAffiliateName());
+                        return response;
+                    }
+                    logger_.info(sourceWalletAllowance);
+                    currentBalance = sourceWalletAllowance.getBalance();
+                    bankName = sourceWalletAllowance.getBankName();
+                }
+                double totalbalanceToDebit = fetchBalanceToDebit(ctx);
+                if (totalbalanceToDebit != 0)
+                {
                     if (currentBalance < totalbalanceToDebit)
                     {
-                        response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_CREDIT_SHARING_INSUFFICIENT_BALANCE, String.valueOf(totalbalanceToDebit));
+                        response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_CREDIT_SHARING_INSUFFICIENT_BALANCE,
+                                String.valueOf(totalbalanceToDebit));
                         return response;
                     }
                     logger_.info("Debiting amount..." + totalbalanceToDebit);
                     double updatedBalance = currentBalance - totalbalanceToDebit;
                     setOperationHistoryAttributes(ctx, bankName, currentBalance, updatedBalance);
-                    
-					if (isAssociateAffiliateWithPlan) 
-					{
-						BankInstancesLocalServiceUtil.adjustBank(affiliateWalletBank, affiliate.getUserIndex(), "Debit", totalbalanceToDebit);
-					} 
-					else 
-					{
-						new AffiliateAllowanceTransferProcessor().adjustAllowance(sourceWalletAllowance, "Debit", totalbalanceToDebit);
-					}
+                    if (isAssociateAffiliateWithPlan)
+                    {
+                        BankInstancesLocalServiceUtil.adjustBank(affiliateWalletBank, affiliate.getUserIndex(), "Debit", totalbalanceToDebit);
+                    }
+                    else
+                    {
+                        new AffiliateAllowanceTransferProcessor().adjustAllowance(sourceWalletAllowance, "Debit", totalbalanceToDebit);
+                    }
                     ctx.setValue("skipPayment", "true");
                 }
             }

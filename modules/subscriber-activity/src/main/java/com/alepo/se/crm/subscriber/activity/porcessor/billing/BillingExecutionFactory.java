@@ -24,7 +24,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -39,6 +38,11 @@ import java.util.concurrent.CompletableFuture;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 // TODO: Auto-generated Javadoc
@@ -630,7 +634,8 @@ public final class BillingExecutionFactory
         try
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
-            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: compilation issue resolution
+            AlepoRESTClient restClient = null;//ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
             restClient.addParameter("subscriberId", subscriber.getSubscriberId());
             restClient.addParameter("userIndex", String.valueOf(subscriber.getSubscriberIndex()));

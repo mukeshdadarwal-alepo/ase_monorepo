@@ -10,6 +10,8 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
 
 public class ValidateExistingGiftingPolicyProcessor extends RequestProcessor
 {
@@ -49,7 +51,7 @@ public class ValidateExistingGiftingPolicyProcessor extends RequestProcessor
                 logger.info("Existing Gifting Policy " + existingGiftPolicy);
                 // Check configuration parameters for add or update
                 if (configParameters.equalsIgnoreCase("add") || configParameters.equalsIgnoreCase("update")
-                        && !existingGiftPolicy.getCreditTransferPolicyIndex().equals(creditTransferPolicyIndex))
+                        && existingGiftPolicy.getCreditTransferPolicyIndex() != creditTransferPolicyIndex)
                 {
                     logger.info("Gifting Policy already exists with gifter plan index " + existingGiftPolicy.getAllowedPlanIndex()
                             + " and giftee plan index " + existingGiftPolicy.getDestPlanIndex());

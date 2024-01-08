@@ -12,6 +12,8 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 public class ChildDunningThread extends Thread
 {

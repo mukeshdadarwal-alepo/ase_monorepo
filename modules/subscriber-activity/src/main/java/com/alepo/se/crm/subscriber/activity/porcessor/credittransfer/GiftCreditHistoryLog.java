@@ -9,6 +9,8 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
 public class GiftCreditHistoryLog extends RequestProcessor
 {
   

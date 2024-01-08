@@ -3,21 +3,21 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
-import com.alepo.filter.hooks.UserThreadUtil;
-import com.alepo.product.ase.model.impl.OperationsHistoryImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.extension.utils.UserThreadUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.Subsystem;
@@ -47,6 +47,9 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 // TODO: Auto-generated Javadoc
@@ -324,7 +327,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.debug("modifiedAttributes" + modifiedAttributes);
             if ((modifiedAttributes.size() > 0) || (oldAttributes.size() > 0))
             {
-                OperationsHistory operationsHistory = new OperationsHistoryImpl();
+                OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0L);
                 operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
                 operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
                 operationsHistory.setEventDate(new Date());
@@ -463,7 +466,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      */
     private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent) throws Exception
     {
-        OperationsHistory operationsHistory = new OperationsHistoryImpl();
+        OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0L);
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
         operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
@@ -487,10 +490,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             operationsHistory.setOperationComment(operationsHistory.getOperationComment() + ((String) ctx.getValue("operationComment", "")));
         }
         operationsHistory.setSource(ctx.getSource());
-        if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+        if (ctx.getUser().getScreenName().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
         {
             operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
-            operationsHistory.setSource(DelegateContext.SOURCE_WSRC);
+            operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
         }
         else
         {

@@ -6,7 +6,6 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.rc.model.BankTypes;
@@ -14,14 +13,16 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.rc.utils.DataConversionUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
-import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -30,9 +31,12 @@ import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 
 
 // TODO: Auto-generated Javadoc
@@ -65,7 +69,9 @@ public class GiftCreditFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("FFM");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: resolve compilation issue
+            restClient = null;
+            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         }
         catch (SystemException e)
         {
@@ -113,19 +119,12 @@ public class GiftCreditFacade
             giftCreditJSON = addOcsBankToRestClient(ctx);
         }
         putCommentsFromContext(giftCreditJSON, ctx);
-        try
-        {
-            if (ctx.containsKey("isParent"))
-                giftCreditJSON.put("isParent", String.valueOf(ctx.getValue("isParent")));
-            if (ctx.containsKey("enableRecurring"))
-                giftCreditJSON.put("enableRecurring", 0);
-            else if (ctx.containsKey("isRecurring"))
-                giftCreditJSON.put("enableRecurring", String.valueOf(ctx.getValue("isRecurring")));
-        }
-        catch (JSONException e)
-        {
-            logger_.error(e);
-        }
+        if (ctx.containsKey("isParent"))
+            giftCreditJSON.put("isParent", String.valueOf(ctx.getValue("isParent")));
+        if (ctx.containsKey("enableRecurring"))
+            giftCreditJSON.put("enableRecurring", 0);
+        else if (ctx.containsKey("isRecurring"))
+            giftCreditJSON.put("enableRecurring", String.valueOf(ctx.getValue("isRecurring")));
         logger_.debug("JSONSTRING" + giftCreditJSON.toString());
         return executeGiftCredit(giftCreditJSON);
     }
@@ -182,57 +181,50 @@ public class GiftCreditFacade
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
     {
         String valueOf = String.valueOf(ctx.getValue("bankTypeToCredit"));
-        JSONObject jsonObject = new JSONObject();
-        JSONArray ja = new JSONArray();
-        try
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+        JSONArray ja = JSONFactoryUtil.createJSONArray();
+        logger_.debug("DataPass rawString : " + valueOf);
+        CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
+        double dataCommission = creditTransferPolicy.getDataCommission();
+        double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
+        String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
+        int dataCommissionType = creditTransferPolicy.getDataCommissionType();
+        int transferType = creditTransferPolicy.getChargeAmountType();
+        if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
         {
-            logger_.debug("DataPass rawString : " + valueOf);
-            CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
-            double dataCommission = creditTransferPolicy.getDataCommission();
-            double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
-            String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
-            int dataCommissionType = creditTransferPolicy.getDataCommissionType();
-            int transferType = creditTransferPolicy.getChargeAmountType();
-            if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
-            {
-                dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
-                logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
-            }
-            Long validity = GetterUtil.getLong(ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties"));
-            logger_.debug("validity: " + ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties"));
-            String[] dataPassList = valueOf.split(",");
-            for (String dataPass : dataPassList)
-            {
-                logger_.debug("Datapass String : " + dataPass);
-                JSONObject jo = new JSONObject();
-                String[] dataPassParameters = dataPass.split(";;");
-                if (dataPassParameters != null && dataPassParameters.length >= 5 && dataPassParameters[0].equalsIgnoreCase(pcrfDataBank))
-                {
-                    double volumeCredited = Double.parseDouble(dataPassParameters[1]);
-                    volumeCredited = calculateTotalGiftCredit(volumeCredited, dataCommission, dataCommissionType);
-                    jo.put("volumeCredited", (long) volumeCredited);
-                    jo.put("volumeDeducted", Long.valueOf(dataPassParameters[1]));
-                    jo.put("passName", dataPassParameters[3]);
-                    jo.put("passId", Long.valueOf(dataPassParameters[4]));
-                }
-                ja.put(jo);
-                logger_.debug("datapass : " + jo.toString());
-            }
-            logger_.debug("datapassList : " + ja.toString());
-            jsonObject.put("dataPasses", ja);
-            jsonObject.put("definition", "GiftDataCredit");
-            jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
-            jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
-            jsonObject.put("transferFee", transferFee);
-            jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-            if (StringUtils.isNotBlank(ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties")))
-            {
-                jsonObject.put("validity", (validity * 86400));
-            }
+            dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
+            logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
         }
-        catch (JSONException e)
+        Long validity = GetterUtil.getLong(ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties"));
+        logger_.debug("validity: " + ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties"));
+        String[] dataPassList = valueOf.split(",");
+        for (String dataPass : dataPassList)
         {
-            e.printStackTrace();
+            logger_.debug("Datapass String : " + dataPass);
+            JSONObject jo = JSONFactoryUtil.createJSONObject();
+            String[] dataPassParameters = dataPass.split(";;");
+            if (dataPassParameters != null && dataPassParameters.length >= 5 && dataPassParameters[0].equalsIgnoreCase(pcrfDataBank))
+            {
+                double volumeCredited = Double.parseDouble(dataPassParameters[1]);
+                volumeCredited = calculateTotalGiftCredit(volumeCredited, dataCommission, dataCommissionType);
+                jo.put("volumeCredited", (long) volumeCredited);
+                jo.put("volumeDeducted", Long.valueOf(dataPassParameters[1]));
+                jo.put("passName", dataPassParameters[3]);
+                jo.put("passId", Long.valueOf(dataPassParameters[4]));
+            }
+            ja.put(jo);
+            logger_.debug("datapass : " + jo.toString());
+        }
+        logger_.debug("datapassList : " + ja.toString());
+        jsonObject.put("dataPasses", ja);
+        jsonObject.put("definition", "GiftDataCredit");
+        jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
+        jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
+        jsonObject.put("transferFee", transferFee);
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        if (StringUtils.isNotBlank(ConfUtil.getInstance().getKeyValue("GiftDataPass", "validityDays", "Message.properties")))
+        {
+            jsonObject.put("validity", (validity * 86400));
         }
         return jsonObject;
     }
@@ -243,56 +235,50 @@ public class GiftCreditFacade
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
     {
         String valueOf = String.valueOf(ctx.getValue("bankTypeToCredit"));
-        JSONObject jsonObject = new JSONObject();
-        try
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+        //
+        logger_.debug("OCS Bank: " + valueOf);
+        CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
+        double dataCommission = creditTransferPolicy.getDataCommission();
+        double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
+        String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
+        int dataCommissionType = creditTransferPolicy.getDataCommissionType();
+        if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
         {
-            logger_.debug("OCS Bank: " + valueOf);
-            CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
-            double dataCommission = creditTransferPolicy.getDataCommission();
-            double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
-            String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
-            int dataCommissionType = creditTransferPolicy.getDataCommissionType();
-            if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
+            dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
+            logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
+        }
+        String[] ocsBankList = valueOf.split(",");
+        for (String ocsBank : ocsBankList)
+        {
+            logger_.debug("OCS Bank String : " + ocsBank);
+            String[] ocsBankParameters = ocsBank.split(";;");
+            if (ocsBankParameters != null && !ocsBankParameters[0].equalsIgnoreCase(pcrfDataBank))
             {
-                dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
-                logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
-            }
-            String[] ocsBankList = valueOf.split(",");
-            for (String ocsBank : ocsBankList)
-            {
-                logger_.debug("OCS Bank String : " + ocsBank);
-                String[] ocsBankParameters = ocsBank.split(";;");
-                if (ocsBankParameters != null && !ocsBankParameters[0].equalsIgnoreCase(pcrfDataBank))
+                double volumeDeducted = Double.parseDouble(ocsBankParameters[1]);
+                BankTypes bankType = BankTypesLocalServiceUtil.getBankType(ocsBankParameters[0]);
+                // dataCommission is added only for data bank i.e.BankCategory=3
+                // dataCommissionType 0 = flat and 1= Percentage
+                if (bankType.getBankCategory() == 3 && dataCommissionType == 0)
                 {
-                    double volumeDeducted = Double.parseDouble(ocsBankParameters[1]);
-                    BankTypes bankType = BankTypesLocalServiceUtil.getBankType(ocsBankParameters[0]);
-                    // dataCommission is added only for data bank i.e.BankCategory=3
-                    // dataCommissionType 0 = flat and 1= Percentage
-                    if (bankType.getBankCategory() == 3 && dataCommissionType == 0)
-                    {
-                        volumeDeducted = (volumeDeducted + dataCommission);
-                    }
-                    else if (bankType.getBankCategory() == 3 && dataCommissionType == 1)
-                    {
-                        volumeDeducted = calculatePercentage(volumeDeducted, dataCommission) + volumeDeducted;
-                    }
-                    jsonObject.put("transactionValue", volumeDeducted);
-                    jsonObject.put("bankName", ocsBankParameters[0]);
+                    volumeDeducted = (volumeDeducted + dataCommission);
                 }
+                else if (bankType.getBankCategory() == 3 && dataCommissionType == 1)
+                {
+                    volumeDeducted = calculatePercentage(volumeDeducted, dataCommission) + volumeDeducted;
+                }
+                jsonObject.put("transactionValue", volumeDeducted);
+                jsonObject.put("bankName", ocsBankParameters[0]);
             }
-            jsonObject.put("definition", "GiftCallingMinutes");
-            jsonObject.put("transferFee", transferFee);
-            jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
-            jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
-            jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-            putServiceIdentifiersInJsonObject(ctx, jsonObject);
-            logger_.debug("ocsBankList : " + jsonObject.toString());
         }
-        catch (JSONException e)
-        {
-            logger_.error(e);
-            logger_.debug("Fail to create JSON object : " + e.getCause());
-        }
+        jsonObject.put("definition", "GiftCallingMinutes");
+        jsonObject.put("transferFee", transferFee);
+        jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
+        jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        putServiceIdentifiersInJsonObject(ctx, jsonObject);
+        logger_.debug("ocsBankList : " + jsonObject.toString());
+        //
         return jsonObject;
     }
 
@@ -302,46 +288,38 @@ public class GiftCreditFacade
             throws AlepoCustomException, NumberFormatException, PortalException, SystemException
     {
         String valueOf = String.valueOf(ctx.getValue("bankTypeToCredit"));
-        JSONObject jsonObject = new JSONObject();
-        try
+        JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+        logger_.debug("Accumulators rawString : " + valueOf);
+        CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
+        double dataCommission = creditTransferPolicy.getDataCommission();
+        double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
+        String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
+        int dataCommissionType = creditTransferPolicy.getDataCommissionType();
+        if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
         {
-            logger_.debug("Accumulators rawString : " + valueOf);
-            CreditTransferPolicy creditTransferPolicy = (CreditTransferPolicy) ctx.getValue(CreditTransferPolicy.class.getName());
-            double dataCommission = creditTransferPolicy.getDataCommission();
-            double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("chargeAmount")));
-            String dataCommissionUnit = creditTransferPolicy.getDataCommissionUnit();
-            int dataCommissionType = creditTransferPolicy.getDataCommissionType();
-            if (dataCommissionUnit.equalsIgnoreCase("MB") && dataCommissionType == 0)
-            {
-                dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
-                logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
-            }
-            String[] accumulatorsList = valueOf.split(",");
-            for (String accumulators : accumulatorsList)
-            {
-                logger_.debug("Accumulator String : " + accumulators);
-                String[] accumulatorsParameters = accumulators.split(";;");
-                if (accumulatorsParameters != null && accumulatorsParameters[0].equalsIgnoreCase(pcrfDataBank))
-                {
-                    double volumeCredited = Double.parseDouble(accumulatorsParameters[1]);
-                    volumeCredited = calculateTotalGiftCredit(volumeCredited, dataCommission, dataCommissionType);
-                    jsonObject.put("volumeCredited", (long) volumeCredited);
-                    jsonObject.put("volumeDeducted", (long) Double.parseDouble(accumulatorsParameters[1]));
-                }
-            }
-            jsonObject.put("definition", "GiftDataAccumulator");
-            jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
-            jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
-            jsonObject.put("giftToken", "CRMTOKEN");
-            jsonObject.put("transferFee", transferFee);
-            jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
-            logger_.debug("AccumulatorsList : " + jsonObject.toString());
+            dataCommission = DataConversionUtil.getInstance().convertMBintoBytes(dataCommission);
+            logger_.debug("After MB to Byte conversion of dataCommission : " + dataCommission);
         }
-        catch (JSONException e)
+        String[] accumulatorsList = valueOf.split(",");
+        for (String accumulators : accumulatorsList)
         {
-            logger_.error(e);
-            logger_.debug("Fail to create JSON object : " + e.getCause());
+            logger_.debug("Accumulator String : " + accumulators);
+            String[] accumulatorsParameters = accumulators.split(";;");
+            if (accumulatorsParameters != null && accumulatorsParameters[0].equalsIgnoreCase(pcrfDataBank))
+            {
+                double volumeCredited = Double.parseDouble(accumulatorsParameters[1]);
+                volumeCredited = calculateTotalGiftCredit(volumeCredited, dataCommission, dataCommissionType);
+                jsonObject.put("volumeCredited", (long) volumeCredited);
+                jsonObject.put("volumeDeducted", (long) Double.parseDouble(accumulatorsParameters[1]));
+            }
         }
+        jsonObject.put("definition", "GiftDataAccumulator");
+        jsonObject.put("gifteeSubscriberId", ctx.getValue("gifteeSubscriberId"));
+        jsonObject.put("gifterSubscriberId", ctx.getValue("subscriberId"));
+        jsonObject.put("giftToken", "CRMTOKEN");
+        jsonObject.put("transferFee", transferFee);
+        jsonObject.put("transactionId", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
+        logger_.debug("AccumulatorsList : " + jsonObject.toString());
         return jsonObject;
     }
 
@@ -413,14 +391,6 @@ public class GiftCreditFacade
 
     private void putCommentsFromContext(JSONObject giftCreditJSON, DelegateContext ctx)
     {
-        try
-        {
-            giftCreditJSON.put("comments", ctx.getValue("comments", "Gift Transfer done"));
-        }
-        catch (JSONException je)
-        {
-            logger_.error(je);
-            logger_.debug("Fail to put comments in  JSON object : " + je.getCause());
-        }
+        giftCreditJSON.put("comments", ctx.getValue("comments", "Gift Transfer done"));
     }
 }

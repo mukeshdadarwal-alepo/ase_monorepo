@@ -14,6 +14,8 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
 public class RecurringGiftTransferScheduler {
 
 	private final String QUERY_ID = "RECURRINGGIFTSUBSCRIBERS";

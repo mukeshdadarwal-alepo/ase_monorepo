@@ -8,28 +8,33 @@ import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
 
 import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 /**
- * The class HistoryLogProcessor is used to log subscriber history at the time of batch operation.
+ * The class HistoryLogProcessor is used to log subscriber history at the time of batch
+ * operation.
  * 
  */
 public class HistoryLogProcessor extends RequestProcessor
 {
 
     /**
-	 * Instantiates a new history log processor.
-	 *
+     * Instantiates a new history log processor.
+     *
      * @param configurationParam
      * @param checkProperty
      * @throws AlepoCustomException
@@ -41,8 +46,8 @@ public class HistoryLogProcessor extends RequestProcessor
 
 
     /**
-	 * Instantiates a history log processor based on event id.
-	 *
+     * Instantiates a history log processor based on event id.
+     *
      * @param configurationParam
      * @param checkProperty
      * @throws AlepoCustomException
@@ -56,14 +61,15 @@ public class HistoryLogProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-    	DelegateResponse response = getNewResponseObject();
+        DelegateResponse response = getNewResponseObject();
         OperationsEvent operationsEvent = ctx.getOperationEvent();
-        
         if (ctx.containsKey("skipHistoryLog"))
         {
             logger_.info("Skip log Subscriber history for [ " + operationsEvent.getCommandName() + " ] operation.");
@@ -76,23 +82,23 @@ public class HistoryLogProcessor extends RequestProcessor
             {
                 operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationCommand);
             }
-            if(operationCommand != null && operationCommand.equalsIgnoreCase("refill"))
+            if (operationCommand != null && operationCommand.equalsIgnoreCase("refill"))
             {
-            	Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            	if(ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)
-        		{
-    				List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
-            		logger_.info("walletBanks in logrefill " + walletBanks);
-                    if (!walletBanks.isEmpty()) 
+                Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+                if (ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)
+                {
+                    List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
+                    logger_.info("walletBanks in logrefill " + walletBanks);
+                    if (!walletBanks.isEmpty())
                     {
-                   	 	BankInstances bankInstances = walletBanks.get(0);
-                   	 	double subscriberBalance = bankInstances.getBalance();
-                   	 	SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
-                   	 	originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
-                   	 	ctx.setValue("originalAttributes", originalAttributes);
-                   	 	ctx.setValue("MAINWALLETBALANCE", subscriberBalance);
+                        BankInstances bankInstances = walletBanks.get(0);
+                        double subscriberBalance = bankInstances.getBalance();
+                        SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+                        originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
+                        ctx.setValue("originalAttributes", originalAttributes);
+                        ctx.setValue("MAINWALLETBALANCE", subscriberBalance);
                     }
-    			}
+                }
             }
             if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
             {

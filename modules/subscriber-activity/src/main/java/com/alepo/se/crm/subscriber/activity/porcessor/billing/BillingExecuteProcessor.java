@@ -17,6 +17,10 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 // TODO: Auto-generated Javadoc
 /**
