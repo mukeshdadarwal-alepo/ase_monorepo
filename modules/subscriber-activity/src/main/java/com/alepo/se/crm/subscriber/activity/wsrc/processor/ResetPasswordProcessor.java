@@ -100,7 +100,7 @@ public class ResetPasswordProcessor extends RequestProcessor
 				boolean presentInPasswordHistory = false;
 				for (int i = 0; i < allowedPasswordSize && i<userPasswordHistoryList.size(); i++) {
 					PasswordHistory passwordHistory = (PasswordHistory) userPasswordHistoryList.get(i);
-					PasswordHistory passwordHistoryiml = new PasswordHistoryImpl();
+					PasswordHistory passwordHistoryiml = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
 					String decryptedPassword = passwordHistoryiml.decryptPassword(passwordHistory.getPassword());
 					if (decryptedPassword.equals(password)) {
 						presentInPasswordHistory = true;	

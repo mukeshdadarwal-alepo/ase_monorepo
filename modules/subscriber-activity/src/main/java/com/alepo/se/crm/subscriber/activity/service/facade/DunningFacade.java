@@ -138,7 +138,7 @@ public class DunningFacade
                     	ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
                     }
         			long ServiceIndex = serviceTransaction.getServiceIndex();
-                    Services services = Services.getServices(ServiceIndex);
+                    Services services = null; // TODO : Create method " Services.getServices(ServiceIndex);
                     serviceName.add(String.valueOf(services.getServiceName()));
                     long ServiceOptionIndex = serviceTransaction.getServiceOptionIndex();
                     ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);

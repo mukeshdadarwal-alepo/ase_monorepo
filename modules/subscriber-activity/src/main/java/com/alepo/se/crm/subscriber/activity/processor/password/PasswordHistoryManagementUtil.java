@@ -17,7 +17,7 @@ public class PasswordHistoryManagementUtil {
 
 	public static void addSubscriberPasswordHistory(Long subscriberIndex, String password) {
 		logger.info("Adding password history for : " + subscriberIndex);
-		PasswordHistory passwordHistory = new PasswordHistoryImpl();
+		PasswordHistory passwordHistory = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
 		passwordHistory.setSubscriberIndex(subscriberIndex);
 		passwordHistory.setPassword(passwordHistory.enryptPassword(password));
 		passwordHistory.setUpdatedTimeStamp(new Date());

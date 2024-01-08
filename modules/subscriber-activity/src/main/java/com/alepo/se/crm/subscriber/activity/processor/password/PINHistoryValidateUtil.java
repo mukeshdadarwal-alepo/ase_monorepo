@@ -7,7 +7,6 @@ import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.PinHistory;
 import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.impl.*;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.PinHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -76,7 +75,8 @@ public class PINHistoryValidateUtil {
 	}
 
 	private static PinHistory createPinHistory(Long subscriberIndex, String pin) {
-		PinHistory pinHistory = new PinHistoryImpl();
+		new PinHistoryLocalServiceUtil();
+		PinHistory pinHistory = PinHistoryLocalServiceUtil.createPinHistory(0L);
 		String encryptedPin = encryptPIN(pin);
 		pinHistory.setSubscriberIndex(subscriberIndex);
 		pinHistory.setPin(encryptedPin);

@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
@@ -87,7 +86,7 @@ public class PasswordHistoryValidateUtil {
 	}
 
 	private static PasswordHistory createPasswordHistory(Long subscriberIndex, String password) {
-		PasswordHistory passwordHistory = new PasswordHistoryImpl();
+		PasswordHistory passwordHistory = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
 		String encryptedPassword = passwordHistory.enryptPassword(password);
 		passwordHistory.setSubscriberIndex(subscriberIndex);
 		passwordHistory.setPassword(encryptedPassword);
