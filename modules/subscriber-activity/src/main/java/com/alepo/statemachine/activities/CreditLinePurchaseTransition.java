@@ -9,6 +9,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;

@@ -3,7 +3,6 @@
  */
 package com.alepo.statemachine.activities;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -19,6 +18,7 @@ import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -29,6 +29,7 @@ import com.alepo.stateful.context.StateFullContext;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -70,8 +71,8 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             throws Exception
     {
         boolean isPrepaidUser = false;
-        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
-        payment.setUserIndex(subscriber.getSubscriberIndex().intValue());
+        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
+        payment.setUserIndex(subscriber.getSubscriberIndex());
         if (subscriber.isIsAffiliate())
         {
             isPrepaidUser = true;
@@ -265,10 +266,10 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                 creditLineStatement = CreditLineStatementLocalServiceUtil.getUnrecoveredCreditLine(subscriber.getSubscriberIndex(), false);
             }
         }
-        catch (SystemException | AlepoRollBackException | PortalException e)
+        catch (SystemException | AlepoRollBackException | PortalException | AlepoCustomException e)
         {
             e.printStackTrace();
-        }
+        } 
         return creditLineStatement;
     }
 

@@ -3,9 +3,6 @@
  */
 package com.alepo.statemachine.activities;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_INVALID_VALUE;
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -13,11 +10,14 @@ import com.alepo.se.crm.subscriber.activity.service.facade.RefillFacade;
 import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.pojo.RefillBank;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -52,7 +52,7 @@ public class BankAdjustmentTransition implements TransitionAction<Subscriber, Su
         String bankName = (String) ctx.getValue("BankName");
         if (!StringUtils.isNotBlank(bankName))
         {
-            throw new AlepoRollBackException(KEY_MANDATORY_PARAMETER_MISSING, "BankName");
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "BankName");
         }
         try
         {
@@ -79,7 +79,7 @@ public class BankAdjustmentTransition implements TransitionAction<Subscriber, Su
         }
         catch (NumberFormatException e)
         {
-            throw new AlepoRollBackException(ctx.getOperationCode(), KEY_INVALID_VALUE, "BankName");
+            throw new AlepoRollBackException(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_VALUE, "BankName");
         }
         catch (SystemException e)
         {
