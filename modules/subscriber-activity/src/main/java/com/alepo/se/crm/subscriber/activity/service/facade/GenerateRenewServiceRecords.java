@@ -4,7 +4,6 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;

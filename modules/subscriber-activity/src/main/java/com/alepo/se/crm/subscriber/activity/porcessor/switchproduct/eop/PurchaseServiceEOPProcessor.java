@@ -36,12 +36,6 @@ import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-
 
 public class PurchaseServiceEOPProcessor extends RequestProcessor
 {

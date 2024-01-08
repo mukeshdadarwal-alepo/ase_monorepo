@@ -4,6 +4,8 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -13,17 +15,13 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 import java.util.StringTokenizer;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 // TODO: Auto-generated Javadoc

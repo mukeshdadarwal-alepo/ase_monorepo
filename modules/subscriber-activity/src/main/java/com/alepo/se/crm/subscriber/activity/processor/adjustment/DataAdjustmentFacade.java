@@ -4,7 +4,6 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;

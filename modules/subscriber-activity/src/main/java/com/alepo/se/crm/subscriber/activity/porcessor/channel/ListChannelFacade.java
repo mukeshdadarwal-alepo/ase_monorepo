@@ -10,6 +10,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -28,8 +29,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc

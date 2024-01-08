@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.security.EncoderAlgo;

@@ -4,14 +4,13 @@
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-
-import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 /**

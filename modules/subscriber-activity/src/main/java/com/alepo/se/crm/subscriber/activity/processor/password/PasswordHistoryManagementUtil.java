@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
 import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;

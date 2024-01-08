@@ -4,6 +4,8 @@
 package com.alepo.se.crm.subscriber.activity.billing.utils;
 
 import com.alepo.se.crm.subscriber.activity.billing.impl.BillingCommandLineExecutorImpl;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
@@ -20,9 +22,6 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
-
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 // TODO: Auto-generated Javadoc
