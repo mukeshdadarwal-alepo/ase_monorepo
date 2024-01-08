@@ -95,6 +95,8 @@
 			}
 		});
 	}
+
+	//TODO : Add SearchFilter for Event Name - Refer delta between v11.3.5 and v11.3.6.10
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableScheduler"
