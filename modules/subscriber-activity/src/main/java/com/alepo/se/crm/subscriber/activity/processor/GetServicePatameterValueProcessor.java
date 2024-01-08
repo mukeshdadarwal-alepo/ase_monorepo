@@ -6,7 +6,6 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -15,7 +14,6 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
@@ -23,6 +21,12 @@ import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 /**

@@ -8,14 +8,15 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -25,9 +26,9 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang.StringUtils;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
@@ -50,15 +51,16 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
             logger_.info("provi: " + provisioningTargets);
-            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: resolve compilaiton
+            AlepoRESTClient restClient = null;// ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Map<String, Object> requestMap = ctx.getKeyparamMap();
             String location = "";
             String contract = "";
-            JSONObject json = new JSONObject();
-            JSONArray locationArray = new JSONArray();
-            JSONArray subscriptionTokensArray = new JSONArray();
-            JSONArray crmChannelTagArray = new JSONArray();
-            JSONArray tokenArray = new JSONArray();
+            JSONObject json = JSONFactoryUtil.createJSONObject();
+            JSONArray locationArray = JSONFactoryUtil.createJSONArray();
+            JSONArray subscriptionTokensArray = JSONFactoryUtil.createJSONArray();
+            JSONArray crmChannelTagArray = JSONFactoryUtil.createJSONArray();
+            JSONArray tokenArray = JSONFactoryUtil.createJSONArray();
             if (ctx.containsKey("type") && StringUtils.isNotEmpty(ctx.getStringValue("type")))
                 restClient.addParameter("type", ctx.getStringValue("type"));
             if (ctx.containsKey("city") || ctx.containsKey("state"))
@@ -111,10 +113,10 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
             }
             RestResponse restResponse;
             String autoPurchaseOfferURL = "";
-            JSONObject jsonObject = new JSONObject();
+            JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
             String operation = "";
-            JSONObject checkEligibilityResponse = new JSONObject();
-            JSONArray prototionruleCoupons = new JSONArray();
+            JSONObject checkEligibilityResponse = JSONFactoryUtil.createJSONObject();
+            JSONArray prototionruleCoupons = JSONFactoryUtil.createJSONArray();
             if (ctx.containsKey("operation"))
                 operation = ctx.getStringValue("operation");
             else
@@ -123,7 +125,7 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
             {
                 autoPurchaseOfferURL = provisioningTargets.getWebServiceEndPoint() + "/promotionrule";
                 jsonObject.put("type", "promotionRegistration");
-                JSONObject filterObject = new JSONObject();
+                JSONObject filterObject = JSONFactoryUtil.createJSONObject();
                 filterObject.put("subscriberLocation", locationArray);
                 filterObject.put("channels", crmChannelTagArray);
                 filterObject.put("subscriptionToken", subscriptionTokensArray);
@@ -132,7 +134,7 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
                 jsonObject.put("filter", filterObject);
                 restResponse = restClient.postFFM(autoPurchaseOfferURL, jsonObject);
                 String restResponse_string = restClient.postPromotionruleAPI(autoPurchaseOfferURL, jsonObject);
-                prototionruleCoupons = new JSONArray(restResponse_string);
+                prototionruleCoupons = JSONFactoryUtil.createJSONArray(restResponse_string);
             }
             else
             {
@@ -149,7 +151,7 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
                 autoPurchaseOfferURL += provisioningTargets.getWebServiceEndPoint() + "/promotionrule/checkEligibility";
                 restResponse = restClient.postFFM(autoPurchaseOfferURL, jsonObject);
                 String restResponse_string = restClient.postPromotionruleAPI(autoPurchaseOfferURL, jsonObject);
-                checkEligibilityResponse = new JSONObject(restResponse_string);
+                checkEligibilityResponse = JSONFactoryUtil.createJSONObject(restResponse_string);
             }
             logger_.info("RESPONSE:" + restResponse);
             if (restResponse.getStatusCode() == 200)
@@ -174,7 +176,7 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessor
                 response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_COUPON_CODE);
             }
         }
-        catch (SystemException | PortalException | JSONException e)
+        catch (SystemException | PortalException e)
         {
             logger_.error("Error occurred while instantiating restclient " + e);
         }

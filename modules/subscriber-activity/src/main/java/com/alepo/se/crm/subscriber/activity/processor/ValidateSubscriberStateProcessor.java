@@ -12,6 +12,8 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import java.util.Arrays;
 import java.util.List;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 // TODO: Auto-generated Javadoc
 /**

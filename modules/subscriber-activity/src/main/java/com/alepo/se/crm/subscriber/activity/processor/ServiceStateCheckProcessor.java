@@ -9,6 +9,8 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import java.util.Arrays;
 import java.util.List;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 /**
  * This ValidateSubscriberServiceStateProcessor will not allow execution of delegation

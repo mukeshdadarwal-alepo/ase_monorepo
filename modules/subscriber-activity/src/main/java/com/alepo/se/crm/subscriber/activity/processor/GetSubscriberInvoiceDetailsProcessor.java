@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.utils.DecimalFormatSerializer;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
@@ -12,8 +10,6 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
-import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -34,16 +30,21 @@ import java.util.Map.Entry;
 
 import org.apache.commons.beanutils.BeanUtils;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the subscriber's invoice details.
+ * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the
+ * subscriber's invoice details.
  */
 public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
 {
 
     /**
-     * Instantiates a new invoice detail processor for subscriber. 
+     * Instantiates a new invoice detail processor for subscriber.
      * 
      * @throws Exception the exception
      */
@@ -76,7 +77,7 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
     private DelegateResponse getSubscriberDetails(DelegateContext ctx)
     {
         final DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         if ((!ctx.containsKey("subscriberId")) && (!ctx.containsKey("mobile")))
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, "subscriberIndex/mobile");
@@ -100,8 +101,9 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
             {
                 long subscriberIndex = 0l;
                 String identifierValue = ctx.getValue("identifier").toString();
-                String identifierKey= "msisdn";
-                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifierByIdentifierKeyAndValue(identifierKey, identifierValue);
+                String identifierKey = "msisdn";
+                SubscriptionIdentifier subscriptionIdentifier = SubscriptionIdentifierLocalServiceUtil
+                        .getSubscriptionIdentifierByIdentifierKeyAndValue(identifierKey, identifierValue);
                 if (subscriptionIdentifier != null)
                 {
                     subscriberIndex = subscriptionIdentifier.getSubscriberIndex();
@@ -112,7 +114,9 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
                         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MBR_CHILD_USER_POST_PAYMENT_FAILED);
                         return response;
                     }
-                }else{
+                }
+                else
+                {
                     response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                     return response;
                 }
@@ -122,14 +126,16 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
                 subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetailsByMobile((ctx.getValue("mobile") + ""));
                 subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());
                 ctx.setValue("subscriberId", subscriber.getSubscriberId());
-            }else{
+            }
+            else
+            {
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                 return response;
             }
-            
-            //  code to chekc if user is affilaite
-            Affiliates affUser =  AffiliatesLocalServiceUtil.getAffiliates(subscriber.getSubscriberId());
-            if(affUser != null){
+            // code to chekc if user is affilaite
+            Affiliates affUser = AffiliatesLocalServiceUtil.getAffiliates(subscriber.getSubscriberId());
+            if (affUser != null)
+            {
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                 return response;
             }
@@ -147,10 +153,9 @@ public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
             // code to get invocie list
             List<Bills> billsList = BillsLocalServiceUtil.getUnPaidBills(subscriber.getSubscriberIndex());
             GsonBuilder gsonBuilder = new GsonBuilder();
-            gsonBuilder.registerTypeAdapter(DecimalFormat.class, new DecimalFormatSerializer());    
+            gsonBuilder.registerTypeAdapter(DecimalFormat.class, new DecimalFormatSerializer());
             Gson gson = gsonBuilder.create();
             String jsonBillstList = gson.toJson(billsList);
-            
             ctx.setValue(Subscriber.class.getName(), subscriber);
             ctx.setValue(SubscriberDetail.class.getName(), subscriberDetail);
             if (!ctx.containsKey("oldObject"))

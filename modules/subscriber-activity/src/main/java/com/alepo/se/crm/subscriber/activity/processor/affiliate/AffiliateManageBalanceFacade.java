@@ -22,6 +22,10 @@ import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.Map;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 public final class AffiliateManageBalanceFacade
 {

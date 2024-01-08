@@ -3,8 +3,7 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -16,7 +15,8 @@ import java.io.File;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime reverse invoice when an wallet is transferred from one place to another. 
+ * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime
+ * reverse invoice when an wallet is transferred from one place to another.
  */
 public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessor
 {
@@ -35,14 +35,17 @@ public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         return generateTransferNote(ctx);
     }
-    
+
+
     /**
      * Generates the transfer note.
      *
@@ -65,7 +68,7 @@ public class GenerateAirTimeReverseInvoicePostProcessor extends RequestProcessor
         {
             logger_.info("unable to find the output file " + outputFile);
         }
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         return response;
     }
 }

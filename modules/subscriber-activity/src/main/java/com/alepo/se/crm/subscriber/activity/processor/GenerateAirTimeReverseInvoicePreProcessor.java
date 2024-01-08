@@ -3,30 +3,32 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.model.AirtimeReversals;
 import com.alepo.se.crm.inventory.service.AirtimeReversalsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
 
 // TODO: Auto-generated Javadoc
 /**
- * The class GenerateAirTimeTransferInvoicePreProcessor reads data from the request processor and generates airtime transfer invoice.
+ * The class GenerateAirTimeTransferInvoicePreProcessor reads data from the request
+ * processor and generates airtime transfer invoice.
  */
 @SuppressWarnings("serial")
 public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessor
 {
- 
-	/**
+
+    /**
      * Instantiates a new generate transfer note from the pre processor.
      * 
      * @throws Exception the exception
@@ -36,10 +38,13 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessor
         super(null, false);
     }
 
+
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -68,7 +73,7 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessor
             AirtimeReversals airtimereversals = null;
             try
             {
-            	airtimereversals = AirtimeReversalsLocalServiceUtil.getAirtimeReversals(airtimeReversalIndex);
+                airtimereversals = AirtimeReversalsLocalServiceUtil.getAirtimeReversals(airtimeReversalIndex);
             }
             catch (SystemException e)
             {
@@ -93,9 +98,7 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessor
             ctx.setValue("outputfilePath", outputfilePath);
             ctx.setValue("outputfileName", outputfileName);
             ctx.setValue("attachment", downloadFilePath);
-            response.setStatusKey(operation, KEY_SUCCESS);
-            
-           
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (SystemException e)
         {

@@ -4,28 +4,30 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServiceTransactionsBankMappingLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 public class FetchServiceBanks extends RequestProcessor
@@ -38,7 +40,6 @@ public class FetchServiceBanks extends RequestProcessor
 
 
     @Override
-    @SuppressWarnings("unchecked")
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
@@ -61,7 +62,7 @@ public class FetchServiceBanks extends RequestProcessor
             logger_.error("Failed to fetch Banks " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), e.getErrorMessage());
         }
-        catch (SystemException | PortalException | JSONException e)
+        catch (SystemException | PortalException e)
         {
             logger_.error("Failed to fetch Banks " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_SERVICETRANSACTIONINDEX);
@@ -75,7 +76,8 @@ public class FetchServiceBanks extends RequestProcessor
         String subscriberId = ctx.getStringValue("subscriberId");
         SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
         ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCRF");
-        AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+        // TODO: fix compilation issue
+        AlepoRESTClient restClient = null;// ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         String url = provisioningTargets.getWebServiceEndPoint() + "subscriptions/" + subscriberId + "/limits";
         if (subscriberDetail.isIsMbr() || subscriberDetail.getMbrUserIndex() != 0)
         {
@@ -137,7 +139,7 @@ public class FetchServiceBanks extends RequestProcessor
             long serviceTransactionIndex = GetterUtil.getLong(ctx.getStringValue("serviceTransactionIndex"), 0);
             if (serviceTransactionIndex != 0)
             {
-                JSONArray serviceBanks = new JSONArray();
+                JSONArray serviceBanks = JSONFactoryUtil.createJSONArray();
                 ServicesTransactions subscriberServcie = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
                 List<Long> BankInstanceIndexs = ServiceTransactionsBankMappingLocalServiceUtil.getBankInstanceIndices(serviceTransactionIndex);
                 if (subscriberServcie.getState() != 2)
@@ -145,7 +147,7 @@ public class FetchServiceBanks extends RequestProcessor
                     for (long bankInstanceIndex : BankInstanceIndexs)
                     {
                         BankInstances OCSbank = BankInstancesLocalServiceUtil.getBankInstances(bankInstanceIndex);
-                        JSONObject OCSbankJson = new JSONObject();
+                        JSONObject OCSbankJson = JSONFactoryUtil.createJSONObject();
                         OCSbankJson.put("BankName", OCSbank.getBankName());
                         OCSbankJson.put("BankType", OCSbank.getBankType());
                         OCSbankJson.put("Balance", OCSbank.getBalance());

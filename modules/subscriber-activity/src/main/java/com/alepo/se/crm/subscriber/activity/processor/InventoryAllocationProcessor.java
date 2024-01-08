@@ -11,6 +11,8 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 // TODO: Auto-generated Javadoc
 /**

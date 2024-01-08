@@ -1,15 +1,15 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_INVALID_OPERATION;
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 public class RevokeRequestEOPProcessor extends RequestProcessor
@@ -32,7 +32,7 @@ public class RevokeRequestEOPProcessor extends RequestProcessor
         try
         {
             performAction(ctx);
-            response.setStatusKey(operation, KEY_SUCCESS);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (AlepoRollBackException e)
         {
@@ -53,7 +53,7 @@ public class RevokeRequestEOPProcessor extends RequestProcessor
         String operation = ctx.getOperationCode();
         try
         {
-        	int onExpiredAction =GetterUtil.getInteger(String.valueOf(ctx.getValue("onExpireAction")));
+            int onExpiredAction = GetterUtil.getInteger(String.valueOf(ctx.getValue("onExpireAction")));
             int newPlanIndex = 0;
             if (operation.equals(operationProductEOPName))
             {
@@ -68,7 +68,7 @@ public class RevokeRequestEOPProcessor extends RequestProcessor
             }
             else
             {
-                throw new AlepoCustomException(KEY_INVALID_OPERATION);
+                throw new AlepoCustomException(SubscriberActivityErrorKeys.KEY_INVALID_OPERATION);
             }
         }
         catch (AlepoCustomException e)

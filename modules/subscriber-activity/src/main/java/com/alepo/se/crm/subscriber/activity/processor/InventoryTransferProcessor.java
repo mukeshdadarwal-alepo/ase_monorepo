@@ -3,27 +3,28 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.porcessor.inventory.InventoryTransferFacade;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.dao.orm.ORMException;
-import com.liferay.portal.kernel.exception.PortalException;
 
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class InventoryTransferProcessor manages inventory transfer movement from one location to another.
+ * The class InventoryTransferProcessor manages inventory transfer movement from one
+ * location to another.
  */
-@SuppressWarnings("serial")
 public class InventoryTransferProcessor extends RequestProcessor
 {
 
@@ -45,7 +46,9 @@ public class InventoryTransferProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -73,7 +76,7 @@ public class InventoryTransferProcessor extends RequestProcessor
             inventoryTransferFacade.calculateChargesForTransfer(ctx);
             inventoryTransferFacade.validateAffiliateBalance(ctx);
             inventoryTransferFacade.transferInventory(ctx, response);
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (AlepoCustomException ex)
         {

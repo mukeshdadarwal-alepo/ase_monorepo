@@ -4,8 +4,6 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.subscriber.model.SubscriberAccount;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberAccountLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -15,24 +13,31 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberAccount;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+
 
 /**
- * The class GetSubscriberColumnValueProcessor is used to fetch the subscriber column information.
+ * The class GetSubscriberColumnValueProcessor is used to fetch the subscriber column
+ * information.
  * 
  */
 public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
 {
 
     /**
-	 * Instantiates a new subscriber column value processor.
-	 *
+     * Instantiates a new subscriber column value processor.
+     *
      * @param configurationParam
      * @param checkProperty
      * @throws AlepoCustomException
@@ -46,7 +51,9 @@ public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -142,12 +149,6 @@ public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
             logger_.error(sysExcp);
             logger_.debug(sysExcp.getMessage());
             delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-        }
-        catch (AlepoCustomException alpExcp)
-        {
-            logger_.error(alpExcp);
-            logger_.debug(alpExcp.getMessage());
-            delegateResponse.setStatus(alpExcp);
         }
         catch (IllegalArgumentException illArg)
         {

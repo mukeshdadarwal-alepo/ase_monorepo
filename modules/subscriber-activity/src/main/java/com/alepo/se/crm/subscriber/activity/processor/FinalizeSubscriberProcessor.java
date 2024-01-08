@@ -9,7 +9,6 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.enums.SubscriberType;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
@@ -20,9 +19,14 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
 
 import java.util.List;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 // TODO: Auto-generated Javadoc
@@ -62,7 +66,7 @@ public class FinalizeSubscriberProcessor extends RequestProcessor
                 SubscriberLocalServiceUtil.finalizedSubscriber(subscriber);
                 if (PipelineOperationsConstants.FINALIZESUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
                 {
-                	subscriber.validateAndDecreaseReferralCount();
+                    subscriber.validateAndDecreaseReferralCount();
                 }
                 SubscriberDetailLocalServiceUtil.resetOnExpirationAction(subscriber.getSubscriberIndex());
             }
@@ -100,7 +104,7 @@ public class FinalizeSubscriberProcessor extends RequestProcessor
         if (subscriberDetail.isIsMbr())
         {
             DynamicQuery queryTogetTheChildUSers = DynamicQueryFactoryUtil.forClass(SubscriberDetail.class)
-                    .add(PropertyFactoryUtil.forName("mbrUserIndex").eq(Integer.parseInt(subscriberDetail.getUserIndex().toString())));
+                    .add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int) subscriberDetail.getUserIndex()));
             List<Object> listOfchildUser = SubscriberDetailLocalServiceUtil.dynamicQuery(queryTogetTheChildUSers);
             logger_.debug("Child user::" + listOfchildUser.size());
             if (listOfchildUser.size() > 0)

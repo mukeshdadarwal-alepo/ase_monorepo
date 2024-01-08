@@ -3,9 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE;
-
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -13,6 +10,7 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.administrator.utils.DateUtil;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
@@ -20,9 +18,9 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
@@ -31,6 +29,8 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -45,6 +45,11 @@ import java.util.stream.Stream;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 // TODO: Auto-generated Javadoc
@@ -83,22 +88,21 @@ public class UpdateSubscriberProcessor extends RequestProcessor
             }
         }
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
-        	
             if (ctx.containsKey("affiliateName"))
             {
                 validateAffiliateState(ctx, response);
             }
-          //Validate if same tag is set multiple times
-            if(ctx.containsKey("tags")) {
-            	validateTags(ctx.getStringValue("tags"), response);
+            // Validate if same tag is set multiple times
+            if (ctx.containsKey("tags"))
+            {
+                validateTags(ctx.getStringValue("tags"), response);
             }
             if (ctx.containsKey("preferredCurrency") && StringUtils.isNotBlank(ctx.getStringValue("preferredCurrency")))
             {
                 validatePreferredCurrency(ctx, response);
-                
             }
             if (ctx.containsKey("pin") && StringUtils.isNotBlank(ctx.getStringValue("pin")))
             {
@@ -153,16 +157,16 @@ public class UpdateSubscriberProcessor extends RequestProcessor
                 // API
                 try
                 {
-                	if (ctx.containsKey("tags") && !DelegateContext.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
-                    {                	
-                    	Object oldTags = BeanUtils.getProperty(oldObject, "tags");
-                    	BeanUtils.setProperty(actualImplObj, "tags", oldTags);
-                    	ctx.getKeyparamMap().put("tags", oldTags);
+                    if (ctx.containsKey("tags") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+                    {
+                        Object oldTags = BeanUtils.getProperty(oldObject, "tags");
+                        BeanUtils.setProperty(actualImplObj, "tags", oldTags);
+                        ctx.getKeyparamMap().put("tags", oldTags);
                     }
                 }
                 catch (Exception exception)
                 {
-                	logger_.error("Error while updating tags ", exception);
+                    logger_.error("Error while updating tags ", exception);
                 }
                 if (ctx.containsKey("email") && operation.equalsIgnoreCase(PipelineOperationsConstants.UPDATECONTACTDETAILS))
                 {
@@ -184,11 +188,12 @@ public class UpdateSubscriberProcessor extends RequestProcessor
                     checkRoleValidation(ctx, (Subscriber) oObj, (Subscriber) actualImplObj);
                     ctx.setValue("subscriberIndex", String.valueOf(((Subscriber) actualImplObj).getSubscriberIndex()));
                     ctx.setValue(Subscriber.class.getName(), actualImplObj);
-					// if password is set to update then skip it
-					if (ctx.containsKey("password") && StringUtils.isNotBlank("password")) {
-						logger_.info("password can not be updated with any other API rather then changepassword");
-						((Subscriber) actualImplObj).setPassword(String.valueOf(((Subscriber) oObj).getPassword()));
-					}
+                    // if password is set to update then skip it
+                    if (ctx.containsKey("password") && StringUtils.isNotBlank("password"))
+                    {
+                        logger_.info("password can not be updated with any other API rather then changepassword");
+                        ((Subscriber) actualImplObj).setPassword(String.valueOf(((Subscriber) oObj).getPassword()));
+                    }
                 }
                 else if (actualImplObj instanceof SubscriberDetail)
                 {
@@ -265,18 +270,20 @@ public class UpdateSubscriberProcessor extends RequestProcessor
     }
 
 
-    private void validateTags(String tags, DelegateResponse response) {
-		logger_.info("Validating tags:" + tags);
-		Stream<String> stream = Stream.of(tags.split(","));
-		Set<String> items = new HashSet<>();
-		if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0) {
-			logger_.error("Same tag is set multiple times to the subscriber.");
-			response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
-		}
-	}
+    private void validateTags(String tags, DelegateResponse response)
+    {
+        logger_.info("Validating tags:" + tags);
+        Stream<String> stream = Stream.of(tags.split(","));
+        Set<String> items = new HashSet<>();
+        if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0)
+        {
+            logger_.error("Same tag is set multiple times to the subscriber.");
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+        }
+    }
 
 
-	/**
+    /**
      * This Method will validate current affiliate state is Active or Not and will set
      * affiliateIndex (key,param) in Delegate Contex
      * 
@@ -296,7 +303,7 @@ public class UpdateSubscriberProcessor extends RequestProcessor
                 int currentStatus = affiliates.getAccountStatus();
                 if (currentStatus != AffiliateState.Active.getIntValue())
                 {
-                    response.setStatusKey(operation, KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE, affiliateName);
+                    response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE, affiliateName);
                 }
             }
         }

@@ -20,6 +20,10 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 public class GeneratePinProcessor extends RequestProcessor
 {
@@ -88,11 +92,10 @@ public class GeneratePinProcessor extends RequestProcessor
                 subscriber.setPushNotificationToken(ctx.getStringValue("pushNotificationToken"));
             }
             subscriber.setPin(encryptPIN(ctx.getStringValue("PIN")));
-            
-            if(!PINHistoryValidateUtil.validateUpdatePIN(ctx, response)) {
-            	return response;
+            if (!PINHistoryValidateUtil.validateUpdatePIN(ctx, response))
+            {
+                return response;
             }
-            
             SubscriberLocalServiceUtil.updateSubscriber(subscriber);
             logger_.info("PIN set for subscriber " + subscriberId);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
