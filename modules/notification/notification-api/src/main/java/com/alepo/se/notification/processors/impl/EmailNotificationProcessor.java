@@ -19,6 +19,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import javax.mail.internet.InternetAddress;
 
@@ -37,6 +38,8 @@ public class EmailNotificationProcessor extends Notification
 
     /** The Constant BCC. */
     private static final String BCC = "BCC";
+    /** The Constant CC. */
+    private static final String CC = "CC";
     /** The send status. */
     private String sendStatus;
     /** The bcc adresses. */
@@ -148,32 +151,24 @@ public class EmailNotificationProcessor extends Notification
      */
     private void processExtraVariable(List<String> extraVariables)
     {
-        for (String var : extraVariables)
-        {
-            if (var.equalsIgnoreCase(BCC) && resultMap.containsKey(BCC))
+        extraVariables.forEach(var -> {
+            Object varValue = resultMap.get(var);
+            String varValueString = String.valueOf(varValue);
+            if (varValue != null && !StringUtils.isEmpty(varValueString) && resultMap.containsKey(var))
             {
-                if (resultMap.containsKey(BCC) && !StringUtils.isEmpty(String.valueOf(resultMap.get(BCC))))
+                String[] emails = varValueString.split(",");
+                String targetType = var.equalsIgnoreCase(BCC) ? BCC : CC;
+                if (targetType.equals(BCC) || targetType.equals(CC))
                 {
-                    String[] bccs = ((String) resultMap.get(BCC)).split(",");
-                    for (String bcc : bccs)
-                    {
-                        addAddress(bcc, BCC, bccAdresses);
-                    }
+                    Stream.of(emails).forEach(email -> addAddress(email, targetType, targetType.equals(BCC) ? bccAdresses : ccAdresses));
                 }
-            }
-            else if (resultMap.get(var) == null)
-            {
-                addAddress(parseVariable("[" + var + "]"), var, ccAdresses);
             }
             else
             {
-                String[] ccs = ((String) resultMap.get(var)).split(",");
-                for (String cc : ccs)
-                {
-                    addAddress(cc, var, ccAdresses);
-                }
+                String[] ccs = (varValue == null) ? parseVariable("[" + var + "]").split(",") : varValueString.split(",");
+                Stream.of(ccs).forEach(cc -> addAddress(cc, var, ccAdresses));
             }
-        }
+        });
     }
 
 
@@ -337,6 +332,7 @@ public class EmailNotificationProcessor extends Notification
         try
         {
             addressList.add(new InternetAddress(address));
+            logger.info("Added address : " + address);
         }
         catch (Exception e)
         {

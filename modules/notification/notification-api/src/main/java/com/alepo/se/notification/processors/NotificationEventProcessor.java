@@ -7,6 +7,7 @@ import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.notification.constants.NotificationErrorKeys;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -94,7 +95,7 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
         if (StringUtils.isEmpty(contextCopyParams))
         {
             _logger.error("\"Context copy \" parameter not found in Properties [" + parseKeys[0] + "]");
-            throw new Exception("\"Context copy \" parameter not found in Properties [" + parseKeys[0] + "]");
+            throw new AlepoCustomException("\"Context copy \" parameter not found in Properties [" + parseKeys[0] + "]");
         }
         contextCopyParamsList = Arrays.asList(contextCopyParams.split(","));
         logger_.debug("ignoreError_::: " + ignoreError_);
