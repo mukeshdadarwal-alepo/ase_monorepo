@@ -33,9 +33,9 @@ public final class BillingHelper
 
 
     /**
-     * ***************************************************************** Function :
-     * CalculateExpirationDate Description :Determines the expiration date of the account.
-     * The expiration date is a single day after which the account duration expires.
+     * ********************************************* Function : CalculateExpirationDate
+     * Description :Determines the expiration date of the account. The expiration date is
+     * a single day after which the account duration expires.
      *
      * @param userStartDate the user start date
      * @param accountPeriod the account period
@@ -43,8 +43,8 @@ public final class BillingHelper
      * @param billAnniversary the bill anniversary
      * @param billingDate the billing date
      * @param dateStamp the date stamp
-     * @return expireDate returns the expireDate. * * * * * * * * * * * * * * * * * * * *
-     * *********************************************
+     * @return expireDate returns the expireDate.
+     *         *********************************************
      */
     // @formatter:off
     @SuppressWarnings({"static-access", "deprecation"})
@@ -52,38 +52,34 @@ public final class BillingHelper
             Date dateStamp)
     {
         Date expireDate = null;
-        Date currentDate = dateStamp;
         try
         {
-            // AccountTypes objAccountTypes =
-            // AccountTypesLocalServiceUtil.getAccountTypes(new Long(accountIndex));
-            logger.debug("AccountPeriod : " + accountPeriod);
-            logger.debug("Account Num Periods : " + accountNumPeriods);
+            logger.debug("Number of account periods: " + accountNumPeriods);
             switch (accountPeriod)
             {
                 case 1 :
-                    expireDate = getAccountPeriod1(currentDate, accountNumPeriods);
-                    logger.debug("Expire Date in Daily : " + expireDate);
+                    expireDate = getAccountPeriod1(dateStamp, accountNumPeriods);
+                    logger.info("Expire Date in Daily : " + expireDate);
                     break;
                 case 2 :
-                    expireDate = getAccountPeriod2(currentDate, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
-                    logger.debug("Expire Date in Weekly : " + expireDate);
+                    expireDate = getAccountPeriod2(dateStamp, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
+                    logger.info("Expire Date in Weekly : " + expireDate);
                     break;
                 case 3 :
-                    expireDate = getAccountPeriod3(currentDate, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
-                    logger.debug("Expire Date in Monthly : " + expireDate);
+                    expireDate = getAccountPeriod3(dateStamp, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
+                    logger.info("Expire Date in Monthly : " + expireDate);
                     break;
                 case 6 :
-                    expireDate = getAccountPeriod4(currentDate, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
-                    logger.debug("Expire Date in Quarterly : " + expireDate);
+                    expireDate = getAccountPeriod6(dateStamp, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
+                    logger.info("Expire Date in Quarterly : " + expireDate);
                     break;
                 case 4 :
-                    expireDate = getAccountPeriod5(currentDate, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
-                    logger.debug("Expire Date in Semi-Annually : " + expireDate);
+                    expireDate = getAccountPeriod4(dateStamp, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
+                    logger.info("Expire Date in Semi-Annually : " + expireDate);
                     break;
                 case 5 :
-                    expireDate = getAccountPeriod6(currentDate, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
-                    logger.debug("Expire Date in Annually : " + expireDate);
+                    expireDate = getAccountPeriod5(dateStamp, userStartDate, billAnniversary, billingDate, accountPeriod, accountNumPeriods);
+                    logger.info("Expire Date in Annually : " + expireDate);
                     break;
                 default :
                     expireDate = dateStamp;
@@ -116,7 +112,7 @@ public final class BillingHelper
 
 
     /**
-     * Returns the account period6.
+     * Returns the account period5.
      *
      * @param currentDate the current date
      * @param userStartDate the user start date
@@ -124,130 +120,44 @@ public final class BillingHelper
      * @param billingDate the billing date
      * @param accountPeriod the account period
      * @param accountNumPeriods the account num periods
-     * @return the account period6
-     */
-    private static Date getAccountPeriod6(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
-            int accountNumPeriods)
-    {
-        Date tempDate = currentDate;
-        Calendar tempCalendar = Calendar.getInstance();
-        tempCalendar.setTime(tempDate);
-        Calendar userStartDateCalendar = Calendar.getInstance();
-        userStartDateCalendar.setTime(userStartDate);
-        logger.debug("objAccountTypes.getBillAnniversary() : " + billAnniversary);
-        logger.debug("tempCalendar.get(Calendar.MONTH) : " + tempCalendar.get(Calendar.MONTH));
-        int yearsUntilExpiration = accountNumPeriods;
-        logger.debug("iYearsUntilExpiration in else : " + yearsUntilExpiration);
-        // Add the years.
-        Date tmExpDate = tempCalendar.getTime();
-        Calendar tmExpDateCalendar = Calendar.getInstance();
-        tmExpDateCalendar.setTime(tmExpDate);
-        tmExpDateCalendar.add(tmExpDateCalendar.YEAR, yearsUntilExpiration); // tmExpDate.tm_year
-        // tmExpDateCalendar.set(tmExpDateCalendar.MONTH,
-        // GetBillingDate(userStartDate, objAccountTypes) - 1); //
-        // tmExpDate.tm_mon
-        tmExpDateCalendar.set(tmExpDateCalendar.DAY_OF_MONTH, userStartDateCalendar.get(Calendar.DAY_OF_MONTH)); // tmExpDate.tm_mday
-        tmExpDateCalendar.set(tmExpDateCalendar.HOUR, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.MINUTE, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.SECOND, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.DST_OFFSET, 0);
-        return tmExpDateCalendar.getTime();
-    }
-
-
-    /**
-     * Returns the account period5.
-     *
-     * @param tempDate the temp date
-     * @param userStartDate the user start date
-     * @param billAnniversary the bill anniversary
-     * @param billingDate the billing date
-     * @param accountPeriod the account period
-     * @param accountNumPeriods the account num periods
      * @return the account period5
      */
-    private static Date getAccountPeriod5(Date tempDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
+    private static Date getAccountPeriod5(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
     {
-        Calendar tempCalendar = Calendar.getInstance();
-        tempCalendar.setTime(tempDate);
+        // Cycle Duration (accountPeriod) is 5 for Annually
+        logger.debug("Annually Billing Policy");
         Calendar userStartDateCalendar = Calendar.getInstance();
         userStartDateCalendar.setTime(userStartDate);
-        // Get the billing month (1-6).
-        int billMonth = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod);
-        logger.debug("iBillMonth : " + billMonth);
-        // Determine the expiration month and the number of years to
-        // add according to three possible conditions of the month of
-        // the given date.
-        int expMonth;
-        int yearsToAdd;
-        if (tempCalendar.get(Calendar.MONTH) + 1 < billMonth)
-        {
-            if (accountNumPeriods % 2 == 0)
-            {
-                expMonth = 6 + billMonth;
-                yearsToAdd = accountNumPeriods / 2;
-            }
-            else
-            {
-                expMonth = billMonth;
-                yearsToAdd = (accountNumPeriods - 1) / 2;
-            }
-        }
-        else if (tempCalendar.get(Calendar.MONTH) + 1 >= billMonth && (tempCalendar.get(Calendar.MONTH) + 1) < 6 + billMonth)
-        {
-            if (accountNumPeriods % 2 == 0)
-            {
-                expMonth = billMonth;
-                yearsToAdd = accountNumPeriods / 2;
-            }
-            else
-            {
-                expMonth = 6 + billMonth;
-                yearsToAdd = (accountNumPeriods - 1) / 2;
-            }
-        }
-        else
-        { // tmDate.tm_mon + 1 >= 6 + iBillMonth.
-            if (accountNumPeriods % 2 == 0)
-            {
-                expMonth = 6 + billMonth;
-                yearsToAdd = accountNumPeriods / 2;
-            }
-            else
-            {
-                expMonth = billMonth;
-                yearsToAdd = 1 + (accountNumPeriods - 1) / 2;
-            }
-        }
-        // Add the years and set the month.
-        Date tmExpDate = tempCalendar.getTime();
         Calendar tmExpDateCalendar = Calendar.getInstance();
-        tmExpDateCalendar.setTime(tmExpDate);
-        tmExpDateCalendar.add(tmExpDateCalendar.YEAR, yearsToAdd); // tmExpDate.tm_year
-        // +=
-        // iYearsToAdd;
-        tmExpDateCalendar.set(tmExpDateCalendar.MONTH, expMonth - 1); // tmExpDate.tm_mon
-        // =
-        // iExpMonth
-        // - 1;
-        // Set the exipration day as the billing day.
+        tmExpDateCalendar.setTime(currentDate);
+        // If the start date falls in the same month as annual billing and is before fixed
+        // billing date, reduce the number of years to be added by 1
+        if (tmExpDateCalendar.get(Calendar.MONTH) == Calendar.JANUARY && tmExpDateCalendar.get(Calendar.DAY_OF_MONTH) < billingDate)
+        {
+            accountNumPeriods -= 1;
+        }
+        tmExpDateCalendar.add(Calendar.YEAR, accountNumPeriods);
         if (!billAnniversary)
         {
-            tmExpDateCalendar.set(tmExpDateCalendar.DAY_OF_MONTH, 1); // tmExpDate.tm_mday
-            // = 1;
+            // Fixed Date Billing, so setting it as January.
+            logger.debug("Fixed Date Billing, so setting the billing month as January.");
+            tmExpDateCalendar.set(Calendar.MONTH, Calendar.JANUARY);
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, billingDate);
         }
         else
         {
-            tmExpDateCalendar.set(tmExpDateCalendar.DAY_OF_MONTH, userStartDateCalendar.get(userStartDateCalendar.DAY_OF_MONTH)); // tmExpDate.tm_mday
+            // Setting the month and day based on the user's start date for anniversary
+            // billing.
+            logger.debug("Billing on Anniversary, so setting it based on user's start date.");
+            tmExpDateCalendar.set(Calendar.MONTH, userStartDateCalendar.get(Calendar.MONTH));
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, userStartDateCalendar.get(Calendar.DAY_OF_MONTH));
         }
-        // =
-        // tmStartDate.tm_mday;
-        // Reset the time fields.
-        tmExpDateCalendar.set(tmExpDateCalendar.HOUR, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.MINUTE, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.SECOND, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.DST_OFFSET, 0);
+        // Set all time-related fields to zero.
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        tmExpDateCalendar.set(Calendar.MINUTE, 0);
+        tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
         return tmExpDateCalendar.getTime();
     }
 
@@ -266,62 +176,114 @@ public final class BillingHelper
     private static Date getAccountPeriod4(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
     {
-        Date tempDate = currentDate;
-        Calendar tempCalendar = new GregorianCalendar();
-        tempCalendar.setTime(tempDate);
+        // Cycle Duration (accountPeriod) is 4 for Semi-Annually
+        logger.debug("Semi-Annually Billing Policy");
         Calendar userStartDateCalendar = Calendar.getInstance();
         userStartDateCalendar.setTime(userStartDate);
-        // Get the number of months from the start to now.
-        logger.debug("tempCalendar.get(Calendar.MONTH) : " + tempCalendar.get(Calendar.MONTH));
-        logger.debug("userStartDateCalendar.get(Calendar.MONTH) : " + userStartDateCalendar.get(Calendar.MONTH));
-        logger.debug("tempCalendar.get(Calendar.YEAR) : " + tempCalendar.get(Calendar.YEAR));
-        logger.debug("userStartDateCalendar.get(Calendar.YEAR) : " + userStartDateCalendar.get(Calendar.YEAR));
-        int monthsToAdd = (tempCalendar.get(Calendar.MONTH) - userStartDateCalendar.get(Calendar.MONTH))
-                + (tempCalendar.get(Calendar.YEAR) - userStartDateCalendar.get(Calendar.YEAR)) * 12;
-        logger.debug("iMonthsToAdd : " + monthsToAdd);
-        logger.debug("tempCalendar.get(Calendar.DAY_OF_MONTH) : " + tempCalendar.get(Calendar.DAY_OF_MONTH));
-        logger.debug("GetBillingDate(userStartDate,objAccountTypes) : " + getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod));
-        logger.debug("IsEndOfMonth(tempCalendar.getTime()) : " + isEndOfMonth(tempCalendar.getTime()));
-        if (tempCalendar.get(Calendar.DAY_OF_MONTH) >= getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod)
-                || isEndOfMonth(tempCalendar.getTime()))
+        Calendar tmExpDateCalendar = Calendar.getInstance();
+        tmExpDateCalendar.setTime(currentDate);
+        int monthsToAdd = 0;
+        if (accountNumPeriods % 2 != 0)
+        {
+            monthsToAdd = 6;
+            accountNumPeriods -= 1;
+        }
+        tmExpDateCalendar.add(Calendar.YEAR, accountNumPeriods / 2);
+        tmExpDateCalendar.add(Calendar.MONTH, monthsToAdd);
+        if (billAnniversary)
+        {
+            // Setting the month and day based on the user's start date for anniversary
+            // billing.
+            logger.debug("Billing on Anniversary, so setting it based on user's start date.");
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, userStartDateCalendar.get(Calendar.DAY_OF_MONTH));
+        }
+        else
+        {
+            // Fixed Date Billing, so setting it as January or July
+            logger.debug("Fixed Date Billing, so setting the billing month as January or July.");
+            int billingMonth = tmExpDateCalendar.get(Calendar.MONTH);
+            int changesInMonthRequired = 0;
+            if (billingMonth == 0 || billingMonth == 6)
+            {
+                changesInMonthRequired = (userStartDateCalendar.get(Calendar.DAY_OF_MONTH) < billingDate) ? -6 : 0;
+            }
+            else if ((billingMonth > 0 && billingMonth < 6) || (billingMonth > 6 && billingMonth < 12))
+            {
+                changesInMonthRequired = -(billingMonth % 6);
+            }
+            tmExpDateCalendar.add(Calendar.MONTH, changesInMonthRequired);
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, billingDate);
+        }
+        // Set all time-related fields to zero.
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        tmExpDateCalendar.set(Calendar.MINUTE, 0);
+        tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
+        return tmExpDateCalendar.getTime();
+    }
+
+
+    /**
+     * Returns the account period6.
+     *
+     * @param currentDate the current date
+     * @param userStartDate the user start date
+     * @param billAnniversary the bill anniversary
+     * @param billingDate the billing date
+     * @param accountPeriod the account period
+     * @param accountNumPeriods the account num periods
+     * @return the account period6
+     */
+    private static Date getAccountPeriod6(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
+            int accountNumPeriods)
+    {
+        // Cycle Duration (accountPeriod) is 6 for Quarterly
+        logger.debug("Quarterly Billing Policy");
+        Calendar userStartDateCalendar = Calendar.getInstance();
+        userStartDateCalendar.setTime(userStartDate);
+        Calendar tmExpDateCalendar = Calendar.getInstance();
+        tmExpDateCalendar.setTime(currentDate);
+        int dayOfMonth = billAnniversary ? userStartDateCalendar.get(Calendar.DAY_OF_MONTH) : billingDate;
+        int monthsToAdd = (tmExpDateCalendar.get(Calendar.MONTH) - userStartDateCalendar.get(Calendar.MONTH))
+                + (tmExpDateCalendar.get(Calendar.YEAR) - userStartDateCalendar.get(Calendar.YEAR)) * 12;
+        if (tmExpDateCalendar.get(Calendar.DAY_OF_MONTH) >= dayOfMonth || isEndOfMonth(tmExpDateCalendar.getTime()))
         {
             monthsToAdd++;
         }
-        logger.debug("iMonthsToAdd : " + monthsToAdd);
-        // In case it's not exactly a devision of 3 months, round it up
-        // to be divided by 3.
-        logger.debug("accountNumPeriod : " + accountNumPeriods);
         if (monthsToAdd % (accountNumPeriods * 3) != 0)
         {
             monthsToAdd = (monthsToAdd / (accountNumPeriods * 3) + 1) * (accountNumPeriods * 3);
-            logger.debug("in if iMonthsToAdd : " + monthsToAdd);
         }
-        logger.debug("iMonthsToAdd : " + monthsToAdd);
-        // Update the months to add to be valid from the begining of the year.
+        // Update the months to add to be valid from the beginning of the year.
         monthsToAdd += userStartDateCalendar.get(Calendar.MONTH);
-        // Calculat the number of years to add.
+        // Calculate the number of years to add.
         int yearsToAdd = monthsToAdd / 12;
-        logger.debug("iYearsToAdd : " + yearsToAdd);
-        // Set the expiration date.
-        Date tmExpDate = userStartDateCalendar.getTime();
-        Calendar tmExpDateCalendar = Calendar.getInstance();
-        tmExpDateCalendar.setTime(tmExpDate);
-        tmExpDateCalendar.add(tmExpDateCalendar.YEAR, yearsToAdd); // tmExpDate.tm_year
-        // +=
-        // iYearsToAdd;
-        tmExpDateCalendar.set(tmExpDateCalendar.MONTH, monthsToAdd % 12); // tmExpDate.tm_mon
-        // =
-        // (iMonthsToAdd
-        // %
-        // ut::MONTHS_IN_YEAR);
-        tmExpDateCalendar.set(tmExpDateCalendar.DAY_OF_MONTH, userStartDateCalendar.get(Calendar.DAY_OF_MONTH)); // tmExpDate.tm_mday
-        // =
-        // tmStartDate.tm_mday;
-        // Reset the time fields.
-        tmExpDateCalendar.set(tmExpDateCalendar.HOUR, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.MINUTE, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.SECOND, 0);
-        tmExpDateCalendar.set(tmExpDateCalendar.DST_OFFSET, 0);
+        tmExpDateCalendar.add(Calendar.YEAR, yearsToAdd);
+        if (!billAnniversary)
+        {
+            // Fixed Date Billing, so setting it as January or April or July or October.
+            logger.debug("Fixed Date Billing, so setting the billing month as January or April or July or October.");
+            int months = monthsToAdd % 12;
+            tmExpDateCalendar.set(Calendar.MONTH, months - (months % 3));
+            if (userStartDateCalendar.get(Calendar.MONTH) % 3 == 0 && userStartDateCalendar.get(Calendar.DAY_OF_MONTH) < billingDate)
+            {
+                tmExpDateCalendar.add(Calendar.MONTH, -3);
+            }
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, billingDate);
+        }
+        else
+        {
+            // Setting the month and day based on the user's start date for anniversary
+            // billing.
+            logger.debug("Billing on Anniversary, so setting it based on user's start date.");
+            tmExpDateCalendar.set(Calendar.MONTH, monthsToAdd % 12);
+            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, userStartDateCalendar.get(Calendar.DAY_OF_MONTH));
+        }
+        // Set all time-related fields to zero.
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
+        tmExpDateCalendar.set(Calendar.MINUTE, 0);
+        tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
         return tmExpDateCalendar.getTime();
     }
 
@@ -329,7 +291,7 @@ public final class BillingHelper
     /**
      * Returns the account period3.
      *
-     * @param tempDate the temp date
+     * @param currentDate the current date
      * @param userStartDate the user start date
      * @param billAnniversary the bill anniversary
      * @param billingDate the billing date
@@ -337,51 +299,27 @@ public final class BillingHelper
      * @param accountNumPeriods the account num periods
      * @return the account period3
      */
-    private static Date getAccountPeriod3(Date tempDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
+    private static Date getAccountPeriod3(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
     {
-        Calendar calender = Calendar.getInstance();
-        calender.setTime(tempDate);
-        int monthsUntilExpiration;
-        int billingDate2 = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod);
-        if (billingDate2 > calender.get(Calendar.DAY_OF_MONTH) && isEndOfMonth(calender.getTime()))
-        {
-            monthsUntilExpiration = accountNumPeriods - 1;
-            logger.debug("iMonthsUntilExpiration in if : " + monthsUntilExpiration);
-        }
-        else
-        {
-            monthsUntilExpiration = accountNumPeriods;
-            logger.debug("iMonthsUntilExpiration in else : " + monthsUntilExpiration);
-        }
-        // Add the months.
-        Calendar tmExpDateCalendar = new GregorianCalendar();
-        tmExpDateCalendar.clear();
-        int month = (calender.get(tmExpDateCalendar.MONTH) + (monthsUntilExpiration % 12));
-        tmExpDateCalendar.set(Calendar.MONTH, (month) % 12);
-        tmExpDateCalendar.set(Calendar.YEAR, calender.get(Calendar.YEAR));
-        tmExpDateCalendar.add(Calendar.YEAR, monthsUntilExpiration / 12);
-        if ((calender.get(Calendar.MONTH) + (monthsUntilExpiration % 12)) > 11)
-        {
-            tmExpDateCalendar.add(tmExpDateCalendar.YEAR, 1);
-        }
-        // Set the expiration day as the billing day.
-        int billingDate4 = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod);
-        if (billingDate4 > tmExpDateCalendar.getActualMaximum(Calendar.DATE))
-        {
-            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, tmExpDateCalendar.getActualMaximum(Calendar.DATE));
-        }
-        else
-        {
-            int billingDate3 = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod);
-            tmExpDateCalendar.set(Calendar.DAY_OF_MONTH, billingDate3); // tmExpDate.tm_mday
-            // =
-            // GetBillingDate(tmStartDate);
-        }
-        // Reset the time fields.
-        tmExpDateCalendar.set(Calendar.HOUR, 0);
+        // Cycle Duration (accountPeriod) is 3 for Monthly
+        logger.debug("Monthly Billing Policy");
+        Calendar tmExpDateCalendar = Calendar.getInstance();
+        tmExpDateCalendar.setTime(currentDate);
+        logger.debug("It is " + (billAnniversary ? "Billing on Anniversary, so setting it based on user's start date." : "Fixed Date Billing."));
+        int dayOfMonth = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod);
+        int monthsUntilExpiration = dayOfMonth > tmExpDateCalendar.get(Calendar.DAY_OF_MONTH) && isEndOfMonth(tmExpDateCalendar.getTime())
+                ? accountNumPeriods - 1
+                : accountNumPeriods;
+        // Add the months until expiration
+        tmExpDateCalendar.add(Calendar.MONTH, monthsUntilExpiration);
+        tmExpDateCalendar.set(Calendar.DAY_OF_MONTH,
+                dayOfMonth > tmExpDateCalendar.getActualMaximum(Calendar.DATE) ? tmExpDateCalendar.getActualMaximum(Calendar.DATE) : dayOfMonth);
+        // Set all time-related fields to zero.
+        tmExpDateCalendar.set(Calendar.HOUR_OF_DAY, 0);
         tmExpDateCalendar.set(Calendar.MINUTE, 0);
         tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
         return tmExpDateCalendar.getTime();
     }
 
@@ -389,7 +327,7 @@ public final class BillingHelper
     /**
      * Returns the account period2.
      *
-     * @param tempDate the temp date
+     * @param currentDate the current date
      * @param userStartDate the user start date
      * @param billAnniversary the bill anniversary
      * @param billingDate the billing date
@@ -397,62 +335,51 @@ public final class BillingHelper
      * @param accountNumPeriods the account num periods
      * @return the account period2
      */
-    private static Date getAccountPeriod2(Date tempDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
+    private static Date getAccountPeriod2(Date currentDate, Date userStartDate, boolean billAnniversary, int billingDate, int accountPeriod,
             int accountNumPeriods)
     {
-        Calendar tempCalendar = new GregorianCalendar();
-        tempCalendar.setTime(tempDate);
-        tempCalendar.set(Calendar.HOUR, 0);
-        tempCalendar.set(Calendar.MINUTE, 0);
-        tempCalendar.set(Calendar.SECOND, 0);
-        tempCalendar.set(Calendar.DST_OFFSET, 0);
-        // Find the number of days until the next billing date.
-        logger.debug("Weekly Period : tempDate " + tempCalendar.getTime());
-        int daysUntilBilling = 0;
-        logger.debug("Weekly Period : GetBillingDate Function -- " + getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod));
-        logger.debug("Weekly Period : Day of week " + tempCalendar.get(Calendar.DAY_OF_WEEK));
-        if (getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod) > tempCalendar.get(Calendar.DAY_OF_WEEK))
-        {
-            daysUntilBilling = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod) - (tempCalendar.get(Calendar.DAY_OF_WEEK));
-            logger.debug("iDayUntilBilling in if; " + daysUntilBilling);
-        }
-        else
-        {
-            daysUntilBilling = getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod) + 7
-                    - (tempCalendar.get(Calendar.DAY_OF_WEEK));
-            logger.debug("iDayUntilBilling in else; " + daysUntilBilling);
-        }
-        logger.debug("Weekly Period : iDaysUntilBilling : " + daysUntilBilling);
-        logger.debug("Account Num Periods : " + accountNumPeriods);
-        tempCalendar.add(Calendar.SECOND, ((86400 * daysUntilBilling) + (86400 * 7 * (accountNumPeriods - 1))));
-        logger.debug("tempCalender : " + tempCalendar.get(Calendar.SECOND));
-        return tempCalendar.getTime();
+        // Cycle Duration (accountPeriod) is 2 for Weekly
+        logger.debug("Weekly Billing Policy");
+        Calendar tmExpDateCalendar = Calendar.getInstance();
+        tmExpDateCalendar.setTime(currentDate);
+        logger.debug("It is " + (billAnniversary ? "Billing on Anniversary, so setting it based on user's start date." : "Fixed Date Billing."));
+        tmExpDateCalendar.set(Calendar.HOUR, 0);
+        tmExpDateCalendar.set(Calendar.MINUTE, 0);
+        tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
+        int daysUntilBilling = (getBillingDate(userStartDate, billAnniversary, billingDate, accountPeriod)
+                - tmExpDateCalendar.get(Calendar.DAY_OF_WEEK) + 7) % 7;
+        daysUntilBilling = daysUntilBilling == 0 ? 7 : daysUntilBilling;
+        tmExpDateCalendar.add(Calendar.SECOND, ((86400 * daysUntilBilling) + (86400 * 7 * (accountNumPeriods - 1))));
+        return tmExpDateCalendar.getTime();
     }
 
 
     /**
      * Returns the account period1.
      *
-     * @param tempDate the temp date
+     * @param currentDate the current date
      * @param accountNumPeriods the account num periods
      * @return the account period1
      */
-    private static Date getAccountPeriod1(Date tempDate, int accountNumPeriods)
+    private static Date getAccountPeriod1(Date currentDate, int accountNumPeriods)
     {
-        Calendar tempCalendar = new GregorianCalendar();
-        tempCalendar.setTime(tempDate);
-        tempCalendar.set(tempCalendar.HOUR, 0);
-        tempCalendar.set(tempCalendar.MINUTE, 0);
-        tempCalendar.set(tempCalendar.SECOND, 0);
-        tempCalendar.set(tempCalendar.DST_OFFSET, 0);
-        tempCalendar.add(tempCalendar.SECOND, (86400 * accountNumPeriods));
-        return tempCalendar.getTime();
+        // Cycle Duration (accountPeriod) is 1 for Daily
+        logger.debug("Daily Billing Policy");
+        Calendar tmExpDateCalendar = Calendar.getInstance();
+        tmExpDateCalendar.setTime(currentDate);
+        tmExpDateCalendar.set(Calendar.HOUR, 0);
+        tmExpDateCalendar.set(Calendar.MINUTE, 0);
+        tmExpDateCalendar.set(Calendar.SECOND, 0);
+        tmExpDateCalendar.set(Calendar.MILLISECOND, 0);
+        tmExpDateCalendar.add(Calendar.SECOND, (86400 * accountNumPeriods));
+        return tmExpDateCalendar.getTime();
     }
 
 
     /**
      * Returns the billing date.
-     *
+     * 
      * @param startDate the start date
      * @param billAnniversary the bill anniversary
      * @param billingDate the billing date
@@ -461,13 +388,12 @@ public final class BillingHelper
      */
     private static int getBillingDate(Date startDate, boolean billAnniversary, int billingDate, int accountPeriod)
     {
-        Calendar calendarStartDate = new GregorianCalendar();
-        calendarStartDate.setTime(startDate);
-        logger.debug("BillAnniversary()    " + billAnniversary);
+        Calendar userStartDateCalendar = Calendar.getInstance();
+        userStartDateCalendar.setTime(startDate);
         int billingDateNumber = 0;
-        if (!(billAnniversary))
+        if (!billAnniversary)
         {
-            return (billingDate);
+            return billingDate;
         }
         else
         {
@@ -477,25 +403,16 @@ public final class BillingHelper
                     billingDateNumber = 0;
                     break;
                 case 2 :
-                    billingDateNumber = calendarStartDate.get(Calendar.DAY_OF_WEEK);
+                    billingDateNumber = userStartDateCalendar.get(Calendar.DAY_OF_WEEK);
                     break;
-                // The billing date denotes which month (1-6).
                 case 3 :
-                case 6 :
-                    billingDateNumber = calendarStartDate.get(Calendar.DAY_OF_MONTH);
-                    break;
-                case 4 :
-                    billingDateNumber = (calendarStartDate.get(Calendar.MONTH) % 6) + 1;
-                    break;
-                // The billing date denotes which month (1-12).
-                case 5 :
-                    billingDateNumber = calendarStartDate.get(Calendar.MONTH) + 1;
+                    billingDateNumber = userStartDateCalendar.get(Calendar.DAY_OF_MONTH);
                     break;
                 default :
                     billingDateNumber = 0;
                     break;
             }
-            logger.debug("returning Bill date---------------" + billingDateNumber);
+            logger.debug("Returning Bill Date as " + billingDateNumber);
             return (billingDateNumber);
         }
     }
