@@ -13,6 +13,7 @@ import com.alepo.se.crm.provisioning.executor.ProvisioningCommandExecutor;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -31,6 +32,10 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+
 
 public class SubscriberLockListener implements DelegatePostOperationListener
 {
@@ -40,6 +45,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     int operationRetryCount = 0;
     String postLockOutOperation;
     private Map<String, String> objMap;
+
 
     private void initializeSubscriberLockListener()
     {
@@ -76,7 +82,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
-        if (!DelegateContext.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+        if (!StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
         {
             logger.debug("SubscriberLockListener called");
             Subscriber subscriber;
@@ -113,7 +119,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
                                     {
                                         String operationSuccessQuery = SqlQueriesUtil.getInstance().getQuery("OPERATIONSUCCESS.QUERY");
                                         operationSuccessQuery = operationSuccessQuery.replace("[SUBSCRIBERIDEX]",
-                                                subscriber.getSubscriberIndex().toString());
+                                                String.valueOf(subscriber.getSubscriberIndex()));
                                         operationSuccessQuery = operationSuccessQuery.replace("[MAXDATE]", maxDate);
                                         operationSuccessQuery = operationSuccessQuery.replace("[MINDATE]", minDate);
                                         operationSuccessQuery = operationSuccessQuery.replace("[OPERATIONSEVENTINDEX]",

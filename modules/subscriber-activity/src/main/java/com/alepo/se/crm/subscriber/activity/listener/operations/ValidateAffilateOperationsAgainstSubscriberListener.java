@@ -4,19 +4,22 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
 import java.util.List;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 public class ValidateAffilateOperationsAgainstSubscriberListener implements DelegatePreOperationListener
