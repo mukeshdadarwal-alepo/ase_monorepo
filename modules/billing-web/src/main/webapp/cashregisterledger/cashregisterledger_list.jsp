@@ -20,7 +20,7 @@
 	boolean isAffiliateParentRole = false;
 	boolean isAffiliateChildRole = false;
 	
-	for (Entry<String, String> entry : adminRoleMap.entrySet())
+	for (Map.Entry<String, String> entry : adminRoleMap.entrySet())
         {
             if (rbaUtility.hasRole(entry.getValue(), user.getUserId()))
             {
@@ -75,6 +75,10 @@
 		paymentMethodValue = paymentMethodMap.get(paymentMethodKey);
 		return paymentMethodValue;
 	}
+	
+	function getAffiliateIndex(formId, data){
+		data['appFilter']="<%=pushVariables%>";
+	}	
 </script>	
 <alepo-datatable:datatable tableIdentifier="oTableCashRegisterLedger"
 	datatableColumns="
@@ -91,19 +95,18 @@
 		table.CR.remarks"
 	searchColumns="<%=searchColumns %>"		
 	queryId="CASHREGISTERLEDGER.LIST"
-	pushVariables="<%=pushVariables%>"
 	hidddenColumnsIndex="0,5,8" 
 	sortedColumnIndex="0"
     aaSorting='[[ 8, "desc" ]]'
 	languageKeyPrefix="CASHREGISTERLEDGER"
 	entityClass="<%=CashRegisterLedger.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 
-	addUpdateWithPopup="false">
+	addUpdateWithPopup="false"
+	beforecallbackfunction="getAffiliateIndex"
+	usePostMethod="true">
 	
 	<searchColumnValues columnName="table.CR.paymentMethod">
          <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
@@ -114,7 +117,7 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-		var transactionValue=row[2];
+		var transactionValue=row['transactionValue'];
 		if(transactionValue>0){
 			return '<span style="color:green">'+transactionValue+'<span>';
 		}else{
@@ -122,6 +125,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="7"> 
-		   return getPaymentMethod(row[7]);
+		   return getPaymentMethod(row['paymentMethod']);
 	</fnrender>
 </alepo-datatable:datatable>

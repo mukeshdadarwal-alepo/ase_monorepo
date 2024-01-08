@@ -35,7 +35,7 @@
 	request.setAttribute("cashRegisterIndex", cashRegisterIndex);
 	request.setAttribute("isVisible", isVisible);
 	
-	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cashregisterledger_WAR_billing5231");
+	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cashregisterledger_WAR_billing");
 	
 	PortletURL withdrawURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -55,7 +55,7 @@
 %>
 <link href="<%=ctxPath %>/cashregister/css/cashregister.css?t=<%=timeStamp %>" rel="stylesheet">
 <liferay-portlet:renderURL  varImpl="cashRegisterLedgerRenderURL" windowState="normal" plid="<%=plidValRewardStatement%>" 
-	portletName="cashregisterledger_WAR_billing5231">
+	portletName="cashregisterledger_WAR_billing">
 	<liferay-portlet:param name="mvcPath" value="/cashregisterledger/cashregisterledger_list.jsp" />
 	<liferay-portlet:param name="CMD" value="view"/>
 	<liferay-portlet:param name="cashRegisterIndex" value="<%=String.valueOf(cashRegisterIndex) %>"/>
