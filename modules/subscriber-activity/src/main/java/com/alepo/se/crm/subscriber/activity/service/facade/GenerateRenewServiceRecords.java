@@ -24,7 +24,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-import org.apache.commons.dbcp.BasicDataSource;
 import org.apache.log4j.MDC;
 import org.springframework.util.CollectionUtils;
 
@@ -101,7 +100,7 @@ public final class GenerateRenewServiceRecords
             }
             else
             {
-                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(UserThreadUtil.getInstance().getRemoteIp());
+                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp());
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());
